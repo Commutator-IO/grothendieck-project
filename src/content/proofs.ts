@@ -2351,6 +2351,19 @@ export const PROOFS: Proof[] = [
     theorems: ['exists_mem_closure_comp_eq_smul', 'smul_eq_zero_of_mem_closure', 'exists_comp_eq_gcd_smul', 'gcd_smul_eq_zero', 'exists_mem_closure_comp_eq_zsmul_id', 'exists_comp_eq_gcd_zsmul_id'],
   },
   {
+    folder: '32',
+    batch: 1,
+    page: '10–11',
+    name: 'The kernel of a pullback is killed by the index: the finite étale components',
+    statement:
+      'For f : T → S finite étale of degree d and every sheaf G of Λ-modules on S_ét, some t : H^n(S, f_*f⁻¹G) → H^n(S, G) has t ∘ f* = d, f* being induced by the unit G → f_*f⁻¹G. Hence, for p : H^n(Y, G) → A, finitely many finite étale f_i of degrees n_i with q_i : A → H^n(Y, f_{i*}f_i⁻¹G) and q_i ∘ p = f_i*, and finitely many t′_k : A → H^n(Y, G) with t′_k ∘ p = m_k, some v has v ∘ p = N, N the gcd of the n_i and the m_k, and N kills Ker p.',
+    found:
+      'The page’s f_{i*}f_i* = n_i holds for the components that are finite étale of constant degree, by the trace of Stacks tag 03SH (GrothendieckArchivesProofs a1fd72f; Grothendieck/AlgebraicGeometry/Folder32FiniteEtaleTrace.lean, on AxiomMath’s Stacks library). The trace on sheaves, r : f_*f⁻¹G → G with r ∘ unit = d, passes to cohomology because the right derived functors of an additive functor are additive, which Mathlib does not record and the file proves (injectiveResolutions_additive, rightDerived_additive); the gcd step is that of Folder32PullbackKernelIndex.lean, over the finite étale and the other components together. Still hypotheses: A, p, the q_i and q_i ∘ p = f_i* (there is no pull-back along a general proper f), and the Gysin maps of the non-étale components. The trace is not shown natural in G, and the cohomology of Z_i enters as H^n(Y, f_{i*} −): the identification with H^n(Z_i, −) (tag 03QP) is not used, its module’s import closure not compiling within 15 GB of memory. The row’s statement stays unproved.',
+    verdict: 'partly proved',
+    lean: 'lean/Grothendieck/AlgebraicGeometry/Folder32FiniteEtaleTrace.lean',
+    theorems: ['injectiveResolutions_additive', 'rightDerived_additive', 'etalePullback', 'exists_etalePullback_comp_eq_nsmul', 'exists_comp_eq_gcd_zsmul_id_of_finiteEtale', 'gcd_smul_eq_zero_of_finiteEtale'],
+  },
+  {
     folder: '9',
     batch: 2,
     page: '24, 26',

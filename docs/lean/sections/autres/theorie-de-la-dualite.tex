@@ -6,7 +6,7 @@
 Soient $f : X \to Y$ propre sur un corps $k$, $Y$ irréductible et lisse de point générique $\eta$, $X_\eta$ non vide, et $N$ le pgcd des degrés des $0$-cycles de $X_\eta$. Il existe une application $H^*(X, G_X) \to H^*(Y, G)$, fonctorielle en le complexe de coefficients étale $G$, dont le composé avec $f^*$ est $N \cdot \mathrm{id}$. Le noyau de $f^*$ est donc tué par l'indice de la fibre générique, sans hypothèse sur la dimension relative.
 \end{theoreme*}
 \end{encadre}
-{\small Le calcul de la page~10 suppose le formalisme de Gysin du \S\,4 pour des $Z_i$ éventuellement singuliers, que le dossier énonce sans le démontrer. Mathlib n'a pas la cohomologie étale. On se reportera aux notes de Grothendieck (\lot{32}{1}{10}). Le passage des $n_i$ à leur pgcd est démontré dans l'encadré suivant ; la cohomologie étale, les applications de Gysin et l'identité $f_{i*}f_i^* = n_i$ y sont des hypothèses.\par}
+{\small Le calcul de la page~10 suppose le formalisme de Gysin du \S\,4 pour des $Z_i$ éventuellement singuliers, que le dossier énonce sans le démontrer. Mathlib n'a pas la cohomologie étale. On se reportera aux notes de Grothendieck (\lot{32}{1}{10}). Le passage des $n_i$ à leur pgcd est démontré dans l'encadré suivant ; la cohomologie étale, les applications de Gysin et l'identité $f_{i*}f_i^* = n_i$ y sont des hypothèses. Un troisième encadré démontre cette identité pour les composantes finies étales.\par}
 
 \begin{encadre}
 \begin{enonce}[D'après les pages 10 et 11, le cœur algébrique du calcul\piste{32-pullback-kernel-index}]\verifie[\leanblobmain]{AlgebraicGeometry/Folder32PullbackKernelIndex}
@@ -21,6 +21,19 @@ Les deux énoncés valent dans une catégorie préadditive, pour des morphismes 
 {\small \emph{Démonstration.} (1) Les $m$ atteints par une combinaison entière des $t_i$ forment un sous-groupe de $\mathbf Z$ qui contient les $n_i$ (\texttt{exists\_mem\_closure\_comp\_eq\_smul}, \texttt{smul\_eq\_zero\_of\_mem\_closure}). (2) Par Bézout dans $\mathbf Z$, $N = \sum_i d_i n_i$, et $\bigl(\sum_i d_i t_i\bigr)(p(a)) = \sum_i d_i n_i\, a = N a$ (\texttt{exists\_comp\_eq\_gcd\_smul}, \texttt{gcd\_smul\_eq\_zero}). Le cas préadditif se démontre de même (\texttt{exists\_mem\_closure\_comp\_eq\_zsmul\_id}, \texttt{exists\_comp\_eq\_gcd\_zsmul\_id}).
 
 Les $t_i$ sont les $f_{i*}u_i^*$ de la page, et les identités $t_i \circ p = n_i$ ses $f_{i*}f_i^* = n_i$ ; les $d_i$ sont ceux de $\sum_i d_i f_{i*}u_i^*$. Dans la catégorie des foncteurs des coefficients vers les modules, dont les morphismes sont les transformations naturelles, le cas préadditif dit qu'une combinaison entière d'applications naturelles en $G$ l'est encore : c'est la fonctorialité en $G$ de l'application de la page, une fois connue celle des $f_{i*}u_i^*$. Ne sont pas formalisés la cohomologie étale, les adhérences $Z_i$ des points fermés de $X_\eta$, les applications de Gysin $f_{i*}$ et l'identité $f_{i*}f_i^* = n_i$, qui sont des hypothèses ; l'énoncé encadré plus haut reste non démontré.\par}
+
+\begin{encadre}
+\begin{enonce}[D'après les pages 10 et 11, les composantes finies étales\piste{32-pullback-kernel-index}]\verifie[\leanblobmain]{AlgebraicGeometry/Folder32FiniteEtaleTrace}
+Soient $\Lambda$ un anneau et $n \geq 0$.
+\begin{enumerate}
+\item Soient $f : T \to S$ fini étale de degré constant $d$ et $G$ un faisceau de $\Lambda$-modules sur $S_{\text{ét}}$, et $f^* : H^n(S, G) \to H^n(S, f_*f^{-1}G)$ l'application induite par l'unité $G \to f_*f^{-1}G$. Il existe $t : H^n(S, f_*f^{-1}G) \to H^n(S, G)$ tel que $t \circ f^* = d \cdot \mathrm{id}$.
+\item Soient $p : H^n(Y, G) \to A$ une application $\Lambda$-linéaire, $f_i : Z_i \to Y$ ($i \in I$) finis étales de degrés $n_i$ et $q_i : A \to H^n(Y, f_{i*}f_i^{-1}G)$ tels que $q_i \circ p = f_i^*$, et $t'_k : A \to H^n(Y, G)$ ($k \in K$) tels que $t'_k \circ p = m_k \cdot \mathrm{id}$, avec $I$ et $K$ finis. Si $N$ est le pgcd des $n_i$ et des $m_k$, il existe $v$ tel que $v \circ p = N \cdot \mathrm{id}$ ; en particulier $N$ annule $\operatorname{Ker} p$.
+\end{enumerate}
+\end{enonce}
+\end{encadre}
+{\small \emph{Démonstration.} (1) La trace d'un morphisme fini étale de degré $d$ donne, sur les faisceaux, $r : f_*f^{-1}G \to G$ dont le composé avec l'unité est $d$ (étiquette 03SH du Stacks Project, \texttt{etalePullback}, \texttt{exists\_etalePullback\_comp\_eq\_nsmul}). Les foncteurs dérivés à droite d'un foncteur additif sont additifs (\texttt{injectiveResolutions\_additive}, \texttt{rightDerived\_additive}, que mathlib n'a pas), si bien que $H^n(r) \circ H^n(\text{unité}) = d$. (2) Les $q_i$ suivis des traces de~(1) et les $t'_k$ vérifient les hypothèses de l'encadré précédent, sur l'ensemble d'indices $I \sqcup K$ (\texttt{exists\_comp\_eq\_gcd\_zsmul\_id\_of\_finiteEtale}, \texttt{gcd\_smul\_eq\_zero\_of\_finiteEtale}).
+
+L'identité $f_{i*}f_i^* = n_i$ de la page est ainsi démontrée pour les composantes finies étales. Restent des hypothèses $A$, $p$, les $q_i$ et $q_i \circ p = f_i^*$, faute d'image réciproque le long d'un $f$ propre quelconque, ainsi que les applications de Gysin des composantes qui ne sont pas finies étales. La trace n'est pas démontrée naturelle en $G$. La cohomologie de $Z_i$ intervient comme $H^n(Y, f_{i*}-)$ ; son identification à $H^n(Z_i, -)$ (étiquette 03QP) n'est pas utilisée, le module qui la contient ne compilant pas, avec ses dépendances, dans 15~Go de mémoire. L'énoncé encadré plus haut reste non démontré.\par}
 
 \begin{encadre}
 \begin{theoreme*}[Grothendieck, pages 40 à 43, permanence de la condition de Lefschetz\piste{58-lef-permanence-projective-flat}]\nonverifie
