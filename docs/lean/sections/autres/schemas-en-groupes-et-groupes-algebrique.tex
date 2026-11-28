@@ -123,3 +123,17 @@ Soient $R$ un anneau, $B$, $C'$ et $D'$ des $R$-algèbres, $I \subset C'$ un id�
 {\small \emph{Démonstration.} La différence $u - u'$ est une $u$-dérivation à valeurs dans $I$, puisque $I^2 = 0$, et $\psi$ l'annule. Voir \texttt{eq\_of\_comp\_eq\_of\_rigid} dans \href{\leanblobmain/AlgebraicGeometry/Folder91HomUnramified.lean}{\texttt{Folder91HomUnramified.\allowbreak{}lean}}, ainsi que \texttt{exists\_unique\_lift\_of\_surjective}, le carré cartésien de la page~19, et \texttt{obstruction\_vanishes\_of\_admitted}, la condition~7° des pages 19 et~20, où les deux pas que la page admet sont pris pour hypothèses.
 
 C'est l'unicité des relèvements le long de $\varphi^\sharp : \mathrm{Hom}_S(X, Y; \varphi) \to \mathrm{Hom}_S(Z, Y)$, la non-ramification formelle, sous la forme de la surjectivité de $M_v \to M_u$ qui découpe le sous-foncteur ouvert de la page~15. Ne sont pas formalisés : le foncteur $\mathrm{Hom}_S(X, Y)$ comme espace algébrique et l'ouverture de $\mathrm{Hom}_S(X, Y; \varphi)$, la représentabilité de $\varphi^\sharp$ par des morphismes non ramifiés énoncée page~16, et les deux pas admis de la condition~7°. On se reportera aux notes de Grothendieck (\lot{91}{1}{15}).\par}
+
+\begin{encadre}
+\begin{enonce}[D'après la page 53, la restriction de Weil le long d'un morphisme fini localement libre\piste{91-weil-restriction-finite-etale-criterion}]\verifie[\leanblobmain]{AlgebraicGeometry/Folder91WeilRestrictionEtale}
+Soient $S$ un schéma, $t : T \to U$ un morphisme fini localement libre et $x : T' \to T$ un morphisme, objets du gros site fppf de~$S$, et $\mathrm{Res}_{T/U}(T')$ le foncteur $V \mapsto \mathrm{Hom}_T(V \times_U T, T')$ sur ce site.
+\begin{enumerate}
+\item $\mathrm{Res}_{T/U}(T')$ est un espace algébrique sur~$S$.
+\item Si $x$ est étale, la projection $\mathrm{Res}_{T/U}(T') \to U$ est étale.
+\item Pour $g : T'' \to T'$ étale, le morphisme $\mathrm{Res}_{T/U}(T'') \to \mathrm{Res}_{T/U}(T')$ induit par~$g$ est représentable par des espaces algébriques et étale.
+\end{enumerate}
+\end{enonce}
+\end{encadre}
+{\small \emph{Démonstration.} Un morphisme du site fini, plat et localement de présentation finie est fini localement libre comme morphisme d'espaces algébriques (Stacks, étiquettes 02KB et 03ZU ; \texttt{isFiniteLocallyFree\_schemeSpaceMap}). La restriction des scalaires est celle de l'étiquette 05YA. (1) est l'étiquette 05YF (\texttt{isAlgebraicSpace\_weilRestriction}), (2) l'étiquette 05XR (\texttt{isAlgebraicSpace\_isEtale\_weilRestriction}, résultat principal), (3) l'étiquette 05YD (\texttt{isEtale\_weilRestrictionMap}). Aucune hypothèse n'est ajoutée à celles de la page : ni séparation, ni condition sur~$\nu$.
+
+La page énonce, pour $T \to S$ fini localement libre, l'équivalence de quatre conditions : (i) le nombre $\nu(s)$ de points géométriques de $T_s$ est localement constant ; (ii) $\mathrm{Res}_{T/S}$ transforme revêtements finis étales en revêtements finis étales ; (iii) $\mathrm{Res}_{T/S}(T')$ est fini étale pour tout $T'$ fini étale sur~$T$ ; (iv) $\mathrm{Res}_{T/S}(T \sqcup T)$ est fini étale sur~$S$. L'encadré en donne la partie étale, et (3) la moitié étale de~(ii). Ne sont pas formalisés : la finitude de $\mathrm{Res}_{T/U}(T')$ pour $T'$ fini étale quand $\nu$ est localement constant, et le fait qu'il est alors un schéma, les équivalences (i) à (iv), ni le $\pi_0$ relatif des pages~55 à~58. On se reportera aux notes de Grothendieck (\lot{91}{3}{53}).\par}

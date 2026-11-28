@@ -2454,4 +2454,17 @@ export const PROOFS: Proof[] = [
     lean: 'lean/Grothendieck/RingTheory/Folder94Matlis.lean',
     theorems: ['apply_matlisEvaluation_inv', 'homDualEquiv', 'homDualIso', 'isNoetherian_dual', 'exists_representing_of_iso_homDual'],
   },
+  {
+    folder: '91',
+    batch: 3,
+    page: '53, 55–58',
+    name: 'Weil restriction along a finite locally free morphism: an algebraic space, étale for étale input',
+    statement:
+      'Let t : T → U be finite locally free and T′ → T a morphism, objects of the big fppf site over a base S, and Res_{T/U}(T′) the restriction of scalars V ↦ Hom_T(V ×_U T, T′). Then Res_{T/U}(T′) is an algebraic space over S; if T′ → T is étale, its projection to U is étale; and for T″ → T′ étale over T, Res_{T/U}(T″) → Res_{T/U}(T′) is representable by algebraic spaces and étale.',
+    found:
+      'The algebraic-space and étale half of Corollary 3 goes through, with no hypothesis beyond the page’s (GrothendieckArchivesProofs 4c960b0; Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionEtale.lean). A morphism of the site that is finite, flat and locally of finite presentation is finite locally free as a morphism of algebraic spaces (Stacks tags 02KB, 03ZU); Res along it is an algebraic space (tag 05YF), étale over U when T′ is étale over T (tag 05XR), and sends étale morphisms over T to étale morphisms (tag 05YD), the étale half of (ii). Res is the restriction of scalars of tag 05YA, read on the big fppf site rather than on all U-schemes; no separatedness and no hypothesis on ν. Not formalised: that Res_{T/U}(T′) is finite for T′ finite étale when ν is locally constant, and then a scheme; the equivalences (i)–(iv) of page 53; the relative π₀ of pages 55–58.',
+    verdict: 'partly proved',
+    lean: 'lean/Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionEtale.lean',
+    theorems: ['isFiniteLocallyFree_schemeSpaceMap', 'isAlgebraicSpace_weilRestriction', 'isAlgebraicSpace_isEtale_weilRestriction', 'isEtale_weilRestrictionMap'],
+  },
 ];
