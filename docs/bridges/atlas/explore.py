@@ -120,7 +120,8 @@ def q_in_degree_le_1(x):
 
 READINGS = {
     ("monoid", "boolean"): ("M is a group", m_group, "Hemelaer-Rogers, Thm 2.4"),
-    ("monoid", "demorgan"): ("aM and bM meet for all a, b", m_ore, "Hemelaer-Rogers, Thm 2.31"),
+    ("monoid", "demorgan"): ("aM and bM meet for all a, b", m_ore,
+                             "Hemelaer-Rogers, Thm 2.31; Lean: isDeMorganTopos_singleObj_iff_rightIdeals_meet"),
     ("monoid", "points"): ("J-classes of M containing an idempotent", lambda x: x["jpoints"],
                            "Rogers, Cor. 4.2; Pirashvili, Thm 5.6.1"),
     ("monoid", "subtopoi"): ("two-sided ideals I = I.I, the empty one included",
@@ -132,9 +133,11 @@ READINGS = {
     ("poset", "subtopoi"): ("2^|P|", lambda x: 2 ** x["n"],
                             "candidate: sublocales of a finite Alexandrov space, one per subset"),
     ("quiver", "boolean"): ("R has no arrows", lambda x: not x["edges"],
-                            "a free category is a groupoid only if discrete"),
+                            "a free category is a groupoid only if discrete; "
+                            "Lean: isBooleanTopos_paths_iff_isEmpty"),
     ("quiver", "demorgan"): ("every vertex of R has at most one incoming arrow", q_in_degree_le_1,
-                             "article, output (1), read on PSh(Paths R) = representations of R^op"),
+                             "article, output (1), read on PSh(Paths R) = representations of R^op; "
+                             "Lean: isDeMorganTopos_paths_iff_card_le_one"),
     ("quiver", "points"): ("number of vertices", lambda x: x["vertices"],
                            "article, output (3): the essential points are the vertices"),
 }
