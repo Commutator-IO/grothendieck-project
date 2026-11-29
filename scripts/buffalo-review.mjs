@@ -19,6 +19,7 @@
  * browser (saved under those ids) stay attached; a new question gets a new id.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -115,13 +116,20 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
     const v = x && plain(x);
     return v && !v.startsWith('…') && v !== 'nothing heard' && v.split(' ').length <= 10 ? v : '';
   };
+  const seen = new Set();
+  const uniq = (id) => {
+    let u = id;
+    for (let n = 2; seen.has(u); n++) u = `${id}-${n}`;
+    seen.add(u);
+    return u;
+  };
   for (const [at, marks] of byPara) {
     const near = marks.map((m) => plain(body.slice(Math.max(0, m.index - 60), m.index + 30 + m[0].length)));
     const pid = `b${video}-${side}-t${at}`;
     const minor = pid in TRIAGE ? TRIAGE[pid] === 'minor' : !near.some((w) => MATH.test(w));
     const next = stamps.find(([i]) => i > marks[0].index);
     const p0 = stamps.filter(([i]) => i < marks[0].index).pop()?.[0] ?? 0;
-    marks.forEach((m, k) => {
+    marks.forEach((m) => {
       const left = words(body.slice(Math.max(0, m.index - 400), m.index));
       const exactT = MARK_TIMES[stem]?.[keyOf(left.slice(-12))];
       const frac = next ? (m.index - p0) / Math.max(1, next[0] - p0) : 0;
@@ -137,7 +145,9 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
         if (h && !heard.some((x) => x.text.toLowerCase() === h.toLowerCase())) heard.push({ who, text: h });
       const mmss = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
       checks.push({
-        id: `${pid}-${k}`,
+        // keyed by the words before the mark, so that an answer stays with its place when other
+        // marks of the paragraph are resolved and drop out
+        id: uniq(`${pid}-${createHash('sha1').update(keyOf(left.slice(-12))).digest('hex').slice(0, 6)}`),
         t: Math.floor(t),
         at: t,
         exact: exactT !== undefined,
