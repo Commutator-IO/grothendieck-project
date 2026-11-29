@@ -145,7 +145,7 @@ theorem isPrimeFilter_Ici (a : P) : IsPrimeFilter (trivialCoverage P) (Ici a) wh
 
 /-- For the trivial coverage the principal filters separate the lower sets. -/
 theorem separates_trivialCoverage : (trivialCoverage P).Separates := fun I a ha =>
-  ⟨Ici a, isPrimeFilter_Ici a, le_rfl, Set.disjoint_left.2 fun x hx hax => ha (I.2.1 hax hx)⟩
+  ⟨Ici a, isPrimeFilter_Ici a, le_rfl, Set.disjoint_left.2 fun _ hx hax => ha (I.2.1 hax hx)⟩
 
 /-- **Alexandrov duality, spatial half**: the lower sets of a partial order are the opens of its
 space of points. -/
