@@ -31,6 +31,10 @@ if (!existsSync(SRC)) {
 
 const old = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { docs: [] };
 const oldDocs = new Map(old.docs.map((d) => [d.id, d]));
+// Optional local map of the tape files: { <video id>: [{ src, start, end }] }, start and end in
+// seconds of the video. transcripts-buffalo/ is git-ignored, so the map stays on this machine.
+const TAPES_FILE = resolve(SRC, 'tapes.json');
+const TAPES = existsSync(TAPES_FILE) ? JSON.parse(readFileSync(TAPES_FILE, 'utf8')) : {};
 const hms = (s) => s.split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
 const plain = (s) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
 
@@ -139,6 +143,7 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
     video,
     pdf: '',
     item: `https://www.youtube.com/watch?v=${video}`,
+    ...(TAPES[video] ? { audio: TAPES[video] } : {}),
     checks,
   });
 }

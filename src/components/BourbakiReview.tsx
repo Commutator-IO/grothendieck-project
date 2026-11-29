@@ -32,6 +32,9 @@ interface Doc {
   title: string;
   /** A YouTube id, for the Buffalo recordings: the check is heard, not read on a facsimile. */
   video?: string;
+  /** For a Buffalo side, when a local mapping gives them: the tape files covering it, each with the
+   * second of the video where it starts and ends. A check inside one is played from that file. */
+  audio?: { src: string; start: number; end: number }[];
   /** For a Quillen notebook: the folder of its rendered transcriptions, and their language. */
   base?: string;
   lang?: string;
@@ -173,6 +176,8 @@ export function BourbakiReview() {
 
   const doc = rv.docs.find((d) => d.id === docId) ?? rv.docs[0];
   const check = doc.checks.find((c) => c.id === checkId) ?? doc.checks[0];
+  const tape = doc.audio?.find((a) => (check.t ?? 0) >= a.start && (check.t ?? 0) < a.end);
+  const tapeAt = tape ? Math.round((check.t ?? 0) - tape.start) : 0;
   const set = (id: string, patch: Partial<Ans>) => {
     const next = { ...s, [id]: { ...s[id], ...patch } };
     setS(next);
@@ -274,7 +279,29 @@ export function BourbakiReview() {
             value={s[check.id]?.note ?? ''}
             onChange={(e) => set(check.id, { note: e.target.value })}
           />
-          {doc.video ? (
+          {doc.video && tape ? (
+            <>
+              <p className="mt-1 text-[12px] text-ink-500">
+                Tape from {Math.floor(tapeAt / 60)}:{String(tapeAt % 60).padStart(2, '0')} ({decodeURIComponent(tape.src.split('/').pop() ?? '')}) ·{' '}
+                <a
+                  className="text-brand-700 underline"
+                  href={`https://www.youtube.com/watch?v=${doc.video}&t=${check.t ?? 0}s`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube from {Math.floor((check.t ?? 0) / 60)}:{String((check.t ?? 0) % 60).padStart(2, '0')}
+                </a>{' '}
+                · the transcript is in transcripts-buffalo/ (local).
+              </p>
+              <audio
+                key={`a-${doc.id}-${check.t}`}
+                controls
+                preload="metadata"
+                src={`${tape.src}#t=${Math.max(0, tapeAt - 5)}`}
+                className="mt-3 w-full max-w-3xl"
+              />
+            </>
+          ) : doc.video ? (
             <>
               <p className="mt-1 text-[12px] text-ink-500">
                 <a
