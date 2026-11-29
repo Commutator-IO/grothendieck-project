@@ -87,7 +87,7 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
   // mathematical word within a few words of the gap. Minor checks are hidden unless asked for.
   const stamps = [...body.matchAll(/\*\*\[(\d+:\d\d:\d\d)\]\*\*/g)].map((m) => [m.index, hms(m[1])]);
   const byPara = new Map();
-  for (const m of body.matchAll(/\[\?\]( *<!-- *whisper: *([\s\S]*?) *-->)?/g)) {
+  for (const m of body.matchAll(/\[\?\]( *<!-- *whisper: *([\s\S]*?) *-->)?( *<!-- *whisper-v3: *([\s\S]*?) *-->)?/g)) {
     const at = stamps.filter(([i]) => i < m.index).pop()?.[1] ?? 0;
     if (!byPara.has(at)) byPara.set(at, []);
     byPara.get(at).push(m);
@@ -95,8 +95,11 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
   for (const [at, marks] of byPara) {
     const parts = marks.map((m, k) => {
       const before = plain(body.slice(Math.max(0, m.index - 200), m.index)).slice(-160);
-      const heard = m[2] ? ` (Whisper heard « ${plain(m[2])} »)` : '';
-      return `(${k + 1}) … ${before} [?]${heard}`;
+      const heard = [m[2] && `turbo « ${plain(m[2])} »`, m[4] && `large-v3 « ${plain(m[4])} »`]
+        .filter(Boolean)
+        .join(', ');
+      const heardNote = heard ? ` (Whisper heard: ${heard})` : '';
+      return `(${k + 1}) … ${before} [?]${heardNote}`;
     });
     const near = marks.map((m) => plain(body.slice(Math.max(0, m.index - 60), m.index + 30 + (m[0].length))));
     const id = `b${video}-${side}-t${at}`;
