@@ -37,6 +37,14 @@ Mathlib revision, run `lake update mathlib` (it fetches the cache), then build t
 at a time, since a process that imports Mathlib takes about 2 GB. A deprecation in Mathlib fails
 the build; the compiler names the replacement.
 
+The general lemmas the proofs need beyond Mathlib come from
+[lean-pool](https://github.com/LeanPool/lean-pool)'s toolkits (`LeanPool.CategoryTheoryToolkit`,
+`LeanPool.CommutativeAlgebraToolkit`, `LeanPool.LinearAlgebraCombinatoricsAndAnalysis`), required
+in `lakefile.toml` at the revision `bridges/` uses; mathlib stays last there, so that its pin wins
+over lean-pool's. Two files stay in `Bourbaki/Upstream/` (`FrobeniusRangePow`,
+`ContDiffIsMeagreImage`): lean-pool's copies use names that the pinned Mathlib deprecates, and
+lean-pool builds with warnings as errors.
+
 Each file is a module, as Mathlib's are: it starts with `module`, imports with `public import`
 and opens `@[expose] public section`, so that its definitions stay visible to the files that
 import it. A file without `module` builds, but every import of Mathlib then gives a warning.

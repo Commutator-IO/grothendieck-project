@@ -36,16 +36,8 @@ public import Bourbaki.Redaction596
 public import Bourbaki.Redaction596Algebras
 public import Bourbaki.Redaction596Characters
 public import Bourbaki.Redaction596Modules
-public import Bourbaki.Upstream.AbelianCommSqExact
-public import Bourbaki.Upstream.AeNormSqLeOfInner
-public import Bourbaki.Upstream.BiprodShear
 public import Bourbaki.Upstream.ContDiffIsMeagreImage
-public import Bourbaki.Upstream.FlatAssociatedPrimes
-public import Bourbaki.Upstream.FractionRingQuotient
 public import Bourbaki.Upstream.FrobeniusRangePow
-public import Bourbaki.Upstream.InjectiveIffDivisible
-public import Bourbaki.Upstream.ResultantProdXSubC
-public import Bourbaki.Upstream.SemiCartesianSquare
 
 @[expose] public section
 

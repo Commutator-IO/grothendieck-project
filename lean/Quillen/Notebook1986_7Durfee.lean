@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Quillen.Upstream.QBinomial
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import Bourbaki.Upstream.FractionRingQuotient
+public import LeanPool.CommutativeAlgebraToolkit.FractionRingQuotient
 
 @[expose] public section
 
@@ -46,13 +46,13 @@ surjective, in place of the typescript's reduction to the cyclic case.
 * `orth`, `orth'`, `orthOrderIso`, `orth_sup`, `orth_inf`: Prop. 3, the orthogonality bijection
   as an order anti-isomorphism, exchanging sums and intersections.
 
-The general facts live in `Bourbaki/Upstream/FractionRingQuotient.lean`
-(`Algebra.quotient_range_linearMap_mk_eq_zero_iff`, `Ideal.injective_applyₗ_quotient_mk_one`,
+The general facts live in lean-pool's `LeanPool.CommutativeAlgebraToolkit.FractionRingQuotient`
+(`Ideal.injective_applyₗ_quotient_mk_one`,
 `Ideal.range_applyₗ_quotient_mk_one`, `IsFractionRing.ker_toSpanSingleton_inv`,
 `IsFractionRing.range_toSpanSingleton_inv`, `IsFractionRing.smul_surjective_quotient_range`,
 `IsFractionRing.baer_quotient_range`, `Module.IsTorsion.isArtinian`) and
-`Bourbaki/Upstream/InjectiveIffDivisible.lean` (`Module.Baer.surjective_comp_of_injective`,
-`Module.Baer.exact_comp`); the names below are kept for the articles that cite them.
+lean-pool's `LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible` (`Module.Baer.exact_comp`);
+the names below are kept for the articles that cite them.
 -/
 
 namespace Bourbaki.Redaction398
@@ -107,8 +107,9 @@ theorem orth_sup {E : Type*} [AddCommGroup E] [Module A E] (F F' : Submodule A E
 
 /-- A class `k mod A` vanishes in `K/A` exactly when `k` comes from `A`. -/
 theorem mk_eq_zero_iff (k : K) :
-    (Submodule.Quotient.mk k : KModA A K) = 0 ↔ ∃ a : A, algebraMap A K a = k :=
-  Algebra.quotient_range_linearMap_mk_eq_zero_iff k
+    (Submodule.Quotient.mk k : KModA A K) = 0 ↔ ∃ a : A, algebraMap A K a = k := by
+  rw [Submodule.Quotient.mk_eq_zero, LinearMap.mem_range]
+  simp [Algebra.linearMap_apply]
 
 variable (K) in
 /-- The map `a ↦ a/t mod A`, from `A` to `K/A`. -/
@@ -116,8 +117,8 @@ noncomputable def divBy (t : A) : A →ₗ[A] KModA A K :=
   LinearMap.toSpanSingleton A _ (Submodule.Quotient.mk (algebraMap A K t)⁻¹)
 
 theorem divBy_apply (t a : A) :
-    divBy K t a = Submodule.Quotient.mk (algebraMap A K a * (algebraMap A K t)⁻¹) :=
-  IsFractionRing.toSpanSingleton_inv_apply t a
+    divBy K t a = Submodule.Quotient.mk (algebraMap A K a * (algebraMap A K t)⁻¹) := by
+  rw [divBy, LinearMap.toSpanSingleton_apply, ← Submodule.Quotient.mk_smul, Algebra.smul_def]
 
 variable (K) in
 /-- Evaluation at the class of `1`, from `(A/tA)*` to `K/A`. -/
@@ -268,7 +269,7 @@ form `L → K/A` extends along `L → M`, since `K/A` is injective). -/
 theorem dual_surjective_of_injective {L M : Type*} [AddCommGroup L] [Module A L]
     [AddCommGroup M] [Module A M] (i : L →ₗ[A] M) (hi : Function.Injective i) :
     Function.Surjective (fun f : Dual A K M => f ∘ₗ i) :=
-  (baer (A := A) (K := K)).surjective_comp_of_injective i hi
+  fun g => (baer (A := A) (K := K)).extension_property i hi g
 
 /-- **Prop. 2.** The functor `*` is exact: if `E' → E → E''` is exact, so is
 `E''* → E* → E'*`. (Since `K/A` is injective, no finiteness is needed here.) -/

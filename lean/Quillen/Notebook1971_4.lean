@@ -1,6 +1,6 @@
 module
 
-public import Quillen.Upstream.GrothendieckGroup
+public import LeanPool.CommutativeAlgebraToolkit.MonoidGroupCompletion
 
 @[expose] public section
 
@@ -43,9 +43,10 @@ Literature: folklore of group completion. Flat functors and their categories of 
 SGA 4, Exp. I and IV; Mac Lane–Moerdijk, *Sheaves in Geometry and Logic*, VII.6. Mathlib has
 `RepresentablyFlat` and the Grothendieck group but not this example.
 
-The proofs are general and live in `Quillen.Upstream.GrothendieckGroup`
-(`Algebra.GrothendieckGroup.exists_of_mul_eq_of`, `…of_eq_of_iff`,
-`…representablyFlat_toFunctor_of`, with additive versions); Mathlib has the underlying
+The proofs are general and live in lean-pool's
+`LeanPool.CommutativeAlgebraToolkit.MonoidGroupCompletion`
+(`Algebra.GrothendieckGroup.exists_of_mul_eq_and_of_mul_eq`, `…representablyFlat_toFunctor_of`,
+with additive versions); Mathlib has the underlying
 localization facts (`Submonoid.LocalizationMap.surj`, `Submonoid.LocalizationMap.eq_iff_exists`)
 but not this API. The declarations below keep the names of this page.
 -/
@@ -61,8 +62,9 @@ variable {M : Type u} [CommMonoid M]
 /-- Every element of the Grothendieck group becomes an element of `M` after multiplication by an
 element of `M`. -/
 lemma exists_mul_eq_of (x : GrothendieckGroup M) : ∃ b a : M, GrothendieckGroup.of b * x =
-    GrothendieckGroup.of a :=
-  GrothendieckGroup.exists_of_mul_eq_of x
+    GrothendieckGroup.of a := by
+  obtain ⟨⟨a, b⟩, h⟩ := (Localization.monoidOf (⊤ : Submonoid M)).surj x
+  exact ⟨b, a, (mul_comm _ _).trans h⟩
 
 /-- **Product axiom** (1971-4, p. 25, ii): any two elements of the Grothendieck group are
 translates of a common element by elements of `M`. -/
@@ -75,7 +77,8 @@ theorem exists_common (g₁ g₂ : GrothendieckGroup M) :
 Grothendieck group are equalised by multiplication by an element of `M`. -/
 theorem exists_mul_eq_mul {m₁ m₂ : M} (h : GrothendieckGroup.of m₁ = GrothendieckGroup.of m₂) :
     ∃ c : M, c * m₁ = c * m₂ :=
-  GrothendieckGroup.of_eq_of_iff.1 h
+  have ⟨c, hc⟩ := (Localization.monoidOf (⊤ : Submonoid M)).eq_iff_exists.1 h
+  ⟨c, hc⟩
 
 /-- The canonical map `M → G(M)` as a functor between one-object categories. -/
 abbrev toGroupFunctor (M : Type u) [CommMonoid M] :

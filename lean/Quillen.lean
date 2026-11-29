@@ -119,14 +119,6 @@ public import Quillen.Notebook1990_5Trace
 public import Quillen.Notebook1991_4
 public import Quillen.Notebook1991_4Separable
 public import Quillen.Notebook1995_2
-public import Quillen.Upstream.GrothendieckGroup
-public import Quillen.Upstream.IsPerfectNormalClosure
-public import Quillen.Upstream.IsSimpleModuleTrace
-public import Quillen.Upstream.MatrixElementarySubgroup
-public import Quillen.Upstream.MatrixTraceSubPowOdd
-public import Quillen.Upstream.MulPowCommutator
-public import Quillen.Upstream.QBinomial
-public import Quillen.Upstream.RepResFunctor
 
 @[expose] public section
 

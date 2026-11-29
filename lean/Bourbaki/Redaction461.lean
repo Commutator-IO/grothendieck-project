@@ -1,6 +1,6 @@
 module
 
-public import Bourbaki.Upstream.SemiCartesianSquare
+public import LeanPool.CategoryTheoryToolkit.SemiCartesianSquare
 
 @[expose] public section
 
@@ -68,9 +68,9 @@ Corollaries 1 (p. 72), 2 and 3 (Corollaries 2 and 3 are the four and five lemmas
 `Abelian.mono_of_epi_of_mono_of_mono` and `Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono`);
 Proposition 17 (pp. 74–76, a nine-lemma-like statement) and Proposition 17 bis (pp. 76–77).
 
-The proofs are general and live in `Bourbaki/Upstream/SemiCartesianSquare.lean`, in the namespace
-`CategoryTheory.CommSq` (`CommSq.IsSemiCartesian`, `CommSq.exact_shortComplex_iff` for
-`exact_iff`, and the other names unchanged); `IsPushout.isSemiCartesian` and
+The proofs are general and live in lean-pool's `LeanPool.CategoryTheoryToolkit.SemiCartesianSquare`,
+in the namespace `CategoryTheory.CommSq` (`CommSq.IsSemiCartesian`, `CommSq.exact_shortComplex_iff`
+for `exact_iff`, and the other names unchanged); `IsPushout.isSemiCartesian` and
 `IsPullback.isSemiCartesian` are declared there. The names below are aliases kept for the articles
 that cite them.
 -/

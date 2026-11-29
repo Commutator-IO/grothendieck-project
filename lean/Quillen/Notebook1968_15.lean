@@ -1,7 +1,7 @@
 module
 
-public import Quillen.Upstream.IsPerfectNormalClosure
-public import Quillen.Upstream.MatrixElementarySubgroup
+public import LeanPool.CommutativeAlgebraToolkit.IsPerfectNormalClosure
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixElementarySubgroup
 
 @[expose] public section
 
@@ -31,10 +31,11 @@ perfect groups (`Group.IsPerfect`) but neither statement.
 The ring `A` is any ring with unit, commutative or not, as in 1968-16. Not proved here: the
 Whitehead lemma (`E(A) = [GL(A), GL(A)]`, hence `E(A)` normal in `GL(A)`, used on 1968-16, p. 2).
 
-The proofs are general and live in `Quillen.Upstream.IsPerfectNormalClosure`
-(`Subgroup.isPerfect_normalClosure`) and `Quillen.Upstream.MatrixElementarySubgroup`
-(`Matrix.transvectionUnit`, `Matrix.elementarySubgroup`, `Matrix.isPerfect_elementarySubgroup`);
-the declarations below keep the names of this page.
+The proofs are general and live in lean-pool's
+`LeanPool.CommutativeAlgebraToolkit.IsPerfectNormalClosure` (`Subgroup.isPerfect_normalClosure`) and
+lean-pool's `LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixElementarySubgroup`
+(`Matrix.transvectionUnit`, `Matrix.elementarySubgroup`, `Matrix.isPerfect_elementarySubgroup`); the
+declarations below keep the names of this page.
 -/
 
 namespace Quillen.Notebook1968_15

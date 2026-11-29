@@ -1,6 +1,6 @@
 module
 
-public import Bourbaki.Upstream.InjectiveIffDivisible
+public import LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible
 
 @[expose] public section
 
@@ -24,10 +24,11 @@ Divisibility is stated without a new definition: `r • ·` is surjective on `Q`
 * `injective_quotient`: a quotient of an injective module over a principal ideal domain is
   injective.
 
-The proofs are general and live in `Bourbaki/Upstream/InjectiveIffDivisible.lean`
-(`Module.Baer.of_smul_surjective`, `Module.injective_of_smul_surjective`,
-`Module.Injective.smul_surjective`, `Module.injective_iff_smul_surjective`,
-`Module.Injective.quotient`); the names below are kept for the articles that cite them.
+The proofs are general and live in lean-pool's
+`LeanPool.CommutativeAlgebraToolkit.InjectiveIffDivisible` (`Module.Baer.of_smul_surjective`,
+`Module.injective_of_smul_surjective`, `Module.Injective.smul_surjective`,
+`Module.injective_iff_smul_surjective`, `Module.Injective.quotient`); the names below are kept for
+the articles that cite them.
 -/
 
 namespace Bourbaki.Redaction397

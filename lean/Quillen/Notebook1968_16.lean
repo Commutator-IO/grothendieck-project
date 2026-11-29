@@ -28,10 +28,10 @@ The ring `A` is any ring with unit. With the notations of `Quillen.Notebook1968_
 Not proved: the normality of `E(A)` in `GL(A)` and `E(A) = [GL(A), GL(A)]` at the stable level,
 which need the direct limit over `n`.
 
-The proofs are general and live in `Quillen.Upstream.MatrixElementarySubgroup`
-(`Matrix.blockUpperUnit`, `Matrix.blockLowerUnit`,
-`Matrix.exists_mem_elementarySubgroup_fromBlocks_inv`, …); the declarations below keep the names
-of this page.
+The proofs are general and live in lean-pool's
+`LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixElementarySubgroup` (`Matrix.blockUpperUnit`,
+`Matrix.blockLowerUnit`, `Matrix.exists_mem_elementarySubgroup_fromBlocks_inv`, …); the declarations
+below keep the names of this page.
 -/
 
 namespace Quillen.Notebook1968_16

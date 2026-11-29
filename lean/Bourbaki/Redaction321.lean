@@ -1,6 +1,6 @@
 module
 
-public import Bourbaki.Upstream.AbelianCommSqExact
+public import LeanPool.CategoryTheoryToolkit.AbelianCommSqExact
 
 @[expose] public section
 
@@ -47,14 +47,14 @@ both.
 typescript and is Mathlib's `HasPullbacks`/`HasPushouts` instance for abelian categories; Prop. 3
 (also crossed out) is `IsPullback.hom_ext`; Prop. 6 (pasting) is Mathlib's `IsPullback.paste_horiz`.
 
-The general statements live in `Bourbaki/Upstream/AbelianCommSqExact.lean`, under Mathlib's
-names for the arrows of `IsPullback t l r b` (here `t = V`, `l = U`, `r = u`, `b = v`):
-`CommSq.isPullback_of_exact`, `CommSq.isPullback_iff_exact`, `CommSq.isPushout_of_exact`,
-`CommSq.isPushout_iff_exact`, `CommSq.shortComplex'IsoShortComplex`,
+The general statements live in lean-pool's `LeanPool.CategoryTheoryToolkit.AbelianCommSqExact`,
+under Mathlib's names for the arrows of `IsPullback t l r b` (here `t = V`, `l = U`, `r = u`,
+`b = v`): `CommSq.isPullback_of_exact`, `CommSq.isPullback_iff_exact`,
+`CommSq.isPushout_of_exact`, `CommSq.isPushout_iff_exact`, `CommSq.shortComplex'IsoShortComplex`,
 `IsPullback.isPushout_of_epi_bottom`, `IsPullback.isPushout_of_epi_right`,
-`IsPushout.isPullback_of_mono_left`, `IsPushout.isPullback_of_mono_top`,
-`IsPullback.epi_fst_of_epi`, `IsPullback.epi_snd_of_epi`, `IsPushout.mono_inl_of_mono`,
-`IsPushout.mono_inr_of_mono`. The names below are kept for the articles that cite them.
+`IsPushout.isPullback_of_mono_left`, `IsPushout.isPullback_of_mono_top`. Prop. 5 is Mathlib's
+`Abelian.epi_fst_of_isLimit`, `Abelian.mono_inl_of_isColimit` and their symmetric forms. The names
+below are kept for the articles that cite them.
 -/
 
 namespace Bourbaki.Redaction321
@@ -139,18 +139,18 @@ theorem not_isPullback_of_isPushout_of_mono_bottom {X : C} (hX : ¬ IsZero X) :
 /-- **Prop. 5, epimorphism half** (rédaction n° 321, p. 5). In a pullback square of an abelian
 category, if `v` is an epimorphism, so is `V`. -/
 theorem epi_fst_of_isPullback (h : IsPullback V U u v) [Epi v] : Epi V :=
-  h.epi_fst_of_epi
+  Abelian.epi_fst_of_isLimit u v h.isLimit
 
 /-- **Prop. 5, epimorphism half**, the symmetric case: if `u` is an epimorphism, so is `U`. -/
 theorem epi_snd_of_isPullback (h : IsPullback V U u v) [Epi u] : Epi U :=
-  h.epi_snd_of_epi
+  Abelian.epi_snd_of_isLimit u v h.isLimit
 
 /-- The dual of Prop. 5 for pushouts: if `U` is a monomorphism, so is `u`. -/
 theorem mono_inl_of_isPushout (h : IsPushout V U u v) [Mono U] : Mono u :=
-  h.mono_inl_of_mono
+  Abelian.mono_inl_of_isColimit V U h.isColimit
 
 /-- The dual of Prop. 5 for pushouts, the symmetric case: if `V` is a monomorphism, so is `v`. -/
 theorem mono_inr_of_isPushout (h : IsPushout V U u v) [Mono V] : Mono v :=
-  h.mono_inr_of_mono
+  Abelian.mono_inr_of_isColimit V U h.isColimit
 
 end Bourbaki.Redaction321

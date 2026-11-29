@@ -1,6 +1,6 @@
 module
 
-public import Quillen.Upstream.MatrixTraceSubPowOdd
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixTraceSubPowOdd
 
 @[expose] public section
 
@@ -27,7 +27,8 @@ with `P` and `Q`.
 * `trace_sub_pow_odd`: `tr ((P - Q) ^ (2k + 1)) = tr P - tr Q`, over any commutative ring;
   no hypothesis on 2.
 
-The proofs are general and live in `Quillen.Upstream.MatrixTraceSubPowOdd`
+The proofs are general and live in lean-pool's
+`LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixTraceSubPowOdd`
 (`Matrix.trace_sub_pow_odd_of_isIdempotentElem`, …); the declarations below keep the names of this
 page.
 -/
