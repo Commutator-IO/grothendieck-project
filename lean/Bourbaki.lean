@@ -36,8 +36,6 @@ public import Bourbaki.Redaction596
 public import Bourbaki.Redaction596Algebras
 public import Bourbaki.Redaction596Characters
 public import Bourbaki.Redaction596Modules
-public import Bourbaki.Upstream.ContDiffIsMeagreImage
-public import Bourbaki.Upstream.FrobeniusRangePow
 
 @[expose] public section
 
