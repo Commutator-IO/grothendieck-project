@@ -36,10 +36,11 @@ open Finset
 
 theorem padicValNat_prod {f : ℕ → ℕ} (hf : ∀ i, f i ≠ 0) (n : ℕ) :
     padicValNat 2 (∏ i ∈ range n, f i) = ∑ i ∈ range n, padicValNat 2 (f i) := by
+  simp only [Nat.padicValNat_def]
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [prod_range_succ, sum_range_succ, padicValNat.mul (prod_ne_zero_iff.mpr fun i _ => hf i)
+    rw [prod_range_succ, sum_range_succ, Nat.multiplicity_mul (prod_ne_zero_iff.mpr fun i _ => hf i)
       (hf n), ih]
 
 variable {q : ℕ}
@@ -58,16 +59,18 @@ theorem padicValNat_pow_sub_one (hq : q % 4 = 1) (hq1 : 1 < q) {k : ℕ} (hk : k
   have c5 := Int.natCast_emultiplicity 2 (q - 1)
   simp only [Nat.cast_ofNat] at c3 c4 c5
   rw [← c1, ← c2, c3, c4, c5] at h
-  rw [← Nat.cast_inj (R := ℕ∞), Nat.cast_add, padicValNat_eq_emultiplicity (by omega),
-    padicValNat_eq_emultiplicity (by omega), padicValNat_eq_emultiplicity hk]
+  simp only [Nat.padicValNat_def]
+  rw [← Nat.cast_inj (R := ℕ∞), Nat.cast_add, multiplicity_eq_emultiplicity (by omega),
+    multiplicity_eq_emultiplicity (by omega), multiplicity_eq_emultiplicity hk]
   exact_mod_cast h
 
 /-- Each factor: `v_2(q^{2j} − 1) = v_2(2 j (q − 1))` for `j ≥ 1`. -/
 theorem padicValNat_factor (hq : q % 4 = 1) (hq1 : 1 < q) {j : ℕ} (hj : j ≠ 0) :
     padicValNat 2 (q ^ (2 * j) - 1) = padicValNat 2 (2 * j * (q - 1)) := by
-  rw [padicValNat_pow_sub_one hq hq1 (by omega),
-    padicValNat.mul (a := 2 * j) (b := q - 1) (by omega) (by omega),
-    padicValNat.mul (a := 2) (b := j) (by omega) hj, padicValNat.self (by norm_num)]
+  rw [padicValNat_pow_sub_one hq hq1 (by omega)]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (a := 2 * j) (b := q - 1) (by omega) (by omega),
+    Nat.multiplicity_mul (a := 2) (b := j) (by omega) hj, Nat.multiplicity_self (by norm_num)]
   ring
 
 /-- **Quillen, notebook 1970-5, p. 67, odd dimension.** For `q ≡ 1 mod 4`,
@@ -77,16 +80,20 @@ theorem padicValNat_odd_index (hq : q % 4 = 1) (hq1 : 1 < q) (m : ℕ) :
       padicValNat 2 (2 ^ m * m.factorial * (q - 1) ^ m) := by
   have hne : ∀ j, q ^ (2 * (j + 1)) - 1 ≠ 0 := fun j =>
     Nat.sub_ne_zero_of_lt (Nat.one_lt_pow (by omega) hq1)
-  rw [padicValNat_prod hne, padicValNat.mul (by positivity) (pow_ne_zero _ (by omega)),
-    padicValNat.mul (by positivity) (Nat.factorial_ne_zero m), padicValNat.prime_pow,
-    padicValNat.pow]
+  rw [padicValNat_prod hne]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (by positivity) (pow_ne_zero _ (by omega)),
+    Nat.multiplicity_mul (by positivity) (Nat.factorial_ne_zero m), Nat.multiplicity_prime_pow,
+    Nat.multiplicity_pow]
   induction m with
   | zero => simp
   | succ m ih =>
-    rw [sum_range_succ, ih, padicValNat_factor hq hq1 (by omega),
-      padicValNat.mul (by omega) (by omega), padicValNat.mul (by omega) (by omega),
-      Nat.factorial_succ, padicValNat.mul (by omega) (Nat.factorial_ne_zero m),
-      padicValNat.self (by norm_num)]
+    rw [sum_range_succ, ih, ← Nat.padicValNat_def (n := q ^ (2 * (m + 1)) - 1),
+      padicValNat_factor hq hq1 (by omega)]
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by omega) (by omega), Nat.multiplicity_mul (by omega) (by omega),
+      Nat.factorial_succ, Nat.multiplicity_mul (by omega) (Nat.factorial_ne_zero m),
+      Nat.multiplicity_self (by norm_num)]
     ring
 
 /-- **Quillen, notebook 1970-5, p. 67, even dimension.** For `q ≡ 1 mod 4` and `m ≥ 1`,
@@ -97,13 +104,17 @@ theorem padicValNat_even_index (hq : q % 4 = 1) (hq1 : 1 < q) {m : ℕ} (hm : m 
       padicValNat 2 (m * (q - 1) * (2 ^ (m - 1) * (m - 1).factorial * (q - 1) ^ (m - 1))) := by
   have hne : ∀ j, q ^ (2 * (j + 1)) - 1 ≠ 0 := fun j =>
     Nat.sub_ne_zero_of_lt (Nat.one_lt_pow (by omega) hq1)
-  rw [padicValNat.mul (Nat.sub_ne_zero_of_lt (Nat.one_lt_pow hm hq1))
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (Nat.sub_ne_zero_of_lt (Nat.one_lt_pow hm hq1))
       (prod_ne_zero_iff.mpr fun j _ => hne j),
-    padicValNat.mul (mul_ne_zero hm (by omega))
+    Nat.multiplicity_mul (mul_ne_zero hm (by omega))
       (mul_ne_zero (mul_ne_zero (by positivity) (Nat.factorial_ne_zero _))
         (pow_ne_zero _ (by omega))),
-    padicValNat_odd_index hq hq1, padicValNat_pow_sub_one hq hq1 hm,
-    padicValNat.mul (a := m) (b := q - 1) hm (by omega)]
+    ← Nat.padicValNat_def (n := ∏ x ∈ range (m - 1), (q ^ (2 * (x + 1)) - 1)),
+    padicValNat_odd_index hq hq1, ← Nat.padicValNat_def (n := q ^ m - 1),
+    padicValNat_pow_sub_one hq hq1 hm]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (a := m) (b := q - 1) hm (by omega)]
   ring
 
 /-- Without `4 ∣ q − 1` the statement fails: for `q = 3` and `m = 1`, `v_2(3² − 1) = 3` while
@@ -111,8 +122,8 @@ theorem padicValNat_even_index (hq : q % 4 = 1) (hq1 : 1 < q) {m : ℕ} (hm : m 
 theorem not_padicValNat_odd_index_three :
     padicValNat 2 (∏ j ∈ range 1, (3 ^ (2 * (j + 1)) - 1)) ≠
       padicValNat 2 (2 ^ 1 * (1 : ℕ).factorial * (3 - 1) ^ 1) := by
-  have h8 : padicValNat 2 8 = 3 := padicValNat.prime_pow 3
-  have h4 : padicValNat 2 4 = 2 := padicValNat.prime_pow 2
+  have h8 : padicValNat 2 8 = 3 := Nat.padicValNat_def.trans (Nat.multiplicity_prime_pow 3)
+  have h4 : padicValNat 2 4 = 2 := Nat.padicValNat_def.trans (Nat.multiplicity_prime_pow 2)
   simp [h8, h4]
 
 end Quillen.Notebook1970_5

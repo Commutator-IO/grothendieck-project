@@ -37,7 +37,7 @@ convolution. -/
 lemma toeplitz_mul_apply (f g : ℕ → R) (n : ℕ) (i j : Fin n) :
     (toeplitz f n * toeplitz g n) i j =
       if (j : ℕ) ≤ i then ∑ q ∈ Finset.range ((i : ℕ) - j + 1), f (i - j - q) * g q else 0 := by
-  simp only [toeplitz, mul_apply, of_apply]
+  simp only [toeplitz, Matrix.mul_apply, of_apply]
   have h1 : ∀ k : Fin n, (if (k : ℕ) ≤ i then f (i - k) else 0) * (if (j : ℕ) ≤ k then g (k - j) else 0)
       = (fun k : ℕ => if k ∈ Finset.Icc (j : ℕ) i then f (i - k) * g (k - j) else 0) k := by
     intro k
@@ -62,7 +62,7 @@ lemma toeplitz_mul_apply (f g : ℕ → R) (n : ℕ) (i j : Fin n) :
 theorem toeplitz_mul_toeplitz {C B : R⟦X⟧} (h : B * C = 1) (n : ℕ) :
     toeplitz (fun k => coeff k C) n * toeplitz (fun k => coeff k B) n = 1 := by
   ext i j
-  rw [toeplitz_mul_apply, one_apply]
+  rw [toeplitz_mul_apply, Matrix.one_apply]
   have hc : ∀ m : ℕ, ∑ q ∈ Finset.range (m + 1), coeff (m - q) C * coeff q B =
       if m = 0 then 1 else 0 := by
     intro m

@@ -234,7 +234,7 @@ noncomputable def alpha (R : Type*) [CommRing R] : MvPolynomial V R →ₗ[R] R 
   toFun P := ∑ i, (certW i : R) * P.coeff (mono (toExp (certσ i)))
   map_add' P Q := by simp [mul_add, Finset.sum_add_distrib]
   map_smul' c P := by
-    simp only [coeff_smul, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _ => by ring
 
 /-- `α` as the weighted sum of eight coefficients. -/

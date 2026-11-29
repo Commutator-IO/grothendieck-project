@@ -37,8 +37,9 @@ open Finset
 /-- A natural number divisible by `ℓ` and not by `ℓ²` has `ℓ`-adic valuation `1`. -/
 theorem padicValNat_eq_one {ℓ n : ℕ} [Fact ℓ.Prime] (hn : n ≠ 0) (h1 : ℓ ∣ n)
     (h2 : ¬ ℓ ^ 2 ∣ n) : padicValNat ℓ n = 1 := by
-  have a := (padicValNat_dvd_iff_le (n := 1) hn).mp (by simpa using h1)
-  have b : ¬ 2 ≤ padicValNat ℓ n := fun h => h2 ((padicValNat_dvd_iff_le hn).mpr h)
+  rw [Nat.padicValNat_def]
+  have a := (multiplicity_dvd_iff_le (n := 1) hn).mp (by simpa using h1)
+  have b : ¬ 2 ≤ multiplicity ℓ n := fun h => h2 ((multiplicity_dvd_iff_le hn).mpr h)
   omega
 
 /-- **Quillen, notebook 1972-6, p. 40, `ℓ = 2`, `t` odd.** `v_2(3^t − 1) = 1`. -/
@@ -59,9 +60,10 @@ theorem padicValNat_three_pow_sub_one_odd {t : ℕ} (ht : Odd t) :
 for `t ≠ 0`. -/
 theorem padicValNat_three_pow_sub_one_even {t : ℕ} (ht : Even t) (h0 : t ≠ 0) :
     padicValNat 2 (3 ^ t - 1) = padicValNat 2 t + 2 := by
-  have h := padicValNat.pow_two_sub_one (x := 3) (n := t) (by norm_num) (by decide) h0 ht
-  have h4 : padicValNat 2 (3 + 1) = 2 := padicValNat.prime_pow 2
-  have h2 : padicValNat 2 (3 - 1) = 1 := by simp
+  simp only [Nat.padicValNat_def]
+  have h := Nat.multiplicity_pow_two_sub_one (x := 3) (n := t) (by norm_num) (by decide) h0 ht
+  have h4 : multiplicity 2 (3 + 1) = 2 := Nat.multiplicity_prime_pow 2
+  have h2 : multiplicity 2 (3 - 1) = 1 := Nat.Prime.multiplicity_self (p := 2)
   omega
 
 variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime]
@@ -76,7 +78,8 @@ has order `ℓ − 1`, then `v_ℓ(p^t − 1) = 0` unless `ℓ − 1 ∣ t`. -/
 theorem padicValNat_pow_sub_one_of_not_dvd {p t : ℕ} (hp : 1 ≤ p)
     (hord : orderOf (p : ZMod ℓ) = ℓ - 1) (ht : ¬ (ℓ - 1) ∣ t) :
     padicValNat ℓ (p ^ t - 1) = 0 := by
-  exact padicValNat.eq_zero_of_not_dvd fun h =>
+  rw [Nat.padicValNat_def]
+  exact multiplicity_eq_zero_of_not_dvd fun h =>
     ht (hord ▸ orderOf_dvd_of_pow_eq_one ((dvd_pow_sub_one_iff hp).mp h))
 
 /-- **Quillen, notebook 1972-6, p. 40, `ℓ` odd, `ℓ − 1 ∣ t`.** If `ℓ` is odd, the class of `p`
@@ -94,11 +97,13 @@ theorem padicValNat_pow_sub_one_of_dvd (hodd : Odd ℓ) {p t : ℕ} (hp : 2 ≤ 
     rw [dvd_pow_sub_one_iff (by omega), ← hord]; exact pow_orderOf_eq_one _
   have hndvd : ¬ ℓ ∣ p ^ (ℓ - 1) := fun h =>
     hℓ.out.not_dvd_one (Nat.sub_sub_self hx.le ▸ Nat.dvd_sub h hdvd)
-  have h1 : padicValNat ℓ (p ^ (ℓ - 1) - 1) = 1 := padicValNat_eq_one (by omega) hdvd hsq
-  have key := padicValNat.pow_sub_pow (p := ℓ) hodd hx (by simpa using hdvd) hndvd hs
+  have h1 : multiplicity ℓ (p ^ (ℓ - 1) - 1) = 1 := by
+    rw [← Nat.padicValNat_def]; exact padicValNat_eq_one (by omega) hdvd hsq
+  have key := Nat.multiplicity_pow_sub_pow (p := ℓ) hodd hx (by simpa using hdvd) hndvd hs
   rw [one_pow, h1] at key
-  rw [pow_mul, key, padicValNat.mul (by omega) hs]
-  have : padicValNat ℓ (ℓ - 1) = 0 := padicValNat.eq_zero_of_not_dvd fun h =>
+  simp only [Nat.padicValNat_def]
+  rw [pow_mul, key, Nat.multiplicity_mul (by omega) hs]
+  have : multiplicity ℓ (ℓ - 1) = 0 := multiplicity_eq_zero_of_not_dvd fun h =>
     absurd (Nat.le_of_dvd (by omega) h) (by omega)
   omega
 

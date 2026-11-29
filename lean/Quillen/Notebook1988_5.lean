@@ -29,13 +29,13 @@ noncomputable abbrev D (M : Matrix ι ι R[X]) : Matrix ι ι R[X] := M.map fun 
 omit [DecidableEq ι] in
 lemma D_mul (M N : Matrix ι ι R[X]) : D (M * N) = D M * N + M * D N := by
   ext i j
-  simp [mul_apply, derivative_mul, sum_add_distrib, add_comm]
+  simp [Matrix.mul_apply, derivative_mul, sum_add_distrib, add_comm]
 
 /-- The Leibniz rule for powers: `(Mⁿ)' = Σ_{i<n} Mⁱ M' M^{n−1−i}`. -/
 theorem map_derivative_pow (M : Matrix ι ι R[X]) (n : ℕ) :
     D (M ^ n) = ∑ i ∈ range n, M ^ i * D M * M ^ (n - 1 - i) := by
   induction n with
-  | zero => ext i j; by_cases h : i = j <;> simp [one_apply, h]
+  | zero => ext i j; by_cases h : i = j <;> simp [h]
   | succ n ih =>
     rw [pow_succ, D_mul, ih, sum_range_succ (fun i => M ^ i * D M * M ^ (n + 1 - 1 - i)), sum_mul,
       show n + 1 - 1 - n = 0 by omega, pow_zero, Matrix.mul_one]

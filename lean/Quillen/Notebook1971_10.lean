@@ -90,7 +90,7 @@ variable {K : Type*} [Field K]
 
 theorem natDegree_pow_sub (q : ℕ) (hq : 2 ≤ q) (y : K) :
     (X ^ q - X - C y : K[X]).natDegree = q := by
-  rw [natDegree_sub_C, FiniteField.X_pow_card_sub_X_natDegree_eq K (by omega)]
+  rw [natDegree_sub_C, Polynomial.natDegree_X_pow_sub_X (by omega)]
 
 /-- **Quillen, notebook 1971-10, p. 8.** Over an algebraically closed field, every `y` is of
 the form `x ^ q - x`, for `q ≥ 2`. -/

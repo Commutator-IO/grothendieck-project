@@ -103,7 +103,7 @@ theorem not_re_trace_le_of_sq_eq_one :
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   · rw [trace_fin_two, trace_fin_two]
-    simp only [mul_apply, Fin.sum_univ_two, conjTranspose_apply]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, conjTranspose_apply]
     simp
     norm_num
 

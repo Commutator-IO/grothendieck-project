@@ -41,20 +41,20 @@ theorem coeff_M_mul (N : Matrix ι ι R[X]) (k : ℕ) :
     (M A B * N).map (fun p => p.coeff (k + 1)) =
       A * N.map (fun p => p.coeff k) + B * N.map (fun p => p.coeff (k + 1)) := by
   ext i j
-  simp [M, Matrix.add_mul, mul_apply, Polynomial.coeff_C_mul,
+  simp [M, Matrix.add_mul, Matrix.mul_apply, Polynomial.coeff_C_mul,
     Polynomial.coeff_X_mul]
 
 theorem coeff_zero_M_mul (N : Matrix ι ι R[X]) :
     (M A B * N).map (fun p => p.coeff 0) = B * N.map (fun p => p.coeff 0) := by
   ext i j
-  simp [M, Matrix.add_mul, mul_apply, Polynomial.finsetSum_coeff]
+  simp [M, Matrix.add_mul, Matrix.mul_apply]
 
 theorem coeff_pow_eq_zero (n k : ℕ) (hk : n < k) :
     ((M A B) ^ n).map (fun p => p.coeff k) = 0 := by
   induction n generalizing k with
   | zero =>
     ext i j
-    by_cases h : i = j <;> simp [one_apply, h, Polynomial.coeff_one, show k ≠ 0 by omega]
+    by_cases h : i = j <;> simp [h, Polynomial.coeff_one, show k ≠ 0 by omega]
   | succ n ih =>
     obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
     rw [pow_succ', coeff_M_mul, ih k (by omega), ih (k + 1) (by omega)]
@@ -62,7 +62,7 @@ theorem coeff_pow_eq_zero (n k : ℕ) (hk : n < k) :
 
 theorem P_zero_zero : P A B 0 0 = 1 := by
   ext i j
-  by_cases h : i = j <;> simp [P, one_apply, h]
+  by_cases h : i = j <;> simp [P, Matrix.one_apply, h]
 
 theorem P_zero_succ (l : ℕ) : P A B 0 (l + 1) = B * P A B 0 l := by
   simp only [P, Nat.zero_add, pow_succ', coeff_zero_M_mul]
@@ -91,7 +91,7 @@ theorem trace_word_count (k l : ℕ) :
     rw [htr]
     congr 1
     ext i j
-    simp [P, M, mul_apply, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul]
+    simp [P, M, Matrix.mul_apply, Polynomial.coeff_C_mul]
   push_cast at h
   rw [show ((k : R[X]) + l + 1) = Polynomial.C ((k : R) + l + 1) by simp,
     Polynomial.coeff_C_mul, hr2, hl] at h

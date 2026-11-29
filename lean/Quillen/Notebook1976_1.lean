@@ -26,7 +26,7 @@ theorem det_one_add (ν : Matrix (Fin 2) (Fin 2) K) :
 theorem sq_eq (ν : Matrix (Fin 2) (Fin 2) K) :
     ν ^ 2 = ν.trace • ν - ν.det • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sq, mul_apply, trace_fin_two, det_fin_two, Fin.sum_univ_two] <;> ring
+    simp [sq, Matrix.mul_apply, trace_fin_two, det_fin_two, Fin.sum_univ_two] <;> ring
 
 theorem det_eq_zero_of_pow_eq_zero {ν : Matrix (Fin 2) (Fin 2) K} {k : ℕ} (h : ν ^ k = 0) :
     ν.det = 0 := by
@@ -56,8 +56,8 @@ theorem isUnit_det_iff (ν : Matrix (Fin 2) (Fin 2) K) :
   constructor
   · intro h
     obtain ⟨r, -, hr⟩ := Polynomial.isUnit_iff.1 h
-    have h1 := congrArg (coeff · 1) hr
-    have h2 := congrArg (coeff · 2) hr
+    have h1 := congrArg (fun p : K[X] => p.coeff 1) hr
+    have h2 := congrArg (fun p : K[X] => p.coeff 2) hr
     simp [coeff_C, coeff_one] at h1 h2
     exact ⟨h1.symm, h2.symm⟩
   · rintro ⟨ht, hd⟩; simp [ht, hd]

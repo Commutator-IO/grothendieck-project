@@ -174,7 +174,7 @@ theorem continuous_incr (hf : ContinuousOn f U) (i : ℕ) : Continuous (incr U f
   · have hc : Continuous fun t => f (clamp M i t) :=
       hf.comp_continuous (continuous_clamp M i) fun t => (hg t).1
     have hc' : Continuous fun t => ((f (clamp M i t) / f (grid M i) : Circle) : ℂ) :=
-      continuous_subtype_val.comp (hc.div_const _)
+      continuous_subtypeVal.comp (hc.div_const _)
     refine continuous_iff_continuousAt.2 fun t => ?_
     refine (Complex.continuousAt_arg ?_).comp hc'.continuousAt
     have := Complex.mem_slitPlane_of_norm_lt_one (hg t).2
@@ -251,7 +251,7 @@ theorem exp_sum_incr (hM : 0 < M) {k : ℕ} (hk : Good U f M k) {t : ℝ}
 noncomputable def globalMap (hf : ContinuousOn f U) : C(I, Circle) where
   toFun y := f (grid M 0) * Circle.exp (∑ i ∈ range M, incr U f M i y)
   continuous_toFun := continuous_const.mul (Circle.exp.continuous.comp
-    (continuous_finsetSum _ fun i _ => (continuous_incr U f M hf i).comp continuous_subtype_val))
+    (continuous_finsetSum _ fun i _ => (continuous_incr U f M hf i).comp continuous_subtypeVal))
 
 /-- For `k < M`, the clamping to the `k`-th interval stays in `[0, 1]`. -/
 theorem coe_clamp {k : ℕ} (hk : k < M) (t : ℝ) : (clamp M k t : ℝ) = clampR M k t := by

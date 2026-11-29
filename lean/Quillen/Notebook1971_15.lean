@@ -89,7 +89,7 @@ theorem cone (F : Finset (Set ℕ)) (hF : ∀ x ∈ F, x ∈ X) :
       rcases key y hy with hs | hd'
       · exact hc'.mono fun n hn => ⟨.inl (hs (.inr hn)),
           fun h => h.elim (hd.ne_of_mem (.inr hn) · rfl) (hcc.ne_of_mem · hn rfl)⟩
-      · exact hinf.mono fun n hn => ⟨.inl hn.1,
+      · exact hinf.mono fun n (hn : n ∈ y \ x) => ⟨.inl hn.1,
           fun h => h.elim hn.2 fun h' => hd'.ne_of_mem (Or.inl h') hn.1 rfl⟩
 
 end Quillen.Notebook1971_15

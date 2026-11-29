@@ -39,7 +39,7 @@ theorem derivative_det (M : Matrix n n R[X]) :
     rw [← cramer_apply, cramer_eq_adjugate_mulVec]; rfl
   have hR : trace (M.adjugate * M.map derivative)
       = ∑ i, (M.updateCol i (fun r => derivative (M r i))).det := by
-    simp only [trace, diag_apply, mul_apply, map_apply, key]
+    simp only [trace, diag_apply, Matrix.mul_apply, map_apply, key]
   rw [hR]
   simp only [det_apply', map_sum]
   rw [Finset.sum_comm]
@@ -72,12 +72,12 @@ omit [DecidableEq n] in
 lemma map_coeff_C_mul (A : Matrix n n R[X]) (k : ℕ) :
     (K.map C * A).map (fun p => p.coeff k) = K * A.map (fun p => p.coeff k) := by
   ext i l
-  simp [mul_apply, coeff_C_mul]
+  simp [Matrix.mul_apply, coeff_C_mul]
 
 omit [Fintype n] in
 lemma map_constantCoeff : (1 - (X : R[X]) • K.map C).map constantCoeff = 1 := by
   ext i j
-  by_cases h : i = j <;> simp [h, one_apply]
+  by_cases h : i = j <;> simp [h, Matrix.one_apply]
 
 theorem Delta_zero : Delta K 0 = 1 := by
   rw [Delta, D, ← constantCoeff_apply, RingHom.map_det, RingHom.mapMatrix_apply,
@@ -103,11 +103,11 @@ theorem Cmat_succ (k : ℕ) : Cmat K (k + 1) = K * Cmat K k + Delta K (k + 1) �
   have hs : ((1 - (X : R[X]) • K.map C).det • (1 : Matrix n n R[X])).map (fun p => p.coeff (k + 1))
       = Delta K (k + 1) • 1 := by
     ext i j
-    by_cases hij : i = j <;> simp [hij, one_apply, Delta, D]
+    by_cases hij : i = j <;> simp [hij, Delta, D]
   have e2 : Cmat K (k + 1) - K * Cmat K k = Delta K (k + 1) • 1 := by
     rw [← hX, ← hs, ← h']
     ext i j
-    simp [Cmat, coeff_sub]
+    simp [Cmat]
   exact sub_eq_iff_eq_add'.mp e2
 
 /-- The second recursion: `(k + 1) Δ_{k+1} = − tr (K C_k)`. -/
@@ -116,14 +116,14 @@ theorem succ_mul_Delta_succ (k : ℕ) :
   have hJ := derivative_det (1 - (X : R[X]) • K.map C)
   have hd : (1 - (X : R[X]) • K.map C).map derivative = -K.map C := by
     ext i j
-    by_cases h : i = j <;> simp [h, one_apply]
+    by_cases h : i = j <;> simp [h]
   rw [hd, mul_neg, trace_neg, trace_mul_comm] at hJ
   have h := congrArg (fun p : R[X] => p.coeff k) hJ
   simp only [coeff_derivative, coeff_neg] at h
   have ht : (trace (K.map C * adjugate (1 - (X : R[X]) • K.map C))).coeff k
       = trace (K * Cmat K k) := by
     rw [Cmat, ← map_coeff_C_mul]
-    simp [trace, finsetSum_coeff]
+    simp [trace]
   rw [mul_comm, ← ht, ← h]
   rfl
 

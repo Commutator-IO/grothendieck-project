@@ -131,7 +131,8 @@ theorem PseudoMetricSpace.eq_of_localizable_of_lt [t : TopologicalSpace X]
     (ht₂ : m₂.toUniformSpace.toTopologicalSpace = t) (h₁ : @Localizable X m₁)
     (h₂ : @Localizable X m₂) {r : ℝ} (hr : 0 < r)
     (h : ∀ a b, m₁.dist a b < r → m₁.dist a b = m₂.dist a b) : m₁ = m₂ := by
-  refine PseudoMetricSpace.eq_of_localizable m₁ m₂ ht₁ ht₂ h₁ h₂ ?_ fun p hp => h _ _ hp
+  refine PseudoMetricSpace.eq_of_localizable (W := {p : X × X | m₁.dist p.1 p.2 < r}) m₁ m₂ ht₁
+    ht₂ h₁ h₂ ?_ fun p hp => h _ _ hp
   subst ht₁
   exact @setOf_dist_lt_mem_nhdsSet X m₁ r hr
 

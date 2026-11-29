@@ -34,7 +34,7 @@ theorem ker_eq_range_of_homotopy {δ K u : Module.End R M} (hδ : δ * δ = 0)
   have h := congr(($(Units.inv_mul v) : Module.End R M) x)
   rw [← hK] at h
   simp [LinearMap.mem_ker.1 hx] at h
-  rwa [Module.End.mul_apply, ← Module.End.mul_apply δ, ← hc.units_inv_left.eq]
+  rwa [mul_apply_eq_comp, ← mul_apply_eq_comp δ, ← hc.units_inv_left.eq]
 
 /-- **Quillen, notebook 1984-16, pp. 19–20.** If `D² = 0` and `D T + T D = N + a` with `N`
 nilpotent and commuting with `D`, and `a` a unit of `R`, then `ker D = range D`. -/

@@ -31,7 +31,7 @@ theorem faithful_iff (T : Matrix n n K) :
     let a : Matrix n n K := Matrix.of fun _ j => v j
     have haT : a * T = 0 := by
       ext i j
-      simpa [a, mul_apply, vecMul, dotProduct] using congrFun hvT j
+      simpa [a, Matrix.mul_apply, vecMul, dotProduct] using congrFun hvT j
     obtain ⟨α, hα⟩ := h a fun h0 => hj (by simpa [a] using congrFun (congrFun h0 j) j)
     exact hα (by rw [trace_mul_comm, ← Matrix.mul_assoc, haT, Matrix.zero_mul, trace_zero])
   · obtain ⟨i, j, hij⟩ : ∃ i j, a i j ≠ 0 := by

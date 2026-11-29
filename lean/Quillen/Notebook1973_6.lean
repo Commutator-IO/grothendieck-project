@@ -287,7 +287,7 @@ theorem exists_injOn_range_pow {R M : Type*} [Ring R] [AddCommGroup M] [Module R
   obtain ⟨n, hn⟩ := Filter.eventually_atTop.mp f.eventually_disjoint_ker_pow_range_pow
   refine ⟨n + 1, fun x hx y hy hxy => sub_eq_zero.mp
     ((hn (n + 1) (by omega)).le_bot ⟨?_, Submodule.sub_mem _ hx hy⟩)⟩
-  rw [SetLike.mem_coe, LinearMap.mem_ker, pow_succ, Module.End.mul_apply, map_sub, hxy, sub_self,
+  rw [SetLike.mem_coe, LinearMap.mem_ker, pow_succ, mul_apply_eq_comp, map_sub, hxy, sub_self,
     map_zero]
 
 end Examples

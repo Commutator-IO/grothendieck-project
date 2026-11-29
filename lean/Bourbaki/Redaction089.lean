@@ -172,7 +172,7 @@ theorem coeff_star (x : Nil3) : coeff (star x) = star (coeff x) := rfl
 theorem coeff_eps_mul_eps : coeff (eps * eps) = 1 := by
   simp [eps]
 
-variable [MeasurableSpace (characterSpace ℂ Nil3)]
+variable {_ : MeasurableSpace (characterSpace ℂ Nil3)}
 
 /-- Any integral over the character space vanishes, the space being empty. -/
 theorem integral_eq_zero (μ : Measure (characterSpace ℂ Nil3)) (x : Nil3) :
@@ -244,7 +244,7 @@ theorem secondDerivAtZero_X_mul_X : secondDerivAtZero (X * X) = 2 := by
 /-- Every polynomial is integrable for a finite measure on `[0, 1]`. -/
 theorem integrable_eval (μ : Measure (Set.Icc (0 : ℝ) 1)) [IsFiniteMeasure μ] (p : ℝ[X]) :
     Integrable (fun t : Set.Icc (0 : ℝ) 1 => p.eval (t : ℝ)) μ :=
-  (p.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+  (p.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 /-- Formula (52) for the measure `μ` on `[0, 1]`, on polynomials vanishing at `0`. -/

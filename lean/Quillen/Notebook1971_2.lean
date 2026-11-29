@@ -42,7 +42,7 @@ theorem commute_P {f : Module.End ℤ M} (hf : Commute f ψ) (n : ℕ) : Commute
 
 theorem natCast_pow_apply (k n : ℕ) (x : M) :
     ((n : Module.End ℤ M) ^ k) x = n ^ k • x := by
-  rw [← Nat.cast_pow, Module.End.natCast_apply]
+  rw [← Nat.cast_pow, natCast_apply_eq_smul]
 
 theorem P_succ_apply (n : ℕ) (x : M) :
     P ψ p (n + 1) x = P ψ p n ((ψ - (p : Module.End ℤ M) ^ (n + 1)) x) := rfl
@@ -50,7 +50,7 @@ theorem P_succ_apply (n : ℕ) (x : M) :
 theorem P_succ_eq_zero {n : ℕ} {x : M} (hx : P ψ p n x = 0) : P ψ p (n + 1) x = 0 := by
   have hc : Commute (ψ - (p : Module.End ℤ M) ^ (n + 1)) (P ψ p n) :=
     commute_P ((Commute.refl ψ).sub_left ((Nat.cast_commute p ψ).pow_left _)) n
-  rw [show P ψ p (n + 1) = _ * P ψ p n from hc.symm.eq, Module.End.mul_apply, hx, map_zero]
+  rw [show P ψ p (n + 1) = _ * P ψ p n from hc.symm.eq, mul_apply_eq_comp, hx, map_zero]
 
 /-- Surjectivity of `p` on a subset stable under `nsmul` gives surjectivity of every power. -/
 theorem exists_pow_nsmul {S : Set M} (hS : ∀ x ∈ S, ∃ z ∈ S, p • z = x) (k : ℕ) :
@@ -68,7 +68,7 @@ theorem bijOn_ker (h1 : ψ * ψ' = 1) (h2 : ψ' * ψ = 1) (n : ℕ) :
     (∀ x, P ψ p n x = 0 → p • x = 0 → x = 0) ∧
       (∀ x, P ψ p n x = 0 → ∃ z, P ψ p n z = 0 ∧ p • z = x) := by
   have hψ' : Commute ψ' ψ := h2.trans h1.symm
-  have inv : ∀ x, ψ' (ψ x) = x := fun x => by rw [← Module.End.mul_apply, h2, Module.End.one_apply]
+  have inv : ∀ x, ψ' (ψ x) = x := fun x => by rw [← mul_apply_eq_comp, h2, one_apply_eq_self]
   induction n with
   | zero => exact ⟨fun x hx _ => hx, fun x hx => ⟨0, map_zero _, (smul_zero _).trans hx.symm⟩⟩
   | succ n ih =>
@@ -89,7 +89,7 @@ theorem bijOn_ker (h1 : ψ * ψ' = 1) (h2 : ψ' * ψ = 1) (n : ℕ) :
       have hψx : ψ x = p ^ (n + 1) • (x + w) := by
         rw [smul_add, hw', LinearMap.sub_apply, hc]; abel
       refine ⟨ψ' (p ^ n • (x + w)), ?_, ?_⟩
-      · rw [← Module.End.mul_apply, (commute_P hψ' (n + 1)).symm.eq, Module.End.mul_apply,
+      · rw [← mul_apply_eq_comp, (commute_P hψ' (n + 1)).symm.eq, mul_apply_eq_comp,
           map_nsmul, map_add, hx, P_succ_eq_zero hw, add_zero, smul_zero, map_zero]
       · rw [← map_nsmul, smul_smul, ← pow_succ', ← hψx, inv]
 
