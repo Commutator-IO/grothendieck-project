@@ -2,10 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { Footer, Header } from './components/Frame.tsx';
-import { BnfReview } from './components/BnfReview.tsx';
 import { BourbakiReview } from './components/BourbakiReview.tsx';
 import { FacsimilePane, type OpenBatch } from './components/FacsimilePane.tsx';
-import BNF from './content/review-bnf.json';
 import { BY_ID } from './content/catalogue.ts';
 import QUEUE from './content/review-queue.json';
 import { batchRange, pdfIndexOf, sourceUrl, useFacsimileProxy } from './lib/batches.ts';
@@ -131,10 +129,10 @@ export function ReviewPage() {
   const [paneBatch, setPaneBatch] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [showAnswered, setShowAnswered] = useState(false);
-  // Two sets of questions: the Montpellier checks of #35, and the BnF visit (#37), which has no facsimile online.
+  // The Montpellier checks of #35, and on the dev server the local transcriptions.
   // A third, the Bourbaki transcriptions (#50), on the dev server only: their questions sit in an ignored file.
-  const [source, setSource] = useState<'montpellier' | 'bnf' | 'bourbaki'>(() =>
-    location.hash.startsWith('#bnf') ? 'bnf' : import.meta.env.DEV && location.hash.startsWith('#bourbaki') ? 'bourbaki' : 'montpellier',
+  const [source, setSource] = useState<'montpellier' | 'bourbaki'>(() =>
+    import.meta.env.DEV && location.hash.startsWith('#bourbaki') ? 'bourbaki' : 'montpellier',
   );
 
   // The items listed: answered ones (not skipped) are hidden unless asked for, so the list is what is left to do.
@@ -257,7 +255,6 @@ export function ReviewPage() {
             {(
               [
                 ['montpellier', `Montpellier fonds (${listed.length})`],
-                ['bnf', `BnF visit, NAF 29093 (${BNF.boxes.reduce((n, b) => n + b.items.length, 0)})`],
                 ...(import.meta.env.DEV ? ([['bourbaki', 'Local: Bourbaki, Buffalo, Quillen, Illusie']] as const) : []),
               ] as const
             ).map(([k, label]) => (
@@ -279,7 +276,6 @@ export function ReviewPage() {
             ))}
           </div>
 
-          {source === 'bnf' && <BnfReview />}
           {import.meta.env.DEV && source === 'bourbaki' && <BourbakiReview />}
           <div hidden={source !== 'montpellier'} className="mt-6 grid gap-6 2xl:grid-cols-[14rem_minmax(0,1fr)]">
             <nav aria-label="Checks" className="order-2 2xl:order-1">
