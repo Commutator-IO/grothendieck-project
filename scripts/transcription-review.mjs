@@ -55,6 +55,9 @@ function checks(file, batch, prefix) {
     let m;
     while ((m = re.exec(raw))) {
       n++;
+      // A mark whose own note records a reader's answer in the local review stays in the text
+      // (the place is still illegible or doubtful) but is not asked again.
+      if (/^\\note\{[^}]*local review/.test(raw.slice(m.index + m[0].length))) continue;
       const prevText = plain(LINES.slice(Math.max(0, li - 2), li).filter((l) => !l.startsWith('%')).join(' '));
       const nextText = plain(LINES.slice(li + 1, li + 3).filter((l) => !l.startsWith('%')).join(' '));
       const before = `${prevText} ${plain(raw.slice(0, m.index))}`.trim().split(/\s+/).slice(-7).join(' ');
