@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-4, pp. 23–25: from the microcanonical to the Gibbs distribution

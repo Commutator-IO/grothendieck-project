@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebooks 1971-2 (p. 14) and 1975-10 (p. 7): `Σ_{n−1}` is its own normalizer in `Σ_n`

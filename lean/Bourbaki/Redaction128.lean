@@ -1,5 +1,9 @@
-import Mathlib.Analysis.LocallyConvex.Barrelled
-import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
+module
+
+public import Mathlib.Analysis.LocallyConvex.Barrelled
+public import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 128 (EVT IV, état 4, copy of Laurent Schwartz, March 1950): the « Commentaires »

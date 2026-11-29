@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-15: the poset of infinite, coinfinite subsets of `ℕ` is coned off

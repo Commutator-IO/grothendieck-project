@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1974-16, pp. 5–6: the largest perfect subgroup, and perfect subgroups in a central extension

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 384 (June 1962): the covolume is not continuous

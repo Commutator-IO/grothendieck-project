@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1986-2, pp. 65, 70: the cocycle `tr(a₀ [F, a₁])` and `tr(F [F, a] [F, b]) = 2 tr(a [F, b])`

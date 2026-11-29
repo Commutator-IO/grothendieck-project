@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-5, p. 67: the index of `N_n(F_q)` in `O_n(F_q)` is odd when `4 ∣ q − 1`

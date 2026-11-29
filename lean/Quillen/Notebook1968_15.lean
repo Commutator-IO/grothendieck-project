@@ -1,5 +1,9 @@
-import Quillen.Upstream.IsPerfectNormalClosure
-import Quillen.Upstream.MatrixElementarySubgroup
+module
+
+public import Quillen.Upstream.IsPerfectNormalClosure
+public import Quillen.Upstream.MatrixElementarySubgroup
+
+@[expose] public section
 
 /-!
 # Quillen, notebooks 1968-15 and 1968-16: perfect subgroups and the elementary group

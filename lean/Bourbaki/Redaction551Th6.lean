@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.AeNormSqLeOfInner
+module
+
+public import Bourbaki.Upstream.AeNormSqLeOfInner
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 551 (Cartier, 1970), Annexe 2, Th. 6: from the square to the diagonal

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, 1983 lecture notes 8 (Witten), pp. 4 and 6: two trace inequalities

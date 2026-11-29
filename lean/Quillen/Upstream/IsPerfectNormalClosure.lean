@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.IsPerfect
+module
+
+public import Mathlib.GroupTheory.IsPerfect
+
+@[expose] public section
 
 /-!
 # The normal closure of a perfect subgroup is perfect

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.Sets.Opens
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.Order.ProjIcc
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 239 (Dieudonné, 1956), p. 86: a soft sheaf which is not fine

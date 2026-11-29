@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-2, p. 12: an automorphism killed locally by `(ψ - p) ⋯ (ψ - pⁿ)` makes the group uniquely `p`-divisible

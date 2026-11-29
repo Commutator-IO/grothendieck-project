@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 197: Chow coordinates of a product are not integral polynomials

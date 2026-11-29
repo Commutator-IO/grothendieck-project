@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # An almost-everywhere bound on `⟪f t, f t'⟫` bounds `‖f t‖²` almost everywhere

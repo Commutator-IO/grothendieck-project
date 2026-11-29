@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.AbelianCommSqExact
+module
+
+public import Bourbaki.Upstream.AbelianCommSqExact
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 321 (1959), « Pull-backs »: pullbacks and pushouts in abelian categories

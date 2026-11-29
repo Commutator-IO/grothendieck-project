@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.InjectiveIffDivisible
+module
+
+public import Bourbaki.Upstream.InjectiveIffDivisible
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 397 (April 1963): over a principal ideal ring, divisible means injective

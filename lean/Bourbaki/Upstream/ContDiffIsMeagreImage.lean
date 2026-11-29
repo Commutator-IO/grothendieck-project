@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # `C¹` maps between spaces of the same dimension send meagre sets to meagre sets

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-6, p. 40: the denominators of `B_{2s} / 4s` and the valuations of `p^t - 1`

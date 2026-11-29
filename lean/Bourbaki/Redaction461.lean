@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.SemiCartesianSquare
+module
+
+public import Bourbaki.Upstream.SemiCartesianSquare
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 461 (Chevalley, 1966), § 2.6: semi-cartesian squares

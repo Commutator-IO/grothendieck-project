@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-14, pp. 27–28: maps whose preimages of closed sets away from `A` are compact

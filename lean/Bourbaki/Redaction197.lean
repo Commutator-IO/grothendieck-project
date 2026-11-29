@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 197: a plane curve `y² = P(x)` that is not normal in characteristic 2

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-2, pp. 20–21 and p. 46: splitting a finite-rank endomorphism; an integral

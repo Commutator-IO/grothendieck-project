@@ -1,4 +1,8 @@
-import Mathlib.Order.Preorder.Chain
+module
+
+public import Mathlib.Order.Preorder.Chain
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 453 (September 1965): universes under Grothendieck's axiom form a chain

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1969-4, pp. 44–45: `(p ^ j)! / p ^ (1 + p + ⋯ + p ^ (j - 1)) ≡ (-1) ^ j` mod `p`

@@ -1,5 +1,9 @@
-import Mathlib
-import Bourbaki.Upstream.InjectiveIffDivisible
+module
+
+public import Mathlib
+public import Bourbaki.Upstream.InjectiveIffDivisible
+
+@[expose] public section
 
 /-!
 # The module `K/A` for a fraction field `K` of `A`, and the dual of `A/tA`

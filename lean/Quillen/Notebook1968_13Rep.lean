@@ -1,4 +1,8 @@
-import Quillen.Upstream.RepResFunctor
+module
+
+public import Quillen.Upstream.RepResFunctor
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-13, p. 4: when restriction of representations is full

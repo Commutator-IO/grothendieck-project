@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.Choose.Dvd
+module
+
+public import Mathlib.Data.Nat.Choose.Dvd
+
+@[expose] public section
 
 /-!
 # Powers of a product in class two: `(u v) ^ n = u ^ n v ^ n d ^ (n choose 2)`

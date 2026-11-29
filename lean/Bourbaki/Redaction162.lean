@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.ContDiffIsMeagreImage
+module
+
+public import Bourbaki.Upstream.ContDiffIsMeagreImage
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 162: `C¹` maps in equal dimension send meagre sets to meagre sets

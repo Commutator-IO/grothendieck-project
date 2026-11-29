@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 205, « Topologie élémentaire, ch. III » (état 1), exercise 2, p. 45

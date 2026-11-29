@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.QBinomial
+module
+
+public import Mathlib
+public import Quillen.Upstream.QBinomial
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-14, p. 4: the Euler characteristic of the Tits building of `GL_n(𝔽_q)`

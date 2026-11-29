@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1987-13, pp. 41-42: `Ker N = Im(1 − σ)`, `Im N = Ker(1 − σ)`

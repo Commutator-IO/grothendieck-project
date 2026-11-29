@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1973-12, p. 48: the kernel of `GL_m(A) → GL_m(A/I)` for `I² = 0`

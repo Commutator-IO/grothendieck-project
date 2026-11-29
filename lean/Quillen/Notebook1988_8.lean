@@ -1,4 +1,8 @@
-import Quillen.Notebook1988_5
+module
+
+public import Quillen.Notebook1988_5
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1988-8: the cyclic word count; traces on a twisted product; a gauge

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.Ring.Idempotent
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Algebra.Ring.Idempotent
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-!
 # The trace of an odd power of a difference of two idempotent matrices

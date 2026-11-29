@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1988-1, pp. 71-72: `Hom_k(M, A)` modulo commutators is the dual of `M`

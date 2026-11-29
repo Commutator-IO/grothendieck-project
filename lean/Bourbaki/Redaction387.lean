@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 387: the index of the `n`-th powers among the units of a local field

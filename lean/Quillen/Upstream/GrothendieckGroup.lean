@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The Grothendieck group of a commutative monoid: elements as fractions, flatness of `M → G(M)`

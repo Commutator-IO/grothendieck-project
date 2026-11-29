@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.MulPowCommutator
+module
+
+public import Mathlib
+public import Quillen.Upstream.MulPowCommutator
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-11, pp. 70–71: the quotient of a `p`-central group by `Ω₁`

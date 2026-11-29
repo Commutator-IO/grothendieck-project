@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1984-16, pp. 19–20: a homotopy to an invertible operator kills cohomology

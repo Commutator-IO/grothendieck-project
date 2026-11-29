@@ -1,4 +1,8 @@
-import Mathlib.CategoryTheory.Abelian.CommSq
+module
+
+public import Mathlib.CategoryTheory.Abelian.CommSq
+
+@[expose] public section
 
 /-!
 # Semi-cartesian squares in an abelian category

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1982-7, pp. 33-34: a symmetric matrix with non-positive off-diagonal entries

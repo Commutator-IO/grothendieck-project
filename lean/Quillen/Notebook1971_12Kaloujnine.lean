@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-12, pp. 21, 34: Kaloujnine's theorem `[A_r, A_s] ≤ A_{r+s}`

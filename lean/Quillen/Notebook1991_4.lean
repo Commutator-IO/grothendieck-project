@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1991-4, p. 20: `J ∩ K = J K + K J` for comaximal two-sided ideals

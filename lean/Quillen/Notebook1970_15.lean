@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.QBinomial
+module
+
+public import Mathlib
+public import Quillen.Upstream.QBinomial
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-15, pp. 21–22: the Möbius function of the subspace lattice

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-8, p. 8: `G × G` modulo the normal closure of the diagonal is `G` made abelian

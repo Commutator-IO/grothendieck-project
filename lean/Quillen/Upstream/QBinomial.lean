@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Gaussian binomial coefficients and the `q`-binomial theorem

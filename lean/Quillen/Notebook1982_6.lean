@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebooks 1982-2 (p. 22) and 1982-6 (p. 17): the Faddeev–LeVerrier recursion

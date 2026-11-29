@@ -1,4 +1,8 @@
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
+module
+
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+
+@[expose] public section
 
 /-!
 # The resultant against a product of linear factors, over any commutative ring

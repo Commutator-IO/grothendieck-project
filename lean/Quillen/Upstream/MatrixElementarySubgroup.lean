@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Elementary matrices over a noncommutative ring: perfectness and the Whitehead lemma

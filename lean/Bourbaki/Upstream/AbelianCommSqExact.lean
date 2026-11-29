@@ -1,4 +1,8 @@
-import Mathlib.CategoryTheory.Abelian.CommSq
+module
+
+public import Mathlib.CategoryTheory.Abelian.CommSq
+
+@[expose] public section
 
 /-!
 # Pullbacks, pushouts and exact sequences in abelian categories

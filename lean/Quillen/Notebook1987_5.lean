@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1987-5, p. 64: `ℤ[1/p] + ℤ_p = ℚ_p` and `ℤ[1/p] ∩ ℤ_p = ℤ`

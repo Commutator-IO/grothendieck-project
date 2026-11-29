@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-11, pp. 68–69: automorphisms of order `p` trivial on `Ω₁`

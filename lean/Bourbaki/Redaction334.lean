@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.FrobeniusRangePow
+module
+
+public import Bourbaki.Upstream.FrobeniusRangePow
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 334: a Frobenius-twisted action with zero infinitesimal action

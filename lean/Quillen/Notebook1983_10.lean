@@ -1,4 +1,8 @@
-import Quillen.Upstream.MatrixTraceSubPowOdd
+module
+
+public import Quillen.Upstream.MatrixTraceSubPowOdd
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1983-10, p. 31: odd powers of a difference of two idempotents

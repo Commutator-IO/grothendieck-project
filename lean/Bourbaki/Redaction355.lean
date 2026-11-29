@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.FlatAssociatedPrimes
+module
+
+public import Bourbaki.Upstream.FlatAssociatedPrimes
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 355 (January 1961): associated primes under a flat extension

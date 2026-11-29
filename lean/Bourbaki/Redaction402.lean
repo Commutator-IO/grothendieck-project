@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Instances.RatLemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Instances.RatLemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 402 (Koszul, 1964), § 5 n° 1: localizable distances

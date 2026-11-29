@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.MinimalAxioms
-import Mathlib.CategoryTheory.Preadditive.Basic
-import Mathlib.CategoryTheory.Preadditive.OfBiproducts
+module
+
+public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.CategoryTheory.Preadditive.Basic
+public import Mathlib.CategoryTheory.Preadditive.OfBiproducts
+
+@[expose] public section
 
 /-!
 # The shear map of `X ⊞ X` and a criterion for additivity

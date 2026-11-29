@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.ResultantProdXSubC
+module
+
+public import Bourbaki.Upstream.ResultantProdXSubC
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 197: the Chow form of a product of point sets as a resultant

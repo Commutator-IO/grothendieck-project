@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.QBinomial
+module
+
+public import Mathlib
+public import Quillen.Upstream.QBinomial
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1986-7, pp. 55-56: the Durfee identity

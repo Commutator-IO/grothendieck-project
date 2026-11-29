@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.FractionRingQuotient
+module
+
+public import Bourbaki.Upstream.FractionRingQuotient
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 398 (April 1963): duality of finite-length modules over a PID

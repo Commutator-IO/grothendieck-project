@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-11: the 2-parts of `|GL_n(F_q)|` and `|N|` (p. 17); the digit-sum bound (pp. 21–22, and 1974-2, p. 26)

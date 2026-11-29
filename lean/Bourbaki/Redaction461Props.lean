@@ -1,6 +1,10 @@
-import Mathlib
-import Bourbaki.Upstream.AbelianCommSqExact
-import Bourbaki.Upstream.BiprodShear
+module
+
+public import Mathlib
+public import Bourbaki.Upstream.AbelianCommSqExact
+public import Bourbaki.Upstream.BiprodShear
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 461 (February 1966): three propositions of Chevalley's abelian categories

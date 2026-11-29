@@ -1,8 +1,12 @@
-import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
-import Mathlib.CategoryTheory.Types.Basic
-import Mathlib.CategoryTheory.Whiskering
+module
+
+public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+public import Mathlib.CategoryTheory.Types.Basic
+public import Mathlib.CategoryTheory.Whiskering
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 448 (Chevalley, 1965), Remark p. 20: free objects over a diagram

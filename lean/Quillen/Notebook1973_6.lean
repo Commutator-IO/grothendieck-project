@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1973-6: elementary matrices (p. 30), a Sylow reduction (p. 45), shift equivalences (pp. 64–68)

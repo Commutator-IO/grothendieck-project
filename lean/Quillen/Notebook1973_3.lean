@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1973-3: a Gaussian sum over a shifted lattice, and the `Σ₃`-invariant of

@@ -1,4 +1,8 @@
-import Quillen.Notebook1968_15
+module
+
+public import Quillen.Notebook1968_15
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-16: the Whitehead lemma

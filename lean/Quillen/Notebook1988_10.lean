@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1988-10, pp. 69-70: `Nb = b'N` and `b(1 − t) = (1 − t)b'`

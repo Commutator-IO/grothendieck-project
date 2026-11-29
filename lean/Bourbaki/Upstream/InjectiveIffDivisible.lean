@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Module.Injective
-import Mathlib.Algebra.Exact.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import Mathlib.Algebra.Module.Injective
+public import Mathlib.Algebra.Exact.Basic
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+
+@[expose] public section
 
 /-!
 # Over a principal ideal domain, injective means divisible

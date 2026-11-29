@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-10: commutators of displaced elements (p. 1), Artin–Schreier equations (p. 8)

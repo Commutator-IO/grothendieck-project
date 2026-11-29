@@ -1,4 +1,8 @@
-import Quillen.Upstream.GrothendieckGroup
+module
+
+public import Quillen.Upstream.GrothendieckGroup
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-4, p. 25: a monoid and its group completion

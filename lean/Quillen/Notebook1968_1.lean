@@ -1,4 +1,8 @@
-import Quillen.Upstream.IsSimpleModuleTrace
+module
+
+public import Quillen.Upstream.IsSimpleModuleTrace
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-1: a simple module is determined by its trace
