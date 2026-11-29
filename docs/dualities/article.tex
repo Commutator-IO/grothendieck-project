@@ -28,8 +28,9 @@ as Mathlib's \lean{OrderIso.lowerSetSupIrred}, definitionally, and Lindenbaum--T
 the isomorphism of a complete atomic Boolean algebra with the power set of its atoms. We list the
 dualities of Mathlib that the machine reaches, what each one needs beyond the machine (a choice of
 points, and for Stone duality a form of choice), and those it does not reach: Gelfand,
-Pontryagin, Morita theory of rings, Tannaka duality. The text is a draft; its sections are
-outlined below, with the parts already checked in Lean marked as such.
+Pontryagin, Morita theory of rings, Tannaka duality. Stone duality for distributive lattices and
+the correspondence between partial orders and Alexandrov spaces are checked in both halves, the
+spatial one through Caramello's theorem on points.
 \end{abstract}
 
 \section{The question}\label{sec:intro}
@@ -122,6 +123,22 @@ once; its proof uses that the closure preserves binary meets of lower sets
 halves; for distributive lattices it identifies the points of the Stone locale with the prime
 filters, and whether there are enough of them is the prime ideal theorem.
 
+\paragraph{Spatial halves.} The frame of $J$-ideals is spatial when its points separate it: every
+element outside an ideal lies in a $J$-prime filter disjoint from the ideal
+(\lean{Separates}). Then sending an ideal to the set of points it meets is an order embedding of
+the frame into the subsets of the space of points (\lean{pointsOrderEmbedding}, in
+\lean{Bridges/Dualities/Spatial.lean}), for every preorder and coverage. The machine does not
+supply the separation; it has to be shown for each coverage. For the trivial coverage of a partial
+order the principal filter of the element separates, with no choice
+(\lean{separates_trivialCoverage}), which gives the spatial half of the Alexandrov correspondence
+(\lean{alexandrovPointsOrderEmbedding}). For the coherent coverage of a distributive lattice with
+a least element, the complement of a prime ideal is a $J$-prime filter
+(\lean{isPrimeFilter_compl}), and a prime ideal containing the ideal and missing the element
+exists by Mathlib's prime ideal theorem (\lean{DistribLattice.prime_ideal_of_disjoint_filter_ideal})
+(\lean{separates_coherentCoverage}); this gives the spatial half of Stone duality
+(\lean{stonePointsOrderEmbedding}). The choice used there is the only step of the two Stone
+halves that is not a reading of the coverage.
+
 \section{The grid of translations, checked on finite cases}\label{sec:grid}
 Caramello's second use of the bridge transfers an invariant of the topos across a duality, so that a
 property of the structure becomes a property of its locale or space \cite[\S7.3]{caramello-stone}.
@@ -157,9 +174,9 @@ duality (Mathlib) & inputs of the machine & status\\
 \midrule
 Lindenbaum--Tarski & complete atomic Boolean algebra, canonical coverage, atoms & checked in Lean\\
 Birkhoff, finite (\lean{Order/Birkhoff.lean}) & finite distributive lattice, coherent coverage, sup-irreducibles & checked, equal to Mathlib's\\
-preorders and Alexandrov spaces (\lean{AlexandrovDiscrete.lean}) & a partial order, trivial coverage, recovery by supercompact elements; points: the principal filters & localic half checked; spatial half to do\\
-spatial frames and sober spaces (\lean{FrameAdjunction.lean}) & a frame, canonical coverage; points: completely prime filters \cite[\S4.3]{caramello-stone} & to do\\
-Stone, distributive lattices and Boolean algebras & coherent coverage, recovery by compact elements; points: prime filters, whose existence needs the prime ideal theorem \cite[\S4.2]{caramello-stone} & localic half checked; spatial half to do, the choice step is not mechanical\\
+preorders and Alexandrov spaces (\lean{AlexandrovDiscrete.lean}) & a partial order, trivial coverage, recovery by supercompact elements; points: the principal filters & both halves checked\\
+spatial frames and sober spaces (\lean{FrameAdjunction.lean}) & a frame, canonical coverage; points: completely prime filters \cite[\S4.3]{caramello-stone} & to do; the separation is the hypothesis that the frame is spatial\\
+Stone, distributive lattices and Boolean algebras & coherent coverage, recovery by compact elements; points: prime filters, whose existence needs the prime ideal theorem \cite[\S4.2]{caramello-stone} & both halves checked; the separation uses the prime ideal theorem\\
 Priestley, Esakia (\lean{Topology/Order/Priestley.lean}) & as Stone, with the order on prime filters & to do; Mathlib has the spaces, not the duality\\
 Galois theory, coverings & atomic toposes and their points \cite{caramello-galois} & outside the preorder case; later\\
 Gelfand, Pontryagin, Morita of rings, Wedderburn--Artin, Tannaka & no preorder site; not toposes of this kind & out of reach (\S\ref{sec:limits})\\
@@ -168,15 +185,29 @@ Gelfand, Pontryagin, Morita of rings, Wedderburn--Artin, Tannaka & no preorder s
 \end{center}
 
 \section{What is mechanical, and what is not}\label{sec:mechanical}
-To be written from the runs: the Comparison Lemma and the two readings are uniform, and each
-reading is a short lemma about the chosen coverage; the choices of coverage and of dense part are
-where the duality is decided, and they come from the literature, not from the machine; the passage
-to spaces needs enough points, which for Stone duality is the prime ideal theorem.
+Three steps are the same for every row of the registry. The Comparison Lemma for preorders
+(\lean{densityOrderIso}) restricts the ideals to a dense part; the recovery through an invariant
+(compact, supercompact, atomic) reads the structure back as the elements with a property; and
+Theorem~7.4 (\lean{primeFilterEquiv}) identifies the points on the two sites. In Lean each of these
+is proved once, for every preorder and coverage, and each row only adds short lemmas about its
+own coverage: what its closure is (\lean{closure_coherent_eq}), which ideals have the invariant
+(\lean{isCompactIdeal_iff}, \lean{isSupercompact_iff}).
+
+Two things are not produced by the machine. The inputs are chosen: the coverage and the dense part
+decide which duality comes out, and here they are taken from the literature, from Caramello's
+paper for each row. And the passage to spaces needs enough points (\lean{Separates}), which is a
+separate theorem for each coverage: immediate for the trivial coverage, the prime ideal theorem
+for the coherent one, and for a frame with its canonical coverage the hypothesis that the frame
+is spatial.
 
 \section{Out of reach}\label{sec:limits}
-To be written: why Gelfand and Pontryagin duality, Morita theory of rings and Tannaka duality are
-not outputs of this machine (no site whose topos carries them; categories of modules are not
-toposes).
+The machine as checked here takes a preorder with a coverage and compares two sites of the same
+localic topos. Gelfand duality, Pontryagin duality, Morita theory of rings, Wedderburn--Artin and
+Tannaka duality are not obtained this way in this text: their objects are algebras, groups or
+categories of modules and representations, which are not categories of sheaves, and we have not
+found a preorder site from which one of them is read off as the rows of the registry are. Galois
+theory and coverings use atomic toposes and their points \cite{caramello-galois}, outside the
+preorder case; they are left out of this text.
 
 \begin{thebibliography}{9}
 \bibitem{caramello-stone} O.~Caramello, \emph{A topos-theoretic approach to Stone-type dualities},
