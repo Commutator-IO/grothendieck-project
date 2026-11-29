@@ -226,6 +226,14 @@ const DRAFTS: ArticleItem[] = [
     src: 'docs/bridges/notes.tex',
     more: [{ label: 'Version française', href: '/article/grothendieck-bridges-notes-fr.pdf' }],
   },
+  {
+    id: 'article-dualities',
+    title: 'Stone-type dualities from one bridge',
+    lang: 'English',
+    what: "Draft, third of the bridges texts. A check of O. Caramello's method for Stone-type dualities (arXiv:1103.3493), run mechanically in Lean: the Comparison Lemma for preorders proved once, then each duality as a choice of preorder, coverage and dense part, compared with Mathlib. Birkhoff's finite duality and Lindenbaum–Tarski come out; Stone duality for distributive lattices and the Alexandrov correspondence are checked in both halves, the spatial one through her theorem on points (Theorem 7.4), with the prime ideal theorem as the one step that is not a reading of the coverage.",
+    pdf: '/article/grothendieck-dualities.pdf',
+    src: 'docs/dualities/article.tex',
+  },
 ];
 
 const link = 'font-medium text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-brand-700';
