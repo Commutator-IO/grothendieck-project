@@ -19,6 +19,7 @@ export const STARS: Record<string, 1 | 2 | 3> = {
   'article-kostant': 3,
   'article-bridges': 2,
   'article-bridges-notes': 2,
+  'article-dualities': 2,
   'article-polytopes': 2,
   'article-moduli': 2,
   'article-quillen-lean': 2,
