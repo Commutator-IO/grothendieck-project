@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
@@ -26,6 +26,12 @@ interface Check {
   label?: string;
   /** A Buffalo doubt judged not to bear on the mathematics (speech, an aside): hidden unless asked for. */
   minor?: boolean;
+  /** For a Buffalo doubtful hearing: the precise second, whether it comes from the Whisper word
+   * timestamps (else interpolated), the words around the gap, and the machine hearings. */
+  at?: number;
+  exact?: boolean;
+  ctx?: { before: string; after: string };
+  heard?: { who: string; text: string }[];
 }
 interface Doc {
   id: string;
@@ -137,6 +143,143 @@ function markdown(r: Review, s: Store): string {
     out.push('');
   }
   return out.join('\n');
+}
+
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+/** One Buffalo doubtful hearing, made to be answered in half a minute: play the few seconds around
+ * the gap from the tape, read the sentence, pick one of the offered hearings or type another. */
+function Hearing({
+  doc,
+  check,
+  ans,
+  onAnswer,
+  onNote,
+  onNext,
+}: {
+  doc: Doc;
+  check: Check;
+  ans?: Ans;
+  onAnswer: (a: Ans) => void;
+  onNote: (note: string) => void;
+  onNext: () => void;
+}) {
+  const at = check.at ?? check.t ?? 0;
+  const tape = doc.audio?.find((a) => at >= a.start && at < a.end);
+  const audio = useRef<HTMLAudioElement>(null);
+  const stopAt = useRef(0);
+  const lead = check.exact ? 3 : 8;
+  const span = check.exact ? 8 : 20;
+  const play = (from = at - lead, len = span) => {
+    const a = audio.current;
+    if (!a || !tape) return;
+    a.currentTime = Math.max(0, from - tape.start);
+    stopAt.current = from - tape.start + len;
+    void a.play();
+  };
+  useEffect(() => {
+    const a = audio.current;
+    if (!a) return;
+    const tick = () => {
+      if (stopAt.current && a.currentTime >= stopAt.current) {
+        a.pause();
+        stopAt.current = 0;
+      }
+    };
+    a.addEventListener('timeupdate', tick);
+    return () => a.removeEventListener('timeupdate', tick);
+  }, [tape?.src]);
+  const words = check.ctx?.before.split(' ') ?? [];
+  const doubtful = words.length ? words[words.length - 1] : '';
+  const options: [string, Ans][] = [
+    [`« ${doubtful} [?] » as written`, { mark: 'yes', note: `as written: « ${doubtful} »` }],
+    ...(check.heard ?? []).map((h): [string, Ans] => [`« ${h.text} » (${h.who})`, { mark: 'no', note: `heard: « ${h.text} »` }]),
+    ["Can't tell", { mark: 'unsure', note: ans?.note ?? '' }],
+  ];
+  const chosen = (a: Ans) => ans?.mark === a.mark && (a.mark === 'unsure' || ans?.note === a.note);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'TEXTAREA') return;
+      if (e.key === ' ') {
+        e.preventDefault();
+        play();
+      } else if (/^[1-9]$/.test(e.key) && options[Number(e.key) - 1]) {
+        onAnswer(options[Number(e.key) - 1][1]);
+        onNext();
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') onNext();
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  });
+  return (
+    <div>
+      <p className="text-[13px] text-ink-500">
+        Doubtful hearing at <span className="font-semibold text-ink-800">{clock(at)}</span>
+        {check.exact ? ' (time from the Whisper words)' : ' (approximate time: listen a little wider)'} · what does he say at the
+        highlighted place?
+      </p>
+      <p className="mt-3 max-w-[52em] rounded-md border border-ink-200 bg-white p-3 text-[16px] leading-relaxed text-ink-700">
+        … {words.slice(0, -1).join(' ')} <mark className="rounded bg-amber-200 px-1 font-semibold text-ink-900">{doubtful} [?]</mark>{' '}
+        {check.ctx?.after} …
+      </p>
+      {tape ? (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button type="button" className="rounded-md bg-brand-700 px-3 py-1.5 text-[13px] font-semibold text-white" onClick={() => play()}>
+            ▶ Play {span} s around it (space)
+          </button>
+          <button
+            type="button"
+            className="rounded-md border border-ink-300 px-2.5 py-1.5 text-[12.5px]"
+            onClick={() => play(at - lead - 10, span + 10)}
+          >
+            Start 10 s earlier
+          </button>
+          <audio ref={audio} controls preload="auto" src={tape.src} className="h-8 min-w-[16rem] flex-1" />
+        </div>
+      ) : (
+        <p className="mt-3 text-[12.5px] text-ink-500">
+          No tape file mapped for this side:{' '}
+          <a
+            className="text-brand-700 underline"
+            href={`https://www.youtube.com/watch?v=${doc.video}&t=${Math.max(0, Math.floor(at) - lead)}s`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            listen on YouTube from {clock(Math.max(0, at - lead))}
+          </a>
+          .
+        </p>
+      )}
+      <div className="mt-3 grid max-w-[52em] gap-1.5">
+        {options.map(([label, a], i) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => {
+              onAnswer(a);
+              onNext();
+            }}
+            className={`rounded-md border px-3 py-1.5 text-left text-[13.5px] ${
+              chosen(a) ? 'border-brand-700 bg-brand-700 text-white' : 'border-ink-300 bg-white text-ink-800 hover:border-brand-500'
+            }`}
+          >
+            <span className="mr-2 text-ink-400">{i + 1}</span>
+            {label}
+          </button>
+        ))}
+      </div>
+      <textarea
+        className="mt-2 w-full max-w-[52em] rounded-md border border-ink-300 p-2 text-[13px]"
+        rows={1}
+        placeholder="Something else: type what you hear"
+        value={ans?.note ?? ''}
+        onChange={(e) => onNote(e.target.value)}
+      />
+      <p className="mt-1 text-[12px] text-ink-500">
+        Keys: space plays, 1–{options.length} answers and moves on, → skips. Transcript side: transcripts-buffalo/ (local).
+      </p>
+    </div>
+  );
 }
 
 export function BourbakiReview() {
@@ -256,6 +399,22 @@ export function BourbakiReview() {
         </nav>
 
         <section>
+          {doc.video && check.ctx ? (
+            <Hearing
+              key={check.id}
+              doc={doc}
+              check={check}
+              ans={s[check.id]}
+              onAnswer={(a) => set(check.id, a)}
+              onNote={(note) => set(check.id, { note, mark: s[check.id]?.mark ?? 'no' })}
+              onNext={() => {
+                const i = doc.checks.findIndex((c) => c.id === check.id);
+                const nxt = doc.checks.slice(i + 1).find((c) => !s[c.id]?.mark) ?? doc.checks[i + 1];
+                if (nxt) setCheckId(nxt.id);
+              }}
+            />
+          ) : (
+            <>
           <p className="text-[15px] leading-relaxed text-ink-900">
             <span className="font-semibold">
               {doc.video && check.t !== undefined
@@ -361,6 +520,8 @@ export function BourbakiReview() {
                   className="h-[80vh] w-full rounded-md border border-ink-200 bg-white"
                 />
               </div>
+            </>
+          )}
             </>
           )}
         </section>

@@ -35,6 +35,9 @@ const oldDocs = new Map(old.docs.map((d) => [d.id, d]));
 // seconds of the video. transcripts-buffalo/ is git-ignored, so the map stays on this machine.
 const TAPES_FILE = resolve(SRC, 'tapes.json');
 const TAPES = existsSync(TAPES_FILE) ? JSON.parse(readFileSync(TAPES_FILE, 'utf8')) : {};
+// Optional local map of precise times of the doubtful hearings: { <side>: { <last six words>: second } }.
+const MT_FILE = resolve(SRC, 'mark-times.json');
+const MARK_TIMES = existsSync(MT_FILE) ? JSON.parse(readFileSync(MT_FILE, 'utf8')) : {};
 const hms = (s) => s.split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
 const plain = (s) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
 
@@ -96,28 +99,59 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
     if (!byPara.has(at)) byPara.set(at, []);
     byPara.get(at).push(m);
   }
+  // One check per doubtful hearing, so that each takes half a minute: the second where it starts
+  // (from the Whisper word timestamps in transcripts-buffalo/mark-times.json when a model anchors on
+  // the context, else interpolated between the paragraph stamps), the sentence around it, and the
+  // two machine hearings offered as answers. A paragraph is minor when none of its marks sits near
+  // mathematics; its marks are hidden unless asked for.
+  const words = (x) => x.replace(/<!--[\s\S]*?-->/g, ' ').replace(/\*\*/g, ' ').split(/\s+/).filter(Boolean);
+  const keyOf = (ws) =>
+    ws
+      .map((w) => w.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, ''))
+      .filter(Boolean)
+      .slice(-6)
+      .join(' ');
+  const heardOf = (x) => {
+    const v = x && plain(x);
+    return v && !v.startsWith('…') && v !== 'nothing heard' && v.split(' ').length <= 10 ? v : '';
+  };
   for (const [at, marks] of byPara) {
-    const parts = marks.map((m, k) => {
-      const before = plain(body.slice(Math.max(0, m.index - 200), m.index)).slice(-160);
-      const heard = [m[2] && `turbo « ${plain(m[2])} »`, m[4] && `large-v3 « ${plain(m[4])} »`]
-        .filter(Boolean)
-        .join(', ');
-      const heardNote = heard ? ` (Whisper heard: ${heard})` : '';
-      return `(${k + 1}) … ${before} [?]${heardNote}`;
+    const near = marks.map((m) => plain(body.slice(Math.max(0, m.index - 60), m.index + 30 + m[0].length)));
+    const pid = `b${video}-${side}-t${at}`;
+    const minor = pid in TRIAGE ? TRIAGE[pid] === 'minor' : !near.some((w) => MATH.test(w));
+    const next = stamps.find(([i]) => i > marks[0].index);
+    const p0 = stamps.filter(([i]) => i < marks[0].index).pop()?.[0] ?? 0;
+    marks.forEach((m, k) => {
+      const left = words(body.slice(Math.max(0, m.index - 400), m.index));
+      const exactT = MARK_TIMES[stem]?.[keyOf(left.slice(-12))];
+      const frac = next ? (m.index - p0) / Math.max(1, next[0] - p0) : 0;
+      const est = at + frac * Math.max(1, (next?.[1] ?? at + 60) - at);
+      const t = Math.round((exactT ?? est) * 10) / 10;
+      const before = left.slice(-22).join(' ');
+      const after = words(body.slice(m.index + m[0].length, m.index + m[0].length + 400)).slice(0, 16).join(' ');
+      const heard = [];
+      for (const [who, h] of [
+        ['Whisper large-v3', heardOf(m[4])],
+        ['Whisper turbo', heardOf(m[2])],
+      ])
+        if (h && !heard.some((x) => x.text.toLowerCase() === h.toLowerCase())) heard.push({ who, text: h });
+      const mmss = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+      checks.push({
+        id: `${pid}-${k}`,
+        t: Math.floor(t),
+        at: t,
+        exact: exactT !== undefined,
+        page: 0,
+        batch: 0,
+        q: `Doubtful hearing at ${mmss}: « … ${before.split(' ').slice(-8).join(' ')} [?] ${after.split(' ').slice(0, 6).join(' ')} … ». What does he say?`,
+        ctx: { before, after },
+        heard,
+        ...(minor ? { minor: true } : {}),
+      });
+      doubts++;
+      if (minor) minors++;
     });
-    const near = marks.map((m) => plain(body.slice(Math.max(0, m.index - 60), m.index + 30 + (m[0].length))));
-    const id = `b${video}-${side}-t${at}`;
-    // A model's reading of the paragraph, when transcripts-buffalo/triage.json has one, decides;
-    // otherwise a keyword test on the few words around each gap.
-    const minor = id in TRIAGE ? TRIAGE[id] === 'minor' : !near.some((w) => MATH.test(w));
-    const q =
-      marks.length === 1
-        ? `Doubtful hearing in this minute: ${parts[0].slice(4)} What does he say?`
-        : `${marks.length} doubtful hearings in this minute: ${parts.join(' ')} What does he say at each?`;
-    checks.push({ id, t: at, page: 0, batch: 0, q, ...(minor ? { minor: true } : {}) });
-    doubts += marks.length;
     paras++;
-    if (minor) minors++;
   }
 
   // Probable oral slips on the boards of this side.
