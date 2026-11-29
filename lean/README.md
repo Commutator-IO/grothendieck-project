@@ -37,6 +37,10 @@ Mathlib revision, run `lake update mathlib` (it fetches the cache), then build t
 at a time, since a process that imports Mathlib takes about 2 GB. A deprecation in Mathlib fails
 the build; the compiler names the replacement.
 
+Each file is a module, as Mathlib's are: it starts with `module`, imports with `public import`
+and opens `@[expose] public section`, so that its definitions stay visible to the files that
+import it. A file without `module` builds, but every import of Mathlib then gives a warning.
+
 | Source | File | Scope | Found |
 |---|---|---|---|
 | Bourbaki 288 | `Bourbaki/Redaction288.lean` | Rédaction n° 288 (1958), Cor. 2, PDF pp. 32–33: currying C(X × Y, Z) ≃ₜ C(X, C(Y, Z)) is a homeomorphism for the compact-open topologies when Y is locally compact and every point of a compact subset K of X has small neighbourhoods in K that are compact (true for X locally compact, R1, hence Hausdorff); curry is continuous under the hypothesis on X alone | holds with E preregular and F locally compact in mathlib's sense, no Hausdorff hypothesis on F; mathlib's `Homeomorph.curry` asks X locally compact; the page uses E Hausdorff exactly where the proof covers a compact M ⊆ E × F by compact rectangles; whether E Hausdorff can be dropped is not decided |
