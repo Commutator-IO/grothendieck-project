@@ -1,4 +1,8 @@
-import Quillen.Upstream.RepResFunctor
+module
+
+public import LeanPool.CategoryTheoryToolkit.RepResFunctor
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-13, p. 4: when restriction of representations is full
@@ -40,9 +44,9 @@ Literature: folklore (restriction along a quotient map, « inflation », identif
 the direction « surjective ⇒ full » (`Rep.full_res`, and `Action.full_res` for actions) but
 neither converse nor the equivalence criterion.
 
-The proofs are general and live in `Quillen.Upstream.RepResFunctor` (`Rep.full_resFunctor_iff`,
-`Rep.isEquivalence_resFunctor_iff`, the test objects in `Rep.ResFunctor`); the declarations below
-keep the names of this page.
+The proofs are general and live in lean-pool's `LeanPool.CategoryTheoryToolkit.RepResFunctor`
+(`Rep.full_resFunctor_iff`, `Rep.isEquivalence_resFunctor_iff`, the test objects in
+`Rep.ResFunctor`); the declarations below keep the names of this page.
 -/
 
 namespace Quillen.Notebook1968_13Rep

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1984-15, p. 55: pair symmetry of a curvature tensor

@@ -1,4 +1,8 @@
-import Quillen.Upstream.IsSimpleModuleTrace
+module
+
+public import LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-1: a simple module is determined by its trace
@@ -34,8 +38,10 @@ Algebras*, chapter on characters of algebras; Lam, *A First Course in Noncommuta
 chapter on representations); mathlib has the density theorem and Wedderburn–Artin over
 algebraically closed fields, not this statement.
 
-The proofs are general and live in `Quillen.Upstream.IsSimpleModuleTrace`
-(`IsSemisimpleModule.prod`, `IsSimpleModule.nonempty_linearEquiv_of_trace_eq`, …); Schur's lemma
+The proofs are general and live in lean-pool's
+`LeanPool.CommutativeAlgebraToolkit.IsSimpleModuleTrace`
+(`IsSimpleModule.nonempty_linearEquiv_of_trace_eq`, …) and TauCeti (`IsSemisimpleModule.prod`);
+Schur's lemma
 in scalar form comes from Mathlib's `IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed`. The
 declarations below keep the names of this page.
 -/
@@ -57,13 +63,15 @@ variable (k) in
 /-- Schur's lemma over an algebraically closed field: an endomorphism of a simple module that is
 finite-dimensional over `k` is multiplication by a scalar. -/
 theorem exists_eq_smul_of_isAlgClosed [IsAlgClosed k] [FiniteDimensional k S] (g : S →ₗ[A] S) :
-    ∃ c : k, ∀ s, g s = c • s :=
-  IsSimpleModule.exists_eq_smul_of_isAlgClosed k g
+    ∃ c : k, ∀ s, g s = c • s := by
+  obtain ⟨c, hc⟩ :=
+    (IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed k (A := A) (V := S)).2 g
+  exact ⟨c, fun s ↦ by rw [← hc]; rfl⟩
 
 omit [Module k S] [IsScalarTower k A S] [Module k T] [IsScalarTower k A T] in
 /-- Schur's lemma: a linear map between non-isomorphic simple modules is zero. -/
 theorem eq_zero_of_isEmpty_linearEquiv (h : IsEmpty (S ≃ₗ[A] T)) (f : S →ₗ[A] T) : f = 0 :=
-  IsSimpleModule.eq_zero_of_isEmpty_linearEquiv h f
+  of_not_not fun hf => h.false (.ofBijective f (LinearMap.bijective_of_ne_zero hf))
 
 /-- If `S` and `T` are not isomorphic, some element of `A` acts with trace `1` on `S` and trace `0`
 on `T`. By density for `S × T`, whose endomorphisms are diagonal and scalar, the map acting as a

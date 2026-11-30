@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 324: constant rank in characteristic `p`, over an imperfect field

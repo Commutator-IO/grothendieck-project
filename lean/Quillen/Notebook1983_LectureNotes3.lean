@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, 1983 lecture notes 3 (Kirwan), p. 2: from increasing ratios to `v₀ ^ (n - 1) vₙ ≤ v₁ ^ n`

@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Instances.RatLemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Instances.RatLemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 402 (Koszul, 1964), § 5 n° 1: localizable distances
@@ -131,7 +135,8 @@ theorem PseudoMetricSpace.eq_of_localizable_of_lt [t : TopologicalSpace X]
     (ht₂ : m₂.toUniformSpace.toTopologicalSpace = t) (h₁ : @Localizable X m₁)
     (h₂ : @Localizable X m₂) {r : ℝ} (hr : 0 < r)
     (h : ∀ a b, m₁.dist a b < r → m₁.dist a b = m₂.dist a b) : m₁ = m₂ := by
-  refine PseudoMetricSpace.eq_of_localizable m₁ m₂ ht₁ ht₂ h₁ h₂ ?_ fun p hp => h _ _ hp
+  refine PseudoMetricSpace.eq_of_localizable (W := {p : X × X | m₁.dist p.1 p.2 < r}) m₁ m₂ ht₁
+    ht₂ h₁ h₂ ?_ fun p hp => h _ _ hp
   subst ht₁
   exact @setOf_dist_lt_mem_nhdsSet X m₁ r hr
 

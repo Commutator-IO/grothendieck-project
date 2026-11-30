@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1991-4, pp. 51-58: the separability idempotent of `Mₙ(K)`

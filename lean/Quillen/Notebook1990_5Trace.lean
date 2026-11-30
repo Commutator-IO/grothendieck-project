@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1990-5, pp. 48, 68: `tr(g⁻¹dg)` is additive modulo commutators

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 551 (March 1970): a pseudo-covariance depends on the diagonal

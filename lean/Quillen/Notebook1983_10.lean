@@ -1,4 +1,8 @@
-import Quillen.Upstream.MatrixTraceSubPowOdd
+module
+
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixTraceSubPowOdd
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1983-10, p. 31: odd powers of a difference of two idempotents
@@ -23,7 +27,8 @@ with `P` and `Q`.
 * `trace_sub_pow_odd`: `tr ((P - Q) ^ (2k + 1)) = tr P - tr Q`, over any commutative ring;
   no hypothesis on 2.
 
-The proofs are general and live in `Quillen.Upstream.MatrixTraceSubPowOdd`
+The proofs are general and live in lean-pool's
+`LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MatrixTraceSubPowOdd`
 (`Matrix.trace_sub_pow_odd_of_isIdempotentElem`, …); the declarations below keep the names of this
 page.
 -/

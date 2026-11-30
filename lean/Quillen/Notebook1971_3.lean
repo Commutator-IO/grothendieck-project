@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-3, pp. 32–34: the swindle that makes a compactly supported homeomorphism a commutator

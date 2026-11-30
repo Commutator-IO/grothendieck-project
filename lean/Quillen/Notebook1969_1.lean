@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1969-1, pp. 52–54: a Lagrange interpolation identity for push-forwards

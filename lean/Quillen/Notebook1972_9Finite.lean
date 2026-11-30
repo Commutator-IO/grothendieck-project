@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-9, p. 71: `k[t, x]` is finite over `k[t, tx + x^q]`

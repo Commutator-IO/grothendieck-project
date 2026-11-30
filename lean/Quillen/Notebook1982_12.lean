@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1982-12, p. 88: `(γ¹ ⋯ γ^m)² = (−1)^{m(m−1)/2}`

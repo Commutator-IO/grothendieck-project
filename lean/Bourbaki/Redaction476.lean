@@ -1,6 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Star
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Star
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 476 (Cartier, 1966), exercises p. 6: two exercises that need a hypothesis

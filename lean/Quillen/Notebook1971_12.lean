@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-12, pp. 23–24: a group with `F V = V F = p ^ d` and `F = p ^ (d + r)`

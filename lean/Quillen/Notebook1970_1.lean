@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-1, pp. 11, 15–16: the polynomial of a finite additive subgroup is additive

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1982-13, p. 70: the projections `1 - e(ηⱼ) i(Xⱼ)`

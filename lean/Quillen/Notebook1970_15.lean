@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.QBinomial
+module
+
+public import Mathlib
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-15, pp. 21–22: the Möbius function of the subspace lattice
@@ -26,9 +30,9 @@ The other statement of the notebook first proposed for formalisation, p. 14 (a p
 finitely generated cohomology iff it has an open subgroup with finite cohomology), needs the
 cohomology of profinite groups, which mathlib does not have; it is not attempted.
 
-The Gaussian binomials and the `q`-binomial theorem are general and live in
-`Quillen.Upstream.QBinomial` (`qBinomial`, `prod_one_add_pow_mul_eq_sum_qBinomial`, …); the
-declarations below keep the names of this page.
+The Gaussian binomials and the `q`-binomial theorem are general and live in lean-pool's
+`LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial` (`qBinomial`,
+`prod_one_add_pow_mul_eq_sum_qBinomial`, …); the declarations below keep the names of this page.
 -/
 
 namespace Quillen.Notebook1970_15

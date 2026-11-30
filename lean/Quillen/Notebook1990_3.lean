@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebooks 1990-2 and 1990-3: the rigid triple in `Sₙ`; the Green operator of `ℤ/n`

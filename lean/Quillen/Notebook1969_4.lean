@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1969-4, pp. 44–45: `(p ^ j)! / p ^ (1 + p + ⋯ + p ^ (j - 1)) ≡ (-1) ^ j` mod `p`
@@ -96,8 +100,8 @@ theorem padicValNat_factorial_pow (p : ℕ) [hp : Fact p.Prime] (j : ℕ) :
   obtain ⟨a, ha, ha'⟩ := exists_factorial_pow_eq p j
   have hpa : ¬ p ∣ a := by rw [← ZMod.natCast_eq_zero_iff, ha']; simp
   have ha0 : a ≠ 0 := fun h => hpa (h ▸ dvd_zero p)
-  rw [← Nat.geomSum_eq hp.out.two_le j, ha,
-    padicValNat.mul (pow_ne_zero _ hp.out.ne_zero) ha0, padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd hpa, add_zero]
+  rw [← Nat.geomSum_eq hp.out.two_le j, ha, padicValNat_def,
+    Nat.multiplicity_mul (pow_ne_zero _ hp.out.ne_zero) ha0, Nat.multiplicity_prime_pow,
+    multiplicity_eq_zero_of_not_dvd hpa, add_zero]
 
 end Quillen.Notebook1969_4

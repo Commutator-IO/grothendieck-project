@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1988-4: Cuntz–Krieger matrix units; the `O₂` relations as a unitary block

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1987-14, p. 45: the cyclic embeddings of `{1, …, k − 1}` into `{1, …, k}`

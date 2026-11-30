@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 596 (Verdier–Bass, May 1974), § 10, Prop. 3 a): every class is a difference

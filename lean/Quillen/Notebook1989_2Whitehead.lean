@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1989-2, pp. 28, 30, 84: conjugations in `M₂(A)` and composition of triples

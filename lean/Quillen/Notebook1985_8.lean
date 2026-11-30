@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1985-8, p. 37: `∑ C(2k, k) x^k / 4^k = (1 − x)^{−1/2}`

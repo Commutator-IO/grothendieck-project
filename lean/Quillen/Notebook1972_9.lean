@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-9, p. 66: an additive polynomial in characteristic `p` has only monomials `X^{p^i}`

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 596, §§ 7, 9 and 12: algebras, crossed products, induced modules

@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.MulPowCommutator
+module
+
+public import Mathlib
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MulPowCommutator
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-11, pp. 70–71: the quotient of a `p`-central group by `Ω₁`
@@ -44,7 +48,8 @@ therefore not needed for this proposition.
 * `omega1_quotient_le_center`: the same, as on the page: `Ω₁(P) ≤ Z(P)` implies
   `Ω₁(P / Ω₁(P)) ≤ Z(P / Ω₁(P))`.
 
-The commutation rules are general and live in `Quillen.Upstream.MulPowCommutator`
+The commutation rules are general and live in lean-pool's
+`LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MulPowCommutator`
 (`mul_pow_eq_of_commute_commutator`, …); the declarations of the section `Commutation` below keep
 the names of this page. `Ω₁` and the `p`-central quotient stay here.
 -/

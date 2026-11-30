@@ -9,10 +9,18 @@ defaultTargets = ["Bourbaki", "Quillen"]
 [leanOptions]
 warningAsError = true
 
+# The general lemmas the proofs need beyond Mathlib (once Bourbaki/Upstream and Quillen/Upstream)
+# come from lean-pool's toolkits, at the revision lean/bridges uses.
+[[require]]
+name = "lean-pool"
+git = "https://github.com/LeanPool/lean-pool"
+rev = "50fe1aa175927542762d995ab53a7deda44a5736"
+
+# Mathlib last, so that its pin wins over lean-pool's.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "715a03a90adf491de40fbec8b456c179a623435f"
+rev = "6c9a0a07bbbce9b0205b16c83a17b8458f4bcdf9"
 
 [[lean_lib]]
 name = "Bourbaki"

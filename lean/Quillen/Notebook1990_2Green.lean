@@ -1,4 +1,8 @@
-import Quillen.Notebook1990_3
+module
+
+public import Quillen.Notebook1990_3
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1990-2, p. 14: the canonical Green operator does not depend on `n`

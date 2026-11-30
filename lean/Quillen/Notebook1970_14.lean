@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Upstream.QBinomial
+module
+
+public import Mathlib
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-14, p. 4: the Euler characteristic of the Tits building of `GL_n(𝔽_q)`
@@ -18,7 +22,7 @@ running over mathlib's `Composition n`:
 
 * `qf q m = ∏_{b=1}^m (q^b − 1)`;
 * `qBinomial_mul_qf`: `[n, k]_q · qf k · qf (n − k) = qf n`, in any commutative ring, for the
-  Gaussian binomial of `Quillen.Upstream.QBinomial`;
+  Gaussian binomial of lean-pool's `LeanPool.LinearAlgebraCombinatoricsAndAnalysis.QBinomial`;
 * `sum_compositions`: `∑_{c ⊨ n} (−1)^{ℓ(c)} qf n / ∏ qf(c_a) = (−1)^n q^{n(n−1)/2}`;
 * `euler_characteristic`: **the identity of the page**, the sum over compositions with at least
   two parts (`d ≥ 1`), with sign `(−1)^{d+1}`, is `1 + (−1)^n q^{n(n−1)/2}`, for `n ≥ 1`.
