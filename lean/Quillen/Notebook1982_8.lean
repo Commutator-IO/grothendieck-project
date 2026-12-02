@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1982-8, p. 63: the symmetrisation of `1/((z₁ − z₂)⋯(z_n − z₁))` vanishes

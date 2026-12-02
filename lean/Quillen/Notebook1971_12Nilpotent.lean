@@ -1,4 +1,8 @@
-import Quillen.Notebook1971_12Kaloujnine
+module
+
+public import Quillen.Notebook1971_12Kaloujnine
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-12, p. 21: automorphisms trivial on `G^ab` form a nilpotent group

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1995-2, p. 65: when is `a z + (1 - a)` a unit of `R[z, z⁻¹]`?

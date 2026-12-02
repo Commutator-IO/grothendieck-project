@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1970-11: the 2-parts of `|GL_n(F_q)|` and `|N|` (p. 17); the digit-sum bound (pp. 21–22, and 1974-2, p. 26)
@@ -41,19 +45,37 @@ namespace Quillen.Notebook1970_11
 
 open Finset
 
+/-! Local `padicValNat` forms of Mathlib's `multiplicity` lemmas, through `Nat.padicValNat_def`. -/
+
+private theorem pvn_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    padicValNat 2 (a * b) = padicValNat 2 a + padicValNat 2 b := by
+  simp only [Nat.padicValNat_def]; exact Nat.multiplicity_mul ha hb
+
+private theorem pvn_pow (a n : ℕ) : padicValNat 2 (a ^ n) = n * padicValNat 2 a := by
+  simp only [Nat.padicValNat_def]; exact Nat.multiplicity_pow a n
+
+private theorem pvn_self : padicValNat 2 2 = 1 := by
+  rw [Nat.padicValNat_def]; exact Nat.multiplicity_self (by norm_num)
+
+private theorem pvn_eq_zero_of_not_dvd {n : ℕ} (h : ¬ 2 ∣ n) : padicValNat 2 n = 0 := by
+  rw [Nat.padicValNat_def]; exact multiplicity_eq_zero_of_not_dvd h
+
+private theorem pvn_dvd_iff_le {a n : ℕ} (ha : a ≠ 0) : 2 ^ n ∣ a ↔ n ≤ padicValNat 2 a := by
+  rw [Nat.padicValNat_def]; exact multiplicity_dvd_iff_le ha
+
 theorem padicValNat_eq_one {n : ℕ} (hn : n ≠ 0) (h1 : 2 ∣ n) (h2 : ¬ 4 ∣ n) :
     padicValNat 2 n = 1 := by
-  have a := (padicValNat_dvd_iff_le (n := 1) hn).mp (by simpa using h1)
+  have a := (pvn_dvd_iff_le (n := 1) hn).mp (by simpa using h1)
   have b : ¬ 2 ≤ padicValNat 2 n := fun h =>
-    h2 (by simpa using (padicValNat_dvd_iff_le (n := 2) hn).mpr h)
+    h2 (by simpa using (pvn_dvd_iff_le (n := 2) hn).mpr h)
   omega
 
 theorem padicValNat_prod {f : ℕ → ℕ} (hf : ∀ i, f i ≠ 0) (n : ℕ) :
     padicValNat 2 (∏ i ∈ range n, f i) = ∑ i ∈ range n, padicValNat 2 (f i) := by
   induction n with
-  | zero => simp
+  | zero => simp [Nat.padicValNat_def]
   | succ n ih =>
-    rw [prod_range_succ, sum_range_succ, padicValNat.mul (prod_ne_zero_iff.mpr fun i _ => hf i)
+    rw [prod_range_succ, sum_range_succ, pvn_mul (prod_ne_zero_iff.mpr fun i _ => hf i)
       (hf n), ih]
 
 variable {q : ℕ}
@@ -72,10 +94,11 @@ theorem padicValNat_pow_odd_sub_one (hq : q % 4 = 3) {k : ℕ} (hk : Odd k) :
 /-- `v_2(q^{2i} − 1) = v_2(i) + v_2(q² − 1)` for `i ≥ 1` and `q > 1` odd. -/
 theorem padicValNat_pow_even_sub_one (hq1 : 1 < q) (hodd : ¬ 2 ∣ q) {i : ℕ} (hi : i ≠ 0) :
     padicValNat 2 (q ^ (2 * i) - 1) = padicValNat 2 i + padicValNat 2 (q ^ 2 - 1) := by
-  have h := padicValNat.pow_two_sub_one hq1 hodd (n := 2 * i) (by omega) (even_two_mul i)
-  rw [padicValNat.mul (by omega) hi, padicValNat.self (by norm_num)] at h
+  have h := Nat.multiplicity_pow_two_sub_one hq1 hodd (n := 2 * i) (by omega) (even_two_mul i)
+  simp only [← Nat.padicValNat_def] at h
+  rw [pvn_mul (by omega) hi, pvn_self] at h
   rw [show q ^ 2 - 1 = (q + 1) * (q - 1) by rw [← Nat.sq_sub_sq, one_pow],
-    padicValNat.mul (by omega) (by omega)]
+    pvn_mul (by omega) (by omega)]
   omega
 
 /-- The 2-adic valuation of `∏_{i=1}^{2m} (q^i − 1)` for `q ≡ 3 mod 4`. -/
@@ -88,7 +111,7 @@ theorem padicValNat_prod_even (hq : q % 4 = 3) (m : ℕ) :
     Nat.sub_ne_zero_of_lt (Nat.one_lt_pow (by omega) hq1)
   rw [padicValNat_prod hne]
   induction m with
-  | zero => simp
+  | zero => simp [Nat.padicValNat_def]
   | succ m ih =>
     have e2 : padicValNat 2 (q ^ (2 * m + 1 + 1) - 1) =
         padicValNat 2 (m + 1) + padicValNat 2 (q ^ 2 - 1) := by
@@ -96,7 +119,7 @@ theorem padicValNat_prod_even (hq : q % 4 = 3) (m : ℕ) :
       exact padicValNat_pow_even_sub_one hq1 hodd (by omega)
     rw [show 2 * (m + 1) = 2 * m + 1 + 1 by ring, sum_range_succ, sum_range_succ, ih,
       padicValNat_pow_odd_sub_one hq ⟨m, rfl⟩, e2,
-      Nat.factorial_succ, padicValNat.mul (by omega) (Nat.factorial_ne_zero m)]
+      Nat.factorial_succ, pvn_mul (by omega) (Nat.factorial_ne_zero m)]
     ring
 
 /-- **Quillen, notebook 1970-11, p. 17.** For `q ≡ 3 mod 4` and `n = 2m + e`, `e ∈ {0, 1}`, the
@@ -111,18 +134,18 @@ theorem padicValNat_card_GL_eq (hq : q % 4 = 3) (m e : ℕ) (he : e ≤ 1) :
     Nat.sub_ne_zero_of_lt (Nat.one_lt_pow (by omega) hq1)
   have hsq : q ^ 2 - 1 ≠ 0 := Nat.sub_ne_zero_of_lt (Nat.one_lt_pow (by omega) hq1)
   have hq0 : padicValNat 2 (q ^ ((2 * m + e) * (2 * m + e - 1) / 2)) = 0 := by
-    rw [padicValNat.pow, padicValNat.eq_zero_of_not_dvd (by omega), mul_zero]
+    rw [pvn_pow, pvn_eq_zero_of_not_dvd (by omega), mul_zero]
   have hv1 : padicValNat 2 (q - 1) = 1 := by
     simpa using padicValNat_pow_odd_sub_one hq (k := 1) odd_one
-  rw [padicValNat.mul (pow_ne_zero _ (by omega)) (prod_ne_zero_iff.mpr fun i _ => hne i), hq0,
-    zero_add, padicValNat.mul (mul_ne_zero (Nat.factorial_ne_zero m)
+  rw [pvn_mul (pow_ne_zero _ (by omega)) (prod_ne_zero_iff.mpr fun i _ => hne i), hq0,
+    zero_add, pvn_mul (mul_ne_zero (Nat.factorial_ne_zero m)
       (pow_ne_zero _ (mul_ne_zero (by norm_num) hsq))) (pow_ne_zero _ (by omega)),
-    padicValNat.mul (Nat.factorial_ne_zero m) (pow_ne_zero _ (mul_ne_zero (by norm_num) hsq)),
-    padicValNat.pow, padicValNat.pow,
-    padicValNat.mul (by norm_num) hsq, padicValNat.self (by norm_num), hv1]
+    pvn_mul (Nat.factorial_ne_zero m) (pow_ne_zero _ (mul_ne_zero (by norm_num) hsq)),
+    pvn_pow, pvn_pow,
+    pvn_mul (by norm_num) hsq, pvn_self, hv1]
   interval_cases e
   · simpa [mul_add, add_comm, add_left_comm, add_assoc] using padicValNat_prod_even hq m
-  · rw [prod_range_succ, padicValNat.mul (prod_ne_zero_iff.mpr fun i _ => hne i) (hne _),
+  · rw [prod_range_succ, pvn_mul (prod_ne_zero_iff.mpr fun i _ => hne i) (hne _),
       padicValNat_prod_even hq, padicValNat_pow_odd_sub_one hq ⟨m, rfl⟩]
     ring
 

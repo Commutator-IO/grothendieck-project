@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, 1983 « Review Getzler material », pp. 6–7: composition of Cayley transforms

@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.FlatAssociatedPrimes
+module
+
+public import LeanPool.CommutativeAlgebraToolkit.FlatAssociatedPrimes
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 355 (January 1961): associated primes under a flat extension
@@ -14,9 +18,10 @@ over `A`. Prop. 1, with no noetherian hypothesis: for a prime `p` of `A` and an 
   `A`-submodule is `pF` (associated primes taken in mathlib's sense, as radicals of annihilators);
 * `smulTop_restrictScalars`: the `B`-submodule `(pB) F` has underlying `A`-submodule `pF`.
 
-The proofs are general and live in `Bourbaki/Upstream/FlatAssociatedPrimes.lean`
-(`Module.Flat.mem_smul_top_of_smul_mem`, `Submodule.IsAssociatedPrime.comap_eq_of_flat`,
-`Ideal.restrictScalars_map_smul_top`); the names below are kept for the articles that cite them.
+The proofs are general and live in lean-pool's
+`LeanPool.CommutativeAlgebraToolkit.FlatAssociatedPrimes` (`Module.Flat.mem_smul_top_of_smul_mem`,
+`Submodule.IsAssociatedPrime.comap_eq_of_flat`); `smulTop_restrictScalars` is Mathlib's
+`Ideal.smul_restrictScalars`. The names below are kept for the articles that cite them.
 -/
 
 namespace Bourbaki.Redaction355
@@ -43,7 +48,7 @@ theorem comap_eq_of_isAssociatedPrime [Module.Flat A F] {p : Ideal A} [p.IsPrime
 `B`-module `F / pF`. -/
 theorem smulTop_restrictScalars (p : Ideal A) :
     ((p.map (algebraMap A B)) • (⊤ : Submodule B F)).restrictScalars A =
-      p • (⊤ : Submodule A F) :=
-  Ideal.restrictScalars_map_smul_top p
+      p • (⊤ : Submodule A F) := by
+  rw [Ideal.smul_restrictScalars, Submodule.restrictScalars_top]
 
 end Bourbaki.Redaction355

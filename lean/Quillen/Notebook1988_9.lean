@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebooks 1984-13, 1988-5, 1988-7, 1988-9, 1989-4: Beta integrals with integer exponents

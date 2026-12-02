@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1973-3: a Gaussian sum over a shifted lattice, and the `Σ₃`-invariant of
@@ -83,10 +87,8 @@ theorem gaussian_shift_fourier {α : ℝ} (hα : 0 < α) (x : ℝ) :
     intro n
     rw [ht]
     simp only [re_ofReal_mul, exp_ofReal_mul_I_re]
-    congr 1
     rw [← Real.cos_neg]
-    congr 1
-    ring
+    ring_nf
   -- the Gaussian side, as the complexification of a real sum
   have h2 : (fun n : ℤ => cexp (-π / (a : ℂ) * ((n : ℂ) + I * (-I * x)) ^ 2)) =
       fun n : ℤ => ((Real.exp (-π * α * (x + n) ^ 2) : ℝ) : ℂ) := by

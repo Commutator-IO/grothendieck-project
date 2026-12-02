@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1989-1: the idempotent-lifting polynomial; a unit of `ℚ[x]/(x^{2n−1} − 1)`

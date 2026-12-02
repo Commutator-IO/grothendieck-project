@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1987-14, p. 49: the kernel of the contraction by `(1, …, 1)`

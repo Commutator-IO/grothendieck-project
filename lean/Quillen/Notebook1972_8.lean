@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-8: `1 − σ` on `k'^×` and weights on `Λ^q`

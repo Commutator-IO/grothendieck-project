@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1990-5: full idempotents; the splitting lemma; `e = (1 + ε)/2`

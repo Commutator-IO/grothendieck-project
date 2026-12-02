@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebooks 1988-2 (pp. 45, 62) and 1988-4 (p. 6): the GNS product; a surjective `∂`

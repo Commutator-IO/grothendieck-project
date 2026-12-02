@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1987-12, p. 81 (and 1990-5, p. 63): `Tor₁(A/I, A/J) ≅ (I ∩ J)/IJ`

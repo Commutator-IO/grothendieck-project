@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Quaternion
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import Mathlib.Algebra.Quaternion
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 582 (Serre, June 1972), no. 3: the Schur indices over `ℝ`

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1973-8, p. 62: `χ(t) = t + t² + t⁴ + ⋯` inverts `t ↦ t + t²`

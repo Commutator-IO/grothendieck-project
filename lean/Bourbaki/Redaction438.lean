@@ -1,4 +1,8 @@
-import Mathlib.CategoryTheory.Adjunction.Basic
+module
+
+public import Mathlib.CategoryTheory.Adjunction.Basic
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 438 (Chevalley, 1965), Lemma 1, p. 35: one triangle identity suffices

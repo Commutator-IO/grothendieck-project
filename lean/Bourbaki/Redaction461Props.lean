@@ -1,6 +1,10 @@
-import Mathlib
-import Bourbaki.Upstream.AbelianCommSqExact
-import Bourbaki.Upstream.BiprodShear
+module
+
+public import Mathlib
+public import LeanPool.CategoryTheoryToolkit.AbelianCommSqExact
+public import LeanPool.CategoryTheoryToolkit.BiprodShear
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 461 (February 1966): three propositions of Chevalley's abelian categories
@@ -51,13 +55,14 @@ structure is constructed here.
 * `Fracteurs.J_eq`, `Fracteurs.Q_eq`: Lemma 1, two injections (surjections) with the same
   source and target are equal.
 
-The general statements of Proposition 24 and of the first Proposition 41 live in
-`Bourbaki/Upstream/BiprodShear.lean` (namespace `CategoryTheory.SemiadditiveOfBinaryBiproducts`:
-`shear`, `eq_zero_of_comp_shear_eq_zero` for `shear_weakMono`, `eq_zero_of_shear_comp_eq_zero`
-for `shear_weakEpi`, `WeakMonoEpiInvertible`, `exists_add_eq_zero_of_weakMonoEpiInvertible`,
-`preadditiveOfWeakMonoEpiInvertible`) and `Bourbaki/Upstream/AbelianCommSqExact.lean`
-(`CategoryTheory.ShortComplex.exact_of_isPullback_of_epi` for `exact_top_row`); the names
-below are aliases kept for the articles that cite them.
+The general statements of Proposition 24 and of the first Proposition 41 live in lean-pool's
+`LeanPool.CategoryTheoryToolkit.BiprodShear` (namespace
+`CategoryTheory.SemiadditiveOfBinaryBiproducts`: `shear`, `eq_zero_of_comp_shear_eq_zero` for
+`shear_weakMono`, `eq_zero_of_shear_comp_eq_zero` for `shear_weakEpi`, `WeakMonoEpiInvertible`,
+`exists_add_eq_zero_of_weakMonoEpiInvertible`, `preadditiveOfWeakMonoEpiInvertible`) and lean-pool's
+`LeanPool.CategoryTheoryToolkit.AbelianCommSqExact`
+(`CategoryTheory.ShortComplex.exact_of_isPullback_of_epi` for `exact_top_row`); the names below are
+aliases kept for the articles that cite them.
 -/
 
 open CategoryTheory Limits

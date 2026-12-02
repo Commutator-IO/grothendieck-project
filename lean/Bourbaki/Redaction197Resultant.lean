@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.ResultantProdXSubC
+module
+
+public import LeanPool.CommutativeAlgebraToolkit.ResultantProdXSubC
+
+@[expose] public section
 
 /-!
 # Bourbaki rédaction n° 197: the Chow form of a product of point sets as a resultant
@@ -36,7 +40,7 @@ The link between `∏ᵢⱼ (u₀ + u·xᵢ + v·yⱼ)` and the Chow form of the
 product (the dehomogenised Chow form of a zero-cycle is the product of the linear forms at its
 points) is not formalised.
 
-The general statements live in `Bourbaki/Upstream/ResultantProdXSubC.lean`
+The general statements live in lean-pool's `LeanPool.CommutativeAlgebraToolkit.ResultantProdXSubC`
 (`Polynomial.resultant_prod_X_sub_C_left`, `Polynomial.resultant_prod_X_sub_C_left'`,
 `Polynomial.prod_add_add_eq_resultant`, `Polynomial.prod_X_add_add_eq_resultant`); the degree
 of `∏ᵢ (X − αᵢ)` is Mathlib's `Polynomial.natDegree_finsetProd_X_sub_C_eq_card`. The names below

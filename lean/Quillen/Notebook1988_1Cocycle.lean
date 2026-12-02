@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1988-1, pp. 73–77: the cocycle `tr(x [y, ρ])` attached to an extension

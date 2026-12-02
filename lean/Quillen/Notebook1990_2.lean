@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1990-2, pp. 2-3, 99: the exact finite order of `κ̃`; the first Green operator

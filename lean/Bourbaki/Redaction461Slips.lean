@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 461 (February 1966): two misstatements in Chevalley's abelian categories

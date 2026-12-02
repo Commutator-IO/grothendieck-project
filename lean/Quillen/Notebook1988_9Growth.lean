@@ -1,5 +1,9 @@
-import Mathlib
-import Quillen.Notebook1988_9
+module
+
+public import Mathlib
+public import Quillen.Notebook1988_9
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1988-9, pp. 94-97: the Chern–Simons values of an idempotent and their growth

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-1, pp. 3, 6–7: two binomial congruences and a product in characteristic `p`

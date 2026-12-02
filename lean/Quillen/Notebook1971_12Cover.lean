@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1971-12, p. 19: a ring is not a finite union of cosets of ideals with infinite quotients

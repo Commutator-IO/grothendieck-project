@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1989-4, pp. 70-71: `(bs + sb)ψ = ψ − ψ^λ`

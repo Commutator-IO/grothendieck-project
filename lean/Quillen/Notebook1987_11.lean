@@ -1,4 +1,8 @@
-import Quillen.Notebook1985_8
+module
+
+public import Quillen.Notebook1985_8
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1987-11: the binomial series `(1 − α)^{−1/2}` at a nilpotent element

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1982-3, p. 18: `∏ (1 + a_n)` converges iff `∑ a_n` does, for `a_n ≥ 0`

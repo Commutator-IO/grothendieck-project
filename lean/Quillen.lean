@@ -1,130 +1,126 @@
-import Quillen.Notebook1968_1
-import Quillen.Notebook1968_13
-import Quillen.Notebook1968_13Rep
-import Quillen.Notebook1968_14
-import Quillen.Notebook1968_15
-import Quillen.Notebook1968_16
-import Quillen.Notebook1969_1
-import Quillen.Notebook1969_4
-import Quillen.Notebook1970_1
-import Quillen.Notebook1970_5
-import Quillen.Notebook1970_11
-import Quillen.Notebook1970_14
-import Quillen.Notebook1970_15
-import Quillen.Notebook1971_1
-import Quillen.Notebook1971_2
-import Quillen.Notebook1971_2Normalizer
-import Quillen.Notebook1971_3
-import Quillen.Notebook1971_4
-import Quillen.Notebook1971_7
-import Quillen.Notebook1971_8
-import Quillen.Notebook1971_10
-import Quillen.Notebook1971_11
-import Quillen.Notebook1971_11Central
-import Quillen.Notebook1971_12
-import Quillen.Notebook1971_12Kaloujnine
-import Quillen.Notebook1971_12Nilpotent
-import Quillen.Notebook1971_12Cover
-import Quillen.Notebook1971_12Marks
-import Quillen.Notebook1971_13
-import Quillen.Notebook1971_14
-import Quillen.Notebook1971_15
-import Quillen.Notebook1972_1
-import Quillen.Notebook1972_2
-import Quillen.Notebook1972_4
-import Quillen.Notebook1972_6
-import Quillen.Notebook1972_8
-import Quillen.Notebook1972_8Chess
-import Quillen.Notebook1972_9
-import Quillen.Notebook1972_9Finite
-import Quillen.Notebook1972_9_5
-import Quillen.Notebook1972_11
-import Quillen.Notebook1972_Mixed
-import Quillen.Notebook1972_MixedAlt
-import Quillen.Notebook1973_3
-import Quillen.Notebook1973_5
-import Quillen.Notebook1973_6
-import Quillen.Notebook1973_6Doset
-import Quillen.Notebook1973_8
-import Quillen.Notebook1973_8Splitting
-import Quillen.Notebook1973_12
-import Quillen.Notebook1974_3
-import Quillen.Notebook1974_16
-import Quillen.Notebook1974_17
-import Quillen.Notebook1975_21
-import Quillen.Notebook1975_21Filtration
-import Quillen.Notebook1976_1
-import Quillen.Notebook1982_3
-import Quillen.Notebook1982_5
-import Quillen.Notebook1982_6
-import Quillen.Notebook1982_7
-import Quillen.Notebook1982_8
-import Quillen.Notebook1982_12
-import Quillen.Notebook1982_13
-import Quillen.Notebook1983_4
-import Quillen.Notebook1983_10
-import Quillen.Notebook1983_LectureNotes3
-import Quillen.Notebook1983_LectureNotes8
-import Quillen.Notebook1983_LectureNotes15
-import Quillen.Notebook1983_ReviewGetzler
-import Quillen.Notebook1984_6
-import Quillen.Notebook1984_15
-import Quillen.Notebook1984_16
-import Quillen.Notebook1985_8
-import Quillen.Notebook1986_2
-import Quillen.Notebook1986_5
-import Quillen.Notebook1986_7
-import Quillen.Notebook1986_7Series
-import Quillen.Notebook1986_7Strict
-import Quillen.Notebook1986_7Durfee
-import Quillen.Notebook1986_12
-import Quillen.Notebook1987_5
-import Quillen.Notebook1987_11
-import Quillen.Notebook1987_12
-import Quillen.Notebook1987_13
-import Quillen.Notebook1987_13Cup
-import Quillen.Notebook1987_14
-import Quillen.Notebook1987_14Cyclic
-import Quillen.Notebook1988_1
-import Quillen.Notebook1988_1Cocycle
-import Quillen.Notebook1988_2
-import Quillen.Notebook1988_3
-import Quillen.Notebook1988_4
-import Quillen.Notebook1988_5
-import Quillen.Notebook1988_7
-import Quillen.Notebook1988_8
-import Quillen.Notebook1988_9
-import Quillen.Notebook1988_9Growth
-import Quillen.Notebook1988_10
-import Quillen.Notebook1988_10Bar
-import Quillen.Notebook1989_1
-import Quillen.Notebook1989_2
-import Quillen.Notebook1989_2Simplicial
-import Quillen.Notebook1989_2Whitehead
-import Quillen.Notebook1989_3
-import Quillen.Notebook1989_4
-import Quillen.Notebook1989_4Cochain
-import Quillen.Notebook1989_4Faithful
-import Quillen.Notebook1989_4Square
-import Quillen.Notebook1989_5
-import Quillen.Notebook1990_2
-import Quillen.Notebook1990_2Green
-import Quillen.Notebook1990_2Split
-import Quillen.Notebook1990_3
-import Quillen.Notebook1990_4
-import Quillen.Notebook1990_5
-import Quillen.Notebook1990_5Trace
-import Quillen.Notebook1991_4
-import Quillen.Notebook1991_4Separable
-import Quillen.Notebook1995_2
-import Quillen.Upstream.GrothendieckGroup
-import Quillen.Upstream.IsPerfectNormalClosure
-import Quillen.Upstream.IsSimpleModuleTrace
-import Quillen.Upstream.MatrixElementarySubgroup
-import Quillen.Upstream.MatrixTraceSubPowOdd
-import Quillen.Upstream.MulPowCommutator
-import Quillen.Upstream.QBinomial
-import Quillen.Upstream.RepResFunctor
+module
+
+public import Quillen.Notebook1968_1
+public import Quillen.Notebook1968_13
+public import Quillen.Notebook1968_13Rep
+public import Quillen.Notebook1968_14
+public import Quillen.Notebook1968_15
+public import Quillen.Notebook1968_16
+public import Quillen.Notebook1969_1
+public import Quillen.Notebook1969_4
+public import Quillen.Notebook1970_1
+public import Quillen.Notebook1970_5
+public import Quillen.Notebook1970_11
+public import Quillen.Notebook1970_14
+public import Quillen.Notebook1970_15
+public import Quillen.Notebook1971_1
+public import Quillen.Notebook1971_2
+public import Quillen.Notebook1971_2Normalizer
+public import Quillen.Notebook1971_3
+public import Quillen.Notebook1971_4
+public import Quillen.Notebook1971_7
+public import Quillen.Notebook1971_8
+public import Quillen.Notebook1971_10
+public import Quillen.Notebook1971_11
+public import Quillen.Notebook1971_11Central
+public import Quillen.Notebook1971_12
+public import Quillen.Notebook1971_12Kaloujnine
+public import Quillen.Notebook1971_12Nilpotent
+public import Quillen.Notebook1971_12Cover
+public import Quillen.Notebook1971_12Marks
+public import Quillen.Notebook1971_13
+public import Quillen.Notebook1971_14
+public import Quillen.Notebook1971_15
+public import Quillen.Notebook1972_1
+public import Quillen.Notebook1972_2
+public import Quillen.Notebook1972_4
+public import Quillen.Notebook1972_6
+public import Quillen.Notebook1972_8
+public import Quillen.Notebook1972_8Chess
+public import Quillen.Notebook1972_9
+public import Quillen.Notebook1972_9Finite
+public import Quillen.Notebook1972_9_5
+public import Quillen.Notebook1972_11
+public import Quillen.Notebook1972_Mixed
+public import Quillen.Notebook1972_MixedAlt
+public import Quillen.Notebook1973_3
+public import Quillen.Notebook1973_5
+public import Quillen.Notebook1973_6
+public import Quillen.Notebook1973_6Doset
+public import Quillen.Notebook1973_8
+public import Quillen.Notebook1973_8Splitting
+public import Quillen.Notebook1973_12
+public import Quillen.Notebook1974_3
+public import Quillen.Notebook1974_16
+public import Quillen.Notebook1974_17
+public import Quillen.Notebook1975_21
+public import Quillen.Notebook1975_21Filtration
+public import Quillen.Notebook1976_1
+public import Quillen.Notebook1982_3
+public import Quillen.Notebook1982_5
+public import Quillen.Notebook1982_6
+public import Quillen.Notebook1982_7
+public import Quillen.Notebook1982_8
+public import Quillen.Notebook1982_12
+public import Quillen.Notebook1982_13
+public import Quillen.Notebook1983_4
+public import Quillen.Notebook1983_10
+public import Quillen.Notebook1983_LectureNotes3
+public import Quillen.Notebook1983_LectureNotes8
+public import Quillen.Notebook1983_LectureNotes15
+public import Quillen.Notebook1983_ReviewGetzler
+public import Quillen.Notebook1984_6
+public import Quillen.Notebook1984_15
+public import Quillen.Notebook1984_16
+public import Quillen.Notebook1985_8
+public import Quillen.Notebook1986_2
+public import Quillen.Notebook1986_5
+public import Quillen.Notebook1986_7
+public import Quillen.Notebook1986_7Series
+public import Quillen.Notebook1986_7Strict
+public import Quillen.Notebook1986_7Durfee
+public import Quillen.Notebook1986_12
+public import Quillen.Notebook1987_5
+public import Quillen.Notebook1987_11
+public import Quillen.Notebook1987_12
+public import Quillen.Notebook1987_13
+public import Quillen.Notebook1987_13Cup
+public import Quillen.Notebook1987_14
+public import Quillen.Notebook1987_14Cyclic
+public import Quillen.Notebook1988_1
+public import Quillen.Notebook1988_1Cocycle
+public import Quillen.Notebook1988_2
+public import Quillen.Notebook1988_3
+public import Quillen.Notebook1988_4
+public import Quillen.Notebook1988_5
+public import Quillen.Notebook1988_7
+public import Quillen.Notebook1988_8
+public import Quillen.Notebook1988_9
+public import Quillen.Notebook1988_9Growth
+public import Quillen.Notebook1988_10
+public import Quillen.Notebook1988_10Bar
+public import Quillen.Notebook1989_1
+public import Quillen.Notebook1989_2
+public import Quillen.Notebook1989_2Simplicial
+public import Quillen.Notebook1989_2Whitehead
+public import Quillen.Notebook1989_3
+public import Quillen.Notebook1989_4
+public import Quillen.Notebook1989_4Cochain
+public import Quillen.Notebook1989_4Faithful
+public import Quillen.Notebook1989_4Square
+public import Quillen.Notebook1989_5
+public import Quillen.Notebook1990_2
+public import Quillen.Notebook1990_2Green
+public import Quillen.Notebook1990_2Split
+public import Quillen.Notebook1990_3
+public import Quillen.Notebook1990_4
+public import Quillen.Notebook1990_5
+public import Quillen.Notebook1990_5Trace
+public import Quillen.Notebook1991_4
+public import Quillen.Notebook1991_4Separable
+public import Quillen.Notebook1995_2
+
+@[expose] public section
 
 /-
 The Quillen library: precise statements read in Daniel Quillen's research notebooks (Clay

@@ -1,4 +1,8 @@
-import Bourbaki.Upstream.AeNormSqLeOfInner
+module
+
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.AeNormSqLeOfInner
+
+@[expose] public section
 
 /-!
 # Bourbaki, rédaction n° 551 (Cartier, 1970), Annexe 2, Th. 6: from the square to the diagonal
@@ -24,10 +28,11 @@ measures (`MeasureTheory.Measure.prod_prod`) as soon as `m` is s-finite.
 * `ae_norm_sq_le`: Th. 6 (b) ⇒ (c), for `m` s-finite and a separable real inner product space;
 * `ae_norm_sq_le_of_abs`: the same with the hypothesis `|⟪f t, f t'⟫| ≤ M` of the page.
 
-The proofs are general and live in `Bourbaki/Upstream/AeNormSqLeOfInner.lean`
+The proofs are general and live in lean-pool's
+`LeanPool.LinearAlgebraCombinatoricsAndAnalysis.AeNormSqLeOfInner`
 (`MeasureTheory.measure_eq_zero_of_forall_lt_inner`, `lt_real_inner_of_dist_lt`,
-`MeasureTheory.ae_norm_sq_le_of_ae_inner_le`, `MeasureTheory.ae_norm_sq_le_of_ae_abs_inner_le`);
-the names below are aliases kept for the articles that cite them.
+`MeasureTheory.ae_norm_sq_le_of_ae_inner_le`, `MeasureTheory.ae_norm_sq_le_of_ae_abs_inner_le`); the
+names below are aliases kept for the articles that cite them.
 -/
 
 open MeasureTheory TopologicalSpace

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1972-2, pp. 20–21 and p. 46: splitting a finite-rank endomorphism; an integral
@@ -190,7 +194,8 @@ theorem integral_inner {a b x : ℝ} (ha : -1 < a) (hb : -1 < b) (hb0 : b ≠ 0)
     convert (h1.inv hne).const_mul (-(1 / b)) using 1
     field_simp
   have hcont : ContinuousOn (fun y => ((1 + a * x + b * y) ^ 2)⁻¹) (Set.uIcc 0 (1 - x)) :=
-    ContinuousOn.inv₀ (by fun_prop) fun y hy => (pow_pos (hpos y hy) 2).ne'
+    (((continuous_const.add (continuous_const.mul continuous_id)).pow 2).continuousOn).inv₀
+      fun y hy => (pow_pos (hpos y hy) 2).ne'
   rw [integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable]
   simp only [mul_zero, add_zero]
   ring
@@ -235,8 +240,10 @@ theorem integral_simplex {a b : ℝ} (ha : -1 < a) (hb : -1 < b) (ha0 : a ≠ 0)
   have hcont : ContinuousOn
       (fun x => (1 / b) * (1 / (1 + a * x) - 1 / (1 + a * x + b * (1 - x)))) (Set.uIcc 0 1) :=
     continuousOn_const.mul <|
-      (continuousOn_const.div (by fun_prop) fun x hx => (hpos1 x hx).ne').sub
-        (continuousOn_const.div (by fun_prop) fun x hx => (hpos2 x hx).ne')
+      (continuousOn_const.div (g := fun x => 1 + a * x) (by fun_prop)
+        fun x hx => (hpos1 x hx).ne').sub
+        (continuousOn_const.div (g := fun x => 1 + a * x + b * (1 - x)) (by fun_prop)
+          fun x hx => (hpos2 x hx).ne')
   rw [integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable]
   simp only [G, mul_one, mul_zero, add_zero, sub_self, log_one, zero_div, sub_zero]
   have hba : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)

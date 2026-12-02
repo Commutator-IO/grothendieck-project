@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, 1983 lecture notes 15 (Patterson), p. 1: the ball model and the hyperboloid

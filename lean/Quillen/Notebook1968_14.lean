@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Quillen, notebook 1968-14, pp. 27–28: maps whose preimages of closed sets away from `A` are compact
@@ -93,7 +97,7 @@ theorem isProperMap_codRestrict (hf : Continuous f) (hfA : ∀ v, f v ∉ A)
     IsProperMap (codRestrict f Aᶜ hfA) := by
   rw [isProperMap_iff_isCompact_preimage]
   refine ⟨hf.codRestrict hfA, fun K hK => ?_⟩
-  have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
+  have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtypeVal
   have hdisj : Disjoint (Subtype.val '' K) A :=
     Set.disjoint_left.2 (by rintro _ ⟨y, -, rfl⟩; exact y.2)
   have heq : codRestrict f Aᶜ hfA ⁻¹' K = f ⁻¹' (Subtype.val '' K) := by
