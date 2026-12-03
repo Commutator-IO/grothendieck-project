@@ -38,7 +38,7 @@ const STATUS = { candidate: 'piste ouverte', unsearched: 'piste ouverte', refute
 const byFile = new Map();
 for (const block of findings.split(/\n\s*\{\n(?=\s*id: )/).slice(1)) {
   if (field(block, 'kind') !== 'mathematical') continue;
-  const lean = /\blean: \{\s*file: (?:'([^']+)'|"([^"]+)")/.exec(block);
+  const lean = /\blean: \{\s*(?:scope: '[^']*',\s*)?file: (?:'([^']+)'|"([^"]+)")/.exec(block);
   if (!lean) continue;
   const file = lean[1] ?? lean[2];
   (byFile.get(file) ?? byFile.set(file, []).get(file)).push({ id: field(block, 'id'), status: field(block, 'status') });
