@@ -8,6 +8,8 @@
 
 \rubrique{Énoncés} Le premier énoncé calcule la classe de Chern totale du faisceau d'un point de $\mathbf P^r$. Pour $r = 1$ on trouve $1 + \eta$, pour $r = 2$, $1 - \eta^2$, et pour $r = 3$, $1 + 2\eta^3$ : le coefficient $(r-1)!$ grandit avec la dimension. Le second en tire une conséquence : si la classe $y$ du diviseur $Y$ est tuée par $(r-1)!$, le terme correctif disparaît, et l'image directe $i_!(\mathcal O_Y)$ a pour classe de Chern totale~$1$. Si cette classe est non nulle dans $K$, elle échappe entièrement aux classes de Chern entières ; c'est l'énoncé encadré plus bas, dont la non-nullité n'est pas vérifiée. Pour $r \leq 2$, le coefficient vaut $\pm 1$, l'hypothèse force $y = 0$, et le phénomène ne se produit pas.
 
+\noindent\emph{L'idée.} Les exposants $(-1)^i\binom ri$ sont ceux de la différence $r$-ième, qui annule tout polynôme en $i$ de degré $< r$ et envoie $i^r$ sur $(-1)^r r!$. Dans le logarithme du produit, les termes en $\eta^k$, $k < r$, disparaissent donc, et le terme en $\eta^r$, divisé par $r$ comme dans le développement de $\log(1 - i\eta)$, laisse $(r-1)!$. Le second énoncé est le même calcul où $\eta$ devient $\eta/(1 - y)$, et l'hypothèse $(r-1)!\,y = 0$ égalise les deux termes correctifs.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 9, la classe de Chern d'un point\piste{2-trivial-total-chern-class}]\label{thm:2-point}
 Soient $r \geq 1$ et $A$ un anneau commutatif. Dans $A[\eta]/(\eta^{r+1})$,
@@ -30,6 +32,8 @@ c'est-à-dire $c(i_!(\mathcal O_Y)) = 1$ dans ce modèle.
 \noindent Les deux énoncés tiennent tels que la lecture les donne (\texttt{chernPoint}, \texttt{chernImmersion}, dans \href{\leanblob/AlgebraicGeometry/Folder2.lean}{\texttt{Folder2.\allowbreak{}lean}}). Le premier est démontré sur $\mathbf Z$ par la dérivée logarithmique, au lieu du logarithme de la lecture, puis transporté à tout anneau ; le second en découle, le produit des dénominateurs étant celui des numérateurs où $\eta$ est remplacé par $\eta/(1 - y)$. La page~13 suppose $y$ dans $A^1(X)$ ; seules servent l'inversibilité de $1 - y$ et l'hypothèse $(r-1)!\,y = 0$.
 
 Au bas de la page~13, un \emph{N.B.} donne lui-même l'exemple : $X$ une courbe elliptique d'origine $0$, $a \neq 0$ un point tel que $a + a = 0$, $x = (a) - (0)$ la classe d'un diviseur de degré zéro, et $r = 3$. La page affirme que $y = i_!(x)$ n'est pas nul, et que pourtant \q{les coefficients de la classe de Chern sont nuls}. Dans le même modèle, $x = [\mathcal O_a] - [\mathcal O_0] = [\mathcal O(-0)] - [\mathcal O(-a)]$, et l'on note $p$, $q$ les classes des points $0$ et $a$ dans $A^1(X)$. Sur une courbe, $p^2 = q^2 = 0$, et $a + a = 0$ donne $2(p - q) = 0$.
+
+\noindent\emph{L'idée.} Le même calcul vaut avec $1 - p$ et $1 - q$ à la place de $1$ et $1 - y$ : chaque produit vaut $1$ plus un terme correctif en $\eta^r$, et comme $p^2 = q^2 = 0$, les deux termes diffèrent d'un multiple de $r!\,(p - q)\,\eta^r$. Sur la courbe elliptique, $a + a = 0$ donne $2(p - q) = 0$, ce qui suffit pour $r = 3$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 13, le \emph{N.B.} : la classe de Chern de $i_!(x)$]\label{thm:2-nb}
@@ -63,6 +67,8 @@ c(\xi^n) = \prod_{i=0}^{n} (1 - i\zeta)^{(-1)^i \binom ni} = 1 + (-1)^{n-1}(n-1)
 le produit de la page~9 calculé plus haut. On prend donc $CK = \mathbf Z[\zeta]/I$, où $I$ est engendré par les $a_m \zeta^m$, $a_m$ le coefficient de $\zeta^m$ dans ce produit, et $GK = \mathbf Z[\zeta]/(\zeta^n)$. Les $a_m$ sont nuls pour $1 \leq m < n$, de sorte que $I \subset (\zeta^n)$ et que $\varphi_K$ est bien définie.
 
 Pour $n = 3$, la relation de degré~$3$ est $2\zeta^3 = 0$. Pour que $CK$ ait de la torsion, il faut encore que $\zeta^3$ ne soit pas nul dans $CK$ ; la page l'affirme sans le montrer.
+
+\noindent\emph{L'idée.} La seule relation que $CK$ connaisse en degré~$n$ est $(n-1)!\,\zeta^n = 0$, alors que $GK$ impose $\zeta^n = 0$ : pour $n \geq 3$, $\zeta^n$ est un élément de torsion que $\varphi_K$ envoie sur $0$. Pour voir qu'il n'est pas nul, il suffit d'un anneau où les relations de $CK$ valent et où $h^n \neq 0$, celui des polynômes tronqués à coefficients dans $\mathbf Z/(n-1)!$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 21, cas $n \geq 3$\piste{2-chern-ring-not-injective-pn}]

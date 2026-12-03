@@ -89,6 +89,8 @@ Pour $j \in I$, soit $p_j : A \otimes_k M \to A$ l'application $A$-linéaire $f 
 dont le coefficient de $t^n$ est $1$. Or $E(f) = 0$, et $1 \neq 0$ dans $k$.
 \end{proof}
 
+\noindent\emph{L'idée.} Une série formelle peut faire intervenir une infinité de constantes $x_{i_n}$, alors qu'un élément de $A \otimes_k \Omega_{k/\mathbf Q} \simeq A^{(I)}$ n'a qu'un nombre fini de coordonnées non nulles. Une dérivation qui prolonge $d$ devrait envoyer $\sum_n x_{i_n} t^n$ sur un élément qui a une coordonnée non nulle selon une infinité de $dx_{i_n}$. La lissité formelle, qui fournirait une telle dérivation par une rétraction, tombe avec elle.
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 22 et 24, obstruction différentielle sur {$k[[t]]$}, topologie discrète, forme complétée par l'édition\pisteresolue{22-power-series-discrete-obstruction}]
 Soient $k = \mathbf Q(x_i : i \in I)$, avec $I$ infini, et $A = k[[t]]$. Les $dx_i$ forment une base de $\Omega_{k/\mathbf Q}$, si bien que $A \otimes_k \Omega_{k/\mathbf Q} \simeq A^{(I)}$ ; aucune dérivation $D : A \to A \otimes_k \Omega_{k/\mathbf Q}$ ne vérifie $D(c) = 1 \otimes dc$ pour tout $c \in k$, et $A$ n'est pas formellement lisse sur $k$ pour la topologie discrète.
@@ -119,6 +121,8 @@ Les $da$, $a \in K$, engendrent $\Omega_{K/k}$ ; on en extrait une base, infinie
 \begingroup\raggedright
 \noindent Voir \texttt{no\_derivation\_of\_field} et \texttt{not\_formallySmooth\_of\_field} dans \href{\leanblob/RingTheory/Folder22.lean}{\texttt{Folder22.\allowbreak{}lean}}. La page prend $n > 0$ variables $t_1, \ldots, t_n$ ; l'énoncé suivant ramène ce cas à une seule variable. Elle conclut que $A$ \q{n'est pas f.\ lisse sur $K$ relativement à $k$, et a fortiori n'est pas f.\ lisse sur $k$} : le \q{relativement à $k$} nomme vraisemblablement l'obstruction ci-dessus, et le \q{a fortiori} suppose une notion relative que le dossier ne définit pas ; il n'est pas démontré ici. Pour $k = \mathbf Q$ et $K = \mathbf Q(x_i : i \in I)$, c'est l'exemple des pages~22 et~24.\par\endgroup
 
+\noindent\emph{L'idée.} Les séries en une variable se plongent dans $A$ par $t \mapsto t_1$, et $A$ s'y projette en annulant $t_2, \ldots, t_n$. Une dérivation sur $A$ donnerait donc, par composition, une dérivation sur $K[[t]]$ qui prolonge encore $d$, ce que le cas d'une variable exclut.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 23, en $n$ variables\piste{22-p23-proposition-reconstruction}]
 Soient $k$ un anneau commutatif, $K$ un corps qui est une $k$-algèbre, avec $\Omega_{K/k}$ de dimension infinie sur $K$, et $A = K[[t_1, \ldots, t_n]]$, $n \geq 1$. Aucune dérivation $D : A \to A \otimes_K \Omega_{K/k}$ ne vérifie $D(c) = 1 \otimes dc$ pour tout $c \in K$, et $A$ n'est pas formellement lisse sur $K$ pour la topologie discrète.
@@ -148,6 +152,8 @@ k \arrow[r, no head] & K
 \end{tikzcd}
 \]
 
+\noindent\emph{L'idée.} En caractéristique $p$, toute dérivation tue les puissances $p$-ièmes. Dans $K$, où $a_0$ et $a_1$ en sont, on a donc $dy = a_1\,dx$, relation que $k$ ne voit pas, puisque $a_1 \notin k$. L'élément $1 \otimes dy - a_1 \otimes dx$ meurt ainsi dans $\Omega_{K/k'}$, alors que la dérivation $\partial/\partial y$ de $k$, qui tue $k'$, le détecte avant l'extension des scalaires.
+
 \begin{encadre}
 \begin{contrexemple}[Grothendieck, pages 26 et 28, noyau des différentielles, dans la spécialisation de la page 28\piste{22-differentials-kernel-counterexample}]\label{thm:22-differentielles}
 Soient $p$ un nombre premier, $K = \mathbb F_p(x, b_0, b_1)$ le corps des fractions rationnelles en trois indéterminées, $a_i = b_i^p$, $y = a_0 + a_1 x$, $k = \mathbb F_p(x, y) \subset K$ et $k' = k \cap K^p$. L'application $K \otimes_k \Omega_{k/k'} \to \Omega_{K/k'}$ n'est pas injective : $1 \otimes dy - a_1 \otimes dx$ est un élément non nul de son noyau.
@@ -162,6 +168,8 @@ Toute dérivation de $K$ tue les puissances $p$-ièmes, donc $dy = a_1\,dx$ dans
 La démonstration ne calcule pas $k'$ : elle établit seulement que $\partial/\partial y$ le tue, c'est-à-dire la $p$-liberté de $(x, y)$ sur $k'$ que la page~28 démontre par l'absurde. Le but est $\Omega_{K/k'}$, qui est le $\Omega^1_K$ de la page puisque $k'$ est formé de puissances $p$-ièmes (lemme~\ref{thm:22-identification} ci-dessous). Pour $p = 2$ la spécialisation est l'exemple entier ; le cas général est le contre-exemple~\ref{thm:22-differentielles-general}.
 \end{remarque}
 
+\noindent\emph{L'idée.} En caractéristique $p$, $d(w^p) = p\,w^{p-1}\,dw = 0$ : toute dérivation tue les puissances $p$-ièmes. Déclarer constants les éléments de $S$ n'impose donc à $\Omega_{B/R}$ aucune relation nouvelle.
+
 \begin{encadre}
 \begin{lemme}[identification $\Omega_{K/k'} = \Omega_K$]\label{thm:22-identification}
 Soient $R \to S \to B$ des homomorphismes d'anneaux commutatifs, $B$ de caractéristique $p$, tels que l'image de $S$ dans $B$ soit formée de puissances $p$-ièmes. Alors $\Omega_{B/R} \to \Omega_{B/S}$ est bijective. En particulier $\Omega_K = \Omega_{K/\mathbb F_p} \to \Omega_{K/k'}$ est un isomorphisme pour tout $k' \subset K^p$.
@@ -172,6 +180,8 @@ Soient $R \to S \to B$ des homomorphismes d'anneaux commutatifs, $B$ de caracté
 La suite $B \otimes_S \Omega_{S/R} \to \Omega_{B/R} \to \Omega_{B/S} \to 0$ est exacte, et sa première flèche envoie $b \otimes ds$ sur $b\, d(w^p) = p\, b\, w^{p-1}\, dw = 0$ si $s$ a pour image $w^p$ ; elle est donc nulle (Lean : \texttt{map\_bijective\_of\_pow}, \texttt{omega\_kPrimeOf\_bijective}).
 \end{proof}
 
+\noindent\emph{L'idée.} Le mécanisme est celui de la spécialisation, avec $y' = \sum_i i\, a_i x^{i-1}$ à la place de $a_1$ : $dy = y'\,dx$ dans $K$, et tout revient à voir que $y' \notin k$. On s'y ramène au cas précédent en envoyant $b_i$ sur $0$ pour $i \geq 2$.
+
 \begin{encadre}
 \begin{contrexemple}[Grothendieck, pages 26 et 28, noyau des différentielles, l'exemple général\piste{22-differentials-kernel-counterexample}]\label{thm:22-differentielles-general}
 Soient $p$ un nombre premier, $K = \mathbb F_p(x, b_0, \ldots, b_{p-1})$, $a_i = b_i^p$, $y = \sum_{i=0}^{p-1} a_i x^i$, $k = \mathbb F_p(x, y) \subset K$ et $k' = k \cap K^p$. Alors $\Omega_{k/k'} \otimes_k K \to \Omega_K$ n'est pas injective ; de façon équivalente, $dy - y'\,dx$, où $y' = \sum_i i\, a_i x^{i-1}$, est dans le noyau de $\Omega_k \otimes_k K \to \Omega_K$ sans être dans le sous-$K$-espace engendré par les $dc \otimes 1$, $c \in k'$.
@@ -181,6 +191,8 @@ Soient $p$ un nombre premier, $K = \mathbb F_p(x, b_0, \ldots, b_{p-1})$, $a_i =
 \begin{proof}
 C'est l'argument de la spécialisation. Il vaut pour tout plongement $k \to K$, où $k = \mathbb F_p(x, y)$, avec $dy = y'\,dx$ pour toute dérivation de $K$ et $y' \notin k$ : si $c = w^p \in k'$, la règle de dérivation des fonctions composées pour $\partial_x$ donne $0 = \partial c/\partial x + y'\, \partial c/\partial y$, donc $\partial c/\partial y = 0$, et $\partial/\partial y$ fournit une forme linéaire qui tue les $dc \otimes 1$, $c \in k'$, et vaut $1$ sur $dy - y'\,dx$. Ici $dy = y'\,dx$ car les $a_i$ sont des puissances $p$-ièmes. Reste $y' \notin k$, conséquence de l'indépendance algébrique de $x, y, y'$ : la spécialisation $b_0 \mapsto T_1$, $b_1 \mapsto T_2$, $b_i \mapsto 0$ pour $i \geq 2$ envoie $(x, y, y')$ sur $(T_0, T_1^p + T_2^p T_0, T_2^p)$, le triplet de la spécialisation, dont l'indépendance est démontrée plus haut. On conclut comme pour $a_1$ (Lean : \texttt{contre\_exemple\_general}, \texttt{contre\_exemple\_general\_span}, \texttt{not\_injective\_to\_omega}, \texttt{ker\_not\_span}, \texttt{tripleG\_injective}).
 \end{proof}
+
+\noindent\emph{L'idée.} Pour la topologie $t$-adique, on ne relève que des morphismes qui annulent une puissance de $t$. L'image relevée de $t$ est alors nilpotente, et une série s'y évalue comme une somme finie ; rien n'est demandé à $k$.
 
 \begin{encadre}
 \begin{theoreme}[Pages 22 et 24, la moitié $t$-adique\pisteresolue{22-power-series-discrete-obstruction}]\verifie[\leanblobmain]{RingTheory/Folder22Adic}
@@ -193,6 +205,8 @@ Soit $c \in C$ un relèvement de $\psi(t)$. Si $\psi(t^m) = 0$, alors $c^m \in J
 \end{proof}
 
 \noindent La notion est celle de l'étiquette 07NI du Stacks Project, sous la forme élémentaire de 07EC (EGA~$0_{\mathrm{IV}}$~19.3.1), prise dans la bibliothèque d'AxiomMath \cite{axiomstacks}. Voir \texttt{formallySmoothNAdic\_C\_X} et \texttt{adic\_not\_discrete} dans \href{\leanblobmain/RingTheory/Folder22Adic.lean}{\texttt{Folder22Adic.\allowbreak{}lean}}. La démonstration ne demande rien sur $k$ : le contraste de la page tient tout entier à la topologie. Le théorème de la page sur les corps, qui passe par les anneaux de Cohen, n'est pas repris ici.
+
+\noindent\emph{L'idée.} Le critère sépare les deux directions de $f$ : la platitude règle la direction de $A$, et la fibre spéciale $k \otimes_A B$, algèbre sur un corps, porte le reste. Sur un corps, la lissité formelle $\mathfrak m$-adique est la régularité géométrique, celle qui résiste à toute extension finie du corps de base ; aucune hypothèse sur l'extension résiduelle n'intervient.
 
 \begin{encadre}
 \begin{theoreme}[Pages 12 à 18, corollaire~3.13 sans hypothèse sur l'extension résiduelle, et question~1]\verifie[\leanblobmain]{RingTheory/Folder22CohenAlgebras}

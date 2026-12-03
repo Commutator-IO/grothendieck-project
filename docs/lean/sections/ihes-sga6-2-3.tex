@@ -6,7 +6,8 @@
 
 Il faut rappeler ce qu'on demande aux triangles. Une catégorie \emph{prétriangulée} est une catégorie additive munie d'un foncteur de translation $X \mapsto X[1]$, inversible, et d'une classe de triangles $X \to Y \to Z \to X[1]$, dits distingués, telle que : un triangle isomorphe à un triangle distingué est distingué ; pour tout $X$, le triangle $X \xrightarrow{\mathrm{id}} X \to 0 \to X[1]$ est distingué ; tout morphisme $X \to Y$ se complète en un triangle distingué ; $X \to Y \to Z \to X[1]$ est distingué si et seulement si sa rotation $Y \to Z \to X[1] \to Y[1]$ l'est (au signe près) ; enfin un carré commutatif entre deux triangles distingués se complète en un morphisme de triangles. Une catégorie triangulée vérifie de plus l'axiome de l'octaèdre, qui ne sert pas ici.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Chaque égalité se lit sur un triangle distingué bien choisi : la rotation de $X \to X \to 0 \to X[1]$ donne $\mathrm{cl}(X[1]) = -\mathrm{cl}(X)$, et le triangle scindé donne la somme directe. La translation fournit ainsi des opposés parmi les objets eux-mêmes, et toute différence de classes devient la classe d'une seule somme directe.
+
 \begin{encadre}
 \begin{enonce}[Notes, vues 1 et 2]
 Soit $\mathcal C$ une catégorie triangulée. Dans $K(\mathcal C)$ :
@@ -48,6 +49,8 @@ Le sens \q{si} est un calcul : la classe de $B \oplus A[1] \oplus C[1]$ est $\ma
 \]
 pour un complexe $X^\bullet$ fini. La même égalité est en marge de la vue~2 de la pièce voisine \texttt{FG\_IL\_5\_SGA6\_2\_1}, pour la somme alternée des classes. Elle dit que la caractéristique d'Euler d'un complexe ne dépend que de sa cohomologie. En particulier, un complexe exact a une somme alternée nulle : pour $0 \to K \to K^2 \to K \to 0$ exacte, $1 - 2 + 1 = 0$. On la démontre ici pour la dimension.
 
+\noindent\emph{L'idée.} Le théorème du rang coupe chaque $V^i$ en cycles et bords, $\dim V^i = \dim \ker d^i + \dim \operatorname{im} d^i$, tandis que $\dim H^i = \dim \ker d^i - \dim \operatorname{im} d^{i-1}$. La différence des deux sommes alternées ne garde que les dimensions des bords, qui y paraissent chacune deux fois avec des signes opposés et se compensent.
+
 \begin{encadre}
 \begin{enonce}[Notes, vue~3, propriété~5, pour $\chi = \dim$]
 Soit $V^0 \xrightarrow{d^0} V^1 \xrightarrow{d^1} \cdots \xrightarrow{d^{n-1}} V^n \to 0$ un complexe d'espaces vectoriels de dimension finie sur un corps, éventuellement gauche ($d^{i+1} \circ d^i = 0$). Avec $H^i = \ker d^i / \operatorname{im} d^{i-1}$,
@@ -62,6 +65,8 @@ Notons $z_i = \dim \ker d^i$ et $b_i = \dim \operatorname{im} d^{i-1}$, avec $b_
 \end{proof}
 
 \emph{Le quotient de Verdier.} La vue~3 énonce encore, avec la mention \q{à vérifier}, que pour une sous-catégorie triangulée \emph{épaisse} $\mathcal D$ d'une catégorie triangulée $\mathcal C$ la suite $K(\mathcal D) \to K(\mathcal C) \to K(\mathcal C/\mathcal D) \to 0$ est exacte. Le quotient $\mathcal C/\mathcal D$ est la localisation de Verdier : on inverse les morphismes dont le cône est dans $\mathcal D$ ; épaisse veut dire ici stable par facteurs directs.
+
+\noindent\emph{L'idée.} Le foncteur $L$ annule $\mathcal D$, d'où la nullité de la composée, et tout objet du quotient est un $L(X)$, d'où la surjectivité. Pour l'exactitude au milieu, on construit l'inverse $\mathrm{cl}(L X) \mapsto [X]$ modulo l'image de $K(\mathcal D)$ : un isomorphisme de $\mathcal C/\mathcal D$ est fait de morphismes à cône dans $\mathcal D$, qui ne changent la classe que d'un élément de cette image, et l'épaisseur garantit que $L X \simeq 0$ seulement si $X \in \mathcal D$.
 
 \begin{encadre}
 \begin{enonce}[Notes, vue~3]

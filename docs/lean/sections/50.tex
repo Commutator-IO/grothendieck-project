@@ -14,6 +14,8 @@ Les identités (1)--(3) de la page~9 valent : $\psi(D_\xi(\alpha, \beta)) = \alp
 
 \noindent L'énoncé tient. Les théorèmes \texttt{nu\_mul}, \texttt{charPoly\_unique} et \texttt{charPoly\_monic} sont dans le fichier \href{\leanblob/AlgebraicGeometry/Folder50.lean}{\texttt{Folder50.\allowbreak{}lean}}.
 
+\noindent\emph{L'idée.} La trace se lit sur le coefficient de $n^{2r-1}$ dans $\nu(\alpha + n)$. Or $(\alpha + n)^*\xi = n^2\xi + n\,D_\xi(\alpha) + \alpha^*\xi$, et l'axiome du degré donne $\nu(\alpha + n)\,I(\xi^r)$ comme l'intersection $r$-ième de cette classe ; en développant, le terme en $n^{2r-1}$ vient des $r$ façons de placer une fois $D_\xi(\alpha)$ parmi des $\xi$, termes que la symétrie de $I$ rend égaux.
+
 \begin{encadre}
 \begin{theoreme}[D'après la page 8, avec $I$ symétrique\piste{50-axiomatic-trace-formula}]
 Si $I$ est symétrique, $\mathrm{tr}(\alpha)\, I(\xi^r) = r\, I(\xi^{r-1}, D_\xi(\alpha))$ pour tout $\alpha \in E$. En particulier $\mathrm{tr}(\alpha'\alpha)\, I(\xi^r) = 2r\, I(\xi^{r-1}, \alpha^*\xi)$ et $\mathrm{tr}(\alpha\alpha')\, I(\xi^r) = 2r\, I(\xi^{r-1}, \alpha'^*\xi)$.
@@ -28,6 +30,8 @@ On a $\psi((\alpha + n)^*\xi) = (\alpha' + n)(\alpha + n) = n^2 + n(\alpha + \al
 La page~6 écrit $\alpha^*\xi$ en regard de $\mathrm{tr}(\alpha\alpha')$ ; les axiomes donnent $\alpha^*\xi$ pour $\alpha'\alpha$ et $\alpha'^*\xi$ pour $\alpha\alpha'$. L'égalité des deux formes est $\mathrm{tr}(\alpha\alpha') = \mathrm{tr}(\alpha'\alpha)$, que le cadre ne donne pas sans autre argument.
 \end{remarque}
 
+\noindent\emph{L'idée.} Sans symétrie, les $r$ termes où $D_\xi(\alpha)$ figure une fois n'ont aucune raison d'être égaux, et la trace ne voit que leur somme. Ici $r = 2$ et $I(x, y) = x_1y_2$ ne lit qu'une coordonnée de chaque argument : la somme $I(D_\xi(\alpha), \xi) + I(\xi, D_\xi(\alpha))$ vaut $2 + 0$ et donne bien la trace, mais aucun des deux termes, doublé, ne la donne.
+
 \begin{encadre}
 \begin{contrexemple}[Contre-exemple de l'édition, $I$ non symétrique]
 Soient $E = N = \mathbf Z^2$, d'involution triviale, $\psi = \mathrm{id}$, $\alpha^*\eta = \alpha^2\eta$, $\xi = (1, 1)$, $r = 2$, $I(x, y) = x_1y_2$, $\nu(u) = u_1^2u_2^2$, $N^+ = \mathbf N^2$, $N^> = (\mathbf N \setminus \{0\})^2$. Tous les axiomes sont satisfaits, et pour $\alpha = (1, 0)$ on a $\mathrm{tr}(\alpha)\, I(\xi^2) = 2$, tandis que $2\, I(D_\xi(\alpha), \xi) = 4$ et $2\, I(\xi, D_\xi(\alpha)) = 0$.
@@ -39,6 +43,8 @@ $I(u^2x, u^2y) = u_1^2u_2^2\, x_1y_2$, $I$ est $> 0$ sur $(N^>)^2$, $(1, 1)$ et 
 \end{proof}
 
 \noindent L'axiome (e) dit seulement $I$ $r$-linéaire. Dans ce modèle, la formule échoue que $D_\xi(\alpha)$ soit placé en premier ou en second.
+
+\noindent\emph{L'idée.} La positivité de $\mathrm{tr}(\alpha'\alpha)$ viendrait de ce que $\alpha^*\xi$ est une classe positive non nulle, et aucun axiome n'interdit à $\alpha^*\xi$ d'être nul pour $\alpha \neq 0$. Dans une algèbre de quaternions dégénérée où $i^2 = 0$, l'élément $i$ est non nul mais $i'i = 0$, et le degré, qui ne voit que la partie réelle, ne le distingue pas de~$0$.
 
 \begin{encadre}
 \begin{contrexemple}[Contre-exemple de l'édition, le Corollaire de la page 6]

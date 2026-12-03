@@ -4,7 +4,8 @@
 
 \rubrique{Conventions} Comme dans la lecture, on prend dans d) l'intérieur relatif à l'adhérence.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} On retire la réunion des frontières des éléments de $\mathcal L$, fermé rare d'après la page~8 ; le reste se découpe en cellules ouvertes, et l'on recommence sur la partie retirée, la condition e) arrêtant la récurrence. La décomposition est la plus grossière parce qu'une cellule d'une décomposition concurrente qui rencontre la frontière d'un $Y \in \mathcal L$ y est contenue.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 14\piste{121-coarsest-cell-decomposition}]
 Soit $\mathcal F$ une algèbre de Boole de parties d'un espace topologique, stable par adhérence, dont chaque membre contient un ouvert dense de son adhérence, et dans laquelle toute suite décroissante de membres fermés, chacun rare dans le précédent, aboutit à $\varnothing$. Toute sous-famille finie $\mathcal L \subset \mathcal F$ admet une décomposition cellulaire $\mathcal F$-admissible dont chaque élément de $\mathcal L$ est réunion de cellules, et parmi ces décompositions une plus grossière que toutes les autres.
@@ -14,6 +15,8 @@ Soit $\mathcal F$ une algèbre de Boole de parties d'un espace topologique, stab
 \noindent L'énoncé tient : voir \texttt{page14}, avec le lemme de la page~8 (\texttt{Tame.\allowbreak{}rare\_bd}), dans \href{\leanblob/Topology/Folder121.lean}{\texttt{Folder121.\allowbreak{}lean}}. La récurrence porte sur un fermé $Z \in \mathcal F$ quelconque à la place de $X$ (\texttt{exists\_coarsest}), la frontière d'un membre étant prise relativement à $Z$. La page affirme sans argument que la décomposition obtenue est la plus grossière ; l'argument de l'édition (\texttt{subset\_bd}) est qu'une cellule d'une décomposition dont $Y$ est réunion de cellules, si elle rencontre la frontière de $Y$, y est contenue, de sorte que toute décomposition admissible convenable se restreint à la partie retirée et raffine les cellules ouvertes.
 
 La page~9 ajoute la condition f) : pour $B, C$ fermés de $\mathcal F$, les composantes connexes du localement fermé $B \setminus C$ sont en nombre fini et appartiennent à $\mathcal F$ (\lot{121}{1}{9}). La remarque de la page~16 en tire la version à cellules connexes (\lot{121}{1}{16}).
+
+\noindent\emph{L'idée.} La récurrence est la même, chaque cellule ouverte étant remplacée par ses composantes connexes, en nombre fini et dans $\mathcal F$ grâce à f). Une cellule connexe d'une décomposition concurrente contenue dans une cellule ouverte tombe dans une seule de ses composantes, de sorte que la minimalité se conserve.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 16\piste{121-coarsest-cell-decomposition}]

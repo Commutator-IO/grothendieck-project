@@ -71,6 +71,8 @@ La partie difficile de la proposition~1 (i) est la réduction du cas général a
 
 \noindent\emph{Le critère sur un corps.} Prenons $A = k$ et notons, comme dans le théorème~\ref{thm:128-deux}, $A$ l'algèbre finie (le $A'$ de la page). L'hypothèse \q{$\delta(x)$ engendre l'idéal $\Delta$ de $A'' = (A \otimes_k A)/J$} se lit dans $A \otimes_k A$ : $\Delta \subset (\delta x) + J$. L'exactitude de $k \to A \rightrightarrows A''$ dit que $\delta x \in J$ seulement pour $x \in k$. Les feuillets distinguent deux cas : $A$ non radiciel, ramené à $k^n$ où un décompte donne $n = 2$, et $A$ radiciel, ramené à $k \oplus V$ avec $V^2 = 0$, où la page~18 s'arrête sur \q{il faut prouver} $\dim V = 1$. La démonstration ci-dessous évite cette distinction : elle regarde $J$ point par point.
 
+\noindent\emph{L'idée.} Fixer le premier point en un point $\chi$ transporte l'hypothèse sur $\Delta$ dans l'idéal maximal $\mathfrak m_\chi$ de $A$ : modulo $\varphi_\chi(J)$, il est engendré par n'importe lequel de ses éléments non nuls. Si $\varphi_\chi(J) = 0$ en un point, cet idéal est donc de dimension au plus~$1$ et $\dim_k A \leq 2$ ; sinon, en chaque point, le lemme de Nakayama donne $\Delta \subset J$, et l'exactitude force $A = k$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 14 à 18, proposition~2, cas d'un corps]\label{thm:128-colongueur}
 Soient $k$ un corps, $A$ une $k$-algèbre commutative de dimension finie dont tous les corps résiduels sont $k$, et $J \subset \Delta$ un idéal de $A \otimes_k A$. On suppose que $\delta x \in J$ entraîne $x \in k$, et que $\Delta \subset (\delta x) + J$ pour tout $x \notin k$. Alors $\dim_k A \leq 2$, c'est-à-dire $\mathrm{long}(A/k) \leq 1$. Si de plus $J$ est un idéal d'équivalence et $\dim_k A = 2$, alors $J = 0$, c'est-à-dire $A'' = A \otimes_k A$.
@@ -115,6 +117,8 @@ Point~2. Pour un point $\chi$, le morphisme $\varphi_\chi : A' \otimes_A A' \to 
 Point~3. Soit $\Theta : A' \otimes_A A' \to A'_0 \otimes_k A'_0$ la réduction modulo $\mathfrak m$. Son noyau est contenu dans $\mathfrak m (A' \otimes_A A')$ (exactitude à droite du produit tensoriel) ; et comme $\mathfrak m A' \subset A$, $\mu (a \otimes b) = (\mu a) \otimes b = 1 \otimes \mu a b$ pour $\mu \in \mathfrak m$, de sorte que tout élément $t$ de $\mathfrak m(A' \otimes_A A')$ vaut $1 \otimes t'$ où $t'$ est son image par la multiplication : il est nul s'il est dans $\Delta$. Ainsi $\Theta$ est injectif sur $\Delta$ ; c'est la proposition~3 du n\textsuperscript{o}~1 pour $I = \mathfrak m$. Comme $\Theta$ commute à l'échange, à la multiplication et aux $p_{ij}$, $\Theta(J)$ est un idéal d'équivalence (corollaire~2, dans le sens qui sert). La longueur~$1$ fournit $z \notin A$, et le point~2 donne $\dim_k A'_0 = 2$. Par le théorème~\ref{thm:128-deux}, $\Theta(J) = 0$, d'où $J = 0$ par injectivité, ou $\Theta(J) = \Delta_0$ ; dans ce cas $\Theta(\delta z) = \Theta(j)$ pour un $j \in J$, donc $\delta z = j \in J$, contre l'exactitude.
 \end{proof}
 
+\noindent\emph{L'idée.} Quand $\mathfrak m$ annule $A'/A$, la réduction modulo $\mathfrak m$ ne perd rien sur l'idéal d'augmentation : un élément de $\mathfrak m(A' \otimes_A A')$ s'écrit $1 \otimes t'$, et il est nul s'il est dans $\Delta$. Les idéaux d'équivalence de $A' \otimes_A A'$ se lisent donc dans $A'_0 \otimes_k A'_0$, avec $\dim_k A'_0 = 2$, où le théorème~\ref{thm:128-deux} ne laisse que $0$ et~$\Delta$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 12 et 13, proposition~1 (i)\piste{128-colength-one-equivalence-criterion}]\label{thm:128-prop1}
 Soient $A$ un anneau, $\mathfrak m$ un idéal maximal, $k = A/\mathfrak m$, et $A \subset A'$ une $A$-algèbre telle que $A'/A \simeq k$ comme $A$-modules. Les idéaux d'équivalence de $A' \otimes_A A'$ sont exactement $0$ et $\Delta$.
@@ -134,6 +138,8 @@ Ni la nilpotence de $J$, que la page souligne sans la justifier, ni la distincti
 
 
 \noindent\emph{Descente le long d'un conducteur nilpotent.} Revenons aux pages 4 à~9 (\lot{128}{1}{4}). Soient $A \to A'$ un morphisme d'anneaux commutatifs et $I$ un idéal de $A$ que $\lambda \mapsto \lambda \cdot 1$ envoie injectivement sur un idéal de $A'$ : $I$ est contenu dans le conducteur, et le carré formé de $A$, $A'$, $A_0 = A/I$, $A'_0 = A'/IA'$ est cartésien (un carré de Milnor). Une \emph{donnée de descente} sur un $A'$-module $E'$ relativement à $A \to A'$ est un isomorphisme $\varphi : A' \otimes_A E' \to E' \otimes_A A'$ satisfaisant la condition de cocycle ; on l'écrit ici par la coaction $\psi(e) = \varphi(1 \otimes e) = \sum b_i \otimes e_i$, application $A'$-linéaire $E' \to A' \otimes_A E'$ soumise à deux conditions : la counité $\sum b_i e_i = e$ et le cocycle $\sum b_i \otimes \psi(e_i) = \sum b_i \otimes 1 \otimes e_i$. Les invariants $E = \{e \mid \psi(e) = 1 \otimes e\}$ forment le $H^0$ du complexe de descente, et la donnée est \emph{effective} si $E$ est plat sur $A$ et si $A' \otimes_A E \to E'$ est bijectif : elle est alors celle de $A' \otimes_A E$. Un morphisme $\operatorname{Spec} A' \to \operatorname{Spec} A$ est de \emph{descente effective pour les modules plats} si $M \to H^0(A'/A, M)$ est bijectif pour tout $A$-module plat $M$ et si toute donnée de descente sur un $A'$-module plat est effective. Une donnée sur $E'$ en induit une sur $E'_0 = A'_0 \otimes_{A'} E'$ relativement à $A_0 \to A'_0$, sa réduction.
+
+\noindent\emph{L'idée.} Comme $I$ s'envoie isomorphiquement sur un idéal de $A'$, les éléments de $IA' \cdot (A' \otimes_A E')$ s'écrivent $1 \otimes y$ ; si $\psi(e) - 1 \otimes e$ est de cette forme, la counité donne $y = e - e = 0$, et un élément est invariant dès que sa réduction l'est. Les invariants modulo $I$ se relèvent donc, le lemme de Nakayama pour l'idéal nilpotent $IA'$ donne la bijectivité, et le critère local de platitude la platitude de~$E$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 4 à 7, proposition~2 et corollaire~1\piste{128-nilpotent-conductor-flat-descent}]\label{thm:128-descente}
@@ -162,6 +168,8 @@ Pour le point 2, l'effectivité se déduit du point 1 appliqué à la réduction
 \begin{remarque}
 La page procède autrement : elle traite le cas $I^2 = 0$ par la suite exacte de cohomologie de $0 \to I\,C^\bullet_D \to C^\bullet_D(A'/A, E') \to C^\bullet_D(A'_0/A_0, E'_0) \to 0$, puis raisonne par récurrence sur l'ordre de nilpotence. L'étape~1 montre que cette récurrence n'est pas nécessaire. Comme le note la lecture, les hypothèses $A \simeq H^0(A'/A)$ et $H^1(A'/A) = 0$ de l'énoncé ne servent pas au point~1. Le dernier pas de la page~6, l'isomorphisme $E \otimes_A A' \to E'$, presque illisible, est ici l'étape~3, qui ne demande pas la platitude de $E'$.
 \end{remarque}
+
+\noindent\emph{L'idée.} La condition de cocycle met $\psi(e)$ dans le noyau de $A' \otimes f$, où $f = \psi - (1 \otimes \cdot)$ a pour noyau $E$ ; si $A'$ est plat, ce noyau est $A' \otimes_A E$, et la counité fait de $\psi$ l'inverse de $A' \otimes_A E \to E'$. La fidèle platitude descend ensuite la platitude et l'injectivité, et le point~3 joint ce cas classique au théorème~\ref{thm:128-descente}.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 7, exemple du corollaire~1\piste{128-nilpotent-conductor-flat-descent}]\label{thm:128-fid-plat}\leavevmode
@@ -195,6 +203,8 @@ Soient $X$ un préschéma, $\mathcal I$ un idéal quasi-cohérent nilpotent de $
 \end{encadre}
 {\small Le cas affine, avec l'hypothèse plus faible que $\operatorname{Spec} A'_0 \to \operatorname{Spec} A_0$ soit de descente effective pour les modules plats, est le théorème~\ref{thm:128-descente}, et le cas affine tel qu'énoncé, avec $A'_0$ fidèlement plat sur $A_0$, est le point~3 du théorème~\ref{thm:128-fid-plat}. Reste non vérifié le recollement sur un préschéma.\par}
 
+\noindent\emph{L'idée.} Les trois hypothèses du point~3 du théorème~\ref{thm:128-fid-plat} passent au changement de base $A \to B$ : la nilpotence de $I$ et la fidèle platitude modulo~$I$ pour tout $B$, l'injectivité de $I$ dans l'anneau du dessus grâce à la platitude de~$B$. L'énoncé n'est donc que ce point~3 appliqué au-dessus de~$B$.
+
 \begin{encadre}
 \begin{theoreme}[Pages 8 et 9, corollaire~3 dans le cas affine\piste{128-nilpotent-conductor-flat-descent}]\verifie[\leanblobmain]{AlgebraicGeometry/Folder128FlatBaseChange}
 Soient $A \to S$ un morphisme d'anneaux commutatifs et $I$ un idéal nilpotent de $A$ qui s'envoie isomorphiquement sur un idéal de $S$, avec $S/IS$ fidèlement plat sur $A/I$. Pour tout morphisme plat $A \to B$, $\operatorname{Spec}(B \otimes_A S) \to \operatorname{Spec} B$ est encore un morphisme de descente effective pour les modules plats.
@@ -204,6 +214,8 @@ Soient $A \to S$ un morphisme d'anneaux commutatifs et $I$ un idéal nilpotent d
 \begin{proof}
 Les trois hypothèses passent au changement de base. L'idéal $IB$ est nilpotent. Le morphisme $I \otimes_A B \to B \otimes_A S$ reste injectif parce que $B$ est plat, si bien que $IB$ s'envoie isomorphiquement sur un idéal de $B \otimes_A S$ : c'est le seul endroit où la platitude de $B$ sert. Enfin $(B \otimes_A S)/IB(B \otimes_A S) \simeq B/IB \otimes_{A/I} S/IS$ est fidèlement plat sur $B/IB$, pour tout $B$. On conclut par le point~3 du théorème~\ref{thm:128-fid-plat}.
 \end{proof}
+
+\noindent\emph{L'idée.} Dans $S$, l'idempotent $(1, 0)$, absent de $A$, garde $u = (\varepsilon, 0)$ et tue $v = (0, \varepsilon)$. Dans le quotient $Q = A/(u - v)$, où $u = v$, l'image de $u$ est non nulle mais s'annule après extension à $S$ : $A \to S$ n'est pas universellement injectif, condition que la descente pour tous les modules exige.
 
 \begin{encadre}
 \begin{contrexemple}[Pages 8 et 9, la restriction aux modules plats est nécessaire]\verifie[\leanblobmain]{AlgebraicGeometry/Folder128FlatBaseChange}
@@ -225,6 +237,8 @@ Soient $A$ un anneau semi-local noethérien de radical $\mathfrak m$, $A'$ une $
 {\small Le théorème lui-même reste non vérifié : mathlib n'a ni la cohomologie d'Amitsur $H^1(A'/A)$ ni le $H^1$ non abélien $H^1(A'/A, \mathrm{GL}_r)$, et sa démonstration (pages 26 à~29) repose sur le lemme~1 et ses corollaires 2 et~3, que la lecture trouve non démontrés : le cobord multiplicatif d'une unité $u$ est $u^{-1}\partial(u)$, non $\partial(u)$, et le carré de la page~20 ne commute pas. On vérifie ci-dessous les morceaux de la démonstration qui tiennent tels quels (\lot{128}{1}{19}).\par}
 
 \noindent\emph{Rendre une matrice inversible.} Le lemme~2 fournit l'hypothèse du corollaire~2 dans la récurrence de la partie~a) : toute matrice sur $\widetilde B_0 = H^0(A'_0/A_0)$ devient inversible quand on lui ajoute une matrice venue de $B$. La page le démontre sous deux hypothèses, (i) corps résiduels infinis et (ii) extensions résiduelles radicielles ; la lecture observe que (i) est superflue sous (ii).
+
+\noindent\emph{L'idée.} Une matrice sur $C$ est inversible quand son déterminant ne s'annule dans aucun corps résiduel $k(\mathfrak n)$, et le lemme chinois laisse choisir $v$ séparément au-dessus de chaque $\mathfrak m = \mathfrak n \cap B$. Sur un corps résiduel infini, on ajoute un scalaire qui évite les racines du polynôme caractéristique ; sur un corps fini, parfait, l'extension radicielle est triviale, et l'on relève directement $1 - \bar u$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 23, lemme~2, sans l'hypothèse (i)\piste{128-infinitesimal-descent-theorem}]\label{thm:128-lemme2}

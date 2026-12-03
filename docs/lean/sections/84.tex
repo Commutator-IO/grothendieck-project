@@ -56,6 +56,8 @@ Soient $A_1$, $A_2$ deux $R$-algèbres commutatives et $u_i \in A_i$ avec $u_i^2
 La formule du produit est publiée par Voight (2016, construction~3.12 et théorème~3.24) \cite{voight2016}, qui l'attribue à A.~Hahn (1994), le monoïde général à O.~Loos (1996), et son existence à une lettre de P.~Deligne à M.~Rost et à M.~Bhargava (2005). L'identité de la page~64 vaut sans hypothèse sur $u_1$, $u_2$, dans tout anneau commutatif, et la vérification ne divise jamais par~$2$ : le produit est défini sur $\mathbb Z$. La lecture de \q{$4c_1c_1$} en $4c_1c_2$ est confirmée : avec $4c_1c_2$, l'identité~(1) et la relation $b^2 - 4c = \delta_1\delta_2$ tiennent, et la première forme de l'encadré est égale à la seconde. Seule la partie en coordonnées de la piste est démontrée ; la construction intrinsèque de $X_1 * X_2$ et l'unicité de la forme quadratique de la page~89 ne le sont pas.
 \end{remarque}
 
+\noindent\emph{L'idée.} L'application vers $E_1 * E_2$ a pour première coordonnée $2a + b_2a' + b_1a''$ : elle est surjective exactement quand $2$, $b_1$ et $b_2$ engendrent $R$. Les images de $\sigma_1 \otimes \sigma_2 - \mathrm{id}$ sont les relations de Koszul entre ces trois éléments, et, quand ils engendrent $R$, ces relations engendrent toutes les relations linéaires entre eux, d'où l'injectivité.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 84 et 85, \emph{proposition}\piste{84-product-coinvariants-one-etale}]
 Dans les coordonnées ci-dessus, l'application induite
@@ -206,6 +208,8 @@ L'hypothèse $\gamma\chi = 2$, que la lecture prend à la page~127 pour l'isomor
 
 \noindent\emph{Le cas $L$ inversible, sur une base affine.} Sur $X = \operatorname{Spec} R$, la page~45 décrit un revêtement quadratique par un triplet $(L, P_1, Q)$ : $L$ inversible, $P_1$ un torseur sous $L$ et $Q : P_1 \to L^{\otimes 2}$ une fonction polynôme de degré~$2$ de partie homogène $u \mapsto u^2$. Sur une base affine le torseur est trivial ; le choix d'une origine $x_0$ identifie $P_1$ à $L$ et écrit $Q(x_0 + u) = u \otimes u + b \otimes u + c$, avec $b = 2x_0 - T \in L$ et $c \in L \otimes L$ (\texttt{qform}). Un morphisme $(L, b, c) \to (L', b', c')$ est un isomorphisme $\varphi : L \to L'$ accompagné de l'application de torseurs $x_0 + u \mapsto x'_0 + t + \varphi(u)$, $t \in L'$, qui transporte $Q$ sur $Q'$ : $Q'(t + \varphi u) = (\varphi \otimes \varphi)(Q(u))$ pour tout $u$ (\texttt{IsCoverHom}). Le triplet associé est $(L, \delta, T_0)$ avec $\delta = b \otimes b - 4c$ (\texttt{discL}) et $T_0$ la classe de $b$ dans $L/2L = \Gamma(V(2), L_0)$ ; la condition $T_0^2 \equiv \delta \bmod 4$ dit qu'un relèvement $\tau$ de $T_0$ vérifie $\tau \otimes \tau - \delta \in 4\,(L \otimes L)$ (\texttt{TripletCond}). Un morphisme de triplets est un isomorphisme $\varphi$ avec $(\varphi \otimes \varphi)(\delta) = \delta'$ et $\varphi_0(T_0) = T'_0$, où $\varphi_0 : L/2L \to L'/2L'$ est induit par $\varphi$ (\texttt{mod2}).
 
+\noindent\emph{L'idée.} Changer d'origine dans le torseur modifie $b$ de $2t$ et $c$ d'un terme en $t$ ; la quantité $\delta = b \otimes b - 4c$ ne bouge pas, et de $b$ seule la classe modulo~$2$ subsiste. Quand $2$ est régulier, on retrouve $t$ en divisant par~$2$, et la condition sur $c$ en divisant par~$4$ l'égalité des discriminants : le triplet $(L, \delta, T_0)$ ne perd alors rien.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 45 à 53, classification par triplets, base affine\pisteresolue{84-two-regular-triplet-classification}]
 Soit $R$ un anneau commutatif, et $L$, $L'$ des $R$-modules inversibles.
@@ -252,6 +256,8 @@ L'application $c \mapsto c_S$ est bien définie : $(1 \otimes rx) \otimes (1 \ot
 
 \noindent\emph{La reconstruction des pages 49 à 52.} Dans le cas libre, $A = A(b, c)$, $\delta = b^2 - 4c$, et $\mathrm{Tr}$, $N$ sont la trace et la norme de $A$ sur $R$ (celles de mathlib, \texttt{Algebra.\allowbreak{}trace} et \texttt{Algebra.\allowbreak{}norm}). Pour $y = a + eU \in A$, on pose $\beta = \mathrm{Tr}(y)$ et $\gamma = e$, de sorte que $y = (\beta + \gamma z)/2$ avec $z = 2U + b$, $z^2 = \delta$ (\texttt{recon}) ; pour $x \in E = \check A$, on pose $\lambda = \psi(x) = x(1)$ et $\zeta = (2x - \lambda\,\mathrm{Tr})(U) = 2x(U) + \lambda b$, la coordonnée de $2x - \psi(x)T \in L$ (\texttt{eCoord}). La fonction de la page~45, dans le scindage $x_0 = (1, 0)$, est $Q(x) = x(U)^2 + b\,x(1)x(U) + c\,x(1)^2$, c'est-à-dire $Q(x_0 + u) = u^2 + bu + c$ (\texttt{qE}), et $\varphi_N(y) = \mathrm{Tr}(y)\,\mathrm{Tr} - \mathrm{Tr}(y\,\cdot)$ est la forme polaire de la norme (\texttt{phiN}).
 
+\noindent\emph{L'idée.} Avec $z = 2U + b$, de carré $\delta$, tout élément s'écrit $y = (\beta + \gamma z)/2$, comme les entiers d'un corps quadratique s'écrivent $(\beta + \gamma\sqrt\delta)/2$. Le produit, la norme et l'accouplement se calculent alors comme avec une racine carrée de $\delta$, les formules étant écrites multipliées par $2$ ou $4$ pour ne rien diviser ; la congruence $\beta \equiv \gamma b$ modulo~$2$ garantit que les moitiés existent.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 46 et 49 à 52, reconstruction de $E$, $A$, de la trace, de la norme et du produit\pisteresolue{84-two-regular-triplet-classification}]
 Soit $R$ un anneau commutatif et $b, c \in R$.
@@ -283,6 +289,8 @@ Sur un schéma ou un topos localement annelé où $2$ n'est pas diviseur de zér
 
 \noindent\emph{La catégorie des extensions $\chi$-scindées.} On reprend les coordonnées ci-dessus, sur un anneau commutatif $R$ et pour $\chi \in R$. Un objet est un triplet $(M, L, b)$, $b : M \to L$ linéaire, c'est-à-dire l'extension scindée $0 \to L \to M \oplus L \to M \to 0$ munie du $\chi$-scindage $(\pi_b, \varpi_b)$ (\texttt{ChiExt}). Un morphisme $(M, L, b) \to (M', L', b')$ est un triplet $(f, \varphi, w)$, $f : M \to M'$, $\varphi : L \to L'$, $w : M \to L'$, avec $\varphi \circ b = b' \circ f + \chi w$ ; il représente l'application $F(\eta, \xi) = (f\eta, \varphi\xi + w\eta)$ de $M \oplus L$ dans $M' \oplus L'$. Le composé de $(f, \varphi, w)$ puis $(g, \psi, v)$ est $(gf, \psi\varphi, \psi w + vf)$. Le produit est $(M_1 \otimes M_2, L_1 \otimes L_2, b_1 \otimes b_2)$ (page~78), celui de deux morphismes est $(f_1 \otimes f_2, \varphi_1 \otimes \varphi_2, w)$ avec $w = b'_1f_1 \otimes w_2 + w_1 \otimes b'_2f_2 + \chi\, w_1 \otimes w_2$, la donnée $u$ de la page~129 ; l'unité est $(R, R, \mathrm{id})$, $\pi(u, \lambda) = \lambda + \chi u$. Les contraintes d'associativité, d'unité et de commutativité sont celles du produit tensoriel sur $M$ et sur $L$, avec $w = 0$.
 
+\noindent\emph{L'idée.} Un morphisme d'extensions scindées est déterminé par $f$, $\varphi$ et un terme correctif $w$, et respecter les $\chi$-scindages revient à demander que $\varphi b$ et $b'f$ diffèrent d'un multiple de $\chi$, porté par $w$. La structure monoïdale est celle du produit tensoriel sur $M$ et sur $L$, le terme $w$ se calculant par bilinéarité ; l'objet $(R, L, b)$ a un inverse quand $L$ est inversible et que $b$ engendre $L$ modulo~$\chi$, car on trouve alors une forme $\beta$ avec $\beta(b) \equiv 1$ modulo~$\chi$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 65 à 79, produit des extensions $\chi$-scindées, base affine\piste{84-chi-trivialised-extension-product}]
 Soit $R$ un anneau commutatif et $\chi \in R$.
@@ -312,6 +320,8 @@ La note marginale de la page~79 dit \q{$L$ inversible et $T_0$ base de $L_0$} ; 
 \noindent\emph{Le produit intrinsèque, sur une base affine.} Une extension $\chi$-trivialisée de $\mathcal O$ par $L$ est la donnée de $\iota : L \to E$, $\psi : E \to R$ et $\pi : E \to L$ linéaires avec $\psi\iota = 0$ et $\pi\iota = \chi$ (\texttt{ChiTriv}) ; rien n'est scindé, et l'exactitude n'est supposée que là où elle sert. Pour deux d'entre elles, on pose $K = (L_1 \otimes E_2) \oplus (E_1 \otimes L_2)$, d'image $E_1 \otimes_0 E_2$ dans $E_1 \otimes E_2$ par $j = (\iota_1 \otimes \mathrm{id}, \mathrm{id} \otimes \iota_2)$, et $\mu = (\mathrm{id} \otimes \pi_2, \pi_1 \otimes \mathrm{id}) : K \to L_1 \otimes L_2$ (page~68). Le produit est le quotient
 \[ E_1 * E_2 = \bigl((E_1 \otimes E_2) \oplus (L_1 \otimes L_2)\bigr) / \{(j(k), -\mu(k))\}, \]
 où $x_1 * x_2$ est la classe de $(x_1 \otimes x_2, 0)$ (\texttt{Amal}, \texttt{starA}, \texttt{incl}).
+
+\noindent\emph{L'idée.} Le produit recolle $E_1 \otimes E_2$ et $L_1 \otimes L_2$ en identifiant $\iota_1(u_1) \otimes x_2$ à $u_1 \otimes \pi_2(x_2)$, et de même de l'autre côté : c'est la règle de calcul des pages~72 à~74, imposée sans choisir de scindage. Sur une base affine, toute extension de $R$ par $L$ est scindée, et dans un scindage la somme amalgamée redevient $R \times (L_1 \otimes L_2)$, de rétraction donnée par $b_1 \otimes b_2$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 68 à 76, le produit par somme amalgamée, base affine\piste{84-chi-trivialised-extension-product}]

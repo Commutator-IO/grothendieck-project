@@ -12,6 +12,8 @@
 \]
 La première dit que la disjonction se lit sur les points, la seconde que chaque point est le support ponctuel d'une multistrate.
 
+\noindent\emph{L'idée.} Si la disjonction se lit sur les points, le cosupport d'une partie $A$ est fait des multistrates qui évitent $|A|$, et chaque point hors de $|A|$ en fournit une par $\mathrm{Supp}^2_P$ : le cosupport devient le complémentaire. Deux complémentaires successifs rendent $|A|$, et les supports se comportent exactement comme les parties de~$P$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 80, \emph{les supports sont les parties de $P$}]
 Soit $X \mapsto |X|$ une application de $\mathcal M$ dans $\mathfrak P(P)$. Sous $\mathrm{Supp}^1_P$ seule, $A \parallel B$ si et seulement si $|A| \cap |B| = \varnothing$. Sous $\mathrm{Supp}^1_P$ et $\mathrm{Supp}^2_P$, on a pour toutes parties $A, B \subset \mathcal M$
@@ -52,6 +54,8 @@ La page~81 propose aussitôt un exemple où $\mathrm{Supp}^1_P$ tombe (\lot{156-
 {\small Les lieux $z_1 = (x_1, x'_1)$ et $z_2 = (x_2, x'_2)$ se croisent ; en trait épais, $|\mathrm{supp}\{z_1, z_2\}| = [x_1, x_2] \cup [x'_2, x'_1]$, qui contient le lieu $z_3 = (x_3, x'_3)$ (d'après le dessin de la page~82).\par}
 \medskip
 
+\noindent\emph{L'idée.} Deux lieux qui se croisent, comme $z_1$ et $z_2$, ont des supports ponctuels disjoints sans être emboîtés : la disjonction ne se lit plus sur les points. Un lieu emboîté avec $z_1$ et avec $z_2$ passe sous les deux ou au-dessus des deux, donc aussi sous $z_3$ ou au-dessus ; le support de $\{z_1, z_2\}$ contient alors $z_3$, qui n'est ni $z_1$ ni $z_2$, et la distributivité tombe.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 81 à 83, \emph{la ficelle à deux brins}]
 Soient $I$ et $I'$ deux ensembles totalement ordonnés sans plus petit élément, et $J = I \times I'$, deux éléments étant disjoints s'ils sont strictement comparables pour l'ordre produit. Alors chaque $\{z\}$, $z \in J$, est un support. Soient $z_1 = (x_1, x'_1)$, $z_2 = (x_2, x'_2)$ et $z_3 = (x_3, x'_3)$ avec $x_1 < x_3 < x_2$ et $x'_2 < x'_3 < x'_1$. Alors
@@ -84,6 +88,8 @@ Soient $z = (c, d)$ et $w \in A_z$. Si $u < z$, alors $u < w$ ; si $z < u$, alor
 Le lieu $w$ n'est pas strictement comparable à $z$ : il serait sinon dans $\mathrm{cosupp}\{z\}$ et devrait être strictement comparable à lui-même. Si $u < z$, $u$ est dans $\mathrm{cosupp}\{z\}$, donc strictement comparable à $w$ ; $w < u$ donnerait $w < z$, et c'est donc $u < w$. Le cas $z < u$ est symétrique. Si $d' < d$, le lieu $(c, d')$ est sous $z$, donc sous $w$, et $c$ est inférieur ou égal à la première coordonnée de $w$ ; si $d < d''$, $(c, d'')$ est au-dessus de $z$, donc de $w$. Si $c$ n'est ni le plus petit ni le plus grand élément de $I$, les deux inégalités sur le second brin donnent à $w$ la seconde coordonnée $d$ : $w$ est comparable à $z$, et, ne l'étant pas strictement, lui est égal. De même sur l'autre brin.
 \end{proof}
 
+\noindent\emph{L'idée.} Sans hypothèse sur les brins, le support $A_z$ engendré par un lieu peut être plus gros que $\{z\}$, et $A_{z_1}$ pourrait contenir $z_3$. Le lemme de position le confine : hors du cas d'un anti-coin, les lieux de $A_{z_1}$ restent d'un côté de $z_3$ sur l'un des deux brins, et de même pour $A_{z_2}$ ; le calcul du théorème précédent passe alors tel quel.
+
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, pages 82 et 83, corrigé par l'hypothèse des anti-coins\piste{156-7-two-strand-supports-not-distributive}]\label{thm:156-7-supports}
 Soient $I$, $I'$ deux ensembles totalement ordonnés, $z_1 = (x_1, x'_1)$, $z_2 = (x_2, x'_2)$ et $z_3 = (x_3, x'_3)$ avec $x_1 < x_3 < x_2$ et $x'_2 < x'_3 < x'_1$. Si ni $z_1$ ni $z_2$ n'est un anti-coin,
@@ -97,6 +103,8 @@ et le treillis des supports n'est pas distributif. L'hypothèse est satisfaite s
 \begin{proof}
 Le lieu $z_3$ est dans $A_{z_1} \vee A_{z_2} = \mathrm{supp}\{z_1, z_2\}$, par le calcul fait plus haut, qui ne supposait rien des brins. Comme $x_3$ n'est ni le plus petit ni le plus grand élément de $I$, $A_{z_3} = \{z_3\}$ par le lemme~\ref{lem:156-7-position}, d'où la première égalité. Si $x_1$ n'est pas le plus petit élément de $I$, le lemme dit que tout lieu de $A_{z_1}$ a une seconde coordonnée au moins égale à $x'_1$, alors que $x'_3 < x'_1$ ; si $x'_1$ n'est pas le plus grand élément de $I'$, tout lieu de $A_{z_1}$ a une première coordonnée au plus égale à $x_1$, alors que $x_1 < x_3$. Hors du cas où $z_1$ est un anti-coin, $z_3 \notin A_{z_1}$, et de même $z_3 \notin A_{z_2}$. Les intersections $A_{z_3} \cap A_{z_1}$ et $A_{z_3} \cap A_{z_2}$ sont donc vides, et le plus petit support est $\varnothing$, aucun lieu n'étant disjoint de lui-même. Sans plus petit élément, ni $x_1$ ni $x'_2$ ne sont le plus petit élément de leur brin.
 \end{proof}
+
+\noindent\emph{L'idée.} Les lieux emboîtés avec l'anti-coin $(0, 2)$ sont $(0, 0)$ et $(0, 1)$ au-dessous, $(1, 2)$ et $(2, 2)$ au-dessus, et $(1, 1)$ est emboîté avec chacun d'eux : il appartient donc à $A_{(0, 2)}$, de même à $A_{(2, 0)}$, et l'écart qui cassait la distributivité disparaît.
 
 \begin{encadre}
 \begin{contrexemple}[l'hypothèse des anti-coins ne peut pas être omise]\label{ce:156-7-coin}
@@ -112,6 +120,8 @@ Les lieux strictement comparables à $(0, 2)$ sont $(0, 0)$ et $(0, 1)$, au-dess
 \end{proof}
 
 La lecture avait vérifié par le calcul, sur la grille $\{0, \ldots, 4\}^2$ et avec $z_1 = (1, 3)$, $z_2 = (3, 1)$, $z_3 = (2, 2)$, que les supports n'y sont ni modulaires ni orthomodulaires, et elle écrivait que chaque $A_z$ y est $\{z\}$. Ce dernier point est trop fort.
+
+\noindent\emph{L'idée.} Le lemme de position donne $A_z = \{z\}$ hors des quatre coins de la grille, et l'énumération montre que seuls les deux anti-coins font exception. Les lieux $(1, 3)$ et $(3, 1)$ se croisent comme dans la ficelle, et la loi orthomodulaire échoue ; une loi modulaire l'entraînerait, puisque $A \vee \complement A$ est toujours le plus grand support.
 
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, la grille $5 \times 5$\piste{156-7-two-strand-supports-not-distributive}]\label{thm:156-7-grille}
@@ -148,6 +158,8 @@ Pour démontrer un théorème sur les intérieurs des multistrates (page~93), il
 \end{center}
 {\small Le graphe de la page~98 ; les pointillés prolongent le graphe au-delà de $A'$ et de $B'$. Le modèle vérifié est la chaîne de quatre sommets.\par}
 \medskip
+
+\noindent\emph{L'idée.} Sur une chaîne, le cosupport d'une partie est l'ensemble des voisins communs de ses sommets. $A$ et $B$ n'en ont aucun, si bien que $S \vee S'$ est $\mathcal M$ tout entier ; l'intersection avec $\complement S$, l'ensemble des voisins de $A$, garde $A'$ en plus de $B$, et la formule du Lemme~3 tombe.
 
 \begin{encadre}
 \begin{contrexemple}[Grothendieck, pages 97 et 98, \emph{la loi orthomodulaire tombe}]

@@ -31,6 +31,8 @@ Point~3. Si $\lambda \in Z$, un $u$ associé à $\lambda$ par la condition d'hom
 Les deux sens de l'équivalence tiennent, y compris la réciproque que la page~247 vérifie sur des lignes en partie illisibles. La commutativité de $Z$, que la piste suppose et que la page met entre crochets, découle de la condition d'homothétie et de la fidélité (72), comme le dit la marge \q{[ ] résulte des autres} ; la démonstration n'utilise pas la simple transitivité. La fidélité de $H$ sur $H/U_0$, condition (77), n'intervient nulle part, ni $s_0 \neq t_0$. La condition d'homothétie est prise sous la forme corrigée par la lecture, $u(s_0, t_0) = (\lambda s_0, \lambda^{-1}t_0)$. L'isomorphisme $T_H \simeq Z$ de (81') n'est pas formalisé comme morphisme de groupes, seulement la bijection entre les deux familles.
 \end{remarque}
 
+\noindent\emph{L'idée.} Le groupe $\mathrm{SL}(2, R)$ est transitif sur $S_M$ ; une application qui commute à son action est donc déterminée par l'image de $\dot e_1$, et cette image doit être fixée par le stabilisateur de $\dot e_1$, qui contient les matrices de lignes $(1, t)$ et $(0, 1)$. Ces matrices ne fixent que les multiples inversibles de $\dot e_1$, sauf quand $2t$ ne prend que les valeurs $0$ et $2$ : la classe de $(1, 2)$ est alors fixée elle aussi, et c'est $\sigma(\dot e_1)$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 92 à 95, le commutant\piste{79-commutant-octahedral-exception}]
 Soit $R$ un anneau commutatif.
@@ -160,6 +162,8 @@ Les points~1 et~5 viennent de la bilinéarité : $x \wedge \mu y = \mu\, x \wedg
 Ces identités vérifient le calcul de la lecture dans le modèle, et non l'énoncé abstrait de la piste. Sur l'étoile de $\dot x$, indexée par $k \mapsto (y + kx)^{\cdot}$, le polyèdre $P_{M, \pm e}$ induit le polygone $k \sim k \pm 1$ et $P_{M, \pm\mu e}$ le polygone $k \sim k \pm \mu$, sa puissance $\mu$-ième. La multiplication par $\mu$ envoie l'indice $k$ sur $\mu k$ : l'exposant est $\mu$ lui-même, sans la puissance illisible des formules (65) et (66), comme la lecture l'avait calculé. Les identités tiennent sur tout anneau commutatif, et pas seulement sur $\mathbf Z/n$. L'action de $(\mathbf Z/n)^*/\pm 1$ sur les structures de polygone, l'axiome To~6 dans le cadre abstrait et l'injection $Z \hookrightarrow Z'_n$ font l'objet de l'énoncé des pages~136 à~140 plus bas ; la comparaison avec les opérateurs de Wilson n'est pas formalisée.
 \end{remarque}
 
+\noindent\emph{L'idée.} Le stabilisateur de $s$ dans $H$ est transitif sur les voisins de $s$, et il fixe aussi $\lambda s$, puisque $\lambda$ commute à $H$. Si $\lambda s$ est voisin de $s$, il en est donc le seul voisin ; s'il partage un voisin avec $s$, il les partage tous. Quand aucun autre sommet n'a l'étoile de $s$, les distances $0$, $1$ et $2$ tombent, et dans le modèle un calcul direct par le produit $\wedge$ fait de même, hors de l'exception $\sigma$.
+
 \begin{encadre}
 \begin{theoreme}[Page 188, forme de l'édition, distance à l'image\pisteresolue{79-homothety-distance-three}]\leavevmode
 \begin{enumerate}
@@ -184,6 +188,8 @@ La partie abstraite de la piste est démontrée dans le cadre du graphe de class
 
 L'énoncé de la page est celui de l'encadré non vérifié ci-dessous ; le cadre abstrait du point~1 et l'application au modèle des points~2 à~4 sont de l'édition. Dans le modèle, l'énoncé tient sur tout anneau commutatif non nul pour les distances $0$, $1$ et~$2$, pour toute application qui commute à $\mathrm{SL}(2, R)$ et pour tout type $\pm e$ ; pour les scalaires le calcul est direct ($x \wedge \mu x = 0$, et $\mu e = \pm e$ force $\mu = \pm 1$), sans argument de stabilisateur. L'exception de la distance~$2$ est $\sigma$, et elle seule. Sur $\mathbf Z/n$ elle ne se produit que pour $n = 4$, où $\sigma$ est l'antipodie de l'octaèdre et où les scalaires sont triviaux. Sur un autre anneau exceptionnel avec $2 \neq 0$, par exemple $\mathbf Z/4 \times \mathbf F_2$, $\sigma$ est aussi à distance~$2$ ; un calcul hors de Lean, à partir du polygone de l'étoile $k \sim k \pm 1$ indexé par $R$, montre que l'étoile y est formée de deux cycles de longueur~$4$ ; le polyèdre n'est donc pas une surface, et l'exemple ne contredit pas la page. Pour $e = 1$ et $n \geq 5$, le point~4 est le théorème~9 de Singerman et Strudwick sur les pôles de la carte de Farey modulo~$n$ \cite{singermanstrudwick2020}.
 \end{remarque}
+
+\noindent\emph{L'idée.} Deux sommets distincts de même étoile apparaissent, dans l'étoile de chacun de leurs voisins communs, comme deux sommets d'un polygone qui ont les mêmes voisins ; cela n'arrive que dans un carré, entre sommets opposés. Toutes les étoiles sont alors des carrés et le polyèdre est l'octaèdre ; hors de lui, l'argument de stabilisateur de l'encadré précédent exclut les distances $1$ et $2$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 187 et 188, homothéties à distance trois\pisteresolue{79-homothety-distance-three}]
@@ -213,6 +219,8 @@ Point~2 (\texttt{homothety\_dist\_le\_two}). Par l'énoncé précédent, $\lambd
 L'énoncé de la page tient, dans un cadre plus large qu'elle ne le dit : le double cône n'utilise ni l'orientation, ni la régularité au sens des drapeaux, seulement la connexité et l'égalité des ordres des sommets ; sans cette égalité, la même démonstration donne seulement que les sommets de $E$ sont d'ordre~$4$, et le double cône sur un $n$-gone est un contre-exemple pour tout $n \geq 3$, ce qui est la \q{double pyramide} de la page~275. Dans le point~2, seule la transitivité de $H$ sur les arcs sert ; la condition d'homothétie (70~b) et la fidélité (72) n'interviennent pas. Que l'antipodie de l'octaèdre soit effectivement une homothétie, à distance~$2$, est vu dans le modèle sur $\mathbf Z/4$ (\texttt{zmod4\_non\_neighbours}, \texttt{commutant\_dist}), et dans le cadre abstrait par l'encadré suivant. La page dit \q{2-polyèdre régulier triangulé} sans fixer d'axiomes ; la forme retenue ici (étoiles polygonales d'un même ordre, connexité) est celle de l'édition. Le point~3 ne dit pas que la distance est au plus~$3$ : c'est la condition a) de la page, qu'elle pose comme hypothèse, et qui n'est démontrée que sur un anneau semi-local (encadré précédent, point~3).
 \end{remarque}
 
+\noindent\emph{L'idée.} Dans l'octaèdre, chaque sommet n'est non adjacent qu'à lui-même et à son antipode : l'antipodie est lue sur le graphe seul, commute donc à toute application injective qui le respecte, et conserve chaque étoile. Elle a ainsi tout d'une homothétie, sauf la fidélité (72) : $t_0$ et $\alpha t_0$ sont deux voisins de $s_0$, et le stabilisateur de $s_0$ envoie l'un sur l'autre.
+
 \begin{encadre}
 \begin{theoreme}[Pages 188 et 275, l'antipodie de l'octaèdre, forme de l'édition\pisteresolue{79-homothety-distance-three}]
 Soit $A$ une relation sur $S$ et $e : S \simeq \{0, 1, 2\} \times \{\pm\}$ un isomorphisme sur l'octaèdre $K_{2,2,2}$. Soit $\alpha$ l'antipodie, $e\,\alpha\,e^{-1}(i, \varepsilon) = (i, -\varepsilon)$.
@@ -231,6 +239,8 @@ Point~1 (\texttt{not\_adj\_iff\_octAnti}, \texttt{star\_octAnti}, \texttt{octAnt
 \begin{remarque}
 La page excepte \q{l'octaèdre et $\lambda$ = l'antipodisme} sans dire que l'antipodie est une homothétie ; c'est vrai au sens de la condition (H1) des pages~187 et~188, et l'homothétie est même stricte. Mais elle échappe au cadre des pages~242 à~247 : dès que $H$ est transitif sur les arcs de l'octaèdre, la fidélité (72) tombe, et la bijection (88) entre groupes d'homothéties et sous-groupes $T_H$ ne la voit pas. L'existence d'un graphe de classes isomorphe à l'octaèdre (par exemple sous son groupe de rotations, d'ordre~$24$) n'est pas formalisée ; dans le modèle, le cas $\mathbf Z/4$ en tient lieu (\texttt{zmod4\_non\_neighbours}, \texttt{star\_sigma}).
 \end{remarque}
+
+\noindent\emph{L'idée.} Un polygone à $n$ sommets ne fixe sa numérotation par $\mathbf Z/n$ qu'au changement $k \mapsto \pm k + c$ près, qui respecte la relation $k \sim k \pm \nu$ : le polygone étoilé d'indice $\nu$ est donc bien défini, et pour $\nu$ inversible c'est le même polygone renuméroté par $k \mapsto \nu k$. Une homothétie qui redessine chaque étoile en polygone étoilé est alors déterminée par cet indice, pris au signe près, sauf si deux sommets ont la même étoile, cas qui ramène à l'octaèdre.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 136 à 140 et 184 à 187, polygones étoilés\piste{79-star-polygon-twist}]

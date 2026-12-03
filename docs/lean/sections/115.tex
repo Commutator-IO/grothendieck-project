@@ -4,7 +4,8 @@
 
 \rubrique{Conventions} La lecture modernisée note $\mathcal O$ et $\mathrm{Spec}$ les foncteurs que le manuscrit écrit $\varphi_A$ et $\Psi_A$.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Les deux transformées d'un noyau sont adjointes par construction, puisque les morphismes $L \to {}^dX(M)$ et $M \to {}^sX(L)$ correspondent tous deux aux éléments de $X(L, M)$. La dualité d'Isbell est le cas du noyau le plus simple, le hom de $A$ : un préfaisceau $\Phi$ y est envoyé sur ses morphismes vers les représentables, $a \mapsto \mathrm{Hom}(\Phi, ya)$, comme un espace sur l'anneau de ses fonctions.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 3 à 7, la dualité (dite d'Isbell) comme cas particulier\pisteresolue{115-isbell-duality-derived-from-kernels}]
 Pour tout noyau $K$ sur $A \times B$, ${}^sK$, vu comme foncteur $\widehat A \to (\widehat B)^{\mathrm{op}}$, est adjoint à gauche de ${}^dK$. Pour $B = A^{\mathrm{op}}$ et $K = \mathrm{Hom}_A$, les deux transformées sont exactement $\mathcal O(\Phi)(a) = \mathrm{Hom}(\Phi, y a)$ et $\mathrm{Spec}(\Psi)(a) = \mathrm{Hom}(\Psi, \mathrm{Hom}_A(a, -))$, et l'adjonction est $\mathcal O \dashv \mathrm{Spec} : \widehat A \rightleftarrows (A^\vee)^{\mathrm{op}}$. On a $\mathcal O(y a) \simeq \mathrm{Hom}_A(a, -)$, $\mathrm{Spec}(\mathrm{Hom}_A(a, -)) \simeq y a$, et $\mathcal O$ transforme les colimites de $\widehat A$ en limites de $A^\vee$.
@@ -21,6 +22,8 @@ A \arrow[u, "y"] \arrow[ur, "{a \,\mapsto\, \mathrm{Hom}_A(a, -)}"'] &
 \]
 
 L'énoncé tient tel que la lecture le donne. En Lean, le noyau est un foncteur $K : A^{\mathrm{op}} \to [C, \mathbf{Ens}]$, le cas de la page étant $C = B^{\mathrm{op}}$ ; l'adjonction générale est \texttt{kernelAdj}, la dualité \texttt{isbell}, obtenue en posant $K$ égal au foncteur de co-Yoneda, et les deux formules de la page~7 valent par définition (\texttt{isbellO\_obj\_obj}, \texttt{isbellSpec\_obj\_obj}). La question de la piste, savoir si une démonstration publiée obtient ainsi la dualité, relève de la littérature et reste ouverte.
+
+\noindent\emph{L'idée.} Tout préfaisceau est colimite canonique de représentables ; un foncteur qui commute aux colimites est donc connu dès qu'on le connaît sur les $ya$. Comme $\mathcal O$ est adjoint à gauche et envoie $ya$ sur $\mathrm{Hom}_A(a, -)$, il est le seul à le faire, et l'argument passe à $\mathrm{Spec}$ en renversant les flèches.
 
 \begin{encadre}
 \begin{theoreme}[caractérisation de $\mathcal O$ et de $\mathrm{Spec}$ par leur restriction le long de $y$]

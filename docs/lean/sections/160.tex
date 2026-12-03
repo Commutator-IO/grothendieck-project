@@ -2,7 +2,7 @@
 
 \rubrique{Le feuillet} La cote 160, \emph{Schémas [en] groupes : notes manuscrites (s.d.)}, est rangée dans le groupe \q{Dérivateurs} que l'inventaire date de 1990-[1991] ; ses vingt-deux pages traitent des sous-groupes finis de $\mathbb G_a$ en caractéristique $p$. Aux pages~7 à~9, le déterminant de Moore $\Delta_n(\xi) = \det(\xi_j^{p^i})$ donne par la règle de Cramer les coefficients $A_i$ de la relation $\xi_k^{p^n} + A_{n-1}\xi_k^{p^{n-1}} + \dots + A_0 \xi_k = 0$, et la page~9 affirme sans raison que $\Delta_n$ divise les numérateurs (\lot{160}{1}{9}). Les pages~14 et~15 transposent la construction à un faisceau $E$ localement libre de rang~$n$ muni de $u : E^{(p)} \simeq E$ : $\Delta_n^E$ est homogène de degré $\frac{p^n-1}{p-1}$, les $A_i^E$, définis hors du diviseur des zéros de $\Delta_n^E$, s'étendent à $V(E)$ tout entier, et $A_0^E = \pm(\Delta_n^E)^{p-1}$ (\lot{160}{1}{14}). On traite ici le cas où $E$ est trivialisé et $u$ l'identité.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Les $A_i$ sont les coefficients du polynôme $\prod_{\lambda \in \mathbf F_p^n}(T - \lambda \cdot X)$, dont chaque $X_k$ est racine, d'où la relation. Écrite pour $k = 1, \dots, n$, elle est un système linéaire en les $A_i$ dont la matrice est celle de Moore : si $\Delta_n(\xi)$ est inversible, la règle de Cramer fixe les coefficients. Pour l'homogénéité, la ligne $i$ de la matrice de Moore se multiplie par $c^{p^i}$, et $1 + p + \dots + p^{n-1} = (p^n - 1)/(p - 1)$.
 
 \begin{encadre}
 \begin{theoreme}[D'après les pages 9, 14 et 15, $E$ trivialisé\piste{160-relative-moore-determinant}]
@@ -18,6 +18,8 @@ Les $A_i$ sont les coefficients de $\prod_{\lambda \in \mathbf F_p^n}(T - \lambd
 
 \noindent\emph{Le signe du corollaire de la page~13.} Pour un sous-groupe étale $M = \operatorname{Ker} f_a$ de $\mathbb G_a$ de rang $p^n$, $f_a = x^{p^n} + a_{n-1}x^{p^{n-1}} + \dots + a_0 x$, la page~13 affirme que les trivialisations de $\Lambda^n_{\mathbf F_p} M$ correspondent bijectivement aux racines $(p-1)$-ièmes de $a_0$ (\lot{160}{1}{13}). Le signe laissé en $\pm$ à la page~9 compte ici ; le corollaire~1 de cette page y est lu \q{$A_0 = \pm\Delta_n^{p-1}(-1)^n$}, le $\pm$ devant le facteur $(-1)^n$ (lecture de la révision du 28 novembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur). Sur un corps, une base $e = (e_1, \dots, e_n)$ de $M$ donne la trivialisation $e_1 \wedge \dots \wedge e_n$, et $\Delta_n(e)$ en est la valeur ; le théorème précédent donne $a_0 = A_0(e) = (-1)^n \Delta_n(e)^{p-1}$.
 
+\noindent\emph{L'idée.} Le théorème précédent donne $a_0 = (-1)^n \Delta_n(e)^{p-1}$ : les valeurs de $\Delta_n$ sont des racines $(p-1)$-ièmes de $(-1)^n a_0$, non de $a_0$. Pour $p$ et $n$ impairs, le signe compte, car $-1$ n'est pas une puissance $(p-1)$-ième dans $\mathbf F_p$.
+
 \begin{encadre}
 \begin{contrexemple}[Énoncé de l'édition, page 13]
 Sur $\mathbf F_3$, avec $n = 1$ et $M = \mathbf F_3 = \operatorname{Ker}(x^3 - x)$, on a $a_0 = -1$, qui n'a pas de racine carrée dans $\mathbf F_3$, alors que $\Lambda^1 M = M$ a deux trivialisations, ses deux éléments non nuls. Le corollaire est faux dès que $p$ et $n$ sont impairs.
@@ -25,6 +27,8 @@ Sur $\mathbf F_3$, avec $n = 1$ et $M = \mathbf F_3 = \operatorname{Ker}(x^3 - x
 \end{encadre}
 
 \noindent En effet $A_0(1) = (-1)^1 \cdot 1^2 = -1$, et les carrés de $\mathbf F_3$ sont $0$ et $1$. En général, si $y^{p-1} = a_0$, alors $(y/\Delta_n)^{p-1} = (-1)^n$, et $-1$ n'est pas une puissance $(p-1)$-ième dans $\mathbf F_p$ pour $p$ impair.
+
+\noindent\emph{L'idée.} Les coefficients de $g$ sont fixés par Frobenius ; changer de base multiplie donc la matrice de Moore par la transposée de $g$, et $\Delta_n$ par $\det g$. Deux racines $(p-1)$-ièmes de $(-1)^n a_0$ diffèrent d'un élément de $\mathbf F_p^\times$, que réalise le déterminant d'une matrice diagonale.
 
 \begin{encadre}
 \begin{enonce}[Énoncé de l'édition, forme corrigée sur un corps]
@@ -47,6 +51,8 @@ Les familles $e$ et $f$ sont deux bases de $M$ ; la matrice de passage $P$, de c
 \noindent Les valeurs $\Delta_n(f)$, pour $f$ parcourant les bases de $M$, sont donc exactement les $\Delta_n(g \cdot e)$ pour une base fixée $e$ : avec l'énoncé précédent, elles forment l'ensemble des racines $(p-1)$-ièmes de $(-1)^n a_0$, et deux bases ont même valeur si et seulement si elles diffèrent d'un élément de $\mathrm{SL}_n(\mathbf F_p)$.
 
 \noindent\emph{Le théorème de Dickson.} Les pages~9 à~12 en tirent les invariants de $\Gamma_n = \mathrm{GL}_n(\mathbf F_p)$ et de $S\Gamma_n = \mathrm{SL}_n(\mathbf F_p)$, opérant sur $\mathbf F_p[X_1, \dots, X_n]$ par $X_j \mapsto \sum_k g_{jk} X_k$ (\lot{160}{1}{9}).
+
+\noindent\emph{L'idée.} Le groupe $\mathrm{GL}_n(\mathbf F_p)$ permute les formes $\lambda \cdot X$, racines du polynôme dont les $A_i$ sont les coefficients, et $\mathbf F_p(X)$ est le corps de décomposition de ce polynôme sur $\mathbf F_p(A)$. Tout automorphisme de $\mathbf F_p(X)$ au-dessus de $\mathbf F_p(A)$ agit par une matrice inversible ; un invariant est donc dans $\mathbf F_p(A)$, et, entier sur l'algèbre de polynômes $\mathbf F_p[A]$, il est dans $\mathbf F_p[A]$.
 
 \begin{encadre}
 \begin{theoreme}[Dickson, pages 9 à 12\piste{160-relative-moore-determinant}]

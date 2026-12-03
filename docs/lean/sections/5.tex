@@ -2,7 +2,8 @@
 
 \rubrique{Le feuillet} La cote 5, \emph{Cristaux et cohomologie de De Rham : généralités, correspondances Deligne et Berthelot}, que l'inventaire date de 1965--1969, porte sur les puissances divisées et les sites cristallins. À la page~4, l'algèbre locale artinienne universelle sur $W(k)$ dont l'idéal maximal porte des puissances divisées nulles en degrés $\geq p^{\nu+1}$ est présentée comme $W[\Lambda_0, \dots, \Lambda_\nu]/(\Lambda_i^p - q_i\Lambda_{i+1}, \Lambda_\nu^p, \Lambda_0 - p)$, où $\Lambda_i = \gamma_{p^i}(p)$ et $q_i = (p^{i+1})!/((p^i)!)^p$ (\lot{5}{1}{4}) ; la relation est $\gamma_{p^i}(x)^p = q_i\, \gamma_{p^{i+1}}(x)$. Une note de la lecture s'appuie sur $v_p(q_\nu) = 1$.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Le quotient $q_i$ compte les façons de répartir $p^{i+1}$ objets en $p$ blocs numérotés de taille $p^i$, d'où son intégralité. La formule de Legendre, $v_p((pm)!) = v_p(m!) + m$, donne $(p-1)\,v_p((p^i)!) = p^i - 1$, et il reste $v_p(q_i) = p^i - (p-1)\,v_p((p^i)!) = 1$.
+
 \begin{encadre}
 \begin{theoreme}[Énoncé de l'édition, d'après la page 4\piste{5-universal-artinian-pd-normal-form}]
 Pour tout entier $p$ et tout $i$, $((p^i)!)^p\, q_i = (p^{i+1})!$ : $q_i$ est un entier, le coefficient multinomial de $p$ blocs de taille $p^i$. Si $p$ est premier, $(p-1)\, v_p((p^i)!) = p^i - 1$ et $v_p(q_i) = 1$.
@@ -16,6 +17,8 @@ Pour tout entier $p$ et tout $i$, $((p^i)!)^p\, q_i = (p^{i+1})!$ : $q_i$ est un
 A^{(\nu)} = W[\Lambda_0, \ldots, \Lambda_\nu] \big/ \bigl(\Lambda_i^{p} - q_i\Lambda_{i+1}\ (i < \nu),\ \Lambda_\nu^{p}\bigr), \qquad W^{(\nu)} = A^{(\nu)}/(\Lambda_0 - p),
 \]
 qui est bien le quotient de $W[\Lambda]$ par toutes les relations de la page (\texttt{presentation}), et $J = (\Lambda_0, \ldots, \Lambda_\nu) \subset W^{(\nu)}$.
+
+\noindent\emph{L'idée.} On réalise $A^{(\nu)}$ dans $K[X]/(X^{p^{\nu+1}})$ en envoyant $\Lambda_i$ sur $X^{p^i}/(p^i)!$. Dans une $\mathbf Q$-algèbre, les puissances divisées $x^n/n!$ existent toujours, et il suffit de voir qu'elles restent dans l'image ; une récurrence où n'interviennent que les $\Lambda_i$ et des coefficients binomiaux premiers à~$p$ l'établit. On spécialise ensuite $X$ en $p$ par le quotient $\Lambda_0 = p$ ; l'unicité vient de ce que les $\Lambda_i$ sont imposés comme $\gamma_{p^i}(p)$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 4, universalité de la présentation\piste{5-universal-artinian-pd-normal-form}]
@@ -35,6 +38,8 @@ L'idéal $J$ de $W^{(\nu)}$ porte une structure de puissances divisées $\delta$
 
 \noindent L'énoncé tient, sous une forme plus forte que celle de la page : ni la locali\-té, ni l'artinianité, ni le corps résiduel n'interviennent, et l'hypothèse sur $T$ ne porte que sur les $\gamma_n(p)$. Lean : \texttt{universal}, \texttt{dpWν}, \texttt{dpWν\_p}, \texttt{dpWν\_eq\_zero}, \texttt{presentation} ; pour les étapes, \texttt{boxSpan\_eq\_top} (la retenue), \texttt{deg\_injective}, \texttt{psi\_injective}, \texttt{dpow\_split} et \texttt{choose\_pow\_mul\_pow\_modEq} (Lucas), \texttt{psi\_hmem}, \texttt{dpIbar}, \texttt{isSubDPIdeal\_Kp}, dans \href{\leanblob/RingTheory/Folder5.lean}{\texttt{Folder5.\allowbreak{}lean}}.
 
+\noindent\emph{L'idée.} La différence $\Lambda_i^p - \lambda_i^p = q_i\Theta_{i+1}$ est un multiple de $\Theta_i = \Lambda_i - \lambda_i$ : si $p^i\Theta_i = 0$, alors $p^iq_i\Theta_{i+1} = 0$, et comme $q_i$ ne contient qu'un facteur $p$, $p^{i+1}\Theta_{i+1} = 0$. Au dernier cran, la relation $\Lambda_\nu^p = 0$ tue de même $p^\nu\lambda_\nu^p$, qui est une puissance de $p$ à une unité près.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 5 et 6, la suffisance du lemme\piste{5-universal-artinian-pd-normal-form}]
 Soient $\lambda_0, \ldots, \lambda_\nu \in W$ avec $\lambda_0 = p$ et $\lambda_i^p = q_i\lambda_{i+1}$ (ainsi $\lambda_i = p^{p^i}/(p^i)!$), et $\Theta_i = \Lambda_i - \lambda_i$. Dans $W^{(\nu)}$, on a $p^i\Theta_i = 0$ pour $0 \leq i \leq \nu$ et $p^\nu\lambda_\nu^p = 0$ ; si $\lambda_\nu = p^m u$ avec $u$ inversible, $p^{\nu + pm} = 0$.
@@ -48,6 +53,8 @@ Récurrence sur $i$, comme à la page~6 : $\Theta_0 = \Lambda_0 - p = 0$. Si $p^
 \noindent Pour $\lambda_\nu = p^{p^\nu}/(p^\nu)!$, $m = p^\nu - (p^\nu - 1)/(p-1)$ (par \texttt{sub\_one\_mul\_padicValNat\_factorial\_pow}) et $\nu + pm = c(\nu)$ : c'est le \q{$p^{c(\nu)} \in I$} de la page~6. Lean : \texttt{p\_pow\_mul\_Θ\_mem}, \texttt{p\_pow\_mul\_lam\_pow\_mem}, \texttt{p\_pow\_mem\_Kp}, énoncés comme appartenances à l'idéal $(\Lambda_0 - p)$ de $A^{(\nu)}$.
 
 La nécessité, que la page laisse \q{au lecteur} avec un point d'exclamation en marge, est démontrée elle aussi. Pour un exposant $a = (a_0, \ldots, a_\nu)$, $0 \leq a_i < p$, notons $\operatorname{ord}(a)$ l'indice du premier exposant non nul de $a$, et $\operatorname{ord}(0) = c(\nu) = \nu + pm$.
+
+\noindent\emph{L'idée.} Dans les variables $\Theta_i$, la relation $\Lambda_0 - p$ devient le monôme $\Theta_0$, et la retenue $\Theta_i^p = q_i\Theta_{i+1} - \cdots$ fait passer d'un monôme d'ordre $i$ à un monôme d'ordre $i + 1$ en payant le facteur $p$ de $q_i$. Les combinaisons dont chaque coefficient $w_a$ est divisible par $p^{\operatorname{ord}(a)}$ forment ainsi un idéal ; il contient $\Theta_0$, donc tout l'idéal $(\Lambda_0 - p)$, et le théorème précédent donne l'inclusion inverse.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 5 et 6, le lemme et son corollaire\piste{5-universal-artinian-pd-normal-form}]

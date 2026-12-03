@@ -114,6 +114,8 @@ C'est l'homogénéité que la page invoque, rendue explicite par deux tables. Po
 Il reste les cas de base. Comme $s_0 = 0$, le sommet $s_k$ est sur la droite $(s_0, s_j)$ si et seulement si $s_k = a\,s_j$ pour un $a \in R$, ce qui annule les trois mineurs d'ordre~$2$ de la matrice de colonnes $s_k$, $s_j$. Pour $j \in \{1, 5, 6\}$ et chacun des trente $k \neq 0, j$, l'un de ces mineurs est une unité de $\mathbf Z[\alpha]$, à savoir $\pm 1$, $\pm(1 + \alpha)$, $\pm(2 + \alpha)$ ou $\pm(3 + 2\alpha)$, d'inverses $\pm\alpha$, $\pm(1 - \alpha)$ et $\pm(2\alpha - 1)$. Pour chaque cas, une identité $1 = u\,(m_{rs}) + c\,(\alpha^2 + \alpha - 1)$, où $m_{rs}$ s'écrit à partir des égalités de coordonnées, donne $1 = 0$, ce qui est exclu dans un anneau non nul. Le point~2 s'en déduit : si $s''$ est sur la droite $(s, s')$, le mot de la paire $(s, s')$ amène $s''$ sur un sommet $s_k$ de la droite $(s_0, s_j)$, avec $k \neq 0, j$ puisque $\pi_w$ est injective. Pour le point~1, le même mot ramène une égalité $s_i = s_j$ à $s_{j'} = 0$ pour $j' \in \{1, 5, 6\}$ ; or $s_1$ a pour première coordonnée $1$, $s''_3$ pour troisième coordonnée $1$, et $\iota s_0$ pour troisième coordonnée l'unité $2 + \alpha$. Pour le point~3, le mot de la face amène $m$ sur un sommet d'indice au moins $3$ dans le plan $(s_0, s_1, s_2)$, c'est-à-dire de coordonnée $z$ nulle, contre le point~4 de l'énoncé précédent.
 \end{proof}
 
+\noindent\emph{L'idée.} Modulo~$5$, la quadrique des sommets dégénère en un cône de sommet le centre $o$, et les vecteurs $\bar s = s - o$ deviennent isotropes pour $q_0$. Deux sommets opposés donnent la même direction, de sorte que les douze sommets marquent six points de la conique $q_0 = 0$ dans $\mathbf P^2(\mathbf F_5)$, et ce sont tous ses points. Les $31$ points du plan se partagent alors selon le nombre de tangentes qui y passent : six sur la conique, quinze avec deux tangentes, pour les arêtes, dix sans tangente, pour les faces.
+
 \begin{encadre}
 \begin{theoreme}[D'après la page 78, forme complétée par l'édition, la conique de $\mathbf P^2(\mathbf F_5)$\piste{70-icosahedron-char5-conic}]
 Sur $\mathbf F_5$, avec $\alpha = 2$ :
@@ -147,6 +149,8 @@ Pour les permutations, une table de $120$ mots en $\pi_0$, $\pi_1$, $\pi_2$, de 
 
 Voir \texttt{card\_icoPermGroup} et \texttt{card\_icoGroup} dans \href{\leanblob/Geometry/Folder70.lean}{\texttt{Folder70.\allowbreak{}lean}}. La page~87 admet l'ordre $120$ (\q{si nous admettons que $G$ est d'ordre $120$}) ; il vaut sur tout anneau non nul où $\alpha^2 + \alpha = 1$, caractéristiques $2$ et $5$ comprises. Ne sont pas démontrés ici : que $G$ soit le groupe de Coxeter $H_3 \simeq \mathfrak A_5 \times \mathbf Z/2$, et que les trente paires listées soient l'orbite de l'arête $\{s_0, s_1\}$ (le fichier montre seulement que les générateurs permutent les sommets et que ces paires sont à distance $q_0 = 1$) ; la quadrique des pages~101 et~102 fait l'objet de l'énoncé suivant ; les relations $\Delta = \alpha\Delta'$ et $\Phi' = (2\alpha - 1)\Phi$ de la page~76 ; la proposition \q{régulière $\Rightarrow$ fidèle} de la page~109.
 
+\noindent\emph{L'idée.} Une fonction quadratique a dix coefficients ; neuf sommets la fixent à un facteur près, et le mineur qui le dit est une unité de $\mathbf Z[\alpha]$, de sorte que l'unicité vaut sur tout anneau. Le reste se lit sur des déterminants : celui de la quadrique projective, $-\alpha - 3$, est de norme $5$, et la quadrique est lisse exactement quand $5$ est inversible ; modulo~$5$, elle dégénère en un cône de sommet le centre.
+
 \begin{encadre}
 \begin{exemple}[Grothendieck, pages 101, 102 et 106, la quadrique de l'icosaèdre\piste{70-icosahedron-integral-faithful}]
 Soit $R$ un anneau commutatif où $\alpha^2 + \alpha - 1 = 0$, et $q = x^2 + y^2 + z^2 - \alpha yz + zx + xy - (x + y + z)$.
@@ -170,6 +174,8 @@ Voir \texttt{q\_sigma}, \texttt{quadric\_unique}, \texttt{halfDisc\_q}, \texttt{
 \end{remarque}
 
 Les pages~9 à~25 écrivent toute réalisation affine régulière par réflexions du polytope $\{p_1, \dots, p_n\}$ dans le repère des sommets $(s_0, \dots, s_{n+1})$, avec $n$ paramètres $\alpha_0, \dots, \alpha_{n-1}$ (\lot{70}{1}{15}, \lot{70}{2}{23}) ; la page~67 énonce pour $n = 2$, sans démonstration, \q{$\rho_s^p = \mathrm{id} \iff F_p(\alpha) = 0$} (\lot{70}{4}{67}). En coordonnées barycentriques $(t_0, \dots, t_{n+1})$ relatives à ce repère, sur un anneau commutatif $R$, on pose $\ell_i = t_i - t_{i+1} + (1 + \alpha_i)(t_{i+2} + \dots + t_{n+1})$, $\sigma_i = \mathrm{id} + \ell_i \otimes (s_{i+1} - s_i)$ pour $0 \leq i \leq n$, et $w_k = s_{k+1} - s_k$.
+
+\noindent\emph{L'idée.} Chaque $\sigma_i$ est une réflexion : elle ajoute à $x$ le multiple $\ell_i(x)$ du vecteur $w_i$, avec $\ell_i(w_i) = -2$. Le produit $\rho = \sigma_k\sigma_{k+1}$ ne déplace les points que parallèlement au plan $\langle w_k, w_{k+1}\rangle$, où il a pour trace $\alpha_k$ et pour déterminant~$1$, comme une rotation d'angle $2\pi/p$ quand $\alpha_k = 2\cos(2\pi/p)$. Pour $p = 3$, $4$, $5$, l'ordre se lit alors sur des identités polynomiales, valables sur tout anneau.
 
 \begin{encadre}
 \begin{theoreme}[D'après les pages 19, 23 à 25 et 67, forme générale de l'édition, formules universelles\piste{70-universal-formulae-double-cosines}]
@@ -225,6 +231,8 @@ La figure~\ref{fig:70-ordres} montre le point~3 sur $\mathbf R$. Le plan affine 
 \begin{remarque}
 Voir \texttt{usig\_mul\_self}, \texttt{usig\_comm}, \texttt{sum\_usig}, \texttt{rho\_cubic}, \texttt{orderOf\_rho\_eq\_three}, \texttt{orderOf\_rho\_eq\_four} et \texttt{orderOf\_rho\_eq\_five} dans \href{\leanblob/Geometry/Folder70.lean}{\texttt{Folder70.\allowbreak{}lean}}. La lecture démontre le critère sur un corps où $p$ est inversible ; pour $p = 3$, $4$, $5$, les seules valeurs des polytopes réguliers finis, il vaut sur tout anneau, en toute dimension, caractéristiques $2$, $3$ et $5$ comprises. Les générateurs des pages~74 et~75 sont le cas $n = 2$, $(\alpha_0, \alpha_1) = (-1, \alpha)$ (\texttt{usig\_emb}, \texttt{ico\_orderOf}) ; tétraèdre $(-1, -1)$, cube $(0, -1)$, octaèdre $(-1, 0)$ et dodécaèdre $(\alpha, -1)$ sont les autres solides de Platon, et l'autre racine de $\alpha^2 + \alpha - 1$, celle des polyèdres étoilés de la page~69, vérifie les mêmes identités. Le critère pour $p$ quelconque fait l'objet de l'énoncé suivant ; n'est pas démontré le passage de la définition d'une réalisation régulière à la forme normale (pages~7 à~18).
 \end{remarque}
+
+\noindent\emph{L'idée.} Le vecteur $s_k$ est cyclique pour $\rho$, de sorte que $\rho^m = 1$ équivaut à la divisibilité de $t^m - 1$ par le polynôme $\chi$ que $\rho$ annule. Si $\zeta$ et $\zeta^{-1}$ sont les racines de $t^2 - \alpha_k t + 1$, $\rho$ a l'ordre de $\zeta$, et il est d'ordre $p$ quand $\zeta$ est racine primitive $p$-ième de l'unité, c'est-à-dire quand $\alpha_k = \zeta + \zeta^{-1}$ est racine de $\Psi_p$, comme $2\cos(2\pi/p)$.
 
 \begin{encadre}
 \begin{theoreme}[D'après la page 67, forme de l'édition, le critère pour tout $p$\piste{70-universal-formulae-double-cosines}]

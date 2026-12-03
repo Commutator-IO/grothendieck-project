@@ -29,6 +29,8 @@
 \end{tikzpicture}
 \end{center}
 
+\noindent\emph{L'idée.} Une transformation linéaire $M$ multiplie toutes les aires $\mu_i$ par $\det M$, et un quadrilatère non aligné se reconstruit à partir d'elles : deux côtés consécutifs forment une base, et la formule de Cramer exprime le troisième par les $\mu_i$. Le point $(\mu_i)$ du plan projectif détermine donc le quadrilatère à transformation affine près. Les quadrilatères où un côté se réduit à un point donnent les quatre points $p_i$, qui forment un repère.
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 5 et 6, forme complétée par l'édition, les quadrilatères forment un plan projectif\piste{73-quadrilateral-projective-frame}]\label{thm:73-quadrilatere}
 Soient $u = (u_0, u_1, u_2, u_3)$ et $u'$ deux quadrilatères fermés de $V$.
@@ -71,6 +73,8 @@ Si $c \cdot d = t\,a \cdot b$, alors $t \neq 0$, car un produit de vecteurs non 
 Si $a \wedge c \neq 0$, la première et la troisième donnent $a \wedge d = b \wedge c = 0$. Si $a \wedge c = 0$ et $b \wedge d \neq 0$, la deuxième et la quatrième donnent encore $b \wedge c = a \wedge d = 0$. Réciproquement, $a \wedge c = 0$ avec $a \neq 0$ donne $c = \alpha a$, et de même pour les autres paires ; alors $c \cdot d = \alpha\beta\, a \cdot b$.
 \end{proof}
 
+\noindent\emph{L'idée.} La relation $(\ast)$ dit que $L_i = \lambda_i u_{i-1} - \lambda_{i+1} u_{i+1}$ ne dépend pas de $i$ ; multipliée par $u_i$ dans $\operatorname{Sym}^2 V$, elle se somme de proche en proche en la formule close $\lambda_i\, u_{i-1} \cdot u_i = u_1 \cdot u_{0i}$. Fermer le polygone donne a), et le lemme précédent traduit la proportionnalité de ces deux produits en l'égalité des paires de directions b).
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 15, 18 et 28, critère du cas spécial II, forme de l'édition\piste{73-zero-multiplier-criterion}]\label{thm:73-critere}
 Soient $n \geq 3$ et $u_* = (u_i)_{i \in \mathbf{Z}/n\mathbf{Z}}$ une suite de vecteurs non nuls de $V$. Il existe $\lambda \in N(u_*)$ avec $\lambda_0 = 0$ et $\lambda_1 = 1$ si et seulement si
@@ -96,6 +100,8 @@ Pour $i \geq 1$, $(S_i)$ donne $\lambda_i = 0$ si et seulement si $u_1 \cdot u_{
 Le critère tient tel que la lecture l'énonce : le \q{il faut et il suffit} lu avec doute à la page~28 est juste. La démonstration, celle de la lecture, est de l'édition ; elle n'utilise aucune hypothèse sur le corps : l'hypothèse \q{$k$ infini} du théorème de la page~28 ne sert qu'à l'exhaustivité des quatre cas, qui n'est pas en jeu ici. La formule $\lambda_i\, u_{i-1} \cdot u_i = u_1 \cdot u_{0i}$ vaut pour tout $i \geq 1$ et pas seulement pour $2 \leq i \leq n - 1$ ; c'est le cas $\lambda_0 = 0$, $\lambda_1 = 1$ de la formule close encadrée de la page~15. La paire de directions est la reformulation, par la lecture, du \q{$u_{i-1}, u_i \parallel u_1, u_{0i}$} de la page ; le lemme~\ref{lem:73-paire} montre qu'elle équivaut à la proportionnalité dans $\operatorname{Sym}^2 V$.
 \end{remarque}
 
+\noindent\emph{L'idée.} La relation $(\ast)$ en $i$ calcule $\lambda_{i+2}$ à partir de $\lambda_i$ et $\lambda_{i+1}$, puisque $u_{i+2} \neq 0$ : deux composantes consécutives déterminent le multiplicateur, d'où la borne~$2$. En dimension~$2$, toutes les valeurs de $(\lambda_{i+1}, \lambda_{i+2})$ sont permises, et cette liberté force les côtés à revenir tous les trois pas, comme ceux d'un triangle parcouru plusieurs fois.
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 23 à 27, Proposition, forme corrigée par l'édition\piste{73-ear-area-multiplier-classification}]\label{thm:73-hyperspecial}
 Soient $k$ un corps et $u_* = (u_i)_{i \in \mathbf{Z}/n\mathbf{Z}}$ une suite de vecteurs non nuls de $V$. Alors $\lambda \mapsto (\lambda_i, \lambda_{i+1})$ est injective sur $N(u_*)$, donc $\dim N(u_*) \leqslant 2$. Si de plus les $u_i$ ne sont pas tous sur une même droite, $\dim N(u_*) = 2$ si et seulement si $3 \mid n$, $u_{i+3} = u_i$ pour tout $i$ et $u_0 + u_1 + u_2 = 0$ : le polygone est un triangle parcouru $n/3$ fois. $N(u_*)$ est alors le plan des $\lambda$ de période~$3$ tels que $\lambda_0 + \lambda_1 + \lambda_2 = 0$, et il contient un élément sans composante nulle dès que $k$ a au moins trois éléments.
@@ -103,6 +109,8 @@ Soient $k$ un corps et $u_* = (u_i)_{i \in \mathbf{Z}/n\mathbf{Z}}$ une suite de
 \end{encadre}
 
 Lean : \texttt{finrank\_multSpace\_le\_two}, \texttt{finrank\_multSpace\_eq\_two\_iff}, \texttt{isMult\_periodic}, \texttt{exists\_mult\_ne\_zero}. La démonstration est celle de la lecture ; l'implication (a)~$\Rightarrow$~(b) ne se sert que de la surjectivité de $\lambda \mapsto (\lambda_{i+1}, \lambda_{i+2})$ quand la dimension vaut~$2$, et le passage de (b) à (c) propage l'indépendance de deux côtés consécutifs.
+
+\noindent\emph{L'idée.} Les multiplicateurs qui ont une composante nulle forment la réunion des $n$ sous-espaces $N(u_*) \cap H_i$. Sur un corps de plus de $n$ éléments, un espace vectoriel n'est pas réunion de $n$ sous-espaces stricts : ou bien l'un d'eux est $N(u_*)$ tout entier, ou bien un multiplicateur évite tous les $H_i$. Dans le premier cas, la seule composante $\lambda_{i+1}$ détermine $\lambda$, d'où la dimension au plus~$1$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 28, la dichotomie, sous une hypothèse plus faible\piste{73-ear-area-multiplier-classification}]\label{thm:73-dichotomie}
@@ -117,6 +125,8 @@ Si aucun $H_i$ ne contient $N(u_*)$, les $N(u_*) \cap H_i$ sont $n$ sous-espaces
 \begin{remarque}
 La page suppose $k$ infini ; il suffit que $k$ ait plus de $n$ éléments, et l'hypothèse ne sert qu'à la dichotomie. L'hypothèse de non-alignement, que la lecture ajoute, est nécessaire (le segment $(e, -e, e, -e)$), et la condition $3 \mid n$, biffée sur la page, est conséquence des autres : si $3 \nmid n$, $u_{i+3} = u_i$ rend la suite constante (Lean : \texttt{triangle\_of\_collinear}, \texttt{dichotomy}, \texttt{finrank\_le\_one\_of\_le\_hyperplane}).
 \end{remarque}
+
+\noindent\emph{L'idée.} Une sommation par parties écrit $\sum_i \lambda_i\, d\varphi_{u_*}(v)_i$ comme $\sum_i L_i \wedge v_i$, avec la même forme $L_i$ que plus haut. Cette somme ne dépend que de $\sum_i v_i$ exactement quand $L_i$ ne dépend pas de $i$, c'est-à-dire quand $\lambda \in N(u_*)$ : les multiplicateurs sont les combinaisons des aires dont la différentielle s'annule sur les déformations fermées, comme dans la méthode de Lagrange.
 
 \begin{encadre}
 \begin{theoreme}[D'après les pages 14 et 28, $N(u_*)$ est l'espace des multiplicateurs de Lagrange, forme de l'édition\piste{73-ear-area-multiplier-classification}]\label{thm:73-lagrange}
@@ -136,6 +146,8 @@ L'identité quadratique se développe ; elle fait de $d\varphi_u$ la partie lin�
 
 Lean : \texttt{earArea\_add}, \texttt{hasStrictFDerivAt\_earArea}, \texttt{isMult\_iff\_lagrange}, \texttt{isMult\_iff\_closed}, \texttt{multSpace\_eq\_bot\_iff}. Aucune page ne fait le lien entre le $N(u_*)$ de la page~28 et les multiplicateurs de la page~14 ; il est de la lecture, et l'énoncé, qui ne suppose pas le polygone fermé, de l'édition.
 
+\noindent\emph{L'idée.} Le classement combine la dichotomie et les bornes de dimension. Un multiplicateur sans zéro donne (b$_1$) ou (b$_2$) selon que $N(u_*)$ est une droite ou un plan ; sinon $N(u_*)$ est dans un $H_i$, donc de dimension au plus~$1$, et il est nul ou engendré par le multiplicateur normalisé par $\lambda_i = 0$, $\lambda_{i+1} = 1$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 28, le théorème des quatre cas, sous une hypothèse plus faible\piste{73-zero-multiplier-criterion}]\label{thm:73-quatre-cas}
 Soient $k$ un corps ayant plus de $n$ éléments et $u_*$ une suite de $n$ vecteurs non nuls de $V$. On est dans un et un seul des cas suivants :
@@ -153,6 +165,8 @@ Par la dichotomie (théorème~\ref{thm:73-dichotomie}), ou bien un $\lambda \in 
 \end{proof}
 
 Lean : \texttt{four\_cases}, \texttt{four\_cases\_exclusive}, \texttt{special\_two\_span}. La page suppose $k$ infini ; plus de $n$ éléments suffit, et cette hypothèse ne sert qu'à l'exhaustivité. Le cas hyperspécial est décrit par le théorème~\ref{thm:73-hyperspecial} quand les $u_i$ ne sont pas alignés.
+
+\noindent\emph{L'idée.} L'ennéagone est construit pour satisfaire le critère du théorème~\ref{thm:73-critere} : les côtés impairs sont verticaux comme $u_1$, et chaque côté pair est porté par une droite issue de $s_0$, de sorte que les paires de directions coïncident. Aucun sommet $s_i$, $i \neq 0$, ne revient en $s_0$, d'où $\lambda_i \neq 0$, et le polygone n'est pas un triangle répété, d'où la dimension~$1$.
 
 \begin{encadre}
 \begin{theoreme}[D'après la page 18, l'ennéagone étoilé, forme de l'édition\piste{73-zero-multiplier-criterion}]\label{thm:73-enneagone}

@@ -18,6 +18,8 @@ Deux numérotations $f$, $g$ d'un ensemble fini $X$ diffèrent par une permutati
 Transportée sur $\{1, \ldots, n\}$ par $g$, la permutation est $\tau = f \circ g^{-1}$, et sa signature est $(-1)$ à la puissance du nombre de couples $u < v$ tels que $\tau(v) < \tau(u)$. Le couple $(x, y) = (g^{-1}(v), g^{-1}(u))$ de $X$ vérifie alors $g(x) > g(y)$ et $f(x) < f(y)$ : c'est une inversion de $(f, g)$, et l'on obtient ainsi chaque inversion une fois.
 \end{proof}
 
+\noindent\emph{L'idée.} Changer l'ordre des blocs ne change pas l'ordre à l'intérieur d'un bloc ; chaque paire de blocs $(i, j)$ que l'on échange produit $d_i d_j$ inversions, d'où le signe $(-1)^{d_i d_j}$. Ce signe ne vaut $-1$ que si les deux blocs sont de dimension impaire : seuls comptent les échanges entre indices de $I^-$.
+
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, pages 26 et 27, la règle des signes\piste{75-unordered-orientation-of-direct-sum}]\label{thm:75-signe}
 Soient $e$ et $e'$ deux numérotations de $I$. Les concaténations $c_e$ et $c_{e'}$ diffèrent par une permutation de $\Sigma$ de signature
@@ -31,6 +33,8 @@ le produit portant sur les couples $(i, j)$ que $e$ et $e'$ rangent dans des ord
 \begin{proof}
 Par le lemme~\ref{lem:75-inversions}, il suffit de compter les inversions de $(c_e, c_{e'})$. Deux éléments $(i, a)$ et $(j, b)$ d'un même bloc, $i = j$, sont rangés par $a$ et $b$ dans les deux concaténations : ils ne forment jamais une inversion. Pour $i \neq j$, ils sont rangés par $e(i)$, $e(j)$ dans l'une, par $e'(i)$, $e'(j)$ dans l'autre, et forment une inversion si et seulement si $(i, j)$ en est une de $(e, e')$. Chaque inversion $(i, j)$ de $(e, e')$ donne donc $d_i d_j$ inversions de $(c_e, c_{e'})$, d'où la signature $\prod (-1)^{d_i d_j}$. Le facteur $(-1)^{d_i d_j}$ vaut $-1$ si et seulement si $d_i$ et $d_j$ sont impairs, et le produit est $(-1)$ à la puissance du nombre d'inversions de $(e, e')$ dont les deux termes sont dans $I^-$. Ce sont exactement les inversions des numérotations que $e$ et $e'$ induisent sur $I^-$, qui sont rangées comme par $e$ et $e'$ ; le lemme~\ref{lem:75-inversions} appliqué à $I^-$ donne $\varepsilon(e, e')$.
 \end{proof}
+
+\noindent\emph{L'idée.} À numérotation fixée, la matrice de passage est diagonale par blocs, et son déterminant est le produit des déterminants des blocs. Changer la numérotation des vecteurs permute les colonnes et multiplie le déterminant par la signature du théorème~\ref{thm:75-signe}, c'est-à-dire par $\varepsilon(e, e')$.
 
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, page 26, déterminant et orientation\piste{75-unordered-orientation-of-direct-sum}]\label{thm:75-det}
@@ -47,6 +51,8 @@ Les familles $(b_i)$ et $(b'_i)$ définissent deux bases du produit, indexées p
 \end{proof}
 
 Le théorème~\ref{thm:75-det} est la vérification que la page interrompt. Changer une base $b_i$ sans changer son orientation, ou changer la numérotation de $I$ sans changer l'orientation induite sur $I^-$, ne change pas l'orientation de la base concaténée ; changer l'une des orientations la renverse. L'application qui envoie une orientation de $I^-$ et des orientations des $E_i$ sur l'orientation de $\bigoplus_i E_i$ est donc bien définie, et compatible à l'action de $\{\pm 1\}$ sur chaque facteur : c'est l'isomorphisme encadré. Les numérotations de $I^+$ n'interviennent pas, et l'on peut concaténer selon n'importe quel ordre de $I$ qui induit l'ordre voulu sur $I^-$, comme le note la marge.
+
+\noindent\emph{L'idée.} Le changement de numérotation de $J$ se fait en deux temps : renuméroter chaque fibre dans son bloc, au prix du produit des signatures sur les blocs, puis changer l'ordre des blocs, au prix de $\varepsilon(e, e')$ par le théorème~\ref{thm:75-signe}. La signature étant un morphisme, les deux facteurs se multiplient.
 
 \begin{encadre}
 \begin{corollaire}[énoncé de l'édition, page 27, le cas des ensembles finis\piste{75-unordered-orientation-of-direct-sum}]\label{cor:75-fibres}

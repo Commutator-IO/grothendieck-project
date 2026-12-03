@@ -4,7 +4,8 @@
 
 \rubrique{Conventions} $H^1$ est la cohomologie des groupes de mathlib, $H^1(G, M)$ pour la représentation de $G$ sur un groupe abélien $M$ ; Lean l'identifie aux cocycles modulo les cobords. Le groupe $\mathcal O(S)^*$ est remplacé par les unités $k^*$ d'un anneau intègre, avec l'action triviale.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} La suite exacte longue de $0 \to k^* \to M \to V(J) \to 0$ place $H^1(\mathfrak S_3, M)$ entre $H^1(\mathfrak S_3, k^*)$ et $H^1(\mathfrak S_3, V(J))$, d'où un ordre qui divise le produit des deux. Le premier est formé des morphismes $\mathfrak S_3 \to k^*$, qui passent par la signature : c'est $\mu_2(k)$, trivial si $2 = 0$. Le second, par $0 \to V(J) \to \mathbf Z^J \to \mathbf Z \to 0$ et $H^1(\mathfrak S_3, \mathbf Z^J) = 0$, est le quotient de $\mathbf Z$ par l'image des invariants $\mathbf Z(1, 1, 1)$, soit $\mathbf Z/3$.
+
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, d'après la note marginale de la page 22]\label{thm:140-1-majoration}
 On a $H^1(\mathfrak S_3, V(J)) \simeq \mathbf Z/3$ et $H^1(\mathfrak S_3, k^*) \simeq \mu_2(k)$. Pour toute extension de $\mathfrak S_3$-modules $0 \to k^* \to M \to V(J) \to 0$, l'ordre de $H^1(\mathfrak S_3, M)$ divise~$6$, et divise~$3$ si $2 = 0$ dans~$k$.
@@ -41,6 +42,8 @@ La figure~\ref{fig:140-1-reseau} montre le réseau $V(J)$ des diviseurs d'unité
 
 \noindent\emph{La classe tangente.} Le cocycle $\sigma \mapsto (h^{-1})'(\lambda)$, $h$ comme ci-dessus, décrit l'action de $\mathfrak S_3$ sur la droite tangente au point mobile ; c'est le cocycle de la cote~146 (§\,\ref{sec:146}). Dans le modèle, sa constante est la signature de $\sigma$ et son diviseur est $2[\infty] - 2[\sigma(\infty)]$. Par exemple, pour $h = 1/\lambda$, qui échange $0$ et $\infty$, on trouve $-\lambda^{-2}$.
 
+\noindent\emph{L'idée.} L'ordre du groupe divisant~$6$, il suffit d'une classe d'ordre exactement~$6$. Le diviseur de la classe tangente engendre $H^1(\mathfrak S_3, V(J)) = \mathbf Z/3$, d'où la partie d'ordre~$3$. Sa constante est la signature : sur la transposition de $0$ et de $1$, qui ne fait apparaître aucun signe sur les cobords, elle vaut $-1$, d'où la partie d'ordre~$2$ dès que $-1 \neq 1$.
+
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, pour la page 24]\label{thm:140-1-valeur}
 Soit $k$ un anneau intègre. Si $2 \neq 0$ dans $k$, le groupe $H^1(\mathfrak S_3, \mathcal O(U_{0,3})^*)$ du modèle est cyclique d'ordre~$6$, engendré par la classe tangente. Si $2 = 0$, il est cyclique d'ordre~$3$, engendré par la même classe.
@@ -56,6 +59,8 @@ La minoration n'utilise ni racine de $\zeta^2 - \zeta + 1$ ni l'hypothèse $3 \n
 \begin{sloppypar}
 \noindent Vérifié dans le modèle (\texttt{card\_H1\_units\_dvd}, \texttt{dvd\_of\_zsmul\_tan}, \texttt{H1\_units}, \texttt{H1\_units\_char\_two}) ; le modèle est comparé aux substitutions et aux dérivées de la cote~146 par \texttt{ev\_smul\_lam}, \texttt{ev\_smul\_lam'}, \texttt{smul\_incl} et \texttt{ev\_tan}. Que les unités de $U_{0,3}$ soient celles du modèle est le calcul classique des unités de $k[\lambda, 1/\lambda, 1/(1-\lambda)]$ ; il est démontré ci-dessous.
 \end{sloppypar}
+
+\noindent\emph{L'idée.} Dans $k[\lambda]$, $\lambda$ et $1 - \lambda$ sont deux premiers qui ne se divisent pas l'un l'autre. Une unité de $A$ est, au dénominateur près, un diviseur d'une puissance de $\lambda(1 - \lambda)$, donc, à une constante près, un produit de puissances de ces deux premiers. Sur un corps, $A$ est un localisé d'un anneau principal, donc factoriel, et son groupe de Picard est nul.
 
 \begin{encadre}
 \begin{theoreme}[calcul classique, ajouté par l'édition]\label{thm:140-1-unites}

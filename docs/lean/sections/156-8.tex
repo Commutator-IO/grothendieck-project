@@ -15,7 +15,7 @@ Deux éléments sont \emph{compatibles}, $X \lessgtr Y$, si toute strate de $X$ 
 
 Le 27~juin, deux pages intercalaires, numérotées 1bis et 2bis, donnent \q{quelques compléments sur $\mathcal M$ lui-même} (\lot{156-8}{1}{9}, \lot{156-8}{1}{10}). Le bas de la page~9 est un palimpseste de tentatives biffées ; la lecture en dégage la suite suivante.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Tout repose sur l'antiréflexivité de $\mathrel{|\circ|}$ : aucun élément n'est intérieurement disjoint de lui-même. Deux éléments compatibles et distincts sont intérieurement disjoints, et par Mag\,3 cette disjonction descend aux éléments qui leur sont intérieurs. Un $Z$ intérieur à $X$ et contenu dans $Y$ compatible force donc $X$ à être une strate de $Y$, comme deux cellules d'un complexe qui se rencontrent en un point intérieur.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 9 et 10, forme de la lecture]
@@ -50,6 +50,8 @@ f) Si $W \leq Z$ et $Y \ll W$, alors $X \ll W$, donc $W = Z$.
 En Lean, les axiomes sont la structure \texttt{IsMagasin}, et les énoncés a) à f) sont \texttt{compat\_mono}, \texttt{dis\_of\_compat}, \texttt{le\_of\_compat\_of\_intLe}, \texttt{eq\_of\_compat\_of\_intLe}, \texttt{ref\_iff\_le\_of\_compat}, \texttt{intLe\_trans} et \texttt{intLe\_of\_ref\_of\_ref}.
 
 La page écrit deux de ces énoncés sous une forme plus forte, et la formalisation confirme les deux corrections de la lecture. Le modèle est celui de deux segments du plan, $X = [p,q]$ et $Y = [r,s]$, dont l'extrémité $q$ tombe à l'intérieur de $Y$. Le magasin a six éléments : quatre points et deux segments, avec $q \ll Y$ et $q \mathrel{\mathring\ll} Y$ ; tous les couples distincts sont intérieurement disjoints, sauf $q$ et $Y$.
+
+\noindent\emph{L'idée.} La disjonction intérieure ne regarde que les intérieurs, la compatibilité regarde aussi les strates : deux segments d'intérieurs disjoints, dont l'un touche l'intérieur de l'autre par une extrémité, sont disjoints sans être compatibles. Pour le second énoncé, l'extrémité $p$ est une strate de $X$ sans lui être intérieure.
 
 \begin{encadre}
 \begin{contrexemple}[Énoncés de la page, marge de la page~9 et corollaire~3 de la première transcription]
@@ -90,6 +92,8 @@ Pour une partie $\Phi$ de $\mathcal M$, le \emph{cosupport intérieur} $\mathrm{
 Pour calculer les supports, la page~99 pose une hypothèse (\lot{156-8}{5}{99}) :
 \q{si $L$ n'a pas de plus petit élément, alors pour tout $a \in L$, existe $x \in L$ tel que $x < a$}, et l'énoncé dual. C'est l'hypothèse~H. Le lemme~1 affirme alors que le support d'un élément est son ombre, $\mathrm{supp}^\circ(\widetilde X) = \mathrm{Omb}(X) = \{Z \mid |Z| \subset |X|\}$, avec $|P_x| = \{x\}$ et $|S_{a,b}| = [a,b]$. Le corollaire~1 en est le cas d'un point (\lot{156-8}{5}{100}).
 
+\noindent\emph{L'idée.} L'hypothèse~H donne à $a$, quand il n'est ni le plus petit ni le plus grand élément, des voisins $x < a < y$. Les intervalles $S_{x,a}$ et $S_{a,y}$ sont intérieurement disjoints de $P_a$, donc dans son cosupport, et un élément du support doit être disjoint d'eux sans l'être de $P_a$ : pris des deux côtés, il ne peut être que $P_a$.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 99 à 101, lemme~1 pour un point]
 Soit $L$ un ensemble ordonné qui vérifie l'hypothèse~H. Pour tout $a \in L$, $\mathrm{supp}^\circ(\{P_a\}) = \{P_a\}$.
@@ -116,6 +120,8 @@ puis $\mathrm{cosupp}^\circ(\widetilde S_{a,b}) = \emptyset$ et $\mathrm{supp}^\
 \draw (a) -- (b) -- (c);
 \end{tikzpicture}
 \end{center}
+
+\noindent\emph{L'idée.} Dans $a < b > c$, l'élément $c$ est incomparable à $a$, de sorte que ni $P_c$ ni $S_{c,b}$ ne sont disjoints de $P_a$ ; le cosupport de $P_a$ se réduit à $\{P_b, S_{a,b}\}$, et ces deux éléments suffisent encore à isoler $P_a$. Pour l'intervalle $S_{a,b}$, au contraire, aucun élément n'est disjoint de ses trois strates à la fois, et le support devient $\mathcal M$ tout entier.
 
 \begin{encadre}
 \begin{contrexemple}[Calcul de la page~102]

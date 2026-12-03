@@ -18,6 +18,8 @@ B = \{ f \in K[T] \;:\; f(0) \in R \},
 \]
 les polynômes à coefficients dans $K$ dont le terme constant est entier. C'est la réunion des dilatations successives $R[T/\varpi^n]$ du groupe additif en l'origine : on autorise des dénominateurs arbitraires partout, sauf au point $T = 0$ de la fibre spéciale. Cet exemple figure déjà dans SGA~3 (exposé~VI\textsubscript{B}, 13.3), où l'anneau est décrit comme $R \oplus K \oplus K \oplus \cdots$, non projectif ; Duong, Hai et dos Santos le rappellent (arXiv:1701.06518, exemple~1.1). La page de la cote~90, qui ne suppose pas $G$ de type fini, le contredit donc dans le séminaire même de Grothendieck.
 
+\noindent\emph{L'idée.} Dilaté indéfiniment en l'origine, le groupe additif reste intègre et garde ses deux fibres, la fibre spéciale se réduisant au point $T = 0$. Mais $T$ y devient divisible par toutes les puissances de $\varpi$, de sorte que la droite $R \cdot T$ se sature en tout $K \cdot T$ ; seule l'absence d'hypothèse de type fini laisse cette place.
+
 \begin{encadre}
 \begin{contrexemple}[SGA~3, exposé~VI\textsubscript{B}, 13.3, contre la parenthèse de la page 9 \cite{sga3-1}]
 L'anneau $B$ est intègre, de sorte que $\mathrm{Spec}\,B$ est irréductible ; il est plat sur $R$ ; l'application $f \mapsto f(0) \bmod \varpi$ est surjective de $B$ sur $k$, de noyau $\varpi B$, de sorte que $B/\varpi B \simeq k$ ; et $K \otimes_R B \neq 0$. Les deux fibres sont donc non vides. Pour tout $f \in B$, il existe $b_i, c_i \in B$ en nombre fini tels que $f(x + y) = \sum_i b_i(x)\,c_i(y)$ pour tous $x, y \in K$ : la comultiplication du groupe additif préserve $B$. Pourtant le saturé de $R \cdot T$ dans $B$ est $K \cdot T$, qui n'est pas un $R$-module de type fini.
@@ -81,6 +83,8 @@ La page~13 (\lot{90}{1}{13}) énonce, pour un groupe affine sur une base quelcon
 \end{quote}
 
 \noindent En 1), la page écrit \q{un plus petit sous-module qu.-coh.\ $F'$ de $F$} puis, après deux mots biffés, \q{stable par $G$}, sans \q{qui contienne $F$} ; \q{de $F$} est une lecture douteuse de la révision du 28~novembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur, et le sens est celui de l'énoncé ci-dessus. La page n'en donne pas de démonstration ; la lecture propose la formule $F' = \sum_i U_i \cdot (F \cap E_i)$, $U_i = \check B_i$, tirée de la description des pages~7 et~9. On démontre ici le cas de l'anneau, $X = S = \mathrm{Spec}\,A$, que la page énonce et argumente. Mathlib a les cogèbres mais pas les comodules : un comodule est un $A$-module $E$ muni d'une coaction $\delta \colon E \to B \otimes E$ counitaire et coassociative, et $N \subset E$ est un sous-comodule si $\delta N$ est contenu dans l'image de $B \otimes N$.
+
+\noindent\emph{L'idée.} Le plus petit sous-comodule contenant $F$ s'obtient en faisant agir sur $F$ les formes linéaires sur les $B_i$ : on développe $\delta f$ dans $B_i \otimes E$ et l'on en prend les coefficients. La platitude de $B/B_i$ garantit que ces coefficients restent dans tout sous-comodule qui contient $F$, et, $B_i$ étant projectif de type fini, une base duale finie suffit à les engendrer, d'où la finitude.
 
 \begin{encadre}
 \begin{enonce}[Pages 13--15, cas affine]\verifie[\leanblobmain]{AlgebraicGeometry/Folder90Comodules}

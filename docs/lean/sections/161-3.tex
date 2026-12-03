@@ -4,7 +4,7 @@
 
 Pour deux espaces topologiques $X$ et $Y$, le produit est le produit cartésien $X \times Y$, dont les rectangles $U \times V$ forment une base d'ouverts. Un topos se donne par ses faisceaux, et le produit des topos $\mathrm{Top}(X)$ et $\mathrm{Top}(Y)$ est l'endroit où vivent les données à deux variables qui sont locales séparément en chacune. Un faisceau sur $X \times Y$ est une telle donnée, d'où un foncteur $\mathrm{Top}(X \times Y) \to \mathrm{Top}(X) \times \mathrm{Top}(Y)$. La question des pages~9 à~14 est de savoir quand c'est une équivalence. Elle n'a rien d'évident : savoir une chose séparément en $x$ et en $y$ n'est pas la savoir en $(x, y)$, de même qu'en algèbre linéaire les fonctions de deux variables ne sont pas toutes des combinaisons de produits $f(x)g(y)$.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Le produit des topos ne connaît que les recouvrements obtenus en réunissant des rectangles une variable à la fois, alors qu'un ouvert de $X \times Y$ peut être recouvert par des rectangles qui varient dans les deux variables. Le lemme du tube, au-dessus d'un compact, ramène un tel recouvrement à un nombre fini de rectangles, et des réunions successives, chacune en une seule variable, rétablissent ensuite le rectangle entier.
 
 \begin{encadre}
 \begin{methode*}[Grothendieck, pages 9 à 14, spatialité du locale produit\piste{161-3-locale-spatiality-suprema-proof}]
@@ -13,6 +13,8 @@ Pour identifier $\mathrm{Top}(X \times Y)$ et $\mathrm{Top}(X) \times_{\mathrm{t
 \end{encadre}
 
 Tout faisceau pour $\pi'$ l'est pour $\pi$, et le foncteur est un plongement. C'est une équivalence exactement quand les deux topologies coïncident, c'est-à-dire quand tout recouvrement ensembliste $U \times V = \bigcup_i U_i \times V_i$ fait aussi de $U \times V$ la borne supérieure des $U_i \times V_i$ dans le produit des topos. Aux pages~9 et~10, la réponse habituelle : si tout point de $X$ a un système fondamental de voisinages quasi-compacts, le lemme du tube referme l'écart. Aux pages~10 et~11 vient un énoncé plus fort, sous une hypothèse plus faible que la compacité locale.
+
+\noindent\emph{L'idée.} On prend le plus grand ouvert $U'$ de $U$ tel que $U' \times V$ soit atteint par des réunions en une variable. S'il manquait quelque chose, la partie localement fermée $U \setminus U'$ aurait un point muni d'un voisinage relativement quasi-compact, et le lemme du tube, au-dessus de ce voisinage, agrandirait $U'$ ; la quasi-compacité n'est donc demandée qu'en un point de chacune de ces parties, et non en tout point.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 10 et 11, topos d'un produit\pisteresolue{161-3-product-converse}]\label{thm:161-3-produit}
@@ -76,6 +78,8 @@ Le cas fini se tire du cas de deux facteurs (p.~11). En général, $I$ étant r�
 \end{demopage}
 
 \noindent\emph{Le cas des cadres d'ouverts.} Comme pour deux facteurs, la page raisonne sur le produit restreint $\prod' \mathcal O_{X_i}$, au niveau des cadres d'ouverts. C'est cette forme de l'énoncé que Lean démontre, sous une hypothèse un peu plus faible que celle de la page, celle que dégage la note de la lecture.
+
+\noindent\emph{L'idée.} Un ouvert d'un produit infini est réunion de pavés, qui ne contraignent qu'un nombre fini de coordonnées ; le coproduit des cadres se décrit donc par des ensembles de pavés, comme pour deux facteurs. Pour la spatialité, le théorème de Tychonoff fournit un lemme du tube sur les produits de compacts, et l'on passe à la borne supérieure coordonnée par coordonnée sur la partie finie qui compte, l'indice exceptionnel en dernier.
 
 \begin{encadre}
 \begin{enonce}[Grothendieck, pages 11 et 12, forme des cadres d'ouverts]\verifie[\leanblobmain]{CategoryTheory/Folder161_3}

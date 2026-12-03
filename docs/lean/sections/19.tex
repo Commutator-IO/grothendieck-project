@@ -130,6 +130,8 @@ Supposons les $g_i$ pleinement fidèles.
 (3) Par~(2) de l'énoncé précédent, la composante $B'$ de $\varphi(X', X'')$ est un produit de $f'g'(X')$ et de $f'g''(X'')$ ; remplacer la première projection par sa composée avec l'isomorphisme $\varepsilon'_{X'}$ donne encore un produit, de facteurs $X'$ et $\varphi'(X'')$. De même pour $B''$.
 \end{proof}
 
+\noindent\emph{L'idée.} Un adjoint à gauche commute aux sommes, non aux produits, même finis. Avec $f_i(Y) = \{0,1\} \times Y$, le produit des $g_i(\ast)$ est un point, dont $f_j$ fait un ensemble à deux éléments, alors que le produit des deux $\varphi_{ji}(\ast)$ en a quatre.
+
 \begin{encadre}
 \begin{contrexemple}[Page 7, « ou $I$ fini »\piste{19-comonad-matrix-product-base}]
 Il existe des adjonctions $f_i \dashv g_i$, avec $I$ à deux éléments, pour lesquelles la composante $j$ de $\varphi((X_i))$ n'est isomorphe au produit des $\varphi_{ji}(X_i)$ pour aucun choix d'isomorphisme.
@@ -178,6 +180,8 @@ Le théorème sert en théorie des topos sous sa forme comonadique. Pour un morp
 
 \paragraph{Chaînes d'adjoints (pages 79 et 80).} La page~80 prolonge une chaîne d'adjoints vers le bas par les foncteurs $f_!, f^*, f_*, f^!, \ldots$, énonce une Proposition, puis pose une Question : \q{Peut-on trouver une suite infinie dans les deux directions ?} La phrase s'achève page~81 sur une ébauche illisible (\lot{19}{4}{80}). La clause \q{dont aucun n'est pl.\ fid.} est une insertion interlinéaire. Pour un foncteur $u$ entre petites catégories, $u^*$ désigne la restriction des préfaisceaux d'ensembles le long de $u$.
 
+\noindent\emph{L'idée.} Sur l'ensemble ordonné $\mathbb Z$, la multiplication par~$2$ et la division par~$2$ arrondie par défaut, convenablement décalées, forment une chaîne de correspondances de Galois infinie dans les deux sens, et la restriction des préfaisceaux transporte ces adjonctions. L'application $x \mapsto 2x + m$ manque une classe de parité, et la restriction le long d'elle ne voit pas le point manqué : elle n'est pas fidèle. Deux copies de $\mathbb Z$ décalées d'un cran font que chaque foncteur de la chaîne agit ainsi sur l'une d'elles ; la Proposition en retient $n$ termes consécutifs.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 80, Proposition\piste{19-adjoint-chains-length-n}]\label{thm:19-chaine}
 Pour tout $n$, il existe une petite catégorie $C$ et $n$ foncteurs $\widehat C \to \widehat C$, chacun adjoint à droite du précédent, dont aucun n'est pleinement fidèle.
@@ -217,6 +221,8 @@ Sur $C = \mathbb Z \sqcup \mathbb Z$, les deux copies sont décalées d'un cran 
 La réunion disjointe est nécessaire : sur une seule copie de $\mathbb Z$, un $e_m^*$ sur deux est pleinement fidèle, puisque $r_m e_m = \mathrm{id}$. Les deux copies décalées d'un cran font qu'aucun $F_k$ ne l'est. Une note de la lecture, à la page~81, tient une chaîne infinie dans les deux sens pour impossible \q{dans des situations très générales} ; l'exemple montre qu'elle existe entre topos de préfaisceaux. La suggestion de la page, un $g$ à la fois adjoint à gauche et à droite de $f$, n'est pas celle suivie ici.
 \end{remarque}
 
+\noindent\emph{L'idée.} Quand les $f_j$ commutent aux produits, une flèche $a : X \to \varphi X$ est une matrice de flèches $u_{ki} : X_k \to \varphi_{ki}(X_i)$, et les axiomes de coalgèbre se lisent entrée par entrée, les $\lambda_{kji}$ tenant lieu de comultiplication. Si les $g_i$ sont pleinement fidèles, les coünités $\varepsilon_i$ sont inversibles et fixent les entrées diagonales ; il ne reste que les deux entrées croisées $u'$, $u''$, et la coassociativité se réduit aux deux triangles.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 7 à 11, comonade sur une base produit\piste{19-comonad-matrix-product-base}]\label{thm:19-quadruplets}
 On reprend les adjonctions $f_i \dashv g_i$, $f_i : A \to B_i$, $A$ ayant les produits indexés par $I$.
@@ -246,6 +252,8 @@ un morphisme de quadruplets étant un couple $(t', t'')$ qui commute à $u'$ et 
 \begin{remarque}
 Le manuscrit écrit \q{il semble qu'on trouve} et biffe le calcul : il est juste, à condition d'ajouter l'hypothèse que la page tient de son cadre général, la commutation de $f'$ et $f''$ aux produits binaires, et, pour décrire $A$ elle-même et non les coalgèbres, la comonadicité de $f$, qui est le propos du théorème~1.12. Le cas dégénéré qui suit (pages~10 et~11) fait l'objet du théorème~\ref{thm:19-degenere}.
 \end{remarque}
+
+\noindent\emph{L'idée.} Pour $g'$ pleinement fidèle, $Y$ est dans l'image essentielle de $g'$ si et seulement si l'unité $\eta'_Y$ est inversible. Son image par $f'$ l'est toujours, et $f$, comonadique, est conservatif : il reste à tester $f''(\eta'_Y)$, qui est l'entrée $u''$ du quadruplet. Dans le cas dégénéré, les deux triangles comparent des flèches vers un objet final et ne disent plus rien.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 10 et 11, le cas dégénéré\piste{19-comonad-matrix-product-base}]\label{thm:19-degenere}

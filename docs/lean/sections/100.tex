@@ -6,7 +6,8 @@ On démontre ici le cas $n = 1$, celui de $\Theta = V[[T]]$, anneau de dimension
 
 \rubrique{Conventions} $V$ est un anneau de valuation discrète, complet pour la topologie $\mathfrak m$-adique, d'uniformisante $\varpi$ ; $V[[T]]$ est l'anneau des séries formelles. Dire qu'un point de dimension un, le noyau de $\varphi_a$, est hors de $V(f)$ revient à dire que $f$ n'appartient pas à l'idéal $(T - a)$.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Par la préparation de Weierstrass, une série non nulle est, à un inversible près, un polynôme non nul, qui n'a qu'un nombre fini de racines $a$. Une famille dénombrable de séries n'exclut donc qu'un ensemble dénombrable de valeurs, alors que la complétude rend $\mathfrak m$ non dénombrable.
+
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, cas $n = 1$ du corollaire de la page 38\piste{100-baire-dimension-one-points}]\label{thm:100-points}
 Soit $V$ un anneau de valuation discrète complet. Pour $a \in \mathfrak m$, l'anneau $V[[T]]/(T - a)$ est isomorphe à $V$. Pour toute famille dénombrable $(f_i)$ de séries non nulles de $V[[T]]$, il existe $a \in \mathfrak m$ tel qu'aucune $f_i$ n'appartienne à $(T - a)$.
@@ -24,6 +25,8 @@ Il reste à voir que $\mathfrak m$ n'est pas dénombrable ; comme $a \mapsto \va
 Le dénombrement ne remplace Baire qu'en une variable. Pour $n \geq 2$, une série non nulle exclut en général une infinité non dénombrable de points de $\mathfrak m^n$, par exemple tout l'hyperplan $T_1 = 0$ pour $f = T_1$, et il faut l'argument de la page : une série non nulle ne s'annule identiquement sur aucun ouvert de $\mathfrak m^n$. Le théorème ne suppose rien sur le corps résiduel, qui peut être fini, comme pour $V = \mathbf Z_p$ : la non-dénombrabilité de $V$ vient de la complétude seule.
 
 \noindent Vérifié tel quel (\texttt{quotEquiv}, \texttt{exists\_poly\_mul\_unit}, \texttt{finite\_bad}, \texttt{uncountable}, \texttt{exists\_avoid}), avec le théorème de préparation de Weierstrass et l'isomorphisme $V[T]/(g) \simeq V[[T]]/(g)$ de mathlib pour un polynôme distingué~$g$.
+
+\noindent\emph{L'idée.} La complétude donne un évitement dénombrable : $\mathfrak m$ n'est pas réunion d'une famille dénombrable de premiers distincts de $\mathfrak m$, forme explicite de l'argument de Baire. On part d'un premier minimal hors de tous les fermés ; tant que son adhérence est de dimension au moins~$2$, cet évitement et le théorème de l'idéal principal fournissent un premier strictement plus grand, encore hors des fermés, et la dimension baisse jusqu'à être au plus~$1$.
 
 \begin{encadre}
 \begin{theoreme}[Pages 36 à 38, forme corrigée par l'édition, points de dimension un\piste{100-baire-dimension-one-points}]\label{thm:100-baire}

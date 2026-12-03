@@ -21,6 +21,8 @@ Pour $k = 2$ : $y_1\delta = y_2\delta = y_1y_2$ et $\delta^2 = \chi\, y_1y_2$. P
 
 Lean : \texttt{table\_two}, \texttt{table\_three}.
 
+\noindent\emph{L'idée.} Sur une arête $(i, j)$, la diagonale $\delta_{ij}$ identifie les facteurs $i$ et $j$ : multiplié par $\delta_{ij}$, un produit de classes ne change pas quand on remplace l'indice $j$ par $i$. On contracte ainsi les arêtes une à une ; une arête en surplus devient une boucle, qui vaut $\chi\, y_i$, et une seconde boucle donne $0$ puisque $y_i^2 = 0$.
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 54 et 56, règle des multigraphes, énoncé de l'édition\piste{11-tautological-diagonal-product-rule}]\label{thm:11-graphes}
 Soit $E$ une famille finie d'arêtes, boucles et arêtes multiples permises, sur un ensemble fini $V$ qu'elle rend connexe, et $\delta_E = \prod_{(i,j) \in E} \delta_{ij}$. Alors $|V| \leqslant |E| + 1$, et $\delta_E$ vaut $\delta_V$ si $|E| = |V| - 1$, $\chi \prod_{v \in V} y_v$ si $|E| = |V|$, et $0$ si $|E| > |V|$.
@@ -80,6 +82,8 @@ Lean : \texttt{push\_old}, \texttt{push\_point}, \texttt{push\_diag}, \texttt{pu
 
 La page~33 définit la catégorie $\mathcal{C}$ des algèbres bivariantes : une $k$-algèbre $A$ munie d'une forme $\kappa_A : A \to k$ (sa \emph{jauge}), un morphisme $A \to B$ étant un couple $(f_*, f^*)$ d'un homomorphisme d'algèbres $f^* : B \to A$ et d'une application linéaire $f_* : A \to B$ qui vérifie la formule de projection $f_*(f^*(y)\,x) = y\,f_*(x)$ et $\kappa_B f_* = \kappa_A$. Une \emph{algèbre de Poincaré} est une telle algèbre, de dimension finie sur le corps $k$, où $(x, y) \mapsto \kappa(xy)$ est non dégénérée. Une \emph{algèbre bivariante simpliciale} est un foncteur contravariant $I \mapsto A(I)$ des ensembles finis non vides, avec toutes les applications, vers $\mathcal{C}$ : pour $\alpha : I \to J$, une image inverse $\alpha^* : A(I) \to A(J)$ et une image directe $\alpha_* : A(J) \to A(I)$, fonctorielles, avec la formule de projection et la conservation des jauges. Les pages~37 et~41 affirment, sans démonstration et avec \q{à vérifier}, que l'évaluation en un point est une équivalence avec les algèbres de Poincaré. La lecture restreint l'énoncé aux objets \emph{spéciaux}, sans quoi il est faux (l'objet constant $I \mapsto P$ a la même valeur en un point que $I \mapsto P^{\otimes I}$). On le démontre sous cette forme, dans le cas commutatif : algèbres commutatives sans graduation, c'est-à-dire, pour la cohomologie, le cas où tous les degrés sont pairs et où il n'y a pas de signe de Koszul.
 
+\noindent\emph{L'idée.} Dans une algèbre de Poincaré, la forme $\kappa(xy)$ identifie l'algèbre à son dual, et l'image directe est l'adjointe de l'image inverse : un morphisme est déterminé par son image inverse. La condition de Künneth fait de $A(I)$ la puissance tensorielle de $A(\mathrm{pt})$, engendrée par les images inverses le long des points de $I$ ; tout se lit donc en un point.
+
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 37 et 41, forme de l'édition, cas commutatif\piste{11-simplicial-bivariant-poincare-equivalence}]
 Soit $k$ un corps. Disons qu'une algèbre bivariante simpliciale $A$ est \emph{spéciale} si $A(\mathrm{pt})$ est une algèbre de Poincaré, si, pour tout $I$, les deux images inverses définissent un isomorphisme de Künneth $A(I) \otimes A(\mathrm{pt}) \xrightarrow{\sim} A(I \sqcup \mathrm{pt})$, et si les jauges sont multiplicatives : $\kappa_{A(I \sqcup \mathrm{pt})}(a \otimes b) = \kappa_{A(I)}(a)\,\kappa_{A(\mathrm{pt})}(b)$. Alors l'évaluation $A \mapsto A(\mathrm{pt})$ est une équivalence entre la catégorie des algèbres bivariantes simpliciales spéciales, avec les transformations naturelles, et la sous-catégorie pleine de $\mathcal{C}$ formée des algèbres de Poincaré, d'inverse $P \mapsto (I \mapsto P^{\otimes I})$. Plus précisément :
@@ -115,6 +119,8 @@ Sur les tenseurs purs, $\kappa\bigl((y \otimes y')(h_*x \otimes h'_*x')\bigr) = 
 \end{proof}
 
 Lean : \texttt{adj\_tensor}, \texttt{SFun.\allowbreak{}sumPt}, \texttt{SFun.\allowbreak{}pull\_sumPt}, \texttt{Special.\allowbreak{}gauge\_kun}, \texttt{push\_sumPt}. Le cas général $\alpha \sqcup \beta$ s'en déduit par récurrence, puisque toute somme $I' \sqcup I''$ s'obtient en ajoutant des points un à un ; cette récurrence, lourde dans le squelette, n'est pas écrite.
+
+\noindent\emph{L'idée.} Dans l'objet constant, les deux points de $\{0, 1\}$ ont la même image inverse, l'identité de $P$, alors que dans $P \otimes P$ ils donnent $a \otimes 1$ et $1 \otimes a$, qui diffèrent pour un $a$ convenable. Une transformation naturelle de $I \mapsto P^{\otimes I}$ vers $C$ doit respecter cette coïncidence, et son image inverse en un point ne peut atteindre un tel~$a$.
 
 \begin{encadre}
 \begin{contrexemple}[l'objet constant, de l'édition\piste{11-simplicial-bivariant-poincare-equivalence}]

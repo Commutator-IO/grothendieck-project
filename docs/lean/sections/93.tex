@@ -133,6 +133,8 @@ Soit $r = s\,(cX + 1)$, de coefficients $r_0 = s_0 = b$, $r_1 = s_1 + c\,s_0 = a
 \end{proof}
 \generalpool{CommutativeAlgebraToolkit}{PolynomialIsCoprimeX}
 
+\noindent\emph{L'idée.} Une homographie $(at + b)/(ct + d)$ n'est définie qu'à un scalaire près, et changer ce scalaire multiplie le déterminant $ad - bc$ par un carré. Pour $s = 2t$, le déterminant vaut $2$ à un carré près, et $2$ n'est pas un carré dans $\mathbf F_5$ : on ne peut pas le ramener à~$1$.
+
 \begin{encadre}
 \begin{contrexemple}[Page 121, le déterminant\piste{93-integral-schwarzian-level-p2}]
 Si $u \in A$ et si $X^3$ divise $uX\,(cX + d) - (aX + b)$ avec $ad - bc = 1$, alors $u$ est un carré dans $A$. En particulier, dans $\mathbf F_5[T]/(T^5)$, $s = 2t$ vérifie $N(s) = 0$ et $D^{(1)} s = 2 \in \mathbf F_5^*$, et $s = (2t + 0)/(0 \cdot t + 1)$, mais $s$ n'est égal à aucune homographie $(at + b)/(ct + d)$ avec $a, b, c, d \in \mathbf F_5$ et $ad - bc = 1$.
@@ -334,6 +336,8 @@ Si $\mathcal P$ avait une section globale, on prendrait $u(p)$ et l'on aurait fi
 
 On formalise la version où $\mathcal P$ est un torseur sous un groupe abélien $G$, et non sous un faisceau. Ici $K'$ et $K''$ sont des complexes d'une catégorie additive, $\underline{\mathrm{Hom}}^n(K', K'')$ est le groupe des familles de flèches de degré $n$, et $\delta$ sa différentielle, $\delta(k) = dk + kd$ en degré $-1$.
 
+\noindent\emph{L'idée.} Les morphismes $u(p)$ dépendent du choix d'un point du torseur, mais deux choix diffèrent par l'homotopie explicite $k(g)$. Le complexe $[G \to \bar G]$, quasi-isomorphe à $\mathbf Z$, contient tous les choix à la fois : $\varphi$ y recueille les $u(p)$ et les homotopies, et sa classe ne dépend plus d'aucun point.
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 234 et 235, cas d'un groupe abélien\piste{93-derived-morphism-homotopy-torsor}]
 Soient $\mathcal P$ un torseur sous un groupe abélien $G$, $k : G \to \underline{\mathrm{Hom}}^{-1}(K', K'')$ additive et $u : \mathcal P \to \underline{\mathrm{Hom}}^0(K', K'')$, avec $u(p + g) - u(p) = \delta(k(g))$ et chaque $u(p)$ morphisme de complexes. L'extension $\bar G$ de $\mathbf Z$ par $G$ avec $j^{-1}(1) = \mathcal P$ se construit sans choisir de point, et $[G \to \bar G]$ est quasi-isomorphe à $\mathbf Z$. Il existe $\varphi^0 : \bar G \to \underline{\mathrm{Hom}}^0(K', K'')$ additif, égal à $u$ sur $\mathcal P$ et à $\delta \circ k$ sur $G$ ; $(k, \varphi^0)$ est un morphisme de complexes. La classe de $u(p)$ dans la catégorie d'homotopie, et dans la catégorie dérivée, ne dépend pas de $p$.
@@ -343,6 +347,8 @@ Soient $\mathcal P$ un torseur sous un groupe abélien $G$, $k : G \to \underlin
 \noindent L'énoncé tient : voir \texttt{j\_eq\_zero\_iff}, \texttt{j\_eq\_one\_iff}, \texttt{$\delta$\_$\varphi$0}, \texttt{quotient\_map\_eq} et \texttt{derived\_map\_eq} dans \href{\leanblob/AlgebraicGeometry/Folder93.lean}{\texttt{Folder93.\allowbreak{}lean}}. On prend pour $\bar G$ le quotient de $G \times \mathbf Z^{(\mathcal P)}$ par les relations $[p + g] - [p] = g$. L'homotopie entre $u(p')$ et $u(p)$ est $k(p' - p)$.
 
 Pour un groupe, le torseur a toujours un point, et l'énoncé se réduit à l'indépendance du choix. Le cas que les pages ont en vue, un torseur sous un faisceau sans section globale, n'est pas formalisé, pas plus que l'application aux complexes de De~Rham. La chemise de ces pages annonce la connexion canonique en cohomologie de De~Rham ; y voir une construction de la connexion de Gauss--Manin est une inférence de la lecture, que les pages n'écrivent pas, et Lean n'en vérifie rien.
+
+\noindent\emph{L'idée.} Les dérivées divisées absorbent les facteurs $2$ et $3$ du schwarzien classique, d'où une formule sans dénominateur, valable sur toute base. La rigidité se lit coefficient par coefficient : si $G_0$ est nul, le premier coefficient non affine de $s(ct + 1)$, en degré $k$, est tué par $\binom k3$, qu'il faut pouvoir inverser pour $3 \leq k < p^N$. Pour $p > 3$, $T^p$ suffit ; pour $p = 2$ ou~$3$, il faut $T^{p^2}$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, pages 71 à 73 et 120 à 123, schwarzien à dérivées divisées\piste{93-integral-schwarzian-level-p2}]

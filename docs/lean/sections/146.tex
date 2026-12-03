@@ -4,7 +4,7 @@
 
 \rubrique{Conventions} $M_{0,4} = U = \mathbf P^1 \setminus \{0, 1, \infty\}$, de coordonnée $\lambda$, le quatrième point étant mobile. Le groupe $\mathfrak S_{I \setminus \{4\}} \simeq \mathfrak S_3$ permute $0$, $1$, $\infty$ et agit sur $U$ par les six substitutions anharmoniques $g$, et sur la droite tangente $L_4$ au point mobile par la dérivée $g'(\lambda)$. Par la règle de dérivation des fonctions composées, $g \mapsto g'(\lambda)$ est un $1$-cocycle de $\mathfrak S_3$ à valeurs dans les unités de $\mathcal O(U)$. Comme $\mathrm{Pic}(U) = 0$, l'exposant cherché est l'ordre de sa classe : le plus petit $m \geq 1$ tel que $g'(\lambda)^m = h(g\lambda)/h(\lambda)$ pour une unité~$h$.
 
-\rubrique{Énoncés}
+\rubrique{Énoncés} \emph{L'idée.} Un cobord $h(g\lambda)/h(\lambda)$ vaut~$1$ en tout point fixé par~$g$ : en un tel point, la dérivée $g'(\lambda)$ doit être une racine $m$-ième de l'unité. Le point $-1$, fixé par $1/\lambda$, donne la dérivée $-1$, et le point $\zeta$, fixé par $1/(1 - \lambda)$, une racine primitive cubique de l'unité ; $6$ divise donc $m$, et la fonction $h$ explicite montre que $6$ suffit.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 70, colonne $n = 4$, pour $L_4$\piste{146-equivariant-trivialising-exponents}]\label{thm:146-six}
@@ -52,6 +52,8 @@ La fibre de $L_4$ en $\lambda$ est la droite des vecteurs tangents en $\lambda$,
 \end{remarque}
 
 Passons à la seconde entrée de la colonne $n = 4$, celle du fibré $L = L_1 \otimes L_2 \otimes L_3 \otimes L_4$ sous le groupe $\mathfrak S_4$ tout entier. Une permutation des quatre points marqués induit un automorphisme de la fibre $\mathbf P^1$, et elle agit sur $L$ par le produit des dérivées de cet automorphisme aux quatre points. Deux remarques ramènent ce calcul à celui de $L_4$. D'abord, le groupe de Klein $V_4 \subset \mathfrak S_4$, formé des trois produits de deux transpositions disjointes, agit trivialement sur $U$ : la permutation $(12)(34)$ ne change pas le birapport. Il agit aussi trivialement sur $L$, car l'automorphisme échange les deux points de chaque paire et les dérivées en ces deux points ont pour produit~$1$. Le quotient $\mathfrak S_4/V_4$ s'identifie au stabilisateur $\mathfrak S_3$ du quatrième point. Ensuite, pour $g$ dans ce stabilisateur, les dérivées en $0$, $1$ et $\infty$ (dans la carte $1/\lambda$ en $\infty$) ont un produit constant, égal à la signature $\varepsilon(g)$, et la dérivée au point mobile est $g'(\lambda)$. Le cocycle de $L$ est donc $g \mapsto \varepsilon(g)\, g'(\lambda)$.
+
+\noindent\emph{L'idée.} Le même argument par les points fixes s'applique au cocycle $\varepsilon(g)\,g'(\lambda)$. Au point $-1$, la signature de la transposition $1/\lambda$ compense la dérivée $-1$, et le facteur d'ordre~$2$ disparaît ; au point $\zeta$, fixé par une permutation paire, il reste la racine cubique $\zeta^2$.
 
 \begin{encadre}
 \begin{theoreme}[Grothendieck, page 70, colonne $n = 4$, pour $L$\piste{146-equivariant-trivialising-exponents}]\label{thm:146-trois}
@@ -123,6 +125,8 @@ h = \frac{\mu^6 (1 - \mu)^6 (\lambda - \mu)^6}{\lambda^2 (1 - \lambda)^2}.
 Pour $m = 12$, l'égalité $c_5(s)^{12} = h(sx)/h(x)$ se vérifie sur les trois générateurs, par exemple pour $s_1$ : $c_5 = -1$, et $h$ est invariante par $(\lambda, \mu) \mapsto (1 - \lambda, 1 - \mu)$. Elle passe aux produits de générateurs, puisque les deux membres suivent la même règle de cocycle. Réciproquement, au point $(-1, i)$, fixé par $s_1 s_2 s_3$, le second membre vaut $1$ et le cocycle vaut $i$, d'où $i^m = 1$ et $4 \mid m$ ; au point $(1 - \zeta, \zeta)$, fixé par $s_1 s_2$, il vaut $\zeta^2$, d'où $3 \mid m$.
 \end{proof}
 
+\noindent\emph{L'idée.} Sur $L$, le facteur en un point fixe est le produit des dérivées aux cinq points marqués. Les points qu'un cycle permute y contribuent la dérivée de l'homographie itérée, égale à~$1$, et seules comptent les dérivées aux points marqués fixes : au point $(-1, i)$ il reste~$i$, d'où l'ordre~$4$, tandis qu'au point $(1 - \zeta, \zeta)$ les deux points fixes donnent des dérivées inverses l'une de l'autre, et l'ordre~$3$ disparaît.
+
 \begin{encadre}
 \begin{contrexemple}[page 70, colonne $n = 5$, pour $L$ : le \q{$12\,?$} n'est pas le meilleur exposant\piste{146-equivariant-trivialising-exponents}]\label{ce:146-quatre}
 Sous les mêmes hypothèses (il suffit que $2$ soit inversible et que $i$ existe), la puissance $m$-ième du cocycle $c_L$ de $L$ sous $\mathfrak S_5$ est un cobord si et seulement si $4 \mid m$. Pour $m = 4$ on peut prendre $h = \bigl(\lambda\mu(1 - \lambda)(1 - \mu)(\lambda - \mu)\bigr)^2$. Le meilleur exposant pour $L$ est donc $4$, et non $12$.
@@ -180,6 +184,8 @@ Le meilleur exposant pour $L$ est donc $5$, et non $20$.
 \begin{proof}
 Sur les générateurs, $c_L(s)^5 = h(sx)/h(x)$ se vérifie directement. Par exemple pour $s_2$, le produit $H$ des neuf unités vérifie $H(s_2 x)/H(x) = \pm 1/((\lambda - 1)(\mu - 1)(\nu - 1))^5$ : pour $x = \lambda$, le facteur $\lambda - 1$ vient de l'image de $\lambda$, de celle de $1 - \lambda$, des images des deux différences où $\lambda$ figure, et du facteur $1 - \lambda$ de $H(x)$. Au carré, on trouve $c_L(s_2)^5$. Les mots en suivent par la règle de cocycle. Au point fixé par $s_1 s_2 s_3 s_4$, le second membre vaut $1$ et le cocycle vaut $\omega$, d'où $\omega^m = 1$ et $5 \mid m$.
 \end{proof}
+
+\noindent\emph{L'idée.} Pour $L_6$, les points fixes donnent les facteurs $\omega$ et $i$, d'où $20 \mid m$. Le système linéaire a une solution dès $m = 10$, mais avec un signe $-1$ qu'aucune constante ne corrige : il faut passer au carré, et l'ordre est $20$, sans le facteur~$3$ du $60$ de la page.
 
 \begin{encadre}
 \begin{contrexemple}[page 70, colonne $n = 6$, pour $L_i$ : le \q{$60\,?$} n'est pas le meilleur exposant\piste{146-equivariant-trivialising-exponents}]\label{ce:146-vingt}
@@ -244,6 +250,8 @@ statut & Lean & Lean & Lean \\
 Les trois colonnes suggèrent une règle : $n - 1$ pour $L$ et $(n - 1)(n - 2)$ pour $L_i$. Elle se démontre pour tout $n$, à condition de changer de modèle. Les coordonnées normalisées des colonnes précédentes, où trois points sont envoyés en $0$, $1$ et $\infty$, obligent à écrire une homographie de renormalisation par permutation, et leur forme dépend de $n$. Le modèle homogène évite cette étape.
 
 Un point de $\mathbb P^1(K)$ est un vecteur non nul $v = (v_1, v_2)$ de $K^2$, à un scalaire près. Deux vecteurs donnent le même point si et seulement si leur crochet $[v\,w] = v_1 w_2 - v_2 w_1$ est nul. Une configuration de $n$ points distincts est donc une famille $v_1, \ldots, v_n$ de vecteurs dont tous les crochets $[v_i\,v_j]$, $i \neq j$, sont non nuls. Une fonction sur $M_{0,n}(K)$ est une fonction de la configuration invariante par $\mathrm{GL}_2(K)$ et par le changement de chaque $v_i$ en un multiple. La droite tangente à $\mathbb P^1$ au point $\langle v\rangle$ est $\mathrm{Hom}(\langle v\rangle, K^2/\langle v\rangle)$, isomorphe à $\langle v\rangle^{\otimes -2} \otimes \det K^2$. Une section partout non nulle de $L_i^{\otimes m}$ devient ainsi, quitte à l'inverser, une fonction sans zéro qui est multipliée par $t^{2m}$ quand $v_i$ est multiplié par $t$, qui ne change pas quand on multiplie les autres vecteurs, et qui est multipliée par $\det(g)^m$ sous $g \in \mathrm{GL}_2(K)$. Pour $L = L_1 \otimes \cdots \otimes L_n$, les poids sont $t_i^{2m}$ pour chaque vecteur et $\det(g)^{mn}$. Trivialiser $L^{\otimes m}$ de façon compatible au groupe symétrique, c'est trouver une telle fonction invariante par toute renumérotation des points ; pour $L_n$, invariante par les renumérotations qui fixent le $n$-ième point. Comme dans les colonnes précédentes, la fonction n'est pas supposée régulière.
+
+\noindent\emph{L'idée.} Les fonctions qui trivialisent se fabriquent avec les crochets $[v_i\,v_j]$, dont les poids se comptent : le carré du produit de Vandermonde a exactement ceux de $L^{\otimes(n-1)}$, et un quotient de produits de crochets ceux de $L_n^{\otimes(n-1)(n-2)}$. Pour la minoration, une configuration qu'une matrice $\mathrm{diag}(\omega, 1)$ ou $\mathrm{diag}(\zeta, 1)$ fait tourner en la renumérotant oblige le poids de cette matrice à valoir~$1$, comme les points fixes des colonnes précédentes.
 
 \begin{encadre}
 \begin{theoreme}[énoncé de l'édition, d'après le tableau de la page 70\piste{146-equivariant-trivialising-exponents}]\label{thm:146-general}

@@ -52,6 +52,8 @@ Pour $X_1 = \{0\}$ : $X_1 \cap T = \{0\}$, sa trace sur le bord est vide et sa t
 
 Le contre-exemple tient encore si l'on demande que $T$ soit strict, comme le faisait la première définition de \q{strictement compatible} de la lecture, et si l'on ajoute le collier : ni l'une ni l'autre condition ne regarde la trace de $X_1$ sur $Y$. La lecture a donc mis dans la définition la condition $X_i \cap Y = f(\dot X_i)$, que la page impose elle-même au bas de la page~16. Sous cette condition, l'exemple ne présente plus d'ambiguïté.
 
+\noindent\emph{L'idée.} Sous la condition $X_k \cap Y = f(\dot X_k)$, une partie conique de $T$ n'a plus de morceau isolé sur $Y$ : elle est faite des seuls segments issus de sa trace sur le bord, donc vaut $T$ ou $\emptyset$ selon que $\frac12$ lui appartient ou non. Or $\frac12$ est dans $X^\sharp$, et la trace sur $X^\sharp$ décide entre les deux.
+
 \begin{encadre}
 \begin{enonce}[énoncé de l'édition, page~19, dans l'exemple]
 Dans l'exemple ci-dessus, soient $X_1$ et $X_2$ deux fermés de $[0, 1]$ compatibles avec $T$ et avec le collier, qui vérifient $X_k \cap Y = f(\dot X_k)$. Si $X_1 \cap X^\sharp = X_2 \cap X^\sharp$, alors $X_1 = X_2$.
@@ -79,6 +81,8 @@ Dans le déploiement d'une stratification équisingulière non singulière, pré
 {\small À la page~47, la phrase se lit \q{chaque terme (sauf le premier) est successeur dans $I$ du précédent} : \q{dans $I$}, qui qualifie \q{successeur}, est une addition sûre, et la parenthèse une addition douteuse (lecture de la révision du 24 novembre 2026 sur le fac-similé, passage machine non relu par un lecteur) ; le critère est fixé par la page~46, lisible. Mathlib n'a pas les stratifications équisingulières ni leurs déploiements. On se reportera aux notes de Grothendieck (\lot{150}{1}{1}).\par}
 
 \noindent\emph{Le critère combinatoire, vérifié.} Le théorème reste non démontré, mais sa partie purement ordinale est vérifiée par Lean (\texttt{Folder150.Flags}). Soit $I$ un ensemble ordonné quelconque, $d' = (i_1 < \dots < i_n)$ un drapeau, $m = i_p$ l'un de ses termes et $d = (i_1, \dots, i_p)$ le segment initial qu'il détermine. On note $J$ la réunion des intervalles ouverts $]i_k, i_{k+1}[$, $p \leq k < n$, et l'on appelle \emph{drapeaux au-dessus de $d'$} les drapeaux $e \supset d'$ qui ont les mêmes termes que $d'$ jusqu'à $i_p$ et le même dernier terme $i_n$ : ce sont les indices des strates $\Sigma_e$ du bord des fibres.
+
+\noindent\emph{L'idée.} Un drapeau qui contient $d'$, garde ses termes jusqu'à $i_p$ et son dernier terme $i_n$ ne peut ajouter de termes que dans les trous $]i_k, i_{k+1}[$ au-dessus de $i_p$, et ces trous sont rangés les uns au-dessus des autres. Les drapeaux au-dessus de $d'$ sont donc les drapeaux de $J$, et il n'y en a pas d'autre que $d'$ exactement quand aucun trou n'a de point, c'est-à-dire quand chaque terme couvre le précédent.
 
 \begin{encadre}
 \begin{enonce}[énoncé de l'édition, pages~45 à~47, partie combinatoire]\leavevmode
