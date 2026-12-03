@@ -321,9 +321,13 @@ export interface Finding {
   /**
    * When the claim is proved as stated in Lean (lean/), the file and what the
    * proof found. A proof says the statement holds; it says nothing about the
-   * literature, so it never changes `status`.
+   * literature, so it never changes `status`. `scope` says how much of the
+   * claim the proof covers: `full` — as stated, or more generally; `partial` —
+   * in a model, in coordinates, a special case, one half, or with an added
+   * hypothesis; `reduced` — reduced to other statements, not proved. The Lean
+   * article's Bilan counts the pistes by it (docs/lean/pistes.mjs).
    */
-  lean?: { file: string; found: string };
+  lean?: { file: string; found: string; scope?: 'full' | 'partial' | 'reduced' };
   /**
    * For an open mathematical row with no Lean proof: whether Lean can reach it
    * today. `reachable` — mathlib has the theory, or mathlib with AxiomMath's
