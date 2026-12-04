@@ -51,7 +51,9 @@
 %   - p. 140: Dirichlet's integral makes the constant \gamma_{i} equal to 1
 %     (ours), so the Stokes integral of a divided-power monomial over the
 %     simplex of side t is t^{(n + \sum i)};
-%   - p. 165: the Leibniz rule of the \delta_i carries binomial coefficients;
+%   - p. 165: the Leibniz rule of the \delta_i carries binomial coefficients
+%     (the page writes them, c_{j,h}, in the revision of 2026-12-04; no longer
+%     a departure);
 %   - p. 191: \varphi(dX_0) = dX_0 + df, not 1 + df;
 %   - p. 214: the divided powers of the free alternating algebra live on the
 %     even part (Cartan's convention); on odd elements they are consistent
@@ -93,6 +95,8 @@
 % Lemme 2, full faithfulness as a statement about graded k{T}-modules. Cited
 % from the findings: Kageyama (arXiv:2211.03289, arXiv:2405.11570) for the
 % divided-power simplicial de Rham algebra of pp. 5-8, without its cohomology.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 25, 161-163, 165, 177,
+% 179, 199: follows the revised transcription (#145).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -659,11 +663,28 @@ alors que la troncature $\tau_N$ elle-même ne l'est pas.
 
 Soit $\mathrm{Omb}(k)$ la catégorie des « ombres virtuelles », les
 $S$-modules gradués. Les modules nuls en degrés $\geq N$ forment une
-sous-catégorie épaisse, et le quotient (les « $N$-ombres virtuelles ») est
-canoniquement équivalent aux modules nuls en degrés $< N$, le foncteur quotient
-s'identifiant à $\tau_N$\footnote{Le signe entre $i$ et $N$ dans la définition
-est surchargé ; la lecture $\mathcal{M}_i = 0$ pour $i \geq N$ est celle
-qu'impose la suite.}. Les modules \emph{négligeables} — ceux dont chaque élément
+sous-catégorie épaisse, et le quotient est canoniquement équivalent à la
+sous-catégorie pleine des « $N$-ombres virtuelles », les modules nuls en degrés
+$< N$, le foncteur quotient s'identifiant à $\tau_N$\footnote{Le signe entre $i$
+et $N$ dans la définition est surchargé ; la lecture $\mathcal{M}_i = 0$ pour $i
+\geq N$ est celle qu'impose la suite. Le nom de « $N$-ombres virtuelles » est
+attaché par la page à la sous-catégorie pleine, non au quotient (relecture du
+4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un
+lecteur).}. L'inclusion fonctorielle $\tau_N(\mathcal{M}) \hookrightarrow
+\mathcal{M}$ est la counité de l'adjonction $\operatorname{Hom}(\mathcal{N},
+\mathcal{M}) \simeq \operatorname{Hom}(\mathcal{N}, \tau_N(\mathcal{M}))$,
+$\mathcal{N}$ une $N$-ombre virtuelle : $\tau_N$ est adjoint à droite de
+l'inclusion\footnote{La page écrit $\operatorname{Hom}_{\mathrm{Omb}}(\mathcal{N},
+\tau_N(\mathcal{M})) \simeq \operatorname{Hom}_{N\text{-}\mathrm{Omb}\ \text{ou}\
+\mathrm{Omb}}(\tau_N(\mathcal{M}), \tau_N(\mathcal{M}))$, le premier argument
+du second $\operatorname{Hom}$ portant la lettre $\mathcal{M}$ là où l'on
+attend $\mathcal{N}$ (relecture du 4 décembre 2026 sur le fac-similé, passe
+machine non vérifiée par un lecteur ; la transcription le note). Même ainsi
+corrigée, la formule ne vaut que pour $\mathcal{N}$ une $N$-ombre virtuelle,
+où elle redit l'adjonction ci-dessus : pour $\mathcal{N} = S$ et $N = 1$, le
+premier membre est $(\tau_1 S)_0 = 0$ et le second contient l'identité de
+$\tau_1 S$. L'adjoint à droite du passage au quotient $\tau_N$ est
+$\varphi_N$ (pages 247 et 290). Cette remarque est de l'édition.}. Les modules \emph{négligeables} — ceux dont chaque élément
 est annulé par $S^{+(N)}$ pour $N$ assez grand — forment encore une
 sous-catégorie épaisse ; la phrase sur le localisé s'interrompt, et la notion
 est reprise pages 253 à 258.
@@ -1369,7 +1390,8 @@ $\varphi_n$ en écrivant $(\mathcal{A}_S)_n = S\{U_0,\ldots,U_{n-1}\}[dU_0,
 \ldots,dU_{n-1}]$, $U_r = X_0 + \cdots + X_r$, et en posant $\varphi_n(U_r^{(i)})
 = A_1'^{(i)}\{U_r\} + B'_i\{U_r\}\,dU_r$. La condition 3) ne sert qu'à partir
 de $n = 2$, pour que les images de variables différentes commutent\footnote{La
-page ne fait que l'affirmer ; voici la raison. Si $a + b$ et $a' + b'$ sont deux
+page 163 ne fait que l'affirmer ; la note marginale de la page 199 en fait le
+calcul pour les endomorphismes de $\mathcal{A}_1$ (voir là). Voici la raison. Si $a + b$ et $a' + b'$ sont deux
 éléments dont les parties de degré $1$ sont $b = B_r\,dU_r$ et $b' = B'_s\,dU_s$
 ($r \neq s$), leur commutateur est $bb' - b'b = 2\,bb' = 2B_rB'_s\,dU_r\,dU_s$ ;
 de même avec $\varphi_n(dU_s) = A_1'^{\mathrm{der}}\{U_s\}\,dU_s$. D'où
@@ -1396,8 +1418,11 @@ associée au degré extérieur.
 $\varphi_{00} : k \to k'\{T\}$, $\lambda \mapsto \sum_i \delta_i(\lambda)
 T^{(i)}$, avec $\delta_0$ homomorphisme, $\delta_i(1) = 0$ pour $i \geq 1$ et
 $\delta_i(\lambda\lambda') = \sum_{j+l=i} \binom{i}{j} \delta_j(\lambda)
-\delta_l(\lambda')$\footnote{La page écrit la règle de Leibniz sans le
-coefficient binomial ; il est imposé par $T^{(j)}T^{(l)} = c_{j,l}T^{(j+l)}$.
+\delta_l(\lambda')$\footnote{La page écrit $\delta_i(\lambda\lambda') =
+\sum_{j+h=i} c_{j,h}\,\delta_j(\lambda)\delta_h(\lambda')$, avec $c_{j,h} =
+\binom{i}{j}$, coefficient imposé par $T^{(j)}T^{(h)} = c_{j,h}T^{(j+h)}$ (relecture
+du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur ;
+la transcription antérieure omettait le coefficient).
 Les $\delta_i$ forment ce qu'on appelle aujourd'hui une \emph{dérivation de
 Hasse–Schmidt} (écrite ici dans la base des puissances divisées).}, et par
 $\varphi_0(T)$, fixé par 2). Identifiant $S'\{X_0\} = k'\{T\}\{X_0\} \simeq
@@ -1450,9 +1475,10 @@ c'est-à-dire $\mathbf{G}_m \times \mathbf{G}_a^{(\mathbb{N}^* \times
 \mathbb{N} \times \mathbb{N}}$ comme schéma, où ${}_2\mathbf{G}_a$ est le noyau de
 la multiplication par $2$\footnote{La page écrit l'indice ${}_2$ aussi devant le
 premier facteur $\mathbf{G}_a$, celui des $a_{jk}$, qui ne sont soumis à aucune
-condition hors $a_{10}$ ; la transcription signale que c'est peut-être un
-trait parasite. Nous suivons la description par les coefficients, qui est sans
-ambiguïté.}. C'est un schéma en groupes sur $\mathbb{Z}$ — « par abus de
+condition hors $a_{10}$ ; c'est un chiffre net, du même tracé que le second
+(relecture du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par
+un lecteur), qui ne s'accorde pas avec la description par les coefficients.
+Nous suivons celle-ci, qui est sans ambiguïté.}. C'est un schéma en groupes sur $\mathbb{Z}$ — « par abus de
 langage, le schéma en groupes d'automorphismes de l'anneau différentiel
 simplicial $\widehat{\mathcal{A}}_{\mathbb{Z}*}$ ». La section $\delta :
 \mathbf{G}_m \to \Omega$, $\lambda \mapsto (A = \lambda X_0, B_i = 0)$, soit
@@ -1463,9 +1489,12 @@ Si $2$ est inversible dans $k$, les automorphismes respectent le degré
 extérieur ; leurs effets sur la cohomologie des $\operatorname{Hom}(X_*,
 \widehat{\mathcal{A}}_{k*})$ sont donc des opérations de degré $0$, qui se
 factorisent par $\Delta$ : des multiplications par des puissances de $\lambda
-\in k^*$ fixées par le bidegré\footnote{La page écrit « mult.\ par $\lambda^i$
-dans $H^i$ » au bout d'une phrase en grande partie illisible ; l'exposant exact
-dépend de l'indexation retenue, et nous ne le fixons pas.}. Aucune opération
+\in k^*$ fixées par le bidegré\footnote{La page écrit en clair, à sa dernière
+ligne, « (se factorisant par $\Delta$) : homothétie par $\lambda^i$ dans $H^i$
+($\lambda \in k^*$) » (relecture du 4 décembre 2026 sur le fac-similé, passe
+machine non vérifiée par un lecteur) ; c'est la proposition qui précède
+(« Donc \ldots{} idées d'invariance \ldots{} ») qui reste illisible. L'exposant
+exact dépend de l'indexation retenue, et nous ne le fixons pas.}. Aucune opération
 intéressante ne sort donc de là.
 
 \pagerange{181}{199}
@@ -1512,7 +1541,17 @@ surjections $\sigma_r : \Delta_n \to \Delta_1$, $A_*(\sigma_r)(X_0) = U_r = X_0 
 morphisme d'algèbres $U_r^{(i)} \mapsto \sigma_r^*(\xi_i)$ ; il reste à vérifier
 que les images des $dU_r$ sont de carré nul, anticommutent entre elles et
 commutent aux $\xi_{s,i}$ — c'est là que surgit, dans la note marginale,
-l'annulation de $2b_{ik}$. Le lemme final sur les morphismes d'algèbres
+l'annulation de $2b_{ik}$\footnote{La note marginale, en oblique, écrit la
+condition de commutation $2a_{1j}b_{ik} = 0$ ($j \geq 1$, $k \geq 0$), puis :
+« Or $a_{11} = 1 + \sum \alpha_i T^{(i)}$ est non div.\ de zéro, donc
+($\forall i \geq 1$, $k \geq 0$) $2b_{ik} = 0$, donc $2B_i = 0$ » (relecture du
+4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur ;
+le mot « non » est douteux, lu sur la mathématique, et la relecture du
+14 novembre 2026 lisait « est inversible »). C'est bien la régularité de
+$a_{11}$ qui permet de passer de $2a_{11}b_{ik} = 0$ à $2b_{ik} = 0$ ;
+$1 + \sum \alpha_i T^{(i)}$ n'est pas inversible dans $k\{T\}$ en général. La
+remarque de la page 162 invoque de même un « élément régulier » (lecture
+douteuse).}. Le lemme final sur les morphismes d'algèbres
 différentielles $S\{U\}[dU] \to B$ s'interrompt avec le lot.
 
 \pagerange{201}{211}
