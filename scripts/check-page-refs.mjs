@@ -41,9 +41,9 @@ function pagesIn(text) {
 }
 
 function findingPages(id) {
-  const i = findings.indexOf(`id: '${id}'`);
-  if (i < 0) return null;
-  const m = /pages: '([^']*)'/.exec(findings.slice(i, i + 400));
+  const at = new RegExp(`id: ["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`).exec(findings);
+  if (!at) return null;
+  const m = /pages: ["']([^"']*)["']/.exec(findings.slice(at.index, at.index + 400));
   return m ? pagesIn(`pages ${m[1].replace(/–/g, ' à ')}`) : null;
 }
 
