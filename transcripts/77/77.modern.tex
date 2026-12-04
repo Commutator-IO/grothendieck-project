@@ -193,6 +193,7 @@
 %   (21 bis), f surjective with fibres the G_m^{S[i]}-orbits, with an explicit
 %   inverse t -> x - i tx and no étale localisation, and the lemma of p. 98
 %   over any such field. Scheme-level and twisted versions not formalised.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 71, 75, 77, 83, 84, 89, 110, 114, 139: follows the revised transcription (#145).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1381,8 +1382,10 @@ M_\gamma + 2\sum_{\Gamma_1} M_\gamma \pmod 4$, et comme $2 \cdot (\pm 1) \equiv 
   B^2 - (-1)^n \Delta \equiv 0 \pmod 4 , \qquad\text{i.e.}\qquad
   (-1)^n \Delta = B^2 - 4C, \quad C \in AQ_I .
 \]
-La page passe par une fausse alarme — une ligne à l'encre brune, « $\equiv 2\sum
-M_\gamma \not\equiv 0$ (4) ! », corrigée par les deux lignes suivantes : chaque terme
+La page passe par une fausse alarme — « $\equiv 2\sum
+M_\gamma \not\equiv 0$ (4) ! », dont « $\equiv 2\sum M_\gamma$ » est à l'encre brune et
+« $\not\equiv 0$ (4) ! » à l'encre bleue de la page (révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur) —,
+corrigée par les deux lignes suivantes : chaque terme
 vaut $2(1 \pm 1)M_\gamma \equiv 0$\footnote{Vérifié par machine pour $m = 2, 4,
 6$ ; le choix $\varepsilon = -(-1)^n$ échoue dans chaque cas. Pour $m = 2$, c'est la
 formule classique $b^2 - 4ac$. Vérifié en Lean (lean/Grothendieck/RingTheory/Folder77.lean,
@@ -1436,13 +1439,18 @@ intégralement clos, $b'_0 = b_0 w_0$ avec $b_0 \in A_0$, $b_0^2 = \Delta_0$. Si
 relève $b_0$, $bw$ relève $b'_0$, donc $b^2w^2 \equiv b'^2 \equiv \Delta w^2 \pmod
 4$, et comme $w$ est régulier modulo $4$ ($2$ régulier dans $A$, $w_0$ régulier dans
 $A_0$), $b^2 \equiv \Delta \pmod 4$\footnote{Les hypothèses (a) à (d) sont encadrées
-sur les pages 73 à 77 ; la page énonce la Proposition avec « $v \in A^{*}$ » et
+sur les pages 73 à 77 ; la page 75 donne elle-même pour (d) les deux conditions
+suffisantes encadrées « $2$ est régulier dans $A$ » et « $v_0$ est régulier dans
+$A_0$ » (révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur). La page énonce la Proposition avec « $v \in A^{*}$ » et
 « $v_0$ $A_0$-régulier », et une note marginale précise qu'il suffit que $v$ soit tel
-que $v_0$ soit régulier.}.
+que $v_0$ soit régulier (« il suffit » y est douteux).}.
 
 On considère alors $A_{2\Delta}$ et l'algèbre étale $B_{2\Delta} =
 A_{2\Delta}[T]/(T^2 - \Delta)$, et l'on suppose qu'elle se prolonge en une algèbre
-finie étale $B_\Delta$ sur $A_\Delta$. Si $\mathrm{Pic}\,A_\Delta = 0$ (e), $B_\Delta
+finie étale $B_\Delta$ sur $A_\Delta$\footnote{La page 77 écrit « se prolonge en une
+algèbre $B_\Delta$ sur $A_\Delta$ », avec un seul « finie » ajouté au-dessus de
+« étale » biffé (révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur) ; la page 79 raisonne pourtant « à cause de
+l'hypothèse $B_\Delta$ étale sur $A_\Delta$ », qu'on suit.}. Si $\mathrm{Pic}\,A_\Delta = 0$ (e), $B_\Delta
 \simeq A_\Delta[T]/(T^2 + bT + c)$, avec $b^2 - 4c \in A_\Delta^{*}$ puisque
 $B_\Delta$ est étale, et, sur $A_{2\Delta}$, $b^2 - 4c = u^2\Delta$ avec $u \in
 A_{2\Delta}^{*}$ ; si $A_\Delta$ est intégralement clos dans $A_{2\Delta}$ (f), $u
@@ -1461,9 +1469,15 @@ sur la Proposition.
 Au passage (page 81) : si $b^2 - 4c = \Delta u^2$ avec $u$ inversible,
 $A_\Delta[T]/(T^2 + bT + c)$ est étale sur $A_\Delta$ et devient $A_{2\Delta}[U]/(U^2 -
 \Delta)$ sur $A_{2\Delta}$, avec $U = (2T + b)/u$\footnote{La page écrit $U =
-\frac{1}{2u}(T + \frac{b}{2})$, dont le carré est $\Delta/16$.}. La page 83, très
-raturée, cherche à prouver qu'une unité $u_0$ est inversible, ébauche une première
-Proposition aux hypothèses en partie illisibles, et note en marge qu'« il suffit
+\frac{1}{2u}(T + \frac{b}{2})$, dont le carré est $\Delta/16$.}. La page 83,
+raturée en tête, cherche à prouver que $u_0$ est « él. régulier dans $A_0$ » — qu'il
+ne s'annule sur aucune composante irréductible de $A_0$ —, ébauche une première
+Proposition, avec les hypothèses des pages 73 à 77 ($2$ régulier dans $A$, $A_0$
+réduit et intégralement clos dans son anneau total des fractions, $\Delta_0$ élément
+régulier de $A_0$) et des conditions équivalentes b), b$'$)\footnote{Lecture de la
+révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur : on lisait « $u_0$ inversible » et des hypothèses
+en partie illisibles ; deux mots après « $A$ » le restent, et « ann. tot. » est
+douteux.}, et note en marge qu'« il suffit
 étale aux points maximaux de $\mathrm{Spec}\,A_0$ » ; la page 85 énonce au propre :
 
 \textbf{Proposition} (page 85). Soit $A$ un anneau noethérien, $\Delta \in A$. On
@@ -1499,7 +1513,8 @@ $\Delta$), $U = X \smallsetminus D$, $X_0 = V(2\mathcal{O}_X)$ intègre et norma
 revêtement quadratique de $U$ dont on veut prolonger le module $L$ et le discriminant
 ; « OK sur $V = X - X_0$. Mais pas sur les points de $X_0$. » La page s'arrête sur
 une accolade inachevée\footnote{La page 84 ne porte qu'une phrase : sous ces
-conditions, il est nécessaire que l'extension soit étale aux points de $A_\Delta$.}.
+conditions, dans b), « on aura nécessairement que l'extension est étale en les pts de
+$A_\Delta$ » (« on aura » douteux ; révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur).}.
 
 \pagerange{88}{125}
 \section*{V. Quadriques affines (pages 88 à 125)}
@@ -1517,7 +1532,10 @@ biffée : « et invariants des polyèdres réguliers sphériques ».
   \det E
 \]
 \footnote{La page écrit « $\delta(q) = -\omega^{\otimes 2}$ ($\omega \in \Gamma(S, (\det
-E)^{*})$) ». La convention de la page 105 (« $\omega_0^{\otimes -2} =
+E)^{*})$) » ; l'exposant y est surchargé, peut-être « $\otimes(-2)$ », et la page 110
+écrit « $\delta'(q) = -\omega_0^{\otimes 2}$ i.e. $\delta'(-q) = \omega_0^{\otimes(-2)}$ »,
+où un petit trait entre $\otimes$ et $2$ pourrait aussi être un signe moins
+(révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur, non tranché). La convention de la page 105 (« $\omega_0^{\otimes -2} =
 -\delta'(q)$ — attention au signe ! ») et celle de la page 128, (2.3), avec $\varepsilon
 = -1$, sont celles qu'on suit ; c'est aussi celle du dossier 82.}. Il existe une
 algèbre de quaternions tordue $M$, unique à isomorphisme unique près, et un
@@ -1534,7 +1552,8 @@ $uv + vu = \mathrm{Tr}(uv)$ pour $u, v$ de trace nulle, $\mathrm{Tr}([u, v]w) =
 \]
 \footnote{La lecture du dossier 82, à propos de ses formules (52) et (64), note
 que cette normalisation donne la base $\omega$ opposée à la sienne. Une note
-marginale de la page 89 dit $\omega$ « défini à $\pm$ près par (4) ».}. La loi
+marginale de la page 89 dit $\omega$ « défini à $\pm$ près par (4) » (« à $\pm$ près »
+est douteux).}. La loi
 $[\ ,\ ]$ sur $E$ est transportée : $2\, x \wedge y \wedge z = \varphi([x, y], z)\,
 \omega$.
 
@@ -1736,8 +1755,10 @@ Le calcul (pages 113 et 114) : avec $(E, q, \omega_0) = (\gamma M, q_M, \omega_M
 $\theta = i\,\mathrm{id}$, $(u + \mathbf{i}v, u - \mathbf{i}v)$ devient $(\alpha,
 \beta) = (iu - v, iu + v)$, d'où $2i[u, v] = [\alpha, \beta]$ et $-4q(u) =
 \mathrm{tr}(\alpha\beta)$, et l'on trouve que l'isomorphisme cherché envoie un couple
-$(\alpha, \beta)$ d'éléments nilpotents, « assez disjoints » ($\mathrm{tr}(\alpha\beta)$
-inversible), sur
+$(\alpha, \beta)$ d'éléments nilpotents, distincts en chaque fibre
+($\mathrm{tr}(\alpha\beta)$ inversible)\footnote{La page écrit « \ldots{} distinctes en
+chaque fibre (i.e. $\mathrm{tr}(\alpha\beta) \neq 0$ sur chaque fibre) » ; « distinctes »
+est douteux, on lisait « assez disjointes fibre par fibre » (révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur).}, sur
 \[
   -[\alpha, \beta]/\mathrm{tr}(\alpha\beta) \in \Sigma
 \]
@@ -1749,8 +1770,9 @@ $\hat{\Sigma}$, sur le point de coordonnées $\mathrm{tr}(\alpha\beta)\cdot 1 - 
   F_M(\alpha, \beta) = \mathrm{tr}(\alpha\beta)\cdot 1 - [\alpha, \beta] = 2\beta\alpha,
 \]
 l'endomorphisme de rang $1$ de noyau la droite de $\alpha$ et d'image celle de
-$\beta$\footnote{La page présente $F_M$ comme une application « bilinéaire au niveau
-des cônes affines » $C_M \times C_M \to D_M$, compatible à $(\lambda, \mu) \mapsto
+$\beta$\footnote{La page présente $F_M$ comme provenant d'un « hom. » « au niveau
+des cônes affines », $C_M \times C_M \to D_M$ (le « bilinéaire » qu'on lisait ajouté
+au-dessus de la ligne n'y est pas : révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur), compatible à $(\lambda, \mu) \mapsto
 \lambda\mu$, induisant l'isomorphisme $X_M \times X_M \simeq \hat{\Sigma}_M$. Mais
 $F_M(\alpha, \alpha) = 2\alpha^2 = 0$ : la formule n'est définie que hors de la
 diagonale, où elle donne bien l'isomorphisme ; sur la diagonale, l'isomorphisme
@@ -2076,7 +2098,8 @@ En caractéristique $2$, $\underline{\mathrm{Arf}}$ est le revêtement d'Artin--
 porte l'invariant d'Arf, tandis que $\underline{\mathrm{Arf}}'$ est radiciel ; c'est le
 $\mathbf{Z}/2$-torseur, non le $\mu_2$-torseur des racines carrées du discriminant, qui
 a un sens en toute caractéristique\footnote{Lecture de l'édition. Le nom
-« Arf » est sur la page (« vecteurs d'Arf », page 139).}.
+« Arf » est sur la page (« vecteurs d'Arf », page 139, « des vecteurs » étant
+douteux).}.
 
 \textbf{Application aux groupes orthogonaux} (page 144). Si $N = 2n + 1$, $O(q) \simeq
 \mu_2 \times \mathrm{SO}(q)$, $\mathrm{SO}(q)$ lisse à fibres connexes ; $\mathrm{SO}(q)
