@@ -6,6 +6,7 @@
 % bottom left of the leaf, which reads 61.
 %
 % Pass: Opus 5 (claude-opus-5), 2026-09-16 — first pass, unchecked against the pages by a human.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — read again on the facsimile, not checked by a reader. Pp. 61 read a second time (#145); see docs/review/revision-145/18.md.
 %
 % The folder's last leaf, and a single page. It carries his hand throughout and
 % nothing else: one short line of prose, then a chain of displayed identities,
@@ -19,9 +20,10 @@
 % from M_w^Z = g M_v^Z it computes M_{sigma w}^Z, reads off the twisted
 % sigma'_* = sigma-dot g sigma-dot^{-1} sigma_* g^{-1}, notes that at a finite
 % place sigma'_l = sigma_l, and at infinity gets sigma'_inf as g_inf conjugated
-% by sigma-dot_inf — whence the boxed phi_w(sigma) = g_inf phi_v(sigma)
-% g_inf^{-1}: phi_w and phi_v are conjugate under g_inf whenever w and v are
-% M-equivalent. Page 59 is not his: it is a printed plate of the G_2 root
+% by sigma-dot_inf — whence the boxed phi_w(sigma) = g_inf^sigma phi_v(sigma)
+% g_inf^{-1} (the exponent sigma, inside the box, was missed by the first pass
+% and read on 2026-12-04): phi_w and phi_v differ by the coboundary of g_inf
+% whenever w and v are M-equivalent. Page 59 is not his: it is a printed plate of the G_2 root
 % system, and is not transcribed.
 %
 % Notation fixed for the page: M_w^Z the lattice attached to w, and M_v^Z to v;
@@ -35,9 +37,8 @@
 % Left \ill{}: two words of the sentence following « d'où » (the second ends in
 % -ment); one word of the marginal N.B.; the character he re-inked between G
 % and the parenthesis on the last line; the struck groups inside the two long
-% computations; and the tail of the subscript of M at the end of the second
-% line of the long computation, which runs off the right edge of the leaf after
-% its sigma. The chain of that computation is one line on the leaf; it is
+% computations. (The subscript of M at the end of the second line of the long
+% computation, first left \ill{}, reads v on the facsimile: 2026-12-04.) The chain of that computation is one line on the leaf; it is
 % broken over three aligned lines here so that it fits the measure.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
@@ -59,7 +60,7 @@ et sur la densité de son image ; la présente page en tire la variance en $w$.
 Le point qu'il met sur $\sigma$ est de lui : il distingue $\dot{\sigma}$ de
 $\sigma_{*}$, qu'il écrit en toutes lettres sur les mêmes lignes.}
 
-\marginal{N.B. c'est d'une petite \ill{} vérification par $w$}
+\marginal{N.B. c'est \uncertain{ici une} petite \ill{} vérification par $w$ \ldots}
 
 Cette vérification peut \uncertain{d'ailleurs} si $w' = \sigma w$
 \note{La phrase reste en suspens : elle n'a pas de verbe et passe directement
@@ -75,14 +76,13 @@ au calcul.}
     = \dot{\sigma}\,g\,\dot{\sigma}^{-1}\,
       (\dot{\sigma} \cdot M_{v}^{\mathbb{Z}}) \\
   &= (\dot{\sigma}\,g\,\dot{\sigma}^{-1})\,\struck{\ill{}}\;\sigma_{*}\,
-    M_{\sigma\ill{}}^{\mathbb{Z}} \\
+    M_{v}^{\mathbb{Z}} \\
   &= \dot{\sigma}\,g\,\dot{\sigma}^{-1}\,\struck{\ill{}}\;\sigma_{*}\,g^{-1}
     \;\; g\,M_{v}^{\mathbb{Z}}
 \end{align*}
 
 \note{Le dernier membre de la deuxième ligne du calcul est écrit au ras du bord
-droit du feuillet : l'indice de $M$ commence par $\sigma$ et se termine hors
-du champ. Le groupe biffé qui précède $\sigma_{*}$ ne se lit ni ici ni à la
+droit du feuillet : $M$ y porte l'exposant $\mathbb{Z}$ et l'indice $v$. Le groupe biffé qui précède $\sigma_{*}$ ne se lit ni ici ni à la
 ligne suivante.}
 
 i.e.
@@ -123,7 +123,7 @@ i.e.\ \uncertain{on a} :
 \]
 
 \[
-  \boxed{\;\varphi_{w}(\sigma) = g_{\infty}\,\varphi_{v}(\sigma)\,
+  \boxed{\;\varphi_{w}(\sigma) = g_{\infty}^{\sigma}\,\varphi_{v}(\sigma)\,
     g_{\infty}^{-1}\;}
 \]
 
@@ -132,7 +132,8 @@ $g \in G\ill{}(M_{k}^{(\infty)})$, i.e.\ si $w$ et $v$ sont
 \emph{M-équivalents}.
 \note{Entre $G$ et la parenthèse, un caractère repassé plusieurs fois à
 l'encre ne se lit pas ; la page 60 écrit $G(A_{\mathbb{C}})$ au même endroit
-de la notation. Au-dessus du $g_{\infty}$ encadré subsiste un petit signe,
-reste de la rédaction biffée. « M-équivalents » est souligné de sa main.}
+de la notation. L'exposant $\sigma$ du $g_{\infty}$ encadré est écrit dans le cadre, sous
+son bord supérieur, et ne fait pas partie de la rédaction biffée, dont
+l'exposant $\dot{\sigma}_{\infty}$ est au-dessus du cadre. « M-équivalents » est souligné de sa main.}
 
 \end{document}
