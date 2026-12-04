@@ -88,6 +88,7 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — read again on the facsimile (#145, from the drawings pass of #128), not checked by a reader.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings of the review queue (priority 1) re-read on the facsimile at 400 dpi (1 place); machine pass, not checked by a reader.
 % Applied: p. 35, the arrow of the margin sketch is G -> S, a G written above it (note after the mark).
+% Revised: Fable 5.2 (claude-fable-5-2), 2026-12-04 — read again on the facsimile, not checked by a reader. Pp. 28, 29, 31, 32, 33, 34, 35, 36 read a second time (#145); see docs/review/revision-145/27.md.
 
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
@@ -374,12 +375,15 @@ $G$ lisse connexe sur le corps alg.\ clos.
   d_{\mathrm{s}}(G) = d_{\mathrm{s}}(H) = \dim(H/\mathrm{rad}(H)),
 \]
 \[
-  \rho_{\mathrm{n}}(G) = \rho_{\mathrm{u}}(V) + \rho_{\mathrm{ab}}(G) =
+  \rho_{\mathrm{n}}(G) = \rho_{\mathrm{n}}(V) + \rho_{\mathrm{ab}}(G) =
   \text{dimension des Cartan}
 \]
 \[
-  \rho_{\mathrm{na}}(G) = \rho_{\mathrm{u}}(V)
+  \rho_{\mathrm{na}}(G) = \rho_{\mathrm{n}}(V)
 \]
+\note{dans ces deux lignes l'indice de $\rho(V)$ est un « n », comme celui
+de $\rho_{\mathrm{n}}(G)$ ; le « u » ne vient qu'à la ligne suivante, d'un
+tracé différent. $V$ n'est pas défini sur la page}
 \[
   \rho_{\mathrm{u}}(G) = \rho_{\mathrm{u}}(V) = \rho_{\mathrm{na}}(G) -
   \rho_{\mathrm{r}}(H)
@@ -490,7 +494,8 @@ $d_{\mathrm{aff}}$ ; à gauche $\rho_{\mathrm{ss}}$}
   \rho_{\mathrm{ab}} + \rho_{\mathrm{r}} + (d_{\mathrm{ss}} -
   \rho_{\mathrm{ss}})
 \]
-\note{les deux expressions sont enfermées dans un cadre arrondi}
+\note{la première expression seule est enfermée dans un cadre arrondi ;
+la seconde est écrite à sa droite, hors du cadre}
 
 \note{à droite, deux colonnes numérotées, les nombres entourés ; la
 première réunie par une accolade, la seconde par une autre}
@@ -516,7 +521,10 @@ première réunie par une accolade, la seconde par une autre}
 \]
 % p. 29 : « (3) » deux fois, en chiffres ronds, non « (4) » ; la vérification Lean du 28 novembre 2026 montre que (4) est ce qu'exigent les identités : lapsus de sa main, relu sur le fac-similé par Opus 5.5 (claude-opus-5-5), 2026-11-29 (reading-27-2-512) ; machine, non vérifié par un lecteur.
 \note{le premier chiffre de la première ligne est surchargé (un 2 sur un
-autre chiffre)}
+autre chiffre) ; le « 1 » de la troisième ligne est repassé lui aussi. Aux
+quatrième et cinquième lignes les deux « 3 » sont nets, à deux boucles
+rondes, sans surcharge, et ne ressemblent pas au « 4 » anguleux et ouvert de
+la liste}
 \note{« (3) » est écrit deux fois ; la vérification Lean du 28 novembre 2026 montre que les identités demandent (4).}
 
 \page{31}
@@ -566,9 +574,10 @@ interligne, au-dessus d'un mot biffé} premières sans réserve de
 platitude. Ce sont \struck{des} pour un groupe algébrique sur un corps
 alg.\ clos $k$ des quantités invariantes en changeant $G$ en
 $G_{\mathrm{réd}}^{\circ}$, et de plus pour $\rho_{\mathrm{aff}}$ et $d$,
-c'est une fonction \emph{croissante} du groupe. Donc \ill{} nous pouvons
-[quitte à remplacer $G$ par $\overline{G_1^{\circ}}$] \add{de supposer}
-\struck{et $G_1$ \ill{}} \uncertain{en} \emph{\uncertain{tous cas}} $G$
+c'est une fonction \emph{croissante} du groupe. Donc \uncertain{cela} nous \uncertain{permet}
+[quitte à remplacer $G$ par $\overline{G_1^{\circ}}$] de supposer
+\struck{et $G_1$ \ill{}}\note{« de supposer » est sur la ligne, après le
+crochet ; les mots biffés sont au-dessous} \uncertain{en} \emph{\uncertain{tous cas}} $G$
 plat sur $S$, et de plus
 
 \page{32}
@@ -576,9 +585,14 @@ plat sur $S$, et de plus
 (quitte à faire une \emph{extension} finie de $S$ et
 remplacer $G$ par $\overline{G_{1\,\mathrm{réd}}^{\circ}}$\,]
 que $G_1$ est \add{connexe et} lisse$/k(s_1)$, enfin [quitte à remplacer
-$G$ par \uncertain{$G^{\circ}$} composante neutre de $G_0$] que $G_0$ est
+$G$ par $G - {}$\uncertain{composantes non neutres} de $G_0$] que $G_0$ est
 également connexe [mais peut-être pas lisse].
-\note{le « [ » ouvrant du premier crochet est à la fin de la page 31}
+\note{le « [ » ouvrant du premier crochet est à la fin de la page 31. Après
+le second « par », la page porte « $G$ » suivi d'un tiret à mi-hauteur (un
+signe moins, non un « $\circ$ » en exposant), puis deux mots abrégés et, à
+la ligne, « neutres de $G_0$ » : on ôte de $G$ les composantes non neutres
+de la fibre spéciale, ce qui laisse un sous-groupe ouvert à fibre spéciale
+connexe}
 
 \textbf{a)} L'inégalité $d \geqslant d'$ bien connue, mise pour mémoire,
 elle se réduit \emph{ici} (en effet) à l'égalité $d = d'$.
@@ -650,16 +664,22 @@ triviale, car $\rho_{\mathrm{n}} = d = d'$.
 \emph{Lemme} $C$ groupe nilpotent connexe lisse sur corps
 alg.\ clos $k$. Alors
 \[
-  \overbrace{C/\underline{\mathrm{Centr}}(C)^{\circ}_{\mathrm{réd}}}^{Z}
+  C/\overbrace{\underline{\mathrm{Centr}}(C)^{\circ}_{\mathrm{réd}}}^{Z}
 \]
+\note{l'accolade surmontée de « $Z$ » et d'un signe d'égalité vertical ne
+couvre que $\underline{\mathrm{Centr}}(C)^{\circ}_{\mathrm{réd}}$, non le
+quotient : $Z$ est le centre connexe réduit, et c'est $C/Z$ qui est
+unipotent}
 est unipotent. Pour tout $H$ groupe de type multiplicatif
 $H$,
 \[
   \underline{\mathrm{Hom}}_{k\text{-gr}}(H, C) \simeq
   \underline{\mathrm{Hom}}_{k\text{-gr}}(H, Z).
 \]
-En particulier, pour $n$ premier \ill{} : \ill{} \ill{}
-${}_nC \simeq {}_nZ$ \ill{} \ill{} \ill{} \ill{} de $C$, \ill{}
+En particulier, pour $n$ premier : \ill{} \uncertain{on a}
+${}_nC \simeq {}_nZ$ \uncertain{est un sous-groupe caractéristique étale}
+de $C$, \uncertain{central}\note{dernière ligne au ras du bord du feuillet,
+en abrégé ; rien entre « premier » et les deux points}
 
 \marginal{pour \ill{} \ill{} \uncertain{alg.\ clos}}\note{écrit de
 biais dans la marge gauche, en bas}
@@ -693,17 +713,21 @@ $\overline{K}_1 = K_{1}^{\circ}$, alors \struck{\ill{} \ill{}}
   \end{array}
 \]
 Donc pour prouver (1) et (2), on est ramené à prouver la même chose pour
-$K$ remplaçant $G$. \struck{$=$} Ceci puisque\add{ $K_0 \supset H(n)_0 =
-{}_nG_0$}, on voit facilement (\ill{} …),\note{une flèche courbe, dans la
-marge gauche, relie « D'autre part » à « Donc pour prouver »}
+$K$ remplaçant $G$.
 
-D'autre part, on a
+D'autre part, \add{puisque $K_0 \supset H(n)_0 = {}_nG_0$,} on voit
+facilement (\ill{} …),\note{l'interligne « puis-que $K_0 \supset \ldots$ »
+est écrit au-dessus de « on voit facilement », sur la ligne de « D'autre
+part » ; le signe « $=$ » de la ligne précédente est son abréviation de
+« même » dans « la même chose ». Un crochet embrasse « D'autre part … » et
+les deux égalités, et une flèche courbe, dans la marge gauche, le reporte
+avant « Donc pour prouver »}
 \[
   \rho_{\mathrm{ab}}(G_0) = \rho_{\mathrm{ab}}(K_0), \qquad
   \rho_{\mathrm{r}}(G_0) = \rho_{\mathrm{r}}(K_0)
 \]
 
-On a \uncertain{perdu} la limite de $G$, mais on a gagné la
+On a perdu la lissité de $G$, mais on a gagné la
 \emph{commutativité}, qui implique d'ailleurs $\rho_{\mathrm{n}} =
 \struck{\ill{}}\, \rho'_{\mathrm{n}} = d$. L'inégalité (2)
 équivaut alors à l'inégalité (6), \struck{donc}
@@ -721,26 +745,28 @@ défini$/k(s_1)$] on est ramené \add{pour $\rho_{\mathrm{u}} \geqslant
 \rho'_{\mathrm{u}}$} à prouver que si $G_1$ est
 \emph{unipotent}, \emph{il en est de même de} $G_0$.
 
-\marginal{[sans restriction de \uncertain{limitation}]}\note{en marge gauche, en regard ; la même note
-revient plus bas}
+\marginal{[sans restriction de \uncertain{lissité}]}\note{en marge gauche, en regard ; la même note
+revient plus bas. Le dernier mot est court, à deux points d'i et un accent
+final (« lis-si-té »), non « limitation » ; le sens est celui de « sans
+réserve de platitude » (page 31) : l'assertion vaut sans supposer $G$ lisse}
 
 Facile pour les points d'ordre fini.
 
 Pour la deuxième assertion, on est ramené à prouver que si $G_1$ est
 \emph{affine}, $G_0$ est \emph{affine}.
 
-\marginal{[sans restriction de \uncertain{limitation}]}
+\marginal{[sans restriction de \uncertain{lissité}]}
 
 On est ramené au cas où \struck{$S$ \ill{}} \add{$S$ est semi-local
 $\dim S = 1$}, \struck{sur le} $\mathbb{Z}$, \ill{} schéma \add{intègre}
 de type fini \struck{sur}, (à priori …). \struck{Considérons $G$ et la
 partie \ill{} co pt fermé $s_1$} \struck{\ill{}} on peut supposer
 \emph{le tore maximal de $G_1$ est splitté.} Donc on \uncertain{trouve}
-où $k(s_0)$ est fini. Passant à la clôture hensélienne (mais pas
+où $k(s_0)$ est un corps fini. Passant à la clôture hensélienne (mais pas
 strictement hensélienne !) en $s_0$, d'où un $\tilde S$, $\tilde G$ sur
 $\tilde S$, \struck{les ${}_n\tilde G$} soit $\ell$ distinct de la
-caractéristique résiduelle, $n$ une puissance de $\ell$,
-${}_n\tilde G$ \ill{} une partie \ill{} \ill{} sur $\tilde S$, soit
+caractéristique résiduelle, $n$ une puissance \uncertain{variable} de $\ell$,
+${}_n\tilde G$ \uncertain{a} une partie \uncertain{finie} sur $\tilde S$, soit
 $\tilde H(n)$.
 
 \drawing{dans la marge gauche, un croquis : une flèche descendant vers « $S$ »,
@@ -759,7 +785,7 @@ D'autre part, \struck{\ill{} \ill{}, donc} comme
   M_\infty \simeq \varprojlim H(n)_{\bar s_1}
 \]
 \note{un $H(n)$ entouré, au-dessus d'un indice raturé}
-[\struck{\ill{}} opération déterminée mod une opération de
+[\struck{\ill{}} \uncertain{isomorphisme} déterminé mod une opération de
 $\pi_1(\tilde S)$ sur $M_\infty$] d'où
 \[
   M_\infty \subset \varprojlim_n ({}_nG)_{\bar s_1} =
@@ -778,10 +804,12 @@ opérations du groupe de Galois
 \[
   \pi_1(\tilde S, \bar s_0) = \pi_1(s_0, \bar s_0)
 \]
-ne se font pas par l'intermédiaire \emph{exclusif} de ce caractère \ill{}.
+ne se font pas par l'intermédiaire \emph{exclusif} de ce caractère ….
 On est ramené à un énoncé sur une V.A.\ sur un corps $\mathfrak{k}$ de
-type fini \ill{} mais ici suffisant …]\note{le « [ » ouvrant manque sur la
-page}
+type fini [fini \uncertain{serait} ici suffisant …]\note{le « [ » ouvrant
+est collé au mot « fini » répété en fin de ligne ; le mot qui suit, en tête
+de la dernière ligne, finit par un t (« serait » plutôt que « mais ») : un
+corps fini suffirait ici}
 
 \note{un trait horizontal sépare la suite}
 
@@ -793,20 +821,26 @@ Restent à prouver (3) et (9).
 \[
   (3) \Longleftrightarrow (9),
 \]
-et \struck{\ill{}} \uncertain{résultat} \ill{} \uncertain{que}
-\emph{groupe réductif} se \emph{spécialise en un réductif}\note{chiffres
-entourés}
+et \ill{} \uncertain{résultat} du \uncertain{fait} qu'un
+\emph{groupe résoluble} se \emph{spécialise en un résoluble}\note{chiffres
+entourés ; les deux « 3 » de « (3) et (9) » et de « (3) $\Leftrightarrow$
+(9) » sont nets, ronds, sans surcharge. Le premier mot après « et » est
+repassé à l'encre épaisse, non biffé. « résoluble » deux fois, à hampes
+l, b, l, sans jambage d'f : c'est l'adhérence $R$ du radical $R_1$ de la
+marge qui se spécialise en un groupe résoluble, ce qui donne (9)}
 
-\textbf{(4)} On regarde un tore maximal $T_0$ de $G_0$, on prolonge
-les ${}_nT$ en des $H(n)$ de sous-groupes compatibles \ill{} \ill{} \ill{}
-$G_1$
+\textbf{(4)}\note{chiffre entouré, un « 4 » net ; l'alinéa qu'il ouvre
+prouve pourtant $\rho'_{\mathrm{ss}} \geqslant \rho_{\mathrm{ss}}$, qui
+porte le numéro (3) dans la liste de la page 29} On regarde un tore maximal
+$T_0$ de $G_0$, on prolonge
+les ${}_nT$ en des $H(n)$ de \uncertain{façon compatible, donc on voit, si}
 \[
   r_0 = \rho_{\mathrm{ss}}(G_0) \leqslant \dim T_0/T_0 \cap R_0
 \]
 \note{« $\leqslant \dim T_0/T_0\cap R_0$ » est en interligne, relié par
 une accolade à « $r_0 = \rho_{\mathrm{ss}}(G_0)$ »}
 que les $H(n)_1/R_1 \cap H(n)_1$ sont de « $n$-rang »
-$\geqslant \dim T_0/T_0 \cap R_0 \geqslant r_0$. Ils sont \ill{} de
+$\geqslant \dim T_0/T_0 \cap R_0 \geqslant r_0$. Ils sont de
 $n$-rang $\leqslant \rho'_{\mathrm{ss}}$, d'où $\rho'_{\mathrm{ss}}
 \geqslant \rho_{\mathrm{ss}} \ldots$
 
