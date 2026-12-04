@@ -75,7 +75,9 @@
 % — p. 57: k o Delta^* j = 2 splits the extension only after pull-back by 2.
 % — p. 60: d^t = p^h d with h >= 0, and p^h divisible by pgcd(mu_i) — not equal
 %   to it (counterexample in the footnote).
-% — p. 62: Ker(Br(K) -> Br(X_eta)) for the page's X_etabar.
+% — p. 62: no longer a departure: the page itself has Ker(Br(K) -> Br(X_eta)),
+%   the hand-drawn eta without bar (revision of 2026-12-04 on the facsimile,
+%   machine, unchecked; the first pass read X_etabar).
 % — p. 63: d(X'/S') is the p-part of d (= p^r only when d^t = d).
 %
 % What the folder announces and never establishes: §§ 7-8 of the Griffiths
@@ -96,6 +98,7 @@
 % the folder; no priority asserted. No Lean file, no mathlib. No facsimile
 % check since the first pass.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 9, 73: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 62, 64, 66, 68, 70, 74: follows the revised transcription (#145).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1349,11 +1352,14 @@ avec
 \[ \Theta(n) \hookrightarrow {}_n\operatorname{Ker}\bigl(\mathrm{Br}(K) \to
 \mathrm{Br}(X_\eta)\bigr) \hookrightarrow {}_{(n, d^t)}\mathrm{Br}(K) ,
 \]
-\footnote{Le tapuscrit écrit $\mathrm{Br}(X_{\bar\eta})$. Le noyau de
-$\mathrm{Br}(K) \to \mathrm{Br}(X_{\bar\eta})$ est $\mathrm{Br}(K)$ tout entier,
-puisque cette flèche se factorise par $\mathrm{Br}(\bar K) = 0$ ; c'est le noyau
-vers $\mathrm{Br}(X_\eta)$ qui contient l'obstruction et qui est tué par l'indice
-$d^t$.} de sorte que $\Theta(n) = 0$ si $n$ ou $d^t$ est premier à $p$ (le groupe
+\footnote{Dans (13), l'indice $\eta$ est tracé à la main, sans barre, alors
+que celui de (11) la porte : le tapuscrit a bien $\mathrm{Br}(X_\eta)$
+(lecture de la révision du 4 décembre 2026 sur le fac-similé, passe machine
+non vérifiée par un lecteur ; on lisait $\mathrm{Br}(X_{\bar\eta})$). C'est en
+effet le noyau vers $\mathrm{Br}(X_\eta)$ qui contient l'obstruction et qui est
+tué par l'indice $d^t$ ; celui de $\mathrm{Br}(K) \to \mathrm{Br}(X_{\bar\eta})$
+serait $\mathrm{Br}(K)$ tout entier, cette flèche se factorisant par
+$\mathrm{Br}(\bar K) = 0$.} de sorte que $\Theta(n) = 0$ si $n$ ou $d^t$ est premier à $p$ (le groupe
 de Brauer de $K$ est de $p$-torsion), ou si $k$ est parfait ($\mathrm{Br}(K) =
 0$). En tous cas, si $p^r$ est la plus grande puissance de $p$ divisant $d^t$,
 $p^r\Theta(n) = 0$ pour tout $n$. Comme les flèches de transition sur les
@@ -1400,20 +1406,27 @@ page 63 ; aucune démonstration ne suit dans le dossier.
 
 La page 64 reprend l'énoncé à la main, avec $X$ propre et l'hypothèse que $X_\eta$
 a un zéro-cycle de degré 1. Soit $\delta$ le sous-groupe de torsion du conoyau de
-$\Delta \to \underline{\mathrm{NS}}_{X_0/k}(k)$, $\delta'$ celui de
+$c\colon \Delta \to \mathrm{NS}(X_0)$, $\delta'$ celui de
 $\mathrm{NS}(X_0)$, $\delta'' = \delta/\delta'$. Pour $n$ premier à $p$ on a
 \[ 0 \to H^1(X, \mu_n) \xrightarrow{u_n} H^1(X_{\bar\eta}, \mu_n)^I \to
 {}_n\delta/{}_n\delta' \to 0 , \]
 et, à la limite, pour $\ell \neq p$,
 \[ H^1(X, \mathbf{Z}_\ell) \xrightarrow{\sim} H^1(X_{\bar\eta},
 \mathbf{Z}_\ell)^I \]
---- « Théorème des cycles invariants ».\footnote{La suite de la page 64 se
-prolonge, d'une lecture douteuse, par « $\to {}_n\delta'' \to {}_n\delta' \to
-\delta_n \to \delta''_n \to 0$ ». Le terme qui s'insère après $u_n$ est
-${}_n\delta/{}_n\delta'$, sous-groupe de ${}_n\delta''$, comme le montre la suite
-exacte du serpent que la page 68 écrit pour $0 \to \delta' \to \delta \to \delta''
-\to 0$ ; on le donne. Le terme ${}_n\Gamma$ que la page écrit en tête est nul ici,
-$\Gamma$ étant sans torsion (voir plus bas).}
+--- « Théorème des cycles invariants ».\footnote{La page 64 écrit « $0 \to
+H^1(X, \mu_n) \to H^1(X_{\bar\eta}, \mu_n)^I \to {}_n\delta'' \to \delta'_n \to
+\delta_n \to \delta''_n \to 0$ », avec au-dessus de la flèche vers
+${}_n\delta''$ la variante « ${}_n\delta/{}_n\delta'$ », et sous $H^1(X,
+\mu_n)$, d'une encre plus pâle, « $\simeq H^1(X_0, \mu_n)$ ». Le terme
+${}_n\delta/{}_n\delta'$ est le noyau de ${}_n\delta'' \to \delta'_n$ dans la
+suite exacte que la page 68 écrit pour $0 \to \delta' \to \delta \to \delta''
+\to 0$. Pas de ${}_n\Gamma$ en tête : $\Gamma$ est ici sans torsion (voir plus
+bas). Le but de $c$ est $\mathrm{NS}(X_0)$, défini dans un cadre en haut de la
+page comme l'image de $\mathrm{Pic}(X_0)$ dans
+$\underline{\mathrm{NS}}_{X_0/k}(k)$, l'indice $X_0/k$ et le $(k)$ étant biffés
+(lectures de la révision du 4 décembre 2026 sur le fac-similé, passe machine
+non vérifiée par un lecteur ; on lisait ${}_n\Gamma$ en tête, ${}_n\delta'$
+après ${}_n\delta''$, et le but $\underline{\mathrm{NS}}_{X_0/k}(k)$).}
 
 \emph{Démonstration.} $X$ est intègre et plat sur $S$, donc $H^1(X, \mu_n)
 \hookrightarrow H^1(X_\eta, \mu_n)$. Par Kummer, et parce que $V^*/V^{*n} = 0$ et
@@ -1435,8 +1448,10 @@ $\operatorname{Coker} u_n \simeq \operatorname{Ker}(i_n\colon \Gamma_n \to
 \emph{Lemme} (marge de la page 66). $\operatorname{Pic}(X)_n \hookrightarrow
 \operatorname{Pic}(X_0)_n$, du moins si $S$ est complet, ce qui suffit : les
 obstructions à relever d'un voisinage infinitésimal au suivant sont dans des
-$k$-vectoriels, où $n$ est inversible.\footnote{La page renvoie à « PCA, exposé
-sur Picard » et dit le lemme « facile » ; la justification est résumée.} Donc
+$k$-vectoriels, où $n$ est inversible.\footnote{La page renvoie à « FGA, exposé
+sur Picard », sigle douteux (lecture de la révision du 4 décembre 2026 sur le
+fac-similé, passe machine non vérifiée par un lecteur ; on lisait « PCA »), et
+dit le lemme « facile » ; la justification est résumée.} Donc
 $\operatorname{Ker} i_n = \operatorname{Ker} j_n$, $j\colon \Gamma \to
 \operatorname{Pic}(X_0)$. Puis $\operatorname{Pic}(X_0) =
 \underline{\operatorname{Pic}}_{X_0/k}(k)$, le groupe
@@ -1444,8 +1459,15 @@ $\operatorname{Pic}^0(X_0)$ est $n$-divisible, et $\operatorname{Pic}(X_0)_n =
 \mathrm{NS}(X_0)_n$. On obtient $\operatorname{Coker} u_n \simeq
 \operatorname{Ker} w_n$.
 
-Il dit alors que \emph{$\Gamma$ est sans torsion et $w$ injectif} (le lemme
-marqué (D), page 68, « ici $X$ régulier, semble-t-il »). Que $\Gamma$ soit sans
+Il dit alors que \emph{$\Gamma$ est sans torsion et $w$ injectif} (points
+marqués (a) et (b), page 68, « ici $X$ régulier, semble-t-il »).\footnote{La
+lettre entourée devant « $\Gamma \to \mathrm{NS}(X_0)$ est injectif » se lit
+« (b) », sous réserve, et répond au « (a) » de « Reste : prouver : (a) le fait
+que $\Gamma$ est sans torsion » (lecture de la révision du 4 décembre 2026 sur
+le fac-similé, passe machine non vérifiée par un lecteur ; on lisait
+« (D) »). À la page 66, la page le dit ainsi : un faisceau inversible sur $X$
+« qui est trivial sur $X_\eta$, et qui sur $X_0$ est num.\ équiv.\ à zéro, est
+trivial », « trivial » et « num.\ équiv. » douteux (même révision).} Que $\Gamma$ soit sans
 torsion : l'adhérence schématique dans $X$ d'un point fermé de $X_\eta$ est finie
 et plate sur $S$, de degré égal à sa multiplicité d'intersection avec $X_0 =
 \sum d_iD_i$, donc multiple de $d$ ; ainsi $d \mid d^t$, et $d^t = 1$ force $d =
@@ -1459,7 +1481,9 @@ s'annulent et l'on obtient l'isomorphisme.
 
 Que $w$ soit injectif modulo torsion --- l'assertion b) ---, la page 68 le renvoie
 à Raynaud : « Or c'est fait par Raynaud dans sa note : spécialisation des
-foncteurs de Picard, th.~3 ». Une tentative barrée voulait se ramener à la
+foncteurs de Picard, th.~3 --- du moins sous hyp.\ projective », « du moins »
+et « hyp. » douteux (lecture de la révision du 4 décembre 2026 sur le
+fac-similé, passe machine non vérifiée par un lecteur). Une tentative barrée voulait se ramener à la
 dimension relative 1, où c'est la négativité de la matrice d'intersection des
 $D_i$.\footnote{M.~Raynaud, « Spécialisation du foncteur de Picard », publié in
 extenso aux Publ.\ IHES 38 (1970) ; « note » et « th.~3 » sont la page. En
@@ -1490,11 +1514,20 @@ $\Theta \subset \mathrm{Br}(K)$ de $p$-torsion, donc ${}_n\operatorname{Pic}(X_\
 et l'on trouve la suite (6) de c), puis à la limite la suite (7) de d), avec $R =
 \operatorname{Ker}(\Gamma \to \mathrm{NS}(X_0))$, et $R \otimes \mathbf{Z}_\ell =
 \mathbf{Z}/\ell$ si $\ell \mid d$, $0$ sinon.\footnote{C'est l'encadré de la
-marge. Il suppose $R$ égal au sous-groupe de torsion tout entier ; le tapuscrit,
-plus prudent, écrit $\ell \mid d'$, $d'$ l'ordre de $R$.} On voit ainsi --- « au
+marge. Il semble supposer $R$ égal au sous-groupe de torsion tout entier ; le
+tapuscrit, plus prudent, écrit $\ell \mid d'$, $d'$ l'ordre de $R$. La page ne
+l'affirme pas pour autant : voir la parenthèse qui suit, où $R$ contient au
+moins la partie de $\operatorname{Tors}\Gamma$ première à $p$, ce qui, pour
+$n$ premier à $p$, suffit à la formule.} On voit ainsi --- « au
 moins modulo résolution des singularités », dit une incise --- que $R$ est de
-torsion, donc un sous-groupe du $\mathbf{Z}/d$ de torsion de $\Gamma$, avec « une
-tendance » à lui être égal. En marge : « demander à Raynaud si Ker est tout
+torsion, donc un sous-groupe du $\mathbf{Z}/d$ de torsion de $\Gamma$, « avec
+une nette tendance d'être égal à $\mathbf{Z}/d\mathbf{Z}$ tout entier » ; « tout
+au moins le noyau contient-il la partie de tors $\Gamma$ première à $p$ », par
+des arguments de Raynaud utilisant un revêtement étale convenable de
+$S$.\footnote{Parenthèse lue par la révision du 4 décembre 2026 sur le
+fac-similé, passe machine non vérifiée par un lecteur, où elle était
+illisible ; « tout au moins », « cf. », « rev.\ étale » et « convenable » sont
+douteux.} En marge : « demander à Raynaud si Ker est tout
 $\mathbf{Z}/d\mathbf{Z}$ ».\footnote{En dimension relative 1, les pages 82 et 83
 du même dossier répondent oui : leur $\Phi = \operatorname{Ker} u \simeq
 \mathbf{Z}/d$ est ce noyau. Le rapprochement est nôtre.} La page esquisse enfin
@@ -1565,7 +1598,10 @@ de la réduction : on prend un point $y \in \overline{\{x\}} \cap Y$ et, par un
 anneau de valuation discrète qui le domine (mots douteux ou illisibles), « on
 est ramené au cas où $X$ est un trait, $Y$ son pt fermé, $U$ son pt génér. » ;
 la dernière ligne ne se lit pas. Les autres étapes de la réduction sont celles
-que la page 74 rend lisibles.}
+que la page 74 rend lisibles : la révision du 4 décembre 2026 sur le
+fac-similé (même nature) y lit la localisation complétée en $y$, « $X - Y$ est
+de Jacobson », l'adhérence $Z$ d'un point $z$ avec $\dim\overline{\{z\}} = 1$
+et la normalisation, presque tous les mots nouveaux sous réserve.}
 
 \emph{Lemme.} Soit $k$ un corps fini, $\ell$ différent de sa caractéristique,
 $H$, $T$ deux groupes algébriques commutatifs sur $k$, $T$ de type multiplicatif.
@@ -1573,7 +1609,14 @@ Tout accouplement \emph{compatible à l'action de Galois}
 \[ T_\ell(H) \times T_\ell(T) \to T_\ell(\mathbb{G}_m) \]
 est nul.\footnote{La page dit « tout accouplement » ; c'est faux sans
 l'équivariance, qui est l'hypothèse dont la démonstration se sert et que la
-situation fournit.} En effet, on peut supposer $H$ et $T$ connexes et réduits, $T$
+situation fournit. Juste avant le lemme, la page 74 dit que l'homomorphisme
+envisagé « correspond alors à un homom.\ de modules sur $\pi =
+\operatorname{Gal}(\bar K/K)$, ext.\ de $\pi_{0} = \operatorname{Gal}(\bar
+k/k) \simeq \hat{\mathbf{Z}}$ par groupe d'inertie $I$ », « alors à un homom.\
+de modules », « ext. » et « groupe » douteux (lecture de la révision du 4
+décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur ;
+on tenait la ligne sur $\pi_0$ pour biffée) : si la lecture tient,
+l'équivariance est dans le contexte de la page, sinon dans l'énoncé du lemme.} En effet, on peut supposer $H$ et $T$ connexes et réduits, $T$
 un tore déployé $\mathbb{G}_m^s$ après extension finie, et $H$ extension d'une
 variété abélienne par un tore $\mathbb{G}_m^r$ (la partie unipotente n'a pas de
 module de Tate en $\ell$). Le Frobenius agit par $q$ sur $T_\ell(\mathbb{G}_m^r)$,
