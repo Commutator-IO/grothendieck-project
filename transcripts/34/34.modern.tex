@@ -48,6 +48,7 @@
 %     not the gcd of all multiplicities (counter-example in the footnote);
 %   - p. 135: the degeneration rests on cd_l = 0, not cd_l <= r;
 %   - p. 137: Cor. 2.6 needs X_eta smooth and proper;
+%   - p. 153: the global half of Cor. 5.4 and the specialisation need X proper;
 %   - pp. 160, 208: Hochschild-Serre coinvariants carry a twist (-1);
 %   - p. 190: "de dimension finie" is "d'indice fini";
 %   - p. 206: H^p(X_0) has weights <= p, not = p.
@@ -65,6 +66,7 @@
 % Pass: Opus 5.5 (claude-opus-5-5), 2026-10-04 — first pass, unchecked against the pages by a human.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — p. 167: follows the revised transcription (#145).
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-12-04 — pp. 153–155, 175–180: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — p. 153: Corollaire 5.4 gives both intervals of the revised page, [n−d+1, n+1] for the sheaves (doubly underlined Phi) and [n−d+1, n+d+1] for the global groups of 2.5 (X proper, supplied), the attribution flagged as unchecked and the proof through 5.3 Cas II (Lemme 5.3.3 unproved) said; p. 178: Lemme 3.1 numbered (i)–(iii) as on the page (find-novelty, #145).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1890,7 +1892,7 @@ cohomologique nulle. On rétablit cette justification.} Le théorème est, dans 
 langage d'aujourd'hui, la condition de support de la \emph{perversité} de
 $R\Psi\Lambda[n]$ pour $X$ plat de dimension relative $n$.\footnote{Ce
 rapprochement est de nous. La perversité des cycles proches est due à Gabber ;
-voir Illusie, « Perversité et variation » (1994).}
+voir Illusie, « Perversité et variation », Manuscripta Math.\ 112 (2003).}
 
 \emph{Corollaire 2.4.} $\underline\Psi^q_\nu = 0$ pour $q > \dim X_\eta$, et
 $\underline\Phi^q_\nu = 0$ pour $q > \dim X_\eta + 1$.
@@ -2123,24 +2125,50 @@ page dit que l'hypothèse de (ii) est « peut-être inutile », et renvoie pour 
 généralisation à EGA 0\textsubscript{IV} 22.2.2. Le corollaire 5.3 de la page
 149, dans un premier état, est encadré et barré.}
 
-\emph{Corollaire 5.4.} Si $X$ est plat sur $S$ et $X_0$ localement d'intersection
-complète, purement de dimension $n$, alors $\underline\Phi^i_\nu = 0$ pour
-$i \notin [n - d + 1, n + d + 1]$, $d = \dim Z$. Si $d = 0$,
-$\underline\Phi^i_\nu = 0$ pour $i \neq n + 1$ : la spécialisation
-$H^i(X_0) \to H^i(X_{\bar\eta})$ est un isomorphisme pour $i \neq n, n+1$, un
-monomorphisme pour $i = n$, un épimorphisme pour $i = n+1$, et l'inertie agit
-trivialement sur $H^i(X_{\bar\eta})$ pour $i \neq n$.\footnote{Dans la convention
-de SGA 7 XIII, c'est dire que $R\Phi$ est concentré en degré $n$ : la
-cohomologie évanescente d'une singularité isolée d'intersection complète est en
-degré moitié. La page 153 porte plusieurs variantes biffées de l'intervalle ; on
-donne celle qui résulte de 5.3 et de 2.3. D'après la révision du 4 décembre 2026
-sur le fac-similé, passe machine non contrôlée par un lecteur, la page écrit
-deux formules : la première, où $\underline\Phi$ est souligné deux fois, avec
-l'intervalle $[n - d + 1, n + 1]$ ; la seconde, après « et », où il paraît ne
-l'être qu'une fois, avec $[n - d + 1, n + d + 1]$ (la première lecture avait
-interverti les deux) ; de même, pour $d = 0$, la formule « si $i \neq n + 1$ »
-est écrite deux fois. La transcription ne distingue pas les deux lettres, et
-l'énoncé ci-dessus ne retient que le second intervalle. Pour l'inertie, la page
+\emph{Corollaire 5.4.} Supposons $X$ plat sur $S$ et $X_0$ localement
+d'intersection complète, purement de dimension $n$ ; soit $d = \dim Z$, $Z$ le
+fermé de $X_0$ où $f$ n'est pas lisse. Alors les faisceaux de cycles
+évanescents vérifient $\underline\Phi^i_\nu = 0$ pour
+$i \notin [n - d + 1, n + 1]$ ; si de plus $X$ est propre sur $S$, les groupes
+de cycles évanescents de 2.5 vérifient $\Phi^i_\nu = 0$ pour
+$i \notin [n - d + 1, n + d + 1]$. La borne inférieure est celle du cas II de
+5.3 (avec $m' = n - d$, la profondeur géométrique d'une intersection complète de
+dimension $n$ étant $n$), les bornes supérieures sont celles de 2.4 et de 2.5.
+Si $d = 0$, les uns et les autres sont nuls pour $i \neq n + 1$ : pour $X$
+propre, la spécialisation $H^i(X_0) \to H^i(X_{\bar\eta})$ est un isomorphisme
+pour $i \neq n, n+1$, un monomorphisme pour $i = n$, un épimorphisme pour
+$i = n+1$, et l'inertie agit trivialement sur $H^i(X_{\bar\eta})$ pour
+$i \neq n$.\footnote{Dans la convention de SGA 7 XIII, c'est dire que
+$R^q\Phi$ est nul hors de $[n - d, n]$, et, pour $d = 0$, concentré en degré
+$n$ : la cohomologie évanescente d'une singularité isolée d'intersection
+complète est en degré moitié. D'après la révision du 4 décembre 2026 sur le
+fac-similé, passe machine non contrôlée par un lecteur, la page écrit deux
+formules : la première, où $\Phi$ est souligné deux fois, avec l'intervalle
+$[n - d + 1, n + 1]$, récrit d'une encre plus pâle au-dessus d'une ligne
+biffée ; la seconde, après « et », où il paraît ne l'être qu'une fois, avec
+$[n - d + 1, n + d + 1]$. La première lecture avait interverti les deux, et la
+version antérieure de cette lecture ne retenait que le second intervalle. De
+même, pour $d = 0$, la page écrit deux lignes, « $\Phi^i_\nu = 0$ si
+$i \neq n + 1$ », souligné deux fois, et « $\Phi_\nu = 0$ si $i \neq n + 1$ »,
+souligné une fois et sans exposant. La transcription ne distingue pas les deux
+soulignements. Que le $\Phi$ souligné deux fois soit le faisceau de 2.4 et le
+$\Phi$ souligné une fois le groupe global de 2.5 est notre lecture, que
+personne n'a contrôlée sur le fac-similé ; elle s'accorde avec les bornes
+supérieures de 2.4 et de 2.5, et la borne $n + 1$ n'est pas celle qu'on attend
+des groupes globaux quand $d > 0$. La page n'écrit pas que $X$ est propre, ce
+que demandent l'énoncé global et la spécialisation ; nous l'ajoutons. Elle
+présente 5.4 comme « un corollaire du cas II » : la borne inférieure passe donc
+par le lemme 5.3.3, qui n'est pas démontré (« Donner démonstration ! », page
+152), et par l'inégalité $\operatorname{prof\,ét} \geq \operatorname{prof\,géom}$
+(« SGA 1 XIV 5.6 », sans doute pour SGA 2, même page). L'édition en a fait une
+piste de l'onglet des trouvailles : pour $d = 0$, l'énoncé est publié en toute
+caractéristique (L.~Illusie, « Perversité et variation », Manuscripta Math.\
+112, 2003, 2.10, cité dans Illusie, arXiv:1604.07004, 4.6 ; F.~Orgogozo,
+\emph{Ann.\ Inst.\ Fourier} 53, 2003, 0.3) ; pour $d > 0$, la borne inférieure
+est dans SGA 7 I, exposé I, 4.4--4.5, en caractéristique nulle, et l'intervalle
+$[n - d, n]$ découlerait en général de la perversité ($R\Phi[-1]$ t-exact,
+d'après Gabber, et faisceau constant décalé pervers sur l'intersection complète
+$X$), ce que nous n'avons pas confronté à la littérature. Pour l'inertie, la page
 se lit : « L'action du gr.\ d'inertie $I$ sur $H^i(X_{\bar\eta}, \Lambda_\nu)$,
 ou sur $H^i(X_{\bar\eta}, \mathbf{Z}_\ell)$, est triviale si $i \neq n$ »,
 « gr. » étant douteux.}
@@ -2520,19 +2548,22 @@ On choisit un anneau de Cohen $W$ de corps résiduel $k$ et $W \to A$
 \emph{Lemme 3.1} (« qui sera prouvé dans l'exposé VII à l'aide de la théorie des
 [modules formels de] Schlessinger »). Sous les conditions (a), (b), (c) de 1.4, en dimension relative
 $1$, il existe $A_0 \simeq W[[t_1, \ldots, t_N]]$, un couple $(\bar X_0, Y_0)$ sur
-$S_0 = \operatorname{Spec} A_0$ satisfaisant à (a), (b), (c) (une courbe
-projective plate dont la fibre fermée n'a que des points doubles ordinaires,
-munie de sections), et $f : S \to S_0$, tels que : (i) les points singuliers
-$x_1, \ldots, x_\nu$ de la fibre fermée correspondent à des diviseurs
-$D_i = \operatorname{div}(t_i)$ de $S_0$, et $\operatorname{div}(p) + \sum D_i$ est
-à croisements normaux ; (ii) $U_0 = S_0 - \bigcup D_i$ est le plus grand ouvert
-au-dessus duquel $\bar X_0$ est lisse ; (iii) $(\bar X, Y)$ se déduit de
-$(\bar X_0, Y_0)$ par $f$.\footnote{C'est la déformation \emph{verselle} d'une
+$S_0 = \operatorname{Spec} A_0$ et $f : S \to S_0$, tels que : (i) $(\bar X_0,
+Y_0)$ satisfait à (a), (b), (c) (une courbe projective plate dont la fibre
+fermée n'a que des points doubles ordinaires, munie d'un diviseur relatif
+$Y_0$) ; (ii) les points singuliers $x_1, \ldots, x_\nu$ de la fibre fermée
+correspondent à des diviseurs $D_i = \operatorname{div}(t_i)$ de $S_0$, lieux des
+points au-dessus desquels une générisation de $x_i$ reste non lisse, et
+$\operatorname{div}(p) + \sum D_i$ est à croisements normaux ; en particulier
+$U_0 = S_0 - \bigcup D_i$ est le plus grand ouvert au-dessus duquel $\bar X_0$
+est lisse ; (iii) $(\bar X, Y)$ se déduit de $(\bar X_0, Y_0)$ par $f$.\footnote{C'est la déformation \emph{verselle} d'une
 courbe nodale, où chaque point double se lisse selon une équation $xy = t_i$.
 L'exposé VII annoncé n'a pas paru sous cette forme ; l'exposé VI imprimé de SGA 7
 I, de D.\ S.\ Rim, est consacré à la théorie formelle des déformations. Les
-pages 178 et 179 sont lues avec plusieurs incertitudes, et la formule de (i) est
-inachevée sur la page. D'après la révision du 4 décembre 2026 sur le
+pages 178 et 179 sont lues avec plusieurs incertitudes, et la formule de (ii),
+« $\operatorname{div}(p) + \sum D_i +$ », est inachevée sur la page ; une
+première rédaction de (i), où $Y_0$ était un ensemble fini de sections, est
+biffée. D'après la révision du 4 décembre 2026 sur le
 fac-similé, passe machine non contrôlée par un lecteur : la page 178 annonce
 « Nous allons admettre pour l'instant le lemme clef suivant », le verbe étant
 douteux, comme l'ajout « modules formels de » au-dessus de « Schlessinger » ;

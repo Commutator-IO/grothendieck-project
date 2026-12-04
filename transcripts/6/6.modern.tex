@@ -67,6 +67,10 @@
 %   - p. 47: « dim 1 au plus » (the revision of 2026-12-04 reads 1, flagged;
 %     the first pass read 2, which the reading corrected); « hypersingulière » (no
 %     points of order p) equals supersingular only in dimension <= 2;
+%   - p. 48: « every variety isogenous to E x F is isomorphic to a product » is
+%     false (quotient by the graph of E[l] = F[l]); the non-simple locus of N is
+%     a countable union of curves, not a closed set, and the argument is
+%     restated with a point of transcendence degree 2 (automatically simple);
 %   - p. 59 is struck through on the page; its statements are reported as
 %     withdrawn drafts;
 %   - p. 65: the Lemma needs k separably closed (his own ink correction of
@@ -81,7 +85,7 @@
 %
 % Pass: Opus 5.5 (claude-opus-5-5), 2026-10-03 — first pass, unchecked against the pages by a human.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-25 — following the readings corrected in batches 1 and 2 from the IHÉS photocopy of the same sheets (FG_IL_2_TATE66; Montpellier not answering): 1.9 footnote gives « compatible aux puissances p-ièmes » and the ink margin « d'après Mumford elle l'est »; 1.15 notes the ink margin on Cartier; the footnote on the pencil notes of p. 17 and that on the pencil « faux » of 2.6 b) say the copy lacks them; 2.6 c) footnote reads « à vérifier, c'est peut-être faux »; 2.7 footnote reads « même ≤ 0 ! »; 3.1 ends with his « en paraphrasant simplement (2.6) ».
-% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 47–50, 52–56: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 47–50, 52–56: follows the revised transcription (#145); p. 48: the page's « toute variété isogène à E × F est isomorphe à un produit » is false (quotient of E × F by the graph of E[ℓ] ≅ F[ℓ]), the non-simple locus of N restated as a countable union of curves over F̄_p and the argument completed with a point of transcendence degree 2 and a simple point over a finite field (Honda–Tate), error footnoted (find-novelty, #145).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1398,18 +1402,57 @@ page le démontre. D'après Manin, les surfaces abéliennes polarisées de group
 formel $\widehat{\mathbf{G}}_m + G_{1,1}$ forment une sous-famille $N$ de
 dimension 2 de la famille modulaire $M_2$. Parmi elles, celles qui ne sont pas
 simples sont isogènes à un produit $E \times F$, $E$ ordinaire et $F$
-supersingulière ; sur un corps algébriquement clos elles sont même
-isomorphes à de tels produits, et ces produits forment une famille de dimension
-1 au plus, image de l'ouvert ordinaire de la droite modulaire par
-$E \mapsto E \times F$, $F$ parcourant un nombre fini de classes.\footnote{D'après
-la révision du 4 décembre 2026 sur le fac-similé (passe machine non contrôlée
-par un lecteur), la page écrit « de dim 1 au plus », chiffre douteux ; la
-première lecture avait « 2 ». C'est bien 1 qu'il faut, ce que confirme
-l'argument lui-même (une courbe modulaire, un nombre fini de $F$). Elle dit
-aussi, au singulier, « tte courbe isogène à $E\times F$ » (« courbe »,
-douteux) pour « toute variété ». Un passage barré de croix suit, lu en
-fragments.} D'où un ouvert non vide
-$U \subset N$ formé de variétés simples. Or, comme pour les produits, les
+supersingulière, donc quotients d'un tel produit par un sous-groupe fini. Pour
+un ordre $n$ fixé de ce sous-groupe, elles forment une famille de dimension 1
+au plus : $E$ parcourt l'ouvert ordinaire de la droite modulaire, $F$ un nombre
+fini de classes, et le sous-groupe, comme la polarisation, un ensemble fini
+de choix au-dessus de chaque $(E, F)$. Le lieu des variétés non simples de $N$
+est donc une réunion \emph{dénombrable} de fermés de dimension au plus 1, chacun
+défini sur $\overline{\mathbf{F}}_p$ --- et non une réunion finie : son
+complémentaire n'est pas un ouvert.\footnote{La page affirme que toute
+variété isogène à $E\times F$ est, sur un corps algébriquement clos,
+\emph{isomorphe} à un produit $E'\times F'$ : « tte courbe isogène à
+$E\times F$ --- sur un corps alg.\ clos --- est isomorphe à un produit
+$E'\times F'$ », au singulier, « courbe » douteux pour « variété »,
+« isomorphe » écrit au-dessus de « isogène » biffé. Elle en tire que les
+variétés isogènes à un produit forment une sous-famille localement fermée,
+image de l'ouvert ordinaire $M'_1$ de $M_1$ par les $E \mapsto E\times F$,
+« d'où un ouvert non vide $U$ dans $N$ formé de variétés simples ».
+L'affirmation est fausse. Soient $\ell \neq p$ premier et $\psi : E[\ell]
+\simeq F[\ell]$ un isomorphisme de groupes, et $A = (E\times F)/\Gamma_\psi$ le
+quotient par le graphe de $\psi$, d'ordre $\ell^2$ : $A$ est isogène à
+$E\times F$. Comme $E$ et $F$ ne sont pas isogènes, les seules courbes
+elliptiques de $E\times F$ sont $E\times 0$ et $0\times F$ (une courbe
+elliptique se projetant non trivialement sur les deux facteurs rendrait $E$ et
+$F$ isogènes), donc celles de $A$ sont leurs images $E_1 \simeq E$ et $F_1
+\simeq F$. Or $(x, 0)$ et $(0, y)$ ont même image si et seulement si $x \in
+E[\ell]$ et $y = -\psi(x)$ : $E_1 \cap F_1$ est d'ordre $\ell^2$, alors que
+dans un produit $E'\times F'$ les deux facteurs sont des courbes elliptiques
+d'intersection nulle. $A$ n'est donc pas un produit. Le lieu non simple
+contient même, pour chaque $n$ premier à $p$, une famille de surfaces
+principalement polarisées $(E\times F)/\Gamma_\psi$, $\psi : E[n] \simeq F[n]$
+renversant l'accouplement de Weil (le « recollement » de Frey et Kani), et ces
+familles sont deux à deux distinctes ($n$ est le degré de $E_1$ pour la
+polarisation quand $E$ est générique) : il n'est pas une réunion finie de
+courbes, même à degré de polarisation fixé. L'argument de la page n'en a pas
+besoin, comme on le voit ci-dessous. D'après la révision du 4 décembre 2026
+sur le fac-similé (passe machine non contrôlée par un lecteur), la page 47
+écrit « de dim 1 au plus », chiffre douteux ; la première lecture avait
+« 2 ». C'est bien 1 qu'il faut pour chacune des familles (une courbe
+modulaire, un nombre fini de $F$). Un passage barré de croix suit, lu en
+fragments.} Cela suffit : un point de $N$ de degré de transcendance 2 sur
+$\mathbf{F}_p$ n'est sur aucune de ces courbes, et c'est donc une variété
+simple ; et il existe des points simples de degré de transcendance 0.\footnote{La
+page les tire de son ouvert $U$, qui n'existe pas ; ce qui suit est de nous.
+Par la théorie de Honda--Tate, la racine $\pi$ d'un polynôme de Weil
+$T^4 + T^3 + \varepsilon p T^2 + pT + p^2$, $\varepsilon \in \{0, 1\}$ choisi
+pour que $1 + 8p$, resp.\ $1 + 4p$, ne soit pas un carré (pour $p = 5$ :
+$T^4 + T^3 + 5T + 25$), est de degré 4, de pentes $0, \tfrac12, \tfrac12, 1$,
+et définit une surface abélienne simple de $p$-rang 1 sur $\mathbf{F}_p$. Elle
+est absolument simple : une puissance de $\pi$ de degré $< 4$ serait réelle ou
+dans un sous-corps quadratique imaginaire, et ses conjugués, valeurs propres
+du Frobenius sur une extension finie, iraient par paires de même pente.} Or,
+comme pour les produits, les
 variétés isogènes à une variété simple $A$ de ce type forment une famille
 \emph{discrète}, bien qu'infinie : si $A$ est définie sur $k_0$, toute $A'$
 isogène l'est sur une extension finie de $k_0$.\footnote{La page le dit
@@ -1421,9 +1464,10 @@ illisible). Justification, qui n'est pas sur la page : les sous-groupes
 finis de $A[p^\infty] = \widehat{\mathbf{G}}_m \times G_{1,1} \times
 \mathbf{Q}_p/\mathbf{Z}_p$ d'un ordre donné sont en nombre fini, car la partie
 locale-locale $G_{1,1}$ n'a qu'un sous-groupe de chaque ordre, et il n'y a pas
-d'homomorphismes non nuls entre les trois parties.} Deux points de $U$ de degrés
-de transcendance différents sur $\mathbf{F}_p$ (0, 1 ou 2) donnent donc des
-variétés simples \emph{non isogènes} de même groupe formel
+d'homomorphismes non nuls entre les trois parties.} Deux variétés simples de
+$N$ de degrés de transcendance différents sur $\mathbf{F}_p$ (0, 1 ou 2) ---
+par exemple un point de degré 2 et un point simple de degré 0 --- sont donc
+\emph{non isogènes}, et ont même groupe formel
 $\widehat{\mathbf{G}}_m \times G_{1,1}$.
 
 \pagerange{49}{50}

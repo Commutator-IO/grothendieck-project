@@ -78,7 +78,11 @@
 % — p. 62: no longer a departure: the page itself has Ker(Br(K) -> Br(X_eta)),
 %   the hand-drawn eta without bar (revision of 2026-12-04 on the facsimile,
 %   machine, unchecked; the first pass read X_etabar).
+% — p. 61: (8) gives R (x) Z_l = Z/l for l | d'; it is Z/l^v, v = v_l(d').
 % — p. 63: d(X'/S') is the p-part of d (= p^r only when d^t = d).
+% — p. 70: the boxed « R (x) Z_l = Z/l si l | d » and « le noyau contient la
+%   partie de tors Gamma première à p » hold in relative dimension 1 only
+%   (Enriques counterexample in the footnote).
 %
 % What the folder announces and never establishes: §§ 7-8 of the Griffiths
 % typescript beyond what is above (7.2 and 7.3 rest on the unproved typed 7.1;
@@ -98,7 +102,7 @@
 % the folder; no priority asserted. No Lean file, no mathlib. No facsimile
 % check since the first pass.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 9, 73: follows the revised transcription (#145).
-% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 62, 64, 66, 68, 70, 74: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 62, 64, 66, 68, 70, 74: follows the revised transcription (#145); p. 61: d) gives R ⊗ Z_ℓ = Z/ℓ^{v_ℓ(d')}, the typescript's (8) Z/ℓ footnoted; p. 70: the footnote no longer endorses « le noyau contient la partie de tors Γ première à p », true in relative dimension 1, false in relative dimension 2 (Enriques example), nor the boxed N.B. (find-novelty, #145).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1332,12 +1336,17 @@ fonctorielle en $X$,
 \[ (7) \qquad 0 \to H^1(X, \mathbf{Z}_\ell(1)) \xrightarrow{u(\ell)}
 H^1(X_{\bar\eta}, \mathbf{Z}_\ell(1))^I \to R \otimes \mathbf{Z}_\ell \to 0, \]
 avec $R \otimes \mathbf{Z}_\ell = 0$ si $\ell \nmid d'$ --- a fortiori si $\ell
-\nmid d^t$ --- et $\mathbf{Z}/\ell$ si $\ell \mid d'$.
+\nmid d^t$ --- et $R \otimes \mathbf{Z}_\ell \simeq \mathbf{Z}/\ell^{v}$,
+$v = v_\ell(d')$, si $\ell \mid d'$.
 \end{itemize}
 \footnote{Pour $n$ ou $\ell$ divisible par $p$, il s'agit de cohomologie plate.
 « fonctorielle en $X$ » est ajouté au crayon ; une parenthèse sur le passage à la
 limite, sous les conditions de c), est encadrée et barrée au crayon. Le $\ne$ tapé
-de « $\ell \ne d'$ » est surchargé en $\nmid$.}
+de « $\ell \ne d'$ » est surchargé en $\nmid$. La formule (8) du tapuscrit
+(page 61) donne $R \otimes \mathbf{Z}_\ell \simeq \mathbf{Z}/\ell\mathbf{Z}$ si
+$\ell \mid d'$ ; comme $R \simeq \mathbf{Z}/d'$, c'est $\mathbf{Z}/\ell^{v}$,
+$\ell^{v}$ la plus grande puissance de $\ell$ divisant $d'$, ce qui ne coïncide
+avec $\mathbf{Z}/\ell$ que si $\ell^2 \nmid d'$.}
 
 \emph{Corollaire 9.} $u(\ell)$ est injectif, de conoyau fini, nul pour presque
 tout $\ell$ ; de même avec $\mathbf{Z}_\ell$ au lieu de $\mathbf{Z}_\ell(1)$ si
@@ -1512,27 +1521,58 @@ $p$-torsion, $0 \to \operatorname{Pic}(X_\eta) \to P(K) \to \Theta \to 0$ avec
 $\Theta \subset \mathrm{Br}(K)$ de $p$-torsion, donc ${}_n\operatorname{Pic}(X_\eta)
 \simeq {}_nP(K)$ pour $n$ premier à $p$ ; mais $\Gamma$ peut avoir de la torsion,
 et l'on trouve la suite (6) de c), puis à la limite la suite (7) de d), avec $R =
-\operatorname{Ker}(\Gamma \to \mathrm{NS}(X_0))$, et $R \otimes \mathbf{Z}_\ell =
-\mathbf{Z}/\ell$ si $\ell \mid d$, $0$ sinon.\footnote{C'est l'encadré de la
-marge. Il semble supposer $R$ égal au sous-groupe de torsion tout entier ; le
-tapuscrit, plus prudent, écrit $\ell \mid d'$, $d'$ l'ordre de $R$. La page ne
-l'affirme pas pour autant : voir la parenthèse qui suit, où $R$ contient au
-moins la partie de $\operatorname{Tors}\Gamma$ première à $p$, ce qui, pour
-$n$ premier à $p$, suffit à la formule.} On voit ainsi --- « au
+\operatorname{Ker}(\Gamma \to \mathrm{NS}(X_0))$, cyclique d'ordre $d'$ divisant
+$d$, et $R \otimes \mathbf{Z}_\ell \simeq \mathbf{Z}/\ell^{v_\ell(d')}$.\footnote{La
+marge porte, encadré : « N.B. $R \otimes \mathbf{Z}_\ell \simeq
+\mathbf{Z}/\ell\mathbf{Z}$ si $\ell \mid d$, $0$ sinon ». Cela supposerait $R$
+égal au sous-groupe de torsion $\mathbf{Z}/d$ de $\Gamma$ (et $d$ sans facteur
+carré) ; le tapuscrit, plus prudent, écrit $\ell \mid d'$, $d'$ l'ordre de $R$.
+Ce n'est vrai en général qu'en dimension relative 1 : voir la note
+suivante.} On voit ainsi --- « au
 moins modulo résolution des singularités », dit une incise --- que $R$ est de
 torsion, donc un sous-groupe du $\mathbf{Z}/d$ de torsion de $\Gamma$, « avec
 une nette tendance d'être égal à $\mathbf{Z}/d\mathbf{Z}$ tout entier » ; « tout
 au moins le noyau contient-il la partie de tors $\Gamma$ première à $p$ », par
 des arguments de Raynaud utilisant un revêtement étale convenable de
-$S$.\footnote{Parenthèse lue par la révision du 4 décembre 2026 sur le
+$S$. Cette dernière affirmation vaut en dimension relative 1, non en général
+au-delà.\footnote{Parenthèse lue par la révision du 4 décembre 2026 sur le
 fac-similé, passe machine non vérifiée par un lecteur, où elle était
 illisible ; « tout au moins », « cf. », « rev.\ étale » et « convenable » sont
-douteux.} En marge : « demander à Raynaud si Ker est tout
+douteux, mais la proposition « le noyau contient-il la partie de tors $\Gamma$
+première à $p$ » est lue sans réserve. En dimension relative 1, elle est juste :
+$\frac1d X_0$ est de degré nul sur chaque composante, $X_0$ étant principal,
+donc $R = \operatorname{Tors}\Gamma$. En dimension relative 2, elle est
+fausse, et avec elle l'encadré de la marge. Exemple (de nous, non contrôlé par
+une personne) : $V = \mathbf{C}[[\pi]]$, $Z_0$ une surface K3 munie d'une
+involution $\iota$ sans point fixe, $X = (Z_0 \times \operatorname{Spec}
+\mathbf{C}[[t]])/\sigma$, $\sigma(z, t) = (\iota z, -t)$, au-dessus de
+$S = \operatorname{Spec} V$, $\pi = t^2$. L'action étant libre, $X$ est
+régulier, projectif et plat sur $S$, de fibre générique géométriquement
+connexe. Sa fibre spéciale est $X_0 = 2Y$, $Y = Z_0/\iota$ une surface
+d'Enriques ; $\Gamma = \mathbf{Z}/2$, engendré par $Y$, est tout de torsion et
+d'ordre premier à la caractéristique résiduelle. Or $\mathcal{O}_X(Y)$ est le
+faisceau de carré trivial du revêtement étale double $Z_0 \times
+\operatorname{Spec} \mathbf{C}[[t]] \to X$ ($t$ en est une section
+anti-invariante, de diviseur $Y$), et sa restriction à $Y$ est celle du
+revêtement K3, c'est-à-dire $K_Y$, non nul dans $\operatorname{Pic}(Y) =
+\mathrm{NS}(Y)$ ; l'image de $Y$ dans $\mathrm{NS}(X_0)$ n'est donc pas nulle,
+et $R = 0$. La suite (6) du tapuscrit se vérifie sur l'exemple pour $n = 2$
+(${}_2\Gamma = \mathbf{Z}/2 \simeq H^1(X, \mu_2)$, $H^1(X_{\bar\eta}, \mu_2) = 0$,
+$\operatorname{Ker} w_2 = 0$), alors que la formule de la page,
+$\operatorname{Ker}(\Gamma_n \to \mathrm{NS}(X_0)_n) \simeq T_n + \cdots$,
+donnerait $\operatorname{Ker} w_2 \supset T_2 = \mathbf{Z}/2$. Les résultats de
+Raynaud (Publ.\ IHES 38, 1970, 6.1.11, 6.3.5--6.3.6, 6.4.1) placent cette
+torsion dans les classes numériquement triviales, ce que vérifie $K_Y$, non
+dans la composante neutre. L'édition en a fait une piste de l'onglet des
+trouvailles.} En marge : « demander à Raynaud si Ker est tout
 $\mathbf{Z}/d\mathbf{Z}$ ».\footnote{En dimension relative 1, les pages 82 et 83
 du même dossier répondent oui : leur $\Phi = \operatorname{Ker} u \simeq
 \mathbf{Z}/d$ est ce noyau. Le rapprochement est nôtre.} La page esquisse enfin
 la réduction au cas sans torsion par un scindage $\Gamma \simeq \Gamma' \oplus T$,
-$T = \operatorname{Tors}\Gamma$, et s'arrête sur la suite $0 \to \delta' \to
+$T = \operatorname{Tors}\Gamma$, où elle écrit
+$\operatorname{Ker}(\Gamma_n \to \mathrm{NS}(X_0)_n) \simeq T_n +
+\operatorname{Ker}(\Gamma'_n \to \mathrm{NS}(X_0)_n)$ --- ce qui suppose
+$T \subset R$, donc ne vaut sûrement qu'en dimension relative 1 ---, et s'arrête sur la suite $0 \to \delta' \to
 \delta \to \delta'' \to 0$, $\delta'$ désignant la torsion première à $p$ de
 $\mathrm{NS}(X_0)$.
 
