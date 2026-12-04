@@ -2,6 +2,7 @@
 % Pass: Opus 5.5 (claude-opus-5-5), 2026-10-03 — first pass, unchecked against the pages by a human.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — read again on the facsimile (#145, from the drawings pass of #128), not checked by a reader.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-14 — pp. 21–31 read again on the facsimile (pp. 22, 26 blind), not checked by a reader.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — read again on the facsimile, not checked by a reader. Pp. 21, 23–25, 27–31 read a second time (#145); see docs/review/revision-145/136.md.
 % Applied: p. 36, the box reads G, g_1, ..., g_k (note after the mark).
 %
 % Pages 35, 37 and 39 are skipped: two typescript pages (numbered 13.4.10 and
@@ -64,7 +65,7 @@ $N+1 \equiv 0 \ (p)$, qui nous permet d'oublier la première équation pour $\va
 équivaut au système (où $e' = e - 1$, $y'_\varepsilon = y_{\varepsilon+1}$ pour
 $0 \leq \varepsilon \leq e' = e - 1$) :
 \[
-  \text{\struck{$\bar S'$}}
+  \text{\struck{$\bar S' = \bar S'(N', e', (y'_\varepsilon)_\varepsilon)$}}
   \quad
   \begin{cases}
     y'_\varepsilon = 0 \ \text{si}\ c_{N', p^\varepsilon} \not\equiv 0 \ (p) & 0 \leq \varepsilon \leq e' \\
@@ -112,9 +113,9 @@ Alors :
 a) Le foncteur $\omega_N$ de la catégorie des $k$-modules vers celle des $S$-modules
 (gradués) est pleinement fidèle.
 
-b) $\forall M$, \struck{l'application} l'application
+b) \add{$\forall M$,} l'application
 \[
-  M \xrightarrow{\ \varphi\ } \prod_{i \geq N} \omega_N(M)_i = \prod_{i \geq N} M\, T^{(i)}
+  M \xrightarrow{\ \varphi\ } \prod_{i \geq 0} \omega_N(M)_i = \prod_{i \geq N} M\, T^{(i)}
 \]
 donnée par $\varphi(x) = (x\, T^{(i)})_{i \geq N}$ induit une bijection de $M$ avec le
 sous-ens.\ de $\prod_{i \geq N} \omega_N(M)_i$ formé des systèmes $(x_i)_{i \geq N}$
@@ -193,19 +194,20 @@ $S = k\{T\}$-modules gradués [à degrés $\geq 0$ ?]. Soit, $\forall N \geq 0$,
 $\mathrm{Omb}_{N\text{-tr}}(k)$ la sous-catégorie pleine des modules $N$-négligeables,
 i.e.\ tels que $\mathcal{M}_i = 0$ si $i \geq N$.
 \note{le signe entre $i$ et $N$ est surchargé ; la lecture $\geq$ est celle qui s'accorde avec la phrase suivante.}
-C'est une sous-catégorie épaisse \add{la s.-cat.\ pleine de $\mathrm{Omb}$ formée}, la
-catégorie quotient \struck{est} \add{(des « $N$-ombres virtuelles »)} est can.\ équivalente à
-celle des $S$-modules gradués tels que $\mathcal{M}_i = 0$ si $i < N$. Le foncteur quotient
+C'est une sous-catégorie épaisse, la
+catégorie quotient est can.\ équivalente à \struck{celle} \add{la s.-cat.\ pleine de $(\mathrm{Omb})$, formée} des « \add{$N$-}ombres virtuelles »,
+i.e.\ des $S$-modules gradués tels que $\mathcal{M}_i = 0$ si $i < N$. Le foncteur quotient
 s'identifie donc au foncteur « troncature » $\tau_N$. On vérifie que
 \[
   \tau_N(\mathcal{M}) \hookrightarrow \mathcal{M}
 \]
-(inclusion fonctorielle) \add{correspondant au fait que} \struck{le foncteur \ill{}} \uncertain{passage au}
+(inclusion fonctorielle) \add{correspondant au fait que} \struck{le foncteur \ill{}} passage au
 quotient admet un adjoint à droite (cf.\ \uncertain{fid.\ comme de part})
 \[
   \operatorname{Hom}_{\mathrm{Omb}}\bigl(\mathcal{N}, \tau_N(\mathcal{M})\bigr) \simeq
-  \operatorname{Hom}_{N\text{-}\mathrm{Omb}\ \text{ou}\ \mathrm{Omb}}\bigl(\tau_N(\mathcal{N}), \tau_N(\mathcal{M})\bigr) .
+  \operatorname{Hom}_{N\text{-}\mathrm{Omb}\ \text{ou}\ \mathrm{Omb}}\bigl(\tau_N(\mathcal{M}), \tau_N(\mathcal{M})\bigr) .
 \]
+\note{le premier argument du second Hom est écrit $\tau_N(\mathcal{M})$, de la même lettre que le second ; on attendrait $\tau_N(\mathcal{N})$.}
 
 Appelons « négligeables » dans $\mathrm{Omb}$ les ombres $\mathcal{M}$ (qui sont
 $\varinjlim$ \add{filtrantes} d'ombres $N$-négligeables (pour $N$ variable)), i.e.\ telles que
@@ -312,7 +314,7 @@ alors $\xi_k = 0$ $\forall k \geq N$.
 
 \page{29}
 \textbf{Dém.} En deux étapes.
-\textbf{Lemme 1.} \add{Si $k \geq N$ tel que} $\xi_k = 0$ si $c_{i, k-i} \not\equiv 0 \ (p)$.
+\textbf{Lemme 1.} $\xi_k = 0$ si \add{$k \geq N$ tel que} $c_{i, k-i} \not\equiv 0 \ (p)$.
 \note{l'énoncé du lemme 1 est écrit en abrégé entre les lignes ; c'est la conclusion énoncée à la fin de la p.\ 31.}
 
 \textbf{Lemme 1.1.} Soient \struck{$k_1, k$} $k' \geq k \geq N$ tels que, posant $j = k - i$,
@@ -340,10 +342,10 @@ et si les conditions équivalentes (5) sont satisfaites, on a l'équivalence
 Donc les deux quotients (a) et (b) sont égaux, et comme (b) est un quotient de deux unités
 \struck{de $\mathbb{Z}_p$} \add{de $\mathbb{Z}_p$}, on voit que $c_{j'-j, j+i}$ et
 $c_{j'-j, j}$ sont également divisibles, donc l'un est une unité ssi l'autre l'est. Quand il
-en est ainsi, les
+en est ainsi, la
 
 \page{30}
-relations (1) avec $l = k' - k = j' - j$ donnent
+relation (1) avec $l = k' - k = j' - j$ donne
 \[
   c_{j'-j, j+i}\, \xi_k = c_{j'-j, j}\, \xi_{k'} ,
 \]
@@ -392,14 +394,14 @@ donc on trouve que
 \[
   \xi_k = 0 \iff \xi_{p^{r+1} - 1} = 0 .
 \]
-\uncertain{Par} le même \uncertain{raisonnement}, on trouve, si $\tilde k$ satisfait la même
+Pour la même raison, on trouve, si $\tilde k$ \add{$= i + \tilde j$} satisfait la même
 condition que $k$, savoir $c_{i, \tilde k - i} \not\equiv 0$,
 $\xi_{\tilde k} = 0 \iff \xi_{p^{r+1}-1} = 0$, où on choisit $r$ tel que
 $p^{r+1} \geq$ \struck{\ill{}} $j, \tilde j$ ($\geq i$). En comparant, on trouve
 $\xi_k = 0 \iff \xi_{\tilde k} = 0$, i.e.\ si un $\xi_k$ avec $k \geq N$,
 $c_{k, k-i} \not\equiv 0 \ (p)$, est nul, tous le sont, cqfd.
 
-\emph{Fin de la démonstration.} Il \struck{suffit de} faut prouver $\xi_k = 0$
+\emph{Fin de la démonstration.} Il \struck{suffit de} \add{faut} prouver $\xi_k = 0$
 $\forall k \geq N$. On a
 \[
   c_{l,k}\, \xi_k = c_{l, k-i}\, \xi_{k+l} \qquad \forall l \geq 0 ,
