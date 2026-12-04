@@ -19,13 +19,13 @@ const findings = read('../../src/content/findings.ts');
 
 // One record per finding: id, cote, status, Lean scope.
 const rows = new Map();
-const starts = [...findings.matchAll(/\n\s*id: '([^']+)'/g)];
+const starts = [...findings.matchAll(/\n\s*id: ["']([^"']+)["']/g)];
 starts.forEach((m, i) => {
   const block = findings.slice(m.index, starts[i + 1]?.index ?? findings.length);
-  const status = block.match(/\n\s*status: '(\w+)'/)?.[1];
+  const status = block.match(/\n\s*status: ["'](\w+)["']/)?.[1];
   if (!status) return;
   rows.set(m[1], {
-    cote: block.match(/\n\s*cote: '([^']+)'/)?.[1],
+    cote: block.match(/\n\s*cote: ["']([^"']+)["']/)?.[1],
     status,
     scope: block.match(/\n\s*lean:\s*\{\s*scope: '(\w+)'/)?.[1],
   });

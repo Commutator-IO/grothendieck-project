@@ -4,7 +4,8 @@
 //      that batch holds (transcripts/<cote>/batch-NN.fr.tex has \page{page});
 //   2. a statement box whose title gives its pages (« pages 38 à 42 ») and
 //      names a finding (\piste{id}) agrees with that finding's pages field;
-//   3. the \lot that follows a box points inside the pages its title gives.
+//   3. the \lot in the proof or paragraph right after a box points inside the
+//      pages its title gives, or into the pages of a piste the title names.
 // It prints the disagreements; it changes nothing.
 //
 //   node scripts/check-page-refs.mjs
@@ -29,7 +30,7 @@ function batchPages(cote, batch) {
 
 /** « pages 38 à 42 », « page 13 », « pages 3 et 9 », « pages 2, 3 et 20 » → numbers */
 function pagesIn(text) {
-  const m = /\bpages?\s+([\d\s,àet–-]+?)(?=[,;)\]]|\s+[a-zA-Zé$\\]|$)/i.exec(text);
+  const m = /\bpages?\s+(\d[\d\s,àet–-]*?)(?=,(?!\s*\d)|[;)\]]|\s+(?!(?:et|à)\s+\d)[a-zA-Zé$\\]|$)/i.exec(text);
   if (!m) return null;
   const out = [];
   for (const part of m[1].split(/,|\bet\b/)) {
@@ -41,9 +42,9 @@ function pagesIn(text) {
 }
 
 function findingPages(id) {
-  const i = findings.indexOf(`id: '${id}'`);
-  if (i < 0) return null;
-  const m = /pages: '([^']*)'/.exec(findings.slice(i, i + 400));
+  const at = new RegExp(`id: ["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`).exec(findings);
+  if (!at) return null;
+  const m = /pages: ["']([^"']*)["']/.exec(findings.slice(at.index, at.index + 400));
   return m ? pagesIn(`pages ${m[1].replace(/–/g, ' à ')}`) : null;
 }
 
@@ -74,11 +75,15 @@ for (const f of files) {
     }
     // the first \lot after the end of this box
     const end = src.indexOf('\\end{encadre}', m.index);
-    const next = end < 0 ? null : /\\lot\{([^}]+)\}\{(\d+)\}\{(\d+)\}/.exec(src.slice(end, end + 1500));
-    const nextBox = end < 0 ? -1 : src.indexOf('\\begin{encadre}', end);
-    if (next && cote && next[1] === cote && (nextBox < 0 || end + next.index < nextBox)) {
+    // only the box's own proof, or the paragraph right after the box: a later paragraph may be about other pages
+    let after = end < 0 ? '' : src.slice(end + '\\end{encadre}'.length, end + 4000);
+    const proof = /^\s*\\begin\{proof\}/.test(after) ? after.indexOf('\\end{proof}') : -1;
+    after = proof >= 0 ? after.slice(0, proof) : after.replace(/^\s+/, '').split(/\n\s*\n/)[0];
+    const next = end < 0 ? null : /\\lot\{([^}]+)\}\{(\d+)\}\{(\d+)\}/.exec(after);
+    if (next && cote && next[1] === cote && true) {
       const p = Number(next[3]);
-      if (p < pages[0] - 1 || p > pages.at(-1) + 1)
+      const ofPiste = [...title.matchAll(/\\piste(?:resolue)?\{([^}]+)\}/g)].some((x) => findingPages(x[1])?.includes(p));
+      if ((p < pages[0] - 1 || p > pages.at(-1) + 1) && !ofPiste)
         issues.push(`${f}: box « ${title.slice(0, 70)} » gives pages ${pages[0]}–${pages.at(-1)}, its link \\lot{${next[1]}}{${next[2]}}{${p}} points to p. ${p}`);
     }
   }

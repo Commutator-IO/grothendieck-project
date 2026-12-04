@@ -16,6 +16,8 @@
 \titleformat{\part}[display]{\normalfont\bfseries}{\large Partie~\arabic{part}}{0.4em}{\huge}
 \titlespacing*{\part}{0pt}{0pt}{2em}
 \pretocmd{\part}{\clearpage}{}{}
+\let\partorigine\part
+\RenewDocumentCommand{\part}{s o m}{\clearpage\gdef\partiecourante{#3}\IfBooleanTF{#1}{\partorigine*{#3}}{\IfValueTF{#2}{\partorigine[#2]{#3}}{\partorigine{#3}}}}
 % Les résultats principaux de l'annexe sont encadrés.
 \newtcolorbox{encadre}{enhanced, breakable, colback=white, colframe=black!55, boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=2pt, bottom=2pt, before skip=8pt, after skip=8pt, before upper={\addtolength{\marginparsep}{-9.41pt}}}% la marge d'un encadré est décalée : \nonverifie s'aligne ainsi sur celle du texte
 % L’ : la paire de crénage de Charter colle l’apostrophe au L ; on rajoute une fine espace.
@@ -26,7 +28,16 @@
 \XeTeXcharclass`'=\Apostrophe
 \XeTeXcharclass"2019=\Apostrophe
 \XeTeXinterchartoks\LetterL\Apostrophe={\kern0.07em}
-\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[a4paper,margin=27mm,headsep=8mm]{geometry}
+% En-tête : le nom de la partie à gauche, le numéro de page à droite.
+\usepackage{fancyhdr}
+\def\partiecourante{}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\partiecourante}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\thepage}}
+\pagestyle{fancy}
 \usepackage{booktabs,longtable,array}
 \usepackage{pdflscape}% le tableau récapitulatif, en paysage
 \usepackage{setspace}\setstretch{1.1}
@@ -360,6 +371,7 @@ Le losange rouge \textcolor{piste}{\ensuremath{\blacklozenge}} marque les énonc
 \part*{Bilan}
 \input{sections/reste}
 
+\gdef\partiecourante{}
 \input{annexe-nonverifies}
 
 \section*{Déclaration sur l'usage de l'intelligence artificielle}\addcontentsline{toc}{section}{Déclaration sur l'usage de l'intelligence artificielle}

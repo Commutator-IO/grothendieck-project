@@ -46,8 +46,8 @@ function clean(title) {
 const verification = JSON.parse(readFileSync(resolve(here, 'verification.json'), 'utf8'));
 const findings = readFileSync(resolve(here, '../../src/content/findings.ts'), 'utf8');
 function statusOf(id) {
-  const i = findings.indexOf(`id: '${id}'`);
-  return i < 0 ? null : /status: '(\w+)'/.exec(findings.slice(i))?.[1];
+  const m = new RegExp(`id: ["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`).exec(findings);
+  return m ? /status: ["'](\w+)["']/.exec(findings.slice(m.index))?.[1] ?? null : null;
 }
 function checkOf(ids, cote, statement) {
   if (ids.some((id) => verification.problem.includes(id))) return 'problème ouvert';
