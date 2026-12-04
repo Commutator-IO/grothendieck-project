@@ -3,6 +3,7 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-15 — re-read on the 700 dpi tiles; 62 \ill and 72 \uncertain resolved, 102 remain.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-27 — read again on the facsimile, not checked by a reader. Pp. 130, 136, 138 read a second time (#145); see docs/review/revision-145/83.md.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings of the review queue (priority 1) re-read on the facsimile at 400 dpi (1 place); machine pass, not checked by a reader.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — read again on the facsimile, not checked by a reader. Pp. 126, 127, 129, 131, 132, 133, 134, 135, 137, 139, 140 read a second time (#145); see docs/review/revision-145/83.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -119,7 +120,7 @@ On doit avoir
 \page{126}
 \emph{NB} Finalement, on n'a pas eu besoin du \struck{\ill{}} de faire intervenir $\rho$ dans la vérification, c'était une complication inutile.
 
-Je vais reprendre la théorie précédente. Soient $H$, $H'$ deux fibrés vectoriels de rang 2 \struck{sur} $k$, munis d'une \struck{forme q} structure de $k$-algèbre (assoc. commut.) d'où \struck{\uncertain{gén}} $H$ et $H'$ formes \emph{\uncertain{tordues}} et tirons
+Je vais reprendre la théorie précédente. Soient $H$, $H'$ deux fibrés vectoriels de rang 2 \struck{sur} $k$, munis d'une \struck{forme q} structure de $k$-algèbre (assoc. commut.) d'où \struck{\uncertain{gén}} $H$ et $H'$ formes \emph{\uncertain{normes}} et \uncertain{traces}
 \[ \Delta_H : H\to k , \qquad T_H : H\to k , \qquad \varepsilon_H : k\to H \]
 \[ \Delta_{H'} : H'\to k , \qquad T_{H'} : H'\to k , \qquad \varepsilon_{H'} : k\to H' \]
 (\uncertain{Dans} la suite de ce qui \uncertain{va suivre}, on n'aura pas besoin de la structure multiplicative, mais seulement des formes précédentes (\uncertain{voire}, seulement de $T_H$)) La formule
@@ -130,12 +131,14 @@ montre que la forme $\operatorname{Tr}(uv)$ sur $H$ s'exprime par la connaissanc
 i.e.
 \[ \varphi_H(u,v) + \psi_H(u,v) = T_H(u)T_H(v) \]
 \marginal{$\varepsilon_H(\lambda)=\lambda 1_H$, $\varepsilon_{H'}(\lambda) = \rho_0\lambda.1_{H'}$ …{} \emph{NB} La forme $T_H$ se déduit de la donnée de $1_H\in H$ (i.e. $\varepsilon_H$) et de $\Delta_H$, comme $T_H(u)=\varphi_H(u,1)$, du fait que $\Delta_H(1)=1$ (cf. \ill{} $T(1_H)=2$) \uncertain{implique} que \ill{} $\varphi_H(1,u)=\psi_H(1,u)$ $\forall u$}
+\note{« normes » (souligné) : le mot n'a aucune hampe, ce qui exclut la lecture antérieure « tordues » ; « traces » plutôt que « tirons » (lecture antérieure) parce que la phrase annonce les formes norme $\Delta_H$ et trace $T_H$ qui suivent ; le $\Delta_H$ est d'ailleurs écrit sur un $N$. Le tracé ne tranche pas entre les deux mots.}
 \note{la note marginale est écrite en biais. Le passage « Dans la suite … de $T_H$) » est traversé de fins traits obliques, peut-être une rature. La lecture de $\rho_0$ dans la formule pour $\varepsilon_{H'}$ est douteuse.}
 
 \page{127}
+\uncertain{Posons}
 \[ B = H \amalg_k H' = H\oplus H' / k(1_H \ominus 1_{H'}) \]
 \note{après la barre de quotient, une première écriture du sous-module ($k(1_H + 1_{H'})$, semble-t-il) est biffée et récrite au-dessus.}
-ainsi $H$ et $H'$ se réalisent comme sous-fibrés vect. de rg 2 de $B$, et
+ainsi $H$ et $H'$ se réalisent comme sous-fibrés vect. de rg 2 d'un $B$, et
 \[ H\cap H' = k1_B , \qquad H+H' = B \]
 \[ 1_B = 1_H = 1_{H'} \]
 est l'image commune de $1_H$ et $1_{H'}$ dans $B$.
@@ -150,7 +153,7 @@ H \arrow[ur, "i_0"] & & H' \arrow[ul, "j_0"']
 \end{tikzcd}
 
 \[ i(u) = u\otimes 1 , \qquad j(v) = 1\otimes v \]
-On peut alors réaliser $B$ comme un sous-fibré vectoriel de $P$, \struck{\ill{}} [\struck{\uncertain{lequel}} \og coïncident dans $k$\fg{} i.e.
+On peut alors réaliser $B$ comme un sous-fibré vectoriel de $P$, \struck{\ill{}} $i, j$ [\struck{\uncertain{lequel}} \og coïncident dans $k$\fg{} i.e.
 \[ i(\lambda 1_H) = j(\lambda 1_{H'}) = \lambda\, \underbrace{1\otimes 1}_{\overset{\text{déf}}{=}\,1_P} \]
 ] se factorisant de façon unique par $B\to P$
 
@@ -173,7 +176,8 @@ Supposons maintenant que \struck{$H$, $H'$} l'on se donne une alg. Azumaya $A$ e
 H \arrow[ur, "i"] & & H' \arrow[ul, "j"']
 \end{tikzcd}
 
-\marginal{plus génl, $A$ dans une \ill{} \struck{\uncertain{admettant}} fournissant H.C. d'où $\Delta_A$, $\operatorname{Tr}_A$ …}
+\marginal{plus génl, $A$ dans \uncertain{une} \uncertain{admettant formule} H.C. d'où $\Delta_A$, $\operatorname{Tr}_A$ …}
+\note{dans la note marginale, « admettant » n'est pas biffé : le trait qui le traverse est la barre prolongée des t ; le mot suivant a une hampe vers la fin, « formule » plutôt que « fournissant ». La ligne « dans une » n'a que deux mots ; le second, suivi d'un point, est peut-être une abréviation.}
 On peut alors définir hom. de $k$-modules
 \[ P \xrightarrow{\ f\ } A \]
 par la condition
@@ -262,7 +266,7 @@ on définit $\delta$ par
 \[ \delta(\Delta_P) = \{ u \longmapsto \varphi_{\Delta_P}(u,1_P) \} \]
 Ceci dit, les quatre applications $\alpha$, $\beta$, $\gamma$, $\delta$ sont \emph{bijectives}.
 
-\emph{Remarques} 1) Pour définir les cinq ensembles $\underline{Q}_P$, $\underline{L}_P$, $\underline{Q}_B$, $\underline{\Psi}_B$, $\underline{\Phi}_B$, et les applications $\alpha$, $\beta$, $\gamma$, $\delta$, on n'a utilisé sur $H$, $H'$ que la donnée de $\Delta_H$, $\Delta_{H'}$ et $1_H$, $1_{H'}$ ($\to T_H$, $T_{H'}$, cf. \ill{}) satisfaisant
+\emph{Remarques} 1) Pour définir les cinq ensembles $\underline{Q}_P$, $\underline{L}_P$, $\underline{Q}_B$, $\underline{\Psi}_B$, $\underline{\Phi}_B$, et les applications $\alpha$, $\beta$, $\gamma$, $\delta$, on n'a utilisé sur $H$, $H'$ que la donnée de $\Delta_H$, $\Delta_{H'}$ et $1_H$, $1_{H'}$ ($\to T_H$, $T_{H'}$, \uncertain{etc.}) satisfaisant
 \[ \Delta_H(1_H) = \Delta_{H'}(1_{H'}) = 1 . \]
 \marginal{On définit $\zeta : \underline{\Phi}_B\to\underline{L}_P$ ainsi : $\underline{L}_P$ s'identifie \struck{aux} à l'ens. des formes \emph{bilin.} sur $H\times H'$ telles que leurs restrictions à $1\times H'$ et à $H\times1$ soient données par $T_{H'}$ et $T_H$. À $\varphi_B$ on associe $\zeta(\varphi_B) : (u,v)\mapsto\varphi_B(u,v)$. C'est encore un \uncertain{hom.} de torseurs sous $(L\otimes L')^{\vee}$, donc iso.}
 
@@ -293,7 +297,7 @@ est compatible avec les opérations de $(L\otimes L')^{\vee}$. Donc $\zeta$ est 
 \marginal{i.e. les formes bil. $H\times H'\to k$ telles que $f(u,1)=T_H(u)$, $f(1,v)=T_{H'}(v)$}
 
 Notons le \emph{Lemme} Soient $H$, $H'$ deux modules vectoriels de rang 2 sur $k$, $P\simeq H\otimes H'$. On définit une fonction quadratique canonique
-\[ P \xrightarrow{\ \Delta_{H,H'}\ } \det H \otimes \det H' \]
+\[ P \xrightarrow{\ \Delta_{H,H'}\ } \underbrace{\det H}_{L} \otimes \underbrace{\det H'}_{L'} \]
 en interprétant
 \[ P \simeq \underline{\mathrm{Hom}}(\check{H},H') \to \underline{\mathrm{Hom}}(\det\check{H},\det H') \]
 
@@ -311,7 +315,7 @@ La commutativité du triangle total est immédiate, ainsi que celle du triangle 
 
 \struck{L'on} On aurait pu aussi introduire $\underline{\Psi}_P$ et $\underline{\Phi}_P$ (on les définirait comme \uncertain{ici}) mais passons ! Parmi les 6 \struck{\ill{}} ens., celui qui est de description alg. la plus simple est
 \[ \underline{L}_P \subset \mathrm{Bil}(H,H';k) . \]
-On \uncertain{va} \uncertain{dire} $T_P\in\underline{L}_P$ un twist \struck{\ill{}} des algèbres \struck{\ill{}} quadratiques $H$, $H'$. L'objet le plus \emph{fondamental} qui en résulte, est la structure d'alg. de H.C. sur $P = H\otimes H'$,
+On \uncertain{appelle} un $T_P\in\underline{L}_P$ un twist \struck{\ill{}} des algèbres \struck{\ill{}} quadratiques $H$, $H'$. L'objet le plus \emph{fondamental} qui en résulte, est la structure d'alg. de H.C. sur $P = H\otimes H'$,
 \marginal{C'est défini en termes de $H$, $H'$ munis seulement de $T_H$, $T_{H'}$ et de $1_H$, $1_{H'}$, (à l'exclusion de la donnée de $\Delta_H$, $\Delta_{H'}$)}
 
 \page{136}
@@ -338,7 +342,7 @@ dont la forme quadratique associée
 \note{au-dessus de la flèche, un « $\delta_{P,B}$ » est raturé.}
 est l'élévation au carré (donc $\delta_{P,B}$ est \struck{après passage à} un morphisme fini surjectif de degré 2).
 
-Prenons l'image inverse de la section nulle, c'est un schéma quadratique \struck{fini} sur $S=\operatorname{Spec} k$ (\uncertain{celui} défini par \add{qui est défini par une alg. \ill{} quadratique} $k'$), cela dit, on a un morphisme canonique
+Prenons l'image inverse de la section nulle, c'est un schéma quadratique \struck{fini} sur $S=\operatorname{Spec} k$ (celui défini par \add{qui est défini par une alg. \ill{} quadratique} $k'$), cela dit, on a un morphisme canonique
 \[ \boxed{\, X\times_S X' \xrightarrow{\ \alpha\ } \tilde{S} \,} \]
 \struck{tel que} tel que
 \[ \alpha(\bar{x},x') = \alpha(x,\bar{x}') = \overline{\alpha(x,x')} \]
@@ -384,7 +388,7 @@ l'autre racine \add{sera}
 \page{139}
 Il suffit de vérifier que l'on a bien
 \[ tt' = b^2c' + b'^2c - 4cc' \]
-(on a déjà $t+t'=bb'$). \struck{Vérification} \uncertain{immédiate} (il n'est pas besoin de la \uncertain{faire}).
+(on a déjà $t+t'=bb'$). Vérification immédiate (il n'est pas besoin de la \uncertain{faire}).\note{l'initiale de « Vérification » est récrite sur un premier tracé ; le mot lui-même n'est pas barré.}
 
 On peut l'écrire
 \[ \boxed{\, t_{\varphi,\varphi'}(u,v) = \operatorname{Tr}(v)\varphi(u) + \operatorname{Tr}(u)\varphi'(v) - 2\varphi(u)\varphi'(v) \,} \]
@@ -415,7 +419,7 @@ où
 \[ T'(u,v) = T(u',v) = T(u,v') \]
 (Il faut prouver que l'on a bien
 \[ \boxed{\, T(u',v) = T(u,v') \,} \overset{\text{déf}}{=} T'(u,v) \]
-pour \uncertain{toute} forme $T\in\underline{L}_P$, \struck{alors en} \uncertain{en termes} des plongements $H,H'\subset A_T$, cela signifie simplement
+pour \uncertain{toute} forme $T\in\underline{L}_P$, \struck{alors} en termes des plongements $H,H'\subset A_T$, cela signifie simplement
 \[ \operatorname{Tr}_{A_T}(u'v) = \operatorname{Tr}_{A_T}(uv') \]
 or le premier membre, compte tenu que $\operatorname{Tr}_{A_T}$ est invariant sous $'$, est aussi $\operatorname{Tr}_{A_T}((u'v)'=v'u)$ et $\operatorname{Tr} v'u = \operatorname{Tr} uv'$ OK.
 
