@@ -3381,6 +3381,32 @@ export const FINDINGS: Finding[] = [
     onPage: 'partial',
   },
   {
+    id: '34-lci-vanishing-cycles-degree-range',
+    cote: '34',
+    pages: '149–153',
+    kind: 'mathematical',
+    claim:
+      'If f : X → S is flat over a strictly local trait, its closed fibre X₀ a local complete intersection of pure dimension n whose non-smooth locus has dimension d, then the vanishing cycles R^qΦ(Z/ℓ^ν), ℓ ≠ p, vanish for q outside [n − d, n] (the page’s Φ^i_ν = 0 for i ∉ [n − d + 1, n + 1]), with no restriction on the characteristic stated; for d = 0 they sit in degree n alone.',
+    basis:
+      'Chapter « IV », Corollaire 5.4 (p. 153, his V.26), introduced as « un corollaire du cas II » of 5.3 (pp. 149–152): with « X plat sur S » added above the line and X₀ « loc. intersection complète et purement de dimension n », the page writes « Φ^i_ν = 0 pour i ∉ [n−d+1, n+1] » and, after « et », « Φ^i_ν = 0 si i ∉ [n−d+1, n+d+1] », d the dimension of the set Z of points of X₀ where f is non-smooth; for d = 0, Φ^i_ν = 0 for i ≠ n+1, hence H^i(X₀, Λ_ν) → H^i(X_η̄, Λ_ν) bijective for i ≠ n, n+1, injective for i = n, surjective for i = n+1, and « L’action du \\uncertain{gr.} d’inertie I sur H^i(X_η̄, Λ_ν), ou sur H^i(X_η̄, ℤ_ℓ) est triviale si i ≠ n ». The page’s Φ^i at a point is the reduced cohomology of the Milnor fibre in degree i − 1 (34.modern.tex, 4.2: (Φ^i_ν)_x̄ ≃ H^{i−1}(V_η̄, Λ_ν) for i ≥ 2, after a marginal note), hence the shift by one against SGA 7 XIII. The source page was read in a machine revision of 2026-12-04 (docs/review/revision-145/34.md), not checked by a reader; that pass found the two intervals interchanged in the first reading, which had no display with the bound n + 1 for d > 0.',
+    ours:
+      'The bound n + 1 for d > 0 rests on the reading of 2026-12-04 alone: it is the pale rewriting above a struck line, and it belongs to the Φ underlined twice, while [n−d+1, n+d+1] belongs to a Φ that seems underlined once; which two objects the two underlinings denote is not settled (question 5 of the revision record), and the transcription does not distinguish them. The reading (34.modern.tex, Corollaire 5.4) keeps only the weaker interval and footnotes the case d = 0 as the known concentration in middle degree; this row takes the sharper display, which is this pass’s choice between the two, as is the translation q = i − 1. On the page the statement is conditional: Cas II of 5.3 uses Lemme 5.3.3, left unproved (« Donner démonstration ! », p. 152), and the inequality prof ét ≥ prof géom of the local depth theorem (« SGA 1 XIV 5.6 », sic for SGA 2). This pass ran on Opus 5.5, the model that made the reading.',
+    literature: [
+      'L. Illusie, « Around the Thom–Sebastiani theorem », with an appendix by W. Zheng, arXiv:1604.07004, 4.6, read 2026-12-04 via pdftotext: for f flat, locally of complete intersection of relative dimension n at x and smooth along the closed fibre outside x (base the henselised affine line over a field), RΦ(Λ) is concentrated at x and R^qΦ(Λ)_x = 0 for q ≠ n, recalled from Illusie, « Perversité et variation », 2.10. The case d = 0, in equal characteristic as written there.',
+      'F. Orgogozo, « Conjecture de Bloch et nombres de Milnor », Ann. Inst. Fourier 53 (2003), arXiv:math/0210046, 0.1 and 0.3, read 2026-12-04 via pdftotext: over a henselian trait with algebraically closed residue field, X regular, flat, of pure relative dimension n, smooth outside one closed point of X_s, Φ(F_ℓ) is concentrated in degree n « d’après [Illusie, Perversité et variation] ». The case d = 0 with X regular, in any characteristic.',
+      'SGA 7 I, Exposé I (P. Deligne), 4.4, 4.5 and Variante 4.8, as recorded for row 34-lci-local-1-asphericity (read 2026-11-23, not reopened here): over a trait of characteristic 0, Φ^i_x = 0 for i < n − dim Z_s, n the relative geometric depth, the lower bound of this claim in characteristic 0; 4.4 restricts the method to characteristic 0 or to cases where resolution is available.',
+      'L. Illusie, « Perversité et variation », Manuscripta Math. 112 (2003), 271–295, doi:10.1007/s00229-003-0407-z: located, not read (no open copy found on 2026-12-04); cited by the two papers above for the case d = 0.',
+      'L. Illusie, « Grothendieck and vanishing cycles », Ann. Fac. Sci. Toulouse Math. (6) 30 (2021), §§1–2 read 2026-12-04 via pdftotext: RΦ is supported on the non-smooth locus (1.2.1); nothing on a degree range for d > 0.',
+      'Web searches 2026-12-04 (vanishing cycles of an isolated complete-intersection singularity concentrated in degree n in any characteristic; Illusie, « Perversité et variation »): nothing beyond the items above.',
+    ],
+    status: 'candidate',
+    settle:
+      'The case d = 0 is matched (Illusie 2003, 2.10, as cited in Illusie, arXiv:1604.07004, 4.6, and Orgogozo 2003, 0.3), and so are its consequences for specialisation and inertia, by the long exact sequence of nearby and vanishing cycles. Open here: the range [n − d, n] for d > 0 outside characteristic 0. It would follow from known perversity results (Gabber’s t-exactness of RΨ[−1], and the perversity of the shifted constant sheaf on a local complete intersection, the latter not checked here): read Illusie 2003, § 2, which would very likely make the row matched. A reader must first settle on the facsimile of p. 153 which of the two displays, and which Φ, carries the bound n + 1.',
+    reach: 'beyond',
+    theory: "étale or ℓ-adic cohomology",
+    onPage: 'partial',
+  },
+  {
     id: '36-h1-invariant-cycle-defect',
     cote: '36',
     pages: '60–70',
