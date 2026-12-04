@@ -9637,7 +9637,7 @@ export const FINDINGS: Finding[] = [
   {
     id: '93-integral-schwarzian-level-p2',
     cote: '93',
-    pages: '71–73, 120–123',
+    pages: '71–73, 115–123',
     kind: 'mathematical',
     claim:
       'The Schwarzian difference written with divided derivatives, G₀(t,s) = −D⁽³⁾s/D⁽¹⁾s + (D⁽²⁾s/D⁽¹⁾s)² = G/12, is an ω^{⊗2}-valued cocycle defined over any base, characteristics 2 and 3 included, and its vanishing forces a homography at Frobenius level p for p > 3 but only at level p² for p = 2, 3: over A with Pic(A) = 0, an s ∈ A[T]/(T^{p^N} − α) with D⁽¹⁾s a unit and G₀(t,s) = 0 is (at + b)/(ct + d) with a, b, c, d ∈ A, for N = 1 when p > 3 and N = 2 when p = 2, 3.',
@@ -9848,7 +9848,7 @@ export const FINDINGS: Finding[] = [
   {
     id: '83-twist-line-degenerate-locus-is-product',
     cote: '83',
-    pages: '126–143',
+    pages: '97–98, 126–143',
     kind: 'mathematical',
     claim:
       'For two quadratic algebras H, H′ over any base, take the Hamilton–Cayley algebra structures on P = H ⊗ H′ that restrict to the given ones on H ⊗ 1 and 1 ⊗ H′. They form a torsor under (L ⊗ L′)^∨, with L = H/k and L′ = H′/k, identified with the « twists » T : H × H′ → k with T(u, 1) = Tr u and T(1, v) = Tr v. The non-Azumaya locus δ_{P,B} = 0 of this affine line is a quadratic cover X ∧ X′. The cover receives a canonical map from X ×_S X′, (φ, φ′) ↦ t_{φ,φ′} = Tr(v)φ(u) + Tr(u)φ′(v) − 2φ(u)φ′(v), and its algebra is the product of quadratic algebras with generator u * v.',
