@@ -54,6 +54,8 @@ for (const cote of existsSync(DIR) ? readdirSync(DIR).sort((a, b) => a.localeCom
         return { kind: q.kind, label: q.label, href: q.href, x, y, w, h };
       })
       .filter(Boolean);
+    // A page segmented only for context (no alignment, no review box, no pointer) is left out, except in 161-1, the test folder.
+    if (cote !== '161-1' && !align && !frames.length && !seg.lines.some((l) => refsOf(cote, seg.pdfPage, l.n).length)) continue;
     pages.push({
       id,
       cote,
