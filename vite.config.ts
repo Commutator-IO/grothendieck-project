@@ -181,6 +181,7 @@ export default defineConfig(({ mode }) => ({
         findings: resolve(import.meta.dirname, 'findings/index.html'),
         maps: resolve(import.meta.dirname, 'maps/index.html'),
         hand: resolve(import.meta.dirname, 'hand/index.html'),
+        pageXml: resolve(import.meta.dirname, 'page-xml/index.html'),
         fondsIndex: resolve(import.meta.dirname, 'index/index.html'),
         letters: resolve(import.meta.dirname, 'letters/index.html'),
         timeline: resolve(import.meta.dirname, 'timeline/index.html'),

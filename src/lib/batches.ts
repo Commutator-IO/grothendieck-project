@@ -85,6 +85,12 @@ const RELAY = (import.meta.env.VITE_RELAY ?? '').replace(/\/$/, '');
  * `VITE_USE_RELAY=true` to send the facsimile through it again, should the server change.
  */
 const USE_RELAY = import.meta.env.VITE_USE_RELAY === 'true';
+
+/**
+ * The folder's PDF through the relay, always: for a page that reads the file's bytes (pdf.js) rather
+ * than framing it, since Montpellier sends no CORS header. In development the Vite middleware answers.
+ */
+export const relaySourceUrl = (cote: string) => `${RELAY}/source/${cote}.pdf`;
 const MONTPELLIER = 'https://grothendieck.umontpellier.fr';
 
 /**

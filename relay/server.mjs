@@ -208,6 +208,9 @@ const server = createServer((req, res) => {
       const origin = req.headers.origin;
       if (origin && ALLOWED_ORIGINS.includes(origin)) {
         headers['Access-Control-Allow-Origin'] = origin;
+        // pdf.js on /page-xml/ reads the file by ranges, and needs to see these to do so.
+        headers['Access-Control-Expose-Headers'] = 'Accept-Ranges, Content-Range, Content-Length';
+        headers.Vary = 'Origin';
       }
 
       res.writeHead(up.statusCode ?? 502, headers);

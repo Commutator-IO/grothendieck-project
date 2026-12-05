@@ -143,7 +143,11 @@ def segment(png):
         lines.append({'x': X + x0, 'y': Y + a, 'w': x1 - x0, 'h': b - a, 'baseline': Y + base})
     for n, l in enumerate(lines, 1):
         l['n'] = n
-    return {'image': Path(png).name, 'scan': dict(zip('xywh', box)), 'lines': lines}
+    W, H = size(png)
+    # The image is a page of Montpellier's PDF, named p-<PDF page>.png by pdftoppm.
+    pdf_page = int(Path(png).stem.split('-')[-1])
+    return {'image': Path(png).name, 'pdfPage': pdf_page, 'imageWidth': W, 'imageHeight': H,
+            'scan': dict(zip('xywh', box)), 'lines': lines}
 
 
 def out(cote, sub):

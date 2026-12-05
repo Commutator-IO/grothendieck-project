@@ -101,3 +101,12 @@ python3 ../../../scripts/page-xml.py overlay 161-1 img/p-0*.png
 python3 ../../../scripts/page-xml.py crops 161-1 img/p-04.png
 python3 ../../../scripts/page-xml.py xml 161-1 img/p-04.png   # needs align/p-04.json
 ```
+
+## Viewer
+
+`/page-xml/` (« Line boxes », under More) draws the boxes and baselines over the page. Each box is
+coloured by how it fared in the alignment, and hovering links a box to its row in the list. The
+page is not an image of ours: pdf.js renders it from Montpellier's PDF, fetched by ranges through
+the relay. The relay now exposes `Content-Range` and `Accept-Ranges` to the site's origin for
+this, and needs a redeploy. The data comes from `npm run page-xml-site`. The aligned text is a
+separate chunk, loaded only when the transcriptions are switched on (#31).
