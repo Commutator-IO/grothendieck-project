@@ -121,5 +121,5 @@ wanted (question 2); neither is needed by the current pipeline.
 
 ## Proposed next steps
 
-1. Close the ALTO/PAGE and catalogue questions as "not now", to reopen after
-   #31.
+1. ALTO/PAGE: a local test on one folder, in #260.
+2. The HTR-United catalogue: after #31.
