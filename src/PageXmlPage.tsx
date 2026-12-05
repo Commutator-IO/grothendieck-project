@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Footer, Header } from './components/Frame.tsx';
-import { COLOUR, LINE_DATA as DATA, LinePage, colourOf, type Box } from './components/LinePage.tsx';
+import { COLOUR, LINE_DATA as DATA, LinePage, POINTER_COLOUR, REVIEW_COLOUR, colourOf, type Box } from './components/LinePage.tsx';
 
 /**
  * The line boxes of the PAGE XML test (#260), drawn over Montpellier's page (see LinePage).
@@ -44,6 +44,7 @@ export function PageXmlPage() {
     return c;
   }, [page]);
   const text = texts?.[page.id];
+  const reviewed = page.lines.filter((l) => l.review).length;
 
   return (
     <>
@@ -57,7 +58,8 @@ export function PageXmlPage() {
             <a className="underline" href="https://github.com/Commutator-IO/grothendieck-project/issues/260">#260</a>): the lines found
             by projection profiles, with ImageMagick only, drawn over Montpellier&rsquo;s page. Each box is coloured by
             how it fared once the transcription was aligned to it. The page itself is drawn live from Montpellier&rsquo;s PDF.
-            Machine work, checked by no reader; the report is in{' '}
+            Boxes framed in violet hold one of the open P0 or P1 questions of the reading review (docs/review), placed by
+            eye on the page; dashed frames point to a Lean statement (green) or to the literature (brown). Machine work, checked by no reader; the report is in{' '}
             <a className="underline" href="https://github.com/Commutator-IO/grothendieck-project/blob/main/docs/review/page-xml-test-2026-12-05.md">
               docs/review
             </a>
@@ -74,6 +76,8 @@ export function PageXmlPage() {
             >
               {p.cote}, p. {p.page}
               {p.aligned ? '' : ' · boxes only'}
+              {p.lines.some((l) => l.review) ? ' · to review' : ''}
+              {p.pointers ? ' · pointers' : ''}
             </a>
           ))}
         </nav>
@@ -85,6 +89,12 @@ export function PageXmlPage() {
               {label} ({counts[k]})
             </li>
           ))}
+          {reviewed > 0 && (
+            <li className="flex items-center gap-1.5">
+              <span className="inline-block h-3 w-3 rounded-sm border-2" style={{ borderColor: REVIEW_COLOUR }} />
+              open review question ({reviewed})
+            </li>
+          )}
         </ul>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[720px_1fr]">
@@ -92,6 +102,22 @@ export function PageXmlPage() {
             <LinePage page={page} width={720} hover={hover} onHover={setHover} />
           </div>
 
+          <div>
+          {page.pointers && (
+            <ul className="mb-4 space-y-1 text-[13px]">
+              {page.pointers.map((q, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span
+                    className="mt-1 inline-block h-3 w-3 shrink-0 rounded-sm border-2 border-dashed"
+                    style={{ borderColor: POINTER_COLOUR[q.kind] }}
+                  />
+                  <a className="underline" href={q.href} target="_blank" rel="noreferrer">
+                    {q.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <ol className="space-y-1 text-[13px]">
             {page.lines.map((l) => (
               <li
@@ -109,11 +135,17 @@ export function PageXmlPage() {
                     {l.merge ? ' · joined to the line above' : ''}
                     {l.partial ? ' · struck words left out' : ''}
                   </span>
+                  {l.review && (
+                    <span className="block font-medium" style={{ color: REVIEW_COLOUR }}>
+                      To review: {l.review.join('; ')}
+                    </span>
+                  )}
                   {text?.[l.n] && <span className="block text-ink-800">{text[l.n]}</span>}
                 </span>
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </main>
       <Footer />

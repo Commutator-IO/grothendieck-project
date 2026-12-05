@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import { Footer, Header } from './components/Frame.tsx';
 import { BourbakiReview } from './components/BourbakiReview.tsx';
 import { FacsimilePane, type OpenBatch } from './components/FacsimilePane.tsx';
+import { LinePage, REVIEW_COLOUR, reviewPageOf } from './components/LinePage.tsx';
 import { BY_ID } from './content/catalogue.ts';
 import QUEUE from './content/review-queue.json';
 import { batchRange, pdfIndexOf, sourceUrl, useFacsimileProxy } from './lib/batches.ts';
@@ -432,6 +433,7 @@ export function ReviewPage() {
                     ]}
                   />
                 )}
+                <WhereOnPage id={item.id} />
                 {!SHOW_READINGS && ['ill', 'uncertain', 'add', 'supplied', 'drawing'].includes(item.kind) && (
                   <p className="mt-3 rounded-md bg-ink-50 px-3 py-2 text-[13px] text-ink-600">
                     {item.drawing
@@ -790,6 +792,32 @@ function Answering({
             Clear
           </button>
         </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Where the question sits on Montpellier's page: the line boxes of #260 with the box or boxes
+ * that hold it framed in violet, placed by eye (exports/page-xml/review.json). The page is drawn
+ * live from Montpellier's PDF; nothing of the transcription is shown.
+ */
+function WhereOnPage({ id }: { id: string }) {
+  const page = reviewPageOf(id);
+  const [open, setOpen] = useState(true);
+  if (!page) return null;
+  return (
+    <div className="mt-3 rounded-md border border-ink-200 px-3 py-2">
+      <button type="button" className="flex w-full items-center gap-2 text-left text-[13px] text-ink-700" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span className="inline-block h-3 w-3 rounded-sm border-2" style={{ borderColor: REVIEW_COLOUR }} />
+        Where on the page (p. {page.page}, the framed line{page.lines.filter((l) => l.review?.includes(id)).length > 1 ? 's' : ''}, placed by
+        eye, unchecked)
+        <span className="ml-auto text-ink-400">{open ? '−' : '+'}</span>
+      </button>
+      {open && (
+        <div className="mt-2">
+          <LinePage page={page} width={640} focus={id} />
+        </div>
       )}
     </div>
   );

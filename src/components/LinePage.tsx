@@ -26,6 +26,8 @@ export interface Line {
   box?: Box;
   merge?: boolean;
   partial?: boolean;
+  /** The open review questions (P0 and P1 checks of docs/review) this box holds, by item id. */
+  review?: string[];
 }
 export interface LinePageData {
   id: string;
@@ -36,8 +38,23 @@ export interface LinePageData {
   height: number;
   aligned: boolean;
   lines: Line[];
+  /** Frames around groups of boxes, pointing elsewhere (a Lean statement, the literature). */
+  pointers?: Pointer[];
 }
+export interface Pointer {
+  kind: 'lean' | 'literature';
+  label: string;
+  href: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+export const POINTER_COLOUR: Record<Pointer['kind'], string> = { lean: '#0b7a75', literature: '#a8551b' };
 export const LINE_DATA = dataRaw as unknown as { built: string; pages: LinePageData[] };
+
+/** The page and boxes where a review question sits, if it has been placed. */
+export const reviewPageOf = (id: string) => LINE_DATA.pages.find((p) => p.lines.some((l) => l.review?.includes(id)));
 
 /** The pages of a folder that have line boxes, by archive page. */
 export const linePagesOf = (cote: string) => LINE_DATA.pages.filter((p) => p.cote === cote);
@@ -50,6 +67,8 @@ export const COLOUR: Record<Box | 'none', string> = {
   none: '#b8322a',
 };
 export const colourOf = (l: Line) => COLOUR[l.box ?? 'none'];
+/** The frame drawn around a box that holds an open review question. */
+export const REVIEW_COLOUR = '#8a2be2';
 
 // One document per folder, shared by every page drawn from it.
 const docs = new Map<string, ReturnType<typeof pdfjs.getDocument>>();
@@ -67,12 +86,15 @@ export function LinePage({
   width,
   hover,
   onHover,
+  focus,
 }: {
   page: LinePageData;
   /** CSS pixels the page is drawn at. */
   width: number;
   hover?: number | null;
   onHover?: (n: number | null) => void;
+  /** A review question: only its boxes are framed in violet, the others are dimmed. */
+  focus?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -118,15 +140,39 @@ export function LinePage({
             key={l.n}
             onMouseEnter={() => onHover?.(l.n)}
             onMouseLeave={() => onHover?.(null)}
-            opacity={hover == null || hover === l.n ? 1 : 0.35}
+            opacity={focus ? (l.review?.includes(focus) ? 1 : 0.25) : hover == null || hover === l.n ? 1 : 0.35}
           >
             <rect x={l.x} y={l.y} width={l.w} height={l.h} fill={hover === l.n ? `${colourOf(l)}22` : 'transparent'} stroke={colourOf(l)} strokeWidth={3} />
+            {(focus ? l.review?.includes(focus) : l.review) && (
+              <rect x={l.x - 10} y={l.y - 10} width={l.w + 20} height={l.h + 20} rx={8} fill="none" stroke={REVIEW_COLOUR} strokeWidth={7}>
+                <title>{`To review: ${l.review?.join('; ')}`}</title>
+              </rect>
+            )}
             <line x1={l.x} x2={l.x + l.w} y1={l.baseline} y2={l.baseline} stroke={colourOf(l)} strokeWidth={1.5} strokeDasharray="8 6" />
             <text x={l.x - 8} y={l.y + l.h - 4} textAnchor="end" fontSize={22} fill={colourOf(l)}>
               {l.n}
             </text>
           </g>
         ))}
+        {!focus &&
+          page.pointers?.map((q, i) => (
+            <a key={i} href={q.href} target="_blank" rel="noreferrer">
+              <rect
+                x={q.x - 22 - 6 * i}
+                y={q.y - 16}
+                width={q.w + 44 + 12 * i}
+                height={q.h + 32}
+                rx={12}
+                fill="none"
+                pointerEvents="stroke"
+                stroke={POINTER_COLOUR[q.kind]}
+                strokeWidth={5}
+                strokeDasharray={q.kind === 'lean' ? '22 10' : '6 8'}
+              >
+                <title>{q.label}</title>
+              </rect>
+            </a>
+          ))}
       </svg>
     </div>
   );
