@@ -4,7 +4,7 @@ import 'katex/dist/katex.min.css';
 import { Footer, Header } from './components/Frame.tsx';
 import { BourbakiReview } from './components/BourbakiReview.tsx';
 import { FacsimilePane, type OpenBatch } from './components/FacsimilePane.tsx';
-import { REVIEW_COLOUR, reviewPageOf } from './components/LinePage.tsx';
+import { REVIEW_COLOUR, reviewPageOf, useLineData } from './components/LinePage.tsx';
 import { BY_ID } from './content/catalogue.ts';
 import QUEUE from './content/review-queue.json';
 import { batchRange, pdfIndexOf, sourceUrl, useFacsimileProxy } from './lib/batches.ts';
@@ -111,6 +111,7 @@ const idFromHash = () => {
 };
 
 export function ReviewPage() {
+  const lineData = useLineData();
   const snippets = useHeld<Record<string, Snippet>>(loadSnippets);
   const drawingClaims = useHeld<Record<string, string>>(loadDrawingClaims);
   const readingClaims = useHeld<Record<string, { where: string; ours: string; alternative: string }>>(loadReadingClaims);
@@ -434,7 +435,7 @@ export function ReviewPage() {
                     ]}
                   />
                 )}
-                {reviewPageOf(item.id) && (
+                {reviewPageOf(lineData, item.id) && (
                   <p className="mt-3 flex items-center gap-2 text-[13px] text-ink-600">
                     <span className="inline-block h-3 w-3 shrink-0 rounded-sm border-2" style={{ borderColor: REVIEW_COLOUR }} />
                     The place is framed in violet on the facsimile (placed by eye, unchecked).

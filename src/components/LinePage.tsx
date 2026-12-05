@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import * as pdfjs from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { relaySourceUrl } from '../lib/batches.ts';
-import dataRaw from '../content/page-xml.json';
 
 /**
  * One page of Montpellier's PDF with the line boxes of the PAGE XML test (#260) over it.
@@ -51,13 +50,35 @@ export interface Pointer {
   h: number;
 }
 export const POINTER_COLOUR: Record<Pointer['kind'], string> = { lean: '#0b7a75', literature: '#a8551b' };
-export const LINE_DATA = dataRaw as unknown as { built: string; pages: LinePageData[] };
+export interface LineData {
+  built: string;
+  pages: LinePageData[];
+}
+
+/**
+ * The boxes of every page, about 800 kB: a chunk of its own, fetched the first time a view
+ * needs it (the facsimile pane, the review card, /page-xml/), never with the site's entry.
+ */
+let loaded: LineData | null = null;
+let loading: Promise<LineData> | null = null;
+export const loadLineData = () =>
+  (loading ??= import('../content/page-xml.json').then((m) => (loaded = m.default as unknown as LineData)));
+
+/** The boxes, or null while their chunk is on its way. */
+export function useLineData(): LineData | null {
+  const [data, setData] = useState(loaded);
+  useEffect(() => {
+    if (!data) void loadLineData().then(setData);
+  }, [data]);
+  return data;
+}
 
 /** The page and boxes where a review question sits, if it has been placed. */
-export const reviewPageOf = (id: string) => LINE_DATA.pages.find((p) => p.lines.some((l) => l.review?.includes(id)));
+export const reviewPageOf = (data: LineData | null, id: string) =>
+  data?.pages.find((p) => p.lines.some((l) => l.review?.includes(id)));
 
 /** The pages of a folder that have line boxes, by archive page. */
-export const linePagesOf = (cote: string) => LINE_DATA.pages.filter((p) => p.cote === cote);
+export const linePagesOf = (data: LineData | null, cote: string) => (data ? data.pages.filter((p) => p.cote === cote) : []);
 
 export const COLOUR: Record<Box | 'none', string> = {
   ok: '#128557',

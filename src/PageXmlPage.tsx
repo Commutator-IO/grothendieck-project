@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Footer, Header } from './components/Frame.tsx';
-import { COLOUR, LINE_DATA as DATA, LinePage, POINTER_COLOUR, REVIEW_COLOUR, colourOf, type Box } from './components/LinePage.tsx';
+import { COLOUR, LinePage, useLineData, POINTER_COLOUR, REVIEW_COLOUR, colourOf, type Box } from './components/LinePage.tsx';
 
 /**
  * The line boxes of the PAGE XML test (#260), drawn over Montpellier's page (see LinePage).
@@ -18,16 +18,13 @@ const LEGEND: [Box | 'none', string][] = [
   ['none', 'not aligned yet'],
 ];
 
-function fromHash(): string {
-  const h = decodeURIComponent(location.hash.slice(1));
-  return DATA.pages.some((p) => p.id === h) ? h : (DATA.pages[0]?.id ?? '');
-}
+const fromHash = () => decodeURIComponent(location.hash.slice(1));
 
 export function PageXmlPage() {
   const [id, setId] = useState(fromHash);
   const [hover, setHover] = useState<number | null>(null);
   const [texts, setTexts] = useState<Record<string, Record<string, string>> | null>(null);
-  const page = DATA.pages.find((p) => p.id === id) ?? DATA.pages[0];
+  const data = useLineData();
 
   useEffect(() => {
     const on = () => setId(fromHash());
@@ -38,11 +35,20 @@ export function PageXmlPage() {
     if (SHOW_TEXT) void import('./content/page-xml-text.json').then((m) => setTexts(m.default as Record<string, Record<string, string>>));
   }, []);
 
+  const page = data?.pages.find((p) => p.id === id) ?? data?.pages[0];
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const l of page.lines) c[l.box ?? 'none'] = (c[l.box ?? 'none'] ?? 0) + 1;
+    for (const l of page?.lines ?? []) c[l.box ?? 'none'] = (c[l.box ?? 'none'] ?? 0) + 1;
     return c;
   }, [page]);
+  if (!data || !page)
+    return (
+      <>
+        <Header path="/page-xml/" />
+        <main className="mx-auto max-w-6xl px-5 py-12 text-[14px] text-ink-500">Loading the line boxes…</main>
+        <Footer />
+      </>
+    );
   const text = texts?.[page.id];
   const reviewed = page.lines.filter((l) => l.review).length;
 
@@ -68,7 +74,7 @@ export function PageXmlPage() {
         </header>
 
         <nav className="mt-8 flex flex-wrap gap-2" aria-label="Pages">
-          {DATA.pages.map((p) => (
+          {data.pages.map((p) => (
             <a
               key={p.id}
               href={`#${p.id}`}

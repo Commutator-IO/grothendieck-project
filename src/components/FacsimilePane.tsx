@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LinePage, linePagesOf } from './LinePage.tsx';
+import { LinePage, linePagesOf, useLineData } from './LinePage.tsx';
 import {
   batchCount,
   batchRange,
@@ -224,7 +224,8 @@ export function FacsimilePane({
   const { first, last } = batchRange(open.batch, Math.max(open.pages, 1));
 
   // The line boxes of #260, for the pages of this batch that have them: a view in place of the frame.
-  const linePages = open.source ? [] : linePagesOf(open.cote).filter((p) => p.page >= first && p.page <= last);
+  const lineData = useLineData();
+  const linePages = open.source ? [] : linePagesOf(lineData, open.cote).filter((p) => p.page >= first && p.page <= last);
   const [lines, setLines] = useState(() => {
     try {
       return localStorage.getItem(LINES_KEY) === '1';
