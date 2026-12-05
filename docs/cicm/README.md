@@ -11,14 +11,17 @@ of the statements in Lean (`lean/`), with the appendix
   `splncs04.bst` from CTAN; nothing is vendored); `references.bib` its
   bibliography, every entry checked on 21 October 2026 and those added since
   on 25 October (DOIs on Crossref, arXiv identifiers on the arXiv API, two
-  items on zbMATH Open, URLs by request).
+  items on zbMATH Open, URLs by request); AxiomMath/Weil and version 3 of the
+  appendix on Hexagon were added and checked on 5 December 2026.
 - `fig-pipeline.tex` — the pipeline from page to theorem, drawn by hand,
   because it states decisions and not data.
-- `figures.mjs` — reads the repository **at one commit** (`SNAPSHOT`, now
-  81dcfaf; never the working tree) and writes `fig-themes.tex`, the theorems
+- `figures.mjs` — reads this repository **at one commit** (`SNAPSHOT`, now
+  c6590c3) and the proofs repository GrothendieckArchivesProofs at another
+  (`PROOFS_SNAPSHOT`, now 25fa38f; a clone beside this one, or `PROOFS_REPO`),
+  never a working tree, and writes `fig-themes.tex`, the theorems
   per part of the Lean appendix, and `fig-counts.tex`, every count the text
-  cites as a `\cnt…` macro: Lean files, lines and declarations, proof cards
-  and verdicts, the appendix's labels and pages, commits, findings,
+  cites as a `\cnt…` macro: Lean files, lines and declarations, the pins of
+  the proofs repository and its comparator pairs, proof cards and verdicts, the appendix's labels and pages, commits, findings,
   transcription totals, review answers. Moving `SNAPSHOT` is deliberate:
   rerun, then reread the prose around the numbers (the errors on the page,
   folder 146).
@@ -36,7 +39,7 @@ CICM 2027 is announced for 19–23 July 2027 in Erlangen; its call for papers
 was not yet online on 21 October 2026 (the 2027 page still showed the 2026
 call). The 2026 call allowed regular papers and project and survey papers of
 **up to 15 pages plus bibliography** in LNCS style, submitted on EasyChair;
-the 2026 deadlines were in April. This draft is 17 pages, the body ending on
+the 2026 deadlines were in April. This draft is 18 pages, the body ending on
 page 15 and the references after it, so it is at the limit.
 It fits the « project and survey » category best. Springer compiles with
 pdfLaTeX; the site copy is built with XeTeX (tectonic), and the pdfLaTeX
@@ -46,7 +49,8 @@ review is double-blind: if it is, an anonymous version is needed).
 
 ## What remains to check
 
-- The counts are frozen at 81dcfaf (24 October 2026). Before submission,
+- The counts are frozen at c6590c3 and at 25fa38f of the proofs repository
+  (5 December 2026). Before submission,
   move `SNAPSHOT`, rerun `figures.mjs` and reread the paragraphs that comment
   on the numbers.
 - The section on the Mathlib pull requests was removed on 29 October 2026;

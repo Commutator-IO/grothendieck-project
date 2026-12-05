@@ -102,7 +102,7 @@ ${rows.map((r) => r.join(' ')).join('\n')}
 };
 \\end{axis}
 \\end{tikzpicture}
-\\caption{The share of words the first pass could not read, folder by folder, against the middle of the inventory's dating; ${undated.length} undated folders stand in the column at the right. A larger dot, more pages transcribed. ${hand.folders.length} folders, ${tot.words.toLocaleString('en-GB')} words read and ${tot.ill.toLocaleString('en-GB')} left illegible (${((100 * tot.ill) / (tot.words + tot.ill)).toFixed(1)} per cent). No trend is drawn: the datings are ranges, often decades wide. The count is of the apparatus, not of the ink. From \\texttt{src/content/hand.json} (${hand.built}), after the site's page \\emph{The hand}.}\\label{fig:hand}
+\\caption{The share of words the passes left illegible, folder by folder, against the middle of the inventory's dating; ${undated.length} undated folders stand in the column at the right. A larger dot, more pages transcribed. ${hand.folders.length} folders, ${tot.words.toLocaleString('en-GB')} words read and ${tot.ill.toLocaleString('en-GB')} left illegible (${((100 * tot.ill) / (tot.words + tot.ill)).toFixed(1)} per cent). No trend is drawn: the datings are ranges, often decades wide. The count is of the apparatus, not of the ink. From \\texttt{src/content/hand.json} (${hand.built}), after the site's page \\emph{The hand}.}\\label{fig:hand}
 \\end{figure}
 `,
   );
