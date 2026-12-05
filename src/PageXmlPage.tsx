@@ -64,8 +64,9 @@ export function PageXmlPage() {
             <a className="underline" href="https://github.com/Commutator-IO/grothendieck-project/issues/260">#260</a>): the lines found
             by projection profiles, with ImageMagick only, drawn over Montpellier&rsquo;s page. Each box is coloured by
             how it fared once the transcription was aligned to it. The page itself is drawn live from Montpellier&rsquo;s PDF.
-            Boxes framed in violet hold one of the open P0 or P1 questions of the reading review (docs/review), placed by
-            eye on the page; dashed frames point to a Lean statement (green) or to the literature (brown). Machine work, checked by no reader; the report is in{' '}
+            Boxes framed in violet hold an open question of the reading review (docs/review); dashed frames point to
+            a Lean statement of GrothendieckArchivesProofs (green) or to the literature (brown). Both are placed by eye
+            on the page by a model (#264). Machine work, checked by no reader; the report is in{' '}
             <a className="underline" href="https://github.com/Commutator-IO/grothendieck-project/blob/main/docs/review/page-xml-test-2026-12-05.md">
               docs/review
             </a>
