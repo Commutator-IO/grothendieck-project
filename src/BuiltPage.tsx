@@ -173,6 +173,14 @@ const DRAFTS: ArticleItem[] = [
     more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-qcoh-descent-note-fr.pdf' }],
   },
   {
+    id: 'article-mclarty',
+    title: 'Five historical questions of Colin McLarty and the documents of the Grothendieck fonds',
+    lang: 'English',
+    what: "Thirteen questions from McLarty's writings on Grothendieck, set beside the fonds, the Bourbaki notices and the Buffalo tapes. English course notes in folder 161-3 write « topoi »; a typescript on universes under his name dates from 1958, as Krömer showed, and a letter with Samuel on galaxies from 1965; a written list of reasons for the notion of topos; the 1973 lecture comparing his topoi with Lawvere and Tierney's; and his spoken estimate of how far up the power sets one goes, which McLarty's talk and slides do not quote. Each section says what is firm and what to check.",
+    pdf: '/article/grothendieck-mclarty.pdf',
+    src: 'docs/mclarty/article.tex',
+  },
+  {
     id: 'article-problem-three',
     title: "Grothendieck's « problem three »: generation under limits and algebraic theories relative to a class of limits",
     lang: 'English',

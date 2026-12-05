@@ -32,6 +32,7 @@ export const STARS: Record<string, 1 | 2 | 3> = {
   'article-rhm': 2,
   'article-carbon': 1,
   'article-bigon': 2,
+  'article-mclarty': 2,
 };
 
 export function Articles({ id = 'articles', title = 'The articles', items, titlesOnly = false }: { id?: string; title?: string; items: ArticleItem[]; titlesOnly?: boolean }) {
