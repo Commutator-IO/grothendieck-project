@@ -44,8 +44,8 @@ for the fonds, its tabs and then the pages about the project.
 | [`/timeline/`](https://grothendieck.commutator.io/timeline/) | When the folders were written, and how anyone knows: the inventory's datings as ranges, deduced or read, and the dates written on the leaves |
 | [`/letters/`](https://grothendieck.commutator.io/letters/) | A register of the letters found in the transcribed folders: when, with whom, where, and how the site gives them |
 | [`/hand/`](https://grothendieck.commutator.io/hand/) | The hand, measured from the transcriptions: words unread and doubtful, strike-outs, margins, diagrams and languages, folder by folder |
-| [`/diagrams/`](https://grothendieck.commutator.io/diagrams/) | The 2,000 commutative diagrams, the richest first, each linked to its transcription and to the facsimile page |
-| [`/formulas/`](https://grothendieck.commutator.io/formulas/) | The 25,946 displayed formulas, the same way |
+| [`/diagrams/`](https://grothendieck.commutator.io/diagrams/) | The 2,020 commutative diagrams, the richest first, each linked to its transcription and to the facsimile page |
+| [`/formulas/`](https://grothendieck.commutator.io/formulas/) | The 25,975 displayed formulas, the same way |
 | [`/maps/`](https://grothendieck.commutator.io/maps/) | Five maps: folders and what is in print, the mathematical lineage, who is named together, the mathematics by subject, what the folders cite |
 | [`/findings/`](https://grothendieck.commutator.io/findings/) | Leaves bound backwards, manuscripts interleaved, results that may not stand in the literature — each with what would settle it — and the statements proved in Lean |
 | [`/method/`](https://grothendieck.commutator.io/method/) | How he took notes, how transcription proceeds, what it costs, and what this site does not claim |
