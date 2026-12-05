@@ -30,12 +30,12 @@ import { resolve } from 'node:path';
 const here = import.meta.dirname;
 const root = resolve(here, '../..');
 const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
-const SNAPSHOT = '017e99bb7f3afb7fe4840c72fcc2914d92af50ab';
+const SNAPSHOT = 'c6590c3c1aeef65c3a4a11609091480a37e5ab6e';
 // The Lean proofs of the fonds live in GrothendieckArchivesProofs since 22 November 2026 (#17);
 // PROOFS is a clone of it (set PROOFS_REPO), read at PROOFS_SNAPSHOT. The history of `lean/` in
 // this repository up to LEAN_LAST (the commit before the move) is counted with it.
 const PROOFS_REPO = process.env.PROOFS_REPO ?? resolve(root, '../GrothendieckArchivesProofs');
-const PROOFS_SNAPSHOT = '2500b677a0b6bafc24d131faf4aa032919acfa06';
+const PROOFS_SNAPSHOT = '25fa38fdaa176d1f012ca73daf7b5e03e199a030';
 const LEAN_LAST = '03e68ee4^';
 const pgit = (...a) => execFileSync('git', ['-C', PROOFS_REPO, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const pat = (path) => pgit('show', `${PROOFS_SNAPSHOT}:${path}`);
@@ -55,17 +55,29 @@ const count = {};
 let lines = 0;
 let lemmas = 0;
 let privates = 0;
+// Files that import the Stacks formalisation (StacksCore, StacksFrontier) or Lean Pool.
+const imports = (text, lib) => new RegExp(`^(public |meta )*import ${lib}`, 'm').test(text);
+let stacksFiles = 0;
+let poolFiles = 0;
 for (const f of files) {
   const text = pat(f);
-  count[f.replace(/^.*\//, '').replace(/\.lean$/, '')] = startsWith(text, 'theorem ');
+  if (imports(text, 'Stacks')) stacksFiles++;
+  if (imports(text, 'LeanPool')) poolFiles++;
+  count[f] = startsWith(text, 'theorem '); // by path: two directories may hold a file of the same name
   lines += text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
   lemmas += startsWith(text, 'lemma ');
   privates += startsWith(text, 'private theorem ');
 }
 const total = sum(Object.values(count));
+const base = (f) => f.replace(/^.*\//, '').replace(/\.lean$/, '');
 
 // Section name in the appendix -> Lean file stem.
-const stem = (s) => (s.startsWith('bourbaki-') ? 'Bourbaki' + s.slice(9) : 'Folder' + s.replace(/-/g, '_'));
+// (ihes-sga6-2-3 -> IhesSGA6_2_3, effective-venken -> EffectiveVenken)
+const stem = (s) =>
+  s.startsWith('bourbaki-') ? 'Bourbaki' + s.slice(9)
+  : s.startsWith('ihes-') ? 'Ihes' + s.slice(5).toUpperCase().replace(/-/g, '_')
+  : s === 'effective-venken' ? 'EffectiveVenken'
+  : 'Folder' + s.replace(/-/g, '_');
 
 // The appendix's parts, in its order, with English names.
 const english = {
@@ -111,11 +123,27 @@ for (const line of tex.split('\n')) {
     continue;
   }
   if (line.startsWith('\\part*')) break; // the closing « Bilan »
+  // A part's closing « autres » section writes up, without a section of their own, the proofs of
+  // folders that have none: its theorems are those of the Lean files it cites, if no section took them.
+  m = line.match(/^\\input\{sections\/(autres\/[^}]+)\}/);
+  if (m && parts.length) {
+    for (const [, g] of at(`docs/lean/sections/${m[1]}.tex`).matchAll(/\/(\w+\/\w+)\.lean\}/g)) {
+      const f = `Grothendieck/${g}.lean`;
+      if (f in count && !seen.has(f)) {
+        parts.at(-1).n += count[f];
+        seen.add(f);
+      }
+    }
+    continue;
+  }
   m = line.match(/^\\input\{sections\/([^/}]+)\}/);
   if (m && parts.length) {
     const s = stem(m[1]);
     // the folder's own file and its sub-files (Folder101 -> Folder101Ext, not Folder1012)
-    const mine = Object.keys(count).filter((k) => k === s || (k.startsWith(s) && /[A-Z]/.test(k[s.length])));
+    const mine = Object.keys(count).filter((k) => {
+      const b = base(k);
+      return b === s || (b.startsWith(s) && /[A-Z]/.test(b[s.length]));
+    });
     if (!mine.length) continue; // a section whose proof is not yet committed
     parts.at(-1).folders.push(m[1]);
     for (const k of mine) {
@@ -125,8 +153,8 @@ for (const line of tex.split('\n')) {
   }
 }
 const sections = parts.flatMap((p) => p.folders);
-const missing = Object.keys(count).filter((s) => !seen.has(s));
-if (missing.length) process.stderr.write(`figures: not in any part: ${missing.join(', ')}\n`);
+const missing = Object.keys(count).filter((f) => !seen.has(f));
+if (missing.length) process.stderr.write(`figures: not in any part: ${missing.map(base).join(', ')}\n`);
 const inParts = parts.reduce((a, p) => a + p.n, 0);
 
 // Horizontal bars, in the appendix's order (top to bottom).
@@ -147,7 +175,7 @@ const out = `% Drawn by docs/cicm/figures.mjs from Grothendieck/ of Grothendieck
 \\addplot[fill=black!35, draw=black!60] coordinates {${coords}};
 \\end{axis}
 \\end{tikzpicture}
-\\caption{Lean theorems per theme, the themes being the ${parts.length} parts of the written-out appendix in their order (${inParts.toLocaleString('en-US')} of the ${total.toLocaleString('en-US')} theorems; ${missing.length ? `${missing.length} files with ${(total - inParts).toLocaleString('en-US')} theorems, mostly sub-files of folders the appendix has not yet written up, belong to no part` : 'every file belongs to a part'}). The ${empty} parts at zero hold only statements left unproved.}\\label{fig:themes}
+\\caption{Lean theorems per theme, the themes being the ${parts.length} parts of the written-out appendix in their order (${inParts.toLocaleString('en-US')} of the ${total.toLocaleString('en-US')} theorems; ${missing.length ? `${missing.length} files with ${(total - inParts).toLocaleString('en-US')} theorems, mostly recent proofs that the appendix does not yet write up, belong to no part` : 'every file belongs to a part'}). The ${empty} parts at zero hold only statements left unproved.}\\label{fig:themes}
 \\end{figure}
 `;
 writeFileSync(resolve(here, 'fig-themes.tex'), out);
@@ -155,8 +183,8 @@ writeFileSync(resolve(here, 'fig-themes.tex'), out);
 // Proof cards and their verdicts (src/content/proofs.ts).
 const proofs = at('src/content/proofs.ts');
 // A card carries one verdict, or several when its statements differ; a card
-// counts once under each verdict it carries.
-const verdicts = [...proofs.matchAll(/^    verdict: (.*),$/gm)].map((m) => [...m[1].matchAll(/'([^']*)'/g)].map((v) => v[1]));
+// counts once under each verdict it carries. Verdicts are quoted either way.
+const verdicts = [...proofs.matchAll(/^    verdict: (.*),$/gm)].map((m) => [...m[1].matchAll(/'([^']*)'|"([^"]*)"/g)].map((v) => v[1] ?? v[2]));
 const verdict = (v) => verdicts.filter((vs) => vs.includes(v)).length;
 
 // Boxed statements of the appendix, in the sections of its parts, by label.
@@ -186,6 +214,12 @@ const answered = Object.entries(JSON.parse(at('src/content/review-answered.json'
 const settled = (v) => ['applied', 'confirmed', 'corrected'].includes(v.result);
 const kind = (k) => answered.filter(([id]) => id.split('-')[0] === k);
 
+// The pins of the proofs repository: toolchain, and the revisions of its direct dependencies.
+const toolchain = pat('lean-toolchain').trim().replace(/^.*:/, '');
+const manifest = JSON.parse(pat('lake-manifest.json')).packages;
+const rev = (name) => manifest.find((p) => p.name.replace(/[«»]/g, '') === name).rev; // lake writes «lean-pool»
+const comparator = JSON.parse(pat('comparator.json')).theorem_names;
+
 const n = (x) => x.toLocaleString('en-US');
 const macros = {
   Snapshot: `\\texttt{${short}}`,
@@ -193,7 +227,7 @@ const macros = {
   Files: n(files.length),
   FolderFiles: n(files.filter((f) => /\/Folder/.test(f)).length),
   OtherFiles: n(files.filter((f) => !/\/Folder/.test(f)).length),
-  FoldersProved: n(sections.length),
+  FoldersProved: n(sections.filter((x) => !/^(ihes-|effective-)/.test(x)).length), // the folders, not the IHÉS pieces or the effectivity section
   Lines: n(lines),
   Theorems: n(total),
   Lemmas: n(lemmas),
@@ -201,6 +235,15 @@ const macros = {
   Commits: n(Number(git('rev-list', '--count', LEAN_LAST, '--', 'lean').trim()) + Number(pgit('rev-list', '--count', PROOFS_SNAPSHOT).trim())),
   FirstCommit: longDate(git('log', '--reverse', '--format=%cs', LEAN_LAST, '--', 'lean/Grothendieck').split('\n')[0]),
   ProofsSnapshot: `\\texttt{${PROOFS_SNAPSHOT.slice(0, 7)}}`,
+  ProofsSnapshotDate: longDate(pgit('log', '-1', '--format=%cs', PROOFS_SNAPSHOT).trim()),
+  Toolchain: toolchain,
+  MathlibRev: rev('mathlib').slice(0, 7),
+  StacksRev: rev('Stacks').slice(0, 7),
+  PoolRev: rev('lean-pool').slice(0, 7),
+  StacksFiles: n(stacksFiles),
+  PoolFiles: n(poolFiles),
+  ComparatorPairs: n(comparator.length),
+  ComparatorFolders: n(new Set(comparator.filter((t) => t.startsWith('Challenge.Folder')).map((t) => t.split('.')[1])).size),
   Cards: n(verdicts.length),
   Holds: n(verdict('holds')),
   MoreGenerally: n(verdict('holds, more generally')),

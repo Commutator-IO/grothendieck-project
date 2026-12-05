@@ -1,0 +1,216 @@
+\chapter{Les boîtes de lignes}\label{ch:lignes}
+
+Une transcription par lots dit sur quelle page se trouve un mot douteux, pas à quel endroit
+de la page. La personne qui relit doit le chercher sur le fac-similé, au milieu d'une page
+de brouillon, avec pour seul repère les mots qui l'entourent. Il en va de même pour tout ce
+que l'édition rattache à une page : un énoncé démontré en Lean, un renvoi à la
+littérature, un dessin. Ce chapitre décrit une façon de rattacher ces éléments à leur
+ligne. On calcule, pour chaque page, un rectangle autour de chaque ligne écrite, une
+\emph{boîte englobante}, avec sa ligne de base. On place ensuite chaque question sur la
+boîte qui la porte. Le calcul n'utilise aucun modèle, et l'image de la page n'est pas
+conservée.
+
+La technique a été essayée le 5 décembre 2026 sur le dossier 161-1 de Montpellier
+(« Catégories : notes manuscrites »), et proposée le même jour dans une demande de fusion
+qui n'était pas encore intégrée au site quand ce livre a été mis à jour. Les chiffres
+qui suivent viennent du rapport de l'essai (\fichier{docs/review/page-xml-test-2026-12-05.md})
+et des deux issues qui en ont chiffré la suite.
+
+\section{Le calcul, avec ImageMagick seul}
+
+Le script \fichier{scripts/page-xml.py} n'utilise que la bibliothèque standard de Python et
+ImageMagick : ni moteur de reconnaissance d'écriture, ni carte graphique, ni jeton. Il
+traite une page en moins d'une seconde, en quatre temps.
+\begin{enumerate}
+  \item La page est rendue en niveaux de gris à 200~dpi, depuis la copie de travail ou
+        depuis le PDF du détenteur, lu une fois puis effacé. Le script retrouve la
+        numérisation à l'intérieur du cadre noir que Montpellier met autour de chaque page.
+  \item L'encre est séparée du papier par un seuil local, calculé sur des fenêtres de
+        30~pixels, puis débarrassée des points isolés.
+  \item Le \emph{profil de projection horizontal}, c'est-à-dire la quantité d'encre de
+        chaque rangée de pixels, est coupé en lignes dans ses creux. Une bande plus haute
+        que 1,8 fois la hauteur médiane est recoupée à son point le plus creux.
+  \item Chaque ligne est rognée à gauche et à droite par son profil vertical. Sa ligne de
+        base est la dernière rangée où l'encre dépasse le tiers de son maximum.
+\end{enumerate}
+
+Le résultat est un petit fichier JSON par page, d'environ 4~Ko, qu'on peut versionner :
+il ne contient que des coordonnées. Le même script en tire un fichier PAGE~XML (schéma
+de 2019), le format qu'attendent les outils de reconnaissance d'écriture et ceux du
+catalogue HTR-United : une région par bloc (titre, paragraphe, marge), une ligne par boîte,
+avec ses coordonnées, sa ligne de base et, si on l'a, son texte. Le fichier de la page 3
+de 161-1 est valide pour ce schéma (vérifié avec \cmd{xmllint}).
+
+\begin{terminal}
+# boîtes de la page : seg/p-04.json
+python3 scripts/page-xml.py segment 161-1 img/p-04.png
+# les boîtes dessinées sur la page, à regarder
+python3 scripts/page-xml.py overlay 161-1 img/p-04.png
+# le PAGE XML, une fois le texte aligné (align/p-04.json)
+python3 scripts/page-xml.py xml 161-1 img/p-04.png
+\end{terminal}
+
+\section{Les résultats des profils}
+
+Sur la page 3 de 161-1, le script trouve 38 boîtes. Vingt-trois sont justes telles
+quelles ; sept réunissent deux lignes, et quatre lignes sont coupées en deux boîtes. La
+page 4, où un diagramme de flèches recouvre le texte au-dessus d'un bloc barré, n'a
+qu'une douzaine de boîtes justes sur 28 ; la page 5, une vingtaine sur 33. Les échecs ont
+trois causes, et elles reviennent d'une page à l'autre :
+\begin{description}
+  \item[Les ajouts entre les lignes.] Un mot ajouté dans l'interligne remplit le creux du
+        profil, et les deux lignes qu'il sépare n'en font plus qu'une.
+  \item[La pente.] Une ligne qui monte de un ou deux degrés vers la droite chevauche sa
+        voisine dans le profil, et se retrouve coupée en deux dans le sens de la longueur.
+  \item[L'écriture dense ou reprise.] Une liste corrigée, une condition ajoutée dans la
+        marge, un passage biffé : le profil n'a plus de creux.
+\end{description}
+Les profils suffisent pour une page de prose propre, et échouent sur les pages qui
+comptent le plus dans un brouillon mathématique : formules, ajouts, ratures.
+
+\section{Afficher les boîtes sans copier la page}
+
+Les boîtes n'ont d'intérêt que dessinées sur la page. Le visualiseur du site
+(\fichier{/page-xml/}) ne montre pourtant aucune image du projet : la bibliothèque pdf.js
+dessine la page dans le navigateur, depuis le PDF de Montpellier, lu par requêtes
+partielles, et le site trace les boîtes par-dessus. Le volet du fac-similé gagne un bouton
+qui fait la même chose sur les dossiers qui ont des boîtes (161-1 et 161-4 à la date de
+l'essai). Le texte de chaque ligne n'apparaît que si l'interrupteur des
+transcriptions est ouvert.
+
+Il a fallu pour cela reprendre le relais du chapitre~\ref{ch:montpellier}. Un cadre suffit
+pour \emph{montrer} un PDF ; pour dessiner par-dessus, la page doit \emph{lire} le fichier,
+et le navigateur ne le permet que si le serveur l'autorise par un en-tête CORS, que
+Montpellier n'envoie pas. Le relais transmet donc le PDF, par morceaux, à la seule origine
+du site, et laisse voir à pdf.js les en-têtes des requêtes partielles
+(\texttt{Accept-Ranges}, \texttt{Content-Range}). Ouvrir une page ne déplace que les
+morceaux dont elle a besoin, et rien n'est gardé en route.
+
+\section{Placer une question sur sa ligne}
+
+La file de relecture (chapitre~\ref{ch:montpellier}) pose à une personne des questions de
+la forme : « laquelle des deux lectures la page porte-t-elle à cet endroit ? ». Pour en
+placer une sur la page, on donne à un modèle qui lit les images la page avec ses boîtes
+numérotées et la question, avec les mots qui l'entourent ; il répond par le numéro de la
+boîte, ou des boîtes, et par sa confiance. Avec des sous-agents Sonnet, un modèle moins
+coûteux que celui qui transcrit, une question a coûté 12\,000 à 13\,000 jetons (environ
+100\,000 pour huit questions).
+
+Les 69 questions de premier rang encore ouvertes le 5 décembre 2026 ont été placées
+ainsi : 27 avec une confiance haute, 38 moyenne et 4 basse. Les questions déjà répondues
+ont été laissées de côté. Sur la page de relecture, chacune montre le fac-similé avec un
+seul cadre violet à l'endroit à regarder, et la mention « placé à l'œil, non vérifié ».
+Aucun lecteur n'a encore contrôlé ces placements.
+
+Le même geste vaut pour tout ce que l'édition attache déjà à une page. Sur la page 5 de
+161-1, un exemple témoin entoure de cadres en pointillés les groupes de boîtes que
+couvrent sept énoncés démontrés en Lean (en vert), le passage que la littérature
+traite déjà, renvoyé au \emph{Handbook} de Borceux (en brun), et une question de relecture
+(en violet). Chaque cadre est la réunion de ses boîtes et mène à sa preuve ou à sa
+référence. Compté le 5 décembre 2026, ce travail concernerait 1\,908 pages dans
+159 dossiers : 499 pages portent un énoncé Lean, 587 un renvoi à la littérature, 87 un
+renvoi à un texte imprimé de Grothendieck, 890 un dessin.
+
+\section{Le coût}
+
+Il faut séparer deux travaux de coût très différent : les boîtes, qui ne demandent qu'un
+processeur, et tout ce qui demande de regarder la page, c'est-à-dire un modèle.
+
+\begin{center}
+\small\sffamily
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{4.7cm}p{1.5cm}p{4.6cm}@{}}
+\textbf{Travail} & \textbf{Pages} & \textbf{Coût estimé} \\ \hline
+boîtes, tout le fonds & 9\,414 & aucun jeton, 3~h de calcul \\
+placer une question & --- & 12\,000 à 13\,000 jetons \\
+placer les énoncés Lean & 499 & environ 7,5~M de jetons \\
+Lean, littérature, imprimés & 1\,050 & environ 16~M de jetons \\
+tous les renvois & 1\,908 & environ 29~M de jetons \\
+aligner le texte, échantillon & 30 & environ 0,6~M de jetons \\
+aligner le texte, tout le fonds & 7\,000 & 110 à 140~M de jetons \\
+\end{tabular}
+\end{center}
+
+Les nombres ronds de pages sont des ordres de grandeur, et « tous les renvois » comprend
+les dessins. Pour les boîtes, il faut compter une seconde de rendu et une seconde de calcul par page,
+et environ 1,7~Mo d'image par page, effacés après chaque dossier : un seul dossier occupe
+le disque à la fois. Pour les renvois, on suppose environ 15\,000 jetons par page, une
+page portant souvent plusieurs renvois.
+
+\emph{Aligner} le texte, c'est donner à chaque boîte sa ligne de transcription. Les
+transcriptions ne gardent pas les fins de ligne du manuscrit, si bien qu'aucun programme
+ne peut les couper : un modèle doit lire chaque bande de la page et y retrouver son texte.
+Sur la page 3 de 161-1, il lui a fallu une dizaine de minutes, et 15\,000 à 20\,000 jetons
+par page, dont 7\,000 à 8\,000 en sortie. Sur environ 7\,000 pages écrites (les versos
+blancs n'ont pas de lignes), cela ferait 110 à 140~millions de jetons, dont une
+cinquantaine en sortie, bien au-delà de ce que le projet s'autorise en une semaine. Chaque
+ligne demanderait encore une relecture humaine, et corriger les boîtes à la main dans un
+éditeur (eScriptorium, Transkribus) prendrait dix à quinze minutes de plus par page.
+
+L'alignement oblige aussi à des choix que la transcription n'avait pas eu à faire. Une
+vérité terrain de reconnaissance d'écriture donne les caractères écrits, pas du TeX : les
+dix lignes de formules de la page 3 ont été réécrites en Unicode linéaire, indices aplatis.
+La transcription omet la plupart des mots barrés, qu'elle se contente de signaler ; une
+vérité terrain diplomatique doit les lire, faute de quoi un modèle entraîné dessus
+apprendrait à sauter l'encre barrée. L'ordre de lecture suit les boîtes et non le sens.
+
+\section{Les limites de la méthode}
+
+\begin{itemize}
+  \item Elle ne lit rien. Les boîtes ne sont pas une reconnaissance d'écriture, et la
+        transcription reste faite page par page par un modèle de langage.
+  \item Elle ne vérifie rien. Une boîte fausse se voit sur la page ; un placement fait par
+        un modèle reste « placé à l'œil, non vérifié » tant qu'une personne ne l'a pas
+        confirmé.
+  \item Elle ne trouve pas les dessins. Un dessin occupe une région, pas une ligne ; il
+        faudrait un détecteur de figures, ou les recadrages déjà faits pour vectoriser
+        les dessins.
+  \item Elle ne publie pas de vérité terrain. Le texte aligné sur les lignes reproduit
+        l'œuvre comme la transcription : sur le fonds de Montpellier, il attend l'accord
+        du détenteur des droits, et reste masqué tant que l'interrupteur est fermé. Seules
+        les coordonnées sont versionnées, jamais les images.
+\end{itemize}
+
+Le rapport de l'essai déconseille d'aller plus loin avec les profils. S'il faut un jeu de
+vingt à trente pages alignées et vérifiées, par exemple pour mesurer le taux d'erreur par
+caractère des transcriptions, le bon outil est un modèle de segmentation entraîné, comme
+celui que Kraken fournit par défaut (\texttt{blla}) ou eScriptorium, qui s'appuie dessus.
+C'est une dépendance d'un à deux gigaoctets, à installer sur décision. Les pages se
+choisissent à la main, dans des dossiers surtout en prose.
+
+\section{Sur un autre fonds}
+
+Le script ne suppose de Montpellier que le cadre noir autour des pages ; le reste vaut pour
+toute numérisation d'écriture manuscrite à 200~dpi. Pour reprendre la méthode, il faut :
+\begin{itemize}
+  \item ImageMagick, et le script ou son équivalent ;
+  \item un moyen de dessiner la page en direct. Si la source sert ses images en IIIF avec
+        un en-tête CORS, comme Gallica ou la bibliothèque de Hanovre, on trace les boîtes
+        sur l'image IIIF elle-même, sans relais. Si elle sert des PDF sans CORS, comme
+        Montpellier, il faut un relais qui transmette les requêtes partielles ;
+  \item une décision sur le texte. Sur un fonds du domaine public, les fichiers PAGE~XML
+        avec leur texte peuvent être publiés, et rejoindre les catalogues de vérité terrain
+        ouverts. Sur un fonds protégé, on garde les coordonnées et l'on attend l'accord du
+        détenteur des droits pour le texte.
+\end{itemize}
+Les boîtes de tout un fonds coûtent quelques heures de calcul et aucun jeton : on peut les
+calculer d'emblée. Le placement par un modèle se paie à la question ou à la page, et se
+réserve à ce qu'une personne va effectivement regarder.
+
+\begin{regle}
+On calcule les boîtes, on ne garde pas les images. Tout placement fait par un modèle porte
+la mention « non vérifié » jusqu'à ce qu'une personne l'ait confirmé sur le fac-similé.
+\end{regle}
+
+\begin{exemple}
+Sur 161-1, la machine a trouvé sans aide 23 lignes sur 38, et un modèle a placé
+69 questions de relecture pour 830\,000 à 900\,000 jetons. Le lecteur ouvre la page de
+Montpellier et voit, encadré, l'endroit à regarder, sans qu'aucune image du fonds ait été
+copiée sur un serveur du projet.
+\end{exemple}
+
+\begin{outils}
+ImageMagick (\cmd{magick}) et \fichier{scripts/page-xml.py} pour les boîtes ;
+\cmd{xmllint} et le schéma PAGE de 2019 pour valider ; pdf.js et le relais pour dessiner
+la page en direct ; Kraken ou eScriptorium pour un échantillon de référence.
+\end{outils}

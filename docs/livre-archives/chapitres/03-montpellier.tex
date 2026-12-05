@@ -24,9 +24,11 @@ chercher le PDF chez Montpellier et le renvoyait au lecteur en transmettant les 
 partielles : ouvrir la page 221 d'un volume de 204~Mo ne déplaçait que 256~Ko.
 
 Le 4 novembre 2026, le site est revenu avec un certificat valide et sans \texttt{X-Frame-Options}.
-Le navigateur affiche maintenant le PDF directement, sans passer par le projet, et le relais
-est désactivé, le code restant dans le dépôt au cas où le serveur changerait de nouveau.
-Aucun en-tête CORS n'est envoyé non plus, ce qui ne gêne pas l'affichage dans un cadre.
+Le navigateur affiche maintenant le PDF directement, sans passer par le projet, et le volet
+du fac-similé n'utilise plus le relais. Aucun en-tête CORS n'est envoyé non plus, ce qui ne
+gêne pas l'affichage dans un cadre, mais empêche une page du projet de lire le fichier
+elle-même. Le relais a donc gardé un usage : il transmet le PDF, par requêtes partielles, au
+visualiseur qui dessine les boîtes de lignes sur la page (chapitre~\ref{ch:lignes}).
 
 \paragraph{La copie de travail.} Pour transcrire, on extrait un lot de vingt pages dans un
 dossier ignoré par \texttt{git}. Le premier outil essayé (poppler) faisait d'un lot de
@@ -44,7 +46,7 @@ crochets de l'inventaire sont recopiées telles quelles.
 \section{Les droits, et ce qu'on a décidé}
 
 Grothendieck est mort le 13 novembre 2014. Ses droits patrimoniaux courent jusqu'à la fin
-de 2084 et appartiennent à ses héritiers ; son droit moral, dont le droit de divulgation,
+de 2084 et appartiennent au détenteur des droits ; son droit moral, dont le droit de divulgation,
 est perpétuel. Une transcription reproduit le texte : elle est couverte par ces droits,
 qu'elle soit tapée par une personne ou par une machine.
 
@@ -56,33 +58,79 @@ personne ». C'était faux ; c'est retiré, et le fichier \fichier{RIGHTS.md} di
         droit et n'autorise personne à les reproduire ;
   \item chaque page porte le filigrane « Édition de démonstration » ;
   \item aucun fac-similé n'est stocké ni redistribué ;
-  \item si l'université ou les ayants droit demandent le retrait, il est fait, sans
+  \item si l'université ou le détenteur des droits demandent le retrait, il est fait, sans
         discussion ni délai ; un interrupteur de déploiement retire du site tout le texte
         des transcriptions sans rien effacer ;
   \item aucun dépôt sur Zenodo ni identifiant pérenne (DOI), parce qu'un identifiant
         pérenne rendrait le retrait impossible ; il en irait de même pour un modèle
         entraîné sur ces transcriptions.
 \end{itemize}
-La question de ce que permet la mention « libre accès » du fonds a été posée par écrit au
-service des archives et n'a pas reçu de réponse. En attendant, le projet lit cette mention
-comme couvrant une édition de démonstration, filigranée et retirable.
+La question de ce que permet la mention « libre accès » du fonds a été posée par écrit à
+l'université. Elle a répondu qu'elle détient le droit de diffuser les numérisations, pas
+nécessairement celui d'en autoriser le contenu sous une autre forme, et son service juridique
+examine la question. En attendant, le projet lit cette mention comme couvrant une édition de
+démonstration, filigranée et retirable.
 
 Les lettres ont leur propre règle : celles des tiers ne sont pas diffusées, les lettres
 publiées avec Serre restent résumées, et les personnes privées ne sont pas nommées. Le
 registre des lettres compte 93 entrées.
 
+\section{La relecture}
+
+Une première lecture par la machine ne vaut que ce que vaut sa relecture. Depuis la fin de
+novembre 2026, les lectures douteuses sont rassemblées dans une file, sur la page de
+relecture du site, sous forme de questions posées à une personne : « laquelle des deux
+lectures la page porte-t-elle à cet endroit ? ». Chaque question est rangée selon ce qui en
+dépend, de P0 à P4 : P1 décide de ce qu'affirme une trouvaille ou un énoncé de l'édition,
+P4 tient à un détail matériel (une encre, un accent), et P0 désigne les quelques questions
+mises en tête. La personne répond dans une issue, par lots ; chaque réponse est appliquée
+à la transcription, puis à la lecture modernisée, aux trouvailles et aux preuves qui en
+dépendent, et consignée pour ne pas être posée deux fois. Quatre séries de réponses sont
+arrivées entre le 28 novembre et le 5 décembre 2026, de neuf, dix-sept, quatre et onze
+questions.
+
+Avant de poser une question, la machine relit. Les 28 et 29 novembre, une passe a relu à
+400~dpi les endroits douteux de la file et en a tranché 328 (291 lectures confirmées,
+37 corrigées). Du 14 novembre au 5 décembre, d'autres passes ont relu sur le fac-similé au
+moins 1\,387 pages dans 139 dossiers, en commençant par les pages que citent les
+trouvailles encore ouvertes. Chaque relecture de ce genre est signalée dans le fichier
+comme faite par une machine, et non par une personne.
+
+Le 5 décembre, trois instances d'un modèle ont relu à l'aveugle les 72 questions de
+premier rang, sans connaître les deux lectures en concurrence : 41 rejoignent la lecture
+de l'édition, 14 l'autre, 7 aucune des deux, et 10 ne tranchent pas. Les 21 désaccords sont
+passés en tête de la file. Une dernière passe, le même jour, a regardé d'abord ces
+21 endroits : elle en a corrigé dix, en a renvoyé six au rang P1 et en a laissé cinq à la
+personne. À la page 85 du dossier 77, par exemple, « étale » est souligné et non barré, ce
+qui fragilise un contre-exemple de l'édition ; la trouvaille ne sera retirée qu'après
+confirmation par la personne. Quand une réponse humaine et une passe de la machine se
+contredisent, la réponse humaine l'emporte.
+
+\begin{regle}
+Une seconde lecture par la machine range les questions ; elle ne les règle pas. Seule la
+réponse d'une personne, sur le fac-similé, compte comme vérification, et le site ne déclare
+rien de plus.
+\end{regle}
+
+Les transcriptions circulent aussi en versions datées, dans un dépôt privé destiné aux
+partenaires universitaires, chacune avec ses comptes. La version~1.4, du 5 décembre 2026,
+compte 938\,776 mots pour le fonds de Montpellier, et 9,72 mots illisibles ou douteux pour
+cent mots, contre 9,90 dans la version~1.2 du 21 novembre.
+
 \section{Le bilan}
 
-À la fin d'octobre 2026 : 638 lots transcrits, couvrant 164 dossiers et environ 9\,400
-pages, chacun avec sa lecture modernisée ; une seconde passe sur tuiles pour 61 lots ; des
-énoncés démontrés en Lean pour 73 dossiers ; des vérifications par une personne, ponctuelles
-(125 lectures dans 54 dossiers, 31 lettres, 57 dates) ; cinq articles. Aucun lot n'est
-vérifié en entier par une personne.
+Au 5 décembre 2026 : 638 lots transcrits, couvrant 164 dossiers et 9\,414 pages, avec une
+lecture modernisée par dossier ; une seconde passe sur tuiles pour 61 lots, et une mention
+de révision dans 449 lots ; des énoncés démontrés en Lean, en tout ou en
+partie, ou réfutés tels qu'ils sont écrits, pour 115 dossiers. Les vérifications par une
+personne restent ponctuelles : 323 lectures, dont 47 dates et 36 lettres (190 corrigées,
+112 confirmées, 21 laissées ouvertes), et 148 dessins redessinés en TikZ (134 corrigés, 14 confirmés). La file compte encore 771
+questions. Aucun lot n'est vérifié en entier par une personne.
 
 \begin{exemple}
 La leçon de Montpellier est que l'obstacle technique se contourne en une semaine, et que
-l'obstacle juridique ne se contourne pas. Le relais a servi quelques semaines, puis le
-serveur a changé ; le filigrane, la promesse de retrait et l'absence de DOI sont des
+l'obstacle juridique ne se contourne pas. Le relais a servi quelques semaines au fac-similé, puis
+le serveur a changé ; le filigrane, la promesse de retrait et l'absence de DOI sont des
 décisions, prises tôt et écrites, qui permettent au projet d'exister tant que personne ne
 s'y oppose.
 \end{exemple}

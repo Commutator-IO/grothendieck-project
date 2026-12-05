@@ -419,10 +419,12 @@ const CITATIONS = [
   { id: 'humphries2025', forms: ['Humphries and colleagues (2025)'] },
   { id: 'ihes', forms: ['IHÉS n.d.'] },
   { id: 'katex', forms: ['KaTeX n.d.'] },
+  { id: 'kiessling2020', forms: ['Kiessling 2020'] },
   { id: 'kunzer', forms: ['Künzer, Malgoire and Maltsiniotis n.d.'] },
   { id: 'maltsiniotis2022', forms: ['Maltsiniotis 2022'] },
   { id: 'mathlib2020', forms: ['mathlib Community 2020'] },
   { id: 'neves', forms: ['Neves n.d.'] },
+  { id: 'pletschacher2010', forms: ['Pletschacher and Antonacopoulos 2010'] },
   { id: 'stokes2015', forms: ['Stokes 2015'] },
   { id: 'strutz2026', forms: ['Strutz (2026)'] },
   { id: 'tei2026', forms: ['TEI Consortium 2026'] },
@@ -563,11 +565,11 @@ function inline(tex, { cite = true } = {}) {
   // article's few symbols are written in Unicode, italic, a subscript as a
   // subscript. The table is closed: a symbol it does not know fails, rather
   // than reaching the file as TeX nobody will typeset.
-  const SYM = { '\\varphi': 'φ', '\\alpha': 'α', '\\omega': 'ω', '\\Sigma': 'Σ', '\\mathcal{C}': '𝒞' };
+  const SYM = { '\\varphi': 'φ', '\\alpha': 'α', '\\lambda': 'λ', '\\omega': 'ω', '\\Sigma': 'Σ', '\\mathcal{C}': '𝒞' };
   s = s.replace(/\\\(([\s\S]*?)\\\)/g, (_, m) => {
     let t = m.trim();
     for (const [k, v] of Object.entries(SYM)) t = t.split(k).join(v);
-    t = t.replace(/_\{?([a-z0-9])\}?/g, '<hi rend="subscript">$1</hi>');
+    t = t.replace(/_(?:\{([a-z0-9]+)\}|([a-z0-9]))/g, (_, a, b) => `<hi rend="subscript">${a ?? b}</hi>`);
     if (/\\/.test(t)) throw new Error(`article-tei: no Unicode for \\(${m}\\)`);
     return `<hi rend="italic">${t}</hi>`;
   });
