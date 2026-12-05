@@ -1,55 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import * as pdfjs from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { useEffect, useMemo, useState } from 'react';
 import { Footer, Header } from './components/Frame.tsx';
-import { relaySourceUrl } from './lib/batches.ts';
-import dataRaw from './content/page-xml.json';
+import { COLOUR, LINE_DATA as DATA, LinePage, colourOf, type Box } from './components/LinePage.tsx';
 
 /**
- * The line boxes of the PAGE XML test (#260), drawn over Montpellier's page.
- *
- * The page is not an image of ours: pdf.js renders it from the folder's PDF, fetched by
- * ranges through the relay (Montpellier sends no CORS header), so nothing of the
- * facsimile is stored or served by the site. The boxes and baselines come from
- * `npm run page-xml-site`; the aligned text of each line is a separate chunk, imported
- * only when the transcriptions are switched on (RENDER_TRANSCRIPTS, #31).
+ * The line boxes of the PAGE XML test (#260), drawn over Montpellier's page (see LinePage).
+ * The boxes come from `npm run page-xml-site`; the aligned text of each line is a separate
+ * chunk, imported only when the transcriptions are switched on (RENDER_TRANSCRIPTS, #31).
  */
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-
-type Box = 'ok' | 'two-lines' | 'split' | 'part';
-interface Line {
-  n: number;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  baseline: number;
-  kind?: string;
-  box?: Box;
-  merge?: boolean;
-  partial?: boolean;
-}
-interface Page {
-  id: string;
-  cote: string;
-  pdfPage: number;
-  page: number;
-  width: number;
-  height: number;
-  aligned: boolean;
-  lines: Line[];
-}
-const DATA = dataRaw as unknown as { built: string; pages: Page[] };
 const SHOW_TEXT = import.meta.env.VITE_RENDER_TRANSCRIPTS !== 'false';
 
-const COLOUR: Record<Box | 'none', string> = {
-  ok: '#128557',
-  'two-lines': '#c9900c',
-  split: '#38539d',
-  part: '#7a7a7a',
-  none: '#b8322a',
-};
 const LEGEND: [Box | 'none', string][] = [
   ['ok', 'one line, one box'],
   ['two-lines', 'two lines in one box'],
@@ -57,38 +17,6 @@ const LEGEND: [Box | 'none', string][] = [
   ['part', 'part of a line'],
   ['none', 'not aligned yet'],
 ];
-const colourOf = (l: Line) => COLOUR[l.box ?? 'none'];
-
-function usePdfPage(cote: string, pdfPage: number, canvas: React.RefObject<HTMLCanvasElement | null>, width: number) {
-  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
-  useEffect(() => {
-    let cancelled = false;
-    setState('loading');
-    const task = pdfjs.getDocument({ url: relaySourceUrl(cote), disableAutoFetch: true, disableStream: true });
-    (async () => {
-      try {
-        const doc = await task.promise;
-        const page = await doc.getPage(pdfPage);
-        const base = page.getViewport({ scale: 1 });
-        const ratio = window.devicePixelRatio || 1;
-        const viewport = page.getViewport({ scale: (width / base.width) * ratio });
-        const c = canvas.current;
-        if (!c || cancelled) return;
-        c.width = viewport.width;
-        c.height = viewport.height;
-        await page.render({ canvas: c, viewport }).promise;
-        if (!cancelled) setState('ready');
-      } catch {
-        if (!cancelled) setState('error');
-      }
-    })();
-    return () => {
-      cancelled = true;
-      void task.destroy();
-    };
-  }, [cote, pdfPage, canvas, width]);
-  return state;
-}
 
 function fromHash(): string {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -99,10 +27,7 @@ export function PageXmlPage() {
   const [id, setId] = useState(fromHash);
   const [hover, setHover] = useState<number | null>(null);
   const [texts, setTexts] = useState<Record<string, Record<string, string>> | null>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const page = DATA.pages.find((p) => p.id === id) ?? DATA.pages[0];
-  const WIDTH = 720;
-  const state = usePdfPage(page.cote, page.pdfPage, canvas, WIDTH);
 
   useEffect(() => {
     const on = () => setId(fromHash());
@@ -163,29 +88,8 @@ export function PageXmlPage() {
         </ul>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[720px_1fr]">
-          <div className="relative w-full max-w-[720px] self-start border border-ink-200 bg-white" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
-            <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label={`Folder ${page.cote}, page ${page.page}, from Montpellier`} />
-            {state !== 'ready' && (
-              <p className="absolute inset-x-0 top-1/3 text-center text-[13px] text-ink-500">
-                {state === 'loading' ? 'Fetching the page from Montpellier…' : 'Montpellier is not answering; the boxes are drawn on a blank page.'}
-              </p>
-            )}
-            <svg viewBox={`0 0 ${page.width} ${page.height}`} className="absolute inset-0 h-full w-full">
-              {page.lines.map((l) => (
-                <g
-                  key={l.n}
-                  onMouseEnter={() => setHover(l.n)}
-                  onMouseLeave={() => setHover(null)}
-                  opacity={hover === null || hover === l.n ? 1 : 0.35}
-                >
-                  <rect x={l.x} y={l.y} width={l.w} height={l.h} fill={hover === l.n ? `${colourOf(l)}22` : 'transparent'} stroke={colourOf(l)} strokeWidth={3} />
-                  <line x1={l.x} x2={l.x + l.w} y1={l.baseline} y2={l.baseline} stroke={colourOf(l)} strokeWidth={1.5} strokeDasharray="8 6" />
-                  <text x={l.x - 8} y={l.y + l.h - 4} textAnchor="end" fontSize={22} fill={colourOf(l)}>
-                    {l.n}
-                  </text>
-                </g>
-              ))}
-            </svg>
+          <div className="w-full max-w-[720px] self-start">
+            <LinePage page={page} width={720} hover={hover} onHover={setHover} />
           </div>
 
           <ol className="space-y-1 text-[13px]">

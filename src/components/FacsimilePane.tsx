@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LinePage, linePagesOf } from './LinePage.tsx';
 import {
   batchCount,
   batchRange,
@@ -36,6 +37,7 @@ import { REPO } from '../lib/report.ts';
  */
 
 const WIDTH_KEY = 'grothendieck.facsimile.width';
+const LINES_KEY = 'grothendieck.facsimile.lines';
 const MIN_WIDTH = 380;
 const DEFAULT_WIDTH = 640;
 const MAX_SHARE = 0.72;
@@ -216,6 +218,27 @@ export function FacsimilePane({
   const count = Math.max(1, batchCount(open.pages));
   const { first, last } = batchRange(open.batch, Math.max(open.pages, 1));
 
+  // The line boxes of #260, for the pages of this batch that have them: a view in place of the frame.
+  const linePages = open.source ? [] : linePagesOf(open.cote).filter((p) => p.page >= first && p.page <= last);
+  const [lines, setLines] = useState(() => {
+    try {
+      return localStorage.getItem(LINES_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleLines = () => {
+    setLines((v) => {
+      try {
+        localStorage.setItem(LINES_KEY, v ? '0' : '1');
+      } catch {
+        // Not remembered; the toggle still works.
+      }
+      return !v;
+    });
+  };
+  const showLines = lines && linePages.length > 0 && open.relay === 'ready';
+
   // Escape closes; the arrows step through batches. Those are the two gestures
   // one makes without thinking when working through a 695-page folder.
   useEffect(() => {
@@ -344,6 +367,19 @@ export function FacsimilePane({
             {open.title}
           </p>
         </div>
+        {linePages.length > 0 && (
+          <button
+            type="button"
+            onClick={toggleLines}
+            aria-pressed={lines}
+            title="Line boxes found by projection profiles (#260), drawn over the page"
+            className={`mt-0.5 shrink-0 rounded-lg border px-2.5 py-1 text-[12px] font-medium transition ${
+              lines ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 text-ink-600 hover:border-brand-500 hover:text-brand-700'
+            }`}
+          >
+            Line boxes
+          </button>
+        )}
         <a
           href={open.source ? open.source.original : sourceUrl(open.cote)}
           target="_blank"
@@ -386,7 +422,9 @@ export function FacsimilePane({
           Pointed at a relay still starting up, it would frame the host's own
           start-up page — a stranger's loading screen inside the reading
           workspace, which is worse than saying plainly that we are waiting. */}
-      {open.source?.images ? (
+      {showLines ? (
+        <PaneLines pages={linePages} page={open.page} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
+      ) : open.source?.images ? (
         <PageImages
           images={open.source.images}
           first={first}
@@ -698,6 +736,30 @@ function NoProxy({ cote }: { cote: string }) {
       >
         Follow or help with this in issue #1 ↗
       </a>
+    </div>
+  );
+}
+
+/**
+ * The batch's pages with their line boxes (#260), in a column scrolled to the page being read.
+ * Drawn by pdf.js from Montpellier's PDF through the relay, as on /page-xml/.
+ */
+function PaneLines({ pages, page, width }: { pages: ReturnType<typeof linePagesOf>; page?: number; width: number }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!page) return;
+    box.current?.querySelector(`[data-page="${page}"]`)?.scrollIntoView({ block: 'start' });
+  }, [page]);
+  return (
+    <div ref={box} className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-ink-100 px-5 py-4">
+      {pages.map((p) => (
+        <figure key={p.id} data-page={p.page}>
+          <figcaption className="mb-1 text-[11.5px] text-ink-500">
+            p. {p.page} · {p.lines.length} line boxes{p.aligned ? '' : ', not aligned'}
+          </figcaption>
+          <LinePage page={p} width={width} />
+        </figure>
+      ))}
     </div>
   );
 }
