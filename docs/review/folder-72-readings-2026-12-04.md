@@ -15,7 +15,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 ## 1. Pp. 91–93 and 101–102, the places a finding or a Lean card rests on
 
 - [ ] 72 p91,93 batch-05:594 | reading | the box of p. 93 (and the parenthesis after « λ_{i,i+2} = … = λ_{i,n+1} » on p. 91, line 543), the coefficient of s′_{i+2} + … + s′_{n+1} in a′_i | « 1 + α_i » (the « 1 + » flagged), which agrees with the matrix entry 1 + α_i − λ_i | « α_i » alone, the « 1 + » being a struck first attempt | P1
-- [ ] 72 p101 batch-06:108 | reading | the restriction of (a′_i, a′_{i+1}) used for the surjectivity in the proof of (24) | « k a_{i−1} ⊕ k a_i » (flagged), with ⟨a_{i−1}, a′_i⟩ in the matrix and the determinant | « k a_{i+1} ⊕ k a_i », with ⟨a_{i+1}, a′_i⟩ (the earlier reading) | P1
+- [ ] 72 p101 batch-06:108 | reading | the restriction of (a′_i, a′_{i+1}) used for the surjectivity in the proof of (24) | « k a_{i−1} ⊕ k a_i » (flagged), with ⟨a_{i−1}, a′_i⟩ in the matrix and the determinant | « k a_{i+1} ⊕ k a_i », with ⟨a_{i+1}, a′_i⟩ (the earlier reading) | P0
 - [ ] 72 p102 batch-06:120 | reading | Remarque, (9′) | « (s_i) for 0 ≤ i ≤ n+1 forment une base de E » (the letter flagged) | « (a_i) for 0 ≤ i ≤ n+1 forment une base de E » | P1
 
 ## 2. Pp. 80 and 82, invariant subspaces

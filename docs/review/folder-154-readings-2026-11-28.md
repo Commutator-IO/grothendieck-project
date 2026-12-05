@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 145, the column of generators
 
-- [ ] 154 p145 batch-08:166a | reading | column right of the right-hand thread diagram, line 9 | σ_6 (noted uncertain) | σ_4 | P1
+- [ ] 154 p145 batch-08:166a | reading | column right of the right-hand thread diagram, line 9 | σ_6 (noted uncertain) | σ_4 | P0
 - [ ] 154 p145 batch-08:166b | reading | same column, last term (line 12) | illegible (a gap) | σ_3 | P2
 
 ## 2. P. 142, the rectangle

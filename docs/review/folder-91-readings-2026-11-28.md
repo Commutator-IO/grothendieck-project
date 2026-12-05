@@ -45,7 +45,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 - [ ] 91 p57 batch-03:617 | reading | first line, « des π_1(S,a)-ensembles finis dans … » | « lui-même » | « les ensembles » (first pass) | P2
 - [ ] 91 p58 batch-03:677 | reading | « T → f^ét_*(T) est surjectif et (si T/S est fini) … » | « géométriquement injectif » | « à fibres géométriques connexes » (first pass) | P1
-- [ ] 91 p58 batch-03:688 | reading | the converse, the addition above « sur S » in « T (fini … sur S) » | « et plat » | « étale » (first pass) | P1
+- [ ] 91 p58 batch-03:688 | reading | the converse, the addition above « sur S » in « T (fini … sur S) » | « et plat » | « étale » (first pass) | P0
 
 ## 7. Pp. 125 and 127, thick points
 
