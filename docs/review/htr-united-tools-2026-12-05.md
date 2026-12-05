@@ -55,9 +55,10 @@ allow, replacement, comment) and `scripts/check-characters.mjs` checks the
 prose of every batch against it, after cutting the mathematics and skipping
 comments and `\foldertitle{}`. Every character must be allowed or mapped:
 ’ → ' and º → ° are mapped, Unicode mathematics outside `$…$` is reported as
-unlisted. On today's files it reports 121 findings (54 º, 36 ’, and the
-mathematical symbols above). The slips themselves are left for a separate
-change.
+unlisted. It first reported 121 findings (54 º, 36 ’, and the mathematical
+symbols above); the same PR fixes them in 29 batch files (º → °, ’ → ',
+symbols into `$…$`), and allows five signs that notes only describe (ʒ, ϟ,
+Ш, ¶, and his tick ✓), which the preamble's fallback glyphs set (#168).
 
 ### 2. Is it worth producing ALTO or PAGE beside the LaTeX?
 
@@ -88,9 +89,8 @@ to it.
 
 **Only the character check, which this PR adds.** It runs in `deploy.yml`
 (npm `check-characters`) before *Render transcripts*, on pushes and pull
-requests, in report mode: findings appear as warning annotations on their
-lines and the step does not fail. Once the slips are fixed, `--strict` makes
-it fail on any new character. The deploy
+requests, with `--strict`: a new character fails the build, with an annotation on
+its line. The deploy
 workflow already renders every transcription, exports and validates the TEI,
 and checks the TEI view against the `.tex` view. HTRVX, HUMGenerator and HTRUC
 check ALTO/PAGE files and a catalogue record, which this repository does not
@@ -121,8 +121,5 @@ wanted (question 2); neither is needed by the current pipeline.
 
 ## Proposed next steps
 
-1. A pass correcting the 121 findings (Unicode mathematics outside `$…$`,
-   the curly apostrophes of folder 136, º for °, the combining macron).
-2. Then `--strict` in CI.
-3. Close the ALTO/PAGE and catalogue questions as "not now", to reopen after
+1. Close the ALTO/PAGE and catalogue questions as "not now", to reopen after
    #31.
