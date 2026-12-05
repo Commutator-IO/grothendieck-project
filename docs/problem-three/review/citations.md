@@ -30,7 +30,7 @@ These were searched (zbMATH API, arXiv API, Crossref, MathOverflow through the S
 
 ## Not verified in the source
 
-Gabriel–Ulmer (book not opened): the attribution of « Set^op is not locally presentable »; Isbell 1960 (text behind a CAPTCHA).
+Gabriel–Ulmer and Isbell 1960: neither text could be read. The attribution of « Set^op is not locally presentable » to Gabriel–Ulmer was removed on 2026-12-05 (the article proves the part it uses); Gabriel–Ulmer is cited only for the duality, Isbell only for terminology that Kelly confirms.
 
 Checked 2026-12-05: Paré 1974, Theorem p. 558 (Ω^( ) : E^op → E tripleable; the Set case and Stone duality stated on the same page), read on the printed pages, pages 556–561; SGA 4 exp. IV, 1.1.2 a)–d) and Théorème 1.2 (Giraud), read in the LaTeX transcription KokunoYumeto/sga-fr; Adámek–Rosický Example 6.38 named by Rosický himself in his answer to MathOverflow 243931, the book not read; Isbell's « right adequate » = codense in Kelly's book, § 5.1, p. 86, citing Isbell 1960 with the same data.
 
