@@ -56,6 +56,7 @@ const FONDS_PAGES: { path: string; label: string }[] = [
   { path: '/findings/', label: 'Findings' },
   { path: '/notices/', label: 'Notices' },
   { path: '/hand/', label: 'The hand' },
+  { path: '/page-xml/', label: 'Line boxes' },
   { path: '/diagrams/', label: 'Diagrams' },
   { path: '/formulas/', label: 'Formulas' },
   { path: '/maps/', label: 'Maps' },
