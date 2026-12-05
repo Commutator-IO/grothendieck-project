@@ -192,10 +192,21 @@ for (const f of readdirSync(SRC).filter((x) => /^[\w-]{11}-\d+\.en\.md$/.test(x)
   });
 }
 
+// Optional local list of questions pinned at the top of the tab, asked by the edition's articles:
+// { docs: [{ id, title, video, checks: [{ id, t, q }] }] }, t in seconds of the video.
+const PIN_FILE = resolve(SRC, 'pinned.json');
+const pinned = (existsSync(PIN_FILE) ? JSON.parse(readFileSync(PIN_FILE, 'utf8')).docs : []).map((d) => ({
+  pdf: '',
+  item: `https://www.youtube.com/watch?v=${d.video}`,
+  ...(TAPES[d.video] ? { audio: TAPES[d.video] } : {}),
+  ...d,
+  id: `buffalo-pinned-${d.id}`,
+  checks: d.checks.map((c) => ({ page: 0, batch: 0, ...c })),
+}));
 const others = old.docs.filter((d) => !d.id.startsWith('buffalo-'));
 writeFileSync(
   FILE,
-  JSON.stringify({ built: new Date().toISOString().slice(0, 10), docs: [...others, ...docs] }),
+  JSON.stringify({ built: new Date().toISOString().slice(0, 10), docs: [...pinned, ...others, ...docs] }),
 );
 console.log(
   `${docs.length} Buffalo sides: ${doubts} doubtful hearings in ${paras} paragraphs (${minors} minor), ${slips} probable oral slips, ${boards} uncertain board items; ${kept} checks kept their id`,
