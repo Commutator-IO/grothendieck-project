@@ -846,6 +846,8 @@ copyFileSync(resolve(root, 'docs/polytopes/note-fr.pdf'), resolve(served, 'groth
 copyFileSync(resolve(root, 'docs/effective/article.pdf'), resolve(served, 'grothendieck-effective.pdf'));
 copyFileSync(resolve(root, 'docs/qcoh-descent/article.pdf'), resolve(served, 'grothendieck-qcoh-descent.pdf'));
 copyFileSync(resolve(root, 'docs/problem-three/article.pdf'), resolve(served, 'grothendieck-problem-three.pdf'));
+// Five historical questions of McLarty and the documents of the fonds (docs/mclarty/), a draft.
+copyFileSync(resolve(root, 'docs/mclarty/article.pdf'), resolve(served, 'grothendieck-mclarty.pdf'));
 copyFileSync(resolve(root, 'docs/kostant/article.pdf'), resolve(served, 'grothendieck-kostant.pdf'));
 copyFileSync(resolve(root, 'docs/kostant/note-fr.pdf'), resolve(served, 'grothendieck-kostant-note-fr.pdf'));
 copyFileSync(resolve(root, 'docs/loday-filtration/article.pdf'), resolve(served, 'grothendieck-loday-filtration.pdf'));
