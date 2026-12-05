@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 39, the Proposition and the N.B.
 
-- [ ] 8 p39 batch-02:775 | reading | N.B., second line, before « dim G_0 = 1 » | unread word + « plus néc. » (flagged) : dimension one no longer assumed | a struck word, so that « dim G_0 = 1 » stands as a hypothesis (the earlier reading) | P0
+- [ ] 8 p39 batch-02:775 | reading | N.B., second line, before « dim G_0 = 1 » | unread word + « plus néc. » (flagged) : dimension one no longer assumed | a struck word, so that « dim G_0 = 1 » stands as a hypothesis (the earlier reading) | P1
 - [ ] 8 p39 batch-02:756 | reading | (iii), the parenthesis after the first line of the system | « isom. de A ⊗ W-mod. » | « comme A ⊗ W-mod. » | P3
 - [ ] 8 p39 batch-02:784 | reading | foot, « les groupes des hom en question … au … sous-module H » | « sont isomorphes » | « est isom. » | P3
 - [ ] 8 p39 batch-02:761 | reading | « pr_ν est le … de M » (the same word on p. 43, batch-03 line 179) | « projecteur » | « projection » | P3

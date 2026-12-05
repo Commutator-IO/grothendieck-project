@@ -22,7 +22,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 3. P. 24, the Théorème
 
-- [ ] 80 p24 batch-02:137 | reading | the struck clause « N ≥ 5 (sinon c'est le cas II_4) » : does the dashed line under it restore it ? | the clause is struck | the clause is restored by the dashed line | P0
+- [ ] 80 p24 batch-02:137 | reading | the struck clause « N ≥ 5 (sinon c'est le cas II_4) » : does the dashed line under it restore it ? | the clause is restored by the dashed line and stands (present since the machine look of 2026-12-05: a row of separate dashes under the clause and under nothing else) | the clause is struck (the reading until then) | P1
 
 ## 4. P. 39, the theorem and its margin
 

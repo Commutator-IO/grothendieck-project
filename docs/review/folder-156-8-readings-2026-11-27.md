@@ -17,7 +17,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 2. P. 10, Cor. 3
 
-- [ ] 156-8 p10 batch-01:261 | reading | Cor. 3, left-hand side of « X … Y ⇔ X ≤ Y » | « X ≪ Y » | « X ≪° Y » (a small ring on the sign) | P0
+- [ ] 156-8 p10 batch-01:261 | reading | Cor. 3, left-hand side of « X … Y ⇔ X ≤ Y » | « X ≪ Y » | « X ≪° Y » (a small ring on the sign) | P1
 
 ## 3. P. 99, Hypothèse H
 

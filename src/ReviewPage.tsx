@@ -129,6 +129,9 @@ export function ReviewPage() {
   const [paneBatch, setPaneBatch] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [showAnswered, setShowAnswered] = useState(false);
+  // 782 checks are too many for one reader: by default the list holds only the checks that decide what a
+  // finding or a Lean proof asserts (ranks 0 and 1); the rest is shown on request.
+  const [showMinor, setShowMinor] = useState(false);
   // The Montpellier checks of #35, and on the dev server the local transcriptions.
   // A third, the Bourbaki transcriptions (#50), on the dev server only: their questions sit in an ignored file.
   const [source, setSource] = useState<'montpellier' | 'bourbaki'>(() =>
@@ -137,8 +140,9 @@ export function ReviewPage() {
 
   // The items listed: answered ones (not skipped) are hidden unless asked for, so the list is what is left to do.
   const listed = useMemo(
-    () => (showAnswered ? ITEMS : ITEMS.filter((i) => !isAnswered(answers[i.id]))),
-    [answers, showAnswered],
+    () =>
+      ITEMS.filter((i) => (showMinor || rankOf(i) <= 1) && (showAnswered || !isAnswered(answers[i.id]))),
+    [answers, showAnswered, showMinor],
   );
   const inKind = useCallback(
     (i: ReviewItem) => kind === 'all' || (kind in AUDIENCE ? audienceOf(i.kind) === kind : i.kind === kind),
@@ -184,7 +188,7 @@ export function ReviewPage() {
     if (advance) {
       // The next item with no answer at all, in the order of the list and after this one.
       const at = ORDER.get(item.id) ?? 0;
-      const list = ITEMS.filter((x) => x.id !== item.id && inKind(x) && !next[x.id]);
+      const list = ITEMS.filter((x) => x.id !== item.id && inKind(x) && !next[x.id] && (showMinor || rankOf(x) <= 1));
       const after = list.find((x) => ORDER.get(x.id)! > at) ?? list[0];
       if (after) go(after.id);
     }
@@ -315,6 +319,15 @@ export function ReviewPage() {
                   className="h-4 w-4 accent-brand-700"
                 />
                 Show answered ({answeredHere})
+              </label>
+              <label className="mt-2 flex items-center gap-2 text-[12.5px] text-ink-600">
+                <input
+                  type="checkbox"
+                  checked={showMinor}
+                  onChange={(e) => setShowMinor(e.target.checked)}
+                  className="h-4 w-4 accent-brand-700"
+                />
+                Show lower-priority checks ({ITEMS.filter((i) => rankOf(i) > 1).length}: quoted statements, prose, margins)
               </label>
               {!shown.length && (
                 <p className="mt-2 rounded-md border border-ink-200 px-2 py-2 text-[12.5px] text-ink-500">

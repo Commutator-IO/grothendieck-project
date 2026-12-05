@@ -59,6 +59,19 @@ L'hypothèse d'un corps algébriquement clos, que l'édition ajoute au théorèm
 \begingroup\raggedright
 \noindent\emph{Portée de la vérification.} Lean démontre le théorème~\ref{thm:43-ga} dans \href{\leanblobmain/RingTheory/Folder43LocalCohomology.lean}{\texttt{Folder43LocalCohomology.\allowbreak{}lean}}, espace \texttt{Grothendieck.\allowbreak{}Folder43}, sur la bibliothèque Stacks : \texttt{isZero\_localCohomology\_of\_ne} pour la définition par adjonction (Tag~0A6Q), \texttt{isZero\_localCohomologyWithSupportIn\_of\_ne} pour les foncteurs dérivés des sections à support dans $V(\mathfrak m)$. La démonstration suit celle qui est donnée ici : Cohen--Macaulay, annulation au-dessous de la profondeur, annulation au-dessus de la dimension par le théorème de Krull, comparaison des deux définitions. Seuls les axiomes \texttt{propext}, \texttt{Classical.choice} et \texttt{Quot.sound} interviennent.\par\endgroup
 
+La première note marginale de la page~74 rattache la représentabilité de la jacobienne locale à l'annulation de la cohomologie locale en bas degré : \q{fait pour $H^j_A(G) = 0$ si $j < i$ lorsque $A$ est régulier}, chaque mot de lecture incertaine (révision du 4 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur ; \lot{43}{4}{74}). La raison est que cette annulation rend $G \mapsto H^i_A(G)$ exact à gauche.
+
+\noindent\emph{L'idée.} Dans la suite exacte longue d'une suite exacte courte $0 \to G' \to G \to G'' \to 0$, le terme qui précède $H^d(G')$ est $H^{d-1}(G'')$ ; s'il est nul, $H^d(G') \to H^d(G)$ est injectif.
+
+\begin{encadre}
+\begin{enonce}[D'après la marge de la page 74, l'exactitude à gauche de $H^d$\piste{43-local-cohomology-concentration}]\verifie[\leanblobmain]{RingTheory/Folder43LeftExact}
+Soient $\mathcal C$ et $\mathcal D$ des catégories abéliennes et $(H^i)_{i \in \mathbf Z}$ des foncteurs $\mathcal C \to \mathcal D$ munis d'une suite exacte longue : pour toute suite exacte courte $0 \to G' \to G \to G'' \to 0$ et tout~$i$, la suite $H^i(G') \to H^i(G) \to H^i(G'')$ est exacte, et il existe $\delta : H^i(G'') \to H^{i+1}(G')$ tel que $H^i(G'') \xrightarrow{\delta} H^{i+1}(G') \to H^{i+1}(G)$ soit exacte. Si $H^{d-1}(G'') = 0$, la suite $0 \to H^d(G') \to H^d(G) \to H^d(G'')$ est exacte. Si $H^j = 0$ pour tout $j < d$, le foncteur $H^d$ est donc exact à gauche sur toute suite exacte courte.
+\end{enonce}
+\end{encadre}
+
+\begingroup\raggedright
+\noindent Voir \texttt{LongExact}, \texttt{mono\_map\_of\_isZero}, \texttt{exact\_map\_of\_isZero} et \texttt{leftExact\_of\_vanishing} dans \href{\leanblobmain/RingTheory/Folder43LeftExact.lean}{\texttt{Folder43LeftExact.\allowbreak{}lean}}, ajouté le 5 décembre 2026, sur mathlib seul. Les foncteurs, leur suite exacte longue et l'annulation sont des hypothèses. L'annulation du théorème~\ref{thm:43-ga}, le cas $G = \mathbb G_a$, n'y est pas branchée : le fichier qui la démontre repose sur la partie \texttt{StacksFrontier} de la bibliothèque Stacks et n'est pas importé ; celle des autres groupes n'est pas formalisée. Ne sont pas formalisés non plus la cohomologie locale $H^i_A(G)$ d'un groupe algébrique commutatif et sa suite exacte longue, ni la représentabilité que la marge en tire.\par\endgroup
+
 \rubrique{Non démontré ici} Le théorème des pages~70 à~73 pour un groupe $G$ autre que $\mathbb G_a$, dont le dévissage demande le théorème de structure de Chevalley et une suite de composition de la partie unipotente par des $\mathbb G_a$, absents des deux bibliothèques ; l'annulation de $H^i(\operatorname{Spec} A - \mathfrak a, \mathbb G_m)$ ; les formules $H^1_{\mathfrak a}(G) = G(K)/G(A)$ pour $d = 1$ et $H^d_{\mathfrak a}(G) = H^{d-1}(\operatorname{Spec} A - \mathfrak a, U)$ pour $d \geq 2$ ; la non-nullité de $H^d_{\mathfrak m}(A)$ ; l'exactitude de $G \mapsto H^d_{\mathfrak a}(G)$ et la jacobienne locale de la page~74 ; la comparaison avec la cohomologie de Zariski à support du faisceau $\mathcal O_X$.
 
 \subsection*{Énoncés non démontrés}
@@ -70,7 +83,7 @@ Ne sont pas démontrés ici les deux énoncés suivants de la cote. Le premier e
 Sur une base quelconque $S$ de caractéristique~$p$, $\mathrm{Ext}^1_{S\text{-gr}}(\mathbf G_a, \mathbf Z/p\mathbf Z) \simeq \Gamma(S, \mathcal O^{p^{-\infty}})$, sections globales de la perfection $\varinjlim(\mathcal O \to \mathcal O \to \cdots)$ pour $x \mapsto x^p$. Le foncteur $\mathrm{Ext}^1(\mathbf G_a, \mathbf Z/p\mathbf Z)$ est donc représentable parmi les pro-schémas parfaits sur~$S$.
 \end{theoreme*}
 \end{encadre}
-{\small Les feuillets en esquissent une démonstration incomplète (pages 166 à 168) : ils démontrent le lemme des classes primitives et son invariance par homéomorphisme universel, mais pas la formule elle-même, et le mot \q{parfaits} est incertain. Mathlib n'a pas les $\mathrm{Ext}$ de schémas en groupes. On se reportera aux notes de Grothendieck (\lot{43}{9}{165}).\par}
+{\small Les feuillets en esquissent une démonstration incomplète (pages 166 à 168) : ils démontrent le lemme des classes primitives et son invariance par homéomorphisme universel, mais pas la formule elle-même, et le mot \q{parfaits} est incertain ; le mot qui le précède se lit \q{préschémas} dans la relecture du 5 décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur, là où l'énoncé encadré suit la lecture antérieure, \q{pro-schémas}. Mathlib n'a pas les $\mathrm{Ext}$ de schémas en groupes. On se reportera aux notes de Grothendieck (\lot{43}{9}{165}).\par}
 
 \begin{encadre}
 \begin{theoreme*}[D'après les pages 70 à 74, forme corrigée par l'édition, concentration de la cohomologie locale\piste{43-local-cohomology-concentration}]\nonverifie

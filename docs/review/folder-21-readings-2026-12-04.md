@@ -14,7 +14,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 24, Proposition 7
 
-- [ ] 21 p24 batch-02:206 | reading | Prop. 7, the hypothesis on X (the open finding 21-stack-p3-pointwise and its Lean statement assume a noetherian spectral space) | « Soit X un esp. loc. noeth. spécial » (loc. and spécial doubtful) | « Soit X un esp. top. noeth. spectral » (former reading) | P0
+- [ ] 21 p24 batch-02:206 | reading | Prop. 7, the hypothesis on X (the open finding 21-stack-p3-pointwise and its Lean statement assume a noetherian spectral space) | « Soit X un esp. loc. noeth. spectral » (loc. and spectral doubtful; present since the machine look of 2026-12-05: the last word has a tall uncrossed stroke before its final l) | « Soit X un esp. loc. noeth. spécial » (the reading of 2026-12-04; the first pass had « esp. top. noeth. spectral ») | P1
 - [ ] 21 p24 batch-02:213 | reading | Prop. 7 (ii), the last letter of « … satisfait à P₁ (P₂, P₃) en … » | « en x » (small letter, the point) | « en X » (capital, former reading) | P2
 
 ## 2. P. 21, the margin note

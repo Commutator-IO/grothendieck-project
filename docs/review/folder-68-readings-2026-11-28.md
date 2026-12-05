@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 49
 
-- [ ] 68 p49 batch-03:323 | reading | datum a), the target of Ω | « (Ens_2) » | « (Ens) » with no index | P0
+- [ ] 68 p49 batch-03:323 | reading | datum a), the target of Ω | « (Ens) » with no index (present since the machine look of 2026-12-05: the closing parenthesis follows the s at once) | « (Ens_2) » (the reading until then) | P1
 - [ ] 68 p49 batch-03:336 | reading | Axiomes 1), the underlined word before « ∀V ∈ 𝒱, Card Ω(V) = 2 » | « Cor. » (flagged) | « car » (the earlier reading) | P1
 
 ## 2. P. 51
