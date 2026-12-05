@@ -63,8 +63,8 @@ for (const f of files) {
     else if (!set.has(Number(page))) issues.push(`${f}: \\lot{${cote}}{${batch}}{${page}}: page ${page} is not in batch ${batch}`);
   }
   // 2 and 3: boxes « [Grothendieck, pages … , title\piste{id}] »
-  for (const m of src.matchAll(/\\begin\{\w+\*?\}\[((?:[^[\]]|\[[^\]]*\])*)\]/g)) {
-    const title = m[1];
+  for (const m of src.matchAll(/\\begin\{(\w+\*?)\}\[((?:[^[\]]|\[[^\]]*\])*)\]/g)) {
+    const title = m[2];
     const pages = pagesIn(title);
     if (!pages) continue;
     const cote = /\\piste(?:resolue)?\{(\d+(?:-\d+)?)-/.exec(title)?.[1];
@@ -74,9 +74,13 @@ for (const f of files) {
         issues.push(`${f}: box « ${title.slice(0, 70)} » gives pages ${pages[0]}–${pages.at(-1)}, finding ${id} gives ${fp[0]}–${fp.at(-1)}`);
     }
     // the first \lot after the end of this box
-    const end = src.indexOf('\\end{encadre}', m.index);
+    // the end of the box's own environment (and of its encadre, if any): a box outside an
+    // encadre must not take the \lot that follows the next encadre
+    const own = src.indexOf(`\\end{${m[1]}}`, m.index);
+    const enc = own < 0 ? null : /^\s*\\end\{encadre\}/.exec(src.slice(own + `\\end{${m[1]}}`.length));
+    const end = own < 0 ? -1 : own + `\\end{${m[1]}}`.length + (enc ? enc[0].length : 0);
     // only the box's own proof, or the paragraph right after the box: a later paragraph may be about other pages
-    let after = end < 0 ? '' : src.slice(end + '\\end{encadre}'.length, end + 4000);
+    let after = end < 0 ? '' : src.slice(end, end + 4000);
     const proof = /^\s*\\begin\{proof\}/.test(after) ? after.indexOf('\\end{proof}') : -1;
     after = proof >= 0 ? after.slice(0, proof) : after.replace(/^\s+/, '').split(/\n\s*\n/)[0];
     const next = end < 0 ? null : /\\lot\{([^}]+)\}\{(\d+)\}\{(\d+)\}/.exec(after);
