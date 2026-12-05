@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 9, the table and the framed criterion
 
-- [ ] 152 p9 batch-01:395 | reading | table, second line, right-hand symbol (overwritten) | σ_C, written over a first ρ (flagged; present since the machine look of 2026-12-05: the loop and bar of the σ are the darker strokes) | ρ_C (the reading until then; the glyph carries the bar of a σ and the stem of a ρ) | P1
+- [ ] 152 p9 batch-01:395 | reading | table, second line, right-hand symbol (overwritten) | ρ_C | σ_C (the glyph carries the bar of a σ and the stem of a ρ) | P0
 - [ ] 152 p9 batch-01:413 | reading | frame, the word after « est totalement non » | unread, a word beginning with p (a gap), abbreviated « n. p. » at the end of the statement | a legible word : « perméable », « permutée » or « parallèle » | P1
 - [ ] 152 p9 batch-01:415 | reading | frame, last line, before « est n. p. » | « composition est n. p. » | « leur position est n. p. » | P2
 
