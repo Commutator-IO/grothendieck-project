@@ -53,6 +53,11 @@ export interface OpenBatch {
   /** The archive page to show, when the transcript says which one is being read. */
   page?: number;
   /**
+   * A review question (its id in the queue). When it has been placed on the line boxes
+   * (exports/page-xml/review.json), the pane draws only its violet frame over the page.
+   */
+  focus?: string;
+  /**
    * Whether the reading open on the left covers the whole folder.
    *
    * The modernised reading does: one file for every page of the shelfmark. Its
@@ -237,7 +242,11 @@ export function FacsimilePane({
       return !v;
     });
   };
-  const showLines = lines && linePages.length > 0 && open.relay === 'ready';
+  // A placed review question shows its frame by default; the button hides it.
+  const focused = !!open.focus && linePages.some((p) => p.lines.some((l) => l.review?.includes(open.focus!)));
+  const [hideFocus, setHideFocus] = useState(false);
+  const on = focused ? !hideFocus : lines;
+  const showLines = on && linePages.length > 0 && open.relay === 'ready';
 
   // Escape closes; the arrows step through batches. Those are the two gestures
   // one makes without thinking when working through a 695-page folder.
@@ -370,14 +379,14 @@ export function FacsimilePane({
         {linePages.length > 0 && (
           <button
             type="button"
-            onClick={toggleLines}
-            aria-pressed={lines}
-            title="Line boxes found by projection profiles (#260), drawn over the page"
+            onClick={focused ? () => setHideFocus((v) => !v) : toggleLines}
+            aria-pressed={on}
+            title={focused ? 'The place of the question, framed in violet (placed by eye, unchecked)' : 'Line boxes found by projection profiles (#260), drawn over the page'}
             className={`mt-0.5 shrink-0 rounded-lg border px-2.5 py-1 text-[12px] font-medium transition ${
-              lines ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 text-ink-600 hover:border-brand-500 hover:text-brand-700'
+              on ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 text-ink-600 hover:border-brand-500 hover:text-brand-700'
             }`}
           >
-            Line boxes
+            {focused ? 'Place' : 'Line boxes'}
           </button>
         )}
         <a
@@ -423,7 +432,7 @@ export function FacsimilePane({
           start-up page — a stranger's loading screen inside the reading
           workspace, which is worse than saying plainly that we are waiting. */}
       {showLines ? (
-        <PaneLines pages={linePages} page={open.page} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
+        <PaneLines pages={linePages} page={open.page} focus={focused ? open.focus : undefined} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
       ) : open.source?.images ? (
         <PageImages
           images={open.source.images}
@@ -744,7 +753,7 @@ function NoProxy({ cote }: { cote: string }) {
  * The batch's pages with their line boxes (#260), in a column scrolled to the page being read.
  * Drawn by pdf.js from Montpellier's PDF through the relay, as on /page-xml/.
  */
-function PaneLines({ pages, page, width }: { pages: ReturnType<typeof linePagesOf>; page?: number; width: number }) {
+function PaneLines({ pages, page, focus, width }: { pages: ReturnType<typeof linePagesOf>; page?: number; focus?: string; width: number }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!page) return;
@@ -755,9 +764,10 @@ function PaneLines({ pages, page, width }: { pages: ReturnType<typeof linePagesO
       {pages.map((p) => (
         <figure key={p.id} data-page={p.page}>
           <figcaption className="mb-1 text-[11.5px] text-ink-500">
-            p. {p.page} · {p.lines.length} line boxes{p.aligned ? '' : ', not aligned'}
+            p. {p.page}
+            {focus ? '' : ` · ${p.lines.length} line boxes${p.aligned ? '' : ', not aligned'}`}
           </figcaption>
-          <LinePage page={p} width={width} />
+          <LinePage page={p} width={width} focus={focus} />
         </figure>
       ))}
     </div>

@@ -93,7 +93,7 @@ export function LinePage({
   width: number;
   hover?: number | null;
   onHover?: (n: number | null) => void;
-  /** A review question: only its boxes are framed in violet, the others are dimmed. */
+  /** A review question: only its place is drawn, one violet frame around its boxes; no line boxes. */
   focus?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -135,17 +135,19 @@ export function LinePage({
         </p>
       )}
       <svg viewBox={`0 0 ${page.width} ${page.height}`} className="absolute inset-0 h-full w-full">
-        {page.lines.map((l) => (
+        {focus && <FocusFrame lines={page.lines.filter((l) => l.review?.includes(focus))} />}
+        {!focus &&
+          page.lines.map((l) => (
           <g
             key={l.n}
             onMouseEnter={() => onHover?.(l.n)}
             onMouseLeave={() => onHover?.(null)}
-            opacity={focus ? (l.review?.includes(focus) ? 1 : 0.25) : hover == null || hover === l.n ? 1 : 0.35}
+            opacity={hover == null || hover === l.n ? 1 : 0.35}
           >
             <rect x={l.x} y={l.y} width={l.w} height={l.h} fill={hover === l.n ? `${colourOf(l)}22` : 'transparent'} stroke={colourOf(l)} strokeWidth={3} />
-            {(focus ? l.review?.includes(focus) : l.review) && (
+            {l.review && (
               <rect x={l.x - 10} y={l.y - 10} width={l.w + 20} height={l.h + 20} rx={8} fill="none" stroke={REVIEW_COLOUR} strokeWidth={7}>
-                <title>{`To review: ${l.review?.join('; ')}`}</title>
+                <title>{`To review: ${l.review.join('; ')}`}</title>
               </rect>
             )}
             <line x1={l.x} x2={l.x + l.w} y1={l.baseline} y2={l.baseline} stroke={colourOf(l)} strokeWidth={1.5} strokeDasharray="8 6" />
@@ -176,4 +178,14 @@ export function LinePage({
       </svg>
     </div>
   );
+}
+
+/** The place of a review question: one violet frame around the union of its boxes. */
+function FocusFrame({ lines }: { lines: Line[] }) {
+  if (!lines.length) return null;
+  const x = Math.min(...lines.map((l) => l.x));
+  const y = Math.min(...lines.map((l) => l.y));
+  const w = Math.max(...lines.map((l) => l.x + l.w)) - x;
+  const h = Math.max(...lines.map((l) => l.y + l.h)) - y;
+  return <rect x={x - 12} y={y - 12} width={w + 24} height={h + 24} rx={10} fill="none" stroke={REVIEW_COLOUR} strokeWidth={7} />;
 }

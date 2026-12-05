@@ -239,6 +239,7 @@ export function ReviewPage() {
     batch,
     pages,
     page: paneBatch ? batchRange(paneBatch, pages).first : (item.page ?? undefined),
+    focus: item.id,
     wholeFolder: !paneBatch,
     relay,
   };
@@ -436,7 +437,7 @@ export function ReviewPage() {
                 {reviewPageOf(item.id) && (
                   <p className="mt-3 flex items-center gap-2 text-[13px] text-ink-600">
                     <span className="inline-block h-3 w-3 shrink-0 rounded-sm border-2" style={{ borderColor: REVIEW_COLOUR }} />
-                    The place is framed in violet under « Line boxes » in the facsimile (placed by eye, unchecked).
+                    The place is framed in violet on the facsimile (placed by eye, unchecked).
                   </p>
                 )}
                 {!SHOW_READINGS && ['ill', 'uncertain', 'add', 'supplied', 'drawing'].includes(item.kind) && (
