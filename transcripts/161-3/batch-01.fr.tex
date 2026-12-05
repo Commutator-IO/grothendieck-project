@@ -6,6 +6,7 @@
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-24 — read again on the facsimile, not checked by a reader. Pp. 3, 9 read a second time (#145); see docs/review/revision-145/161-3.md.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings of the review queue (priority 1) re-read on the facsimile at 400 dpi (1 place); machine pass, not checked by a reader.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings of the review queue (P3) re-read on the facsimile at 400 dpi (pp. 9, 1 place); machine pass, not checked by a reader.
+% Revised: Fable 5.2 (claude-fable-5-2), 2026-12-05 — read again on the facsimile, not checked by a reader. Pp. 10, 11, 12, 14 read a second time (#145); see docs/review/revision-145/161-3.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -410,9 +411,14 @@ Donc
 \[
 S \overset{\text{déf}}{=} \operatorname*{Sup}_{i \in I}(U_{i} \times V_{i})
 \;\geqslant\; \operatorname*{Sup}_{i \in I_{x,y}}(U_{i} \times V_{i})
-\;\geqslant\; \Bigl(\operatorname*{Sup}_{i \in I_{x,y}} U_{i}\Bigr) \times V_{x,y}
+\;\geqslant\; \operatorname*{Sup}_{i \in I_{x,y}}(U_{i} \times V_{x,y})
+\;=\; \Bigl(\operatorname*{Sup}_{i \in I_{x,y}} U_{i}\Bigr) \times V_{x,y}
 \;\geqslant\; U'_{x} \times V_{x,y}
 \]
+\note{le terme « $\operatorname{Sup}_{i \in I_{x,y}}(U_{i} \times V_{x,y}) =$ »
+est écrit au-dessus de la ligne, à droite, et ramené par un trait courbe
+devant « $(\operatorname{Sup} U_{i}) \times V_{x,y}$ » ; c'est la seule égalité
+de la chaîne}
 donc comme ceci est vrai pour tout $y$, on a
 \[
 S \geqslant \operatorname*{Sup}_{y} \mathring{U}'_{x} \times V_{x,y}
@@ -428,17 +434,25 @@ S \geqslant \operatorname*{Sup}_{x} (\mathring{U}'_{x} \times V)
 cqfd.
 
 \textbf{Réciproquement} Supposons que $X$ (ou $Y$) ne contienne pas de parties
-\uncertain{loc. fermées} non vides dont aucun point n'ait de voisinage
-\add{relatif} quasi-compact. Je dis qu'\struck{alors} a) est une équivalence.
+\add{loc. fermées} non vides dont aucun point n'ait de voisinage
+\add{relatif} quasi-compact. Je dis qu'alors a) est une équivalence.
+\note{« (ou $Y$) » et « loc. fermées » sont ajoutés au-dessus de la ligne, le
+second sous une accolade}
 
 Considérons en effet les ouverts $U'$ dans \struck{$U$} tels que $S \geqslant
 U' \times V$ ; il suffit de prouver que $U$ en est parmi. Or la
-\struck{\ill{}} \ill{} ouverts, en est un $=$ \uncertain{sup}, donc il y a un
-plus grand ouvert \ill{} $=$ \uncertain{sup} [N.B. $\emptyset$ en est un !]
+\struck{\uncertain{parmi les ouverts}} \add{réunion de ces} ouverts, est du
+$\equiv$ \uncertain{type}, donc il y a un
+plus grand ouvert \add{$U'$} de ce \uncertain{type} [N.B. $\emptyset$ en est un !]
+\note{« réunion de ces » est écrit au-dessus des mots biffés ; « $\equiv$ »
+est son signe pour « même » : la réunion de ces ouverts est du même type. Le
+mot lu « type » (deux fois, « typ ») avait été lu « sup »}
 
 Prouvons $U' = U$. \struck{Soit $Z$} Sinon, la partie loc. fermée $Z$ de
-\struck{$U$} \struck{\ill{}} non vide, doit avoir un $x \in Z$ ayant un
-voisinage relatif $T_{x} \subset Z$ quasi-compact. Soit $U'' \subset U$ un
+\struck{$U$} \struck{\ill{}} \uncertain{serait} non vide, donc aurait un $x \in Z$ ayant un
+voisinage relatif $T \subset Z$ quasi-compact.
+\note{l'indice $x$ de $T$ est biffé ; $Z$ n'est pas défini sur la page (c'est
+$U \smallsetminus U'$)} Soit $U'' \subset U$ un
 ouvert contenant $x$ tel que $U'' \cap Z \subset T$. \struck{Donc} Il existe
 $\forall\, y \in Y$ une partie finie $I_{y}$ de $I$ telle que
 \[
@@ -452,11 +466,11 @@ V_{y}$ donc on a
 \[
 S \geqslant \operatorname*{Sup}_{i \in I_{y}}(U_{i} \times V_{i})
 \geqslant \operatorname*{Sup}_{i \in I_{y}} U_{i} \times V_{y}
-\geqslant \Bigl(\operatorname*{Sup}_{i \in I_{y}} U_{i}\Bigr) \times V_{y}
+= \Bigl(\operatorname*{Sup}_{i \in I_{y}} U_{i}\Bigr) \times V_{y}
 \]
 Mais on sait déjà que $S \geqslant U' \times V \geqslant U' \times V_{y}$ donc
 \[
-S \geqslant \operatorname*{Sup}(U'_{i}, U_{i}\ i \in I_{y}) \times V_{y}
+S \geqslant \operatorname*{Sup}(U', U_{i}\ i \in I_{y}) \times V_{y}
 \geqslant (U' \cup U'') \times V_{y}
 \]
 
@@ -471,10 +485,15 @@ contredisant au caractère maximal de $U'$, OK.
 
 \subsection*{Cas de produits \struck{infinis} d'une famille quelconque de topos}
 
-On trouve que si tous les facteurs sauf \struck{un seul} \add{au plus} sont
-tels que tout pt ait un système fond. de voisinages (\uncertain{q-s vois.
-ouverts}) quasi-compacts, et si tous sauf au plus un seul, ont \struck{\ill{}}
-voisinages quasi-compacts, alors
+On trouve que si tous les facteurs sauf \add{au plus,} un seul sont
+tels que tout pt ait un système fond. de voisinages (pas néc.\
+ouverts) quasi-compacts, et si tous sauf au plus un seul, \uncertain{sont} \struck{\ill{}}
+\ill{} eux-mêmes quasi-compacts, alors
+\note{« un seul » n'est pas biffé : « au plus, » est écrit au-dessus, relié
+par une accolade. La seconde condition porte sur les facteurs eux-mêmes
+(« eux-mêmes quasi-compacts »), non sur des voisinages ; entre « seul, » et
+« eux-mêmes » : un mot court (« sont » ou « soit »), un mot biffé, un mot
+court non lu}
 \[
 \operatorname{Top}\Bigl(\prod_{i \in I} X_{i}\Bigr) \longrightarrow
 \prod_{i}^{(2)}{}_{(\mathrm{top})} \operatorname{Top}(X_{i})
@@ -482,11 +501,13 @@ voisinages quasi-compacts, alors
 est une équivalence de topos.
 
 C'est essentiellement le même argument, travaillant sur la cat. produit
-\struck{restreint} $\prod' \mathcal{O}_{X_{i}}$ (familles des
-$(U_{i})_{i \in I}$, $U_{i} \in \mathcal{O}_{X_{i}}$ \ill{} $U_{i}$ ;
-$U_{i} = X_{i}$ (\struck{\ill{}} pour \add{presque} tout \ill{} de
+restreint $\prod' \mathcal{O}_{X_{i}}$ (familles des
+$(U_{i})_{i \in I}$, $U_{i} \in \mathcal{O}_{X_{i}}$ pour tt $i$ ;
+$U_{i} = X_{i}$ (\add{plus} \struck{\ill{}} grand objet de
 $\mathcal{O}_{X_{i}}$) pour presque tout $i$) et la « topologie produit » sur ce
 produit.
+\note{« restreint » n'est pas biffé ; ce paragraphe est encadré à gauche et
+dessous d'un trait fléché}
 
 Dans le cas où $I$ est fini, c'est un corollaire immédiat de ce qui précède.
 Dans le cas général, on a $I = \varinjlim_{\alpha} J_{\alpha}$ ($J_{\alpha}$
@@ -503,24 +524,35 @@ parties finies de $I$) d'où
 
 $\mathcal{O}'_{Z}$ est la catégorie des ouverts de $Z$ \add{$= \prod X_{i}$}
 (qui sont images inverses \struck{des} d'ouverts de produits finis
-$\prod_{i \in J_{\alpha}} X_{i} = Z_{\alpha}$. Ils la forment \struck{une}
-alors la topologie \ill{} (\struck{$\varprojlim$}, qui définit \ill{} le
-foncteur précédent, mais aussi la top. plus fine $\pi'$ provenant de la top. de
+$\prod_{i \in J_{\alpha}} X_{i} = Z_{\alpha}$. \struck{Ils} On
+\struck{\uncertain{forme}} a dessus la topologie \add{$\pi$ \uncertain{des bifx}}
+($\varinjlim$, qui \struck{définit} \uncertain{est utilisée} dans le
+\uncertain{foncteur} précédent, mais aussi la top. plus fine $\pi'$ provenant de la top. de
+\note{« $\pi$ des bifx » (bifaisceaux) est ajouté au-dessus de « topologie » ;
+le signe entre parenthèses est une limite à flèche droite, non biffée. La page
+nomme donc ici les deux topologies, $\pi$ et $\pi'$}
 $Z$. Si tous les $X_{i}$ sauf un nb fini sont quasi-compacts [les autres étant
-ce qu'ils veulent] on trouve par un argument analogue \add{à dessus} que les
+ce qu'ils veulent] on trouve par un argument tt analogue \add{à dessus} que les
 top. sont
 
 \page{12}
-$W \in \mathcal{O}'_{Z}$, donc de la forme $U \times Z'_{\alpha}$, les mêmes.
-\struck{Soit en effet} ($U$ un ouvert de $Z_{\alpha}$, et $Z'_{\alpha} =
+les mêmes.
+\struck{Soit en effet} \add{$W \in \mathcal{O}'_{Z}$, donc de la forme $U \times Z'_{\alpha}$,}
+($U$ un ouvert de $Z_{\alpha}$, et $Z'_{\alpha} =
 \prod_{i \in I - J_{\alpha}} X_{i}$, \struck{\ill{}} (d'où $Z = Z_{\alpha}
 \times Z'_{\alpha}$), et soient $(V_{\lambda})_{\lambda \in \Lambda}$,
 $V_{\lambda} \in \mathcal{O}'_{Z}$, avec $W \subset \bigcup_{\lambda}
-V_{\lambda}$ \ill{} prouvons qu'il \struck{\ill{}}
-$\operatorname*{Sup}_{\lambda} W \geqslant U \times Z'_{\alpha}$.
-\struck{\ill{}} $J_{\alpha}$ \ill{} pour les $X_{i}$ ($i \in I - J_{\alpha}$)
-soient \ill{} quelconques, alors $Z'_{\alpha}$ est quasi-compact.
-\note{deux taches d'encre couvrent la fin de deux lignes de ce paragraphe}
+V_{\lambda}$. \ill{} prouvons qu'\uncertain{ils} \struck{\uncertain{existe}} \ill{}
+$\operatorname*{Sup}_{\lambda} W \geqslant$ \add{$W =$} $U \times Z'_{\alpha}$.
+OPS \struck{\ill{}} $J_{\alpha}$ assez grand pour \supplied{que} les $X_{i}$ ($i \in I - J_{\alpha}$)
+soient quasi-compacts, donc $Z'_{\alpha}$ q.\ cpct.
+\note{« $W \in \mathcal{O}'_{Z}$, donc de la forme $U \times Z'_{\alpha}$, »
+est écrit en tête de page et ramené par un trait après « Soit en effet »
+biffé. Une tache d'encre couvre un mot après « $\bigcup_{\lambda}
+V_{\lambda}.$ ». « OPS » (on peut supposer) est en capitales ; la phrase dit
+que, $J_{\alpha}$ étant pris assez grand, les $X_{i}$ restants sont
+quasi-compacts, donc $Z'_{\alpha}$ aussi (le premier passage lisait « soient …
+quelconques »)}
 
 $\forall\, z \in \struck{\ill{}} W$, $\{z\} \times Z'_{\alpha}$ est recouvert
 par un nb fini de $V_{\lambda}$, disons pour $\lambda \in \Lambda_{z}$, donc
@@ -533,7 +565,13 @@ Z'_{\beta(z)}$, avec $V'_{\lambda} \subset \mathcal{O}_{Z_{\beta(z)}}$.
 \{z\} \times \prod_{i \in J_{\beta(z)} - J_{\alpha}} X_{i} \subset
 \bigcup_{\lambda \in \Lambda_{z}} V'_{\lambda} ,
 \]
-donc il existe un voisinage ouvert $U_{z} \ni z$ dans $Z_{\alpha}$ tel que
+\note{le passage qui va de « donc $\exists$ $J_{\beta(z)} \supset
+J_{\alpha}$ » à cette inclusion est entouré d'un cadre au crayon et traversé
+de trois traits obliques au crayon ; « donc il existe » est écrit au crayon à
+la suite de l'inclusion, et repris à l'encre à la ligne suivante. Sous
+« $\{z\} \times Z'_{\alpha}$ » est écrit à l'encre « $\{z\} \times
+Z'_{\alpha,\beta(z)} \times Z'_{\beta(z)}$ »}
+donc $\exists$ un voisinage ouvert $U_{z} \ni z$ dans $Z_{\alpha}$ tel que
 $U_{z} \times Z'_{\alpha} \subset \bigcup_{\lambda \in \Lambda_{z}}
 V_{\lambda}$. Mais alors \struck{\ill{}} on aura l'inclusion
 \[
@@ -564,20 +602,31 @@ Prenons $X_{i}$ discret pour tout $i$, on aura
 munie par la top.
 
 \page{14}
-$\pi$ de $\mathcal{O}'_{Z}$ ainsi que la topologie déduite de la top. produit
+$\pi$ de $\mathcal{O}'_{Z}$ \uncertain{n'est pas} la topologie déduite de la top. produit
 sur $Z = \struck{\prod X_{i}} = \varprojlim_{\alpha} Z_{\alpha}$ (si $I$ infini
-et les $X_{i}$ ne sont pas presque tous finis). \struck{\ill{}} On a une
-famille fond. de voisinages \struck{\ill{}} de $Z$ par un objet de
+et les $X_{i}$ ne sont pas presque tous finis).
+\note{après « $\pi$ de $\mathcal{O}'_{Z}$ » viennent deux mots courts, le
+second souligné de deux traits ; le premier passage lisait « ainsi que ». La
+parenthèse (« si $I$ infini et les $X_{i}$ ne sont pas presque tous finis »)
+n'a de sens qu'avec une négation, et le titre annonce des contre-exemples :
+lu « n'est \emph{pas} », sous réserve}
+\struck{\uncertain{En d'autres termes,} Montrons en effet qu'on
+\uncertain{peut} trouver une fam.} On a une
+famille fond. de \uncertain{recouvrements} \struck{\ill{}} de $Z$ par des objets de
 $\mathcal{O}'$ en associant à tt $z = (x_{i})_{i \in I} \in Z$ une partie finie
-$J(z)$ de $J$, \struck{telle} \add{très}
+$J(z)$ de $J$, \struck{telle} \add{\uncertain{posons}}
 \[
-\struck{\ill{}\ W(z) =} \qquad
+\struck{que \ [\ W(z) =} \qquad
 V_{z} = \{\, z' \in Z \mid z'_{i} = z_{i} \text{ si } i \in J - J(z) \,\} .
 \]
-\struck{La question est de voir si tous ces $(V_{z})_{z \in Z}$} \add{pas} rec.
+La question est de voir si \struck{tous ces} $(V_{z})_{z \in Z}$ est
+\add{\uncertain{tjrs}} \struck{\ill{}} rec.
 pour $\pi$, ou encore
-\note{la page s'arrête ici ; le reste du feuillet est vierge, et un « ? » est
-porté en marge}
+\note{« La question est de voir si » est traversé d'un trait, puis rétabli
+par une ligne de tirets tracée dessous ; seuls « tous ces » et un mot court
+après « est » restent biffés. Au-dessus de « que » biffé, un mot court non lu
+(« alors » ?). La page s'arrête ici ; le reste du feuillet est vierge, et un
+« ? » est porté en marge, au crayon}
 
 \section*{$\varprojlim$ filtrantes de topos essentiels $\widehat{C}$}
 

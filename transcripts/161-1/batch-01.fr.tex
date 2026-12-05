@@ -8,6 +8,7 @@
 % Pass: Fable 5 (claude-fable-5), 2026-08-08 — first pass, unchecked against the pages by a human.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — read again on the facsimile, not checked by a reader. Pp. 3, 5, 7 read a second time (#145); see docs/review/revision-145/161-1.md.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings of the review queue (priority 2) re-read on the facsimile at 400 dpi (2 places); machine pass, not checked by a reader.
+% Revised: Fable 5.2 (claude-fable-5-2), 2026-12-05 — read again on the facsimile, not checked by a reader. Pp. 11, 12 read a second time (#145); see docs/review/revision-145/161-1.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -455,7 +456,9 @@ l'automorphisme d'ordre 2 de $L \otimes L$ ; elle se poursuit à la page
 12 — la page 11 porte une construction intercalée}
 
 \page{11}
-\textbf{Construction.} Soit $\Phi^{c}(C)$ la catégorie formée des
+\textbf{\uncertain{Contraction.}} Soit $\Phi^{c}(C)$ la catégorie formée des
+\note{titre souligné, lu d'abord « Construction » ; le mot n'a pas de $s$
+devant le $t$ (« Contr..tion »), et le paragraphe définit les contractions}
 \struck{familles} couples $(\xi, \gamma)$, où $\xi \in \mathrm{Ob}\,\Phi(C)$,
 $\xi = (I, (L_i)_{i\in I})$ (les $L_i \in \mathrm{Ob}\,C$), et où $\gamma$
 est formé :
@@ -474,11 +477,17 @@ de $I$, qui sont chacune de cardinal 2 et deux à deux disjointes ;
 \note{en marge gauche, en oblique, une définition en partie illisible :
 « $U^{\gamma'} = \bigcup$… »}
 
-Les homs (\uncertain{quitte à des isoms}) de $\Phi^c(C)$ clairs. On trouve
-\uncertain{des foncteurs}
+\struck{\ill{}} Les homs (\uncertain{qui sont des isoms}) de $\Phi^c(C)$ clairs. On trouve
+un foncteur \add{\uncertain{évident} $\Phi^{c}(C) \to \Phi(C)$} (\uncertain{en plus} des foncteurs
+d'inclusion
 \[
 \mathrm{inc},\ \mathrm{res} : \Phi^{c}(C) \longrightarrow \Phi(C)
 \]
+\note{« un foncteur » est au singulier ; à sa suite, en petit et en partie
+sur la ligne, « $\Phi^{c}(C) \to \Phi(C)$ » surmonté d'un mot court (lu
+« évident »), le but étant surchargé ; puis « (en plus des foncteurs /
+d'inclusion », et les deux étiquettes « inc : » et « res : » l'une sur
+l'autre devant la flèche. La parenthèse n'est pas refermée}
 (oubli des indices contractés). $\Phi^{c}(C)$ est aussi une
 $\otimes$-catégorie ass. comm. unitaire ; et res est un $\otimes$-foncteur
 AUC. Ceci dit, on trouve un hom canonique
@@ -490,10 +499,12 @@ AUC. Ceci dit, on trouve un hom canonique
 \page{12}
 donc il n'y a pas d'isom canonique entre $L \otimes L$ et le produit de la
 famille \uncertain{constante sur $I$ de valeur $L$} : il faut, pour choisir
-un tel isom, choisir un ordre total sur $I$. \uncertain{C'est que}, si $I$
-est de cardinal $\geq 2$, il y a a priori \ill{} possibles entre
-$\pi((L_i)_{i\in I})$ et $L^{\otimes 2}$. \note{l'exposant se lit « 2 » là
-où l'on attendrait « $n$ » ; le milieu de la phrase est raturé}
+un tel isom, choisir un ordre total sur $I$. \uncertain{C'est pire} si $I$
+est de cardinal $\geq 2$, il y a \struck{\ill{}} a priori $n!$ isoms.\ possibles entre
+$\pi((L_i)_{i\in I})$ et $L^{\otimes \uncertain{n}}$. \note{« $n!$ isoms.\
+possibles » est net ; l'exposant de $L$ est un petit trait ondulé, lu $n$
+comme dans « $L^{\otimes n}$ » trois lignes plus bas (le premier passage
+lisait 2)}
 
 Mais si $L$ est inversible, la symétrie de $L \otimes L$ s'identifie à un
 élément $\varepsilon(L)$ du groupe $\mathrm{Aut}(\mathbf{1}_C)$, d'ordre 2,
@@ -507,7 +518,7 @@ Inverse d'un élément $L$ inversible : c'est un $L'$ muni d'un isom
 \[
 L \otimes L' \simeq \mathbf{1},
 \]
-\uncertain{d'où aussi}, en appliquant la symétrie, un autre isom
+d'où, en appliquant la symétrie, un autre isom
 \[
 L' \otimes L \simeq \mathbf{1},
 \]
@@ -530,7 +541,7 @@ L' \otimes L \arrow[ur, "\varphi_{L',L}"'] &
 \qquad \psi_{L',L} : L' \otimes L \simeq \mathbf{1}.
 \]
 
-Relations entre $\varphi_{L',L}$ et $\psi_{L',L}$ ?
+Relation entre $\varphi_{L',L}$ et $\psi_{L',L}$ ?
 
 Comme
 \[
@@ -542,18 +553,25 @@ Comme
 \ :\ L \otimes L' \otimes L \to L.
 \]
 
-Pour $q : M \to \mathbf{1}$ :
+$\varphi : M \to \mathbf{1}$
 
 \begin{tikzcd}[column sep=small, row sep=small]
-L \otimes M \arrow[r, "s_{L,M}"] \arrow[d, "L \otimes q"'] &
-M \otimes L \arrow[d, "q \otimes L"] \\
+L \otimes M \arrow[r, "s_{L,M}"] \arrow[d, "L \otimes \varphi"'] &
+M \otimes L \arrow[d, "\varphi \otimes L"] \\
 L \otimes \mathbf{1} \arrow[r, "s_{L,\mathbf{1}}"'] & \mathbf{1} \otimes L
 \end{tikzcd}
 
-\note{sous le carré, les deux coins inférieurs sont reliés à $L$ par des
-isoms ; à droite, trois colonnes de symboles $L\ L'\ L$ esquissent, à la
-manière de ficelles, les deux contractions de $L \otimes L' \otimes L$ et
-la permutation qui les échange, au facteur $\varepsilon$ près}
+\note{la lettre du morphisme $M \to \mathbf{1}$ est le $\varphi$ des
+formules précédentes (même tracé que dans les ficelles), lu d'abord $q$ ; il
+n'y a pas de « Pour ». Sous le carré, les deux coins inférieurs sont reliés à
+$L$ par des isoms. À droite, deux ficelles : « $L\ L'\ L$ » avec un crochet
+sous les deux premiers facteurs et une flèche $\varphi$ vers $\mathbf{1}$ ;
+puis « $L\ L'\ L$ » avec un crochet sous les deux derniers, une seconde ligne
+« $L\ L\ L'$ » (les deux facteurs échangés), un trait épais et une flèche
+$\varphi$ vers $\mathbf{1}$. Plus à droite, derrière un grand crochet marqué
+$\varepsilon$, trois lignes : « $L\ L'\ L$ », « $L\ L^{\varepsilon}\ L'$ »,
+« $\varepsilon\ L\ L'\ L$ » : les deux contractions de $L \otimes L' \otimes
+L$ et la permutation qui les échange, au facteur $\varepsilon$ près}
 
 \section*{Théories et constructions (page 13)}
 
