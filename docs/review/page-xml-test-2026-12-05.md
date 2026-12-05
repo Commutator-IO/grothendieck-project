@@ -3,8 +3,10 @@
 Issue #260 asked what it takes to produce line-level ground truth (PAGE XML, 2019 schema) for one
 folder, so that the HTR-United tools reviewed in #163 (HTRVX, HUMGenerator, HTRUC) could run on
 the edition, and whether to do it at scale. This is the report. The tool is
-`scripts/page-xml.py`; everything it writes stays in `exports/page-xml/<cote>/`, which is
-git-ignored (Montpellier's facsimiles, and #31 for any line-level ground truth).
+`scripts/page-xml.py`, which writes to `exports/page-xml/<cote>/` (git-ignored). The text
+outputs of this test are committed with `git add -f`: `seg/` (line boxes), `align/` (the
+alignment) and `xml/` (PAGE XML). The page images, strips and overlays, rendered from
+Montpellier's facsimiles, stay local.
 
 ## What was done
 
