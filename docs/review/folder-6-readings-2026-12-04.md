@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. Pp. 47–48, Barsotti's isogeny question
 
-- [ ] 6 p47 batch-03:222 | reading | last line but one, « forment une famille de dim … au plus » : the digit | « 1 » (flagged; a hooked vertical stroke with a short foot) | « 2 » (the first pass) | P1
+- [ ] 6 p47 batch-03:222 | reading | last line but one, « forment une famille de dim … au plus » : the digit | « 1 » (flagged; a hooked vertical stroke with a short foot) | « 2 » (the first pass) | P0
 - [ ] 6 p47 batch-03:214 | reading | the insertion after « A et B isogènes », first sign | « même si A et B simples » (flagged; two short horizontal strokes read as his abbreviation of « même ») | « = si A et B simples » (the first pass) | P3
 - [ ] 6 p48 batch-03:228 | reading | first line, « tte … isogène à E×F » : the noun | « courbe » (flagged) | « variété », abbreviated | P3
 

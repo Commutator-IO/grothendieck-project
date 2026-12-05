@@ -19,7 +19,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 ## 2. P. 191, the remark on R3 and the Corollaire
 
 - [ ] 29 p191 batch-10:517 | reading | « R3 signifie que la topologie est … fine que la canonique » : the overwritten word before « fine » | « moins » (flagged, the word the mathematics wants) | « plus » | P2
-- [ ] 29 p191 batch-10:524 | reading | Corollaire, the word in quotation marks after the R_S′ that has no tilde | « sera » (flagged) : R_S′ is the subcategory of locally constant finite objects of its topos | « sur » (first pass) : a stack in toposes over that subcategory | P1
+- [ ] 29 p191 batch-10:524 | reading | Corollaire, the word in quotation marks after the R_S′ that has no tilde | « sera » (flagged) : R_S′ is the subcategory of locally constant finite objects of its topos | « sur » (first pass) : a stack in toposes over that subcategory | P0
 
 ## 3. P. 197, Prop. 6 and its second corollary
 

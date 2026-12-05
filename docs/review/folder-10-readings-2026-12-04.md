@@ -14,7 +14,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 12, the C-polarisations form a polarisation
 
-- [ ] 10 p12 batch-01:509 | reading | 15) c), last line, after « Alors M ↦ P(M) est une polarisation de ℳ, » | « à cela près que les P(M) peuvent en fait être tous = ∅ » (flagged; the oblique stroke crosses the circle of ∅) | « et ceci prouve que les P(M) peuvent en fait être tous ≠ ∅ » (the first pass) | P1
+- [ ] 10 p12 batch-01:509 | reading | 15) c), last line, after « Alors M ↦ P(M) est une polarisation de ℳ, » | « à cela près que les P(M) peuvent en fait être tous = ∅ » (flagged; the oblique stroke crosses the circle of ∅) | « et ceci prouve que les P(M) peuvent en fait être tous ≠ ∅ » (the first pass) | P0
 - [ ] 10 p12 batch-01:508 | reading | 15) c), after « Soit, pour tt M » | « donné » (flagged) | « de poids i » (the first pass) | P3
 - [ ] 10 p12 batch-01:540 | reading | Re NB, before « rep. de G′ (sur laquelle η opère ±1) admette une C-polarisation » | « toute » (flagged; the word is struck then underlined twice) | another word | P2
 
@@ -36,4 +36,4 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 5. P. 65, the classes u(ξ)
 
-- [ ] 10 p65 batch-04:346 | reading | « des classes u(ξ) pour tous les homomorphismes u de G » and, line 361, « quand on connait les u(ξ) pour u : G → Z* » : the subscript of u in both places | cancelled in both places (inked over at the first, a small blue index crossed out at the second) : u(ξ) | standing as σ : u_σ(ξ) (the first pass) | P1
+- [ ] 10 p65 batch-04:346 | reading | « des classes u(ξ) pour tous les homomorphismes u de G » and, line 361, « quand on connait les u(ξ) pour u : G → Z* » : the subscript of u in both places | cancelled in both places (inked over at the first, a small blue index crossed out at the second) : u(ξ) | standing as σ : u_σ(ξ) (the first pass) | P0

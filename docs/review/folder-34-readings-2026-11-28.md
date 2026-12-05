@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 167, hypothesis a) of Théorème 1.4
 
-- [ ] 34 p167 batch-09:147a | reading | a), the pale line between a) and b) : the predicate between « X̄ ou Y » and « sur S est de codim ≥ 2 dans X̄_s » | illegible | « n'est pas plat » or « n'est pas lisse » | P1
+- [ ] 34 p167 batch-09:147a | reading | a), the pale line between a) and b) : the predicate between « X̄ ou Y » and « sur S est de codim ≥ 2 dans X̄_s » | illegible | « n'est pas plat » or « n'est pas lisse » | P0
 - [ ] 34 p167 batch-09:147b | reading | a), end of the first line, darker ink | « l'ens. des » (flagged) | « les composantes des » (the first reading) | P1
 
 ## 2. P. 167, the rest of the statement

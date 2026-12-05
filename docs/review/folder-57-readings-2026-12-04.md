@@ -15,7 +15,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 ## 1. Pp. 43–49, rigid groups and the rigidity theorem
 
 - [ ] 57 p43 batch-03:81 | reading | second Proposition, the word inserted after « le morphisme G →n G est » | « non ramifié » (flagged), as in the Lemma of p. 44 | « surjectif » (the earlier reading) | P2
-- [ ] 57 p45 batch-03:136 | reading | Théorème de rigidité, the small light word inserted after « G un schéma en groupes » | « comm. » (flagged), which the finding and the edition take as the hypothesis G commutative | another word, the theorem then stated for any G of finite type | P1
+- [ ] 57 p45 batch-03:136 | reading | Théorème de rigidité, the small light word inserted after « G un schéma en groupes » | « comm. » (flagged), which the finding and the edition take as the hypothesis G commutative | another word, the theorem then stated for any G of finite type | P0
 - [ ] 57 p46-47 batch-03:156 | reading | Cor. 2 (i) « les fibres de S′ → S sont … connexes », and the same abbreviation on p. 47, line 186 | « géom. » (flagged in both places) | « absol. » (absolument connexes, the same meaning) | P3
 - [ ] 57 p49 batch-03:214a | reading | Cor. 4, the two words after « morphisme de préschémas » | « loc. noeth. » (flagged) | « absol. connexes » | P2
 - [ ] 57 p49 batch-03:214b | reading | Cor. 4, « On suppose que f est fid. plat et de type fini, … que S′ et S sont des spectres de corps » | « ou » (flagged) | « et » (the earlier reading) | P2

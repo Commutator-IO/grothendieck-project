@@ -28,5 +28,5 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 ## 4. P. 169
 
 - [ ] 43 p169 batch-09:481 | reading | second paragraph, after « une extension de G par Γ » | « n'a pas d'autom. non triviaux, on peut appliquer à Ext¹ … on obtient un foncteur en S' » | « … par la méthode …, en appliquant à Ext¹ … on obtient une fonction en S' » (earlier reading) | P2
-- [ ] 43 p169 batch-09:506 | reading | last line, what the functor Ext¹(G_a, Z/pZ) is representable among | « pro-schémas parfaits » | « préschémas parfaits » | P1
+- [ ] 43 p169 batch-09:506 | reading | last line, what the functor Ext¹(G_a, Z/pZ) is representable among | « pro-schémas parfaits » | « préschémas parfaits » | P0
 - [ ] 43 p169 batch-09:509 | reading | oblique margin note facing the formula, the reference | « cf exposé Groth. au Séminaire Chevalley sur les groupes algébriques I (Exposé 7) » | « cf exposé Groth. … sur les isogénies (Exposé 7) » (earlier reading) | P2
