@@ -37,7 +37,8 @@ the same way here over the 639 batch files:
     inventory's title verbatim and should keep them; the ones in running text
     (33/batch-07, 76, 135, 149, 150) are slips to put inside `$…$`;
   - **two signs for one use**: the apostrophe is straight (') about 65,000
-    times and curly (’) 63 times, almost all in folder 119; quotation marks are
+    times and curly (’) on 36 lines of prose, 32 of them in folder 136;
+    « 3° » is also written « 3º » with the masculine ordinal (54 lines); quotation marks are
     « » 26,000 times and “ ” 117 times (25 folders, mostly English passages,
     which may be deliberate); en dash – 47 times beside em dash — 1,874 times;
   - **odd single characters**: a combining macron (27/batch-02:115), Greek
@@ -48,14 +49,15 @@ These are the "two characters for the same purpose" ChocoMufin is built to flag.
 A table would `allow` the expected set, keep `\foldertitle` out of the check,
 and fail on new characters as they appear in later passes.
 
-**Recommendation.** Adopt the *method*, not necessarily the package: a
-committed `characters.csv` (char, allow, replacement, comment) and a check of
-`transcripts/` against it. ChocoMufin itself, run on a text export, does this
-directly; the same check is about forty lines in `scripts/` with no new
-dependency, and could reuse `render.mjs`'s parser so that math, `\note{}`
-and the critical-apparatus macros are cut exactly as the renderer cuts them.
-Either way the table is the useful artefact. The slips listed above are left
-for a separate change.
+**Done in this PR.** The method is adopted, without the package:
+`scripts/characters.csv` is a ChocoMufin-style table (char, codepoint, name,
+allow, replacement, comment) and `scripts/check-characters.mjs` checks the
+prose of every batch against it, after cutting the mathematics and skipping
+comments and `\foldertitle{}`. Every character must be allowed or mapped:
+’ → ' and º → ° are mapped, Unicode mathematics outside `$…$` is reported as
+unlisted. On today's files it reports 121 findings (54 º, 36 ’, and the
+mathematical symbols above). The slips themselves are left for a separate
+change.
 
 ### 2. Is it worth producing ALTO or PAGE beside the LaTeX?
 
@@ -84,7 +86,11 @@ to it.
 
 ### 3. Is a GitHub Actions check of this kind useful next to our CI?
 
-**Only the character check, and only once the table exists.** The deploy
+**Only the character check, which this PR adds.** It runs in `deploy.yml`
+(npm `check-characters`) before *Render transcripts*, on pushes and pull
+requests, in report mode: findings appear as warning annotations on their
+lines and the step does not fail. Once the slips are fixed, `--strict` makes
+it fail on any new character. The deploy
 workflow already renders every transcription, exports and validates the TEI,
 and checks the TEI view against the `.tex` view. HTRVX, HUMGenerator and HTRUC
 check ALTO/PAGE files and a catalogue record, which this repository does not
@@ -113,19 +119,10 @@ Bourbaki documents (no AI work, no new public content) do not change this.
 Either could serve as a baseline if an HTR experiment on the fonds is ever
 wanted (question 2); neither is needed by the current pipeline.
 
-## Who to ask
-
-The issue names Chahan Vidal-Gorène. HAL lists his publications of 2024–2026
-under the École nationale des chartes – PSL (Centre Jean Mabillon), Calfa and
-the LIPN (Université Sorbonne Paris Nord). He would be the person to ask about
-line-level ground truth for mathematical handwriting, if question 2 is ever
-reopened. No message was drafted or sent.
-
 ## Proposed next steps
 
-1. A `characters.csv` table for `transcripts/` and a check against it
-   (separate PR), first in report mode, then failing CI.
-2. A pass correcting the slips in running text found above (Unicode math
-   outside `$…$`, the curly apostrophes of folder 119, the combining macron).
+1. A pass correcting the 121 findings (Unicode mathematics outside `$…$`,
+   the curly apostrophes of folder 136, º for °, the combining macron).
+2. Then `--strict` in CI.
 3. Close the ALTO/PAGE and catalogue questions as "not now", to reopen after
    #31.
