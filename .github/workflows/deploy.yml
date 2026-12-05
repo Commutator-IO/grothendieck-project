@@ -98,6 +98,12 @@ jobs:
       # A file the renderer refuses (a construct outside the subset) fails the
       # step. It used to print a warning and exit 0, so a refused batch simply
       # vanished from the site with a green build.
+      # The characters of the transcriptions against scripts/characters.csv
+      # (#163, after HTR-United's ChocoMufin): a character the table neither
+      # allows nor maps fails the build, with an annotation on its line.
+      - name: Check the characters of the transcriptions
+        run: npm run check-characters -- --strict
+
       - name: Render transcripts
         if: env.RENDER_TRANSCRIPTS == 'true'
         run: npm run render
