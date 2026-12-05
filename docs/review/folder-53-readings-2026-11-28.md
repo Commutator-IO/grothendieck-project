@@ -19,7 +19,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 2. P. 21, Rectification
 
-- [ ] 53 p21 batch-02:90 | reading | end of the Rectification, « alors G est un objet … » | « groupe » (flagged) | « gr.-pr. » (the earlier reading) | P0
+- [ ] 53 p21 batch-02:90 | reading | end of the Rectification, « alors G est un objet … » | « groupe » (flagged) | « gr.-pr. » (the earlier reading) | P1
 - [ ] 53 p21 batch-02:128 | reading | « la structure … » before D → D ⊠ D | « supplémentaire » (flagged) | « co-algébrique » (the earlier reading) | P3
 
 ## 3. P. 30, last line of the Dém.

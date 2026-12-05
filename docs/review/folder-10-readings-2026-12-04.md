@@ -14,7 +14,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 12, the C-polarisations form a polarisation
 
-- [ ] 10 p12 batch-01:509 | reading | 15) c), last line, after « Alors M ↦ P(M) est une polarisation de ℳ, » | « à cela près que les P(M) peuvent en fait être tous = ∅ » (flagged; the oblique stroke crosses the circle of ∅) | « et ceci prouve que les P(M) peuvent en fait être tous ≠ ∅ » (the first pass) | P0
+- [ ] 10 p12 batch-01:509 | reading | 15) c), last line, after « Alors M ↦ P(M) est une polarisation de ℳ, » | « à cela près que les P(M) peuvent ne pas être tous ≠ ∅ » (flagged; present since the machine look of 2026-12-05: « ne pas » has the shape of the « pas » of the last line of the page, and the sign before ∅ carries a tick) | « à cela près que les P(M) peuvent en fait être tous = ∅ » (the reading of 2026-12-04), or « et ceci prouve que les P(M) peuvent en fait être tous ≠ ∅ » (the first pass) | P1
 - [ ] 10 p12 batch-01:508 | reading | 15) c), after « Soit, pour tt M » | « donné » (flagged) | « de poids i » (the first pass) | P3
 - [ ] 10 p12 batch-01:540 | reading | Re NB, before « rep. de G′ (sur laquelle η opère ±1) admette une C-polarisation » | « toute » (flagged; the word is struck then underlined twice) | another word | P2
 

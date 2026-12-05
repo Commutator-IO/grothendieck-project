@@ -18,5 +18,5 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 2. P. 145, the theorem and the question
 
-- [ ] 119 p145 batch-08:59 | reading | end of the conditions on f, head of the line after the underlined « et » | « connexes » (fibres loc. connexes et connexes) | another word ending in « exes » | P0
+- [ ] 119 p145 batch-08:59 | reading | end of the conditions on f, head of the line after the underlined « et » | « connexes » (fibres loc. connexes et connexes) | another word ending in « exes » | P1
 - [ ] 119 p145 batch-08:65 | reading | the question at the foot, second line, before « des feuilletages » | « avec » (flagged) | « comme » | P3
