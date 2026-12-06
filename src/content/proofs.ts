@@ -1235,17 +1235,6 @@ export const PROOFS: Proof[] = [
     theorems: ["q_sigma", "quadric_unique", "halfDisc_q", "det_qMat4", "norm_disc", "isUnit_det_qMat4_iff", "qHom_smooth", "qMat4_ker_char_five", "qHom_singular_iff"],
   },
   {
-    folder: "77",
-    batch: 5,
-    page: "85",
-    name: "Extension across 2: condition c) without « étale »",
-    statement: "For A noetherian with 2 regular, A/2A a normal domain and Δ ∉ 2A, the page's condition c) — a finite extension B_Δ of A_Δ with (B_Δ)₂ ≅ A_{2Δ}[U]/(U² − Δ), « étale » struck — would imply a) Δ = b² − 4c with b, c ∈ A.",
-    found: "False as the page writes it. For A = ℤ, Δ = 3, B_Δ = ℤ[1/3][U]/(U² − 3) is finite and free of rank 2, inverting 2 gives ℤ[1/6][U]/(U² − 3), yet 3 ≠ b² − 4c since b² − 4c ≡ 0, 1 mod 4. The localisation step (R[U]/(U² − d))_s ≅ R_s[U]/(U² − d) is proved over any commutative ring. This B_Δ is not étale (discriminant 12), so the reading's version with « finie étale » is untouched; it is not formalised.",
-    verdict: "false on the page",
-    lean: "lean/Grothendieck/RingTheory/Folder77.lean",
-    theorems: ["extension_across_two_counterexample", "quadAlg_away", "sq_sub_four_mul_ne_three"],
-  },
-  {
     folder: "19",
     batch: 1,
     page: "7–11",
