@@ -221,6 +221,29 @@ Sur $C = \mathbb Z \sqcup \mathbb Z$, les deux copies sont décalées d'un cran 
 La réunion disjointe est nécessaire : sur une seule copie de $\mathbb Z$, un $e_m^*$ sur deux est pleinement fidèle, puisque $r_m e_m = \mathrm{id}$. Les deux copies décalées d'un cran font qu'aucun $F_k$ ne l'est. Une note de la lecture, à la page~81, tient une chaîne infinie dans les deux sens pour impossible \q{dans des situations très générales} ; l'exemple montre qu'elle existe entre topos de préfaisceaux. La suggestion de la page, un $g$ à la fois adjoint à gauche et à droite de $f$, n'est pas celle suivie ici.
 \end{remarque}
 
+La moitié inférieure de la page~79, non barrée, suit cette suggestion (\lot{19}{4}{79} ; lecture machine des 4 et 5 décembre 2026 sur le fac-similé, qu'aucun lecteur n'a vérifiée, le mot \q{nul} étant signalé) : \q{OK. On prend $C$ une catégorie ayant un objet nul $e$, mais telle que le foncteur constant $C \to C$ défini par $f(x) = e$ ne soit pas pl.\ fidèle, i.e.\ $C$ non une catégorie discrète, donc $C$ contient au moins $x \neq e$.} L'exemple minimal qui suit a deux objets $e$, $a$ et trois flèches $u : a \to e$, $v : e \to a$, $w = v \circ u$, avec $u \circ v = \mathrm{id}_e$, et la page ajoute qu'il faut dire ce qu'est $w^2$ : \q{on peut prendre $w^2 = \mathrm{id}_a$ ou $w^2 = w$ au choix}.
+
+\noindent\emph{L'idée.} Un objet nul est à la fois initial et final : les flèches $x \to e$ et $e \to y$ sont uniques, et elles fournissent l'unité et la coünité d'une adjonction du foncteur constant $f$ avec lui-même. La restriction des préfaisceaux le long de $f$ est alors adjointe à elle-même des deux côtés. Elle oublie tout ce qui ne passe pas par $e$, et n'est donc pas fidèle dès qu'un objet n'est pas nul.
+
+\begin{encadre}
+\begin{theoreme}[D'après la page 79, le foncteur constant en un objet nul\piste{19-adjoint-chains-length-n}]\label{thm:19-nul}\verifie[\leanblobmain]{CategoryTheory/Folder19ZeroObject}\leavevmode
+\begin{enumerate}
+\item Soient $C$ une catégorie, $e$ un objet nul de $C$ et $f : C \to C$ le foncteur constant de valeur $e$. Alors $f$ est adjoint à gauche et à droite de lui-même ; il est plein, et il est fidèle si et seulement si tout objet de $C$ est nul.
+\item Si de plus $C$ est petite et a un objet non nul, la restriction $f^*$ des préfaisceaux le long de $f$ forme une chaîne $\cdots \dashv f^* \dashv f^* \dashv \cdots$ infinie dans les deux sens, dont aucun terme n'est fidèle, donc aucun pleinement fidèle.
+\item Soient $u : a \to e$ et $v : e \to a$ avec $u \circ v = \mathrm{id}_e$, et $w = v \circ u$. Alors $w^2 = w$ ; si $w^2 = \mathrm{id}_a$, alors $w = \mathrm{id}_a$, et $a$ est nul.
+\item La catégorie à deux objets $e$, $a$ dont les flèches non identiques sont $u$, $v$ et $w = v \circ u \neq \mathrm{id}_a$, avec $u \circ v = \mathrm{id}_e$ et $w^2 = w$, a $e$ pour objet nul et $a$ non nul ; la chaîne de~2 existe sur ses préfaisceaux.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}[Esquisse]
+1. L'unité $x \to e$ et la coünité $e \to y$ sont les flèches nulles, et les identités triangulaires valent parce que toute flèche de source $e$ est unique. Toute flèche $e \to e$ est l'identité, donc $f$ est plein. Si $f$ est fidèle, $\mathrm{id}_x$ et $x \to e \to x$, qui ont la même image, sont égales, et $x$ est nul. 2. Une adjonction $f \dashv f$ donne $f^* \dashv f^*$ sur les préfaisceaux. Pour $x$ non nul, les images par le plongement de Yoneda de $\mathrm{id}_x$ et de $x \to e \to x$ sont distinctes, mais leurs restrictions le long de $f$ coïncident, toute flèche $e \to x$ étant la flèche nulle. 3. $w^2 = v (u v) u = v u = w$ ; si $w^2 = \mathrm{id}_a$, $u$ et $v$ sont inverses l'un de l'autre et $a \simeq e$. 4. se vérifie sur la table de composition. (Lean : \href{\leanblobmain/CategoryTheory/Folder19ZeroObject.lean}{\texttt{constAdj}, \texttt{const\_full}, \texttt{const\_faithful\_iff}, \texttt{zeroChain\_adj}, \texttt{zeroChain\_not\_fullyFaithful}, \texttt{comp\_idem}, \texttt{eq\_id\_of\_sq\_eq\_id}, \texttt{isZero\_of\_sq\_eq\_id}, \texttt{ex\_isZero\_e}, \texttt{ex\_not\_isZero\_a}, \texttt{ex\_relations}, \texttt{ex\_chain}}.)
+\end{proof}
+
+\begin{remarque}
+Ajouté le 5 décembre 2026. La page répond ainsi à sa propre Question, plus simplement que le théorème~\ref{thm:19-infinie}, si la lecture \q{nul} se confirme. Deux points de la page sont à corriger. La glose \q{$C$ non une catégorie discrète} est nécessaire mais ne suffit pas : une catégorie à deux objets, tous deux nuls, n'est pas discrète, et $f$ y est une équivalence ; ce qu'il faut, c'est un objet non nul, et \q{$C$ contient au moins $x \neq e$} doit se lire ainsi. Le choix \q{$w^2 = \mathrm{id}_a$} n'est pas possible : il rend $a$ nul et l'exemple s'effondre ; seul $w^2 = w$ convient. L'ordre des feuillets 80, 79, 81 que propose la piste \texttt{19-p79-continues-p80-question} n'intervient pas.
+\end{remarque}
+
 \noindent\emph{L'idée.} Quand les $f_j$ commutent aux produits, une flèche $a : X \to \varphi X$ est une matrice de flèches $u_{ki} : X_k \to \varphi_{ki}(X_i)$, et les axiomes de coalgèbre se lisent entrée par entrée, les $\lambda_{kji}$ tenant lieu de comultiplication. Si les $g_i$ sont pleinement fidèles, les coünités $\varepsilon_i$ sont inversibles et fixent les entrées diagonales ; il ne reste que les deux entrées croisées $u'$, $u''$, et la coassociativité se réduit aux deux triangles.
 
 \begin{encadre}
