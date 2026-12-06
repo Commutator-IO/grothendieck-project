@@ -169,7 +169,7 @@ Sinon le théorème~\ref{thm:77-p85}, appliqué à $A = \mathbf Z$, $\Delta = 3$
 \end{proof}
 
 \begin{remarque}
-L'hypothèse noethérienne de la page est inutile. La démonstration de l'édition passe par une présentation monogène de $B_\Delta \otimes A_{\mathfrak p}$ et son discriminant ; celle-ci la remplace par la réduction de $C/2C$ et la séparabilité de ses corps résiduels, ce qui évite le calcul du rang. L'implication a) $\Rightarrow$ c) et l'existence de l'isomorphisme sont démontrées ci-dessous (théorème~\ref{thm:77-p85-ac}) ; la condition b), donc les implications a) $\Rightarrow$ b) $\Rightarrow$ c) dans l'ordre de la page, et le corollaire~3 (page~63) ne sont pas formalisés.
+L'hypothèse noethérienne de la page est inutile. La démonstration de l'édition passe par une présentation monogène de $B_\Delta \otimes A_{\mathfrak p}$ et son discriminant ; celle-ci la remplace par la réduction de $C/2C$ et la séparabilité de ses corps résiduels, ce qui évite le calcul du rang. L'implication a) $\Rightarrow$ c) et l'existence de l'isomorphisme sont démontrées ci-dessous (théorème~\ref{thm:77-p85-ac}) ; la condition b) et les implications a) $\Rightarrow$ b) $\Rightarrow$ c) dans l'ordre de la page le sont aussi, depuis le 6 décembre 2026 (théorème~\ref{thm:77-p85-abc}) ; le corollaire~3 (page~63) et la version globale de la page~86 ne sont pas formalisés.
 \end{remarque}
 
 \noindent\emph{L'idée.} Si $\Delta = b^2 - 4c$, le polynôme $U^2 + bU + c$ a pour discriminant $\Delta$, inversible sur $A_\Delta$ : l'identité $(2U + b)^2 = 4(U^2 + bU + c) + (b^2 - 4c)$ en fait une algèbre étale standard, et $U \mapsto (V - b)/2$ la ramène à $V^2 = \Delta$ dès que $2$ est inversible. Pour l'existence, toute algèbre finie étale sur $A_\Delta$ qui devient $A_{2\Delta}[V]/(V^2 - \Delta)$ quand on inverse~$2$ s'identifie à la clôture intégrale de $A_\Delta$ dans cette algèbre.
@@ -190,6 +190,27 @@ L'hypothèse noethérienne de la page est inutile. La démonstration de l'éditi
 
 \begin{remarque}
 Les énoncés 1 et~3 sont ajoutés le 5 décembre 2026. L'énoncé~1 ne demande rien à $A$ : ni $2$ régulier, ni $A/2A$ normal, ni $\Delta \notin 2A$. L'énoncé~3 n'utilise pas que $A/2A$ soit intégralement clos ; joint au théorème~\ref{thm:77-p85}, qui fournit $b$ et $c$, il donne la clause de la page selon laquelle l'extension de c) est déterminée à isomorphisme unique près, sous les hypothèses de la proposition sans l'hypothèse noethérienne, mais les deux ne sont pas réunis en un seul énoncé Lean. Tout repose sur la lecture \q{finie étale} de c), relecture machine du 5 décembre 2026 sur le fac-similé, vérifiée par Michel Hua (\#35).
+\end{remarque}
+
+\noindent\emph{L'idée.} Pour a) $\Rightarrow$ b), on prend l'algèbre $A[U]/(U^2 + bU + c)$ que suggère le NB de la page~83 : elle est libre de base $1, U$ sur $A$, et son changement de base à $A_\Delta$ est l'algèbre $A_\Delta[U]/(U^2 + bU + c)$ du théorème~\ref{thm:77-p85-ac}. Pour b) $\Rightarrow$ c), on prend $B_\Delta$ lui-même.
+
+\begin{encadre}
+\begin{theoreme}[Page 85, la condition b) et a) $\Leftrightarrow$ b) $\Leftrightarrow$ c), avec \q{finie étale}\piste{77-discriminant-extension-across-2}]\label{thm:77-p85-abc}\verifie[\leanblobmain]{RingTheory/Folder77}\leavevmode
+Soient $A$ un anneau commutatif et $\Delta \in A$. Appelons b) la condition : il existe une $A$-algèbre $B$ finie et projective, de rang~$2$ en tout idéal premier, telle que $B_\Delta = A_\Delta \otimes_A B$ soit étale sur $A_\Delta$ et que $(B_\Delta)_2 \simeq A_{2\Delta}[U]/(U^2 - \Delta)$ comme $A_\Delta$-algèbres.
+\begin{enumerate}
+\item Si $\Delta = b^2 - 4c$ avec $b, c \in A$, l'algèbre $B = A[U]/(U^2 + bU + c)$ satisfait b).
+\item Si $B$ satisfait b), $B_\Delta$ est une $A_\Delta$-algèbre finie étale munie d'un isomorphisme de $A_\Delta$-algèbres $(B_\Delta)_2 \simeq A_{2\Delta}[U]/(U^2 - \Delta)$ : la condition c) est satisfaite.
+\item Sous les hypothèses du théorème~\ref{thm:77-p85}, les conditions a), b) et c) sont équivalentes.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}[Esquisse]
+1. L'algèbre $A[U]/(U^2 + bU + c)$ est libre de rang~$2$, donc de rang~$2$ en tout premier ; son changement de base à $A_\Delta$ est $A_\Delta[U]/(U^2 + bU + c)$, étale par le théorème~\ref{thm:77-p85-ac}, dont l'isomorphisme, transporté le long de ce changement de base, donne $(B_\Delta)_2 \simeq A_{2\Delta}[U]/(U^2 - \Delta)$. 2. La finitude passe au changement de base. 3. découle de 1, de~2 et du théorème~\ref{thm:77-p85-ac}. (Lean : \href{\leanblobmain/RingTheory/Folder77.lean}{\texttt{Prop85B}, \texttt{rankAtStalk\_quadAlgBC}, \texttt{prop85TensorEquiv}, \texttt{prop85\_a\_imp\_b}, \texttt{prop85\_b\_imp\_c}, \texttt{prop85\_tfae}}.)
+\end{proof}
+
+\begin{remarque}
+Ce théorème est ajouté le 6 décembre 2026. Lire \q{extension quadratique} comme une algèbre finie localement libre de rang~$2$, $B_\Delta$ comme $A_\Delta \otimes_A B$ et $B_{2\Delta}$ comme $(B_\Delta)_2$ est le choix de l'édition. Les énoncés 1 et~2 ne demandent rien à $A$ ; l'énoncé~3 se passe de l'hypothèse noethérienne de la page.
 \end{remarque}
 
 \rubrique{Non démontré ici} Une expression de $C$ en rang pair $2n \geq 6$ ; le développement de $\Delta$ en graphes des pages~65 à~67 ; les équivalences de la page~127 entre l'inversibilité de $\delta'(q)$, la lissité de $V(q)$ et l'isomorphie locale à la forme standard ; l'invariance de $q$ à une unité près et $\lambda = 1$ en rang au moins~$3$ (page~123) ; l'équivalence du Scholie (page~120) entre les $(P, Q, H)$ et les $(T, q, a)$ ; la version schématique et la version tordue de la sphère (pages~98 à~116) ; la symétrie (22) du rang impair et la structure $G \simeq G^0 \times \mathbf Z/2$ annoncée page~125 ; les parties I à~III et~V du dossier : revêtements quadratiques, extension à travers~$2$ (hors la proposition de la page~85, ci-dessus), groupes orthogonaux.
