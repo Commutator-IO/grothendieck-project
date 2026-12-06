@@ -235,6 +235,14 @@ const DRAFTS: ArticleItem[] = [
     more: [{ label: 'Version française', href: '/article/grothendieck-bridges-notes-fr.pdf' }],
   },
   {
+    id: 'article-lemma9',
+    title: 'An exercise of Grothendieck and Lemma 9 of Lochak–Schneps',
+    lang: 'English',
+    what: "Draft note. Folder 145, p. 35 (1981) leaves as « Exercice ! » that l_∞^p l₁^p l₀^p = 1, for a unit p and l_∞ l₁ l₀ = 1 in the profinite free group, forces p = 1; Lochak and Schneps assert the same fact without proof in Lemma 9 of their 1997 Inventiones paper, in other variables and for another range of exponents. The note gives the change of variables, compares the two ranges, and proves by a dihedral quotient, checked in Lean, that the relation holds exactly for p ∈ {0, 1} in Ẑ. Probably folklore; no priority claimed.",
+    pdf: '/article/grothendieck-lemma9.pdf',
+    src: 'docs/lemma9/article.tex',
+  },
+  {
     id: 'article-dualities',
     title: 'Stone-type dualities from one bridge',
     lang: 'English',
