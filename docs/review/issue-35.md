@@ -246,3 +246,14 @@ A draft answer to a MathOverflow question on the Grothendieck–Teichmüller con
 - [ ] **142, p. 99:** condition 1), read as « c'est sûrement la plus importante de toutes, et de très loin ! », « et de » doubtful.
 - [ ] **147, p. 59:** the four « élémentaires » cases of modular dimension ≤ 2, and the end of the sentence that follows: « impliqués dans ces cas, donnera la clef pour une compréhension complète dans le cas général ».
 
+# Checks asked by the draft notes (2026-12-06)
+
+### What must a person check before a draft note goes further?
+
+Each draft note on the Built page ends with a list « To check »: what no person has yet checked, the reading of the page or a point of the literature or of the argument. The list of the note on Lemma 9 of Lochak–Schneps (docs/lemma9, https://grothendieck.commutator.io/article/grothendieck-lemma9.pdf) is put here, one item each.
+
+- [ ] **145, p. 35 — lemma9 1, facsimile:** the reading of page 35 on the facsimile: « Il » or « Je »; « même »; « revient au ≡ »; and the corrected order of (13).
+- [ ] **145, p. 35 — lemma9 2, literature:** whether a proof of the profinite statement is in print: Drinfeld (1990), §4; Ihara's ICM address (1990) and his paper on the embedding of Gal(Q̄/Q) into GT̂; Nakamura (1994); Lochak–Schneps (1994); Harbater–Schneps (2000); the description of E_II in Schneps's survey of GT̂, §1.3; exercises in textbooks on profinite groups.
+- [ ] **145, p. 35 — lemma9 3, mathematics:** the change of variables of §3 of the note, against relation (II) in Lochak–Schneps 1997, p. 572, and in Drinfeld.
+- [ ] **145, p. 35 — lemma9 4, mathematics:** the change of variables of §3 and the remark of §4 (for p = e the relation holds in every finite nilpotent quotient but fails in S₃), which are not checked in Lean.
+- [ ] **145, p. 35 — lemma9 5, literature:** the two Hexagon drafts the note situates: Theorem E(b) for the pair of pants, and Lemma 3.1 for f = 1.

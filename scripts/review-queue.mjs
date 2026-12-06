@@ -653,6 +653,46 @@ for (const raw of body.split('\n')) {
     }
   }
 
+  // The « To check » list of a draft note (docs/<note>/): a facsimile reading for the readers of the
+  // hand, a point of the literature or of the argument for the mathematicians (2026-12-06).
+  if (section.startsWith('Checks asked by the draft notes')) {
+    const q = /^\*\*(\d+(?:-\d+)?)(?:,\s*pp?\.\s*([\d–, -]+))?\s*—\s*(\w+)\s+(\d+),\s*(facsimile|literature|mathematics):\*\*\s*(.*)$/.exec(text);
+    if (q && isCote(q[1])) {
+      const ps = (q[2] ?? '').split(/,\s*/).flatMap((r) => {
+        const [a, b] = r.split('–').map(Number);
+        return b > a ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : a ? [a] : [];
+      });
+      const [, cote, , note, k, what, body] = q;
+      const pdf = `https://grothendieck.commutator.io/article/grothendieck-${note}.pdf`;
+      const facs = what === 'facsimile';
+      push({
+        id: `note-${note}-${k}`,
+        section: n,
+        kind: facs ? 'uncertain' : 'note',
+        priority: 1,
+        cote,
+        page: ps[0] ?? null,
+        prompt: facs
+          ? `Does the facsimile of folder ${cote} bear out these readings of the note?`
+          : what === 'literature'
+            ? 'What does the literature have on this point of the note?'
+            : 'Does this step of the note hold?',
+        choices: facs
+          ? [C('Yes, as read', 'right'), C('A reading differs', 'other', 'What the page has'), C('Not legible enough', 'illegible')]
+          : what === 'literature'
+            ? [C('Not in print, as far as I know', 'right'), C('In print', 'other', 'Where: reference and page'), C('Partly', 'other', 'What is in print, and where')]
+            : [C('Yes, it holds', 'right'), C('No', 'other', 'What fails'), C('It holds with a correction', 'other', 'The correction')],
+        hint: facs
+          ? `${ps.length ? facsimileAt(ps) : `Leaf through the facsimile of folder ${cote}`}: read the words named in the box.`
+          : `The note: ${pdf} (the section named in the box).`,
+        claim: `${body[0].toUpperCase()}${body.slice(1)}`,
+        details: text.replace(/\*\*/g, ''),
+        context: `Item ${k} of the « To check » list of the draft note docs/${note} (${pdf}); no person has checked it yet.`,
+      }, null);
+      continue;
+    }
+  }
+
   // §1 — the unread words of the densest batches.
   if (!fromMoved && sub.startsWith('1.')) {
     const cote = /^(\S+)/.exec(text)[1];

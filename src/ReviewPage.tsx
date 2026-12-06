@@ -79,6 +79,7 @@ const KIND_NAME: Record<ReviewKind, string> = {
   quoted: 'Words quoted outside the edition',
   drawing: 'Doubtful drawing',
   finding: 'Finding to confirm',
+  note: 'Draft note to check',
 };
 
 /**
