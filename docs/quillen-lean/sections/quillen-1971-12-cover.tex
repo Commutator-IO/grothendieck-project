@@ -1,4 +1,4 @@
-\section[Notebook 1971-12: a ring is not a finite union of cosets]{Notebook 1971-12: a ring is not a finite union of cosets of ideals with infinite quotients\protect\verifie{Notebook1971_12Cover}}\label{sec:quillen-1971-12-cover}
+\section[Notebook 1971-12: a ring is not a finite union of cosets]{Notebook 1971-12: a ring is not a finite union of cosets of ideals with infinite quotients\protect\verifie{RingTheory/Notebook1971_12Cover}}\label{sec:quillen-1971-12-cover}
 
 \emph{Context.} On pages~17 to~20 of \carnet{1971}{12} Quillen shows that a closed subset of small dimension of an affine space over a ring can be avoided by a section, choosing the coordinates $a_1, a_2, \ldots$ one at a time so that each hyperplane $X_1 = a_1$ cuts down the dimension.
 
@@ -16,6 +16,6 @@
 (i) If the cosets covered $A$, Neumann's lemma applied to the additive group would give an $I_i$ of finite index, against the hypothesis. (ii) A proper ideal $\mathfrak q$ lies in a maximal ideal $\mathfrak m$, and $A/\mathfrak q$ maps onto the infinite field $A/\mathfrak m$; apply (i).
 \end{proof}
 
-\emph{Verification in Lean.} The file \href{\leanblobmain/Notebook1971_12Cover.lean}{\texttt{Notebook1971\_12Cover.\allowbreak{}lean}} proves (i) as \texttt{not\_cover\_of\_infinite}, from mathlib's \texttt{AddSubgroup.exists\_finiteIndex\_of\_leftCoset\_cover}, and (ii) as \texttt{not\_cover}. The conclusion is stated as the existence of $x$ with $x - a_i \notin I_i$ for all $i$. The page's route through maximal ideals and the Chinese remainder theorem is replaced by Neumann's lemma. The geometric statement the page proves with it is not formalised. The axioms used are the three usual axioms of mathlib.
+\emph{Verification in Lean.} The file \href{\leanblobmain/RingTheory/Notebook1971_12Cover.lean}{\texttt{Notebook1971\_12Cover.\allowbreak{}lean}} proves (i) as \texttt{not\_cover\_of\_infinite}, from mathlib's \texttt{AddSubgroup.exists\_finiteIndex\_of\_leftCoset\_cover}, and (ii) as \texttt{not\_cover}. The conclusion is stated as the existence of $x$ with $x - a_i \notin I_i$ for all $i$. The page's route through maximal ideals and the Chinese remainder theorem is replaced by Neumann's lemma. The geometric statement the page proves with it is not formalised. The axioms used are the three usual axioms of mathlib.
 
 \litterature{Neumann's lemma (1954) is in mathlib, and the corollary for vector spaces over infinite fields too (\texttt{Subspace.biUnion\_ne\_univ\_of\_ne\_top}); the form for rings is a routine consequence, of the same kind as prime avoidance. The edition does not present it as new.}

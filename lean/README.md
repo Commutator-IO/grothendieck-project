@@ -5,8 +5,11 @@ problems) and the vendored Stacks files now live in
 **[Commutator-IO/GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs)**.
 Look there for them, their build and their CI.
 
-Two libraries stay in this repository: `Bourbaki/` (the rédactions of the Bourbaki archive) and
-`Quillen/` (Daniel Quillen's notebooks).
+The proofs of Daniel Quillen's notebooks now live in
+**[Commutator-IO/QuillenArchivesProofs](https://github.com/Commutator-IO/QuillenArchivesProofs)**
+(moved on 6 December 2026), in topic directories.
+
+One library stays in this repository: `Bourbaki/` (the rédactions of the Bourbaki archive).
 
 A third package, `bridges/`, holds the Lean proofs of the draft article `docs/bridges` («
 New theorems from topos-theoretic bridges »): the generated theorems, stated and proved on top
@@ -20,15 +23,14 @@ points, corners, finite monoids, Karoubi envelopes of monoids, topologies on `�
 cd lean/bridges && lake exe cache get && lake build
 ```
 
-## Bourbaki and Quillen
+## Bourbaki
 
-Lean 4 proofs, against mathlib, of statements made by a rédaction of the Bourbaki archive or a
-page of Quillen's notebooks. A proof here says that what the reading states **holds together**,
+Lean 4 proofs, against mathlib, of statements made by a rédaction of the Bourbaki archive. A proof here says that what the reading states **holds together**,
 not that it is what the page says: a perfectly formalised statement can be a perfectly
 formalised misreading.
 
 ```bash
-cd lean && lake exe cache get && lake build Bourbaki Quillen   # fails on any warning, so on any sorry
+cd lean && lake exe cache get && lake build Bourbaki   # fails on any warning, so on any sorry
 ```
 
 Mathlib is pinned to a revision of its `master` (`rev` in `lakefile.toml`, with the toolchain in
@@ -66,6 +68,3 @@ import it. A file without `module` builds, but every import of Mathlib then give
 | Bourbaki 476 | `Bourbaki/Redaction476.lean` | Rédaction n° 476 (Oct. 1966), Exercises 2 and 3, p. 6: orientations of trees, period of a quiver | both false as typed (infinite star; a three-vertex quiver without strong connectivity); trees with a ray proved |
 | Bourbaki 582 | `Bourbaki/Redaction582.lean` | Rédaction n° 582 (June 1972), n° 3, p. 12: Schur indices over ℝ | the typed (m, e) = (2, 2) for ℂ and ℍ is false; (2, 1) and (1, 2) from the dimensions |
 | Bourbaki 596 | `Bourbaki/Redaction596.lean` | Rédaction n° 596 (May 1974), § 10, Prop. 3 a): every class in a Grothendieck group is a difference | holds for any additive map whose image generates; modules and K(C) not formalised |
-| Quillen 1968-14 | `Quillen/Notebook1968_14.lean` | Notebook 1968-14 (Clay), remark p. 28 after the proposition of p. 27: for f : V → X \ A continuous, f⁻¹B compact for every closed B ⊆ X disjoint from A iff f is proper to X \ A and closure (f V) is compact (`preimage_compact_iff`) | holds for X metrizable, A any subset, V any space: no local compactness, no σ-compactness of V (the page's exhaustion), A need not be closed; the converse needs nothing on X; whether metrizability can be weakened is not decided |
-| Quillen 1971-11 | `Quillen/Notebook1971_11.lean` | Notebook 1971-11 (Clay), lemma p. 68, proof p. 69: for p ≥ 3, θ with θ^p = 1 trivial on the elements killed by p, on an abelian p-primary group, p(θ − 1) = 0 (`nsmul_sub_one_eq_zero`, `addEquiv_nsmul_sub_one_eq_zero`) | holds for any p-primary torsion abelian group (no finiteness) and any endomorphism; induction on the order instead of the page's dual; false for p = 2 (`zmod8_neg`: ℤ/8, θ = −1); the propositions of pp. 69–71 not formalised |
-| Quillen 1983-10 | `Quillen/Notebook1983_10.lean` | Notebook 1983-10 (Clay), p. 31: the question whether tr((e₁ − e₂)^(2n+1)) is independent of n; in finite dimension tr((P − Q)^(2k+1)) = tr P − tr Q for idempotent matrices (`trace_sub_pow_odd`) | holds over every commutative ring, characteristic 2 included (the anticommutation proof divides by 2; this one does not); the infinite-dimensional statement is Avron–Seiler–Simon, J. Funct. Anal. 120 (1994), not formalised |

@@ -1,14 +1,15 @@
 ---
 name: contribute-to-mathlib
-description: Prepares a general lemma that a Lean proof of this repository needed for Mathlib (leanprover-community/mathlib4) — checks that the gap is real, points Michel to the Mathematics in Lean chapters to learn before he writes it by hand, reviews his code against Mathlib's conventions and style guide, compiles it against the project's pinned Mathlib without `lake build`, pushes a branch to the fork mycaule/mathlib4 and opens a draft PR, then handles CI and reviews. Use when someone asks to upstream a lemma from a Lean proof of Commutator-IO/GrothendieckArchivesProofs or of lean/Bourbaki, lean/Quillen, open or fix a mathlib4 PR, improve the open PRs of issue #52, answer a review, or repair a PR's CI. Also covers bringing a merged PR back into the Lean appendix and the Findings tab.
+description: Prepares a general lemma that a Lean proof of this repository needed for Mathlib (leanprover-community/mathlib4) — checks that the gap is real, points Michel to the Mathematics in Lean chapters to learn before he writes it by hand, reviews his code against Mathlib's conventions and style guide, compiles it against the project's pinned Mathlib without `lake build`, pushes a branch to the fork mycaule/mathlib4 and opens a draft PR, then handles CI and reviews. Use when someone asks to upstream a lemma from a Lean proof of Commutator-IO/GrothendieckArchivesProofs, Commutator-IO/QuillenArchivesProofs or lean/Bourbaki, open or fix a mathlib4 PR, improve the open PRs of issue #52, answer a review, or repair a PR's CI. Also covers bringing a merged PR back into the Lean appendix and the Findings tab.
 ---
 
 # Contributing to Mathlib from this repository
 
 The Lean proofs of the fonds live in
 [Commutator-IO/GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs)
-(`Grothendieck/`, `Buffalo/`, pinned to a Mathlib release); this repository keeps only
-`lean/Bourbaki/` and `lean/Quillen/`, and `lean/` here stays the build pinned to a recent Mathlib
+(`Grothendieck/`, `Buffalo/`, pinned to a Mathlib release), those of Quillen's notebooks in
+[Commutator-IO/QuillenArchivesProofs](https://github.com/Commutator-IO/QuillenArchivesProofs);
+this repository keeps only `lean/Bourbaki/`, and `lean/` here stays the build pinned to a recent Mathlib
 master that the PRs are checked against (§3). Those proofs sometimes need a general lemma
 Mathlib lacks. These make good PRs if they are presented the way Mathlib
 expects. Tracking: issue #52 (one checkbox per candidate, with the PR number and its state).

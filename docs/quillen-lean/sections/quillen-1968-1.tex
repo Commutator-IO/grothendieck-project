@@ -1,4 +1,4 @@
-\section[Notebook 1968-1: a simple module is determined by its trace]{Notebook 1968-1: a simple module is determined by its trace\protect\verifie{Notebook1968_1}}\label{sec:quillen-1968-1}
+\section[Notebook 1968-1: a simple module is determined by its trace]{Notebook 1968-1: a simple module is determined by its trace\protect\verifie{RepresentationTheory/Notebook1968_1}}\label{sec:quillen-1968-1}
 
 \emph{Context.} \carnet{1968}{1}, dated January 1968, is mostly about representations of semisimple Lie algebras. On PDF page~4, Quillen isolates a basic statement: an irreducible representation of a finite-dimensional algebra over $\mathbb{C}$ is determined by its trace function $a \mapsto \operatorname{tr}(a \mid S)$. His sketch: the trace vanishes on the radical, whose elements act nilpotently; by Wedderburn, the semisimple quotient is a product of simple algebras, and the trace of $S$ is nonzero on the factor of $S$ and zero on the others. A remark that the trace equals $\dim S$ at $1$ is crossed out, rightly so in characteristic $p$, where $\dim S$ can vanish in the field.
 
@@ -31,7 +31,7 @@ The hypothesis \q{algebraically closed} cannot be dropped in characteristic $p$.
 \end{contrexemple}
 
 \begin{sloppypar}
-\noindent\emph{Verification in Lean.} The theorem is \texttt{nonempty\_linearEquiv\_of\_trace\_eq}, and \texttt{nonempty\_linearEquiv\_of\_trace\_eq'} for $A$ finite-dimensional; the element with traces $1$ and $0$ is \texttt{exists\_trace\_eq\_one\_trace\_eq\_zero}. Lemma~\ref{lem:quillen-1968-1-schur} is \texttt{eq\_zero\_of\_isEmpty\_linearEquiv} and \texttt{exists\_eq\_smul\_of\_isAlgClosed}, the semisimplicity of $S \times T$ is \texttt{isSemisimpleModule\_prod}, in \href{\leanblobmain/Notebook1968_1.lean}{\texttt{Notebook1968\_1.\allowbreak{}lean}}. Density is mathlib's \texttt{Module.Finite.toModuleEnd\_moduleEnd\_surjective}.
+\noindent\emph{Verification in Lean.} The theorem is \texttt{nonempty\_linearEquiv\_of\_trace\_eq}, and \texttt{nonempty\_linearEquiv\_of\_trace\_eq'} for $A$ finite-dimensional; the element with traces $1$ and $0$ is \texttt{exists\_trace\_eq\_one\_trace\_eq\_zero}. Lemma~\ref{lem:quillen-1968-1-schur} is \texttt{eq\_zero\_of\_isEmpty\_linearEquiv} and \texttt{exists\_eq\_smul\_of\_isAlgClosed}, the semisimplicity of $S \times T$ is \texttt{isSemisimpleModule\_prod}, in \href{\leanblobmain/RepresentationTheory/Notebook1968_1.lean}{\texttt{Notebook1968\_1.\allowbreak{}lean}}. Density is mathlib's \texttt{Module.Finite.toModuleEnd\_moduleEnd\_surjective}.
 \end{sloppypar}
 
 Not formalized: the counterexample above, and the linear independence of the traces of pairwise non-isomorphic simple modules, which follows from the same argument.

@@ -1,4 +1,4 @@
-\section[Notebook 1991-4: $J \cap K = JK + KJ$ for comaximal ideals]{Notebook 1991-4: $J \cap K = JK + KJ$ for comaximal two-sided ideals\protect\verifie{Notebook1991_4}}\label{sec:quillen-1991-4}
+\section[Notebook 1991-4: $J \cap K = JK + KJ$ for comaximal ideals]{Notebook 1991-4: $J \cap K = JK + KJ$ for comaximal two-sided ideals\protect\verifie{RingTheory/Notebook1991_4}}\label{sec:quillen-1991-4}
 
 \emph{Context.} \carnet{1991}{4}, of the summer of 1991, belongs to the period of the work of Cuntz and Quillen on quasi-free algebras. On pages~20 to~34 Quillen constructs an explicit lifting for the surjection of a tensor algebra $R = T(V)$ onto a product of two algebras. The kernel $I$ of this surjection is the intersection of two two-sided ideals of $R$ whose sum is $R$.
 
@@ -16,6 +16,6 @@ Let $J$ and $K$ be two-sided ideals of a ring $R$ such that $J + K = R$. Then $J
 The products $JK$ and $KJ$ lie in $J$ and in $K$, because both ideals are two-sided. Conversely write $1 = j + k$ with $j \in J$, $k \in K$, and let $x \in J \cap K$. Then $x = xk + xj$, with $xk \in JK$ since $x \in J$, and $xj \in KJ$ since $x \in K$.
 \end{proof}
 
-\emph{Verification in Lean.} The file \href{\leanblobmain/Notebook1991_4.lean}{\texttt{Notebook1991\_4.\allowbreak{}lean}} proves Theorem~\ref{thm:quillen-1991-4} as \texttt{inf\_eq\_mul\_sup\_mul}, for left ideals \texttt{J K : Ideal R} of a semiring with the instances \texttt{J.IsTwoSided} and \texttt{K.IsTwoSided}, and the commutative case as \texttt{inf\_eq\_mul\_of\_comm}. The computation of the kernel $I$ in the tensor algebra, for which the page uses the statement, is not formalised. The axioms used are the three usual axioms of mathlib.
+\emph{Verification in Lean.} The file \href{\leanblobmain/RingTheory/Notebook1991_4.lean}{\texttt{Notebook1991\_4.\allowbreak{}lean}} proves Theorem~\ref{thm:quillen-1991-4} as \texttt{inf\_eq\_mul\_sup\_mul}, for left ideals \texttt{J K : Ideal R} of a semiring with the instances \texttt{J.IsTwoSided} and \texttt{K.IsTwoSided}, and the commutative case as \texttt{inf\_eq\_mul\_of\_comm}. The computation of the kernel $I$ in the tensor algebra, for which the page uses the statement, is not formalised. The axioms used are the three usual axioms of mathlib.
 
 \litterature{The statement is standard in noncommutative ring theory (the Chinese remainder theorem for two-sided ideals), and the page recalls it as known. Mathlib has the commutative case (\texttt{Ideal.mul\_eq\_inf\_of\_coprime}); we did not find the two-sided one. The edition does not present it as new.}

@@ -1,4 +1,4 @@
-\section[Notebook 1970-15: the Möbius function of the lattice of subspaces]{Notebook 1970-15: the Möbius function of the lattice of subspaces\protect\verifie{Notebook1970_15}}\label{sec:quillen-1970-15}
+\section[Notebook 1970-15: the Möbius function of the lattice of subspaces]{Notebook 1970-15: the Möbius function of the lattice of subspaces\protect\verifie{Combinatorics/Notebook1970_15}}\label{sec:quillen-1970-15}
 
 \emph{Context.} In September 1970, \carnet{1970}{15} compares the cohomology of a group in a topos with that of its points. On pages~21--22, Quillen inverts Euler characteristics over the isotropy types of an action, with Möbius coefficients, and checks the formula for an elementary abelian group acting on a point. In rank~$3$, the check reduces to the identity $1 - (q^2 + q + 1) + q(q^2 + q + 1) - q^3 = 0$: the alternating sum, over the subspaces $W$ of a space of dimension $n$ over $\mathbf F_q$, of $(-1)^{\dim W} q^{\binom{\dim W}{2}}$ is zero for $n \ge 1$, since $(-1)^k q^{\binom{k}{2}}$ is the value of the Möbius function of the lattice of subspaces on an interval of rank~$k$. Figure~\ref{fig:quillen-1970-15} shows the case $n = 3$, $q = 2$.
 
@@ -45,7 +45,7 @@ By induction on $n$, for all $t$ at once. Write $\prod_{i \le n}(1 + q^i t) = (1
 \end{proof}
 
 \begin{sloppypar}
-\noindent\emph{Verification in Lean.} The coefficients are \texttt{qBinom}, with \texttt{qBinom\_eq\_zero\_of\_lt}; the binomial theorem is \texttt{prod\_one\_add\_eq\_sum}, the alternating sum is \texttt{sum\_alternating\_eq\_zero}, and the check of the page is \texttt{quillen\_check\_rank\_three}, in \href{\leanblobmain/Notebook1970_15.lean}{\texttt{Notebook1970\_15.\allowbreak{}lean}}. mathlib has no Gaussian binomial coefficients; the file defines them.
+\noindent\emph{Verification in Lean.} The coefficients are \texttt{qBinom}, with \texttt{qBinom\_eq\_zero\_of\_lt}; the binomial theorem is \texttt{prod\_one\_add\_eq\_sum}, the alternating sum is \texttt{sum\_alternating\_eq\_zero}, and the check of the page is \texttt{quillen\_check\_rank\_three}, in \href{\leanblobmain/Combinatorics/Notebook1970_15.lean}{\texttt{Notebook1970\_15.\allowbreak{}lean}}. mathlib has no Gaussian binomial coefficients; the file defines them.
 \end{sloppypar}
 
 Not formalized: the counting of subspaces of $\mathbf F_q^n$ by the $\left[\begin{smallmatrix} n \\ k \end{smallmatrix}\right]_q$, and Möbius inversion over isotropy types. The proposition of page~14 (a pro-$\ell$-group has cohomology of finite type if and only if it has an open subgroup of finite cohomology) would require the cohomology of profinite groups, absent from mathlib; it is not attempted.
