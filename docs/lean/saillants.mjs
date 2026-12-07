@@ -48,9 +48,14 @@ for (const block of findings.split(/\n\s*\{\n(?=\s*id: )/).slice(1)) {
 // sections/autres/: its title is the last heading before the \verifie that
 // names its Lean file.
 const thematic = readdirSync(resolve(here, 'sections/autres')).map((f) => readFileSync(resolve(here, 'sections/autres', f), 'utf8'));
+// A piece of the Fonds Grothendieck–Illusie (IHÉS): its section file, and its name in the table.
+const ihesFile = (cote) => cote === '2ILL5' ? 'ihes-2ill5'
+  : cote.replace(/^FG_IL_5_SGA(\d)_(\d)_(\d)$/, 'ihes-sga$1-$2-$3');
+const label = (cote) => cote === '2ILL5' ? 'IHÉS 2ILL5'
+  : cote.replace(/^FG_IL_5_SGA(\d)_(\d)_(\d)$/, 'IHÉS SGA\\,$1 $2/$3');
 function titleOf(cote, leanFile, ids) {
-  const own = resolve(here, 'sections', `${cote}.tex`);
-  if (existsSync(own)) return { title: /\\section\[(?:Cote [^:]+ : )?([^\]]+)\]/.exec(readFileSync(own, 'utf8'))?.[1], ref: `\\ref{sec:${cote}}` };
+  const own = resolve(here, 'sections', `${ihesFile(cote)}.tex`);
+  if (existsSync(own)) return { title: /\\section\[(?:Cote [^:]+ : |IHÉS [^:]+ : )?([^\]]+)\]/.exec(readFileSync(own, 'utf8'))?.[1], ref: `\\ref{sec:${ihesFile(cote)}}` };
   // The statement box that carries the \verifie: « [Grothendieck, pages 55 à
   // 58, unicité du recollement\piste{…}] » gives « unicité du recollement ».
   for (const tex of thematic) {
@@ -96,7 +101,7 @@ for (const block of list.split(/\n  \{\n/).slice(1)) {
 }
 
 const line = (cote, r) =>
-  `${cote} & ${r.pages.join(' ; ').replace(/–/g, '--')} & ${r.statement} & ${r.status} & \\href{\\leanblobmain/${r.leanFile}.lean}{\\texttt{\\detokenize{${r.leanFile.split('/').pop()}}}} & ${r.ref}\\\\`;
+  `${label(cote)} & ${r.pages.join(' ; ').replace(/–/g, '--')} & ${r.statement} & ${r.status} & \\href{\\leanblobmain/${r.leanFile}.lean}{\\texttt{\\detokenize{${r.leanFile.split('/').pop()}}}} & ${r.ref}\\\\`;
 const body = GROUPS.filter(([v]) => rows[v].size)
   .map(([v, head]) => `\\multicolumn{6}{@{}l}{\\textit{${head}} (${rows[v].size})}\\\\[1pt]\n${[...rows[v]].map(([c, r]) => line(c, r)).join('\n')}`)
   .join('\n');

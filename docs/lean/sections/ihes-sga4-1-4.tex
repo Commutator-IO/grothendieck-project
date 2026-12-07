@@ -1,0 +1,34 @@
+\section[IHÉS SGA\,4 1/4 : les invariants d'une catégorie de Picard]{IHÉS SGA\,4 1/4 : les invariants $\pi_0$ et $\pi_1$ d'une catégorie de Picard\protect\verifie[\leanblobmain]{CategoryTheory/IhesSGA4_1_4}}\label{sec:ihes-sga4-1-4}
+
+\rubrique{Le feuillet} Comme les sections~\ref{sec:ihes-sga6-1-5} et~\ref{sec:ihes-sga6-2-3}, cette section porte sur une pièce du fonds Grothendieck--Illusie de l'IHÉS, \texttt{FG\_IL\_5\_SGA4\_1\_4} (\href{https://grothendieck.commutator.io/illusie/\#FG_IL_5_SGA4_1_4/1/p2}{vue~2}). C'est une lettre autographe à Verdier, de cinq vues, datée du 4~mars 1966, que le catalogue de l'IHÉS range parmi les pièces de SGA~4 et dit porter sur les catégories de Picard, les déterminants et les séries caractéristiques. Aucune lecture modernisée n'en a été faite : l'énoncé ci-dessous est celui que la fiche de l'onglet Findings lit aux vues~2 et~3.
+
+\rubrique{Contexte} \emph{L'idée.} Une \emph{catégorie de Picard} est une catégorie monoïdale symétrique dans laquelle tout morphisme est inversible et tout objet $X$ a un inverse pour le produit tensoriel, un objet $Y$ avec $X \otimes Y \simeq \mathbf 1$ ; les contraintes d'associativité, d'unité et de commutativité font partie des données. Les fibrés en droites sur un espace, avec leurs isomorphismes, en forment une. Un exemple plus petit vient d'un morphisme $d : K^{-1} \to K^0$ de groupes abéliens : les objets sont les éléments de $K^0$, et les morphismes $x \to x'$ les $y \in K^{-1}$ tels que $x' = x + d(y)$, le produit tensoriel étant l'addition. La lettre attache à une catégorie de Picard deux invariants : $\pi_0$, le groupe des classes d'isomorphie d'objets, et $\pi_1$, le groupe des automorphismes d'un objet, commutatif et canoniquement indépendant de l'objet. Dans l'exemple, $\pi_0 = \operatorname{coker} d$ et $\pi_1 = \ker d$. Selon la fiche, la lettre attend un troisième invariant, de type \q{Postnikov}, et demande si la commutativité de $\mathrm{Aut}(X)$ ne résulte pas des autres axiomes. La définition et la classification par $\pi_0$, $\pi_1$ et un homomorphisme $\pi_0 \to \pi_1$ sont publiées par Deligne (SGA~4, exposé~XVIII, §\,1.4 \cite{sga4-3}) et dans la thèse de Hoàng Xuân Sính.
+
+\rubrique{Énoncés} \emph{L'idée.} Dans $\mathrm{End}(\mathbf 1)$, la composition et le produit tensoriel, lu à travers $\mathbf 1 \otimes \mathbf 1 \simeq \mathbf 1$, sont deux lois qui se distribuent l'une sur l'autre : par l'argument d'Eckmann--Hilton, elles coïncident et sont commutatives. Le produit tensoriel par $\mathrm{id}_X$ transporte ensuite $\mathrm{Aut}(\mathbf 1)$ sur $\mathrm{Aut}(X)$, et c'est une bijection quand $X$ est inversible, parce que $- \otimes X$ est alors une équivalence.
+
+\begin{encadre}
+\begin{enonce}[Lettre, vues 2 et 3, les invariants $\pi_0$ et $\pi_1$, et la question de la commutativité\pisteresolue{FG_IL_5_SGA4_1_4-picard-category-invariants}]
+Soit $\mathcal C$ une catégorie de Picard.
+\begin{itemize}
+\item[(a)] Les classes d'isomorphie d'objets forment, pour $[X]\,[Y] = [X \otimes Y]$, un groupe abélien $\pi_0(\mathcal C)$, d'élément neutre $[\mathbf 1]$.
+\item[(b)] Le groupe $\pi_1(\mathcal C) = \mathrm{Aut}(\mathbf 1)$ est commutatif.
+\item[(c)] Pour tout objet $X$, l'application $u \mapsto \lambda_X \circ (u \otimes \mathrm{id}_X) \circ \lambda_X^{-1}$, où $\lambda_X : \mathbf 1 \otimes X \simeq X$ est la contrainte d'unité, est un isomorphisme de groupes $\mathrm{Aut}(\mathbf 1) \to \mathrm{Aut}(X)$, qui commute à tout morphisme $X \to X'$. En particulier $\mathrm{Aut}(X)$ est commutatif.
+\end{itemize}
+\end{enonce}
+\end{encadre}
+
+\begin{proof}
+(a) Le produit tensoriel passe aux classes d'isomorphie, et la tresse le rend commutatif : les classes forment un monoïde commutatif d'élément neutre $[\mathbf 1]$. Si $X \otimes Y \simeq \mathbf 1$, la classe de $Y$ est un inverse de celle de $X$.
+
+(b) Soient $f, g \in \mathrm{End}(\mathbf 1)$. La loi d'échange $(f \otimes \mathrm{id}) \circ (\mathrm{id} \otimes g) = (\mathrm{id} \otimes g) \circ (f \otimes \mathrm{id})$, lue à travers $\lambda_{\mathbf 1} = \rho_{\mathbf 1} : \mathbf 1 \otimes \mathbf 1 \simeq \mathbf 1$, donne $f \circ g = g \circ f$. Aucune tresse n'est nécessaire.
+
+(c) L'application est un homomorphisme par fonctorialité de $- \otimes \mathrm{id}_X$, et elle commute aux morphismes $f : X \to X'$ par la loi d'échange et la naturalité de $\lambda$. Si $Y$ est un inverse de $X$, le foncteur $- \otimes X$ est une équivalence, de quasi-inverse $- \otimes Y$ : les isomorphismes $Z \simeq Z \otimes X \otimes Y$ et $Z \otimes Y \otimes X \simeq Z$ viennent de $X \otimes Y \simeq \mathbf 1$, et la tresse $Y \otimes X \simeq X \otimes Y$ sert au second. Un foncteur pleinement fidèle est bijectif sur les automorphismes de $\mathbf 1$, d'où la bijection $\mathrm{Aut}(\mathbf 1) \to \mathrm{Aut}(\mathbf 1 \otimes X) \simeq \mathrm{Aut}(X)$, et la commutativité de $\mathrm{Aut}(X)$ suit de~(b).
+\end{proof}
+
+\begin{remarque}
+La preuve n'utilise ni la symétrie ($\beta_{Y,X} \circ \beta_{X,Y} = \mathrm{id}$), ni l'inversibilité des morphismes : (b) vaut dans toute catégorie monoïdale, (a) et (c) dans toute catégorie monoïdale tressée où tout objet est inversible. La réponse à la question de la lettre est donc oui : la commutativité de $\mathrm{Aut}(X)$ suit des autres axiomes. Cette réponse est celle de la fiche, non de la lettre.
+\end{remarque}
+
+\rubrique{La preuve en Lean} La catégorie est monoïdale au sens de mathlib, tressée ou symétrique selon les énoncés. \texttt{AllInvertible C} dit que tout objet a un inverse pour $\otimes$, et \texttt{IsPicard C}, pour une catégorie symétrique, qu'elle est de plus un groupoïde. Le groupe $\pi_0$ est le squelette \texttt{Skeleton C} de mathlib, avec sa structure de monoïde commutatif induite par $\otimes$ : \texttt{isUnit\_toSkeleton} et \texttt{pi0CommGroup} pour~(a). L'argument d'Eckmann--Hilton est \texttt{end\_unit\_comm} et \texttt{aut\_unit\_comm} pour~(b). Pour~(c), l'application est \texttt{autUnitToAut}, sa naturalité \texttt{autUnitToAut\_naturality}, l'équivalence $- \otimes X$ \texttt{tensorRightEquivalence}, l'isomorphisme \texttt{autUnitMulEquiv} et la commutativité \texttt{aut\_comm}. \texttt{IsPicard.invariants} réunit les trois énoncés pour une catégorie de Picard. Les noms sont ceux de \href{\leanblobmain/CategoryTheory/IhesSGA4_1_4.lean}{\texttt{IhesSGA4\_1\_4.\allowbreak{}lean}}.
+
+\rubrique{Non démontré ici} L'invariant de type \q{Postnikov} que la lettre attend, l'homomorphisme $\pi_0 \to \pi_1$ donné par la symétrie de $X \otimes X$, et la classification des catégories de Picard par $\pi_0$, $\pi_1$ et cet invariant ; la suite de la lettre, sur les déterminants et les séries caractéristiques.

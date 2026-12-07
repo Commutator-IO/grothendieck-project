@@ -30,6 +30,8 @@ const VERDICT = {
 const IHES = {
   'ihes-sga6-1-5': 'FG_IL_5_SGA6_1_5',
   'ihes-sga6-2-3': 'FG_IL_5_SGA6_2_3',
+  'ihes-sga6-2-5': 'FG_IL_5_SGA6_2_5',
+  'ihes-sga4-1-4': 'FG_IL_5_SGA4_1_4',
   'ihes-2ill5': '2ILL5',
 };
 // A section that is not on a folder of the fonds: the label of its row, and the prefix its
@@ -96,8 +98,8 @@ for (const m of article.matchAll(/\\part\{([^}]*(?:\{[^}]*\}[^}]*)*)\}|\\input\{
   const statement = bare.charAt(0).toLocaleUpperCase('fr') + bare.slice(1);
   const cote = name.startsWith('bourbaki-')
     ? `Bourbaki ${name.slice(9)}`
-    : name.startsWith('ihes-sga6-')
-      ? `IHÉS SGA\\,6 ${name.slice(10).replace('-', '/')}`
+    : /^ihes-sga\d-/.test(name)
+      ? `IHÉS SGA\\,${name[8]} ${name.slice(10).replace('-', '/')}`
       : IHES[name]
         ? `IHÉS ${IHES[name]}`
         : horsFonds

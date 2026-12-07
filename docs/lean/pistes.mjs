@@ -62,11 +62,14 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 // « 16, 19 (deux pistes), 37 et 158 », the cotes in numerical order.
 const key = (c) => c.split('-').map((x) => x.padStart(4, '0')).join('-');
+// The pieces of the Fonds Grothendieck–Illusie (IHÉS) are named as their sections are.
+const label = (c) => c === '2ILL5' ? 'IHÉS 2ILL5'
+  : c.replace(/^FG_IL_5_SGA(\d)_(\d)_(\d)$/, 'IHÉS SGA\\,$1 $2/$3');
 function cotes(ids) {
   const count = new Map();
   for (const id of ids) count.set(rows.get(id).cote, (count.get(rows.get(id).cote) ?? 0) + 1);
   const items = [...count.keys()].sort((a, b) => key(a).localeCompare(key(b)))
-    .map((c) => (count.get(c) > 1 ? `${c} (${words(count.get(c))} pistes)` : c));
+    .map((c) => (count.get(c) > 1 ? `${label(c)} (${words(count.get(c))} pistes)` : label(c)));
   return items.length > 1 ? `${items.slice(0, -1).join(', ')} et~${items.at(-1)}` : items[0];
 }
 const coteWord = (ids) => (new Set(ids.map((id) => rows.get(id).cote)).size > 1 ? 'cotes' : 'cote');
