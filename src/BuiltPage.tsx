@@ -124,9 +124,19 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-problem-three.pdf',
     src: 'docs/problem-three/article.tex',
     more: [
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00855v1' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-problem-three-note-fr.pdf' },
     ],
+  },
+  {
+    id: 'article-rhm',
+    title: "Dater, reprendre, déplacer. Les notes de travail d'Alexandre Grothendieck et une pratique mathématique (fonds de Montpellier, 1949–1991)",
+    lang: 'French',
+    what: 'What the notes show: how the fonds came to be dated, how he wrote, and what recurs and what stops across thirty years.',
+    pdf: '/article/grothendieck-rhm.pdf',
+    src: 'docs/rhm/article.tex',
+    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/2612.00859v1' }],
   },
 ];
 
