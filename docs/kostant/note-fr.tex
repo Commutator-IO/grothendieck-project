@@ -29,14 +29,14 @@
 \author{Michel Hua}
 \address{Commutator, Paris}
 \email{michel@commutator.io}
-\date{24 novembre 2026}
+\date{24 novembre 2026 ; révisée le 9 décembre 2026}
 
 \raggedbottom
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Cette note accompagne l'article \emph{Kostant's tori in apposition: the Borel subgroups are opposite}. Elle en reprend les définitions depuis le début, pour un lecteur qui connaît l'algèbre linéaire mais pas forcément les groupes de Lie, puis suit les démonstrations pas à pas, en commençant par le cas des matrices. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
+Cette note accompagne l'article \emph{Kostant's tori in apposition: the Borel subgroups are opposite} (Hexagon 2611.01016, v.~2, \url{https://hexagonmath.org/2611.01016v2}). Elle en reprend les définitions depuis le début, pour un lecteur qui connaît l'algèbre linéaire mais pas forcément les groupes de Lie, puis suit les démonstrations pas à pas, en commençant par le cas des matrices. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
 \end{abstract}
 
 \section{La lettre}
@@ -156,7 +156,7 @@ Les vecteurs propres de $E'$ sont explicites : pour une valeur propre $\mu$, l'�
 
 \subsection{La formalisation}
 
-L'énoncé du théorème~\ref{thm:A} est démontré en Lean~4 avec Mathlib, pour tout $n$, sous le nom \texttt{kostantOppositeTypeA}, dans le fichier \texttt{Folder123KostantOpposite.lean} du dépôt GrothendieckArchivesProofs ; les lemmes suivent la démonstration par le décalage pondéré. Reste hors de Lean la traduction : que les Borel contenant $T'$ soient les stabilisateurs des drapeaux stables, et que la position générale s'écrive $V_k \cap F_{n-k} = 0$. Ces deux faits sont classiques, mais Mathlib n'a pas encore les sous-groupes de Borel ni la décomposition de Bruhat à ce degré de généralité.
+L'énoncé du théorème~\ref{thm:A} est démontré en Lean~4 avec Mathlib, pour tout $n$, sous le nom \texttt{kostantOppositeTypeA}, dans le fichier \texttt{Folder123KostantOpposite.lean} du dépôt GrothendieckArchivesProofs ; les lemmes suivent la démonstration par le décalage pondéré. La traduction des drapeaux aux sous-groupes de Borel est formalisée elle aussi, sur les points rationnels, dans \texttt{Folder123KostantBorel.lean} : sur un corps $K$, le sous-groupe de Borel d'un drapeau complet est pris égal à son stabilisateur dans $\mathrm{GL}_n(K)$, et ce stabilisateur est opposé au groupe triangulaire supérieur exactement quand $V_k \cap F_{n-k} = 0$ pour tout $k$. Reste hors de Lean l'identification de ces stabilisateurs aux sous-groupes de Borel du groupe algébrique, que Mathlib n'a pas encore.
 
 \section{Les autres groupes classiques}
 
@@ -166,7 +166,7 @@ Pour les groupes symplectiques et orthogonaux, l'élément cyclique est encore u
 \item En type $B$ ($\mathrm{SO}_{2n+1}$), $E'$ n'est plus inversible : son noyau est une droite. L'article construit un inverse partiel et traite séparément le cas où $E'$ est injectif sur $W$ et celui où il ne l'est pas.
 \item En type $D$ ($\mathrm{SO}_{2n}$), le noyau est un plan, et l'argument ne marche que pour les sous-espaces isotropes de dimension $k < n$ ; il faut l'isotropie pour éliminer le dernier vecteur restant.
 \end{itemize}
-Les trois énoncés sont démontrés en Lean dans \texttt{Folder123KostantClassical.lean}, avec la vérification que les trois matrices sont bien dans les bonnes algèbres de Lie. En type $D$, l'énoncé formel ne couvre pas tout le drapeau ; c'est le théorème général qui le complète.
+Les trois énoncés sont démontrés en Lean dans \texttt{Folder123KostantClassical.lean}, avec la vérification que les trois matrices sont bien dans les bonnes algèbres de Lie. En type $D$, il reste le cran du milieu : des deux sous-espaces isotropes maximaux qui contiennent $V_{n-1}$, un seul exactement rencontre $F_n$ en $0$ (corollaire 7.2 de l'article). Cela se démontre par l'algèbre linéaire seule, et le drapeau complet est alors opposé au drapeau standard pour un seul des deux choix ; c'est l'énoncé \texttt{kostantOppositeTypeD\_full} du même fichier. Le passage de ces drapeaux aux sous-groupes de Borel, sur les points rationnels du groupe de la forme, est dans \texttt{Folder123KostantBorelClassical.lean}.
 
 \section{Les vérifications par le calcul}
 
@@ -187,6 +187,8 @@ Pour $G = \PGL_n(\C)$ avec $n$ impair, $n \ge 3$, l'automorphisme extérieur ne 
 \end{theoreme}
 
 L'argument est arithmétique. Un automorphisme extérieur qui fixerait un quadruplet agirait sur le petit groupe cyclique d'ordre $n$ engendré par l'élément principal par une puissance $k$, avec $k^2 \equiv 1$ modulo $n$. En suivant ce qu'il fait d'un côté sur $T$, de l'autre sur les droites propres de $T'$, on trouve que $k+1$ et $k-1$ sont tous deux premiers à $n$ ; c'est la parité de $n$ qui le donne, par l'unique point fixe de l'involution $i \mapsto n+1-i$. Or $n$ divise $(k-1)(k+1)$ : c'est impossible pour $n > 1$.
+
+L'arithmétique de cet argument est formalisée en Lean (\texttt{outer\_fixes\_no\_class}, dans \texttt{Folder123KostantOuter.lean}). La théorie des groupes qui fournit ses données ne l'est pas. Elle repose sur une description du groupe $N(T) \cap N(T')$ que l'article reprend de la note sur les questions ouvertes et qu'aucun spécialiste n'a vérifiée ; l'article le signale en tête de sa section.
 
 En particulier, pour ces groupes, tout quadruplet a un groupe d'automorphismes trivial : c'est la réponse à la parenthèse de la lettre sur ces groupes.
 
