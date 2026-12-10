@@ -176,7 +176,7 @@ At the end of the algebraic geometry session of 11 July, recorded on the second 
 
 \section{Summary}
 
-The column Lean says which questions are stated as propositions, none of them proved, in \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean}{\texttt{OpenProblems/\allowbreak Buffalo.lean}}; where the answer is negative, the proposition is the positive statement asked, which he expected except for effectivity, and it is false. The others cannot yet be stated with Mathlib, for the reason given.
+The column Lean says which questions are stated as propositions, none of them proved, in \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean}{\texttt{OpenProblems/\allowbreak Buffalo.lean}}; where the answer is negative, the proposition is the positive statement asked, which he expected except for effectivity, and it is false. For three problems a part is proved. The first two points of the programme on classifying topoi are theorems of the library of classifying topoi of geometric theories in \href{https://github.com/LeanPool/lean-pool}{lean-pool}: every geometric theory has a classifying topos with a universal model, and added axioms correspond to subtopoi; (\lean{exists\_isClassifyingSite}, \lean{exists\_quotient\_topology}, \lean{exists\_quotient\_theory}); its third point, on homotopy types, is not formalised. For problem three, \texttt{Buffalo/\allowbreak CategoryTheory/\allowbreak ProblemThree.lean} proves the concrete halves of the counterexample $\{2\}\to\Set$ for all small limits. For the descent of quasi-coherent sheaves, \texttt{Buffalo/\allowbreak AlgebraicGeometry/\allowbreak QcohDescent.lean} proves the affine core of full faithfulness. The remaining questions are not stated: they need definitions that neither Mathlib nor these libraries have, as the column says.
 
 \begin{table}[ht]
 \small
@@ -186,17 +186,17 @@ Problem & His stance & Status & Lean \\
 \midrule
 \ref{p:presheaf} presheaf topoi & suspects yes & false: sheaves on the chain $[0,1)$\own; his conditions give the essential subtopoi of $\widehat C$ \cite{lw} & stated: \lean{Presheaf\allowbreak Topos\allowbreak Conjecture} \\
 \ref{p:fshriek} $f^!$ & feels no & false; local morphisms \cite{jm} & stated: \lean{Pushforward\allowbreak With\allowbreak Right\allowbreak Adjoint\allowbreak Is\allowbreak Equivalence} \\
-\ref{p:classifying} classifying topoi & programme & done for geometric theories & not statable: no classifying topoi \\
-\ref{p:exactness} exactness properties & open in discussion & formalised \cite{jacqmin}; semigroup case trivial\own & not statable: not a formal notion \\
-\ref{p:representable} algebraic $=$ representable & aim & yes for small $R$, no in general & not statable: no $\Cat_D$ \\
-\ref{p:envelope} envelopes, localisations & known in two cases & small $D$: yes \cite{kelly,bkp} & not statable: no $\Cat_D$ \\
-\ref{p:three} problem three & neither direction proved & $\Rightarrow$ yes; $\Leftrightarrow$ for small $D$; fails for all limits\own & not statable: no relative algebraic theories \\
+\ref{p:classifying} classifying topoi & programme & done for geometric theories & first two points proved for geometric theories (lean-pool) \\
+\ref{p:exactness} exactness properties & open in discussion & formalised \cite{jacqmin}; semigroup case trivial\own & not stated: not a formal notion \\
+\ref{p:representable} algebraic $=$ representable & aim & yes for small $R$, no in general & not stated: $\Cat_D$ is not defined \\
+\ref{p:envelope} envelopes, localisations & known in two cases & small $D$: yes \cite{kelly,bkp} & not stated: $\Cat_D$ is not defined \\
+\ref{p:three} problem three & neither direction proved & $\Rightarrow$ yes; $\Leftrightarrow$ for small $D$; fails for all limits\own & counterexample proved in part: \lean{Problem\allowbreak Three.lean} \\
 \ref{p:colim} colimits of accessible & expects yes & no\own; directed, full embeddings: yes \cite{pr} & stated, special case: \lean{Colimit\allowbreak Of\allowbreak Small\allowbreak Accessible\allowbreak Is\allowbreak Accessible} \\
 \ref{p:reflective} reflective subcategories & asks for a counterexample & yes if the inclusion is accessible, or under Vop\v{e}nka \cite{ar}; ZFC alone open to us & stated: \lean{Reflective\allowbreak Limit\allowbreak Closed\allowbreak Is\allowbreak Accessible} \\
 \ref{p:dual} $E$, $E^{\mathrm{op}}$ accessible & guesses the point & no: the two-element chain \cite{gu} & stated: \lean{Accessible\allowbreak Self\allowbreak Dual\allowbreak Is\allowbreak Point} \\
 \ref{p:immersion} descent of immersions & believes yes & no (Stacks comment, 2026) & stated (first question): \lean{Immersion\allowbreak Descends\allowbreak Fpqc} \\
-\ref{p:perrin} structure of group schemes & main conjecture & Perrin 1976 \cite{perrin} & not statable: no quotients of group schemes \\
-\ref{p:qcoh} descent of quasi-coherent sheaves & not known & fully faithful; effective if quasi-compact; can fail under CH\own & not statable: no descent data for $\mathcal O$-modules \\
+\ref{p:perrin} structure of group schemes & main conjecture & Perrin 1976 \cite{perrin} & not stated: quotients of group schemes are not defined \\
+\ref{p:qcoh} descent of quasi-coherent sheaves & not known & fully faithful; effective if quasi-compact; can fail under CH\own & affine core proved: \lean{Qcoh\allowbreak Descent.lean} \\
 \S\ref{sec:eff} effectivity & suspects no & no, over every field (Venken 1971) \cite{venken,effective} & stated: \lean{Finite\allowbreak Equivalence\allowbreak Relations\allowbreak Effective} \\
 \bottomrule
 \end{tabularx}
@@ -205,7 +205,7 @@ Problem & His stance & Status & Lean \\
 The questions that still look open are the converse of problem three for mixed large classes $D$ (Problem~\ref{p:three}), the status in ZFC alone of Problem~\ref{p:reflective}, and the effectivity of descent of quasi-coherent sheaves along non-quasi-compact universal effective epimorphisms in ZFC (Problem~\ref{p:qcoh}). Five of his expectations turned out wrong (Problems~\ref{p:presheaf}, \ref{p:fshriek}, \ref{p:colim}, \ref{p:dual} and~\ref{p:immersion}), and what he called unknown in Problem~\ref{p:qcoh} is mostly settled; his programme of classifying topoi, his main conjecture and his doubt about effectivity were borne out.
 
 \subsection*{Use of language models}
-The questions were located in the transcripts, and the literature searched, with language models (Claude Opus~5.5, Anthropic), which also wrote a first draft of this text and the arguments marked \own, under the author's direction. The references were opened on their pages; the arguments marked \own\ have not been checked by a specialist.
+The questions were located in the transcripts, and the literature searched, with language models (Claude Opus~5.5, Anthropic), which also wrote a first draft of this text and the arguments marked \own, under the author's direction. The transcripts start from YouTube's automatic captions and, for the one video that has none, from a transcription by a speech-recognition model (Whisper large-v3, OpenAI). The references were opened on their pages; the arguments marked \own\ have not been checked by a specialist.
 
 \begin{thebibliography}{99}
 \bibitem{adelman} M.~Adelman, Abelian categories over additive ones, \emph{J.\ Pure Appl.\ Algebra} 3 (1973), 103--117, \href{https://doi.org/10.1016/0022-4049(73)90026-1}{doi:10.1016/0022-4049(73)90026-1}.
