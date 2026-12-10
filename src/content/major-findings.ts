@@ -10,15 +10,10 @@
  */
 export const MAJOR_FINDINGS = new Set<string>([
   '16-weak-variants-imply-strong',
-  '36-griffiths-conditional-l-adic',
   '4-vanishing-unit-root-bound',
-  '7-noninfinitesimal-site',
-  '5-deligne-letter-ringed-duality',
   '12-immersion-level-bound',
   '18-archimedean-lattice-cocycle',
   '31-imperfection-bound-conjectures',
-  '29-formal-tame-pi1-self-intersection',
   '142-galois-image-conditions-single-curve',
   '142-teichmuller-galois-category-etale',
-  '149-dominant-faithfulness-curves',
 ]);
