@@ -42,6 +42,7 @@
 % The dating is the inventory's own, for the whole shelfmark.
 %
 % Pass: Opus 5 (claude-opus-5), 2026-08-22 — first pass, unchecked against the pages by a human.
+% Revised: Fable 5.2 (claude-fable-5-2), 2026-12-11 — read again on the facsimile, not checked by a reader. Batch read whole a second time (#145, tier 2); see docs/review/revision-145/29.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -69,7 +70,8 @@ termes d'un diviseur $D$ donné sur $S$ :
 \note{« sur $B$ » sur la page, pour « sur $S$ » ; et le $\underline{C}$ de la
 dernière ligne est laissé en blanc, la machine ne portant pas les lettres
 soulignées de ce tapuscrit --- comme les flèches et les lettres grecques, il
-est restitué ici d'après le texte}
+est restitué ici d'après le texte ; le signe $\in$ de $(D_i)_{i \in I}$ est de
+même un blanc sur la page}
 
 1\textsuperscript{o}) $S$ est localement noethérien, $D$ est à croisements
 normaux, on prend comme $D_i$ les composantes irréductibles locales régulières
@@ -83,18 +85,23 @@ topologie étale).
 précédente demande $T$}
 
 Dans le cas 1\textsuperscript{o}), la catégorie
-$\mathrm{Rev}^{\underline{R}}(S)$ est équivalente à une sous-catégorie pleine
+$\mathrm{Rev}_{\underline{R}}(S)$ est équivalente à une sous-catégorie pleine
 de la catégorie des revêtements de $S$, et sauf erreur (il faudrait le
 vérifier) il en est de même dans le cas 2\textsuperscript{o}). Les revêtements
 en question s'appellent, dans le\struck{ur} cas 1\textsuperscript{o}),
-\emph{revêtements modérément ramifiés au sens large} relativement au diviseur
-$D$ (NB on vérifie en effet que c'est une notion plus large que celle de
+revêtements modérément ramifiés au sens large relativement au diviseur
+$D$
+\note{sur cette page $\underline{R}$ est frappé en indice, sous la ligne
+(« Rev( $\underline{R}$ (S) », avec une parenthèse de trop) ; à la page
+suivante l'indice est biffé et reporté en exposant. Les mots « revêtements
+modérément ramifiés au sens large » ne sont pas soulignés}
+(NB on vérifie en effet que c'est une notion plus large que celle de
 « revêtement modérément ramifié par rapport à $D$ », (signifiant : par rapport
 à la famille réduite à $D$). Le théorème d'Abhyankar permet de caractériser ces
 revêtements par la condition d'être étales sur \struck{\ill{}}
 $S - \mathrm{supp}\,D$, normaux en les points au dessus de $\mathrm{supp}\,D$,
 toute composante irréductible en domine une de $S$, enfin ils sont modérément
-ramifiés au sens classique en les points maximaux de $D$. Dans le cas
+ramifiés au sens classique en le\add{s} points maximaux de $D$. Dans le cas
 2\textsuperscript{o}, il y aurait lieu d'appeler les revêtements obtenus
 « modérément ramifiés pour $D$, relativement à la
 
@@ -103,13 +110,24 @@ base $T$ ». Lorsque $T$ est régulier, les notions 1\textsuperscript{o} et
 2\textsuperscript{o} coïncident. Le théorème de spécialisation pour le groupe
 fondamental tame peut se démontrer, par la technique de SGA 1, quand on utilise
 la notion de revêtement modérément ramifié au sens large, relativement au
-diviseur \struck{dans les $\underline{s}_T$} $D_\xi$ ($D$ étant à croisement
+diviseur \add{dans les $S_T$} $D_\xi$ ($D$ étant à croisement
 normaux relativement à $T$, $S$ propre et lisse sur $T$).
+\note{« aux diviseur » sur la page, l'x biffé. La machine avait frappé
+$D_T$ ; le $T$ de l'indice est barré d'un tiret et un $\xi$ est porté à la
+main dessous. « dans les $S_T$ » est frappé sous la ligne, entre
+« revêtement » et $D$, et n'est pas biffé : seul son indice $T$ est barré du
+même tiret, sans que rien ne le remplace --- lire sans doute « dans les
+$S_\xi$ »}
 
 \emph{Remarques.} Evidemment, pour tout $S'$ objet de $\underline{Et}_S$, on
-définit de façon évidente $\mathrm{Rev}^{\underline{R}}_{\ill{}}(S')$, en
-considérant la restriction de $\underline{R}$ à $\underline{Et}_{S'} =
-(\underline{Et}_S)_{/S'}$. Pour $S'$ variable, on obtient ainsi une catégorie
+définit de façon évidente $\mathrm{Rev}^{\underline{R}}(S')$, en
+considérant la restriction de $\underline{R}$ à $\underline{Et}_{S'}$
+\supplied{$=$} $(\underline{Et}_S)_{/S'}$.
+\note{l'indice $\underline{R}$ a d'abord été frappé sous « Rev », puis biffé
+et reporté au-dessus ; entre $\underline{Et}_{S'}$ et
+$(\underline{Et}_S)_{/S'}$ la page laisse un blanc pour un signe que la
+machine ne portait pas (elle a le signe $=$ : peut-être $\simeq$)}
+Pour $S'$ variable, on obtient ainsi une catégorie
 fibrée $\underline{\mathrm{Rev}}^{\underline{R}}$ sur $\underline{Et}_S$, dont
 les fibres $\mathrm{Rev}^{\underline{R}}_{S'}$ sont les
 $\mathrm{Rev}^{\underline{R}}(S')$, et un foncteur cartésien
@@ -117,8 +135,9 @@ $\mathrm{Rev}^{\underline{R}}(S')$, et un foncteur cartésien
   (*) \qquad \underline{r} : \underline{\mathrm{Rev}}^{\underline{R}}
   \longrightarrow \underline{\mathrm{Rev}} ,
 \]
-fibrée sur $\underline{Et}_S$, où on désigne pour abréger par
-$\underline{\mathrm{Rev}}$ la catégorie des revêtements des différents objets
+où on désigne pour abréger par
+$\underline{\mathrm{Rev}}$ la catégorie \add{fibrée sur $\underline{Et}_S$}
+des revêtements des différents objets
 $S'$ de $\underline{Et}_S$. (NB on suppose que pour tout $S'$, le foncteur
 réalisation géométrique sur $\underline{C}_{S'}$ est à valeurs dans les
 revêtements de $S'$, et que le foncteur réalisation géométrique sur
@@ -129,12 +148,14 @@ $\underline{\mathrm{Rev}}^{\underline{R}}$ (qui est même un \emph{champ}) et le
 foncteur cartésien $\underline{r}$ de $(*)$ ; c'est $(*)$ qui est l'objet
 véritable de l'étude. On regardera donc deux données de ramification
 $\underline{R}$, $\underline{R}'$ comme essentiellement équivalentes, si elles
-définissaient des foncteurs $(*)$ équivalents (par une équivalence, bien sûr,
+définissent des foncteurs $(*)$ équivalents (par une équivalence, bien sûr,
 induisant l'identité sur $\underline{\mathrm{Rev}}$). On peut se convaincre sur
 des exemples que $\underline{R}$ et $\underline{R}'$ peuvent avoir des allures
 très différentes. Ainsi, sous les conditions de l'exemple 3), si
-$\underline{R}'$ est défini par une sous-catégorie fibrée $\underline{C}'$ de
+$\underline{R}'$ est défini par une sous-catégorie fibrée \struck{de} $\underline{C}'$ de
 $\underline{C}$
+\note{« fibrée sur $\underline{Et}_S$ » est frappé au-dessus de la ligne, au
+droit de « la catégorie des revêtements » ; la flèche de $(*)$ est un blanc}
 
 \page{23}
 telle que pour tout objet $M$ d'un $\underline{C}_{S'}$, il existe un
@@ -149,12 +170,19 @@ des sections $c_i$ de $\underline{O}_S$. Alors on peut considérer le système
 projectif des $Z^{\underline{n}}_{\underline{c}}$, pour $\underline{n} =
 (n_i)_{i \in I}$ variables, premiers \struck{aux caractéristiques résiduelles}
 à la caractéristique de $S$ (supposée exister). Considérons de plus le système
-projectif des groupes $Z_{\underline{n}} = \mathbb{Z}/n_i\mathbb{Z}$, et
+projectif des groupes $\underline{Z}_{\underline{n}} =$ \supplied{$\prod_i$}
+$\mathbb{Z}/n_i\mathbb{Z}$, et
 supposons donné un isomorphisme entre celui-ci et le système projectif des
-$\mu_{\underline{n}}$ (il en existe lorsque $S$ est un schéma sur un corps
+\supplied{$\mu$}$_{\underline{n}}$
+\note{deux blancs sur la page : devant « $\underline{Z}/n_i\underline{Z}$ »,
+pour le signe du produit, et devant l'indice $\underline{n}$, pour la lettre
+$\mu$ (même blanc devant « n S' » à la page 33). Le groupe
+$\underline{Z}_{\underline{n}}$ est frappé avec un $Z$ souligné, ce qui le
+distingue des schémas $Z^{\underline{n}}_{\underline{c}}$}
+(il en existe lorsque $S$ est un schéma sur un corps
 algébriquement clos, par exemple). On peut alors considérer les
 $Z^{\underline{n}}_{\underline{c}}$ comme des schémas à groupes
-$Z_{\underline{n}}$, formant un système projectif, \struck{\ill{}} donc on est
+$\underline{Z}_{\underline{n}}$, formant un système projectif, \struck{\ill{}} donc on est
 sous les conditions de l'exemple 2, définissant une donnée de ramification
 $\underline{R}'$ sur $S$. On constate alors que cette donnée est équivalente à
 la donnée $\underline{R}$ décrite dans le cas particulier kummérien a).
@@ -166,9 +194,15 @@ l'exemple 1. On se donne un revêtement principal $P$ de $S$, de groupe $G'$
 commutant aux opérations de $G'$. Soit alors $Z' = Z \times^G P$, considéré
 comme revêtement à groupe d'opérateurs $G'$, d'où une donnée de ramification
 $\underline{R}'$. Cette dernière est équivalente à $\underline{R}$, comme on
-voit en considérant les équivalences \struck{quasi-inverses \ill{}} de
-\struck{\ill{}} \struck{entre} $\underline{\mathrm{Rev}}^{\underline{R}}$ dans
-$\underline{\mathrm{Rev}}^{\underline{R}'}$ \ill{} opérateurs
+voit en considérant l\struck{es}'équivalences
+\struck{\uncertain{quasi-inverses l'une}} de \struck{\uncertain{l'autre}}
+\struck{entre} $\underline{\mathrm{Rev}}^{\underline{R}}$ \add{dans}
+$\underline{\mathrm{Rev}}^{\underline{R}'}$ opérateurs \ill{}
+\note{« dans » est frappé au-dessus d'un mot biffé. Le carbone n'a presque pas
+pris à la fin de la page : le second « Rev » se devine à peine, et de la
+dernière ligne on ne lit que son premier mot, « opérateurs », suivi de
+quelques traces ; la phrase reprend à la page suivante sur « évidente
+lorsque »}
 
 \page{24}
 évidente lorsque $P = G'_S$ avec l'opération régulière droite de $G'$, et
@@ -178,25 +212,28 @@ ramène à ce cas particulier par localisation étale.
 On peut se proposer de normaliser la notion de donnée de ramification, pour
 éliminer l'arbitraire dans le choix d'un $\underline{R}$. Mais alors il semble
 qu'on soit infailliblement conduit à prendre comme catégorie $\underline{C}$ la
-catégorie $\mathrm{Rev}^{\underline{R}}$ elle-même qu'on se propose de
+catégorie $\underline{\mathrm{Rev}}^{\underline{R}}$ elle-même qu'on se propose de
 construire et d'étudier ! (Comparer avec la situation analogue pour les
 relations entre sites et topos, l'objet auxiliaire étant le site, l'objet
 intrinsèque de nature géométrique étant le topos associé à ce site).
 
 \textbf{2. Propriétés de la catégorie $\mathrm{Rev}^{\underline{R}}(S)$. Le
-groupe fondamental $\pi_1^{\underline{R}}(S,\ )$.}
+groupe fondamental \supplied{$\pi$}$_1^{\underline{R}}(S,\ )$.}
+\note{la lettre $\pi$ du titre est un blanc sur la page, comme la place du
+point base}
 
 On constate immédiatement que la catégorie $\mathrm{Rev}^{\underline{R}}(S)$
-hérite de toutes les propriétés d'exactitude \struck{\ill{}} établies pour la
+hérite de toutes les propriétés d'exactitude \struck{déjà} établies pour la
 catégorie des revêtements étales d'un schéma donné, et dont une partie sont
 énoncés dans Exp V n\textsuperscript{o}4 (conditions G1 à G3). De façon
 précise, on peut dire que dans la catégorie $\mathrm{Rev}^{\underline{R}}(S)$,
 les limites projectives finies et les limites inductives finies existent, et
 satisfont aux mêmes propriétés d'exactitude que dans la catégorie des ensembles
-(telle l'exactitude du foncteur changement de base dans cette catégorie) ; en
-particulier tout morphisme de la catégorie se factorise en le produit d'un
-épimorphisme et d'un monomorphisme, les épimorphismes et monomorphismes sont
-\struck{\ill{}} effectifs ; enfin tout monomorphisme est un isomorphisme avec
+(telle l'exactitude du foncteur changement de base dans cette catégorie) ;
+\struck{\ill{}} \add{en particulier} tout morphisme de la catégorie se
+factorise en le produit d'un
+épimorphisme et d'un monomorphisme, \add{les épimorphismes et monomorphismes
+sont \struck{\ill{}} effectifs ; enfin} tout monomorphisme est un isomorphisme avec
 un sommande direct. On fera attention que le foncteur « réalisation
 géométrique » sur $\mathrm{Rev}^{\underline{R}}(S)$ commute bien aux limites
 inductives finies (et \struck{\ill{}} en particulier aux sommes finies), mais
@@ -210,21 +247,31 @@ poser de plus d'un \emph{foncteur fibre}
 \[
   F : \mathrm{Rev}^{\underline{R}}(S) \longrightarrow (\text{Ens finis}) ,
 \]
-(conditions G4, G5 de V 4) i.e.\ d'un foncteur exact. Dans le cas de l'exemple
+i.e.\ d'un foncteur exact \add{(conditions G4, G5 de V 4)}. Dans le cas de l'exemple
 1, tout point géométrique de $Z$ fournit un tel foncteur fibre, et ce foncteur
 est conservatif (condition G6) si on suppose que toute partie ouverte et fermée
 de $Z$ stable par $G$ est vide ou égale à $Z$. De même, dans le cas de
 l'exemple 2, on obtient un \struck{\ill{}} foncteur fibre en prenant un point
 géométrique de $Z = \varprojlim Z_i$. Pour obtenir un foncteur fibre dans le
-cas plus général de l'exemple 3, on choisit un point géométrique $s$ de $S$
+cas plus général de l'exemple 3, on choisit un point géométrique
+\supplied{$s \to$} $S$ de $S$
+\note{« (conditions G4, G5 de V 4) » est frappé au-dessus de la ligne, après
+« exact » ; « lim » est frappé sans flèche. La page porte « un point
+géométrique », un blanc de six ou sept frappes, puis « S de S » : la lettre du
+point, peut-être suivie d'une flèche vers $S$, n'a pas été portée. Dans la
+suite de la page elle est encore laissée en blanc quatre fois (« $\underline{r}(T)(\ )$ »,
+« fibre géométrique en », et « $\pi_1^{\underline{R}}(S,\ )$ », le
+$\pi$ manquant aussi, comme au titre du n\textsuperscript{o} 2) ; elle n'est frappée, $s$, qu'au-dessus de la ligne
+dans « l'image de $s$ dans $S$ » et dans « étale sur $S$ en $s$ »}
 \struck{\ill{}} qui n'appartienne pas à \struck{\ill{}} « l'ensemble de
 ramification » de $\underline{R}$, i.e.\ tel que pour tout $S'$ dans
-$\underline{Et}_S$ et tout objet $M$ de $\underline{C}_{S'}$, le revêtement à
-opérateurs (groupe $G$) $\underline{r}(M)$ \struck{\ill{}} de $S'$ soit
-principal en les points de $S'$ au dessus de l'image de $s$ dans $S$. Alors
+$\underline{Et}_S$ et tout objet $M$ de $\underline{C}_{S'}$, le
+\struck{\ill{}} \add{revêtement à} opérateurs \add{(groupe $G$)}
+$\underline{r}(M)$ \struck{\ill{}} de $S'$ soit
+principal en les points de $S'$ au dessus de l'image de \add{$s$} dans $S$. Alors
 \struck{\ill{}} on constate que pour tout objet $T$ de
 $\mathrm{Rev}^{\underline{R}}(S)$, $\underline{r}(T)$ est étale sur $S$ en $s$,
-et le foncteur $T \mapsto \underline{r}(T)(s)$ (fibre géométrique en $s$) est
+et le foncteur $T \mapsto \underline{r}(T)($\supplied{$s$}$)$ (fibre géométrique en \supplied{$s$}) est
 bien exact. Pour qu'il soit conservatif, il faut et il suffit que le site
 $\underline{C}$ (pour la topologie image inverse de celle de $\underline{Et}_S$)
 soit connexe ; \struck{\ill{}} si on suppose, avec les notations de l'exemple
@@ -232,11 +279,11 @@ soit connexe ; \struck{\ill{}} si on suppose, avec les notations de l'exemple
 $\underline{r}(M)/G \to S'$ soit un isomorphisme (ce qui sera sans doute le cas
 dans tous les cas intéressants), alors il revient au même de dire que $S$ est
 connexe. Appliquant la théorie de V 4, on trouve donc un groupe pro-fini, noté
-$\pi_1^{\underline{R}}(S, s)$, \struck{\ill{}} et une équivalence de la
+\supplied{$\pi$}$_1^{\underline{R}}(S,$ \supplied{$s$}$)$, \struck{\ill{}} et une équivalence de la
 catégorie des ensembles finis où ce groupe opère continûment, avec la catégorie
 $\mathrm{Rev}^{\underline{R}}(S)$.
 
-\textbf{3. Fonctorialités pour $S$ et $\underline{R}$ variables.}
+\textbf{3. Fonctorialités pour $S$ \add{et $\underline{R}$} variables.}
 
 Considérons un morphisme $f : T \to S$ de schémas, d'où un foncteur
 
@@ -247,11 +294,16 @@ continu
 \]
 On suppose donné une donnée de ramification $\underline{R}_S =
 (\underline{C}_S, \underline{s}_S)$ sur $S$, une autre $\underline{R}_T =
-(\underline{C}_T, \underline{s}_T)$ sur $T$, et un foncteur noté
+(\underline{C}_T, \underline{s}_T)$ sur $T$, et un foncteur \add{noté}
 $M \mapsto M \times_S T : \underline{C}_S \to \underline{C}_T$, transformant
 morphismes cartésiens en morphismes carétsiens et rendant commutatif de
 diagramme
-\note{« carétsiens » et « rendant commutatif de diagramme » sur la page}
+\note{« carétsiens » et « rendant commutatif de diagramme » sur la page.
+Aucune flèche n'est portée sur cette page, ni dans le texte ni dans les trois
+diagrammes, dont on n'a que les sommets et les étiquettes ($f^{\circ}$,
+$\underline{s}_S$, $\underline{s}_T$, « $X$ \ $X \times_S T$ ») : les carrés
+sont restitués d'après leur disposition. L'exposant de $f$ est un point
+frappé en haut de ligne}
 
 \begin{tikzcd}
 \underline{C}_S \arrow[r] \arrow[d] & \underline{C}_T \arrow[d] \\
@@ -272,8 +324,8 @@ et supposons donné un morphisme $u$ entre les deux composés :
 \]
 qui, pour tout $M$ fixé \struck{\ill{}} sur $S' \in \mathrm{Ob}\,\underline{Et}_S$,
 soit un $f^{\circ}(S')$-morphisme. Sous ces conditions, on définit de façon
-évidente un foncteur, noté $f^{\circ}$ si une confusion n'est pas à craindre
-(ou $M \mapsto M \times_S T$), de $\mathrm{Rev}^{\underline{R}}(S)$ dans
+évidente un foncteur, noté $f^{\circ}$ \add{ou $M \mapsto M \times_S T$} si
+une confusion n'est pas à craindre, de $\mathrm{Rev}^{\underline{R}}(S)$ dans
 $\mathrm{Rev}^{\underline{R}_T}(T)$ et un homomorphisme de foncteurs composés
 
 \begin{tikzcd}[column sep=huge]
@@ -288,8 +340,12 @@ $\underline{s}(M)/H$ commute au changement de base $T \to S$ ; cette condition
 sera vérifiée
 
 \page{27}
-par exemple si $T \to S$ est plat, ou dans les cas kummériens a) envisagés plus
-haut (en supposant que les images inverses des $D_i$ dans $T$ existent, et
+par exemple si $T \to S$ est plat, ou dans le\struck{s} cas
+kummérien\struck{s} \add{a)} envisagé\struck{s} plus
+haut
+\note{le pluriel est biffé lettre à lettre (« les », « kummériens »,
+« envisagés ») et « a) » est frappé au-dessus de la ligne ; le mot « cas »
+est lui-même surchargé} (en supposant que les images inverses des $D_i$ dans $T$ existent, et
 prenant ces derniers pour définir une donnée de recollement sur $T$).
 
 On recule devant la tâche d'expliciter une propriété de transitivité pour un
@@ -297,17 +353,38 @@ composé $U \to T \to S$, et jetant provisoirement un voile pudique sur ces
 abîmes, nous allons remarquer plutôt que le foncteur
 $\mathrm{Rev}^{\underline{R}_{(S)}}(S) \to
 \mathrm{Rev}^{\underline{R}_{(T)}}(T)$ qu'on vient de construire a le bon goût
-d'être \emph{exact}. Si alors, dans les conditions de l'exemple 3, $t$ est un
-point \emph{géométrique} de $T$, non ramifié pour $\underline{R}_{(T)}$ dont
+d'être \emph{exact}. Si alors, dans les conditions de l'exemple 3,
+\supplied{$\xi_T$} est un
+point géométrique de $T$, \struck{non ramifié pour $\underline{R}_{(T)}$}
+\add{non ramifié pour $\underline{R}_{(T)}$} dont
 l'image dans $S$ est non ramifié pour $\underline{R}_{(S)}$, et si on suppose
-que $u$ dans l'homomorphisme $(*)$ de foncteurs composés induit un isomorphisme
-sur les fibres géométriques en $t$, alors les sorites de Exp V impliquent qu'on
-a un homomorphisme canonique $\pi_1^{\underline{R}_{(T)}}(T, t) \to
-\pi_1^{\underline{R}_{(S)}}(S, s)$. Ceci s'applique en particulier au cas de
-données kummériennes type a), ou type b) 1\textsuperscript{o} et
-2\textsuperscript{o}, quand on suppose que $T \to S$ est un morphisme régulier
-resp.\ lisse (de sorte que les images inverses des $D_i$ satisfont encore aux
+que \struck{$\underline{R}_{(T)}$ \uncertain{est l'image inverse de}
+$\underline{R}_{(S)}$, alors} \add{$u$ dans} l'homomorphisme $(*)$ de
+foncteurs composés induit un isomorphisme
+sur les fibres géométriques en \supplied{$\xi_T$}, alors les sorites de Exp V
+impliquent qu'on
+a un homomorphisme canonique
+\supplied{$\pi$}$_1^{\underline{R}_{(T)}}(T,$ \supplied{$\xi$}$_T)$
+\supplied{$\to$}
+\supplied{$\pi$}$_1^{\underline{R}_{(S)}}(S,$ \supplied{$\xi$}$_S)$.
+\note{le point géométrique n'a pas de lettre sur cette page : un blanc devant
+« est un point géométrique », un autre après « fibres géométriques en », et
+dans la formule deux blancs suivis des indices frappés $T$ et $S$ ---
+« ${}_1^{\underline{R}(T)}(T,\ {}_T)$ \ ${}_1^{\underline{R}(S)}(S,\ {}_S)$ »,
+les $\pi$ et la flèche manquant aussi. La lettre attendue n'était donc pas
+sur la machine ; $\xi$ est mis ici pour tenir sa place, parce que c'est la
+lettre que Grothendieck porte à la main à la page 22 ($D_\xi$), mais rien sur
+la page ne la donne. Le passage biffé après « si on suppose que » se lit sous
+les x ; « géométrique » n'est pas souligné}
+Ceci s'applique en particulier au cas de
+données kummériennes type a), ou type b) \add{1\textsuperscript{o} et
+2\textsuperscript{o} ;} quand on suppose que $T \to S$ est un morphisme régulier
+resp.\ lisse (de sorte que l\struck{es}'image\struck{s} inverse\struck{s}
+de\struck{s} $D$ satisfait encore aux
 mêmes conditions de « normal crossings » que $D$ lui-même).
+\note{la phrase a d'abord été frappée au pluriel, « les images inverses des
+$D_i$ satisf\ldots », puis ramenée au singulier : les s et l'indice $i$ sont
+biffés, la fin du verbe surchargée en « ait »}
 
 Il y a a expliciter deux cas particuliers importants de fonctorialité. L'un est
 celui où $T \to S$ est étale, et où $\underline{R}_{(T)}$ est induit par
@@ -318,7 +395,7 @@ $\underline{\mathrm{Rev}}^{\underline{R}} \to \underline{\mathrm{Rev}}$ sur
 $\underline{Et}_S$. Lorsqu'on suppose de plus $T$ fini sur $S$, $S$ et $T$
 connexes, et qu'on est dans les conditions de l'exemple 3, alors
 l'homomorphisme sur les groupes fondamentaux est un monomorphisme, dont l'image
-est le sous-groupe de $\pi_1^{\underline{R}}(S, s)$ défini par le revêtement
+est le sous-groupe de \supplied{$\pi$}$_1^{\underline{R}}(S,\ )$ défini par le revêtement
 ponctué $T$ de $S$. Le deuxième cas est celui où $T \to S$ est un morphisme
 entier, radiciel et surjectif, et où $\underline{R}_{(T)}$
 
@@ -376,13 +453,18 @@ passage à la limite, pour un système projectif $(X_i)$ de schémas
 quasi-compacts et quasi-séparés à morphismes de transition affines ; cela
 permettra de ramener ce qui se passe au voisinage d'un point $s$ d'un $S$ à
 voir ce qui se passe en $\mathrm{Spec}(\underline{O}_{S,s})$. Par exemple, dans
-le cas $S$ loc.\ noeth.\ normal muni d'une famille $(D_i)_{i \in I}$ de
-diviseurs réduits, donc où la catégorie des revêtements kummériens s'identifie
-à une sous-catégorie de la catégorie des revêtements, on trouve que le
-revêtement $X$ de $S$ est \struck{\ill{}} kummérien \uncertain{ssi} pour tout
-$s \in S$, il en est de même du revêtement induit sur
+le cas $S$ \add{loc noeth} normal munie d'une famille $(D_i)_{i \in I}$ de
+diviseurs réduits, donc où \add{la catégorie} des revêtements kummériens
+s'identifie\struck{nt} à \struck{des} une sous-catégorie de la catégorie des
+revêtements, on trouve que le
+revêtement $X$ de $S$ est \struck{\ill{}} kummérien ssi pour tout
+$s \in S$,
+\note{« loc noeth » et « la catégorie » sont frappés au-dessus de la ligne ;
+la phrase disait d'abord « où les revêtements kummériens s'identifient à
+des\ldots ». La page porte « sss » pour « ssi », et les deux signes $\in$
+sont des blancs} il en est de même du revêtement induit sur
 $\mathrm{Spec}(\underline{O}_{S,s})$, et on peut dans cet énoncé remplacer
-$\underline{O}_{S,s}$ \struck{par} son hensélisé ou par son hensélisé strict,
+$\underline{O}_{S,s}$ \supplied{par} son hensélisé ou par son hensélisé strict,
 \struck{\ill{}} voire par son complété si les hypothèses faites restent stables
 
 \page{30}
@@ -390,7 +472,7 @@ par passage au complété (par exemple si $\underline{O}_{S,s}$ à fibres
 formelles géom.\ normales, par exemple s'il est excellent). Les mêmes
 observations s'appliqueront sans hypothèse de normalité ou de réduction
 quelconque, à condition de se borner aux revêtements
-\struck{\uncertain{kummériens}} mod.\ ram.\ \emph{galoisiens} ; cf
+\struck{\uncertain{kummériens}} \add{mod.\ ram.}\ \emph{galoisiens} ; cf
 n\textsuperscript{o} suivant.
 
 \textbf{4. Cas des revêtements galoisiens.}
@@ -411,7 +493,7 @@ s'explicite également en termes des groupes fondamentaux décrivant cette
 catégorie. On peut enfin l'expliciter en revenant à la définition de
 $\mathrm{Rev}^{\underline{R}}(S)$, et en exigeant que les revêtements des
 $\underline{s}(M)$ ($M \in \mathrm{Ob}\,\underline{C}_{S'}$) correspondants à
-$X$ soient principaux de groupe $G$. Par abus de langage, le revêtement à
+$X$ soient principaux de groupe $G$. Par abus de langage, le \struck{\ill{}} \add{revêtement} à
 opérateurs $(\underline{r}(X), G)$ de $S$ s'appellera également revêtement
 galoisien de type $\underline{R}$ de $S$. Cet abus de langage ne présente pas
 d'inconvénient trop sérieux dans le cas où le foncteur de la catégorie des
@@ -420,7 +502,7 @@ revêtements à opérateurs de $S$, défini par le foncteur « réalisation
 géométrique », est pleinement fidèle, lorsqu'on se borne à prendre comme
 morphismes dans la première les seuls isomorphismes. (Alors, en effet, pour un
 revêtement à opérateurs $(T, G)$ donné de $S$, il existe, à isomorphisme
-canonique près, au plus un $(X, G)$ \struck{\ill{}} galoisien de type
+canonique près, au plus un $(X, G)$ \struck{dont} galoisien de type
 $\underline{R}$ dont il provient). Nous allons donner des conditions pour qu'il
 en soit bien ainsi, en nous plaçant comme d'habitude dans le cas de l'exemple
 3. Voici d'abord la condition néc.\ et suffisan-
@@ -428,8 +510,13 @@ en soit bien ainsi, en nous plaçant comme d'habitude dans le cas de l'exemple
 \page{31}
 te dans le cas particulier de l'exemple 1 : pour tout localisé strict $S'$ d'un
 point de $S$, prenant une composante connexe $Z'_0$ de $Z' = Z \times_S S'$ et
-son stabilisateur $H$ dans $G$, et pour deux sous-groupes distingués
-$H_1, H_2$ de $H$ et tout isomorphisme $u : Z'_0/H_1 \to Z'_0/H_2$,
+son stabilisateur $H$ dans $G$, et pour deux sous-groupes \add{distingués}
+$H_1, H_2$ de $H$ et tout isomorphisme $u : Z'_0/H_1 \to Z'_2/H_2$,
+\note{« distingués » est frappé au-dessus de la ligne. Le but de $u$ est
+frappé « $Z'_2/H_2$ », l'indice 2 net sous le $Z'$ : c'est sans doute une
+faute de frappe pour $Z'_0/H_2$, puisque $u$ doit être induit par
+l'endomorphisme $g_{Z'_0}$ de $Z'_0$ « par passage aux quotients ». La flèche
+est un blanc ; $\varphi$ est frappé comme un o barré}
 \struck{\ill{}} compatible avec un isomorphisme
 $\varphi : H/H_1 \to H/H_2$, il existe un élément $g$ de $H$ tel que
 $\mathrm{int}(g)$ applique $H_1$ sur $H_2$ et induise $\varphi$ par passage au
@@ -440,16 +527,16 @@ $S' \in \underline{Et}_S$.
 
 This condition is satisfied in the case of Kummer data, as one sees by
 combining 1.10.\ and 1.15.\ of Murre's notes. This phenomenon explains why I
-have been so reluctant (wrongly so) to define \struck{Kummer} tamely ramified
+have been so reluctant (wrongly so) to define \struck{Kummer} \add{tamely ramified}
 coverings except in the Galois case : in the non galois case, it will have to
 be not just a covering satisfying some extra \emph{conditions}, but a covering
 with some extra \emph{structure} ; whereas in the Galois case, the extra
-structure is uniquely determined, if it exists. Note however that \struck{\ill{}}
-not all morphisms (in the usual naive sense) between (even Galois) tame
+structure is uniquely determined, if it exists. Note however that \struck{\uncertain{for morphisms}}
+not all morphisms \add{(in the usual naive sense)} between (even Galois) tame
 coverings which are not isomorphisms should be considered, only those which
 come form morphisms in $\mathrm{Rev}^{\underline{R}}(S)$, --- that one has to
 be careful is shown by the counterexample to prop.1.16.\ of Murre's notes.
-Also, the natural notion of products of tame \struck{\ill{}} coverings, whether
+Also, the natural notion of products of tame \struck{Galois} coverings, whether
 galois or not, is not the naïve fibered product over $S$ (which by the way
 accounts for the complication of the proof of Murre's lemma 4.3.). This shows
 rather clearly that even in the Galois case, the consideration of the category
@@ -461,13 +548,18 @@ what is really going on.
 
 \page{32}
 \emph{Remarques} concernant l'exemple 3 du par.1. --- La présentation de cet
-exemple n'est ni élégante ni naturelle, la donnée de $\underline{s}$ et de
-\ill{} étant un élément de structure artificiel. Il vaut mieux présenter les
+exemple n'est ni élégante ni naturelle, la donnée de $\underline{s}'$ et de
+\supplied{\ldots} étant un élément de structure artificiel. Il vaut mieux présenter les
 choses ainsi, en termes de conditions sur $\underline{R}$, savoir les
 suivantes :
+\note{la page porte $\underline{s}'$, avec l'accent (le foncteur à valeurs
+dans les schémas à opérateurs de l'exemple 3, page 18) ; après « et de » la
+place d'une lettre est laissée en blanc, et rien ne dit laquelle --- l'autre
+donnée de l'exemple 3 est l'homomorphisme $G \to \mathrm{Aut}(M)$, qui n'y
+porte pas de nom}
 
 \begin{itemize}
-\item[a)] Pour tout objet $M$ d'un $\underline{C}_{S'}$, le faisceau étale
+\item[a)] Pour tout objet $M$ d'un $\underline{C}_{S'}$, le faisceau \add{étale}
 associé au préfaisceau sur $\underline{Et}_{S'}$ des automorphismes de $M$ est
 \struck{\ill{}} représentable par un schéma en groupes $\underline{G}(M)$ fini
 et étale sur $S$ (évidemment déterminé à isomorphisme unique près).
@@ -479,12 +571,12 @@ Il est évident que $G(M)$ opère sur le schéma relatif $\underline{s}(M) = Z$.
 \item[b)] Pour tout objet $S'$ de $\underline{Et}_S$, tout morphisme dans
 $\underline{C}_{S'}$ est un épimorphisme, et tout endomorphisme d'un objet de
 $\underline{C}_{S'}$ est un automorphisme. Pour tout morphisme
-$u : M' \to M$ dans $\underline{C}_{S'}$, et tout automorphisme $g'$ de $M'$,
+\add{$u :$} $M' \to M$ dans $\underline{C}_{S'}$, et tout automorphisme $g'$ de $M'$,
 il existe un automorphisme $g$ de $M$ tel que $gu = ug'$.
 \end{itemize}
 
 Cet automorphisme est évidemment unique, de plus la condition précédente
-implique qu'à $u : M' \to M$ est associé un unique homomorphisme de schémas en
+implique que à \add{$u :$} $M' \to M$ est associé un unique homomorphisme de schémas en
 groupes $G(M') \to G(M)$ tel que $u$ soit compatible avec les opérations de
 $G(M')$ et $G(M)$ sur $M'$ et $M$.
 
@@ -493,10 +585,13 @@ $G(M')$ et $G(M)$ sur $M'$ et $M$.
 $G(M') \to G(M)$ est surjectif, et si $H$ désigne son noyau, le
 \struck{\ill{}} morphisme $\underline{s}(M') \to \underline{s}(M)$ induit un
 \struck{morphisme} isomorphisme $\underline{s}(M')/H \to \underline{s}(M)$,
-\struck{en fait de \ill{}} \struck{un fibré principal sur $\underline{s}(M)$
+\struck{i.e.\ fait de $\underline{s}(M')$} \struck{un fibré principal sur $\underline{s}(M)$
 de groupe} (NB on suppose que les $\underline{s}(M)$ sont \struck{relativement
 des \ill{}} relativement affines, de sorte que le passage au quotient a un
 sens).
+\note{dans a), « étale » est frappé au-dessus de la ligne ; dans b), les deux
+« $u :$ » aussi, et au-dessus de « tout morphisme dans » la machine a frappé
+puis biffé « $M'$ \ $M$ ». Aucune flèche n'est portée sur la page}
 
 \item[d)] Deux homomorphismes de $M'$ dans $M$ sont, localement pour la
 topologie étale, déduits l'un de l'autre par composition avec un automorphisme
@@ -513,7 +608,9 @@ soient dominés par un même objet $M''_i$ de $\underline{C}_{S'_i}$.
 
 Lorsqu'on adopte cette présentation, on peut, dans la description des données
 de ramification kummériennes, se dispenser d'introduire aussi des isomorphismes
-\struck{\ill{}} $u : G_{S'} \to \mu_{\underline{n}}\,S'$.
+\struck{\ill{}} $u : G_{S'} \to$ \supplied{$\mu$}$_{n\,S'}$.
+\note{la lettre $\mu$ est un blanc sur la page, devant les indices « n S' »
+(l'$n$ n'y est pas souligné), comme la flèche}
 
 \section*{Lettre à J.-P. Murre (pages 34 à 38)}
 
@@ -523,15 +620,21 @@ Dear Murre,
 I am very sorry I did not succeed to convey the intuitive idea behind the
 general nonsense of my notes. It seems to me that the basic example in order to
 understand the idea is example 1, where you can take $Z$ to be a standard
-Kummer covering for definiteness, $Z = Z^n_a$, and $S'$ (normal, say)
-\struck{normal}. Intuitively, when you look at coverings of $S$ whose
+Kummer covering for definiteness, $Z = Z^n_a$, and $S$
+normal. Intuitively, when you look at coverings \add{(normal, say) $S'$} of
+$S$ whose
 ramification type is not worse than the one of $Z$ over $S$, you mean that the
-normalized inverse image $Z'$ of $S'$ over $Z$ is étale. \struck{\ill{}} From
+\add{normalized} inverse image $Z'$ of $S'$ over $Z$ is étale.
+\note{« (normal, say) S' » est frappé au-dessus de la ligne, entre
+« coverings » et « of S » ; « and S normal » est sur la ligne et n'est pas
+biffé. « normalized » est aussi une addition d'interligne}
+\struck{But by transport de} From
 the birational point of view, assuming $S'$ connected and therefore
 corresponding to a field extension $K'$ of the field of functions $K$ of $S$,
-this means simply that $K'$ is isomorphic to a subextension of an extension
-$L'$ of the function field $L$ of $Z$, unramified with respect to the model
-$Z$ ; when $S$ (and whence $Z$) is strictly local, hence $L'=L$, this means
+this means simply that $K'$ is isomorphic to a \add{$K$-}subextension of an
+extension
+\add{$L'$} of the function field $L$ of $Z$, unramified with respect to the model
+$Z$ ; when $S$ (and whence $Z$) is strictly local, \add{hence $L'=L$,} this means
 simply that $K'$ is isomorphic to a subextension of $L$, a very reasonable way
 indeed of interpreting the intuitive fact that $S'/S$ has no worse ramification
 than $Z/S$. (NB We assume of course now, for simplicity, that $Z$ is connected,
@@ -539,16 +642,21 @@ and moreover that $Z$ is the normalisation of $S$ in some finite Galois
 extension $L$ of $K$). Note that anyhow, we want that the notion in question
 should be of local nature for the étale topology, thus we can reduce always to
 the strictly local case. Now by transport de structure the group $G$ operating
-on $Z$ must operate on $S'$ (in a way compatible with the operations on $Z$),
+on $Z$ must operate on $S'$ \add{(in a way compatible with operations on $Z$)},
 and it is immediate that we recover $S'$ from the $G$-covering $Z'$ of $Z$ as
-being simply $S'=Z'/G$. Thus the category of \struck{\ill{}} étale coverings of
-$S$ we are interested in is just equivalent to the catégory of coverings of
-$(Z,G)$. This latter catégory on the other hand is of a very standard type ;
+being simply $S'=Z'/G$. Thus \struck{\ill{}} the category of coverings of
+$S$ we are interested in is just equivalent to the catégory of \add{étale}
+coverings of $(Z,G)$.
+\note{« étale » est frappé au-dessus de la ligne, entre « catégory of » et
+« coverings of $(Z,G)$ » : ce sont les revêtements de $(Z,G)$ qui sont
+étales, non ceux de $S$. « -K- », « L' », « hence L'=L, » et la parenthèse
+« (in a way compatible with operations on Z) » sont de même frappés en
+interligne} This latter catégory on the other hand is of a very standard type ;
 the presence of $G$ does not prevent it to share all the properties of
 catégories of étale coverings
 
 \page{35}
-as developped in Exp VI, and under a mild restriction in the nature of a
+as developped in Exp VI, and under a mild restriction \add{in the nature} of a
 connectedness assumption, we can say that the category in question is
 \struck{classified} completely described by a certain pro-finite group, the
 so-called fundamental group of $(Z,G)$, which in fact is an extension of $G$ by
@@ -562,20 +670,23 @@ to a non empty open set $U$ of $S$, and on the other hand the restriction
 functors \struck{\ill{}} to $U$ resp.\ $Z/U$ are fully faithful, because of
 normality) ; but in this case descent theory tells us that we get in fact an
 \emph{equivalence} of the category of \emph{étale} coverings of $S$, and the
-catégory of étale coverings of $(Z,G)$ :
+catégory of étale coverings of $(Z,G)$ !
 
 In most applications however, instead of having just one model for ramification
 (one $Z^n_a$ say), we have an infinity of such (all $Z^n_a$ say, fixed $a$ and
-variable $n$), and the condition on coverings $S'$ of $S$ we are interested in
+variable $n$), and the condition on coverings \add{$S'$} of $S$ we are interested in
 is that the covering should (at least locally) have ramification no worse than
 one of the $Z_i$. This situation is described in example two. On the other
 hand, sometimes the ramification models are not defined globally (for instance
-in the Kummer case, when we give \struck{\ill{}} divisors which are not
+in the Kummer case, when we give \struck{ideals which \ill{}} divisors which are not
 principal), only locally, in a way that among the set of models given over
 various open sets (or more generally, objects of the étale site) there are
 certain compatibility conditions, roughly that the restriction of any model
-over $U$ to $U \cap V$ has ramification no worse than the restriction of some
+over $U$ to $U$ \supplied{$\cap$} $V$ has ramification no worse than the restriction of some
 model given over $V$. Such an example is
+\note{le signe d'intersection est un blanc sur la page (« U to U V »), comme
+la flèche de $Z' \mapsto Z'/G$ ; « in the nature » et « S' » sont frappés
+au-dessus de la ligne}
 
 \page{36}
 dealt with in example 3, which has the disadvantage of being somewhat involved
@@ -591,10 +702,15 @@ assume that the coverings of the various $\underline{s}(M)$ are Galois étale
 coverings with Galois group $G$, that beforhand an action of $G$ on $X$ was
 given, which means that $G$ acts on each of the coverings $X(M)$ of
 $\underline{s}(M)$ on a way compatible with the base changes
-$\underline{s}(M') \to \underline{s}(M)$ stemming from arrows
+$\underline{s}(M') \to \underline{s}(M)$ stemming from arrows \struck{among the}
 $M' \to M$. In the various examples 1 to 3, this means that the action of $G$
-commutes to étale localization on $S$ (i.e.\ base changes $S' \to S$ in the
-étale site of $S$) \emph{and} to the action of the groups of automorphisms
+commutes to \add{étale} localization on $S$ (i.e.\ base changes
+$S'' \to S'$ \struck{\ill{}} in the
+étale site of $S$)
+\note{« étale » est frappé au-dessus de la ligne. La page porte « S'' », un
+blanc pour la flèche, puis « S' » suivi de trois frappes biffées dont la
+dernière est un S surchargé : un changement de base entre deux objets du site
+étale, non $S' \to S$} \emph{and} to the action of the groups of automorphisms
 given on the various $Z$'s.
 
 Now let's come back to the case $S$ strictly local ; then (for coverings
@@ -605,15 +721,15 @@ components, we may assume them connected if we want. For a given $Z_i$, the
 $Z_i$ alone (i.e.\ forgetting the action of $G_i$) because $Z_i$ is strictly
 local too. Therefore the catégory of étale coverings of $(Z_i, G_i)$ is just
 equivalent to the category of finite sets $E$ on which $G_i$ opérates ; to such
-an $E$ is associated the constatnt covering $E_{Z_i}$ of $Z_i$, but $G_i$
+an $E$ is associated the consatnt covering $E_{Z_i}$ of $Z_i$, but $G_i$
 operating on it via it's operation on $E$ ; the geometric relaization over $S$
 of this is nothing else but $Z_i \times^G E$, the covering associated to the
 $G$-covering
-\note{« constatnt », « relaization », « opérates » sont sur la page}
+\note{« consatnt », « relaization », « opérates » sont sur la page}
 
 \page{37}
-$Z_i$ of $S$ and the action of $G_i$ on $E$. When $S$ is again arbitrary, this
-shows in a rather concrete way, locally (for étale topology), what it means,
+$Z_i$ of $S$ and the action of $G_i$ on $E$. \add{When $S$ is again arbitrary,} This
+shows in a rather concrete way \add{locally (for étale topology)} what it means,
 for a covering $S'$ of $S$, to be associated to some $M$ : it means that
 locally it is describable by a representation of an inertial group on a finite
 set, in the obvious way ; and the extra structure on one $S'$ involved by
@@ -622,8 +738,8 @@ representations of $S'$, in such a way that they match together i.e.\ satisfy
 some rather evident compatibility condition (This description makes a sense
 whenever the functor « geometric realization » is faithful --- not necessarily
 fully faithful). The analogous description holds for Galois coverings with
-Galois group $G$, namely in the strictly local case, for a fixed $Z_i$, the
-\struck{\ill{}} category of these is equivalent to the category of finite sets
+Galois group $G$, namely in the strictly local case, for a fixed $Z_i$, the\struck{\uncertain{y are classified by systems}}
+category of these is equivalent to the category of finite sets
 $E$ on which $G_i$ operates on the left, $H$ on the right, $G_i$ and $H$
 commuting, in such a way that $E$ is a principal homogeneous space (or, as we
 say, a torsor) under $H$ ; up to isomorphism, they are classified by
@@ -635,9 +751,14 @@ local one for the étale topology, which allows one to reduce to the stricly
 local case.
 
 Your interpretation of the Kummer case in the final formulation of example 3 is
-indeed the one I had in mind. Also, when I wrote $n' \geqslant n$, I meant of
+indeed the one I had in mind. Also, when I wrote $n'$ \supplied{$\geqslant$} $n$, I meant of
 course the order relation of divisibility (it may be convenient to introduce
 this order relation explicitly, for simplicity of notations).
+\note{entre $n'$ et $n$ la page laisse un blanc : le signe n'était pas sur la
+machine, ici non plus qu'à la page 20. $\geqslant$ est celui que Murre cite
+dans sa lettre du 16 mai (page 2). « When S is again arbitrary, » et
+« locally(for étale topology) » sont frappés en interligne, le premier
+au-dessus de « This shows », le second sous « concrete way »}
 
 \page{38}
 I realize that all the indications I have given you so far are extremely
@@ -666,9 +787,15 @@ With best regards
 \marginal{$'$ indique la partie première à la caractéristique}
 
 \item[c)] $X$ t.f.$/k \implies \pi^t_1(X)$ de type fini
-\marginal{$t$ indique que \uncertain{la} ramification \ill{} donne des
-« \uncertain{diviseurs} » $H$ \struck{\ill{}} \struck{d'un corps} au corps de
-fonctions du \ill{}}
+\marginal{$t$ indique que \uncertain{la} ramification \uncertain{est tame sur}
+$H$ \add{« \uncertain{diviseur} »} \struck{\ill{}} \struck{d'un corps} au corps de
+fonctions des \uncertain{composantes irréd.}}
+\note{note marginale très cursive. Après « ramification » la première passe
+lisait « \ldots donne des » ; le mot du milieu porte une barre de t et se lit
+plutôt « tame », ce que le sens demande (la ramification est modérée le long
+des « diviseurs » du corps des fonctions), mais l'encre ne tranche pas.
+« diviseur », entre guillemets, est écrit au-dessus des mots biffés qui
+suivent $H$ ; la dernière ligne se termine par « irréd] »}
 \end{itemize}
 
 [NB.\ c) plus général que a)]
@@ -693,12 +820,22 @@ spécialisation du gpe fond., puis \ill{} \struck{\ill{}} au cas d'une courbe
 normale, \ill{} au cas d'une courbe \ill{} où on ne connaît \ill{} par le th.\
 de spéc.\ \ill{} \uncertain{transcendant}]
 
-\uncertain{Quid} : ceci, on est ramené dans b) au cas $X$ \emph{normal}
-[démontré] et \struck{\ill{}} [ni \uncertain{résolution}] au cas $X$
+\uncertain{Grâce à} ceci, on est ramené dans b) au cas $X$ \emph{normal}
+[\uncertain{descente}] et \struck{\ill{}} [\uncertain{via} \uncertain{résolution}] au cas $X$
 \struck{\ill{}} \emph{lisse}$/k$. \emph{Si} $X$ \struck{propre}
-\struck{[\ill{}]} \ill{} \uncertain{résolution} au cas d'une surface. \ill{}
+\struck{[\uncertain{Lefschetz}]} \uncertain{on se ramène} au cas d'une surface. \ill{}
+\uncertain{résolution}, au cas
 d'une surface \uncertain{projective} \ill{} \struck{\ill{}} \ill{}
 \struck{complété} diviseurs (à normal crossings).
+\note{trois lectures de ce dernier alinéa sont changées, sans que l'encre les
+tranche : le premier mot, lu « Quid », n'a pas de hampe finale et se lit
+plutôt « Grâce », suivi de deux points ou d'un « à » (« grâce à ceci, on est
+ramené\ldots ») ; le mot entre crochets après « normal », lu « démontré », est
+plus court et sans accent, de la même forme que le « descente » de l'alinéa
+b) ; et « ni résolution » se lit plutôt « via résolution », les deux crochets
+donnant chacun le moyen de la réduction. « résolution » y est entouré et
+souligné deux fois. Le second « résolution » est sur la ligne de « surface. »,
+à sa droite, et précède « au cas d'une surface projective »}
 \note{le bas de la page est écrit jusqu'au bord de la feuille et la dernière
 ligne y est coupée ; les mots portés sous les ratures ne sont pas lisibles à la
 définition de la numérisation}
