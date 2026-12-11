@@ -159,7 +159,14 @@ was checked against the facsimile, and what was not.
 3. Drop the matches. For each survivor, write the claim as a single sentence
    and ask what would refute it.
 4. Search — the literature, by name and section. Record what was searched even
-   when it found nothing, and especially then.
+   when it found nothing, and especially then. For a `mathematical` claim, also
+   run TheoremSearch (`mcp__theoremsearch__theorem_search`) on the claim as one
+   sentence, and on a second wording in the modern vocabulary. It returns
+   statements from arXiv papers and libraries; a hit is a lead, not a match —
+   open the paper and read the statement and its hypotheses before citing it,
+   by number. Record the queries in `literature` even when nothing came back
+   (« TheoremSearch, 2026-12-11: "…", no relevant hit »). Not for
+   `codicological` entries, which no search can settle.
 5. Write the entries, `unsearched` where nothing was looked up.
 6. Check every entry against the transcription for `\uncertain{}` and `\ill{}`
    under it, and against the reading for what the edition supplied.
