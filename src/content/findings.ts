@@ -545,10 +545,11 @@ export const FINDINGS: Finding[] = [
     literature: [
       'Transcription 19, batch 4 (batch-04.fr.tex), pages 78–80 as revised 2026-12-05, and batch 5 (batch-05.fr.tex), page 81',
       'docs/review/revision-145/19.md, ninth round (5 December 2026), batch 04',
+      'Facsimile 19.pdf (Montpellier; PDF page = archival page + 1), archival pp. 76–83 read 2026-12-11 at 150–400 dpi: joins of pp. 80→79→81, watermark orientation, show-through',
     ],
-    status: 'unsearched',
+    status: 'candidate',
     settle:
-      'A reader checks on the facsimile (archives/raw/19.pdf, PDF pages 79–82) whether the first line of page 79 joins the last line of page 80, whether page 79’s « On trouve le … » joins the first word of page 81, whether pages 79 and 80 are recto and verso of one sheet, and what the first line of page 80 (« adjoint à droite h ») continues.',
+      'A reader checks on the facsimile (archives/raw/19.pdf, PDF pages 79–82) whether the first line of page 79 joins the last line of page 80, whether page 79’s « On trouve le … » joins the first word of page 81, whether pages 79 and 80 are recto and verso of one sheet, and what the first line of page 80 (« adjoint à droite h ») continues. Re-check 2026-12-11 (Opus 5.5, machine reading of the facsimile): on 19.pdf (PDF page = archival page + 1; archival pp. 76–83 at 150–400 dpi) the foot of p. 80 (« i.e. tels que les ») runs on grammatically into the first line of p. 79 (« deux adjoints de f existent et soient isom. »), whose stroke over « deux » looks like the corner of the frame cancelling the upper half of p. 79 rather than a separate deletion; p. 79’s last words « On trouve le » run on into p. 81 (« … formé des couples d’un ens. A … »), whose first word could be « topos » as well as « types ». The watermark reads the same way round on pp. 78, 79 and 80 and mirrored on p. 81, so pp. 79 and 80 are probably not the two sides of one sheet, while p. 81 is the back of a sheet (of 79 or of 80, not decidable on the scans); no ink show-through. The first line of p. 80 (« adjoint à droite h, on aura la suite itérée ») continues no page from 77 to 81, so a leaf may be missing. Status set to candidate. Still for a person: the first word of p. 81, whether « deux » is struck, and on the originals which sheet p. 81 is the back of and whether a leaf is missing before p. 80.',
   },
   {
     id: '19-faithful-transportable-is-forgetful',
@@ -10584,9 +10585,10 @@ export const FINDINGS: Finding[] = [
     literature: [
       "R. W. Thomason, Compositio Math. 105 (1997), §§ 1–2 — not found there",
       "C. Weibel, The K-book, II.9.6 and App. A.6 — not found there",
+      "SGA 5, LNM 589 (Springer, 1977), Exp. VIII, Prop. 3.1 (pp. 355–356): exact sequence K(B) → K(A) → K(A/B) → 0 for a thick triangulated subcategory B, with proof; SGA 6, LNM 225 (Springer, 1971), Exp. IV, Lemma 1.3 (p. 275) refers to it; read 2026-12-11 in a transcription of the printed text",
     ],
-    status: "candidate",
-    settle: "Check SGA 5 VIII, SGA 6 IV and Verdier’s thesis.",
+    status: "matched",
+    settle: "Check SGA 5 VIII, SGA 6 IV and Verdier’s thesis. Re-check 2026-12-11 (Opus 5.5): matched, SGA 5 VIII Prop. 3.1 (LNM 589, pp. 355–356), same statement and hypothesis, proved by calculus of fractions; SGA 6 IV Lemma 1.3 (LNM 225, p. 275) refers to it.",
     reach: "reachable",
     lean: { scope: 'full', "file": "lean/Grothendieck/CategoryTheory/IhesSGA6_2_3Verdier.lean", "found": "Holds as stated, with « épaisse »: for a triangulated category T (the octahedral axiom is used, through mathlib's calculus of fractions for the morphisms with cone in D), a triangulated subcategory D closed under direct summands, and any triangulated localization functor L : T → T/D for those morphisms (mathlib's Verdier quotient P.trW.Localization among them), K(T) → K(T/D) is surjective (map_surjective), the composite K(D) → K(T) → K(T/D) is zero (map_comp_map_ι), and its kernel is exactly the image of K(D) (ker_map_eq_range, exact, exact_localization). The proof builds the inverse K(T/D) → K(T)/im K(D), cl(L X) ↦ [X] (descQuotient): L X ≅ 0 iff X ∈ D, since a zero morphism with cone in D has cone Y ⊞ X[1] (isZero_map_iff); isomorphisms of T/D are roofs X → Y′ ← Y (cl_sub_cl_mem_range_of_iso); distinguished triangles of T/D are images of triangles of T. Thickness is needed for the exactness in the middle, not only to name the quotient: for D the complexes of even Euler characteristic in D^b(k), T/D = 0 while the image of K(D) in K(T) = ℤ is 2ℤ (Thomason, Compositio 105, 1997, Th. 2.1); surjectivity and the vanishing of the composite hold for any triangulated D. Not formalised: that counterexample."},
     onPage: "stated",
@@ -10621,9 +10623,12 @@ export const FINDINGS: Finding[] = [
       "C. Weibel, The K-book, Rem. II.9.2.3",
       "C. Weibel, The K-book, ch. II, Thm 9.2.2, Rem. 9.2.3 and Ex. 9.5, read 2026-12-11: reports SGA 6 IV (1.5.2) (k(B) for an exact subcategory), (1.6) (Serre subcategories), (2.2) (perfect complexes) and I.6.4",
       "Crossref titles, read 2026-12-11: SGA 5 VIII, « Groupes de classes des catégories abéliennes et triangulées. Complexes parfaits » (Grothendieck, pp. 351–371); SGA 6 IV, « Groupes de Grothendieck des topos annelés » (Illusie, pp. 274–296). Printed texts not accessible (Springer)",
+      "SGA 5, LNM 589 (Springer, 1977), Exp. VIII (Grothendieck, written up by Bucur), §§ 1–4 (pp. 351–359): § 1 α)–ε), § 2 a)–d), § 3 and Prop. 3.1, § 4 with conditions (A), (B), (C), Prop. 4.1, its Corollary and the Observation; § 5 (pp. 360–362) and § 6 (p. 362); read 2026-12-11 in a transcription of the printed text",
+      "SGA 6, LNM 225 (Springer, 1971), Exp. IV (Illusie), § 1 (pp. 274–278): 1.1–1.4, 1.5–1.5.3, Lemma 1.6 and Remark 1.6.1, 1.8; read 2026-12-11 in a transcription of the printed text",
+      "SGA 6, LNM 225 (Springer, 1971), Exp. I, 1.2 (pp. 85–87), 1.4.1 (pp. 89–90), 2.5–2.7.1 (pp. 98–102), Cor. 2.14 (pp. 107–108), 6.2–6.4 (pp. 141–142); read 2026-12-11 in a transcription of the printed text",
     ],
-    status: "unsearched",
-    settle: "Collate the notes with SGA 5 VIII and SGA 6 IV. Re-check 2026-12-11 (Opus 5.5): the printed texts are paywalled, so the collation is still to do and the status stays unsearched. By titles only: §§ 1–2 of the notes (K of a triangulated category, comparison with abelian categories) fit SGA 5 VIII; § 3 « Généralisation » (C₀ ⊂ C, conditions (Comp), (Ab)) fits SGA 6 IV (1.5.2) and (1.6) as Weibel reports them; the notes have no perfect complexes and no ringed topos.",
+    status: "matched",
+    settle: "Collate the notes with SGA 5 VIII and SGA 6 IV. Re-check 2026-12-11 (Opus 5.5): the printed texts are paywalled, so the collation is still to do and the status stays unsearched. By titles only: §§ 1–2 of the notes (K of a triangulated category, comparison with abelian categories) fit SGA 5 VIII; § 3 « Généralisation » (C₀ ⊂ C, conditions (Comp), (Ab)) fits SGA 6 IV (1.5.2) and (1.6) as Weibel reports them; the notes have no perfect complexes and no ringed topos. Re-check 2026-12-11 (Opus 5.5): collated with SGA 5, LNM 589 (Springer, 1977), Exp. VIII, and SGA 6, LNM 225 (Springer, 1971), Exp. IV § 1 and Exp. I §§ 1–2, read in a transcription of the printed text. § 1 of the notes (K of a triangulated category, its properties, functoriality, the sequence for a thick subcategory) follows SGA 5 VIII §§ 2–3 statement by statement (Prop. 3.1, pp. 355–356), recalled in SGA 6 IV 1.1–1.3. § 2 (K(𝒞) ≅ K(Dᵇ(𝒞))) is SGA 5 VIII § 4 (pp. 356–357) and SGA 6 IV 1.4, 1.5.3 and 1.6, the notes’ cohomological inverse being SGA 6 IV’s formula. § 3: stability under finite sums is SGA 5 VIII (A); (Comp) is SGA 5 VIII (B); K₀(𝒞) ≅ K(D₀ᵇ(𝒞)) is SGA 5 VIII § 4 (p. 358) and SGA 6 IV 1.5–1.5.2, where (Comp. bis) is the definition of additivity; (Ab) and the chain K₀(𝒞) ≅ K(𝒞₀) ≅ K(Dᵇ(𝒞₀)) ≅ K(Dᵇ(𝒞)₀) are the Corollary of SGA 5 VIII 4.1 (p. 359) and SGA 6 IV 1.6. The notes’ remark that Dᵇ(𝒞₀) → Dᵇ(𝒞)₀ is not an equivalence in general agrees with SGA 6 IV 1.6.1, not with the SGA 5 VIII Corollary. Views 10–14 (𝒞₀ ⊂ 𝒞₁, lifting properties, finiteness) correspond to SGA 6 I 1.2, 1.4.1, 2.7 and 2.14 under differently stated hypotheses, and to SGA 5 VIII 4.1 and its Observation. The notes are thus printed partly in SGA 5 VIII and partly in SGA 6 IV and I; on statements and order the closest is SGA 5 VIII §§ 1–4. Not printed in either: K(C) as a quotient monoid with the two-triangle criterion (SGA 6 IV 1.8 only asserts in passing that every element is a class), the proof of additivity of β under (Comp. bis) with the kernel description, and conditions A and B of views 10–12 as stated. Status set to matched.",
   },
   {
     id: "FG_IL_5_SGA6_2_4-qcoh-comparison",
@@ -11144,9 +11149,11 @@ export const FINDINGS: Finding[] = [
     claim: "The item, catalogued as notes on the Cartier operation « 1964 ? », is a photocopy of Montpellier folder 93, pp. 168–185 (view N = page 167 + N), and its own internal evidence (the reference to the Demazure–Gabriel book, the neighbouring Katz–Oda notes in folder 93) argues against 1964.",
     basis: "The collation in the transcription’s header; the view-by-view mapping and the readings where the copy completes folder 93 (the lost corner of p. 169, « Gysin » for « Cartier » on p. 178).",
     ours: "The mapping and the dating argument are the transcription pass’s.",
-    literature: [],
-    status: "unsearched",
-    settle: "A person compares one leaf of the copy with folder 93 on the facsimiles and corrects the IHÉS date and page count (36 in illusie.json for 18 views).",
+    literature: [
+      "IHÉS FG_IL_3_2.pdf (150 ppi), views 2 and 11, compared 2026-12-11 with Montpellier 93.pdf (PDF page = archival page + 1), pp. 169 and 178, at 200 dpi",
+    ],
+    status: "candidate",
+    settle: "A person compares one leaf of the copy with folder 93 on the facsimiles and corrects the IHÉS date and page count (36 in illusie.json for 18 views). Re-check 2026-12-11 (Opus 5.5, machine reading of the facsimile): views 2 and 11 against folder 93 pp. 169 and 178 show identical line breaks, layout, boxes, corrections and stray dots, stroke for stroke; view 2 keeps the lower-right corner the Montpellier leaf has since lost, and p. 178 shows ghosting from its other side that the copy lacks: the item is a photocopy of these sheets, made before the corner was lost, and view N = p. 167 + N holds at both points. The foot numbering 1–18 is on the copy only (« 11 » on view 11, nothing on p. 178). The IHÉS PDF has 18 pages, as « 18 f. » says, and illusie.json has given pages: 18 since 2026-10-31, so the page-count part is done. Status set to candidate. Still for a person: the date (the catalogue’s « 1964 ? » against the internal evidence) and the readings where the copy completes folder 93.",
   },
   {
     id: "FG_IL_3_2-cartier-pairing-self-dual",
