@@ -102,6 +102,9 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-24 — corrected after the referee report docs/review/modern/1.md (major issues and clear minor ones).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-24 — Lean footnote of pages 71-73 updated: the system for all m and n (over C and R) and Prop. 3 as a greatest element are now verified in finite dimension.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 126, 132: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-11 — p. 29: footnote on the reduction
+%   « par raison de continuité »: Delta is not continuous in trace norm (example in
+%   L^infty[0,1], GrothendieckArchivesProofs PR #108); Prop. 8 is not in question.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -941,7 +944,14 @@ demande une continuité de $A \mapsto \Delta(A)$ sur $1 + \mathfrak{a}$, qui
 n'est pas écrite ; le corollaire 4 de la proposition 6, lu à la page 26
 comme l'équicontinuité des $\varphi_{|A|}(t)$ en norme, n'en donne que la
 version ponctuelle, et le passage à la limite sous l'intégrale reste à
-faire.}
+faire. Ce ne peut pas être la continuité pour la norme trace
+$\tau(|A - 1|)$, qui est fausse : dans $L^\infty[0, 1]$ muni de $\tau =
+\int_0^1$, $a_n = e^{-n}$ sur $[0, 1/n]$ et $1$ ailleurs donne $\tau(|a_n - 1|)
+= (1 - e^{-n})/n \to 0$ et $\Delta(a_n) = e^{-1}$ pour tout $n$ (vérifié en
+Lean, PR \#108 de GrothendieckArchivesProofs,
+\texttt{Folder1DeterminantContinuity}). Fuglede et Kadison n'ont que la
+semi-continuité supérieure ; la réduction doit passer par elle, ou par une
+majoration uniforme, et la proposition 8 elle-même n'est pas en cause.}
 
 \emph{Déterminants relatifs.} Supposons la trace finie. Soient $X$, $Y$ deux
 projecteurs équivalents de $\mathcal{M}$, $U \in \mathcal{M}$ une isométrie

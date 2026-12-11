@@ -26,6 +26,12 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — p. 11: the crossed arrow of
 %   the flag lattice is D_02 -> D_2 (transcription corrected, #145), an epi by
 %   the page's own rule; the gloss « no restriction D_02 -> D_1 » removed.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-11 — p. 38, footnote to Théorème 1:
+%   « juste pour n <= 2 » was wrong; the two-dart example (Alayrangues-Daragon-
+%   Lachaud-Lienhardt 2008, cited by hexagon:2612.00478 v1; combinatorial half
+%   checked in GrothendieckArchivesProofs PR #111) is fixed-point-free but not
+%   the flag set of an admissibly filtered surface, so the image is too large
+%   already for n = 2.
 % The folder was read whole, its four batches together; this is one document
 % for the shelfmark. It was made on Opus 5.5 and has not been measured against
 % the reference reading of folder 115 (made on Opus 5). The four
@@ -1206,14 +1212,25 @@ opèrent sans point fixe.\footnote{« Isotypique » se lit à la page 38,
 « isotopique » à la page 39 ; c'est la catégorie dont les morphismes sont les
 classes d'isotopie. La page affirme que l'image essentielle est formée
 \emph{des} $G_n$-ensembles où les $\sigma_i$ opèrent sans point fixe. C'est
-juste pour $n \leqslant 2$ --- toute carte généralisée sans bord de dimension 2
-se réalise sur une surface fermée ---, faux à partir de $n = 3$ : une orbite
+déjà trop large pour $n = 2$. Dans l'exemple à deux brins (Alayrangues,
+Daragon, Lachaud et Lienhardt, 2008, § 2.4 et fig.~14), $F = \{a, b\}$ avec
+$\sigma_0 = \sigma_1 = \sigma_2$ l'échange de $a$ et $b$, les $\sigma_i$
+opèrent sans point fixe, mais $F/\langle \sigma_2 \rangle$ est un seul point,
+fixe par $\sigma_0$ : l'unique arête a ses deux extrémités confondues, alors
+que celles d'une arête d'une surface admissiblement filtrée sont deux drapeaux
+distincts échangés par $\sigma_0$. Une carte généralisée sans bord de
+dimension 2 se réalise bien sur une surface fermée (ici la sphère), mais ses
+cellules ne sont pas forcément admissibles. La partie combinatoire (le point
+unique de $F/\langle \sigma_2 \rangle$) est vérifiée en Lean dans la PR \#111
+de GrothendieckArchivesProofs, d'après Alderliefste, hexagon:2612.00478 v1
+(texte produit par IA, relu par personne). C'est faux, a fortiori,
+à partir de $n = 3$ : une orbite
 de $\langle \sigma_0, \sigma_1, \sigma_2 \rangle$ décrit le bord d'une cellule
 de dimension 3, qui peut être un tore aussi bien qu'une sphère, et une orbite
 de $\langle \sigma_1, \sigma_2, \sigma_3 \rangle$ le link d'un sommet, qui doit
 lui aussi être une sphère. La page 42 le reconnaît : caractériser l'image
 essentielle « revient au même » que reconnaître les sphères. Le théorème doit
-donc se lire, pour $n \geqslant 3$, comme une inclusion, l'égalité étant
+donc se lire, dès $n = 2$, comme une inclusion, l'égalité étant
 l'objet du théorème 7. La finitude des $G_n$-ensembles, écrite à la page 7,
 est omise ici.}
 
