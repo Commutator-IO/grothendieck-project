@@ -28,7 +28,7 @@ Units: tokens in millions of output-equivalent tokens (M); energy per token in m
   researcher-year (≈ 5 %), the year at the measured pace, the grams per page and per theorem, the
   sensitivity to 0.52 kg/kWh, water, active tokens.
 * **Break-even** (« Un seuil de rentabilité sociale »): Quinet's value interpolated to 2026
-  (≈ 185 €/t), the damage ≈ 33 € (4 – 380 €, see the discrepancy below), and the threshold
+  (≈ 185 €/t), the damage ≈ 33 € (4 – 380 €), and the threshold
   `33 / v` hours as an instance of `Carbon.BreakEven.netWelfare_pos_iff`.
 * **Breakdown by activity** (table `tab:activites`): the rows add up to the totals within
   rounding.
@@ -366,13 +366,13 @@ theorem ciWatts_values :
       (49 / 2 ≤ ciWatts.hi ∧ ciWatts.hi < 51 / 2) := by
   norm_num
 
--- discrepancy: the article prints 5 – 10 kWh for continuous integration, but 25.25 W × 420 h is
--- 10.6 kWh, which rounds to 11 kWh; the 4.2 kg of the same row is 10.6 kWh × 0.4 kg/kWh, so the
--- carbon uses 10.6 kWh. The central energy, 21.72 W × 300 h = 6.52 kWh, is 6.6 kWh in
+-- corrected discrepancy: the article printed 5 – 10 kWh for continuous integration, but
+-- 25.25 W × 420 h is 10.6 kWh, which rounds to 11 kWh; the 4.2 kg of the same row is
+-- 10.6 kWh × 0.4 kg/kWh, so the carbon uses 10.6 kWh. The article now prints 5 – 11 kWh. The central energy, 21.72 W × 300 h = 6.52 kWh, is 6.6 kWh in
 -- `headline.py` (22 W × 300 h); both give 2.0 kg.
 /-- « Méthode », item « Intégration continue », and table `tab:resultats`: the low energy is about
-5 kWh (4.91 kWh) and the central about 6.5 kWh; the high energy is 10.6 kWh, not 10
-(see the discrepancy above). -/
+5 kWh (4.91 kWh) and the central about 6.5 kWh; the high energy is 10.6 kWh, printed 11
+(see the note above). -/
 theorem ciKWh_values :
     (9 / 2 ≤ ciKWh.lo ∧ ciKWh.lo < 11 / 2) ∧ (13 / 2 ≤ ciKWh.ce ∧ ciKWh.ce < 66 / 10) ∧
       (105 / 10 ≤ ciKWh.hi ∧ ciKWh.hi < 107 / 10) := by
@@ -537,13 +537,14 @@ theorem quinet_values :
 /-- The central damage, €: Quinet's 2026 value times the central total, in tonnes. -/
 def damageCentral : ℚ := quinet 2026 * (totalKg.ce / 1000)
 
--- discrepancy: the article prints a damage of 4 to 390 €. The low end follows (4.0 € with
--- continuous integration and laptop, 3.7 € for the inference alone), but the high end is
+-- corrected discrepancy: the article printed a damage of 4 to 390 €. The low end follows (4.0 €
+-- with continuous integration and laptop, 3.7 € for the inference alone), but the high end is
 -- 184.67 €/t × 2.078 t = 383.7 € (382.6 € for the inference alone), which rounds to 380 €;
--- 390 € is 185 €/t × 2.1 t, the product of the two rounded figures.
+-- 390 € was 185 €/t × 2.1 t, the product of the two rounded figures. The article now prints
+-- 4 to 380 € and `4/v` to `380/v`.
 /-- « Un seuil de rentabilité sociale »: the 0.18 t of the central estimate are a damage of about
 33 € (33.04 €); the range gives about 4 € (4.04 €) at the low end and 384 € at the high end,
-printed 390 € in the article (see the discrepancy above). -/
+printed 380 € in the article (see the note above). -/
 theorem damage_values :
     (65 / 2 ≤ damageCentral ∧ damageCentral < 67 / 2) ∧
       (7 / 2 ≤ quinet 2026 * (totalKg.lo / 1000) ∧ quinet 2026 * (totalKg.lo / 1000) < 9 / 2) ∧
@@ -574,7 +575,7 @@ theorem breakEven_central {v h : ℝ} (hv : 0 < v) :
       (damageCentral : ℝ) / v < h := by
   rw [netWelfare_pos_iff hv, threshold_central]
 
-/-- « Un seuil de rentabilité sociale », range `4/v` to `390/v`: the thresholds at the low, central
+/-- « Un seuil de rentabilité sociale », range `4/v` to `380/v`: the thresholds at the low, central
 and high totals are ordered, by `Carbon.BreakEven.threshold_monotone_emissions` and the ordering of
 the total (`totalKg_ordered`). -/
 theorem threshold_ordered {v : ℝ} (hv : 0 < v) :

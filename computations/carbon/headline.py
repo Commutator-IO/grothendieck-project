@@ -36,7 +36,7 @@ X = (1.2, 1.5, 2.5)             # extrapolation to the whole project
 DAYS = 44                       # days of the measured window
 PAGES, THEOREMS = 9414, 6685
 MISTRAL = 1.14e-3 / 400         # kgCO2e per output-equivalent token (400-token answer)
-CI_KWH, CI_KG = (5, 6.6, 10), (1.0, 2.0, 4.2)       # article, unchanged
+CI_KWH, CI_KG = (5, 6.6, 10.6), (1.0, 2.0, 4.2)     # article (high: 25.25 W x 420 h)
 LAPTOP_KWH = (15, 22.5, 30)                          # article, unchanged
 LAPTOP_KG = tuple(k * 0.06 for k in LAPTOP_KWH)     # French grid, 60 g/kWh
 
