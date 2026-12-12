@@ -45,7 +45,8 @@
 %  - Page 9: the equivalence « composition closed <=> p^*(A_n) in A_m » needs
 %    the constants of A_n in A_m — his own margin note says so.
 %  - Page 10: the transversal fibre products announced under a)-c) need the
-%    henselian condition (H); « pleinement fidèle (?) » is faithful, not full;
+%    henselian condition (H); the functor V_A, « à valeurs dans les objets
+%    groupes » on the page, is faithful (ours), not full;
 %    Hom_A(X, X_1) is the ideal of functions nilpotent at 0, not all of O_A(X).
 %  - Page 11: Cor. 1 as proved needs the substitution t_{n+1} = 1, which (S)
 %    does not allow — his own margin objection; it is false without (D)
@@ -81,6 +82,12 @@
 %   integral constant term), (D) being needed only for n = 0; mathlib's
 %   HenselianRing (Stacks 04GE) named.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-27 — p. 18: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 9, the margin NB now read (« les f_i sont tels que eps(f_i) nilpotents »); p. 10,
+%   V_A is « à valeurs dans les objets groupes de Sfl » (no « pleinement fidèle », no Lib(k_0)),
+%   footnotes and header rewritten; Lin(k_0) is augmented schemes isomorphic to Sp Sym(M_0), so
+%   the generalisation is restated for affine spaces, no longer smooth pointed schemes; p. 18,
+%   « top. » no longer doubtful.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -519,7 +526,11 @@ $\varphi$ quelconque il faut que $\varphi(0)$ soit dans $A_m$, ce qui est vrai d
 que $\mathrm{Im}(A_0 \to S_m) \subset A_m$\footnote{C'est exactement la note
 marginale de la page 9 : « ce serait vrai (sans supposer $\varepsilon(\varphi)$
 nilpotent) \ldots\ sachant que $\mathrm{Im}(A_0 \to S_n) \subset A_n$ ». Une
-autre note, en haut, porte sur les valeurs $\varepsilon(f_i)$ et se lit mal.
+autre note, en haut, en face de la définition des $A$-morphismes, se lit « NB les
+$f_i$ sont tels que $\varepsilon(f_i)$ nilpotents », « sont tels que » douteux
+(relecture du fac-similé du 5 décembre 2026, passe machine non vérifiée par un
+lecteur ; la première transcription lisait « arbitraires ») : c'est la
+condition que nous mettons dans la définition.
 La condition $(\mathrm{R})$ est en outre encadrée et barrée sur la page, sans
 rien qui la remplace ; la page 10 la tient pour acquise, et nous aussi.}. Nous
 prenons $(\mathrm{S})$ sous la forme forte.
@@ -546,16 +557,36 @@ $k_0$-modules libres de type fini vers les $A$-schémas formels,
 $M_0 \mapsto \mathrm{Spf}\, \widehat{\mathrm{Sym}}_k(M_0 \otimes_{k_0} k)$, qui
 est contravariant\footnote{La page dit « un foncteur » sans préciser la
 variance ; $M \mapsto \mathrm{Spf}\,\widehat{\mathrm{Sym}}(M)$ renverse le sens des
-flèches.}, fidèle, et qui transforme les objets en groupe en $A$-groupes
-formels\footnote{La page écrit « pleinement fidèle », suivi d'un point
-d'interrogation. Il n'est pas plein : $t \mapsto t^2$ est un $A$-morphisme
-$X_1 \to X_1$ qui ne vient d'aucune application linéaire.}. Plus
-généralement, le complété à l'origine d'un $k_0$-schéma lisse pointé porte une
-$A$-structure, et ce foncteur commute aux produits finis, donc envoie groupes
-sur groupes\footnote{Hors du cas des espaces affines, les changements de
-coordonnées étales qui interviennent sont des séries algébriques, et c'est
-encore la condition hensélienne qui les met dans $A$ ; la page 13 fait la
-construction sous cette hypothèse.}.
+flèches. Elle se demande, avec un point d'interrogation amené de la marge, si
+l'on peut prendre « plus gén.\ projectifs de type fini » (lecture douteuse) ; nous
+ne le suivons pas.}, fidèle, et à valeurs dans les objets en groupe de
+$\mathrm{Sfl}_A$ : muni de l'addition, chaque $\mathbb{V}_A(M_0)$ est un
+$A$-groupe formel\footnote{La page, relue sur le fac-similé (passe machine du 5
+décembre 2026, non vérifiée par un lecteur), dit « C'est », suivi d'un signe en
+forme de « $=$ », puis « un foncteur à valeurs dans les objets groupes de
+$\mathrm{Sfl}_{A_*}$ (i.e.\ vers les groupes $A_*$-formels », sans refermer la
+parenthèse ; la
+première transcription y lisait « pleinement fidèle (?) … qui transforme les
+objets groupes de $\mathrm{Lib}(k_0)$ en les groupes $A_*$-formels ». La
+fidélité est de cette lecture ($k_0 \subset k$ et $M_0$ libre) ; le foncteur
+n'est pas plein : $t \mapsto t^2$ est un $A$-morphisme $X_1 \to X_1$ qui ne
+vient d'aucune application linéaire.}. Plus généralement, si
+$\mathrm{Lin}(k_0)$ est la catégorie des $k_0$-schémas augmentés isomorphes à
+un espace affine $\mathrm{Spec}\,\mathrm{Sym}(M_0)$ pointé à l'origine, le
+complété à l'origine $X \mapsto \widehat{X}$ de $X \otimes_{k_0} k$ en fait des
+$A$-schémas formels :
+un changement de coordonnées entre deux tels isomorphismes est polynomial à
+coefficients dans $k_0$, donc dans $A$. Ce foncteur commute aux produits
+finis, donc envoie groupes sur groupes\footnote{La page écrit « des
+$k_0$-schémas augmentés ($k_0$-isomorphes à des $\mathrm{Sp}\,
+\mathrm{Sym}^*_k(M_0)$) », « isomorphes » douteux, sans chapeau ni « f »
+(relecture du 5 décembre 2026 ; la première transcription avait des lacunes et un
+$\mathrm{Spf}$) ; le nom « $\mathrm{Lin}(k_0)$ » pourrait aussi se lire
+« $\mathrm{Linc}(k_0)$ ». L'argument par les changements de coordonnées
+polynomiaux est de cette lecture. Pour un $k_0$-schéma lisse pointé
+quelconque, que la page ne considère pas ici, les changements de coordonnées
+étales sont des séries algébriques, et c'est la condition hensélienne qui les
+met dans $A$ ; la page 13 fait cette construction sous cette hypothèse.}.
 
 La marge de la page 10 note l'anneau $\mathcal{O}_A(X) \subset \mathcal{O}(X)$ des
 $A$-fonctions sur $X$, et l'identifie à $\mathrm{Hom}_A(X, X_1)$ au sein de
@@ -850,8 +881,8 @@ signifie que $a_0, \ldots, a_{N-1}$ sont nilpotents.
 Soit $\mathfrak{m}$ l'idéal qu'ils engendrent : il est de type fini et engendré
 par des nilpotents, donc nilpotent\footnote{La page le dit elle-même :
 « l'idéal (nilpotent) qu'ils engendrent », le mot ajouté en interligne, et
-elle écrit « sont top.\ nilpotents », « top. » peu sûr (révision du 27
-novembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur).
+elle écrit « sont top.\ nilpotents » (« top. » relu sur le fac-similé les 27
+et 29 novembre 2026, passes machine non vérifiées par un lecteur).
 Vérifié en Lean
 (lean/Grothendieck/RingTheory/Folder39.lean, \texttt{ideal\_nilpotent}, puis
 \texttt{isAdicComplete\_of\_nilpotent} : un anneau est séparé et complet pour un
