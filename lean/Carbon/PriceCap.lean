@@ -1,6 +1,8 @@
 module
 
 public import Carbon.TopShare
+public import MathEconLib.Competition.Permits
+public import MathEconLib.Competition.Pigou
 
 /-!
 # Steering a footprint: a price or a cap
@@ -35,9 +37,16 @@ steeper than marginal benefits (`Weitzman.Model.weitzman`).
 Not covered: the converse of Pigou's rule, several caps, the existence of a clearing price, the
 sign of the decentralising price, general (non-quadratic) benefits and costs under uncertainty.
 
-The statements follow the matheconlib pull requests matheconlib/matheconlib#359 (Pigou),
-matheconlib/matheconlib#382 and #383 (a cap and Montgomery's permits), #388 (joint caps) and
-#398 (Weitzman), restated here without depending on matheconlib.
+Pigou's theorem, the support by a convex damage's derivative and the least-cost property of a cap
+price are now imported from matheconlib (matheconlib/matheconlib#359 for Pigou, #382 and #383 for
+a cap and Montgomery's permits, #388 for joint caps, on which the cap is built): `pigou`,
+`supportsDamageAt_of_hasDerivWithinAt` and `isLeastCost_of_price` apply its theorems to the
+problems `pigouProblem` and `capProblem`, and keep the names the carbon article cites. The rest is
+proved here. matheconlib has no converse for the cap, so `marginalBenefit_eq_of_isLeastCost` and
+`exists_price_of_isLeastCost` stay local. Weitzman's comparison (#398) is a worked example of
+matheconlib (`MathEconLibExamples`), stated for a shock with a probability law and Bochner
+integrals; the version here, for finitely many weighted shocks (`Carbon.Weights`), keeps its own
+proof.
 
 ## References
 
@@ -58,9 +67,15 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### Pigou -/
 
+open MathEconLib.Competition
+
 /-- An emitter with benefit `B` choosing `e` maximizes `B x - τ x` over `x ≥ 0`. -/
 def IsPrivateOptimum (B : ℝ → ℝ) (τ e : ℝ) : Prop :=
   0 ≤ e ∧ ∀ x, 0 ≤ x → B x - τ * x ≤ B e - τ * e
+
+theorem isPrivateOptimum_iff {B : ℝ → ℝ} {τ e : ℝ} :
+    IsPrivateOptimum B τ e ↔ 0 ≤ e ∧ IsMaxOn (fun x ↦ B x - τ * x) (Ici 0) e := by
+  simp only [IsPrivateOptimum, isMaxOn_iff, mem_Ici]
 
 /-- The price `τ` supports the damage `D` at the total `S`: `D` lies above the line of slope `τ`
 through `(S, D S)` on nonnegative totals. -/
@@ -71,36 +86,46 @@ def SupportsDamageAt (D : ℝ → ℝ) (τ S : ℝ) : Prop :=
 noncomputable def welfare (B : ι → ℝ → ℝ) (D : ℝ → ℝ) (e : ι → ℝ) : ℝ :=
   ∑ i, B i (e i) - D (∑ i, e i)
 
+/-- matheconlib's Pigou problem with benefits `B` and damage `D`. -/
+def pigouProblem {κ : Type*} (B : κ → ℝ → ℝ) (D : ℝ → ℝ) : Pigou.Problem κ where
+  benefit := B
+  damage := D
+
+omit [Fintype ι] in
+/-- A profile of private optima at the price `τ` is a tax response in matheconlib's sense. -/
+theorem isTaxResponse_pigouProblem_iff {B : ι → ℝ → ℝ} {D : ℝ → ℝ} {τ : ℝ} {e : ι → ℝ} :
+    (pigouProblem B D).IsTaxResponse τ e ↔ ∀ i, IsPrivateOptimum (B i) τ (e i) := by
+  simp only [Pigou.Problem.isTaxResponse_iff, isPrivateOptimum_iff, pigouProblem]
+
+theorem supportsDamageAt_pigouProblem_iff {κ : Type*} {B : κ → ℝ → ℝ} {D : ℝ → ℝ} {τ S : ℝ} :
+    (pigouProblem B D).SupportsDamageAt τ S ↔ SupportsDamageAt D τ S :=
+  Pigou.Problem.supportsDamageAt_iff
+
+theorem welfare_eq_pigouProblem (B : ι → ℝ → ℝ) (D : ℝ → ℝ) (e : ι → ℝ) :
+    welfare B D e = (pigouProblem B D).welfare e :=
+  rfl
+
 /-- **Pigou.** If each emitter responds optimally to the price `τ` and `τ` supports the damage at
-the resulting total, the profile maximizes welfare among nonnegative profiles. -/
+the resulting total, the profile maximizes welfare among nonnegative profiles. This is
+matheconlib's `MathEconLib.Competition.Pigou.Problem.mem_welfareMaximizers_of_isTaxResponse`. -/
 theorem pigou {B : ι → ℝ → ℝ} {D : ℝ → ℝ} {τ : ℝ} {e : ι → ℝ}
     (he : ∀ i, IsPrivateOptimum (B i) τ (e i)) (hD : SupportsDamageAt D τ (∑ i, e i))
     (e' : ι → ℝ) (he' : ∀ i, 0 ≤ e' i) : welfare B D e' ≤ welfare B D e := by
-  have h1 : ∑ i, B i (e' i) ≤ ∑ i, (B i (e i) - τ * e i + τ * e' i) :=
-    Finset.sum_le_sum fun i _ ↦ by linarith [(he i).2 (e' i) (he' i)]
-  have h2 : ∑ i, (B i (e i) - τ * e i + τ * e' i) =
-      ∑ i, B i (e i) - τ * ∑ i, e i + τ * ∑ i, e' i := by
-    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
-  have h3 := hD (∑ i, e' i) (Finset.sum_nonneg fun i _ ↦ he' i)
-  rw [mul_sub] at h3
-  unfold welfare
-  linarith
+  have h := Pigou.Problem.mem_welfareMaximizers_of_isTaxResponse
+    (isTaxResponse_pigouProblem_iff.2 he) (supportsDamageAt_pigouProblem_iff.2 hD)
+  rw [welfare_eq_pigouProblem, welfare_eq_pigouProblem]
+  exact (Pigou.Problem.mem_welfareMaximizers_iff.1 h).2 he'
 
 /-- The marginal damage of a convex damage supports it: if `D` is convex on `[0, ∞)` with
-derivative `τ` within `[0, ∞)` at `S ≥ 0`, then `τ` supports `D` at `S`. -/
+derivative `τ` within `[0, ∞)` at `S ≥ 0`, then `τ` supports `D` at `S`. This is matheconlib's
+`MathEconLib.Competition.Pigou.Problem.supportsDamageAt_of_hasDerivWithinAt`. -/
 theorem supportsDamageAt_of_hasDerivWithinAt {D : ℝ → ℝ} {τ S : ℝ} (hD : ConvexOn ℝ (Ici 0) D)
-    (hS : 0 ≤ S) (hd : HasDerivWithinAt D τ (Ici 0) S) : SupportsDamageAt D τ S := by
-  intro T hT
-  rcases lt_trichotomy S T with hST | rfl | hTS
-  · have := hD.le_slope_of_hasDerivWithinAt hS hT hST hd
-    rw [slope_def_field, le_div_iff₀ (sub_pos.2 hST)] at this
-    linarith
-  · simp
-  · have := hD.slope_le_of_hasDerivWithinAt hT hS hTS hd
-    rw [slope_def_field, div_le_iff₀ (sub_pos.2 hTS)] at this
-    linarith
+    (hS : 0 ≤ S) (hd : HasDerivWithinAt D τ (Ici 0) S) : SupportsDamageAt D τ S :=
+  (supportsDamageAt_pigouProblem_iff (B := fun (_ : Unit) x ↦ x) (D := D)).1
+    (Pigou.Problem.supportsDamageAt_of_hasDerivWithinAt hD hS hd)
 
-/-- A linear damage `δ T` is supported by the price `δ` at every total. -/
+/-- A linear damage `δ T` is supported by the price `δ` at every total. Proved here: matheconlib
+has no separate statement for it. -/
 theorem supportsDamageAt_linear (δ S : ℝ) : SupportsDamageAt (fun T ↦ δ * T) δ S :=
   fun T _ ↦ le_of_eq (by ring)
 
@@ -130,28 +155,55 @@ allocations that do, so it gives up the least benefit. -/
 def IsLeastCost (B : ι → ℝ → ℝ) (Q : ℝ) (q : ι → ℝ) : Prop :=
   q ∈ capFeasible Q ∧ ∀ q' ∈ capFeasible Q, totalBenefit B q' ≤ totalBenefit B q
 
+/-- The cap as a matheconlib supporting-price problem: emitter `i` chooses `x ∈ [0, ∞)` with
+benefit `B i x` and adds `x` to the total; the damage plays no part. -/
+def capProblem {κ : Type*} (B : κ → ℝ → ℝ) : SupportingPrice.Problem κ (fun _ ↦ ℝ) ℝ where
+  feasible _ := Ici 0
+  benefit := B
+  contribution _ := id
+  damage _ := 0
+
+omit [Fintype ι] in
+theorem isPriceResponse_capProblem_iff {B : ι → ℝ → ℝ} {p : ℝ} {q : ι → ℝ} :
+    (capProblem B).IsPriceResponse (p • LinearMap.id) q ↔
+      ∀ i, IsPrivateOptimum (B i) p (q i) := by
+  simp only [SupportingPrice.Problem.isPriceResponse_iff, isPrivateOptimum_iff, capProblem,
+    LinearMap.smul_apply, LinearMap.id_apply, id_eq, smul_eq_mul, mem_Ici]
+
+theorem aggregate_capProblem (B : ι → ℝ → ℝ) (q : ι → ℝ) :
+    (capProblem B).aggregate q = ∑ i, q i :=
+  rfl
+
+theorem capFeasibleProfiles_capProblem (B : ι → ℝ → ℝ) (Q : ℝ) :
+    (capProblem B).capFeasibleProfiles LinearMap.id Q = capFeasible Q :=
+  rfl
+
+theorem totalBenefit_capProblem (B : ι → ℝ → ℝ) (q : ι → ℝ) :
+    (capProblem B).totalBenefit q = totalBenefit B q :=
+  rfl
+
 /-- **A cap price decentralises the cap** (Montgomery's direction). If at the price `p ≥ 0` every
 emitter's private optimum is its allocation, the allocation meets the cap, and `p = 0` unless the
-cap binds, then the allocation is least-cost. -/
+cap binds, then the allocation is least-cost. The allocation is then a permit equilibrium at the
+price `p`, and this is matheconlib's
+`MathEconLib.Competition.SupportingPrice.Problem.IsPermitEquilibrium.isMaxOn_totalBenefit`. -/
 theorem isLeastCost_of_price {B : ι → ℝ → ℝ} {Q p : ℝ} {q : ι → ℝ} (hp : 0 ≤ p)
     (hq : ∀ i, IsPrivateOptimum (B i) p (q i)) (hcap : ∑ i, q i ≤ Q)
     (hcs : p * (∑ i, q i - Q) = 0) : IsLeastCost B Q q := by
+  have h : (capProblem B).IsPermitEquilibrium LinearMap.id Q p q :=
+    { isPriceResponse := isPriceResponse_capProblem_iff.2 hq
+      price_nonneg := hp
+      le_cap := by rwa [LinearMap.id_apply, aggregate_capProblem]
+      complementary_slackness := by rwa [LinearMap.id_apply, aggregate_capProblem] }
+  have hmax := h.isMaxOn_totalBenefit
+  rw [capFeasibleProfiles_capProblem] at hmax
   refine ⟨mem_capFeasible.2 ⟨fun i ↦ (hq i).1, hcap⟩, fun q' hq' ↦ ?_⟩
-  obtain ⟨hq'0, hq'cap⟩ := mem_capFeasible.1 hq'
-  have h1 : ∑ i, B i (q' i) ≤ ∑ i, (B i (q i) - p * q i + p * q' i) :=
-    Finset.sum_le_sum fun i _ ↦ by linarith [(hq i).2 (q' i) (hq'0 i)]
-  have h2 : ∑ i, (B i (q i) - p * q i + p * q' i) =
-      ∑ i, B i (q i) - p * ∑ i, q i + p * ∑ i, q' i := by
-    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
-  have h3 : p * ∑ i, q' i ≤ p * Q := mul_le_mul_of_nonneg_left hq'cap hp
-  have h4 : p * ∑ i, q i = p * Q := by
-    rw [mul_sub, sub_eq_zero] at hcs
-    exact hcs
-  unfold totalBenefit
-  linarith
+  rw [← totalBenefit_capProblem, ← totalBenefit_capProblem]
+  exact hmax hq'
 
 /-- **Equal marginal benefits.** At a least-cost allocation, two emitters `i ≠ j` with positive
-quantities have equal marginal benefits: moving a little from one to the other keeps the cap. -/
+quantities have equal marginal benefits: moving a little from one to the other keeps the cap.
+Proved here: matheconlib does not state the converse of the cap theorem. -/
 theorem marginalBenefit_eq_of_isLeastCost [DecidableEq ι] {B B' : ι → ℝ → ℝ} {Q : ℝ}
     {q : ι → ℝ} (hq : IsLeastCost B Q q) {i j : ι} (hij : i ≠ j) (hi : 0 < q i) (hj : 0 < q j)
     (hBi : HasDerivAt (B i) (B' i (q i)) (q i)) (hBj : HasDerivAt (B j) (B' j (q j)) (q j)) :
@@ -231,7 +283,8 @@ theorem isPrivateOptimum_of_concaveOn {B : ℝ → ℝ} {b e : ℝ} (hB : Concav
 
 /-- **The common marginal benefit is a cap price.** At a least-cost allocation where every
 quantity is positive and benefits are concave and differentiable, all marginal benefits are equal
-to that of any emitter `i₀`, and at this price each emitter's private optimum is its allocation. -/
+to that of any emitter `i₀`, and at this price each emitter's private optimum is its allocation.
+Proved here, like `marginalBenefit_eq_of_isLeastCost`. -/
 theorem exists_price_of_isLeastCost [DecidableEq ι] {B B' : ι → ℝ → ℝ} {Q : ℝ} {q : ι → ℝ}
     (hq : IsLeastCost B Q q) (hpos : ∀ k, 0 < q k) (hB : ∀ k, ConcaveOn ℝ (Ici 0) (B k))
     (hd : ∀ k, HasDerivAt (B k) (B' k (q k)) (q k)) (i₀ : ι) :
@@ -245,7 +298,10 @@ theorem exists_price_of_isLeastCost [DecidableEq ι] {B B' : ι → ℝ → ℝ}
   rw [← heq k]
   exact isPrivateOptimum_of_concaveOn (hB k) (hpos k) (hd k)
 
-/-! ### Prices against quantities (Weitzman, 1974) -/
+/-! ### Prices against quantities (Weitzman, 1974)
+
+Proved here: matheconlib's version is a worked example (`MathEconLibExamples`), stated with a
+probability measure rather than finitely many weighted shocks. -/
 
 namespace Weitzman
 
