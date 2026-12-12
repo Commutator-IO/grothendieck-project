@@ -578,6 +578,21 @@ theorem threshold_fifty :
         quinet 2026 * (mistralProjectKg.hi / 1000) / 50 < 565 / 100) := by
   norm_num [damageCentral]
 
+/-- « Ordres de grandeur », paragraph on hand transcription: at two to five pages a day and about
+200 working days a year, a page carries 2 to 12.5 kg if it bears the whole professional footprint
+(2 t at five pages a day, 5 t at two); the 9 414 pages would take about 1 900 to 4 700 working
+days (1 882.8 and 4 707), about 9 to 24 researcher-years (9.41 and 23.54), and carry 19 to 118 t
+(18.8 and 117.7 t), against about 0.18 t for the project (`projectKg_values`). -/
+theorem handTranscription_values :
+    let pages : ℚ := 9414
+    (2000 / (5 * 200) : ℚ) = 2 ∧ (5000 / (2 * 200) : ℚ) = 25 / 2 ∧
+      (1850 ≤ pages / 5 ∧ pages / 5 < 1950) ∧ (4650 ≤ pages / 2 ∧ pages / 2 < 4750) ∧
+      (17 / 2 ≤ pages / 5 / 200 ∧ pages / 5 / 200 < 19 / 2) ∧
+      (47 / 2 ≤ pages / 2 / 200 ∧ pages / 2 / 200 < 49 / 2) ∧
+      (37 / 2 ≤ pages * 2 / 1000 ∧ pages * 2 / 1000 < 39 / 2) ∧
+      (235 / 2 ≤ pages * (25 / 2) / 1000 ∧ pages * (25 / 2) / 1000 < 237 / 2) := by
+  norm_num
+
 /-- Quinet's 2026 value is positive. -/
 theorem quinet_2026_pos : 0 < quinet 2026 := by
   norm_num
