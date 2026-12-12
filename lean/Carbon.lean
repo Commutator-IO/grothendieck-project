@@ -2,3 +2,5 @@ module
 
 public import Carbon.TopShare
 public import Carbon.InferenceTable
+public import Carbon.PriceCap
+public import Carbon.BreakEven
