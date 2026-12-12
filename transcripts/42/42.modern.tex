@@ -53,6 +53,12 @@
 % counterexample (Y neither separated nor quasi-compact), so item 2 above is
 % settled in the negative; résumé adjusted accordingly.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-27 — pp. 3, 5: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 1 margin quoted as « biunivoque » (flagged); p. 2 struck first proof re-described
+%   (continuity of the underlying map) and the new oblique margin note on finiteness footnoted;
+%   p. 6 head « le résultat plus fort » (A_f) — the global form now called stronger, not
+%   equivalent; Corollaire 3 wording of the page (« Y loc. de type fini », « S-homom. ») footnoted;
+%   p. 6 example « On a donc F_φ = 0 (φ pt générique) » quoted.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -173,10 +179,20 @@ séparation que la page ne formule pas ; voir la section « Des morphismes, et
 non plus des fonctions » et la note qui s'y trouve. L'énoncé est reproduit
 ici tel que la page 2 le donne, et corrigé là où l'argument l'exige.} La
 page 2 en contient aussi une première démonstration, tentée directement sur
-les réseaux et barrée de deux grandes croix : elle passait par un dévissage
-des points de $X$ par spécialisation et un ensemble fini de recouvrements,
-puis par la construction d'un homomorphisme d'un voisinage de $x$ dans un
-voisinage de $f(x)$. Elle est abandonnée en cours de route, et la
+les réseaux et barrée de deux grandes croix : elle commençait par montrer
+qu'un homomorphisme de réseaux $p(X) \to p(Y)$ est continu pour les
+topologies sous-jacentes, en se ramenant au cas où $X$ est affine, donc
+noethérien, et ses points spécialisations d'un ensemble fini de points,
+puis passait à la construction d'un homomorphisme d'un voisinage de $x$ dans un
+voisinage de $f(x)$.\footnote{Page 2, sous les croix ; la première phrase
+barrée a été relue sur le fac-similé le 5 décembre 2026 (passe machine non
+vérifiée par un lecteur), « ramené » restant douteux, la suite du bloc barré
+n'ayant pas été relue. En marge gauche, en oblique, devant ce premier
+alinéa barré, une note lue tout entière avec doute : « était inutile de
+mettre des conditions de finitude ici ». Si la lecture tient, elle vise
+l'argument barré à cet endroit ; nous n'en tirons aucun énoncé, et elle ne
+dispense pas le théorème de l'hypothèse « localement de type fini » sur
+$Y$, qui sert à la surjectivité (voir le corollaire 3).} Elle est abandonnée en cours de route, et la
 démonstration reprend à neuf page 3, à l'étage des faisceaux.
 
 \textbf{Une convention, fixée ici pour tout ce qui suit.} Le manuscrit ordonne
@@ -185,8 +201,10 @@ est une générisation de $x$, la page 3 pose $y \leq x$ dans le même cas. Les
 deux nomment la même relation ; seule la flèche du symbole $\leq$ change de
 sens.\footnote{Page 1 : « un système inductif d'anneaux locaux
 $(O_x)$ … tel que pour $x \leq y$, $O_x \to O_y$ induise un isomorphisme
-$(O_x)_{p_{xy}} \to O_y$ », et la marge « une correspondance bijective entre
-les $y \geq x$ et les idéaux premiers de $O_x$ », donc générique vers le
+$(O_x)_{p_{xy}} \to O_y$ », et la marge « une correspondance biunivoque entre
+les $y \geq x$ et les idéaux premiers de $O_x$ » (« biunivoque » lu avec
+doute, relecture machine du 5 décembre 2026 ; la première lecture avait
+« bijective »), donc générique vers le
 haut. Page 3 : « Ordonnons $X$ par $y \leq x \Leftrightarrow \bar y \ni x$ »,
 donc générique vers le bas. Il s'agit d'une inadvertance et pas d'une seconde
 notion. Cette lecture n'emploie ni l'un ni l'autre symbole et écrit partout
@@ -460,15 +478,29 @@ $S$-morphisme $X \to Y$ équivaut à celle d'une famille cohérente de germes
 $f_x \in F_x$, $x \in X$.
 \end{quote}
 
-C'est la proposition appliquée à $F$. Une forme équivalente, que la page 6
-donne séparément : si $f, g : \operatorname{Spec} A \to Y$ sont deux
+C'est la proposition appliquée à $F$. Une forme plus forte du lemme 3, que la
+page 6 énonce aussitôt après et qui est ce que la démonstration ci-dessus
+établit : si $f, g : \operatorname{Spec} A \to Y$ sont deux
 $S$-morphismes dont les composés avec $\operatorname{Spec} A_{\mathfrak p} \to
 \operatorname{Spec} A$ coïncident, et si $A \to A_{\mathfrak p}$ est injectif,
-alors $f = g$.
+alors $f = g$.\footnote{Page 6, en tête : « On peut énoncer : pour le
+résultat plus fort (remplaçant $A$ par l'anneau $A_f$ d'un voisinage de $y$,
+pour lequel la condition d'injectivité voulue soit satisfaite) », relu le
+5 décembre 2026 (passe machine non vérifiée par un lecteur) ; « plus fort »,
+l'indice $f$ de $A_f$ et « voulue » restent douteux. C'est l'anneau $A_f$
+du lemme 2 (1). Comme le lemme 3, l'énoncé suppose $Y$ séparé sur $S$, ce
+que la page ne dit pas.}
 
 \begin{quote}
 \textbf{Corollaire 3.} Soient $S$ localement noethérien, $X$ et $Y$ des
-$S$-préschémas localement de type fini, $Y$ séparé sur $S$. Alors
+$S$-préschémas localement de type fini, $Y$ séparé sur $S$.\footnote{La page 6
+dit « $X$ loc.\ noeth., $Y$ loc.\ de type fini sur $S$, $S$ loc.\ noeth. »,
+et « la donnée d'un $S$-homom.\ de $p(X)$ dans $p(Y)$ », c'est-à-dire un
+homomorphisme de réseaux au-dessus de $p(S)$. « loc. », dont l'initiale est
+surchargée, et « homom. » sont des lectures douteuses de la révision du
+5 décembre 2026 (passe machine non vérifiée par un lecteur) ; une première
+lecture tenait le mot devant « de type fini » pour biffé et laissait le nom
+illisible. La séparation de $Y$ est de l'édition.} Alors
 \[ \mathrm{Hom}_S(X, Y) \;\xrightarrow{\ \sim\ }\;
    \mathrm{Hom}_{p(S)}\bigl(p(X), p(Y)\bigr), \]
 ce qui est le théorème de la page 2.\footnote{Vérifié en Lean
@@ -557,7 +589,9 @@ points ou seulement les points fermés ; c'est la seconde lecture qui fait
 marcher l'exemple, et seuls les points fermés y contribuent de toute façon.
 La fin de la page 6 est très fragmentaire dans le fac-similé (une ligne sur
 deux se laisse lire), et la reconstruction qui suit est la nôtre, faite le
-long de ce qui reste : « l'élément \emph{unité} de $\Gamma(E_x)$ », «
+long de ce qui reste : « On a donc $F_\varphi = 0$ ($\varphi$ pt
+générique) » (« On a donc » et « générique » lus avec doute, relecture
+machine du 5 décembre 2026), « l'élément \emph{unité} de $\Gamma(E_x)$ », «
 $\xi_a = 0$ », « les $\xi_x$ ($x \neq x_i$) forment un système cohérent ».}
 
 Les fibres sont $F_a = E_a$ en un point fermé et $F_\eta = 0$ au point
