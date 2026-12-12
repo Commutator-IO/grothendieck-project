@@ -30,13 +30,13 @@
 \author{Michel Hua}
 \address{Chercheur indépendant, Paris}
 \email{michel@commutator.io}
-\date{14 novembre 2026 ; révisée le 9 décembre 2026}
+\date{14 novembre 2026 ; révisée les 9 et 12 décembre 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Cette note accompagne l'article \emph{The tangent line at a marked point on $M_{0,n}/\Sn_{n-1}$, after a table of Grothendieck} (Hexagon 2611.00188, v.~2, \url{https://hexagonmath.org/2611.00188v2}). Elle en reprend les définitions depuis le début, sans supposer connus les schémas ni les champs, suit la démonstration, puis présente ce que la littérature y ajoute et ce qu'apporte la version remaniée du 13 novembre 2026, qui contient une section de topologie absente de la première. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
+Cette note accompagne l'article \emph{The tangent line at a marked point on $M_{0,n}/\Sn_{n-1}$, after a table of Grothendieck} (Hexagon 2611.00188, v.~2, \url{https://hexagonmath.org/2611.00188v2} ; la v.~3, à paraître, ajoute l'extension de Planat). Elle en reprend les définitions depuis le début, sans supposer connus les schémas ni les champs, suit la démonstration, puis présente ce que la littérature y ajoute et ce qu'apporte la version remaniée du 13 novembre 2026, qui contient une section de topologie absente de la première. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
 \end{abstract}
 
 \section{La question, et pourquoi elle n'est pas évidente}
@@ -60,6 +60,8 @@ Pour tout $n \ge 3$ :
 \end{theoreme}
 
 Pour $n = 4, 5, 6$ cela donne $6, 12, 20$ pour $L_n$ et $3, 4, 5$ pour $L$. La table de la page 70 de la cote 146 donne les bonnes valeurs pour $n = 4$, à savoir $3$ pour $L$ et $6$ pour $L_n$. Pour $n = 5$ et $6$ elle ne porte que des valeurs suivies d'un point d'interrogation : $12\,?$ pour les deux fibrés quand $n = 5$, puis $20\,?$ pour $L$ et $60\,?$ pour $L_n$ quand $n = 6$. Une seule est juste, le $12$ de $L_5$. Pour $n = 5$, $L$ est d'ordre $4$ et non $12$ ; pour $n = 6$, $L$ est d'ordre $5$ et non $20$, et $L_6$ d'ordre $20$ et non $60$.
+
+La page 72 construit des sections indexées par les parties à trois éléments des points. Elle écrit $L^{\otimes 6} \simeq 1$ pour $n = 4$, ce qui est juste mais plus faible que l'ordre $3$. Elle écrit encore $L^{\otimes 6} \simeq 1$ pour $n = 5$, ce qui est faux, puisque $L$ est alors d'ordre $4$. Une seconde lecture du fac-similé, du 5 décembre 2026, confirme la formule dans les deux cas ; seuls les mots abrégés qui la précèdent restent incertains. Cette lecture a été faite par machine et n'a pas été vérifiée par une personne.
 
 \begin{figure}[htbp]
 \centering
@@ -323,6 +325,8 @@ Deux différences avec l'article :
 \end{itemize}
 
 Interrogé par courriel le 28 octobre 2026, Edidin a confirmé que leur article ne traite que le cas pair et qu'il ne connaît pas de référence pour le cas impair. C'est sur cette réponse que s'appuie l'article pour écrire que le cas impair ne semble pas imprimé, du moins sous forme algébrique ; la section suivante nuance ce point. Leur calcul d'anneau de Chow n'a pas été refait ici : la comparaison repose sur l'énoncé de leur théorème 1.3. La question avait d'abord été posée sur MathOverflow, sous le numéro 516243.
+
+Depuis la v.~2, Michel Planat a étendu le théorème à toute caractéristique, dans son théorème~1 (\href{https://arxiv.org/abs/2612.15142}{arXiv:2612.15142}). Sur une base $S$ noethérienne, régulière et intègre, et pour tout $n \ge 3$, on a $\Pic[M_{0,n,S}/\Sn_{n-1}] = \Pic(S) \oplus \mathbb Z/N$, le facteur cyclique étant engendré par $L_n$. Ici $N = (n-1)(n-2)$, sauf quand $2 = 0$ sur $S$, où $N = (n-1)(n-2)/2$. En caractéristique $2$, pour $n = 4, 5, 6$, les ordres deviennent $3, 6, 10$ pour $L_n$ et $3, 2, 5$ pour $L$. Le cas impair est donc désormais imprimé. L'arithmétique de son théorème~1 a été vérifiée en Lean dans la \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/106}{PR~\#106} de GrothendieckArchivesProofs, encore ouverte.
 
 \section{Une seconde lecture, topologique}
 

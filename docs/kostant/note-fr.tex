@@ -29,7 +29,7 @@
 \author{Michel Hua}
 \address{Chercheur indépendant, Paris}
 \email{michel@commutator.io}
-\date{24 novembre 2026 ; révisée le 9 décembre 2026}
+\date{24 novembre 2026 ; révisée les 9 et 12 décembre 2026}
 
 \raggedbottom
 \begin{document}
@@ -188,7 +188,7 @@ Pour $G = \PGL_n(\C)$ avec $n$ impair, $n \ge 3$, l'automorphisme extérieur ne 
 
 L'argument est arithmétique. Un automorphisme extérieur qui fixerait un quadruplet agirait sur le petit groupe cyclique d'ordre $n$ engendré par l'élément principal par une puissance $k$, avec $k^2 \equiv 1$ modulo $n$. En suivant ce qu'il fait d'un côté sur $T$, de l'autre sur les droites propres de $T'$, on trouve que $k+1$ et $k-1$ sont tous deux premiers à $n$ ; c'est la parité de $n$ qui le donne, par l'unique point fixe de l'involution $i \mapsto n+1-i$. Or $n$ divise $(k-1)(k+1)$ : c'est impossible pour $n > 1$.
 
-L'arithmétique de cet argument est formalisée en Lean (\texttt{outer\_fixes\_no\_class}, dans \texttt{Folder123KostantOuter.lean}). La théorie des groupes qui fournit ses données ne l'est pas. Elle repose sur une description du groupe $N(T) \cap N(T')$ que l'article reprend de la note sur les questions ouvertes et qu'aucun spécialiste n'a vérifiée ; l'article le signale en tête de sa section.
+L'arithmétique de cet argument est formalisée en Lean (\texttt{outer\_fixes\_no\_class}, dans \texttt{Folder123KostantOuter.lean}). La théorie des groupes qui fournit ses données ne l'est pas. Elle repose sur une description du groupe $N(T) \cap N(T')$ que l'article reprend de la note sur les questions ouvertes et qu'aucun spécialiste n'a vérifiée ; l'article le signale en tête de sa section. Le dossier 123 en donne une partie. La page 28 porte « une extension can.\ de $(\mathbb Z/h\mathbb Z)^*$ par $\mu \times \mathfrak z$ » (notations de la page), ce qui donne à $N(T) \cap N(T')$ l'ordre $h\,z\,\varphi(h)$, où $z$ est l'ordre du centre et $\varphi$ l'indicatrice d'Euler. La page 30 esquisse $T \cap N(D) = \mu_h$, où $D$ est la droite de l'élément cyclique, sous le titre « À prouver » : elle écrit le déterminant $\det(n_j + \delta_{ij}) = \sum n_i + 1 = h$, où $\psi = \sum n_i\alpha_i$ est la plus grande racine. Elle donne aussi $T \cap T' = 0$, « car tout élément de $T$ qui centralise $D$ est l'élément neutre ». Ce sont des lectures faites par machine le 4 décembre 2026, non vérifiées par une personne. Le dossier esquisse donc le facteur $h$ ; un lecteur a vérifié qu'aucun argument pour le compte entier n'est écrit sur les feuillets, et le compte complet reste l'argument de l'édition.
 
 En particulier, pour ces groupes, tout quadruplet a un groupe d'automorphismes trivial : c'est la réponse à la parenthèse de la lettre sur ces groupes.
 
@@ -196,11 +196,11 @@ En particulier, pour ces groupes, tout quadruplet a un groupe d'automorphismes t
 
 Dans les autres types calculés, l'article propose une construction géométrique. Le plan de Coxeter est un plan réel de $\tl'$ sur lequel l'élément principal agit comme une rotation d'angle $2\pi/h$ ; il traverse exactement $2h$ chambres de Weyl. On retient les quadruplets où $T'$ est le centralisateur d'un élément cyclique relatif à $B$ et où la chambre de $B'$ rencontre ce plan : ils forment exactement deux classes, $D_+$ et $D_-$, et changer le signe de $e_{-\theta}$ dans la définition de $E'$ les échange. Un automorphisme extérieur fixe ou échange la paire selon un signe $\varepsilon$, qui vaut $-1$ en type $A_{2l}$, en accord avec le théorème précédent, et $+1$ dans les types calculés $A_{2l+1}$, $D_4$, $D_5$.
 
-La paire est donc canonique, mais pas chacune de ses deux classes : le choix entre $D_+$ et $D_-$ dépend du signe de $e_{-\theta}$, qu'aucune normalisation ne fixe. Grothendieck note lui-même, page 34 du dossier, que la droite cyclique est « définie au signe près ». Le tableau de l'article montre en outre qu'il y a, là où elles existent, beaucoup de classes invariantes (par exemple $192$ sur $7200$ en type $A_5$) : l'invariance seule ne suffit pas à en distinguer une.
+La paire est donc canonique, mais pas chacune de ses deux classes : le choix entre $D_+$ et $D_-$ dépend du signe de $e_{-\theta}$, qu'aucune normalisation ne fixe. Grothendieck note lui-même, page 34 du dossier, que la droite cyclique est « définie au signe près ». La même page finit ainsi : « Le groupe des automorphismes extérieurs $E$ de $G$ y opère via son action par $\pm 1$ sur $\mathfrak g_{-\psi}$ », $\psi$ étant la plus grande racine. C'est sa propre forme du signe $\varepsilon$. Cette lecture est faite par machine, le 4 décembre 2026, et n'a pas été vérifiée par une personne ; les mots qui suivent sont douteux. Le tableau de l'article montre en outre qu'il y a, là où elles existent, beaucoup de classes invariantes (par exemple $192$ sur $7200$ en type $A_5$) : l'invariance seule ne suffit pas à en distinguer une.
 
 \section{Questions ouvertes}
 
-Le signe $\varepsilon$ en type $E_6$, et une démonstration uniforme que $\varepsilon = 1$ hors du type $A_{2l}$ ; un choix entre $D_+$ et $D_-$ qui ne dépende pas du signe de $e_{-\theta}$, s'il en existe un ; enfin une démonstration de la description du groupe $N(T) \cap N(T')$ utilisée dans les calculs, qui n'a pas été vérifiée par un spécialiste.
+Le signe $\varepsilon$ en type $E_6$, et une démonstration uniforme que $\varepsilon = 1$ hors du type $A_{2l}$ ; un choix entre $D_+$ et $D_-$ qui ne dépende pas du signe de $e_{-\theta}$, s'il en existe un ; enfin une démonstration de la description du groupe $N(T) \cap N(T')$ utilisée dans les calculs, qui n'a pas été vérifiée par un spécialiste. Le dossier n'en esquisse que le facteur $h$ (page 30) et énonce l'extension de la page 28 ; le compte complet reste l'argument de l'édition.
 
 \section{Petit lexique}
 

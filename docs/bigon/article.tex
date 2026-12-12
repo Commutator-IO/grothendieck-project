@@ -33,7 +33,7 @@
 \address{Independent researcher, Paris, France}
 \email{michel@commutator.io}
 \thanks{ORCID 0009-0002-8304-0683.}
-\date{24 November 2026}
+\date{24 November 2026; revised 12 December 2026}
 \subjclass[2020]{52C30; 52C40, 05C10}
 \keywords{pseudoline arrangements, Sylvester--Gallai, near-pencil, complete quadrangle, generalised maps, Lean}
 
@@ -121,9 +121,9 @@ A \emph{sub-arrangement} is a subfamily of at least three pseudolines, with the 
 
 
 \subsection*{The source}
-The University of Montpellier holds the mathematical papers that Alexandre Grothendieck left to Jean Malgoire, and publishes their facsimiles. Its \fac{80}, \emph{Systèmes de pseudo-droites}, is undated in his hand; the archival inventory dates it from 1981 onwards, and an administrative notice of 13 May 1981 used as scrap paper on page~27 agrees. Pages~20 to~28 look for the arrangements that he calls \emph{crucial} and name them; the four configurations above are among them, with $\II4$, $\II5$, $\III$ in his notation. Page~24 states, boxed, that every arrangement without bigons is either of type $\II4$ or contains one of three types, which are $\II5$, $\III$ and a pencil of three with a pencil of two, written $\mathrm{I}'_{3,2}$; we write $\IIp$. Page~20 announces the same statement with the three configurations drawn, and page~28 states a lemma on the order in which the pseudolines can be added, of which only a sketch is written.
+The University of Montpellier holds the mathematical papers that Alexandre Grothendieck left to Jean Malgoire, and publishes their facsimiles. Its \fac{80}, \emph{Systèmes de pseudo-droites}, is undated in his hand; the archival inventory dates it from 1981 onwards, and an administrative notice of 13 May 1981 used as scrap paper on page~27 agrees. Pages~20 to~28 look for the arrangements that he calls \emph{crucial} and name them; the four configurations above are among them, with $\II4$, $\II5$, $\III$ in his notation. Page~24 states, boxed, that every arrangement without bigons is either of type $\II4$ or contains one of three types, which are $\II5$, $\III$ and a pencil of three with a pencil of two, written $\mathrm{I}'_{3,2}$; we write $\IIp$. Page~22 already calls this case, $p = 3$ and $q = 2$, \emph{minimal}, and \emph{particulièrement intéressant} (a machine reading of these two words, not checked by a person; the reader confirmed $p = 3$). Page~20 announces the same statement with the three configurations drawn. Page~28 states a lemma on the order in which the pseudolines can be added. The page states both starts: its 2°) reads \emph{Pour $i \ge 5$ (resp.\ $i \ge 7$)}, the second bound for the start from a $\III$, a reading confirmed on the facsimile by a reader. Only a sketch of the proof is written.
 
-The notes derive the boxed statement from a theorem on the same page, which, as written, is false (Section~\ref{sec:p24}). We have found no independent proof on the pages, and we have not found the statement in print, in Grünbaum's monograph \cite{grunbaum1972} or in the survey of Felsner and Goodman \cite{felsnergoodman2017}. It is elementary, and may be known to specialists. This note records a proof (Theorem~\ref{thm:main}), the ordering of page~28 (Theorem~\ref{thm:order}), a consequence (Corollary~\ref{cor:near}), a computer check, and a formalisation in Lean. The statement is Grothendieck's; the proofs, the corollary, the check and the formalisation are ours.
+The notes derive the boxed statement from a theorem on the same page, which, as written, is false (Section~\ref{sec:p24}). That theorem also assumes $N \ge 5$, \emph{sinon c'est le cas $\mathrm{II}_4$}, for $N$ pseudolines; this clause is struck and then restored by a row of dashes, as a reader confirmed on the facsimile. We have found no independent proof on the pages, and we have not found the statement in print, in Grünbaum's monograph \cite{grunbaum1972} or in the survey of Felsner and Goodman \cite{felsnergoodman2017}. It is elementary, and may be known to specialists. This note records a proof (Theorem~\ref{thm:main}), the ordering of page~28 (Theorem~\ref{thm:order}), a consequence (Corollary~\ref{cor:near}), a computer check, and a formalisation in Lean. The statement is Grothendieck's; the proofs, the corollary, the check and the formalisation are ours.
 
 \section{The dichotomy}
 
@@ -277,7 +277,7 @@ A bigon-free arrangement of five pseudolines is not $\II4$ and cannot contain a 
 
 \section{The ordering of page 28}
 
-Page~28 asks for a numbering $D_1, \dots, D_n$ of the pseudolines, starting from a $\II4$ or a $\III$, such that no $D_i$ is bigonal in the partial arrangement $\{D_1, \dots, D_i\}$. We prove a stronger form.
+Page~28 asks for a numbering $D_1, \dots, D_n$ of the pseudolines, starting from a $\II4$ or a $\III$, such that no $D_i$ is bigonal in the partial arrangement $\{D_1, \dots, D_i\}$. Its 2°) gives both starts: \emph{Pour $i \ge 5$ (resp.\ $i \ge 7$), $D_i$ non bigonale dans $K_i$}, where $K_i = \{D_1, \dots, D_i\}$ (reading confirmed by a reader). We prove a stronger form.
 
 \begin{theorem}\label{thm:order}
 The pseudolines of a bigon-free arrangement $\A$ can be numbered $D_1, \dots, D_n$ so that either $D_1, \dots, D_4$ form a $\II4$ or $D_1, \dots, D_6$ form a $\III$, and so that every partial arrangement $\{D_1, \dots, D_i\}$ from there on is bigon-free.
@@ -328,7 +328,7 @@ For $n = 4$ the arrangements avoiding the three configurations are $\II4$ and th
 
 \section{The statement of page 24 as written}\label{sec:p24}
 
-The theorem from which page~24 derives the boxed statement assumes that there are no two vertices such that every pseudoline passes through one of them, and that the arrangement contains no $\II5$, and concludes that it is a complete quadrangle $\III$ or a complete quadrilateral with its three diagonals, $\mathrm{IV}_7$. Six straight lines already refute it.
+The theorem from which page~24 derives the boxed statement assumes that there are no two vertices such that every pseudoline passes through one of them, that the number $N$ of pseudolines is at least~$5$ (\emph{sinon c'est le cas $\mathrm{II}_4$}; the clause is struck, then restored by a row of dashes, as a reader confirmed on the facsimile), and that the arrangement contains no $\II5$. It concludes that the arrangement is a complete quadrangle $\III$ or a complete quadrilateral with its three diagonals, $\mathrm{IV}_7$. Six straight lines already refute it; they satisfy $N \ge 5$.
 
 \begin{example}\label{ex:p24}
 Let $A = (0,0)$, $B = (1,0)$, $C = (0,1)$ in the affine plane, and take the six lines
