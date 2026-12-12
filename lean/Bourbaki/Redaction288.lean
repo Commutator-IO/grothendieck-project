@@ -63,7 +63,7 @@ theorem compactsLocallyCompact_of_r1Space [R1Space X] : CompactsLocallyCompact X
   obtain ⟨L, hLx, hL, hLV⟩ := exists_mem_nhds_isCompact_mapsTo_of_isCompact_mem_nhds
     (x := (⟨x, hx⟩ : K)) continuous_subtype_val hV isCompact_univ univ_mem
   exact ⟨_, hL.image continuous_subtype_val, image_subset_iff.2 hLV,
-    nhdsWithin_eq_map_subtypeVal hx ▸ image_mem_map hLx⟩
+    nhdsWithin_eq_map_subtype_coe hx ▸ image_mem_map hLx⟩
 
 /-- Currying is continuous for the compact-open topologies when compact subsets of `X` are
 locally compact in the above sense; nothing is assumed on `Y` or `Z`. -/

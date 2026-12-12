@@ -101,7 +101,7 @@ theorem exists_nhds_isMeagre_image (hA : IsOpen A) (hf : ContDiffOn ℝ 1 f A) {
   refine ⟨e.source, e.open_source.mem_nhds hstrict.mem_toOpenPartialHomeomorph_source,
     fun B hB => ?_⟩
   have hB' : IsMeagre ((Subtype.val : e.source → E) ⁻¹' B) :=
-    hB.preimage_of_isOpenMap continuous_subtype_val e.open_source.isOpenMap_subtypeVal
+    hB.preimage_of_isOpenMap continuous_subtype_val e.open_source.isOpenMap_subtype_val
   have himg := e.isOpenEmbedding_restrict.isInducing.isMeagre_image hB'
   convert himg using 1
   ext z
