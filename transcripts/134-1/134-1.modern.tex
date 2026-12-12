@@ -33,10 +33,9 @@
 %    asserts about E' is then a theorem rather than a heuristic.
 %
 % 2. Page 4 says E'(M,N) has "les invariants H^i ... ceux de E(M,N) en degré
-%    i+2". Read literally that is false — the right-hand side vanishes for
-%    i > 0. What the triangle gives is: H^i(E') = H^i(E) for i <= 1, and in
-%    degree 2 the exact sequence (*). The correct statement is what appears
-%    below, with the page's own in a footnote.
+%    i ≠ 2" (the first transcription read "i+2", which would have been false).
+%    The triangle gives exactly this: H^i(E') = H^i(E) for i ≠ 2, and in
+%    degree 2 the exact sequence (*). (Item revised 2026-12-12.)
 %
 % 3. The direction of the triangle's arrows is what makes (*) come out rather
 %    than a different four-term sequence, and it is checked here rather than
@@ -51,6 +50,9 @@
 % Pass: Opus 5 (claude-opus-5), 2026-08-24 — first pass, unchecked against the
 % transcription by a human.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — page 3: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions (#145):
+%   p. 3, « jambe » no longer doubtful (footnote); p. 4, « en degré i ≠ 2 », not « i+2 »: the page is
+%   right, header item 2 and the footnote no longer correct it, the text states H^i(E') = H^i(E), i ≠ 2.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -163,9 +165,10 @@ champs.\footnote{Le tapuscrit de cette thèse et les notes qui l'accompagnent
 forment le dossier 135 du même fonds. La phrase où il explique pourquoi il
 est libre de son trimestre se lit « Étant peut-être empêché par une jambe
 d'assurer un cours de 1er cycle au 1er trimestre, je vais peut-être à la place
-faire un petit séminaire d'algèbre » ; les mots « par » et « jambe » y sont
-douteux, le reste est net. C'est la lecture de la révision du 28 novembre 2026
-sur le fac-similé, passe machine non vérifiée par un lecteur.} C'est en la transposant qu'il rencontre ce
+faire un petit séminaire d'algèbre » ; les mots « par » y est
+douteux, le reste est net. C'est la lecture des révisions des 28 et 29 novembre
+2026 sur le fac-similé (la seconde lève le doute sur « jambe »), passes machine
+non vérifiées par un lecteur.} C'est en la transposant qu'il rencontre ce
 que la lettre expose, et qu'il présente d'emblée comme heuristique.
 
 La marge gauche de cette même page porte, à la verticale et d'une autre main,
@@ -342,9 +345,11 @@ général, où les faisceaux abéliens ne forment pas une catégorie héréditai
 
 Écrivons la suite exacte longue de cohomologie de $(T)$. Le troisième terme
 n'a de cohomologie qu'en degré $2$, où elle vaut
-$\underline{\mathrm{Hom}}(M, {}_2N)$. Il vient donc, pour $i \leq 1$,
+$\underline{\mathrm{Hom}}(M, {}_2N)$. Il vient donc, pour $i \neq 2$,
+$\underline{H}^i(E') = \underline{H}^i(E)$, soit
 \[ \underline{H}^0(E') = \underline{\mathrm{Hom}}(M,N), \qquad
    \underline{H}^1(E') = \underline{\mathrm{Ext}}^1(M,N), \]
+les autres étant nuls,
 et en degré $2$ la suite exacte
 \[ (*) \qquad 0 \longrightarrow \underline{\mathrm{Ext}}^2(M,N)
    \longrightarrow \underbrace{\underline{H}^2\bigl(E'(M,N)\bigr)}_{P(M,N)}
@@ -352,13 +357,13 @@ et en degré $2$ la suite exacte
    \longrightarrow 0 . \]
 L'exactitude à droite est gratuite, et c'est la troncature qui la donne :
 $\underline{H}^3(E) = 0$ parce que $E$ est tronqué en degré
-$2$.\footnote{Telle que la transcription la lit, la page 4 dit que
+$2$.\footnote{La page 4 dit que
 $E'(M,N)$ « est un complexe dont les invariants $\underline{H}^i$ sont ceux de
-$E(M,N)$ en degré $i+2$ ». Pris à la lettre cela affirmerait
-$\underline{H}^i(E') = \underline{H}^{i+2}(E)$, ce qui est faux : le membre de
-droite est nul dès que $i > 0$. L'énoncé exact est celui donné ci-dessus, et
-c'est manifestement celui que la suite de la page emploie, puisqu'elle enchaîne
-aussitôt sur $(*)$.}
+$E(M,N)$ en degré $i \neq 2$, et qui en degré 2 donne lieu à une suite
+exacte » : c'est exactement l'énoncé ci-dessus. La première transcription
+lisait « en degré $i+2$ », ce qui aurait été faux ; le signe est un signe
+d'égalité barré (révision du 5 décembre 2026 sur le fac-similé, passe machine
+non vérifiée par un lecteur).}
 
 La lecture est celle-ci, et c'est tout le contenu de la lettre : classer un
 champ de Picard épinglé par $M$ et $N$, c'est classer un champ strict --- une

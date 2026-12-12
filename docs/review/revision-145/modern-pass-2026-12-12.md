@@ -1,0 +1,48 @@
+# Second pass on the modernised readings, 12 December 2026: consequences not applied
+
+The modernised readings of 89 folders were brought in line with the transcriptions revised under #145 (Opus 5.5, machine readings flagged as doubtful in the footnotes; commits 91dfe40 … of 12 December). The points below concern `src/content/findings.ts` and `docs/lean/` and were **not applied**: they are listed for /find-novelty and for the Lean article. One line per folder, as the agents reported them.
+
+- 106: finding 106-section-criterion-span-faithfulness drop « Page 13 is almost wholly illegible »; 106-listing-dates-not-notebook p.12 arrow. 143: 143-moduli-outlac-conjecture basis/ours (° now read, « ou encore »); 143-galois-out-modular-question faithfulness clause + (1,2). 160: 160-relative-moore-determinant basis (erasures on first two columns, struck (-1)^n).
+- 69: 69-petersen-hemidodecahedra-432 basis: row 8° also 432.
+- 50: 50-leaf-order 4th evidence (2) struck p. 9, back as (d) c) p. 8); 50-axiomatic-trace-formula « pour les isogénies » doubtful.
+- 5: 5-universal-artinian-pd-normal-form basis « si i = ν (sic) » -> page reads i = 0 (doubtful).
+- 140-1: 140-1-equivariant-pic-u03 basis flags outdated; ours: point with stabiliser 3 may be the page's P_ω.
+- 13: 13-double-lattice-invariants claim P ×_{Spec K} P; basis S = closure of p(R_K); ours remark on « fid. plat » falls (« pl. fid. » on the page).
+- 161-3: 161-3-locale-spatiality-suprema-proof ours (p. 11 labels π, π′; « pas néc. ouvert »); p. 14 announcement of non-spatiality (Bannister Cor. 3.13/3.16); 161-3-product-converse (reason for largest U′ given on p. 10).
+- 23: 23-finite-normalisation-quotient-of-regular ours (« brackets without argument », « middle illegible » outdated); basis flags « cohérent », « quotient » no longer flagged.
+- 101: 101-sheaf-duality-dim-one basis/ours/lean.found « only partly legible / restored » outdated + docs/lean wording; 101-sheaf-duality-dim-two-fails basis (⊊ Ker, completeness N.B.).
+- 42: 42-reseau-functor-fully-faithful basis (Cor. 3 noun « S-homom. »); docs/lean/sections/42.tex check Cor. 3 wording + p. 2 margin note.
+- 112: 112-linearization-beyond-the-simplex ours (« négligeable » incomplete, ⊗ illegible: outdated); Lean card « Dold–Kan hors de Δ »: margin NB is the page's (flagged).
+- 2: 2-trivial-total-chern-class basis + docs/lean/sections/2.tex before thm:2-nb (« coefficients … nuls » no longer the page; « Y une hypersurface »); 2-chern-ring-not-injective-pn p. 21 « générateur ».
+- 15: 15-leaf-141-read-after-142 « (iv) ⇒ (ii) » -> (i).
+- 6: 6-same-formal-group-not-isogenous ours: p. 47 digit undecidable (Michel Hua, #265).
+- 145: 145-unit-exponent-exercise basis: drop flags « pense »/« quitte », quote « Il … revient au même »; drop « je pense » framing.
+- 104: 104-pinned-posets-nonsingular-presheaves ours + lean.found + Lean text: direct implication is his margin note p. 12; only converse + redundancy are ours.
+- 102: Lean card « le mot "adiques" y est incertain » can go.
+- 82: 82-char2-sl2-forms-affine basis (« cannot be read ») / ours (« none of these three is on the page »): affine-group identification now on the page.
+- 94: 94-representability-criterion basis could quote « Or cela est assuré par la condition (vi), compte tenu du cor. 11 ».
+- 138: 138-operations-subset-criterion claim + Lean bullet quote the old b); the corrected criterion may be the page's own (reader to decide); 138-operations-belyi-extending basis quotes old margin note.
+- 105: 105-derivator-crible-excision basis flags (« cofibrée scindée », « fibre par fibre » now clear; gap reads « coasph. »); ours on ⟺ → ⟹ (head maybe struck by him).
+- 156-2: 156-2-rives-cut-along-closed-set ours: X̄ given as pushout on the page; only X̃ undefined.
+- 116: 116-presheaf-gluing-continuous-gluing-functor basis « [illegible] X dans (Cat) » → « avec » (flagged); « left adjoint f^* » vs « à droite » p. 6.
+- 137: 137-perfect-complexes-universal-sigma-exact basis/ours still quote « projecteur »; reader-confirmed « toute flèche a un Σ-noyau ».
+- 34: 34-lci-vanishing-cycles-degree-range ours: page uses 5.3.3 (i) then (ii); (∗∗) live.
+- 131: 131-unramified-and-etale-corollaries: list (8) among the conditions of Cor. 2 (reader-confirmed #265).
+- 29: 29-formal-tame-pi1-self-intersection + docs/lean/sections/29.tex l. 95 « extension centrale »: central only for trivial action of π₁ᵗ(𝒰) on I_o via μ; ours on p. 89 two groups no longer holds. Lean 29: « sommande direct » from (2) not e); d′) is « 3 f) »; « Conclusion » → « Corollaire » (p. 214). 29-h1-five-classes-infinite-group: V not complete. 29-fundamental-group-scheme-via-torsors: p. 142 example over a field answers residue. docs/lean/article.tex: 30 April 1969 letter is Murre → Grothendieck.
+- 63: docs/lean/sections/63.tex quotation + 63-level3-tangents-at-2 basis omit « de M_3 en le point a »; basis « rigidification », « tangentes » outdated; orbit argument partly the page's own (count p. 97).
+- 98: 98-axiomatic-norms-can-section basis (« on suppose », « canoniques »), ours, lean.found (« hypothesis the page only supposes »).
+- 47: 47-dual-polarisation-divisibility basis/ours m = k − 2 → k − 1.
+- 32: 32-pullback-kernel-index basis: « (d et d′ quelconques) » in pencil, not ink.
+- 77: 77-arf-cover-stein-factorisation ours inverts p. 139 boxed/unboxed (unboxed δ(q) = (−1)ⁿ(ω_F)², boxed (ω_F)² = (−1)ⁿδ(q)⁻¹); basis « infinitesimal » vs page « fonctoriel ».
+- 161-1: 161-1-epsilon-sign-obstruction: n! and L^{⊗n} are the page's own; heading « Contraction » (flagged).
+- 19: 19-adjoint-chains-length-n basis « struck through entirely » → upper half only; 19-p79-continues-p80-question pending reader; docs/lean/sections/19.tex l. 181, 221; 19-comonad-matrix-product-base lean.found can quote « u″ est tjrs un épimorphisme ».
+- 8: 8-dim-one-A-module-homs: ≤ read by a reader (predates).
+- 156-7: 156-7-two-strand-supports-not-distributive basis: drop « word after modulaire unread ».
+- 33: 33-ext-vanishing-above-2n ours: « i > 2n » reader-confirmed.
+- 16: 16-graded-ring-lefschetz-criterion: (6.12) L^{α−1} reader-confirmed.
+- 158: 158-finite-category-cofiltered basis p. 53 « on a vu » (confirmed), p. 39 « si » sufficient condition; 158-minimal-monoid-cofiltered wording per record.
+- 12: 12-immersion-level-bound ours: « relative question » sentence answers the old bubble reading (n → n−1 now).
+- 58: 58-lef-permanence-projective-flat ours: « plat rel. /Y ».
+- 146: 146-equivariant-trivialising-exponents lean.found: order 4 at n = 5 contradicts p. 72 « L^{⊗6} ≃ 1 » (now confirmed on the page).
+- 134-1: 134-1-picard-sign-sequence ours: drop the « correction of p. 4 i+2 » item; folder 103 batch-01 l. 471 has the same « i+2 », to check on its facsimile.
+- 156-6: docs/lean/sections/156-6.tex quotations p. 40 (no « i.e. », I′ added, « tout » maybe struck), p. 45 « Parmi axiomes qui vont suivre, il y en a qui vont éliminer », p. 44 Remarque asks At 3.
