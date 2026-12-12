@@ -28,8 +28,9 @@ Units: tokens in millions of output-equivalent tokens (M); energy per token in m
   researcher-year (≈ 5 %), the year at the measured pace, the grams per page and per theorem, the
   sensitivity to 0.52 kg/kWh, water, active tokens.
 * **Break-even** (« Un seuil de rentabilité sociale »): Quinet's value interpolated to 2026
-  (≈ 185 €/t), the damage ≈ 33 € (4 – 380 €), and the threshold
-  `33 / v` hours as an instance of `Carbon.BreakEven.netWelfare_pos_iff`.
+  (≈ 185 €/t), the damage ≈ 33 € (4 – 380 €; 150 – 280 € with the hardware), and the threshold
+  `33 / v` hours as an instance of `Carbon.BreakEven.netWelfare_pos_iff`, and its values at an
+  illustrative 50 € per hour.
 * **Breakdown by activity** (table `tab:activites`): the rows add up to the totals within
   rounding.
 
@@ -549,6 +550,32 @@ theorem damage_values :
     (65 / 2 ≤ damageCentral ∧ damageCentral < 67 / 2) ∧
       (7 / 2 ≤ quinet 2026 * (totalKg.lo / 1000) ∧ quinet 2026 * (totalKg.lo / 1000) < 9 / 2) ∧
       (375 ≤ quinet 2026 * (totalKg.hi / 1000) ∧ quinet 2026 * (totalKg.hi / 1000) < 385) := by
+  norm_num [damageCentral]
+
+/-- « Un seuil de rentabilité sociale »: with the hardware, the 0.83 to 1.5 t of the Mistral
+cross-check for the project are a damage of about 150 to 280 € at Quinet's 2026 value (154.0 € and
+279.7 €). -/
+theorem damage_hardware :
+    (150 ≤ quinet 2026 * (mistralProjectKg.lo / 1000) ∧
+        quinet 2026 * (mistralProjectKg.lo / 1000) < 155) ∧
+      (275 ≤ quinet 2026 * (mistralProjectKg.hi / 1000) ∧
+        quinet 2026 * (mistralProjectKg.hi / 1000) < 285) := by
+  norm_num
+
+/-- « Un seuil de rentabilité sociale », illustrative example (an assumed hour value of 50 €, not a
+sourced figure): the threshold, damage over 50 € per hour, is about 40 minutes at the centre
+(0.661 h, 39.6 min), 5 minutes at the low end (4.85 min), 7.7 hours at the high end (7.67 h), and
+3.1 to 5.6 hours with the hardware (3.08 and 5.59 h). -/
+theorem threshold_fifty :
+    (39 ≤ damageCentral / 50 * 60 ∧ damageCentral / 50 * 60 < 41) ∧
+      (9 / 2 ≤ quinet 2026 * (totalKg.lo / 1000) / 50 * 60 ∧
+        quinet 2026 * (totalKg.lo / 1000) / 50 * 60 < 11 / 2) ∧
+      (765 / 100 ≤ quinet 2026 * (totalKg.hi / 1000) / 50 ∧
+        quinet 2026 * (totalKg.hi / 1000) / 50 < 775 / 100) ∧
+      (305 / 100 ≤ quinet 2026 * (mistralProjectKg.lo / 1000) / 50 ∧
+        quinet 2026 * (mistralProjectKg.lo / 1000) / 50 < 315 / 100) ∧
+      (555 / 100 ≤ quinet 2026 * (mistralProjectKg.hi / 1000) / 50 ∧
+        quinet 2026 * (mistralProjectKg.hi / 1000) / 50 < 565 / 100) := by
   norm_num [damageCentral]
 
 /-- Quinet's 2026 value is positive. -/
