@@ -9,7 +9,8 @@ The proofs of Daniel Quillen's notebooks now live in
 **[Commutator-IO/QuillenArchivesProofs](https://github.com/Commutator-IO/QuillenArchivesProofs)**
 (moved on 6 December 2026), in topic directories.
 
-One library stays in this repository: `Bourbaki/` (the rédactions of the Bourbaki archive).
+Two libraries stay in this repository: `Bourbaki/` (the rédactions of the Bourbaki archive) and
+`Carbon/` (the results cited by the carbon article, see below).
 
 A third package, `bridges/`, holds the Lean proofs of the draft article `docs/bridges` («
 New theorems from topos-theoretic bridges »): the generated theorems, stated and proved on top
@@ -68,3 +69,19 @@ import it. A file without `module` builds, but every import of Mathlib then give
 | Bourbaki 476 | `Bourbaki/Redaction476.lean` | Rédaction n° 476 (Oct. 1966), Exercises 2 and 3, p. 6: orientations of trees, period of a quiver | both false as typed (infinite star; a three-vertex quiver without strong connectivity); trees with a ray proved |
 | Bourbaki 582 | `Bourbaki/Redaction582.lean` | Rédaction n° 582 (June 1972), n° 3, p. 12: Schur indices over ℝ | the typed (m, e) = (2, 2) for ℂ and ℍ is false; (2, 1) and (1, 2) from the dimensions |
 | Bourbaki 596 | `Bourbaki/Redaction596.lean` | Rédaction n° 596 (May 1974), § 10, Prop. 3 a): every class in a Grothendieck group is a difference | holds for any additive map whose image generates; modules and K(C) not formalised |
+
+## Carbon
+
+The machine-checked statements cited by the carbon article (`docs/carbon`, issue #272). They are
+self-contained over Mathlib, with no dependency on matheconlib: they restate, in a minimal setting,
+what the article needs from pull requests of matheconlib/matheconlib (the Lorenz curves of #595
+and, for price and cap, #359, #382, #383, #388 and #398).
+
+```bash
+cd lean && lake exe cache get && lake build Carbon
+```
+
+| File | Scope |
+|---|---|
+| `Carbon/TopShare.lean` | top shares of a weighted finite population: from a median `m`, a 90th percentile `r` and a mean `μ > 0`, the top tenth holds at least `1 − (m/2 + 2r/5)/μ` of the total and the top half at least `1 − (m/2)/μ`; a three-point distribution attains the top-decile bound |
+| `Carbon/InferenceTable.lean` | the five rows of Table 1 of OpenAI's *Inference Water and Energy Use* (December 2026): the top tenth of queries uses at least 57 % of the energy (top half at least 94 %), 58.6 % of the direct water, 55.8 % of the indirect water, 60.7 % of it without hydropower and 55 % of the emissions, each bound attained |
