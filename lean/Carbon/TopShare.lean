@@ -91,7 +91,7 @@ theorem sum_le_mass (s : Set ι) [DecidablePred (· ∈ s)] (t : Finset ι) (ht 
     ∑ i ∈ t, d.w i ≤ d.mass s := by
   rw [mass_def]
   calc ∑ i ∈ t, d.w i = ∑ i ∈ t, (if i ∈ s then d.w i else 0) :=
-        Finset.sum_congr rfl fun i hi ↦ (if_pos (ht i hi)).symm
+        Finset.sum_congr rfl fun i hi ↦ (ite_eq_left (ht i hi)).symm
     _ ≤ ∑ i, if i ∈ s then d.w i else 0 :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ t) fun i _ _ ↦ by
           split_ifs

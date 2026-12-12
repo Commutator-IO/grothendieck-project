@@ -74,8 +74,9 @@ import it. A file without `module` builds, but every import of Mathlib then give
 
 The machine-checked statements cited by the carbon article (`docs/carbon`, issue #272). They are
 self-contained over Mathlib, with no dependency on matheconlib: they restate, in a minimal setting,
-what the article needs from pull requests of matheconlib/matheconlib (the Lorenz curves of #595
-and, for price and cap, #359, #382, #383, #388 and #398).
+what the article needs from pull requests of matheconlib (the Lorenz curves of
+matheconlib/matheconlib#595 and, for price and cap, matheconlib/matheconlib#359, #382, #383, #388
+and #398 of the same repository).
 
 ```bash
 cd lean && lake exe cache get && lake build Carbon
