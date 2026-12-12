@@ -138,6 +138,15 @@ const PREPRINTS: ArticleItem[] = [
     src: 'docs/rhm/article.tex',
     more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/2612.00859v1' }],
   },
+  {
+    id: 'article-carbon',
+    title: "Transcrire Grothendieck avec un modèle de langage : combien de carbone ?",
+    lang: 'French',
+    what: 'Draft for Humanités numériques, in French: the tokens and CI hours the project used, a first estimate of their energy and CO₂e with its ranges, and a comparison with the professional footprint of the researchers who work on the same corpus. Its statements on the skew of per-query energy, on steering a footprint by a price or a cap, and on the social break-even are proved in Lean.',
+    pdf: '/article/grothendieck-carbon.pdf',
+    src: 'docs/carbon/article.tex',
+    more: [{ label: 'Lean', href: 'https://github.com/Commutator-IO/grothendieck-project/tree/main/lean/Carbon' }],
+  },
 ];
 
 /** Single results of the edition, each written up as a standalone paper. */
