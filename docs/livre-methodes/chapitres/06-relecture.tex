@@ -64,6 +64,85 @@ citée de mémoire est la bonne, et elle a raison de répondre « je ne sais pas
 chacun les questions qui sont de son ressort : la paléographie au paléographe, la
 mathématique au mathématicien, et à Lean ce qu'il sait vérifier.
 
+\section{Relire un texte en le formalisant}\label{sec:relire-formaliser}
+
+La même discipline sert à relire le texte d'un autre. Je l'ai appliquée à une thèse récente
+d'analyse stochastique, d'environ cent trente pages, en formalisant dans Lean ce que mathlib
+permettait d'énoncer. Le rapport qui en sort n'est pas un rapport de jury : c'est un brouillon
+de travail, dont celui qui le garde répond, et que l'on montre à l'auteur avant d'en parler
+ailleurs (chapitre~\ref{ch:litterature}).
+
+\paragraph{Un document par chapitre.} Chaque chapitre du texte reçoit un fichier qui recense
+ses énoncés numérotés, avec la page, et pour chacun ce que Lean en dit : démontré (le plus
+souvent dans un cadre fini ou simplifié, que le fichier décrit), réfuté, ou non formalisé et
+pourquoi. Un tableau d'état résume le chapitre, et une liste « divergences et doutes »
+rassemble tout ce qui ne colle pas, de la coquille à l'énoncé faux. Le rapport se construit
+ensuite à partir de ces listes, et non l'inverse.
+
+\begin{regle}
+Toute affirmation qu'un énoncé est faux s'appuie sur une preuve Lean de sa négation, sur un
+contre-exemple refait à la main, ou sur les deux, et dit lequel. Sans cela, c'est un doute, et
+on l'écrit comme un doute.
+\end{regle}
+
+\paragraph{Des commentaires qui se vérifient.} Chaque commentaire du rapport donne le lieu (la
+page imprimée et le numéro de l'énoncé), ce qu'on observe, sur quoi on s'appuie (Lean, un
+calcul à la main, la page lue), pourquoi cela compte pour la suite du texte, et ce qu'on
+demande. On distingue trois cas qui n'appellent pas la même réponse : un énoncé faux, un
+énoncé juste mal écrit (une valeur absolue hors de l'espérance, une hypothèse oubliée), et
+une coquille. On dit aussi, quand on le sait, si l'erreur se propage : un théorème faux que
+le reste du texte n'utilise que dans le sens facile ne casse rien.
+
+\paragraph{Plusieurs passes, chacune datée.} La première passe travaille sur le texte extrait
+du PDF ; l'extraction perd des exposants, des indices et des barres, et confond les pages
+imprimées avec les pages du fichier. La deuxième reprend chaque commentaire sur la page
+rendue. Les suivantes ouvrent les sources citées. Chaque passe dit en tête ce qu'elle a
+vérifié, ce qu'elle a ajouté, et ce qu'elle a corrigé de la précédente. Un commentaire retiré
+reste dans le rapport, marqué comme corrigé, avec la raison.
+
+\begin{exemple}
+La deuxième passe a confirmé tous les points que la première avait seulement signalés. Elle a
+aussi corrigé la première deux fois : un renvoi pointait vers la mauvaise page, et un
+commentaire déclarait fausse une réciproque que l'énoncé de la thèse restreignait déjà au bon
+cadre. Ce commentaire est devenu une remarque pour le lecteur : la réciproque ne vaut pas en
+général, ce qui explique pourquoi on ne peut pas la formaliser sans la structure du chapitre.
+\end{exemple}
+
+\paragraph{Les citations, à deux étages.} Le premier étage vérifie chaque entrée de la
+bibliographie sur une source canonique (Crossref, zbMATH Open, arXiv, HAL) : auteurs,
+titre, revue, pages. On y trouve des auteurs erronés, des doublons, deux articles réunis en
+une entrée, un travail « en préparation » publié depuis. Le second étage ouvre chaque
+résultat cité, à la page, et le compare à l'usage qu'en fait le texte. C'est là que se
+trouvent les problèmes mathématiques : un lemme appliqué sans ses hypothèses, une proposition
+utilisée au-delà de ce qu'elle couvre, une comparaison de constantes inversée, une
+proposition citée qui est en fait la réciproque, ou une formule explicite à la place du
+théorème d'existence qu'on voulait.
+
+\begin{regle}
+Ce qui n'a pas été lu reste écrit « non vérifié », avec la raison : accès fermé, page
+protégée, document introuvable. On ne remplace jamais la lecture d'une source par sa
+réputation ou par ce qu'en dit un autre article.
+\end{regle}
+
+La liste des sources non lues sert aussi de demande : on la donne au mainteneur, qui fournit
+les PDF qu'il peut obtenir, et la passe suivante raye ce qu'elle a lu. À la fin, le rapport
+dit sur combien de résultats cités porte la vérification, et lesquels restent hors de portée.
+
+\paragraph{Les suites.} Ce qu'il faudrait démontrer pour corriger un énoncé, ou pour aller
+au-delà du cadre fini, devient une issue (chapitre~\ref{ch:issues}), liée depuis le
+commentaire qu'elle prolonge et depuis le chapitre concerné. Quand une passe change un
+constat, on met à jour les issues qui le citaient : une issue qui reprend un commentaire
+retiré induit en erreur ceux qui la liront.
+
+\begin{tipblock}
+GitHub interprète le Markdown avant les formules : dans \verb+$a_{n}\|x\|$+, les
+barres obliques inverses et les soulignés disparaissent parfois. Écrire les formules en ligne
+\verb|$`...`$| et les formules centrées dans un bloc \verb|```math| évite le problème, sauf
+dans un élément de liste qui contient déjà une formule, où le bloc s'affiche comme du code.
+L'API Markdown de GitHub rend un texte comme le site : on peut y vérifier chaque formule
+avant de publier un rapport ou une issue.
+\end{tipblock}
+
 \section{Les pratiques d'autres mathématiciens}
 
 Le blog collectif \emph{Proofs and Prompts} (\url{https://proofsandprompts.com}) rassemble
@@ -208,6 +287,8 @@ n'y changent rien, et ce n'est pas faute d'y avoir pensé.
 
 \begin{outils}
 Une page de review locale (React, Vite) ; les issues GitHub ou GitLab pour les
-questions qu'on rend publiques ; le skill \texttt{peer-review} pour préparer un rapport ;
+questions qu'on rend publiques ; le skill \texttt{peer-review} pour préparer un rapport, et \texttt{citation-verification}
+avec les API de Crossref, zbMATH Open, arXiv et HAL pour en vérifier la bibliographie ; l'API
+Markdown de GitHub pour vérifier le rendu des formules d'un rapport ou d'une issue ;
 Linear ou Jira pour suivre les points ouverts quand plusieurs personnes relisent.
 \end{outils}
