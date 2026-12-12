@@ -34,9 +34,10 @@ formalised misreading.
 cd lean && lake exe cache get && lake build Bourbaki   # fails on any warning, so on any sorry
 ```
 
-Mathlib is pinned to a revision of its `master` (`rev` in `lakefile.toml`, with the toolchain in
-`lean-toolchain`). To move the pin: set `rev` to the new SHA, copy `lean-toolchain` from that
-Mathlib revision, run `lake update mathlib` (it fetches the cache), then build the libraries one
+Mathlib is pinned to its release tag `v4.36.0` (`rev` in `lakefile.toml`, with the toolchain in
+`lean-toolchain`), the tag lean-pool and matheconlib also pin, so that Lake resolves a single
+Mathlib. To move the pin: set `rev` to the new tag or SHA (it must match what lean-pool and
+matheconlib accept), copy `lean-toolchain` from that Mathlib revision, run `lake update mathlib` (it fetches the cache), then build the libraries one
 at a time, since a process that imports Mathlib takes about 2 GB. A deprecation in Mathlib fails
 the build; the compiler names the replacement.
 
@@ -72,11 +73,16 @@ import it. A file without `module` builds, but every import of Mathlib then give
 
 ## Carbon
 
-The machine-checked statements cited by the carbon article (`docs/carbon`, issue #272). They are
-self-contained over Mathlib, with no dependency on matheconlib: they restate, in a minimal setting,
-what the article needs from pull requests of matheconlib (the Lorenz curves of
-matheconlib/matheconlib#595 and, for price and cap, matheconlib/matheconlib#359, #382, #383, #388
-and #398 of the same repository).
+The machine-checked statements cited by the carbon article (`docs/carbon`, issue #272).
+`Carbon/PriceCap.lean` imports [matheconlib](https://github.com/matheconlib/matheconlib), required
+in `lakefile.toml` at the pinned commit `782b052`: Pigou's theorem, the support of a convex damage
+by its marginal damage and the least-cost property of a cap price apply matheconlib's statements
+(matheconlib/matheconlib#359, #382, #383 and #388, merged), under the names the article cites. The
+converse of the cap and Weitzman's comparison with finitely many weighted shocks keep their local
+proofs (matheconlib has no converse, and its Weitzman, #398, is a worked example stated with a
+probability measure). `Carbon/TopShare.lean` and `Carbon/InferenceTable.lean` still restate the
+Lorenz-curve results of matheconlib/matheconlib#595, which is open; they will import them once it
+merges.
 
 ```bash
 cd lean && lake exe cache get && lake build Carbon
