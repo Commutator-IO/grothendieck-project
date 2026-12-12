@@ -37,6 +37,14 @@ jobs:
           lake-package-directory: lean
           axiom-audit: true
 
+      # axiom-audit checks one root namespace, by default the first lean_lib (Bourbaki); this
+      # second pass, on the build above, checks the Carbon library.
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          axiom-audit: true
+          axiom-audit-root: Carbon
+
   # The generated theorems of the draft docs/bridges, in the Lake package lean/bridges: they are
   # stated and proved on top of lean-pool's ToposTheoreticBridges, pinned in its lakefile.
   bridges:
