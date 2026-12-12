@@ -29,6 +29,11 @@
 %   à la page 6 », as the body already said; three « Ce que » turns removed.
 %   Batch files changed since the first pass by macro renames only.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — page 9: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 15 blotted factor (-1)^n before « (±1) » in A^E_0 footnoted; p. 16 matrix footnote
+%   (erasures on the first two columns, last column legible; « pour l'application de puiss.
+%   p-ième ») corrected; p. 16 table: arrows two-headed, curved arrow « trivial ? » instead of a
+%   brace, left column bottom written with F and « rg n » as on the page.
 %
 % Scope: a SINGLE document for the whole folder. The shelfmark holds two
 % batches — pages 1-20 and pages 21-22 — read together in one pass, and no
@@ -1018,7 +1023,11 @@ en effet $(\Lambda^n \check{E})^{\otimes p} \simeq
 la page 15, et c'est ce qui rend la page 13 possible : la trivialisation de
 $(\Lambda^n \check{E})^{\otimes(p-1)}$ est ce qui permet de parler d'un
 torseur sous $\mu_{p-1}$ plutôt que d'une racine $(p-1)$-ième d'un scalaire.
-Le signe, ici, on le laisse comme la page le laisse : il vaut $(-1)^n$ dans
+Le signe, ici, on le laisse comme la page le laisse. Entre la puissance et
+« $(\pm 1)$ », la page porte un facteur entre parenthèses d'exposant $n$,
+noirci, qui est sans doute le $(-1)^n$ de la page 9, supprimé au profit du
+« $(\pm 1)$ » (relecture du 5 décembre 2026 sur le fac-similé, passe machine
+non vérifiée par un lecteur ; la lecture du facteur est incertaine). Le signe vaut $(-1)^n$ dans
 la trivialisation du cas absolu, ce que vérifie Lean
 (lean/Grothendieck/RingTheory/Folder160.lean, $E$ trivialisé et $u$ l'identité), mais la
 trivialisation relative dépend de $u$ et le feuillet ne la normalise pas ; la
@@ -1047,24 +1056,36 @@ compagnon
     0 & 0 & \cdots & 1 & -a_{n-1}
   \end{pmatrix} .
 \]
-\footnote{La dernière colonne du feuillet est en partie recouverte de
-ratures ; la transcription ne garantit que $-a_0$, $a_1$ et $-a_{n-1}$. La
-matrice compagnon est déterminée par les relations écrites juste au-dessus,
-qui, elles, sont nettes, et c'est d'elles qu'on la tire, non de la lecture
-des entrées.}
+\footnote{Les ratures du feuillet portent sur les deux premières colonnes,
+aux lignes du milieu ; la dernière colonne se lit $-a_0$, $a_1$ (précédé
+d'une tache, sans doute le signe $-$), puis $-a_{n-1}$ (relecture du
+5 décembre 2026 sur le fac-similé, passe machine non vérifiée par un
+lecteur ; la première lecture plaçait les ratures sur la dernière colonne).
+La matrice compagnon est déterminée par les relations écrites juste
+au-dessus, et c'est d'elles qu'on la tire. La page la dit matrice « pour
+l'application de puiss.\ $p$-ième » (« pour » et « puiss.\ $p$-ième »
+incertains), c'est-à-dire de $\xi \mapsto \xi^{(p)}$ dans la base des
+$\xi^{(p^i)}$, et poursuit : « Ainsi retrouve-t-on que la donnée d'un
+sous-groupe », phrase que le tableau continue.}
 
 Le feuillet s'achève sur un tableau à deux colonnes, chacune de trois étages
-reliés par des flèches montantes, les colonnes étant reliées par des
-inclusions de gauche à droite.
+reliés par des flèches à deux pointes (des correspondances), les colonnes
+étant reliées par des inclusions de gauche à droite.
 
 La colonne de gauche est le cas étale, et ses trois étages sont équivalents :
 
 \begin{itemize}
 \item les $(a_0, \dots, a_{n-1})$ à $a_0$ inversible ;
 \item les sous-groupes finis étales de $\mathbb{G}_{a,S}$ de rang $p^n$ ;
-\item les couples formés d'un $E$ localement libre de rang $n$ avec
-$\check{E}^{(p)} \simeq \check{E}$, et d'une section $\xi$ de $\check{E}$
-telle que $\xi, \xi^{(p)}, \dots, \xi^{(p^{n-1})}$ soit une base.
+\item les couples formés d'un $F$ localement libre de rang $n$ avec
+$F^{(p)} \simeq F$, et d'une section $\xi$ de $F$
+telle que $\xi, \xi^{(p)}, \dots, \xi^{(p^{n-1})}$ soit une base.\footnote{$F$
+tient ici la place du $\check{E}$ des pages 13 à 15. Sur la page, la lettre
+est tracée trois fois en surcharge ($F$ sur $E$, ou l'inverse), sans accent,
+et « rg $n$ » est ajouté au-dessus de la ligne ; la première lecture avait
+« $E$ loc.\ libre $/S$ avec $\check{E}^{(p)} \simeq \check{E}$ » (relecture
+du 5 décembre 2026 sur le fac-similé, passe machine non vérifiée par un
+lecteur).}
 \end{itemize}
 
 La colonne de droite est le cas général, et c'est là que le feuillet
@@ -1081,9 +1102,10 @@ flèche $F^{(p)} \to F$ non nécessairement inversible, et d'une section $\xi$
 de $F$ telle que $\xi, \xi^{(p)}, \dots, \xi^{(p^{n-1})}$ soit une base.
 \end{itemize}
 
-La flèche montante du troisième étage vers le deuxième, dans la colonne de
-droite, porte un point d'interrogation, et une accolade court du bas vers le
-haut de la colonne, annotée « trivial ? ». C'est le seul endroit du dossier
+La flèche entre le troisième étage et le deuxième, dans la colonne de
+droite, un double trait à deux pointes, porte un point d'interrogation ; dans
+chaque colonne une flèche courbe relie en outre le bas et le haut, et celle
+de droite est annotée « trivial ? ». C'est le seul endroit du dossier
 où l'auteur marque explicitement qu'il ne conclut pas.\footnote{On peut dire
 ce qui est acquis et ce qui ne l'est pas. Du premier étage au troisième, il
 n'y a rien à démontrer : la matrice compagnon ci-dessus fabrique

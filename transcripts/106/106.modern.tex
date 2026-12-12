@@ -88,6 +88,11 @@
 %   brought into line; Cisinski 2010 and Rădulescu-Banu §6.4, read for the
 %   finding on 2026-09-26, cited with what they give.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-27 — pp. 1, 9, 11, 15: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 12 margin arrow C~ -> W^{-1}C (perhaps q) noted; p. 13 footnote no longer says the
+%   construction is reconstructed from pp. 14-15, quotes the page's own statement of it and of the
+%   comparison by a third factorisation; p. 14 block of three squares (left column, cocart in the
+%   top square); p. 15 « cherché » no longer flagged.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -471,7 +476,13 @@ cofibration $g$ une équivalence faible. La flèche $q' :
 composantes.\footnote{La page n'écrit pas cette composition ; elle est de
 nous. Vérifié en Lean (lean/Grothendieck/CategoryTheory/Folder106.lean, la catégorie
 \texttt{Rect} et le foncteur \texttt{qFunctor}) : la composition passe aux
-composantes, elle est associative et unitaire, et $q'$ est un foncteur.}
+composantes, elle est associative et unitaire, et $q'$ est un foncteur. Le
+feuillet de listing de la page 12 porte dans sa marge, de sa main, la flèche
+« $\widetilde{\mathcal{C}} \to W^{-1}\mathcal{C}$ » surmontée d'une lettre,
+peut-être $q$ (relevé sur le fac-similé le 5 décembre 2026, passe machine
+non vérifiée par un lecteur) ; la page 13 s'ouvre sur ce foncteur : « On a
+bien un foncteur $\widetilde{\mathcal{C}} \to W^{-1}\mathcal{C}$ »,
+qui transforme les flèches de $W$ en flèches inversibles.}
 
 \pagerange{13}{15}
 \section*{Comparer deux factorisations, et le critère $(\star\star)$ (pages 13 à 15)}
@@ -481,12 +492,33 @@ $f_{0} : x \to \bar{y}$ cofibration et $\alpha : \bar{y} \to y$ dans $W$ ; et,
 $y$ étant cofibrant, on peut supposer que $\alpha$ admet une section $i$,
 comme à la page 9. Le diagramme $(f_{0}, i)$ est dans $\mathrm{Ch}'_{0}(x,y)$,
 et $q(f_{0}, i) = [i]^{-1}[f_{0}] = [\alpha][f_{0}] = [f]$.\footnote{La page 13
-est la moins lisible du dossier : un palimpseste rapide, deux blocs annulés,
-et une note marginale en biais qu'on ne restitue pas. On donne la
-construction dans la forme que les pages 14 et 15 permettent de reconstituer.}
+est la moins lisible du dossier : une écriture rapide à l'encre pâle, un bloc
+encadré et annulé, et une note marginale en biais qu'on ne restitue pas. Sa
+moitié inférieure, que la première lecture donnait pour presque illisible, a
+été lue sur le fac-similé le 5 décembre 2026 (passe machine non vérifiée par
+un lecteur), et elle énonce elle-même cette construction : « définissons
+[\ldots] $\mathcal{C} \to \widetilde{\mathcal{C}}$ qui va être un peu plus
+délicat. Soit $f : x \to y$, on choisit une factorisation » $x
+\xrightarrow{f_{0}} \bar{y} \to \widetilde{y}\,'$, « (et $y$ étant
+cofibrant) on peut compléter par des pointillés, où $\beta$ a une section
+$i$ » ; puis « On considère alors $[f_{0}, i]$, il faut montrer que ça ne
+dépend pas des choix faits », et un ajout en marge gauche : « On s'est ramené
+ainsi aux factorisations $f = \alpha f_{0}$, [$f_{0} \in \mathrm{cof}$] et
+$\alpha \in W$, telles que $\alpha$ ait une section ». « définissons » (suivi de « de $=$ », peut-être « le foncteur »),
+« choisit », « pointillés », « s'est ramené ainsi aux » et « $\in \mathrm{cof}$ » sont
+peu sûrs, quatre mots avant « (et $y$ étant cofibrant) » restent illisibles.
+La lecture antérieure reconstituait cette construction d'après les pages 14
+et 15 ; elle s'accorde avec ce que la page dit.}
 
 \emph{Deux factorisations} $f = \alpha f_{0} = \alpha' f'_{0}$ se comparent à
-une troisième. La somme amalgamée de
+une troisième.\footnote{La page 13 : « Considérons deux tels choix, il faut
+voir qu'ils sont dans une $=$ composante connexe de
+$\underline{Ch}_{0}(x,y)$ » (le signe $=$ tient lieu de « même ») ; « pour
+deux factorisations d'une flèche $f : x \to y$ en $\alpha f_{0}$ et $\alpha'
+f'_{0}$ [\ldots] on peut les coiffer par une troisième $\alpha''$,
+$f''_{0}$ qui reçoit les deux comme on voit sur le diagramme », la phrase se
+poursuivant à la page 15 (lecture du 5 décembre 2026, passe machine non
+vérifiée par un lecteur ; « coiffer » pourrait être « couvrir »).} La somme amalgamée de
 \[
 x \xleftarrow{\;\nabla_{x}\;} x \vee x \xrightarrow{\;f_{0} \vee f'_{0}\;}
 \bar{y} \sqcup \bar{y}'
@@ -507,7 +539,10 @@ x \arrow[r, "g"'] & \widetilde{y} \arrow[r, "\varphi"'] & y
 Il reste à comparer les sections\footnote{La marge du listing de la page 14
 porte, de sa main, un bloc de trois carrés de sommes amalgamées qui mène de
 $x \vee x$ à $y' \vee y''$, de la forme de la flèche du haut de ce
-diagramme. Sur la page 15, $\varphi_{0}$ va de $\widetilde{y}$ dans un
+diagramme : $x \xrightarrow{i_{1}} x \vee x$ poussé le long de $x \to y'$,
+puis $x \xrightarrow{i_{2}} x \vee x$ le long de $x \to y''$, le carré du
+haut étant marqué « cocart » (relu sur le fac-similé le 5 décembre 2026 : la
+colonne de gauche, $x \to y''$, manquait à la première lecture). Sur la page 15, $\varphi_{0}$ va de $\widetilde{y}$ dans un
 $\bar{y}''$ et $\alpha''$ de $\bar{y}''$ dans $y$ ; le carré de gauche est
 marqué « cocart ».} : si $\alpha$ ou $\alpha'$ a une section, $\alpha''$
 en reçoit une par la flèche de factorisations $u$, et si l'on choisit pour
@@ -552,8 +587,9 @@ $\widetilde{\mathcal{C}}'$, c'est-à-dire sont dans la même composante. La suff
 là.\footnote{La page écrit « (nec.\ et) suffis. », la nécessité entre
 parenthèses, et poursuit : « comme on doit pouvoir vérifier aisément, en
 construisant bel et bien le foncteur cherché $\mathcal{C} \to
-\widetilde{\mathcal{C}}$ », « cherché » peu sûr (révision du 27 novembre 2026
-sur le fac-similé, passe machine non vérifiée par un lecteur). La construction est voisine de ce qu'on appelle aujourd'hui un
+\widetilde{\mathcal{C}}$ » (révision du 27 novembre 2026 sur le fac-similé,
+« cherché » confirmé le 29 novembre contre « canonique » ; passes machine non
+vérifiées par un lecteur). La construction est voisine de ce qu'on appelle aujourd'hui un
 \emph{calcul de fractions à homotopie près}. Deux textes ont été lus pour
 l'édition le 26 septembre 2026 : A.~Rădulescu-Banu, \emph{Cofibrations in
 Homotopy Theory} (arXiv math/0610009), § 6.4, théorèmes 6.4.1, 6.4.4 et
