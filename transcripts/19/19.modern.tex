@@ -52,6 +52,12 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — p. 32: the Leitfaden follows the corrected
 %   transcription (#145): 3-4 and 4-7, so 7 depends on both 4 and 6.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-24 — pp. 9 and 15: footnote on the partly struck computation, and the wording of p. 15 (« M = T'(T''M) », « surjectif », « équivalences »), after the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised
+%   transcriptions (#145): p. 8, the new margin note footnoted; p. 11, (3.21) « ≃ catégorie
+%   ponct. », stated as an equivalence; p. 79, only the upper half struck, the live half
+%   (constant functor at a zero object, self-adjoint) described, u : a → e, v : e → a,
+%   w² = w forced (the page's « w² = id_a » footnoted as impossible), order 80-79-81 left
+%   to a footnote as an unchecked machine suggestion.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -436,7 +442,12 @@ dégénérés : l'un des deux facteurs de $\varphi_{kj}\, \varphi_{ji}$ est
 l'identité, et $\lambda_{kji}$ l'est aussi.\footnote{Lecture de la page 8
 revue sur le fac-similé le 15 octobre 2026 ; la première passe y lisait « deux
 des $i, j, k$ ». Le mot qui précède « $\lambda_{kji}$ l'identité » reste
-illisible. L'hypothèse de pleine fidélité est nécessaire : sans elle,
+illisible. Une note de six lignes, en biais dans la marge gauche, lue le 5
+décembre 2026 (passe machine non vérifiée par un lecteur, la plupart des mots
+douteux), dit : « noter que si deux des indices $i, j, k$ coïncident, \ldots{}
+$\lambda_{kji}$ est trivialement donné en termes des $\lambda_{i}$ — » ; on ne
+la suit que pour deux indices consécutifs égaux, le cas $i = k \neq j$ gardant
+la donnée $\mathrm{id}_{B_{i}} \to \varphi_{ij}\varphi_{ji}$ ci-dessous. L'hypothèse de pleine fidélité est nécessaire : sans elle,
 $\lambda_{kki}$ et $\lambda_{kjj}$ ne sont pas inversibles en général. Avec
 elle, ce sont des isomorphismes, et des identités une fois $\varphi_{ii}$
 identifié à $\mathrm{id}_{B_{i}}$ ; vérifié en Lean
@@ -514,12 +525,15 @@ Leur intersection est donc formée des quadruplets où $u'$ \emph{et} $u''$ sont
 inversibles, et cette sous-catégorie est équivalente à la sous-catégorie pleine
 de $B'$ formée des $X'$ pour lesquels $\lambda'(X')$ est un isomorphisme. La
 page en tire trois conditions équivalentes, dont la teneur est que cette
-intersection se réduit à un point si et seulement si $\lambda'$, ou de façon
-équivalente $\lambda''$, n'est inversible que sur l'objet
-trivial.\footnote{L'adjectif que la page emploie pour la catégorie
-intersection est d'une lecture incertaine — la transcription le donne comme
-« ponctuelle ». Le sens est en tout cas celui d'une catégorie réduite à un
-objet et à son identité.}
+intersection est équivalente à la catégorie ponctuelle si et seulement si
+$\lambda'$, ou de façon équivalente $\lambda''$, n'est inversible qu'en l'objet
+final, à isomorphisme près.\footnote{L'adjectif que la page emploie pour la
+catégorie intersection est abrégé et d'une lecture incertaine — la transcription
+le donne comme « ponct. » ; (i) et (ii) disent « $\simeq$ catégorie ponct. » et
+« est équivalente à la catégorie ponct. » (révision du 5 décembre 2026 sur le
+fac-similé, passe machine non vérifiée par un lecteur ; on lisait « est
+ponctuelle »). Le sens est en tout cas celui d'une catégorie équivalente à la
+catégorie à un objet et une flèche.}
 
 \pagerange{13}{20}
 \section*{Résolutions standard et cohomologie relative (pages 13 à 20)}
@@ -2075,13 +2089,44 @@ et, en marge, l'indication : 2-adjoint du foncteur \emph{fibres}.
 \end{enumerate}
 
 
-\textbf{Les chaînes d'adjoints.} La page 79, entièrement barrée, cherche un
-exemple de foncteur qui soit à la fois adjoint à gauche et adjoint à droite du
-même foncteur, et propose une petite catégorie explicite à deux objets $e$, $a$
-et trois flèches non triviales $u : e \to a$, $v : a \to e$, $w = vu$, soumises
-à $uv = \mathrm{id}_{e}$, $uw = u$, $wv = v$ — la composition n'étant pas
-entièrement déterminée par ces relations, puisqu'il reste à décider ce que vaut
-$w^{2}$.
+\textbf{Les chaînes d'adjoints.} La page 79 n'est barrée qu'à moitié\footnote{La
+moitié supérieure, jusqu'au point d'interrogation, est encadrée et barrée de
+trois traits ; la suite, à partir de « OK. », ne l'est pas. On la disait jusqu'ici
+entièrement barrée et en grande partie illisible ; ce qui suit vient de la
+révision du 5 décembre 2026 sur le fac-similé, passe machine non vérifiée par un
+lecteur. Sa première ligne, « adjoints de $f$ existent et soient
+isom. » (« deux » biffé devant), se lit comme la fin de la phrase interrompue au bas de la page 80
+(« \ldots{} i.e.\ tels que les ») ; une lecture machine du même jour, elle aussi
+non vérifiée par un lecteur, propose pour ces feuillets l'ordre 80, 79, 81. La
+transcription garde l'ordre des archives, et cette lecture aussi.}. Sa moitié
+barrée ramène la question à trouver des foncteurs $f$, $g$ non pleinement fidèles
+dont les adjoints existent et soient isomorphes, et mieux, une catégorie $C$ et un
+endofoncteur $f : C \to C$, non pleinement fidèle, isomorphe à son adjoint\footnote{« (à droite disons) », lecture douteuse ; on
+lisait « (à droite et à gauche) ».}. Sa moitié
+non barrée répond « OK » : on prend une catégorie $C$ ayant un objet nul
+$e$\footnote{« nul » est douteux : un mot court suivi d'un signe biffé. C'est ce
+que demande l'argument : il faut $e$ à la fois initial et final.} et pour $f$ le
+foncteur constant de valeur $e$. Comme $\mathrm{Hom}(f(x), y) = \mathrm{Hom}(e,
+y)$ et $\mathrm{Hom}(x, f(y)) = \mathrm{Hom}(x, e)$ sont tous deux réduits à un
+élément, $f$ est adjoint à lui-même, à gauche comme à droite ; il n'est pas
+pleinement fidèle dès que $C$ a un objet non isomorphe à $e$ (la page : « $C$
+non une catégorie discrète, donc $C$ contient \ldots{} $x \neq e$ »). Exemple
+minimal : deux objets $e$, $a$ et, outre les identités, trois flèches
+$u : a \to e$, $v : e \to a$, $w = vu : a \to a$, soumises à $uv =
+\mathrm{id}_{e}$, $uw = u$, $wv = v$\footnote{Sur le feuillet, tel qu'il est
+maintenant transcrit, $u$ va de $a$ vers $e$ et $v$ de $e$ vers $a$, ce que
+demandent $uv = \mathrm{id}_{e}$ et $vu = w$ ; la première transcription, et cette
+lecture après elle, dessinaient $u$ et $v$ en sens inverse.} ; $e$ y est bien un
+objet nul, et le foncteur constant de valeur $e$ n'est pas fidèle, puisqu'il
+envoie $w$ et $\mathrm{id}_{a}$ sur $\mathrm{id}_{e}$. La composition est
+entièrement déterminée : $w^{2} = v(uv)u = vu = w$, et $w$ est
+idempotent\footnote{La page ajoute qu'« il faut dire ce qu'est $w^{2}$ : On peut
+prendre $w^{2} = \mathrm{id}_{a}$ ou $w^{2} = w$ au choix » (« au choix » douteux).
+Mais $w = vu$ et $uv = \mathrm{id}_{e}$ forcent $w^{2} = w$ ; le choix $w^{2} =
+\mathrm{id}_{a}$ forcerait $w = \mathrm{id}_{a}$, $u$ et $v$ seraient des
+isomorphismes inverses, et le foncteur constant serait une équivalence. Seul
+$w^{2} = w$ convient. La page 81 parle d'un ensemble muni d'une « involution
+$w$ ».}.
 
 La page 80 énonce alors le résultat positif. Étant donné une chaîne de
 foncteurs adjoints successifs, on peut la prolonger indéfiniment vers le bas en
