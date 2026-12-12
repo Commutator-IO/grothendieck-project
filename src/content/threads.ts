@@ -1543,7 +1543,7 @@ export const THREADS: Thread[] = [
     id: "treatise-workshop-ega-sga",
     title: "The treatise workshop: EGA and SGA in the fonds",
     intro:
-      "Typed states of the Éléments and the Séminaires have remained in folders that deal with something else: EGA 0_III, EGA IV §§ 18 and 21, SGA 2 XII, SGA 3 XII, SGA 4 VIII. To these are added plans for EGA V-VII whose chapter numbers do not agree with the titles in the inventory. The thread follows the order of the treatises, then the order of the chapters. It says nothing of the genesis of the texts: it only records where these states are found and how they differ from the printed version.",
+      "Typed states of the Éléments and the Séminaires have remained in folders that deal with something else: EGA 0_III, EGA IV §§ 18 and 21, SGA 2 XII, SGA 3 XII, SGA 4 VIII; in the Grothendieck–Illusie fonds of the IHÉS, SGA 5 II and notes and typescripts filed under SGA 6. To these are added plans for EGA V-VII whose chapter numbers do not agree with the titles in the inventory. The thread follows the order of the treatises, then the order of the chapters. It says nothing of the genesis of the texts: it only records where these states are found and how they differ from the printed version.",
     codicological: true,
     steps: [
       { id: "21-typescript-section-2-and-printed-ega" },
@@ -1633,6 +1633,38 @@ export const THREADS: Thread[] = [
           sentence:
             "A § 10 of SGA 4 VIII (« espaces algébriques et étendues algébriques ») that is neither in the printed version nor in the IHÉS typescript. (Same object: SGA 4 VIII; dates, 37: 1967-1971.)",
           basis: "same-object",
+        },
+      },
+      {
+        id: "FG_IL_5_SGA5-exp-ii-absent-from-lnm589",
+        from: {
+          sentence:
+            "In the Grothendieck–Illusie fonds of the IHÉS, the write-up of SGA 5 Exposé II, which the printed SGA 5 (LNM 589) does not contain. (Same object: a typed state of a Séminaire.)",
+          basis: "same-object",
+        },
+      },
+      {
+        id: "FG_IL_5_SGA5-purity-exponent-4-4-3",
+        from: {
+          sentence:
+            "Same typescript: the twist typed in (4.4.3) disagrees with the purity statement 4.1.1 it rests on, a slip no printed text can correct since the exposé was not printed. (Same object.)",
+          basis: "same-object",
+        },
+      },
+      {
+        id: "FG_IL_5_SGA6_2_3-groupes-K-which-expose",
+        from: {
+          sentence:
+            "Notes « Groupes K », filed under SGA 6: collated in December 2026, they follow SGA 5 VIII §§ 1–4 statement by statement, with three points that only SGA 6 IV § 1 has. (Same object: K-groups of triangulated categories in SGA 5 VIII and SGA 6 IV.)",
+          basis: "same-object",
+        },
+      },
+      {
+        id: "FG_IL_5_SGA6_1_5-typescript-chapter-4-7",
+        from: {
+          sentence:
+            "A typescript of §§ 4–7 of a text on finiteness conditions for modules, whose « Chap. IV » is EGA IV (11.2.6) and whose § 4 and § 6 correspond by title to SGA 6 I and III. (The edition's inference.)",
+          basis: "edition",
         },
       },
       {
