@@ -30,7 +30,7 @@ export const STARS: Record<string, 1 | 2 | 3> = {
   'article': 2,
   'article-cicm': 2,
   'article-rhm': 2,
-  'article-carbon': 1,
+  'article-carbon': 2,
   'article-bigon': 2,
   'article-mclarty': 2,
   'article-lemma9': 2,
