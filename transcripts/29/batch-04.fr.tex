@@ -48,6 +48,7 @@
 % The dating is the inventory's own, for the whole shelfmark.
 %
 % Pass: Opus 5 (claude-opus-5), 2026-08-22 — first pass, unchecked against the pages by a human.
+% Revised: Fable 5.2 (claude-fable-5-2), 2026-12-12 — read again on the facsimile, not checked by a reader. Batch read whole a second time (#145, tier 2); see docs/review/revision-145/29.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -64,74 +65,122 @@
 
 \page{61}
 \note{Grothendieck numérote cette page 2. La page est un palimpseste : un
-premier jet au crayon, repris à l'encre, puis biffé par endroits. La plus
-grande partie n'est pas lisible à la résolution du fac-similé et reste
-\ill{}.}
+premier jet au crayon, repris à l'encre, puis biffé et surchargé par endroits.
+Relue le 12 décembre 2026 sur des agrandissements, elle se lit pour plus de
+la moitié ; ce qui reste douteux est marqué, et les lignes biffées ne sont
+données que là où elles se lisent sans effort.}
 
-\emph{Théorème.} \struck{\ill{}} $X$, \struck{préschéma} \ill{} alg.\ sur
-\ill{} clos, \ill{}
-
-\ill{} $X'$ le normalisé de $X_{\mathrm{red}}$, $D_i$ les composantes
-\add{irréductibles} de codim.\ 1 de $p^{-1}(D)$ \ill{}
+\emph{Théorème.} \struck{\ill{}} \struck{$X$, \ill{} préschéma alg.\ sur} $k$
+alg.\ clos, $X$ \struck{\uncertain{complet},} \add{\ill{}} \struck{\ill{}} $D$
+une partie fermée de $X$, \struck{\ill{}} $X'$ le normalisé de
+$X_{\mathrm{red}}$, $D_i$ les composantes
+irréductibles de codim.\ 1 de $p^{-1}(D)$, \add{\ill{} $D_i$}
+\add{$U = X - D$}, \uncertain{$Y$} un préschéma \ill{},
+\add{$P = T \times U$, $P' = T \times U'$}, \ill{} \add{$z \in Y(k)$}, $R$ un
+revêtement étale de \ill{}
+\note{Dans « $P = T \times U$, $P' = T \times U'$ » la lettre est un $T$ ;
+dans le diagramme de la marge la même lettre est surchargée d'un $Y$ gras, et
+la suite du texte dit $Y$. Les deux formules et « $U = X - D$ » sont des
+ajouts entre les lignes.}
 
 \begin{tikzcd}
 X' \arrow[d, "p"] & \supset & D'_i \arrow[d] \\
 X & \supset & D
 \end{tikzcd}
 
-$$U = X - D$$
+\begin{tikzcd}
+P' = Y \times U' \arrow[r, hook] \arrow[d] & Y \times X' = Q' \arrow[d] \\
+P = Y \times U \arrow[r, hook] \arrow[d] & Y \times X = Q \\
+Y &
+\end{tikzcd}
+\note{Second diagramme de la marge de gauche, omis par la première passe.}
 
-\ill{} $R^0 p'_{*} \ill{}$ \ill{} si $Y$ est régulier, il suffit \ill{}
+(i) $R \times_P P' \to$ \ill{} \uncertain{ramifié} \ill{}
+$D_i \times_k k(y)$, $y$ \struck{\ill{}} un pt \ill{} d'une comp.\ irréd.\ de
+$Y$. \struck{[N.B.\ si $Y$ est régulier, il suffit \ill{}}
 
-\ill{}
+(ii) $R \times_Y y$ \ill{} un rev.\ \emph{trivial} de $U$ \add{\ill{}}
 
-Puis, en bas de page, la réduction à une courbe :
+Alors \struck{pour tout $y' \in Y$ \ill{}} il existe un revêt.\ ét.\
+$R_0 \to$ \ill{} \struck{\ill{}} on peut écrire \struck{\ill{}}
+$R = R_0 \times_Y P = R_0 \times U$.
+\note{La première passe lisait « $R^0 p'_{*}$ » là où la page porte la
+condition (i), « $R \times_P P'$ ». Les conditions (i), (ii) et la conclusion
+$R = R_0 \times_Y P = R_0 \times U$ sont l'énoncé que reprend le premier
+corollaire de la page 62.}
+
+\struck{\ill{}} \ill{} une rev.\ \uncertain{triviale} de $k(y')$. On peut
+alors supposer $Y$ le spectre d'un anneau de val.\ discrète. \ill{} $X$
+normal, i.e.\ $X = X'$. \struck{Soit} La question étant « birationnelle »
+\ill{}, on peut supposer $X$ \ill{} immersion $X \to \mathbf{P}^n_k$. De
+plus, il suffit de \ill{} les $y'$ rat.$/k$.
+Soit $C$ une « courbe générique » dans $X$, \struck{\ill{}} \add{définie}
+\ill{} $K$ de $k$. Alors $C$ est une courbe sans singularités, et
+$\pi_1(C) \to \pi_1(X)$ est \emph{surjectif}, d'autre part les images inverses
+des $D_i$ dans $C$ sont des diviseurs non singuliers, \struck{\ill{}} On est
+ramené à prouver l'assertion en remplaçant $(k, X, U)$ par $(K, C, V)$, donc
+au cas d'une \emph{courbe}. Mais alors, on est sous les conditions,
+\uncertain{excellentes}
+\note{La démonstration (moitié inférieure de la page) se lit presque
+entièrement ; la première passe n'en donnait que des fragments, et lisait
+« diviseurs singuliers » pour « diviseurs non singuliers ».}
+
+\marginal{\ill{} $\pi_1^t(X; D; x)$ \ill{}}
+\note{Deux lignes en biais dans la marge de gauche, avec une flèche.}
 
 \begin{tikzcd}
-C \arrow[r] \arrow[d, hook'] & X \arrow[d, hook'] \\
-V \arrow[r] & U
+C \arrow[r] & X \\
+V \arrow[r] \arrow[u, hook] & U \arrow[u, hook]
 \end{tikzcd}
 
 \begin{tikzcd}
-C \times Y = C_Y \arrow[r] \arrow[d, hook'] & R \arrow[d, hook'] \\
-V \times Y = V_Y \arrow[r] & P
+C \times Y = C_Y \arrow[r] & Q \\
+V \times Y = V_Y \arrow[r] \arrow[u, hook] & P \arrow[u, hook]
 \end{tikzcd}
-
-\ill{} $\pi_1(C) \to \pi_1(X)$ \struck{\ill{}} \ill{} les \ill{} images des
-$D_i$ dans $C$ sont des diviseurs \ill{} \uncertain{singuliers}, \ill{} \ill{}
-où \ill{} l'induction \ill{} \ill{} sur $(k, X, U)$ \ill{} par $(K, C, V)$,
-\ill{} d'une \emph{courbe}. Mais alors, \ill{} \ill{} les conditions, \ill{}
+\note{Dans le second diagramme la lettre en haut à droite est un $Q$
+surchargé (le $Q = Y \times X$ du diagramme du haut) ; la première passe
+lisait $R$.}
 
 \page{62}
 \note{Grothendieck numérote cette page 3}
 
-\struck{d'application \ill{} la théorie de spécialisation \ill{} des \ill{}
-\ill{}}
+d'application de la théorie de spécialisation \struck{\ill{}} des revêtements
+\uncertain{tame} \ldots
+\note{Ces deux lignes ne sont pas biffées (la première passe les donnait
+biffées) : seul un mot en fin de première ligne l'est. Elles achèvent la
+phrase de la page 61, « on est sous les conditions\ldots ».}
 
-Lorsque $X$ n'est pas normal, on utilise le \uncertain{dévissage} \ill{}
+Lorsque $X$ n'est pas normal, on utilise le \uncertain{dévissage} \ldots
 À détailler.
 
 \emph{Corollaire.} \struck{\ill{}} Soit $U$ de type fini sur $k$, $Y$
-\struck{\ill{}} \add{de type fini sur $k$}, $R$ un revêtement étale
-\add{soit} de $U \times_k Y$, \ill{} $Y$ \ill{} Supposons que pour \ill{}
-$y$, $R_y$ est un revêtement \ill{} trivial. Alors $R$ \ill{}, \ill{}
-au-dessus d'un voisinage de \struck{\ill{}} $y$, \ill{} \ill{} d'un \ill{}
-\ill{} d'un tel voisinage.
+\struck{\uncertain{de type fini sur}} \ill{} \add{$z \in Y$} \ill{}, $R$ un
+revêtement étale \add{\uncertain{gal.}} de $U \times_k Y$, de groupe $\Gamma$
+premier à $p$. \struck{\ill{} $U$} Si $R_y$ est un rev.\ \ill{} trivial.
+Alors $R$ est, au-dessus d'un voisinage de \struck{\ill{}} $y$, \ill{} \ill{}
+d'un \ill{} \ill{} d'un tel voisinage.
+\note{« de groupe $\Gamma$ premier à $p$ » est net sur la page et manquait ;
+la première passe donnait à sa place deux lacunes autour d'un « $Y$ ». Le
+petit mot entouré, inséré après « étale », est lu « gal. » (galoisien), que
+demande « de groupe $\Gamma$ » ; la première passe lisait « soit ». L'ajout
+entouré au-dessus de la deuxième ligne est « $z \in Y$ », suivi d'une lettre.
+« Supposons que pour » n'est pas sur la page : la phrase commence par
+« Si $R_y$ », après deux mots biffés.}
 
 \emph{Cor.} Soient $X'$, $X''$ propres sur $k$, $Z'$ ($Z''$) des parties
-fermées, \ill{} $X = X' \times X''$, $Z = Z' \times X'' \cup X' \times Z''$,
-\ill{} considérant les groupes $\pi_1^t(X'; Z'; x')$, $\pi_1^t(X''; Z''; x'')$
-et $\pi_1^t(X; Z, x)$, \struck{\ill{}} notés $\pi$, $\pi'$, $\pi''$. Alors
+fermées, \struck{\ill{}} considérons \struck{\ill{}} $X = X' \times X''$,
+$Z = Z' \times X'' \cup X' \times Z''$, enfin considérons les groupes $\pi_1^t(X'; Z'; x')$, $\pi_1^t(X''; Z''; x'')$
+et $\pi_1^t(X; Z, x)$, \struck{Alors} notés $\pi$, $\pi'$, $\pi''$. Alors
 
 \[ \struck{\pi_1^t(X)} \quad \pi \longrightarrow \pi' \times \pi'' \]
 
 est un \emph{isomorphisme}.
 
-\emph{Cor.} Soient $X$, $Y$ de type fini sur $k$, \ill{}
-$\pi_1'(X)$ et $\pi_1'(Y)$, \add{$\pi_1'(X \times Y)$} [mais elles \ill{}
-\ill{} la car.]. Alors
+\emph{Cor.} Soient $X$, $Y$ de type fini sur $k$. Considérons
+$\pi_1'(X)$ et $\pi_1'(Y)$, \add{$\pi_1'(X \times Y)$} [\ill{}
+\uncertain{elles} premières à la car.]. Alors
 
-\[ \pi_1'(X \times Y) \;\xrightarrow{\ \sim\ }\; \pi_1'(X) \times \pi_1'(Y). \]
+\[ \pi_1'(X \times Y) \simeq \pi_1'(X) \times \pi_1'(Y). \]
 
 \page{63}
 \note{Grothendieck numérote cette page 4}
@@ -151,12 +200,16 @@ $Y'_{ij}$ les images inverses des $Y_i$ dans $X'$.
 le noyau de $\pi_1(U) \to \pi_1(X)$} \quad \struck{est \ill{} engendré par}
 
 Considérons les rev.\ étales de $X - Y$ qui \struck{sont classifiés}
-deviennent étales sur les \uncertain{données} des $\mathcal{O}_{Y'_{ij}}$ :
+deviennent étales \ill{} \uncertain{\emph{tame}} des $\mathcal{O}_{Y'_{ij}}$ :
+\note{Le mot souligné deux fois est lu « tame » (modérément ramifiés le long
+des $Y'_{ij}$), sous réserve ; la première passe lisait « données ». Entre
+« étales » et lui, un petit mot à point sur l'$i$, peut-être « vis. »
+(vis-à-vis), et non « sur les ».}
 ils sont classifiés par un groupe de type galoisien $\pi$.
 
 \emph{Th.} Le groupe $\pi$ est top.\ de génération finie.
 
-\emph{Cor.\ 1.} Soit $X$ \ill{} complète, $Y$ de \ill{} $\geq 2$,
+\emph{Cor.\ 1.} Soit $X$ complète, $Y$ de codim.\ $\geq 2$,
 \add{$U = X - Y$}. Alors $\pi_1(U)/\ill{}$ est top.\ de génération finie.
 
 \emph{Cor.\ 2.} Soit $X$ \struck{de type} alg. Alors $\pi_1'(X)$ est top.\ de
@@ -199,13 +252,17 @@ X \arrow[r, hook] \arrow[d] & \bar X \arrow[dl] \\
 Y \arrow[r] \arrow[d] & X \arrow[d] \\
 H \arrow[r] & \mathbf{P}^r
 \end{tikzcd}
+\note{Sous $H$ il écrit « $/K$ », sous $\mathbf{P}^r$ « $/k$ ».}
 
 \marginal{surj ??}
 
 \[ \pi_1(Y) \longrightarrow \pi_1(X) \qquad (X \text{ normal}) \]
 
-$X \subset \hat X$ \ill{} ; \quad $X_0 \subset \hat X_0$ \uncertain{plus
-régulier}
+$X \subset \hat X$ \ill{} ; \quad $X_0 \subset \hat X_0$ \uncertain{pts
+réguliers}
+\note{Les deux lignes sont l'une sous l'autre, avec un signe d'inclusion
+vertical de $X_0$ vers $X$ et de $\hat X_0$ vers $\hat X$. Le dernier mot
+commence par « pts » ; la première passe lisait « plus régulier ».}
 
 \[ \pi_1(X) \qquad\qquad
    \struck{\pi_1(Y) \to \pi_1(X) \leftarrow \pi_1(X - Y)} \]
@@ -220,7 +277,7 @@ régulier}
 \emph{Th.} Soient $k$ un corps alg.\ clos, $X$ schéma \add{connexe}
 \struck{propre} sur $k$, \struck{$Y$ une partie fermée} tel que les
 composantes irréductibles $X_i$ soi\supplied{en}t isomorphes (avec la structure
-réduite \uncertain{induite}) au \struck{la complémentaire} complémentaire
+réduite induite) au \struck{la complémentaire} complémentaire
 d'une partie fermée de codim.\ $\geq 2$ dans un schéma propre sur $k$.
 
 \marginal{Question. $Y \subset X$ fermé, de codim.\ $\geq 2$ : est-ce que
@@ -229,26 +286,36 @@ $\pi_1(X-Y) \to \pi_1(X)$ \uncertain{a un noyau} \ill{} de type fini ??}
 Alors $\pi_1(X)$ est top.\ de type fini.
 
 \emph{Démonstration.} Par SGA IX 6.2, on est ramené au cas où $X$ est
-\struck{irréductible} \add{intègre}, donc de la forme $X = Z - Y$, où $Z$ est
-propre et $Y$ de codim.\ $\geq 2$ dans $Z$. \ill{} \ill{}
+\struck{irréductible} \add{intègre}, \struck{donc} \add{\uncertain{et}} de la
+forme $X = Z - Y$, où $Z$ est propre et $Y$ de codim.\ $\geq 2$ dans $Z$. On
+aura ainsi,
+\note{« donc » est barré d'un trait et un petit mot est écrit au-dessus, lu
+« et ».}
 
 \[ X = \bar X - \bar X \cap Y, \]
 
 et $\bar X$ \uncertain{étant} une composante irréductible de $Z$,
-$\bar X \cap Y$ qui est de codim.\ $\geq 2$. \ill{} On peut supposer $Z$
-\struck{réduit} intègre, et on est ramené à prouver le
+$\bar X \cap Y$ y est de codim.\ $\geq 2$. Donc on peut supposer $Z$
+\struck{\uncertain{irréductible}} \add{intègre}, et on est ramené à prouver le
 
-\emph{Corollaire.} $Z$ intègre et propre sur $k$, $Y$ de codim.\ $\geq 2$
-dans $Z$, $X = Z - Y$ ; alors $\pi_1(X)$ est top.\ de type fini.
+\emph{Corollaire.} $Z$ intègre et propre sur $k$, $Y$ \add{fermé} de
+codim.\ $\geq 2$ dans $Z$, $X = Z - Y$ ; alors $\pi_1(X)$ est top.\ de type fini.
 
 Soit $Z' \to Z$ un morphisme propre surjectif, avec $Z'$ intègre ; soit $X'$
 l'image inverse de $X$ dans $Z'$, soit $X' = Z' - Y'$, et $Y'$ de codim.\
-$\geq 2$ \add{dans $Z'$}. \ill{} il suffit de prouver que $\pi_1(X')$ est
-top.\ de type fini. \uncertain{Par} le lemme de Chow,
+$\geq 2$ \add{dans $Z'$}. Par \uncertain{loc.\ cit.}\ il suffit de prouver
+que $\pi_1(X')$ est top.\ de type fini.
+\note{« loc.\ cit. » : SGA IX 6.2, cité au début de la démonstration ; les deux
+mots sont réduits à quelques traits.} \uncertain{Par} le lemme de Chow,
 
 \page{66}
-on peut donc supposer que $Z$ est projectif, \struck{si dim} et \ill{} par
-récurrence. \add{$\dim Z \leq 0$, trivial.} Si $\dim Z = 1$, on aura
+on peut donc supposer que $Z$ est projectif, \struck{si dim} et
+\uncertain{même} \emph{\uncertain{normal}}. \uncertain{Par récurrence.}
+\note{Le mot souligné en fin de ligne se termine par une lettre haute ; il est
+lu « normal » (la page 67 reprend « $Z$ normal »), la première passe y lisait
+un mot non déchiffré suivi de « par récurrence ». Les trois traits qui ouvrent
+la ligne suivante ne se laissent pas lire sûrement.}
+\add{$\dim Z \leq 0$, trivial.} Si $\dim Z = 1$, on aura
 $Y = \emptyset$, i.e.\ $X = Z$, et le th.\ est connu. Si $\dim Z \geq 2$ on
 utilise ceci :
 
@@ -266,34 +333,41 @@ $\mathbf{P}^r_K$ définie par $u$, et
 
 Alors $X_u$ est irréductible.
 
-\emph{Corollaire.} \struck{Il est} Si $X$ est normal, alors
+\emph{Corollaire.} \struck{\ill{}} Si $X$ est normal, alors
 $\pi_1(X_u) \to \pi_1(X)$ est surjectif.
 
 \begin{tikzcd}[column sep=small, row sep=small, nodes={font=\scriptsize}]
-X'_u \arrow[r] \arrow[d] & X' \arrow[d] \\
+X'_u \arrow[d] & & X' \arrow[d] \\
 X_u \arrow[r] \arrow[d] & X_K \arrow[r] \arrow[d] & X \arrow[d] \\
 L_u \arrow[r] & \mathbf{P}^r_K \arrow[r] & \mathbf{P}^r_k
 \end{tikzcd}
+\note{Diagramme de la marge de gauche : $X'$ est au-dessus de $X$ (et non de
+$X_K$), et aucune flèche n'est tracée de $X'_u$ vers $X'$.}
 
 En effet, si $X' \to X$ est un revêtement \struck{connexe} étale connexe de
-$X$, \ill{} on montre \ill{} irréductible, donc
+$X$, \uncertain{étant normal}, il est \emph{irréductible}, donc
 $X'_u = X' \times_X X_u$ est irréductible, donc connexe, O.K.
 
-\marginal{\ill{}}
+\marginal{\uncertain{Si on admet le th.\ de connexion}, \ill{}
+\uncertain{utiliser un « spécialisé »} \ill{}}
+\note{Note de huit lignes en biais dans le coin inférieur gauche, lue en
+partie seulement.}
 
 \page{67}
 Reprenons donc $Z$ normal de dim.\ $n \geq 2$, et $X = Z - Y$. Plongeons $Z$
 dans $\mathbf{P}^r$, et le morphisme induit $f : X \to \mathbf{P}^r$. On
 prend $s = n-1$, de sorte que
-$X_u = X_K \cap L_u = Z_K \cap L_u$ \struck{est une courbe} $\neq \emptyset$,
-car $Y_K \cap L_u = \emptyset$ ; donc $X_u = Z_K \cap L_u$ est une courbe
-\struck{\ill{}} projective, d'ailleurs normale. Si $g$ est le genre, il
+$X_u = X_K \cap L_u = Z_K \cap L_u$ \struck{$=$}, car
+$Y_K \cap L_u = \emptyset$, \struck{est une courbe} donc
+$X_u = Z_K \cap L_u$ est une courbe \struck{\ill{}} projective,
+\note{Après $Z_K \cap L_u$ il n'y a qu'un signe $=$ barré, suivi de « , car » ;
+la première passe y lisait « $\neq \emptyset$ ».} d'ailleurs normale. Si $g$ est le genre, il
 résulte alors du corollaire au lemme de Bertini que $\pi_1(X)$ admet $2g$
 générateurs topologiques, O.K.
 
-\emph{Conséquence.} Soit $K$ une extension de type fini d'un corps $k$. Je
-\ill{} existe toujours un modèle projectif, \struck{celui-ci} \struck{normal}
-\ill{} propre, et \ill{} \struck{\ill{}}
+\emph{Conséquence.} Soit $K$ une extension de type fini d'un corps $k$. Il
+existe toujours un modèle projectif, \struck{\uncertain{celui-ci}}
+\struck{\uncertain{normal}} à fortiori propre, et \ill{} \struck{\ill{}}
 
 \struck{\ill{} $X'$ \ill{} les modèles \ill{} particuliers \ill{} régulier
 $U$ \ill{} « presque propre », i.e.\ complémentaire d'un \ill{} fermé de
@@ -309,29 +383,52 @@ X & & X'
 
 \page{68}
 D'ailleurs les modèles propres et normaux, pour la relation de domination,
-forment un ordonné filtrant croissant. \struck{\ill{}} Soit $X_0$ un tel
-modèle \ill{} \add{propre normal} \ill{} régulier, et sur $X_0$ \ill{}
-\struck{\ill{}}
+forment un ordonné filtrant croissant ; \struck{on a} Soit \uncertain{$X_0$}
+un \struck{\ill{}} modèle \add{\uncertain{régulier} de $K$} \struck{\ill{}}
+\ill{} \add{propre \struck{\ill{}} et normal} régulier, et soit $X_1$
+\struck{\uncertain{dominant} $X_0$}.
+\note{Phrase reprise deux fois entre les lignes. La lettre qui suit « Soit »
+est surchargée ($X_0$ ou $U_0$) ; « dominant $X_0$ » est biffé, et dans le
+petit diagramme de la marge $X_0$ est barré lui aussi.}
 
 \begin{tikzcd}
-X_1 \arrow[d, "f"] & X_1 \arrow[l] \\
-X_0 & \supset U_1 \supset U_0
+X_1 \arrow[d, "f"'] & & & & \\
+X_0 & \supset & U_1 & \supset & U_0 \arrow[ullll, "g"']
 \end{tikzcd}
+\note{Diagramme de la marge de gauche ; la flèche $g$ part du dernier ouvert
+de la ligne du bas et monte vers $X_1$. Les indices 0 et 1 des deux $U$ se
+distinguent mal, ici comme dans le texte biffé qui suit ; sous $U_1$ et $U_0$,
+deux petites lettres, « $i$ » et « $j$ ».}
 
-$U_1 \to X_1$ induit \struck{\ill{}} \ill{} et à la limite, c'est \ill{} de
-codim.\ $\geq 2$, \struck{\ill{} complémentaire dans $X_0$ d'un \ill{} fermé
-de codim.\ $\geq 2$. \ill{}}
+\struck{Soit \uncertain{$U_0$ l'ens.\ des pts} de \uncertain{$U_1$} où
+l'application rationnelle induite \uncertain{$U_1$} $\to X_1$ est défini,
+c'est \add{le \uncertain{compl.}\ dans \ill{} d'}un \ill{} fermé de codim.\
+$\geq 2$, donc d'ailleurs le complémentaire dans $X_0$ d'un fermé de codim.\
+$\geq 2$. \ill{} un homo.\ \ill{}, donc on voit qu'on a un homo.\ surjectif}
+\note{Tout ce passage (sept lignes) est biffé : deux traits obliques, un
+cadre et de grandes boucles le traversent ; le paragraphe « L'injection
+naturelle\ldots » le remplace. La première passe en donnait des fragments
+comme texte vivant.}
 
 \begin{tikzcd}
-\pi_1(X_1) \arrow[d, "f_{*}"'] & \pi_1(U_1) \arrow[l] & \\
-\pi_1(X_0) & \pi_1(U_0) \arrow[l] \arrow[r, "\sim"] \arrow[ul, "g_{*}"] & \pi_1(U_1)
+\pi_1(X_1) \arrow[d, "f_{*}"'] & & \\
+\pi_1(X_0) & \pi_1(U_0) \arrow[l] & \pi_1(U_1) \arrow[l, "\sim"'] \arrow[ull, "g_{*}"']
 \end{tikzcd}
 
-\note{sous l'isomorphisme du bas il écrit « th.\ \add{de} pureté »}
+\note{Diagramme entouré d'un trait qui le rattache au passage biffé. En haut,
+à droite de $\pi_1(X_1)$, un « $\pi_1(U_1)$ » biffé avec sa flèche ; la flèche
+$g_{*}$ part du groupe de droite de la ligne du bas, la flèche marquée
+$\sim$ pointe vers la gauche. Sous l'isomorphisme du bas il écrit « th.\ de
+pureté ».}
 
-L'injection \ill{} induite $U \to X$ étant \ill{} le complémentaire d'une
-partie fermée de codim.\ $\geq 1$, on voit que (\ill{} de pureté) on a un
-homo.\ \emph{surjectif} (si $X$ normal)
+L'injection naturelle induite $U \to X$ \ill{} \ill{} le complémentaire d'une
+partie fermée de codim.\ $\geq 1$, on voit que (\uncertain{sans le th.}\ de
+pureté) on a un homo.\ \emph{surjectif} [\uncertain{car} $X$ normal]
+\note{Dans la parenthèse, le mot qui précède « le th.\ de pureté » est court,
+sans jambage, et commence par un $s$ : il est lu « sans », ce que demande
+aussi la mathématique (en codimension $\geq 1$ la normalité suffit) ; « par »
+n'est pas exclu. Le crochet final porte un mot court devant « $X$ normal »,
+« car » ou « si ».}
 
 \[ \pi_1(U) \longrightarrow \pi_1(X) \]
 
@@ -343,12 +440,31 @@ d'où : à la limite un homo.\ surjectif
 où $\Omega$ est une extension alg.\ close de $K$.
 
 \page{69}
-Le dernier est ce que j'ai appelé le \emph{groupe fondamental birationnel} de
-$K/k$, \ill{} noté $\pi_1(K/k, \Omega)$. \ill{} tout modèle \ill{}
-$\pi_1(X, \Omega)$ \ill{} quotient de $\pi_1(U)$. \ill{} Il \ill{} être
-\ill{} complémentaire d'une partie fermée de codim.\ $\geq 2$ dans \ill{}
+Le deuxième \uncertain{membre est appelé} le \emph{groupe fondamental
+birationnel} de $K/k$. [N.B.\ il \ill{} à l'isomorphisme \ill{} que de \ill{}
+$K$], \add{noté $\pi_1(K/k, \Omega)$. Pour tout modèle propre
+\uncertain{projectif} $X$, $\pi_1(X, \Omega)$ est un \uncertain{quotient de
+$\pi_1(K/k)$}.} On \uncertain{voit} donc \ill{} il est \ill{} quotient de
+$\pi_1(U)$. \ill{} \add{$U$ \ill{} complémentaire d'une partie fermée de
+codim.\ $\geq 2$ dans un schéma \uncertain{intègre} propre ;}
+\note{La première passe ouvrait la page par « Le dernier est ce que j'ai
+appelé » ; le deuxième mot est celui de « Le deuxième homomorphisme » à la
+page 72, et « j'ai » n'est pas sur la page. Le N.B.\ entre crochets dit,
+semble-t-il, que le groupe ne dépend, à isomorphisme près, que de la clôture
+algébrique choisie. Deux ajouts en petits caractères sont écrits entre les
+lignes ; ils sont donnés là où des traits les rattachent.}
 
-\marginal{\ill{}}
+\marginal{Rem. Si \ill{} modèle propre \ill{} régulier, alors \ill{} pour $X'$
+\struck{propre} \ill{} : $\pi_1(X'; \Omega) \simeq \pi_1(X; \Omega)$, \ill{}
+le système proj.\ des $\pi_1(X'; \Omega)$, $X'$ propre \ill{}, est
+\uncertain{ess.\ constant}. \ill{} ??? \ill{} modèle propre \ill{}
+$\pi_1(U, \Omega) \to \pi_1(K/k; \Omega)$ \ill{}}
+\note{Longue remarque en biais qui occupe toute la marge de gauche et le bas
+de la page (une vingtaine de lignes courtes), laissée entière en lacune par la
+première passe. N'en sont donnés que les mots sûrs : elle dit que le système
+projectif des $\pi_1(X', \Omega)$ est essentiellement constant quand il existe
+un modèle propre régulier, puis pose une question (« ??? ») sur
+$\pi_1(U, \Omega) \to \pi_1(K/k; \Omega)$.}
 
 \emph{Th.} Si $K/k$ est une extension de type fini, avec $k$ alg.\ clos,
 alors \struck{\ill{}} $\pi_1(K/k, \Omega)$ est top.\ de type fini.
@@ -358,25 +474,31 @@ alors \struck{\ill{}} $\pi_1(K/k, \Omega)$ est top.\ de type fini.
 \page{70}
 \marginal{Pic birationnel}
 
-\emph{Théorème.} Soient $f : X \to Y$ un morphisme dominant
-\add{birationnel} de préschémas intègres normaux, \struck{et} propres sur
-$k$, avec $Y$ \struck{\ill{}} \add{loc.\ régulier}. Alors le morphisme
+\emph{Théorème.} Soient $f : X \to Y$ un morphisme
+\add{birationnel} dominant de préschémas intègres normaux, \struck{et} propres
+sur $k$, avec $Y$ \struck{\uncertain{factoriel}} \add{loc.\ régulier}.
+\note{Le mot biffé sous les hachures se lit encore « factoriel » ; la
+démonstration dit plus bas « comme $Y$ est factoriel ».} Alors le morphisme
 
 \[ \underline{\mathrm{Pic}}^{\tau}_Y \longrightarrow
    \underline{\mathrm{Pic}}^{\tau}_X \]
 
 est un \emph{isomorphisme}.
 
-\marginal{$X$ normal ? « sur $k$ » ? --- \ill{} $Y$ régulier ?? \ill{} sur
-$k$ ? --- N.B.\ je \ill{}}
+\marginal{$X$ normal ? « sur $k$ » ? --- \ill{} \struck{\ill{}} $Y$
+\struck{régulier ??} \struck{\ill{}} \uncertain{simple} sur $k$ ? --- N.B.\
+\uncertain{factoriel suffit} \ill{} \uncertain{cônes}\ldots}
 
 C'est un \emph{monomorphisme} grâce au fait que
 $f_{*}(\mathcal{O}_X) = \mathcal{O}_Y$ (universellement sur $k$ !), donc une
 immersion fermée puisque un homo.\ de groupes \ill{} \ill{} propre. Montrons
 que c'est \emph{surjectif}. Soit $U$ l'ouvert de $Y$ où $f^{-1}$ est défini ;
-comme $Y$ est factoriel, \ill{}
+comme $Y$ est factoriel, on a
 
 \[ \mathrm{Pic}(X) \xrightarrow{\ \sim\ } \mathrm{Pic}(U), \]
+\note{La lettre entre parenthèses est surchargée, $X$ et $Y$ l'un sur
+l'autre ; le trait gras donne $X$. L'isomorphisme $i^{*}$ du diagramme qui suit
+et l'hypothèse « $Y$ factoriel » demandent $\mathrm{Pic}(Y)$.}
 
 d'où, utilisant
 
@@ -389,17 +511,32 @@ le diagramme commutatif
 
 \begin{tikzcd}
 & \mathrm{Pic}(X) \arrow[dl, "g^{*}"] \\
-\mathrm{Pic}(U) & \mathrm{Pic}(Y) \arrow[u, "f^{*}"'] \arrow[l, "i^{*}"]
+\mathrm{Pic}(U) & \mathrm{Pic}(Y) \arrow[u, "f^{*}"'] \arrow[l, "i^{*}", "\sim"']
 \end{tikzcd}
 
-qui montre que $\mathrm{Pic}(Y) \to \mathrm{Pic}(X)$ est un homo.\ \ill{} un
-\emph{facteur direct}, l'image étant \ill{} $\xi$ tels que
-\struck{$f^{*}(\xi) = 0$} $\xi = f^{*} i^{*-1} g^{*}(\xi)$. \ill{} $\xi$
-\ill{} $\tau$-équivalent à 0, donc $i^{*-1} g^{*}(\xi)$ aussi,
-\struck{\ill{}} \ill{} $= \ill{}\ f^{*} i^{*-1} g^{*}(\xi)$. D'autre part, on
-voit \ill{}
+qui montre que $\mathrm{Pic}(Y) \to \mathrm{Pic}(X)$ est un homo.\ sur un
+\emph{facteur direct}, l'image étant formée des $\xi$ tels que
+\struck{$f^{*}(\xi) = 0$} $\xi = f^{*} i^{*-1} g^{*}(\xi)$. Or si $\xi$
+est \struck{\ill{}} $\tau$-équivalente à 0, \add{donc $\eta = m\xi$ est alg.\
+équiv.\ à 0,} \struck{\ill{}} $g^{*}(\eta)$ est \struck{$\tau$-équivalent}
+\add{alg.\ équiv.}\ à 0 donc $i^{*-1} g^{*}(\eta)$ \struck{\ill{}} aussi, donc
+\uncertain{$m$}$f^{*} i^{*-1} g^{*}(\uncertain{\eta})$
+\add{$= m f^{*} i^{*-1} g^{*}(\xi)$} \struck{\ill{}}. D'autre part, on voit que
+\add{$\xi - f^{*} i^{*-1} g^{*}(\xi)$} \struck{\ill{}} est représenté par un
+\note{Les six dernières lignes de la page sont reprises entre les lignes.
+L'ajout « donc $\eta = m\xi$ est alg.\ équiv.\ à 0 » est écrit au-dessus de la
+ligne et rattaché par un crochet ; « alg.\ équiv. » remplace
+« $\tau$-équivalent » biffé. L'expression $\xi - f^{*} i^{*-1} g^{*}(\xi)$ est
+écrite dans le coin inférieur gauche, devant une ligne biffée, comme sujet de
+« est représenté par un », qui se poursuit page 71.}
 
-\marginal{Revoir tout ça avec les cycles !}
+\marginal{\uncertain{Revoir tout ça avec les} cycles !}
+\note{Note entourée d'un ovale ; seuls « cycles ! » et le mot qui le précède
+(« des » ou « les ») sont nets, les deux ou trois mots d'avant sont réduits à
+des traits.}
+
+\marginal{$Y$ régulier ?? \ill{} sur $k$ \ill{}}
+\note{Seconde note, sous l'ovale.}
 
 \page{71}
 diviseur $\sum n_i X_i$, où les $X_i$ sont les « diviseurs
@@ -407,14 +544,17 @@ diviseur $\sum n_i X_i$, où les $X_i$ sont les « diviseurs
 combinaison linéaire est \struck{algébriquement} $\tau$-équivalente à 0, elle
 est nulle. \struck{Ce} (C'est là un lemme bien connu\ldots)
 
-\marginal{vérifier ? \ill{}}
+\marginal{vérifier ?}
 
 Ainsi, $f^{*} : \underline{\mathrm{Pic}}^{\tau}_Y \to
 \underline{\mathrm{Pic}}^{\tau}_X$ est une \emph{immersion surjective}. Il
-reste à prouver qu'elle induit un isom.\ sur les \ill{} tangents à
+reste à prouver qu'elle induit un isom.\ sur les \uncertain{espaces} tangents à
 l'origine, donc à vérifier le
 
-\marginal{on peut ramener au projectif --- \textbf{insuffisant}}
+\marginal{On peut \uncertain{se} ramener au cas projectif --- \textbf{insuffisant}}
+\note{Les deux notes de la marge se suivent : « vérifier ? », puis, dessous,
+« On peut se ramener au cas projectif », puis « insuffisant » souligné, à
+l'encre noire, comme le trait ondulé qui souligne « reste à prouver ».}
 
 \emph{Corollaire.} Sous les conditions du th., l'homomorphisme
 
@@ -422,12 +562,14 @@ l'origine, donc à vérifier le
 
 est un isomorphisme.
 
-On sait déjà qu'il est injectif, la question est la surjectivité.
+On sait déjà que c'est injectif, la question est la surjectivité.
 \struck{Il suffit} En caractéristique $p > 0$, il suffit de prouver que sont
 bijectifs
 
 \[ H^1(Y, \mathcal{O}_Y)^F \longrightarrow H^1(X, \mathcal{O}_X)^F \]
-\[ {}_F H^1(Y, \mathcal{O}_Y) \longrightarrow {}_F H^1(X, \mathcal{O}_X) \]
+\[ {}_{F^{\nu}} H^1(Y, \mathcal{O}_Y) \longrightarrow {}_{F^{\nu}} H^1(X, \mathcal{O}_X) \]
+\note{L'indice à gauche est $F^{\nu}$, avec un petit $\nu$ en exposant, aux
+deux membres.}
 
 où $F$ est le Frobenius. Le premier homo.\ s'écrit
 
@@ -435,8 +577,8 @@ où $F$ est le Frobenius. Le premier homo.\ s'écrit
    H^1(X, \mathbf{Z}/p\mathbf{Z}) \]
 
 \page{72}
-c'est un isomorphisme : cela \ill{} du fait que $\pi_1(X) \to \pi_1(Y)$ est
-un isomorphisme [\ill{} le \uncertain{th.\ de pureté} sur $Y$].
+c'est un isomorphisme : cela résulte du fait que $\pi_1(X) \to \pi_1(Y)$ est
+un isomorphisme [grâce au th.\ de pureté sur $Y$].
 
 \marginal{$Y$ régulier}
 
@@ -451,19 +593,21 @@ alg.\ clos donc parfait, s'interprète comme
 \[ f^{*} : H^0(Y, \mathcal{O}_Y^{p^{-\nu}} / \mathcal{O}_Y) \longrightarrow
    H^0(X, \mathcal{O}_X^{p^{-\nu}} / \mathcal{O}_X) \]
 
-\marginal{$Y$ intègre sur $k$ (?)}
+\marginal{$Y$ \uncertain{intègre} sur $k$ (?)}
+\note{Le mot de la marge finit par une lettre haute ; « réduit » est possible
+aussi (la ligne en regard dit « $X$, $Y$ sont réduits »).}
 
-Ce dernier est bijectif grâce à la normalité de $X$ et $Y$ : \ill{} \ill{}
+Ce dernier est bijectif grâce à la \emph{normalité} de $X$ et $Y$, car \struck{\ill{}} avec
 les notations ci-dessus, on a un diagramme commutatif
 
 \begin{tikzcd}
 & T(X) \arrow[dl, "g^{*}"] \\
-T(U) & T(Y) \arrow[u, "f^{*}"'] \arrow[l, "i^{*}"]
+T(U) & T(Y) \arrow[u, "f^{*}"'] \arrow[l, "i^{*}", "\sim"']
 \end{tikzcd}
 
 avec $g^{*}$ \emph{injectif} [car $\mathcal{O}_X^{p^{-\nu}} / \mathcal{O}_X$
-est sans torsion \ldots], donc $f^{*}$ et \uncertain{$i^{*-1} g^{*}$} sont
-\ill{} réciproques l'une de l'autre.
+est \struck{\ill{}} sans torsion \ldots], donc $f^{*}$ et $i^{*-1} g^{*}$ sont
+des isom.\ inverses l'un de l'autre.
 
 \marginal{$X$ normal}
 
@@ -472,25 +616,32 @@ Dans le cas où $k$ est de car.\ 0, on peut supposer que $k$ est
 \struck{de type fini} \struck{sur $\mathbf{Q}$}, le corps des fonctions d'un
 schéma intègre $S$ de type fini sur $\mathbf{Z}$, et que $f : X \to Y$
 provient d'un morphisme de $S$-préschémas, $\bar f : \bar X \to \bar Y$,
-intègres, $\bar Y$ \uncertain{lisse} sur $S$, et $\bar X$ \struck{\ill{}}
-normal sur $S$, les fibres de l'un et de l'autre étant \struck{\ill{}}
-connexes. Alors \struck{\ill{}}
+intègres, $\bar Y$ simple sur $S$, et $\bar X$ \struck{simple}
+normal sur $S$, les fibres de l'un et de l'autre étant
+\uncertain{géométriquement} connexes.
+\note{« simple » (au sens de lisse, comme à la page 74) ; la première passe
+lisait « lisse ». Devant « connexes », un mot abrégé terminé par un $t$ en
+exposant, non biffé.} Alors \struck{\ill{}}
 
 \struck{$\forall y \in Y$, si $H^1(Y, \mathcal{O}_Y) \to
 H^1(X, \mathcal{O}_X)$ \ill{} de dim.\ $r$, il existe \ill{}}
 
 \struck{\ill{}} On peut supposer \ill{} $X$ et $Y$ alg.\ plats sur $S$
-\struck{de dim.\ 1}, \struck{\ill{}} \struck{\ill{}}
+\uncertain{de} dim.\ 1, \struck{\uncertain{enfin que}} \ill{} \struck{\ill{}} \uncertain{que}
+\note{« dim 1 » n'est pas biffé sur la page ; le trait porte sur les deux mots
+qui suivent.}
 $R^1 q_{*}(\mathcal{O}_{\bar Y}) \to
 R^1 p_{*}(\mathcal{O}_{\bar X})$ est injectif, et \struck{que} (car il l'est
 \ill{} \ill{} par \ill{} d'ailleurs) alors \ill{} \ill{} sur $S$, \ill{}
-le \ill{} de $H^1(Y, \mathcal{O}_Y) \to H^1(X, \mathcal{O}_X)$ est de dim.\
-$r$, \ill{} $=$ \ill{} même ; mais pour les fibres \ill{} le \emph{th.} \ill{}
+le \uncertain{Coker} de $H^1(Y, \mathcal{O}_Y) \to H^1(X, \mathcal{O}_X)$ est de dim.\
+$r$, \ill{} $=$ \ill{} même ; mais pour les fibres \ill{} \emph{\uncertain{tous}}
 les \ill{} $s \in S$, on \uncertain{vérifie} \ill{} \ill{} au \ill{} de
 
 \page{74}
-car \ill{} $> 0$. \uncertain{Cela pour} $\nu = 0$, et achève la
+car.\ $> 0$. Cela \uncertain{prouve} $r = 0$, et achève la
 démonstration.
+\note{La lettre est celle de « de dim.\ $r$ » à la page 73 (la dimension du
+conoyau), non un $\nu$.}
 
 \emph{Corollaire 1.} Invariance birationnelle de
 $\underline{\mathrm{Pic}}^{\tau}_{X/k}$ pour $X$ propre et simple sur $k$.
@@ -499,16 +650,19 @@ $\underline{\mathrm{Pic}}^{\tau}_{X/k}$ pour $X$ propre et simple sur $k$.
 \add{séparable primaire} de type fini de $k$, admettant un modèle
 \struck{régulier} propre et \emph{simple} sur $k$. Alors
 $\varinjlim_X \underline{\mathrm{Pic}}^{\tau}_{X/k}$, où $X$ parcourt les
-modèles propres et normaux \add{« sur $k$ »} de $K$, existe \ill{} \ill{}
-[le système inductif \struck{projectif} est essentiellement constant].
+modèles propres et normaux \add{« sur » $k$} de $K$, existe
+\uncertain{au sens strict}
+[le système \add{inductif} \struck{projectif} est essentiellement constant].
 
-\marginal{N.B.\ si $k$ \ill{}, et $K$ de dim.\ 1 sur $k$, \ill{} c'est \ill{}
-\ill{} \ill{} pour idiots !}
+\marginal{N.B.\ si $k$ est \uncertain{un} \uncertain{parfait}, et $K$ est de
+dim.\ 1 sur $k$, \struck{\ill{}} c'est une \ill{} pour idiots !}
+\note{Après « $k$ est », deux petits mots : « un parfait » ou « non parfait »,
+les traits ne décident pas.}
 
 \emph{Question.} Le cor.\ 2 reste-t-il valable en supposant seulement que $K$
-admette un modèle « normal sur $k$ » ?? \struck{\ill{}} \add{le cas}
-\struck{\ill{}} \uncertain{équivaudrait-il} à conjecturer une assertion,
-semblables
+admette un modèle « normal sur $k$ » ?? \struck{Je \ill{}} \add{\struck{\ill{}} \uncertain{Cela}}
+\struck{\ill{}} \uncertain{équivaudrait} à conjecturer \uncertain{les
+assertions}, \uncertain{suivantes}
 
 \begin{enumerate}
 \item $\dim \underline{\mathrm{Pic}}_{X/k}$ reste majoré ;
@@ -520,15 +674,16 @@ semblables
 
 \page{75}
 \emph{Théorème.} Soit $K$ une extension de type fini du corps $k$,
-\struck{ayant un \ill{} modèle propre \ill{} et universellement \ill{} sur
-$k$}. \struck{Soit $(X_i)_{i \in I}$ le système \ill{}} Il existe un entier
-$n(K/k)$ tel que pour tout modèle $X$ de $K$ \add{propre sur $k$, et normal
-sur $k$}, \ill{} \struck{\ill{}}
+\struck{[ayant \uncertain{au moins} un modèle propre \add{\uncertain{normal}}
+et universellement normal sur $k$]}. \struck{Soit} Il \struck{$(X_i)_{i \in I}$
+le système \ill{}} existe un entier
+$n(K/k)$ tel que pour \struck{tout} modèle $X$ de $K$ \add{propre sur $k$, et}
+normal sur $k$, \ill{} on ait \struck{$\dim \underline{\mathrm{Pic}}_X$}
 
 \[ \dim \underline{\mathrm{Pic}}_{X/k} \leq n(K/k) \]
 
-\emph{Démonstration.} \struck{On est ramené au cas} \add{b) il \ill{} un}
-modèle $X$ de type indiqué, \ill{} traité. Sinon, $K$ est séparable sur $k$,
+\emph{Démonstration.} \struck{On est ramené au cas \ill{}} \add{S'il n'existe
+pas de} modèle $X$ de type indiqué, c'est trivial. Sinon, $K$ est séparable sur $k$,
 et
 
 \[ \bar K = K \otimes_k \bar k \]
@@ -545,8 +700,8 @@ et à ce titre, on \uncertain{se sert} du théorème de majoration uniforme du
 $\pi_1(X/k)$
 
 \page{76}
-pour les modèles normaux (résultant de la partie facile de Lefschetz, en
-\ill{} \ill{} les groupes fondamentaux rendus abéliens), \ill{} \ill{} fini.
+pour les modèles normaux (résultant de la partie facile de Lefschetz, \uncertain{au
+moins} pour les groupes fondamentaux rendus abéliens), on a fini.
 De façon plus précise il suffit, prenant un \add{modèle} $X$ projectif sur
 $k$ (propre et normal), de prendre dans $X$ une « courbe générique $C$ » et
 pour $n(K)$ le genre de ladite courbe générique.
@@ -620,7 +775,7 @@ coverings (II-2) and coverings of Kummer type (II-6)!
 No attempt has been made towards completeness; for instance there is no
 section on the automorphisms of (generalized) kummer coverings.
 
-It would be useful to have a charaterization of the Algebra of a
+It would be useful to have a chara\add{\uncertain{c}}terization of the Algebra of a
 \emph{generalized} Kummer cov.\ (cf.\ with 2.1.8 for Kummer coverings).
 
 \emph{Chap.\ III.} This is a nuisance!
@@ -658,13 +813,16 @@ Comments (2).
 they are used in an essential way in 9.3 in the reduction step 9.3.3. As
 pointed out before: 1.1.13 is used in 7.1.5. In 7.1.5 we have to work with
 Kummer coverings instead of generalized Kummer coverings; the reason (or at
-least one of the reasons) is that we don't have an analoguous lemma for
+least one of the reasons) is that we don't have an analogous lemma for
 2.1.8. As a consequence the assumption $D_i \cap D_j = \emptyset$ (see 9.0.1)
 has to be made. Also 7.1.6 is a subtle lemma.
 
 \emph{Chap.\ VIII.} The first page of your notes ``Revêtements formels
-étales\ldots''. Remark 8.1.6 seems to me to be correct (!) \add{i.e.\ the
-isomorphism is canonical} and essential for 8.1.9.iii.
+étales\ldots''. Remark 8.1.6 \add{i.e.\ the isomorphism is \emph{canonical}}
+\emph{seems to me to be correct} (!) and essential for 8.1.9.iii.
+\note{L'ajout manuscrit est écrit sous la ligne ; son signe d'insertion est
+placé après « 8.1.6 », non après « (!) ». « seems to me to be correct » et
+« canonical » sont soulignés.}
 
 \emph{Chap.\ IX.} This is a working-out of your notes.
 
