@@ -45,6 +45,14 @@
 % the page's hypothesis is strictly weaker than Isbell's for sober spaces,
 % by the counterexample of a MathOverflow answer to question 516361 (formalised in
 % lean/Grothendieck/CategoryTheory/Folder161_3.lean, hypG_not_hypI).
+%
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 3, the D-side condition is suspension points, not an illegible member; p. 9,
+%   « (pas néc. ouvert) » footnoted; p. 10, the page's reason for the largest U' footnoted
+%   (« type », doubtful); p. 11, the statement's clauses as now read footnoted; p. 12, the
+%   pencil box over the J_β detour footnoted; p. 14, the page now announces π ≠ the product
+%   topology (« n'est pas », doubtful), « recouvrements », « tjrs »: stated as the page's
+%   announcement, with Bannister 2024 (Cor. 3.13, 3.16) for the uncountable/countable cases.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -194,8 +202,8 @@ aux limites \emph{en chaque variable séparément} ;
 foncteurs $C^{\circ} \times D^{\circ} \to (\mathrm{Ens})$ qui sont des faisceaux
 séparément en chaque variable, ce que la page appelle des
 \emph{bifaisceaux}.\footnote{La page écrit la troisième condition avec un mot
-biffé et non remplacé, et la quatrième description du côté $D$ avec un membre
-illisible ; les deux se rétablissent sans ambiguïté par symétrie avec les deux
+biffé et non remplacé, et la description par les faisceaux sur $D$ laisse la
+condition en points de suspension (« tels que \ldots{} ») ; les deux se rétablissent sans ambiguïté par symétrie avec les deux
 premières, que la page écrit en toutes lettres. C'est aussi la seule lecture
 qui rende vraie la Proposition 1 ci-dessous.}
 \end{itemize}
@@ -409,7 +417,10 @@ celle de la spatialité du second.}
 
 \textbf{Proposition.} \emph{Pour qu'il en soit ainsi, il suffit que tout point
 de $U$ (ou tout point de $V$) admette un voisinage quasi-compact contenu dans
-l'ouvert.}
+l'ouvert.}\footnote{La page précise entre parenthèses que ce voisinage n'est
+« pas néc. ouvert ». La lecture vient d'une relecture du fac-similé à la machine
+(29 novembre 2026), non vérifiée par un lecteur ; elle s'accorde avec la
+démonstration, qui passe à l'intérieur du voisinage.}
 
 \textbf{Corollaire.} \emph{Si tout point de $X$ (ou de $Y$) admet un système
 fondamental de voisinages quasi-compacts, $(*)$ est une équivalence.}
@@ -474,7 +485,14 @@ page, qui ne donne qu'une condition suffisante portant sur $X$ seul.}
 L'argument est un argument de maximalité, et il faut le compléter d'un pas que
 la page passe. Soit $U'$ le plus grand ouvert de $U$ tel que
 $S \geqslant U' \times V$ ; il existe, la famille de ces ouverts étant stable
-par réunion et contenant $\emptyset$. Supposons $U' \neq U$. Alors
+par réunion et contenant $\emptyset$.\footnote{Cette raison est sur la page,
+relue sur le fac-similé le 5 décembre 2026 (machine, non vérifiée par un
+lecteur) : « la réunion de ces ouverts, est du $\equiv$ type, donc il y a un
+plus grand ouvert $U'$ de ce type [N.B. $\emptyset$ en est un !] », le signe
+$\equiv$ valant « même ». Le mot « type » reste douteux ; la première lecture
+de la transcription y voyait « sup ». La phrase est juste dans les deux
+lectures, puisque $S \geqslant U'_{j} \times V$ pour tout $j$ entraîne
+$S \geqslant (\operatorname{Sup}_{j} U'_{j}) \times V$.} Supposons $U' \neq U$. Alors
 $Z = U \setminus U'$ est localement fermé et non vide, donc contient un point
 $x$ admettant dans $Z$ un voisinage relatif quasi-compact $T$ ; soit
 $U'' \subset U$ un ouvert contenant $x$ avec $U'' \cap Z \subset T$. Pour
@@ -534,7 +552,12 @@ argument, qui n'utilise que la quasi-compacité de tous les facteurs hors d'un
 nombre fini (celle de $Z'_{\alpha}$ ci-dessous, pour $J_{\alpha}$ assez grand)
 et, pour le cas fini, des voisinages quasi-compacts sur tous les facteurs
 sauf un. La première version de cette lecture la disait au contraire
-nécessaire.}
+nécessaire. Telle que la transcription la lit depuis le 5 décembre 2026
+(relecture à la machine, non vérifiée par un lecteur), la page écrit « sauf
+au plus, un seul », les voisinages étant « (pas néc. ouverts) », et la seconde
+clause porte sur les facteurs eux-mêmes : « tous sauf au plus un seul, sont
+[\ldots] eux-mêmes quasi-compacts », un mot court y restant illisible et
+« sont » douteux. C'est l'énoncé ci-dessus.}
 
 L'argument est le même, mené sur le \emph{produit restreint}
 $\prod' \mathcal{O}_{X_{i}}$ (les familles $(U_{i})$ avec $U_{i} = X_{i}$ pour
@@ -549,7 +572,16 @@ de ses parties finies. Le cas fini étant acquis, on écrit
 et l'on reprend le même dévissage : tout $W$ du produit restreint est de la
 forme $U \times Z'_{\alpha}$ avec $Z'_{\alpha} = \prod_{i \notin J_{\alpha}} X_{i}$
 quasi-compact, et une famille $(V_{\lambda})$ le recouvrant se raffine, en
-chaque point, sur un $J_{\beta} \supset J_{\alpha}$ fini.\footnote{Vérifié en
+chaque point, sur un $J_{\beta} \supset J_{\alpha}$ fini.\footnote{À la page 12,
+le passage par $J_{\beta(z)}$ est entouré d'un cadre au crayon et traversé de
+trois traits obliques, et « donc il existe » est repris à l'encre à la ligne
+suivante ; ce que ces marques signifient n'est pas établi. Nous gardons ce
+pas, qui est celui qui ramène l'inclusion finie
+$U_{z} \times Z'_{\alpha} \subset \bigcup_{\lambda \in \Lambda_{z}} V_{\lambda}$
+à un étage fini $Z_{\beta(z)}$, où le cas fini s'applique. Sur la même page,
+la réduction à $Z'_{\alpha}$ quasi-compact est en toutes lettres : « OPS
+$J_{\alpha}$ assez grand pour que les $X_{i}$ ($i \in I - J_{\alpha}$) soient
+quasi-compacts, donc $Z'_{\alpha}$ q.\ cpct. »}\footnote{Vérifié en
 Lean (lean/Grothendieck/CategoryTheory/Folder161\_3.lean) au niveau des cadres d'ouverts,
 sous une hypothèse un peu plus faible que celle de la page : tous les facteurs
 sauf au plus un localement compacts, tous sauf un nombre fini compacts. Sans
@@ -566,15 +598,41 @@ sur les $J_{\alpha}$. L'identification avec le 2-produit des topos
 $\operatorname{Top}(X_i)$ n'est pas formalisée.}
 
 La page 14 aborde enfin les \emph{contre-exemples}, avec tous les $X_{i}$
-discrets, écrit le système fondamental de voisinages
-$V_{z} = \{z' \mid z'_{i} = z_{i}\ \text{hors d'une partie finie}\}$, se demande
-si ces $V_{z}$ recouvrent pour $\pi$, et s'arrête, un point d'interrogation en
-marge.\footnote{La question est réelle et la réponse négative en général : sans
-compacité, le produit de locales cesse d'être spatial, et le morphisme $(*)$
-est un plongement strict. C'est le phénomène qu'Isbell a isolé (théorèmes~2 et~3 de l'article cité plus haut) et qui a fait
-des locales un objet d'étude pour lui-même. Nous n'attribuons pas au manuscrit
-un contre-exemple qu'il n'écrit pas : il s'arrête sur son point
-d'interrogation, et nous avec lui.}
+discrets. Elle annonce que la topologie $\pi$ de $\mathcal{O}'_{Z}$ n'est pas
+celle qui se déduit de la topologie produit de $Z$, « si $I$ infini et les
+$X_{i}$ ne sont pas presque tous finis ».\footnote{La négation est une lecture
+douteuse (relecture à la machine du 5 décembre 2026, non vérifiée par un
+lecteur) : après « $\pi$ de $\mathcal{O}'_{Z}$ » viennent deux mots courts, le
+second souligné deux fois ; la première lecture de la transcription y voyait
+« ainsi que ». La parenthèse n'a de sens qu'avec une négation, et le titre
+annonce des contre-exemples. Nous rapportons l'annonce comme celle de la page,
+non comme un énoncé établi.} Elle écrit ensuite une famille fondamentale de
+recouvrements de $Z$ par des objets de $\mathcal{O}'_{Z}$, en associant à tout
+$z \in Z$ une partie finie $J(z)$ de l'ensemble d'indices et
+$V_{z} = \{z' \mid z'_{i} = z_{i}\ \text{hors de}\ J(z)\}$, se demande si la
+famille des $V_{z}$ est toujours couvrante pour $\pi$, et s'arrête, un point
+d'interrogation en marge.\footnote{« Recouvrements » et « toujours » (« tjrs »)
+sont des lectures douteuses de la même relecture ; la première lecture de la
+transcription avait « voisinages » et « pas ». La phrase « La question est de
+voir si » est barrée puis rétablie par une ligne de tirets.} Le contre-exemple
+est annoncé, non mené.\footnote{L'annonce est juste pour $I$ assez grand et
+trop large telle qu'elle est écrite. Pour $I$ non dénombrable, elle est
+aujourd'hui dans la littérature : le produit de locales de $\omega_{1}$ copies
+de l'espace discret $\omega$ n'est pas spatial (N.~Bannister, « Locales as
+spaces in outer models », arXiv:2411.05967, 2024, corollaire~3.13), de sorte
+que $(*)$ n'y est pas une équivalence ; Bannister écrit n'avoir trouvé cet
+exemple nulle part avant lui. Pour $I$ dénombrable, en revanche, la
+parenthèse va trop loin : un produit dénombrable d'espaces interprétables au
+sens de Zapletal a un produit de locales spatial (même article,
+corollaire~3.16), et cette classe contient, d'après Bannister, les images
+continues ouvertes séparées et régulières d'espaces complets au sens de Čech,
+donc les espaces discrets ; ainsi pour $X_{i}$ discrets et $I$
+dénombrable, les deux topologies coïncident. Plus généralement, sans
+compacité le produit de locales cesse d'être spatial et le morphisme $(*)$
+est un plongement strict : c'est le phénomène qu'Isbell a isolé (théorèmes~2
+et~3 de l'article cité plus haut) et qui a fait des locales un objet d'étude
+pour lui-même. Nous n'attribuons pas au manuscrit un contre-exemple qu'il
+n'écrit pas : il s'arrête sur son point d'interrogation.}
 
 \pagerange{15}{15}
 \section*{Limites filtrantes de topos essentiels (page 15)}

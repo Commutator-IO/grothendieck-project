@@ -22,6 +22,12 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-18 — updated after the second transcription pass (#51).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-20 — readings checked on the facsimile by Michel Hua (#70–71): p. 39 reads « donc (lemme) il est injectif »; the reading's reason for injectivity is now footnoted as ours, the page citing a lemma.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-24 — p. 10: follows the revised transcription (#145).
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 11, the end of c) is read whole (lift by b)), no longer « restored », and the
+%   bracket of b) described; p. 14, image of d strictly inside Ker alpha^{0*} (« Cependant »,
+%   doubtful); p. 15, f-adic topology, H^2_x(F) topologised as an extension of discrete I by the
+%   quotient topology, and the N.B. « sous-espace complet du produit, donc le quotient … est
+%   séparé » replaces « complétion » (all doubtful, footnoted).
 % The folder was read whole, its three batches together; this is one document
 % for the shelfmark. It was made on Opus 5.5 and has not been measured against
 % the reference reading of folder 115 (made on Opus 5). The literature named
@@ -557,10 +563,16 @@ et $\varphi^1$ est surjectif ;
 s'étend à $M_0$, et $\varphi^0$ est surjectif ; un homomorphisme $M_0 \to K/A$
 nul sur $\operatorname{Ker} u$ se factorise par $u(M_0) \subset M_1$, s'étend
 à $M_1$, se relève à $K$ par b), et vient donc de $\operatorname{Hom}(M_1, K)$
-: $\varphi^0$ est injectif\footnote{La fin de c) ne se lit qu'en partie ; nous
-avons rétabli l'argument dans l'ordre logique. L'insertion
-« $\widehat{K} = K$ » et la remarque « $A$ complet » sont sur la page, au-dessus
-de b). Vérifié en Lean (lean/Grothendieck/AlgebraicGeometry/Folder101.lean,
+: $\varphi^0$ est injectif\footnote{La fin de c) se lit en entier depuis la
+relecture du fac-similé du 5 décembre 2026 (machine, non vérifiée par un
+lecteur) : l'extension à $M_1$ « qui on vient de voir se remonte en
+$M_1 \to K$ », c'est-à-dire se relève par b) ; « remonte » reste douteux
+(« relève » est possible). L'argument est donc celui de la page. L'insertion
+« $\widehat{K} = K$ » et la remarque « (par le fait que $A$ complet) » sont sur
+la page, dans le crochet de b), qui démontre $\operatorname{Ext}^1_A(K, A) = 0$
+en disant le complexe $0 \to \operatorname{Hom}_A(K, K) \to
+\operatorname{Hom}(K, K/A) \to 0$ acyclique par l'autodualité de $K$ (mots de
+liaison douteux). Vérifié en Lean (lean/Grothendieck/AlgebraicGeometry/Folder101.lean,
 \texttt{duality\_dim\_one}, avec \texttt{eq\_zero\_of\_mem}, \texttt{lift\_K},
 \texttt{lift\_vs} et \texttt{baer\_KA}), dans le modèle des triplets de la
 page : pour $A$ de valuation discrète complet et tout triplet $(M_0, M_1, u)$,
@@ -570,8 +582,8 @@ série de la page convergeant par complétude, ce qui relève tout
 homomorphisme d'un $K$-espace vectoriel dans $K/A$ ; c) par le critère de
 Baer, $A$ étant principal et $K/A$ divisible --- c'est
 \texttt{Module.Baer.extension\_property} (et \texttt{Module.Baer.injective})
-dans mathlib. La fin de l'argument d'injectivité, telle que nous l'avons
-rétablie, est juste, et la complétude ne sert qu'en b). Ne sont pas
+dans mathlib. La fin de l'argument d'injectivité, telle que la page la
+donne, est juste, et la complétude ne sert qu'en b). Ne sont pas
 formalisés l'équivalence entre $\mathcal{O}_X$-Modules et triplets, ni le
 calcul des $\operatorname{Ext}$ et des $H^i_x$ dans ce modèle.}.
 \end{enumerate}
@@ -627,7 +639,14 @@ obtient une suite exacte $0 \to A \to D(H^2_x(F)) \to D(\prod_i
 $\varphi : A_f \to D(H^2_x(F))$. Le calcul explicite, $h \mapsto
 [h][1/g]$, montre que le noyau de la flèche composée $A_f \to D(\prod_i
 \mathcal{O}_{x_i})$ est l'image de $A$, et $\varphi$ est \emph{injectif} ; mais
-son image est trop petite, et $\varphi$ \emph{n'est pas surjectif}.\footnote{Vérifié en Lean
+l'image de cette flèche composée $d$ est \emph{strictement} contenue dans le
+noyau de $\alpha^{0*} : D(\prod_i \mathcal{O}_{x_i}) \to D(A) = I$, qui est
+l'image de $D(H^2_x(F))$, et $\varphi$ \emph{n'est pas
+surjectif}.\footnote{La page écrit « Cependant l'image de $d$ est $\subsetneq
+\operatorname{Ker} \alpha^{0*}$ », le signe étant un $\neq$ surmonté de la
+courbe d'une inclusion ; « Cependant » est une lecture douteuse (relecture à la
+machine du 5 décembre 2026, non vérifiée par un lecteur), et la première
+lecture de la transcription avait « $\neq$ ».}\footnote{Vérifié en Lean
 (GrothendieckArchivesProofs, Grothendieck/AlgebraicGeometry/Folder101DimTwo.lean,
 \texttt{not\_surjective\_of\_injective}) pour $A = k[[x]][[y]]$ et $f = x$ :
 $A_x$ n'est isomorphe à aucun $\operatorname{Hom}_A(H, E)$, $E$ injectif, de sorte
@@ -642,15 +661,24 @@ donc de $H^2_x$, la flèche $\varphi$ et son injectivité, et le cas de tout ann
 local régulier complet de dimension $2$ ne sont pas formalisés.} La raison,
 dit la page, est qu'il faut prendre les \emph{duaux topologiques}, et non
 seulement algébriques : mettre sur $\prod_i \mathcal{O}_{x_i}$ la topologie
-produit des topologies naturelles des anneaux locaux, sur $H^2_x(F)$ la
-topologie quotient, et ne retenir que les homomorphismes continus dans $I$
+naturelle de l'anneau local (la topologie $f$-adique, précise-t-elle), sur
+$H^2_x(F) = H^1(X', F)$ la topologie extension de la topologie discrète de $I$
+par la topologie quotient de $\prod_i \mathcal{O}_{x_i}/A$, selon la suite
+exacte ci-dessus, et ne retenir que les homomorphismes continus dans $I$
 discret\footnote{La non-surjectivité est affirmée sur la page, avec la raison
 qualitative qu'on vient de dire ; la page n'en donne pas d'autre preuve, et
-nous n'en ajoutons pas. Le feuillet 15 est d'une écriture très rapide ; une
-incise cerclée ne se lit pas, et un « N.B. » entre crochets, dont le début est
-perdu, parle de la complétion et finit sur « $\prod_i \mathcal{O}_{x_i}/A$ est
-séparé » --- pour la topologie quotient, semble-t-il ; nous ne le vérifions
-pas.}. La page
+nous n'en ajoutons pas. Le feuillet 15 est d'une écriture très rapide, et sa
+lecture vient de la relecture à la machine du 5 décembre 2026, non vérifiée
+par un lecteur : « $f$-adique », « extension » et « par » y sont douteux ; la
+première lecture de la transcription donnait à $H^1(X', F)$ la seule
+topologie quotient, et « topologie produit » est biffé sur la page. Un
+« N.B. » entre crochets ajoute que $A$ est « un sous-espace complet du
+produit, donc le quotient $\prod_i \mathcal{O}_{x_i}/A$ est séparé » (un mot
+illisible, « espace », « complet » et l'incise cerclée « du produit » douteux ;
+la première lecture y voyait « dans la complétion »). C'est le raisonnement
+usuel : un sous-espace complet d'un espace séparé est fermé, et le quotient
+par un sous-groupe fermé est séparé. Nous ne vérifions pas que $A$ soit
+complet pour la topologie induite.}. La page
 s'arrête sur « Question : dualité… » et la question des
 $\operatorname{Ext}^i(K, A)$.
 

@@ -12,6 +12,13 @@
 % Pass: Opus 5 (claude-opus-5), 2026-09-21 — first pass, unchecked against the
 % pages by a human. The model was chosen explicitly for this pass.
 %
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions
+%   (#145): p. 88, X_f is a normal open (interline insertion, doubtful) and the coherence of
+%   i_*i^*B rests on the page's hypotheses of EGA IV 5.11.1 (only associated cycle X, codim
+%   >= 2, quotient of a regular), not on (S2) of B; p. 87, (S2) as Module then for the ring C
+%   (lemma (ii), (i)); the height step is stated by the page and its margin (« cf verso »),
+%   universal catenarity stays ours; B_q normal by construction (index doubtful).
+%
 % Provenance of the source transcriptions. The five batches of this folder were
 % not all read by the same model: batches 1, 3, 4 and 5 were transcribed by
 % Fable 5.1 (claude-fable-5-1) and batch 2 by Opus 5 (claude-opus-5), all on
@@ -2682,7 +2689,18 @@ et les $\mathfrak{p}_{i}$ en sont les points génériques de codimension $1$.
 
 La suffisance est la construction que le reste des trois feuillets exécute.
 Comme $A$ est quotient d'un régulier, le lieu où $A_{x}$ satisfait $(S_{2})$ est
-\emph{ouvert}, et contient un ouvert $X_{f}$ ; grâce à a) et b), il existe un
+\emph{ouvert} ; il contient un ouvert non vide $X_{f}$ où $A$ est
+\emph{normal} : privé des adhérences des $\mathfrak{p}_{i}$, en nombre fini par
+a), cet ouvert est $(R_{1})$ et $(S_{2})$, donc normal par le critère de
+Serre.\footnote{La page le dit dans une insertion en interligne, soulignée
+d'une accolade : « (utilisant a), et le critère de Serre, on voit qu'il y a un
+$X_{f}$ normal) contient un ouvert non vide, soit $X_{f}$ ». Plusieurs mots en
+sont des lectures douteuses (relecture à la machine du 5 décembre 2026, non
+vérifiée par un lecteur) ; la première lecture de la transcription y voyait
+« i.e. que les $\mathfrak{p}_{i}$ sont \ldots ». La justification par le
+retrait des adhérences des $\mathfrak{p}_{i}$ est la nôtre. Que $A$ soit normal
+sur $X_{f}$ est ce qu'il faut pour que $Z$ ci-dessous évite $X_{f}$.} Grâce à
+a) et b), il existe un
 sous-anneau $B$ de $K$ contenant $A$, fini sur $A$, tel que les
 $B_{\mathfrak{p}_{i}}$ soient normaux. Posons $Z = \mathrm{Supp}(B/A)$ : il est
 contenu dans $X - X_{f}$ et de codimension $\geqslant 2$. Soient $U = X - Z$,
@@ -2690,31 +2708,61 @@ $i : U \to X$ l'immersion, $\mathcal{B} = \widetilde{B}$, et
 \[
   \mathcal{C} = i_{*} i^{*}(\mathcal{B}) .
 \]
-C'est le prolongement de $\mathcal{B}$ à travers $Z$, et comme $Z$ est de
-codimension $\geqslant 2$ et $\mathcal{B}$ satisfait $(S_{2})$, le faisceau
-$\mathcal{C}$ est \emph{cohérent} — c'est le théorème de prolongement à travers
-une codimension $2$.
+C'est le prolongement de $\mathcal{B}$ à travers $Z$. Le seul point associé de
+$\mathcal{B}$ est le point générique de $X$ (puisque $B \subset K$), $Z$ est de
+codimension $\geqslant 2$, et $X$ est quotient d'un schéma régulier : le
+faisceau $\mathcal{C}$ est donc \emph{cohérent} — c'est le théorème de
+prolongement à travers une codimension $2$ (EGA IV, 5.11.1).\footnote{Ce sont
+les hypothèses que la page énumère, au bas du feuillet 88 : « Comme le seul
+cycle associé à $\mathcal{B}$ est $X$, et que $Z$ est de codim $\geqslant 2$
+dans $X$, [\ldots] quotient d'un régul., il s'ensuit [feuillet 87] que
+$\mathcal{C}$ est cohérent ». « Seul cycle », « associé à » et « quotient d'un
+régul. » sont des lectures douteuses (relecture à la machine du 5 décembre
+2026, non vérifiée par un lecteur), un mot reste illisible ; la première
+lecture de la transcription ne lisait presque rien de cette phrase.
+« Cohérent », souligné, est sûr. La référence à EGA IV est la nôtre ; la
+première version de cette lecture invoquait à tort la propriété $(S_{2})$ de
+$\mathcal{B}$, qui n'est pas acquise à ce stade et ne sert pas ici.}
 
 On montre ensuite que $\mathcal{C}$ est normal par le critère de Serre.
 
 \emph{$(S_{2})$.} Par construction $\mathcal{C} \xrightarrow{\sim} i_{*}i^{*}
-\mathcal{C}$, et sur $U$ on a $\mathcal{C} \simeq \mathcal{B}$, où
-$\mathcal{B}_{x}$ est une algèbre finie et normale sur $\mathcal{O}_{X,x}$, donc
+\mathcal{C}$, et en tout point $x$ de $U$ on a $\mathcal{C}_{x} \simeq
+\mathcal{B}_{x}$, algèbre finie et normale sur $\mathcal{O}_{X,x}$, donc
 $(S_{2})$ comme anneau et par suite comme module ; $\mathcal{C}$ est donc
-$(S_{2})$ partout, et $A \subset \mathcal{C} \subset K$.
+$(S_{2})$ comme $\mathcal{O}_{X}$-module partout. Par suite l'anneau
+$C = \Gamma(X, \mathcal{C})$ est $(S_{2})$, et $A \subset C \subset
+K$.\footnote{Les deux passages, de l'anneau au module et du module à l'anneau,
+sont les deux moitiés du lemme de la page 86 : le premier est (ii), dont
+l'hypothèse sur les dimensions est remplie ici (voir la note suivante), le
+second est (i). La page écrit « $(S_{2})$ comme Module, partout » (« comme
+Module, » est une insertion), puis « Cela implique [\ldots] que l'anneau $C$
+[\ldots] $\mathcal{C}$ est $S_{2}$ », deux mots restant illisibles et
+« implique » douteux ; elle ne nomme pas le lemme à cet endroit. Le $C$ droit
+de « l'anneau $C$ » et de « $A \subset C \subset K$ » est sur la page :
+l'anneau des sections du faisceau $\mathcal{C}$.}
 
 \emph{$(R_{1})$.} Soit $\mathfrak{p}$ un idéal premier de $\mathcal{C}$ avec
 $\dim \mathcal{C}_{\mathfrak{p}} = 1$, et $\mathfrak{q}$ l'idéal qu'il induit sur
 $A$. Comme $A$ est quotient d'un régulier, $\dim A_{\mathfrak{q}} = 1$.\footnote{Le
-feuillet porte cette raison entre crochets — « [$A$ est quotient d'un
-régulier] » — et ne l'argumente pas. C'est là que l'hypothèse sert une seconde
-fois : elle rend $A$ universellement caténaire, de sorte que les hauteurs se
-conservent le long de l'extension finie birationnelle $A \subset \mathcal{C}$.
-Le pas est suppléé ; la page ne le fait pas.} Alors ou bien
+feuillet donne cette raison entre crochets — « [$A$ étant quotient d'un
+régulier] » — et la reprend dans une note oblique de la marge : « [Utilise le
+fait que $A$ étant quotient d'un régulier, on a $\dim A_{\mathfrak{q}} = \dim
+B_{\mathfrak{p}}$ si $\mathfrak{p}$ de $B$ induit $\mathfrak{q}$] cf verso »,
+où « Utilise le fait que », « quotient », « on a » et « $\mathfrak{p}$ de »
+sont des lectures douteuses (relecture à la machine du 5 décembre 2026, non
+vérifiée par un lecteur). Le renvoi est au lemme du feuillet 86, dont la
+partie (ii) a pour hypothèse cette égalité des dimensions. Pourquoi elle vaut,
+la page ne le dit pas : l'hypothèse rend $A$ universellement caténaire, de
+sorte que les hauteurs se conservent le long de l'extension finie
+birationnelle $A \subset C$. Cette raison est la nôtre.} Alors ou bien
 $A_{\mathfrak{q}}$ est normal, et $A_{\mathfrak{q}} = \mathcal{B}_{\mathfrak{p}}$
 est normal ; ou bien il ne l'est pas, c'est-à-dire $\mathfrak{q}$ est l'un des
-$\mathfrak{p}_{i}$, et alors $\mathcal{B}_{\mathfrak{p}}$ est normal par
-construction, comme localisé de $B_{\mathfrak{q}}$. Dans les deux cas
+$\mathfrak{p}_{i}$, et alors $B_{\mathfrak{q}}$ est normal par construction,
+donc $\mathcal{B}_{\mathfrak{p}}$ aussi, comme localisé de
+$B_{\mathfrak{q}}$.\footnote{L'indice du premier $B$ est surchargé sur la page
+et se lit $\mathfrak{q}$ sous réserve ; c'est ce que demande la suite, « donc
+$B_{\mathfrak{p}}$ est normal comme localisé de $B_{\mathfrak{q}}$ ».} Dans les deux cas
 $\mathcal{C}_{\mathfrak{p}}$ est régulier.
 
 $\mathcal{C}$ est donc normal, fini sur $A$, et compris entre $A$ et $K$ : c'est
