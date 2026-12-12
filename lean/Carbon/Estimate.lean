@@ -21,8 +21,8 @@ Units: tokens in millions of output-equivalent tokens (M); energy per token in m
 * **Headline** (« Méthode », « Résultats », table `tab:resultats`): tokens 167 / 195 / 414 M,
   83 – 2 100 kWh and 17 – 830 kg over the measured window (390 kWh, 117 kg at the centre),
   100 – 5 200 kWh and 20 – 2 100 kg for the whole project (590 kWh, 180 kg), total ≈ 610 kWh and
-  ≈ 180 kg; the catalogue weighting of table `tab:jetons`, the shares of figure `fig:jetons`, the
-  per-call means of figure `fig:tour`, the extrapolation factors.
+  ≈ 180 kg; the catalogue weighting of table `tab:jetons`, the totals, bars and shares of figure
+  `fig:jetons`, the per-call means of figure `fig:tour`, the extrapolation factors.
 * **Derived figures**: continuous integration (18 – 25 W, 1.0 – 4.2 kg, 2.0 at the centre), the
   Mistral cross-check (0.56 – 1.0 t, 0.83 – 1.5 t, five to nine times), the share of a
   researcher-year (≈ 5 %), the year at the measured pace, the grams per page and per theorem, the
@@ -235,6 +235,27 @@ theorem token_shares :
       (765 / 1000 ≤ (eqHigh - out - 2 / 5 * cw) / eqHigh ∧
         (eqHigh - out - 2 / 5 * cw) / eqHigh < 775 / 1000) ∧
       985 / 1000 ≤ (crBig + crHaiku) / (out + cw + crBig + crHaiku) := by
+  norm_num
+
+/-- Figure `fig:jetons`, the printed values: raw, 13.6 M output tokens (13.641), 103 M cache
+writes (103.289) and 9.36 G cache reads (9 357.4 M); at the catalogue weighting, bars of 13.6,
+25.8 (25.82) and 93.6 M (93.576); at the high weighting, thin lines up to 41.3 (41.32) and 187 M
+(187.152, drawn at 187.2); the cache reads are 99 % of the raw tokens (98.77 %). -/
+theorem fig_jetons_values :
+    let out : ℚ := 11971 / 1000 + 1641 / 1000 + 29 / 1000
+    let cw : ℚ := 868 / 10 + 1625 / 100 + 239 / 1000
+    let crBig : ℚ := 86555 / 10 + 7017 / 10
+    let crHaiku : ℚ := 2 / 10
+    (1355 / 100 ≤ out ∧ out < 1365 / 100) ∧ (1025 / 10 ≤ cw ∧ cw < 1035 / 10) ∧
+      (9355 ≤ crBig + crHaiku ∧ crBig + crHaiku < 9365) ∧
+      (2575 / 100 ≤ cw / 4 ∧ cw / 4 < 2585 / 100) ∧
+      (9355 / 100 ≤ crBig / 100 + 2 * crHaiku / 100 ∧
+        crBig / 100 + 2 * crHaiku / 100 < 9365 / 100) ∧
+      (4125 / 100 ≤ 2 / 5 * cw ∧ 2 / 5 * cw < 4135 / 100) ∧
+      (18715 / 100 ≤ 2 * crBig / 100 + 4 * crHaiku / 100 ∧
+        2 * crBig / 100 + 4 * crHaiku / 100 < 18725 / 100) ∧
+      (985 / 1000 ≤ (crBig + crHaiku) / (out + cw + crBig + crHaiku) ∧
+        (crBig + crHaiku) / (out + cw + crBig + crHaiku) < 995 / 1000) := by
   norm_num
 
 /-- Section « Comment un modèle de langage dépense de l'énergie », paragraph « Pourquoi le contexte
