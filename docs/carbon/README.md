@@ -2,7 +2,7 @@
 
 Article (#121) : ce qu'ont coûté en énergie et en CO₂e la transcription et la lecture du fonds Grothendieck par des modèles de langage, comparé à l'empreinte des personnes qui éditent le même corpus.
 
-- `article.tex` : version française, soumise à *Humanités numériques* (la charte éthique v1.4 demande des textes rédigés en français ; titre, résumé et 5 mots-clés en français et en anglais). Totaux de jetons du 7 novembre 2026.
+- `article.tex` : version française, soumise à *Humanités numériques* (la charte éthique v1.4 demande des textes rédigés en français ; titre, résumé et 5 mots-clés en français et en anglais). Totaux de jetons du 7 novembre 2026 ; mise à jour du 12 décembre 2026 avec le rapport d'OpenAI sur l'énergie et l'eau par requête (décembre 2026) et Terminal-Bench 4.1, sans nouveau décompte de jetons.
 - `article-en.tex` : version anglaise antérieure (chiffres de la revue du 7 novembre au matin), conservée pour référence.
 - `article.bib` : bibliographie commune ; la revue applique son propre style CSL (Chicago auteur-date).
 - `review/` : rapport de relecture et vérification des références.
