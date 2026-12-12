@@ -248,7 +248,7 @@ theorem secondDerivAtZero_X_mul_X : secondDerivAtZero (X * X) = 2 := by
 /-- Every polynomial is integrable for a finite measure on `[0, 1]`. -/
 theorem integrable_eval (μ : Measure (Set.Icc (0 : ℝ) 1)) [IsFiniteMeasure μ] (p : ℝ[X]) :
     Integrable (fun t : Set.Icc (0 : ℝ) 1 => p.eval (t : ℝ)) μ :=
-  (p.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
+  (p.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 /-- Formula (52) for the measure `μ` on `[0, 1]`, on polynomials vanishing at `0`. -/

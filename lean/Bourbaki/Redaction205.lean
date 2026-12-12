@@ -149,7 +149,7 @@ theorem tendsto_a : Tendsto a atTop (𝓝 (sheet 0 0)) := by
   rw [tendsto_subtype_rng, coe_sheet_zero_zero]
   simp_rw [coe_a]
   refine tendsto_xn.prodMk_nhds (tendsto_const_nhds.prodMk_nhds ?_)
-  exact (continuous_subtypeVal.tendsto _).comp tendsto_xn
+  exact (continuous_subtype_val.tendsto _).comp tendsto_xn
 
 /-- The points `b n` of sheet `0` tend to `(0, 0, 0)`. -/
 theorem tendsto_b : Tendsto b atTop (𝓝 (sheet 0 0)) := by
