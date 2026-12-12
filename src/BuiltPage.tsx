@@ -216,6 +216,14 @@ const DRAFTS: ArticleItem[] = [
     src: 'docs/mclarty/article.tex',
   },
   {
+    id: 'article-bucur',
+    title: 'A sheet of the re-edition of the SGA and Bucur’s write-up of Exposé XI of SGA 5',
+    lang: 'English',
+    what: 'Working note on folder 37, p. 2: an undated typed sheet, « SGA : Manuscripts à frapper » (autumn 1970 by the edition’s dating), lists Bucur’s Exposé XI of SGA 5, the lost write-up of the non-commutative traces, as ready to be typed, and Ferrand’s Exposé XI of SGA 6 struck out. Set beside Illusie’s chronology, the Bucur–Illusie letters of the IHÉS, Récoltes et Semailles and Ferrand’s account. Machine readings, not yet checked by a reader.',
+    pdf: '/article/grothendieck-bucur.pdf',
+    src: 'docs/bucur/article.tex',
+  },
+  {
     id: 'article-loday-filtration',
     title: 'The rank filtration on the n-cycles of the symmetric group algebra: Loday’s filtration conjecture in a notebook of Quillen',
     lang: 'English',
