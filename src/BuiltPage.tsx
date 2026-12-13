@@ -53,9 +53,9 @@ const LEAN_ARTICLES: ArticleItem[] = [
 const PREPRINTS: ArticleItem[] = [
   {
     id: 'article-kostant',
-    title: "Kostant's tori in apposition: the Borel subgroups are opposite, and there is no distinguished class in type A_2l",
+    title: "Kostant's tori in apposition: the Borel subgroups are opposite, and there is no distinguished class in type A₂ₗ",
     lang: 'English',
-    what: "Grothendieck's letter to Kostant of 22 October 1969 asks two questions on quadruples (T, B, T', B') with T, T' maximal tori in apposition. Are B and B' in general position? When B is the Borel subgroup defining the cyclic element, yes, in every type: all |W| Borel subgroups through its centraliser are opposite to B, a short consequence of Kostant (1959) and of a lemma of Bălibanu (2023), given in full and formalised in Lean 4 for the flag forms of the classical types. For another Borel subgroup through T the answer is no in general, already in type A_3 (a counterexample of hexagon:2612.01515, checked in Lean). Is there a distinguished class, invariant under the exterior automorphisms? Not in type A_2l, where the exterior automorphism fixes no class; elsewhere a construction with the Coxeter plane gives a canonical pair of classes, exchanged by the sign of the lowest root vector, and computations list the invariant classes up to A_6 and D_5.",
+    what: "Grothendieck's letter to Kostant of 22 October 1969 asks two questions on quadruples (T, B, T', B') with T, T' maximal tori in apposition. Are B and B' in general position? When B is the Borel subgroup defining the cyclic element, yes, in every type: all |W| Borel subgroups through its centraliser are opposite to B, a short consequence of Kostant (1959) and of a lemma of Bălibanu (2023), given in full and formalised in Lean 4 for the flag forms of the classical types. For another Borel subgroup through T the answer is no in general, already in type A₃ (a counterexample of hexagon:2612.01515, checked in Lean). Is there a distinguished class, invariant under the exterior automorphisms? Not in type A₂ₗ, where the exterior automorphism fixes no class; elsewhere a construction with the Coxeter plane gives a canonical pair of classes, exchanged by the sign of the lowest root vector, and computations list the invariant classes up to A₆ and D₅.",
     pdf: '/article/grothendieck-kostant.pdf',
     more: [
       { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01016v2' },
@@ -231,7 +231,7 @@ const DRAFTS: ArticleItem[] = [
     id: 'article-loday-filtration',
     title: 'The rank filtration on the n-cycles of the symmetric group algebra: Loday’s filtration conjecture in a notebook of Quillen',
     lang: 'English',
-    what: 'Draft, under review: in notebook 1983-6 (21 July 1983) Quillen writes the vanishing of the rank filtration F_i k(U_n) for i ≤ n/2 as the form of a conjecture of Loday. Exact computation for n ≤ 8: it holds for 2i < n, and fails at n = 6, i = 3 (dimension 15, with an explicit sum of 36 six-cycles) and at n = 8, i = 4 (dimension 1708). On our reading, the Amitsur–Levitzki argument of Loday–Quillen 1984, §6.14, proves the vanishing for the annihilator filtration, not the rank filtration; this needs a specialist’s check. The homological statement is not touched.',
+    what: 'Draft, under review: in notebook 1983-6 (21 July 1983) Quillen writes the vanishing of the rank filtration Fᵢ k(Uₙ) for i ≤ n/2 as the form of a conjecture of Loday. Exact computation for n ≤ 8: it holds for 2i < n, and fails at n = 6, i = 3 (dimension 15, with an explicit sum of 36 six-cycles) and at n = 8, i = 4 (dimension 1708). On our reading, the Amitsur–Levitzki argument of Loday–Quillen 1984, §6.14, proves the vanishing for the annihilator filtration, not the rank filtration; this needs a specialist’s check. The homological statement is not touched.',
     pdf: '/article/grothendieck-loday-filtration.pdf',
     src: 'docs/loday-filtration/article.tex',
     more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-loday-filtration-note-fr.pdf' }],
