@@ -25,18 +25,18 @@
 \newcommand{\bl}{\mathfrak b}
 \newcommand{\PGL}{\mathrm{PGL}}
 
-\title[Note de lecture : les tores en apposition de Kostant]{Les tores en apposition de Kostant :\\ les sous-groupes de Borel sont opposés,\\ note de lecture}
+\title[Note de lecture : les tores en apposition de Kostant]{Les tores en apposition de Kostant :\\ les sous-groupes de Borel passant par $T'$\\ sont opposés au Borel de définition,\\ note de lecture}
 \author{Michel Hua}
 \address{Chercheur indépendant, Paris}
 \email{michel@commutator.io}
-\date{24 novembre 2026 ; révisée les 9 et 12 décembre 2026}
+\date{24 novembre 2026 ; révisée les 9, 12 et 13 décembre 2026}
 
 \raggedbottom
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Cette note accompagne l'article \emph{Kostant's tori in apposition: the Borel subgroups are opposite} (Hexagon 2611.01016, v.~2, \url{https://hexagonmath.org/2611.01016v2}). Elle en reprend les définitions depuis le début, pour un lecteur qui connaît l'algèbre linéaire mais pas forcément les groupes de Lie, puis suit les démonstrations pas à pas, en commençant par le cas des matrices. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
+Cette note accompagne l'article \emph{Kostant's tori in apposition: the Borel subgroups through $T'$ are opposite to the defining Borel subgroup} (Hexagon 2611.01016 ; la v.~2, sous le titre \emph{Kostant's tori in apposition: the Borel subgroups are opposite}, \url{https://hexagonmath.org/2611.01016v2}). Elle en reprend les définitions depuis le début, pour un lecteur qui connaît l'algèbre linéaire mais pas forcément les groupes de Lie, puis suit les démonstrations pas à pas, en commençant par le cas des matrices. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
 \end{abstract}
 
 \section{La lettre}
@@ -46,7 +46,7 @@ Le dossier 123 du fonds de Montpellier, intitulé \emph{Autour de Kostant}, cont
 \item Les sous-groupes $B$ et $B'$ sont-ils toujours « en position générale » ?
 \item Existe-t-il une classe de conjugaison de quadruplets qui soit \emph{distinguée}, et donc invariante par les automorphismes extérieurs du groupe ?
 \end{enumerate}
-L'article répond oui à la première question, dans tous les types. Pour la seconde, il répond non dans le type $A_{2l}$, et propose ailleurs une paire canonique de classes. La lettre affirme aussi, sans démonstration, un comptage des classes de quadruplets ; l'article renvoie pour lui à la note sur les problèmes ouverts et ne le refait pas.
+L'article répond oui à la première question, dans tous les types, lorsque $B$ est le sous-groupe de Borel dont les racines simples définissent l'élément cyclique ; si $B$ est un autre Borel contenant $T$, la réponse est non en général (remarque de la section~2). Pour la seconde, il répond non dans le type $A_{2l}$, et propose ailleurs, en rang au moins~$2$, une paire canonique de classes. La lettre affirme aussi, sans démonstration, un comptage des classes de quadruplets ; l'article renvoie pour lui à la note sur les problèmes ouverts et ne le refait pas.
 
 Avant d'entrer dans le détail, voici le cas le plus simple, qui contient déjà toute l'idée.
 
@@ -98,7 +98,9 @@ Pour $\mathfrak{sl}_n$, on calcule tout à la main : $E'^{\,n} = (c_0 \cdots c_{
 Tout sous-groupe de Borel $B' \supset T'$ est opposé à $B$, et aussi à $B^-$.
 \end{theoreme}
 
-La question de Grothendieck portait sur « certains ou tous » les quadruplets ; la réponse est \emph{tous}, et dans tous les types. La démonstration tient en deux lemmes, chacun de quelques lignes.
+La question de Grothendieck portait sur « certains ou tous » les quadruplets. Le théorème fixe $B$ : c'est le Borel dont les racines simples entrent dans la définition de $E'$. Pour ce $B$, la réponse est \emph{tous les $B'$}, dans tous les types. La démonstration tient en deux lemmes, chacun de quelques lignes.
+
+\emph{Remarque.} Si l'on laisse aussi $B$ varier parmi les Borel contenant $T$, la réponse est non en général, et les versions 1 et 2 de l'article l'énonçaient à tort avec les deux Borel quelconques. Pour $n = 4$ et tous les $c_i = 1$, on a $E'e_j = e_{j-1}$, et $T'$ a pour vecteurs propres $f_k = (1, i^k, i^{2k}, i^{3k})$. Le Borel de $T$ qui stabilise $\langle e_1\rangle \subset \langle e_1, e_3\rangle \subset \langle e_1, e_3, e_0\rangle$ et celui de $T'$ qui stabilise $\langle f_0\rangle \subset \langle f_0, f_2\rangle \subset \langle f_0, f_2, f_1\rangle$ ne sont pas opposés : $e_1 + e_3 = (f_0 - f_2)/2$ est dans les deux plans. L'exemple est l'exemple 2.3 de la prépublication d'Alderliefste \url{https://hexagonmath.org/2612.01515v1}, produite par IA et vérifiée par personne, dont le théorème A dit que toutes les paires sont opposées exactement en types $A_{p-1}$ ($p$ premier), $B_2$ et $G_2$. L'exemple est vérifié en Lean (\texttt{smallFailure\_not\_areOpposite}, dans \texttt{Literature/RepresentationTheory/Alderliefste2612\_01515OppositeBorels.lean}) ; le théorème A ne l'est pas.
 
 \subsection{Premier lemme : un élément de $\tl'$ du côté négatif}
 
@@ -194,7 +196,7 @@ En particulier, pour ces groupes, tout quadruplet a un groupe d'automorphismes t
 
 \subsection{Une paire canonique ailleurs}
 
-Dans les autres types calculés, l'article propose une construction géométrique. Le plan de Coxeter est un plan réel de $\tl'$ sur lequel l'élément principal agit comme une rotation d'angle $2\pi/h$ ; il traverse exactement $2h$ chambres de Weyl. On retient les quadruplets où $T'$ est le centralisateur d'un élément cyclique relatif à $B$ et où la chambre de $B'$ rencontre ce plan : ils forment exactement deux classes, $D_+$ et $D_-$, et changer le signe de $e_{-\theta}$ dans la définition de $E'$ les échange. Un automorphisme extérieur fixe ou échange la paire selon un signe $\varepsilon$, qui vaut $-1$ en type $A_{2l}$, en accord avec le théorème précédent, et $+1$ dans les types calculés $A_{2l+1}$, $D_4$, $D_5$.
+Dans les autres types calculés, tous de rang au moins~$2$, l'article propose une construction géométrique (en type $A_1$, il n'y a qu'une classe). Le plan de Coxeter est un plan réel de $\tl'$ sur lequel l'élément principal agit comme une rotation d'angle $2\pi/h$ ; il traverse exactement $2h$ chambres de Weyl. On retient les quadruplets où $T'$ est le centralisateur d'un élément cyclique relatif à $B$ et où la chambre de $B'$ rencontre ce plan : ils forment exactement deux classes, $D_+$ et $D_-$, et changer le signe de $e_{-\theta}$ dans la définition de $E'$ les échange. Un automorphisme extérieur fixe ou échange la paire selon un signe $\varepsilon$, qui vaut $-1$ en type $A_{2l}$, en accord avec le théorème précédent, et $+1$ dans les types calculés $A_{2l+1}$, $D_4$, $D_5$.
 
 La paire est donc canonique, mais pas chacune de ses deux classes : le choix entre $D_+$ et $D_-$ dépend du signe de $e_{-\theta}$, qu'aucune normalisation ne fixe. Grothendieck note lui-même, page 34 du dossier, que la droite cyclique est « définie au signe près ». La même page finit ainsi : « Le groupe des automorphismes extérieurs $E$ de $G$ y opère via son action par $\pm 1$ sur $\mathfrak g_{-\psi}$ », $\psi$ étant la plus grande racine. C'est sa propre forme du signe $\varepsilon$. Cette lecture est faite par machine, le 4 décembre 2026, et n'a pas été vérifiée par une personne ; les mots qui suivent sont douteux. Le tableau de l'article montre en outre qu'il y a, là où elles existent, beaucoup de classes invariantes (par exemple $192$ sur $7200$ en type $A_5$) : l'invariance seule ne suffit pas à en distinguer une.
 
