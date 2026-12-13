@@ -2589,4 +2589,30 @@ export const PROOFS: Proof[] = [
     lean: 'lean/Grothendieck/CategoryTheory/Folder19ZeroObject.lean',
     theorems: ['constAdj', 'const_full', 'const_faithful_iff', 'zeroChain_adj', 'zeroChain_not_faithful', 'comp_idem', 'eq_id_of_sq_eq_id', 'isZero_of_sq_eq_id', 'ex_isZero_e', 'ex_not_isZero_a', 'ex_relations', 'ex_w_ne_id', 'ex_chain', 'zeroChain_not_fullyFaithful'],
   },
+  {
+    folder: '68',
+    batch: 1,
+    page: '16, 18–21',
+    name: 'Coset complements in the chain cones of page 16 (Alderliefste, hexagon:2612.00472, Theorem A and Corollary 1.3)',
+    statement:
+      'For a finite group G and a chain grading a ↦ 𝒜_a indexed by a group G̃ (axioms a)–d′) of page 16), if the indicator of G ∖ vK lies in the cone of 𝒜_a and aʳ = e, then the class q of v in N_G(K)/K satisfies qʳ = 1 for r even, q²ʳ = 1 ≠ qʳ for r odd; for the cyclic index group C_r the converse holds by an explicit grading. For |G| odd ≥ 3, no set of cardinality |G| − 1 lies in such a cone when G̃ is finite of odd order or embeds in G.',
+    found:
+      'The statements of the paper (AI-produced, checked by no human) hold as it states them, and two hypotheses can be weakened: Theorem A (i) needs only aʳ = e, not that a has order exactly r, and the two-torsion assertion only a bijection T(G) ≃ ker ρ; the author acknowledged both. The superlevel sets of p. 18 lie in the families (Lemma 3.5), the convolution powers of 𝟙_{G∖vK} alternate between vⁿK and its complement, and the C₉ example has a grading but no core system. Not formalised: v3’s « a kernel of size two is attainable » for cyclic odd G, and Theorems B and C, the couples prétassés and tassés of pp. 19–21 themselves (GrothendieckArchivesProofs PR #112, 3795d11).',
+    verdict: 'holds, more generally',
+    lean: 'lean/Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean',
+    theorems: ['superlevel_mem', 'convPow_cosetCompl', 'top_level_mem', 'theoremA_i', 'theoremA_ii', 'theoremA_ii_construction', 'theoremA_iii', 'lift_of_bot', 'example_C9', 'corollary_odd_index', 'corollary_injective', 'corollary_even_kernel', 'corollary_no_twoTorsion'],
+  },
+  {
+    folder: "154",
+    batch: 8,
+    page: '153',
+    name: 'Contact counts of the alternating arrangement for n ≤ 7 (Alderliefste, hexagon:2612.00475, Theorem A)',
+    statement:
+      'In the alternating arrangement of n pseudolines, let c_j(n) be the number of positions of an added pseudoline through exactly j vertices, up to reorientation, positions being Las Vergnas signatures valid on every line as on page 153. Then c_j(n) = 0 for 2j > n, c_j(n) = n 2^{n−2j−3} (n−j−2)!/(j!(n−2j)!) (n² + 3n − 6j − 4) − n·[j = 0], and the contact polynomial F_n = Σ c_j(n) t^j satisfies F_n(−1) = 1 − n and F_n′(−1) = n(n − 1). Here for 3 ≤ n ≤ 7.',
+    found:
+      'Every coefficient of the paper’s Table 1 for n ≤ 7 holds (F₆ = 74 + 132t + 57t² + 4t³, F₇ = 169 + 336t + 189t² + 28t³), as do formula (3), its four specialisations and both identities (6); the paper is AI-produced and checked by no human. Reorientation is a fixed-point-free involution of the positions, so c_j(n) is half the oriented count. The counts come from a pruned exhaustive search proved exact and evaluated by the kernel (n = 7 in about 100 s), without native_decide. The crosscap column h(X₂) = 4, 5, 6, 23, 120 is checked as arithmetic only. Not formalised: that the alternating chirotope is realisable, the topological representation, n ≥ 8, and the surface of p. 119 (GrothendieckArchivesProofs PR #113, 9d030a5).',
+    verdict: 'holds',
+    lean: 'lean/Literature/Combinatorics/Alderliefste2612_00475ContactCounts.lean',
+    theorems: ['alt_cocircuit', 'alt_order', 'IsPosition.neg', 'IsPosition.ne_neg', 'c_eq_zero', 'orientedCount_seven', 'c_table', 'c_eq_cFormula', 'c_specialisations', 'F_neg_one', 'F_deriv_neg_one', 'crosscap_table'],
+  },
 ];
