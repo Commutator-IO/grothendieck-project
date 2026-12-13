@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Cette note accompagne l'article \emph{The tangent line at a marked point on $M_{0,n}/\Sn_{n-1}$, after a table of Grothendieck} (Hexagon 2611.00189, v.~2, \url{https://hexagonmath.org/2611.00189v2} ; la v.~3, à paraître, ajoute l'extension de Planat). Elle en reprend les définitions depuis le début, sans supposer connus les schémas ni les champs, suit la démonstration, puis présente ce que la littérature y ajoute et ce qu'apporte la version remaniée du 13 novembre 2026, qui contient une section de topologie absente de la première. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
+Cette note accompagne l'article \emph{The tangent line at a marked point on $M_{0,n}/\Sn_{n-1}$, after a table of Grothendieck} (Hexagon 2611.00189, v.~2, \url{https://hexagonmath.org/2611.00189v2} ; la v.~3, à paraître, ajoute l'extension de Planat). Elle en reprend les définitions depuis le début, sans supposer connus les schémas ni les champs, suit la démonstration, puis présente ce que la littérature y ajoute, dont une lecture topologique des mêmes nombres. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
 \end{abstract}
 
 \section{La question, et pourquoi elle n'est pas évidente}
@@ -52,7 +52,7 @@ Ici, pris seuls, les $L_i$ sont triviaux : $\M$ est un ouvert d'un espace affine
 Avec cette contrainte, $L_n$ n'est plus trivial. L'obstruction vient des configurations symétriques : quand une permutation ramène une configuration sur elle-même, elle agit sur la droite tangente par une racine de l'unité, et un vecteur choisi de façon compatible devrait être fixé par cette racine, ce qui est impossible. Une puissance $L_n^{\otimes e}$ fait disparaître ces racines quand $e$ est un multiple de leurs ordres. D'où la question : quel est le plus petit exposant $e$ qui convient ?
 
 \begin{theoreme}[article, théorème 1]
-Pour tout $n \ge 3$ :
+Pour tout $n \ge 3$, sur un corps de caractéristique zéro :
 \begin{enumerate}
 \item le plus petit exposant qui trivialise $L_n$, de façon compatible avec les renumérotations des $n-1$ autres points, est $(n-1)(n-2)$ ;
 \item le plus petit exposant qui trivialise $L$, de façon compatible avec toutes les renumérotations, est $n-1$.
@@ -330,69 +330,19 @@ Depuis la v.~2, Michel Planat a étendu le théorème à toute caractéristique,
 
 \section{Une seconde lecture, topologique}
 
-La version remaniée ajoute une section qui vient de la topologie et donne une seconde lecture des mêmes entiers. Elle reconnaît du même coup que ces nombres étaient connus depuis longtemps, comme ordres d'abélianisés de groupes modulaires ; ce qui manquait est leur comparaison avec le groupe de Picard algébrique, et l'identification du générateur avec la droite tangente.
+Les nombres eux-mêmes n'étaient pas nouveaux : ils sont connus depuis longtemps en topologie, comme ordres d'abélianisés de groupes modulaires. Michel Planat l'a signalé ; la recherche bibliographique de l'article, formulée en géométrie algébrique, l'avait manqué.
 
-\subsection{Le point de vue topologique}
+Notons $\Gamma_n$ le \emph{groupe modulaire} de la sphère à $n$ points marqués, c'est-à-dire le groupe de ses homéomorphismes qui préservent l'ensemble des points marqués, considérés à isotopie près, et $\Gamma_n^\bullet$ le sous-groupe qui fixe le dernier point. L'abélianisé de $\Gamma_n^\bullet$ est $\mathbb Z/(n-1)(n-2)$ (Bigelow et Budney, lemme~2.2), l'ordre du théorème~1. Celui de $\Gamma_n$ est $\mathbb Z/(n-1)\operatorname{pgcd}(2,n)$ (Farb et Margalit, \S5.1.3) ; pour $n$ pair, c'est l'ordre $2(n-1)$ que Gorchinskiy et Viviani trouvent pour le groupe de Picard de $[\M/\Sn_n]$.
 
-Sur $\mathbb C$, le champ $[\M/\Sn_{n-1}]$ possède un groupe fondamental, au sens des orbifolds : le \emph{groupe modulaire} de la sphère à $n$ trous dont un est distingué, c'est-à-dire le groupe des homéomorphismes de cette sphère trouée qui fixent le trou distingué, considérés à isotopie près. Comme l'espace de Teichmüller est contractile, le champ a le type d'homotopie de l'espace classifiant de ce groupe. Conséquence utile : ses fibrés en droites topologiques sont classés par le $H^2$ de ce groupe, et non, comme on pourrait le croire, par ses caractères.
+L'article ne compare pas les deux côtés. Sur $\mathbb C$, la comparaison passe par les premières classes de Chern, comme chez Hain et chez Kordek pour d'autres problèmes de modules ; elle n'identifie pas à elle seule le générateur avec $L_n$.
 
-\subsection{Le tore et la tresse}
+\subsection{Le quotient par $\Sn_n$ tout entier}
 
-Ôtons la section nulle du fibré $L_n$, c'est-à-dire gardons, au-dessus de chaque configuration, les vecteurs tangents non nuls. L'espace obtenu s'identifie à l'espace des configurations de $n-1$ points du plan à translation près, dont le groupe fondamental est le groupe de tresses $B_{n-1}$ : un lacet de configurations est bien une tresse, les $n-1$ points traçant $n-1$ brins au cours du temps. La suite exacte d'homotopie de la fibration donne alors
-\[
-1 \longrightarrow \mathbb Z \longrightarrow B_{n-1} \longrightarrow \Gamma \longrightarrow 1,
-\]
-où le $\mathbb Z$ du milieu est engendré par le \emph{twist complet} $\Delta^2$, la tresse obtenue en faisant tourner toute la configuration d'un tour sur elle-même. Or la classe de Chern de $L_n$ est précisément la classe de cette extension centrale, et son ordre se lit sur la somme des exposants de $\Delta^2$ dans l'abélianisé de $B_{n-1}$, qui vaut $(n-1)(n-2)$ : un tour complet de $n-1$ brins produit ce nombre de croisements.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=0.9cm,y=0.9cm,thick,line cap=round]
-\draw (2,0.00) -- (2,-0.62);
-\draw (1,0.00) .. controls (1,-0.31) and (0,-0.31) .. (0,-0.62);
-\draw[white,line width=4pt,shorten <=6pt,shorten >=6pt] (0,0.00) .. controls (0,-0.31) and (1,-0.31) .. (1,-0.62);
-\draw (0,0.00) .. controls (0,-0.31) and (1,-0.31) .. (1,-0.62);
-\node[font=\scriptsize, black!55] at (2.75,-0.31) {$\sigma_1$};
-\draw (0,-0.62) -- (0,-1.24);
-\draw (2,-0.62) .. controls (2,-0.93) and (1,-0.93) .. (1,-1.24);
-\draw[white,line width=4pt,shorten <=6pt,shorten >=6pt] (1,-0.62) .. controls (1,-0.93) and (2,-0.93) .. (2,-1.24);
-\draw (1,-0.62) .. controls (1,-0.93) and (2,-0.93) .. (2,-1.24);
-\node[font=\scriptsize, black!55] at (2.75,-0.93) {$\sigma_2$};
-\draw (2,-1.24) -- (2,-1.86);
-\draw (1,-1.24) .. controls (1,-1.55) and (0,-1.55) .. (0,-1.86);
-\draw[white,line width=4pt,shorten <=6pt,shorten >=6pt] (0,-1.24) .. controls (0,-1.55) and (1,-1.55) .. (1,-1.86);
-\draw (0,-1.24) .. controls (0,-1.55) and (1,-1.55) .. (1,-1.86);
-\node[font=\scriptsize, black!55] at (2.75,-1.55) {$\sigma_1$};
-\draw (0,-1.86) -- (0,-2.48);
-\draw (2,-1.86) .. controls (2,-2.17) and (1,-2.17) .. (1,-2.48);
-\draw[white,line width=4pt,shorten <=6pt,shorten >=6pt] (1,-1.86) .. controls (1,-2.17) and (2,-2.17) .. (2,-2.48);
-\draw (1,-1.86) .. controls (1,-2.17) and (2,-2.17) .. (2,-2.48);
-\node[font=\scriptsize, black!55] at (2.75,-2.17) {$\sigma_2$};
-\draw (2,-2.48) -- (2,-3.10);
-\draw (1,-2.48) .. controls (1,-2.79) and (0,-2.79) .. (0,-3.10);
-\draw[white,line width=4pt,shorten <=6pt,shorten >=6pt] (0,-2.48) .. controls (0,-2.79) and (1,-2.79) .. (1,-3.10);
-\draw (0,-2.48) .. controls (0,-2.79) and (1,-2.79) .. (1,-3.10);
-\node[font=\scriptsize, black!55] at (2.75,-2.79) {$\sigma_1$};
-\draw (0,-3.10) -- (0,-3.72);
-\draw (2,-3.10) .. controls (2,-3.41) and (1,-3.41) .. (1,-3.72);
-\draw[white,line width=4pt,shorten <=6pt,shorten >=6pt] (1,-3.10) .. controls (1,-3.41) and (2,-3.41) .. (2,-3.72);
-\draw (1,-3.10) .. controls (1,-3.41) and (2,-3.41) .. (2,-3.72);
-\node[font=\scriptsize, black!55] at (2.75,-3.41) {$\sigma_2$};
-\foreach \x in {0,1,2} { \fill (\x,0) circle (1.6pt); \fill (\x,-3.72) circle (1.6pt); }
-\end{tikzpicture}
-\caption{Le twist complet $\Delta^2 = (\sigma_1\sigma_2)^3$ de $B_3$, c'est-à-dire $n = 4$ : trois points du plan font un tour complet sur eux-mêmes, et leurs trajectoires se croisent $6 = (n-1)(n-2)$ fois, toujours dans le même sens. C'est l'ordre de $L_4$, et la somme des exposants de $\Delta^2$ dans l'abélianisé de $B_3$.}\label{fig:tresse}
-\end{figure}
-
-Le même entier se lit donc de deux façons, comme le poids du discriminant et comme le nombre de croisements d'un tour complet. Ce n'est pas une coïncidence. Le tour complet est le lacet des homothéties $x \mapsto e^{2i\pi\theta}x$, pour $\theta$ de $0$ à $1$ ; appliqué aux racines $(n-1)$-èmes de l'unité, son premier $(n-1)$-ème est exactement la rotation de la minoration, si bien que $\Delta^2$ est cette rotation répétée $n-1$ fois. Le corollaire du texte remanié en tire que la classe de Chern identifie le groupe de Picard algébrique à la torsion du $H^2$, pour $\Sn_{n-1}$ comme pour $\Sn_n$.
-
-\subsection{Un troisième énoncé}
-
-La version remaniée fait aussi entrer dans le théorème le groupe de Picard du quotient par $\Sn_n$ tout entier : $\Pic[\M/\Sn_n]$ est cyclique d'ordre $(n-1)\operatorname{pgcd}(2,n)$. Le premier article le calculait déjà, mais dans une remarque, son théorème ne donnant que l'ordre de $L$ ; or connaître l'ordre d'un élément ne dit pas quel est le groupe. Pour $n$ impair, $L$ engendre ce groupe ; pour $n$ pair, il engendre le sous-groupe d'indice $2$. Le cas pair est déjà dans Gorchinskiy et Viviani ; le cas impair se démontre par la méthode des polynômes, étendue aux formes binaires de degré $n$.
+Le théorème de l'article ne donne, pour $\Sn_n$, que l'ordre de $L$. Une remarque (remarque~3) esquisse le calcul du groupe lui-même par la même méthode, appliquée aux formes binaires de degré $n$ : $\Pic[\M/\Sn_n]$ est cyclique d'ordre $2(n-1)$ pour $n$ pair, comme chez Gorchinskiy et Viviani, et d'ordre $n-1$ pour $n$ impair. Comme connaître l'ordre d'un élément ne dit pas quel est le groupe, cette remarque complète le théorème : pour $n$ impair, $L$ engendre ce groupe ; pour $n$ pair, il engendre le sous-groupe d'indice $2$.
 
 \subsection{Points à vérifier}
 
-La démonstration des deux énoncés nouveaux a été reprise pas à pas pour cette note et paraît juste ; elle demande encore une relecture ligne à ligne avant toute soumission.
-
-Deux références topologiques n'ont pas été ouvertes à la page citée : Bigelow et Budney pour l'extension centrale, dont le texte remanié précise qu'elle donne l'ordre par déduction et ne l'énonce pas, et Farb et Margalit pour la formule de parité.
+Les deux références topologiques, Bigelow et Budney et Farb et Margalit, n'ont pas été ouvertes à la page citée pour cette note.
 
 \section{Petit lexique}
 
@@ -410,13 +360,12 @@ $[X/G]$ & lire : fibrés sur $X$ munis d'une action de $G$ \\
 poids & l'exposant $a$ tel que dilater d'un facteur $t$ multiplie le vecteur par $t^a$ \\[2pt]
 discriminant & $\prod_{i<j}(r_i-r_j)^2$, de poids $m(m-1)$ \\
 groupe modulaire & les homéomorphismes de la sphère à $n$ trous, à isotopie près \\[2pt]
-groupe de tresses & le groupe fondamental des configurations de points du plan \\
-classe de Chern & l'invariant topologique d'un fibré, ici dans le $H^2$ du groupe modulaire \\
+classe de Chern & l'invariant topologique d'un fibré, dans le $H^2$ \\
 \bottomrule
 \end{tabular}
 
 \section*{Sur la rédaction de cette note}
 
-Note de travail écrite par Claude (Opus~5, puis relue et corrigée par Opus~5.5, Anthropic) sous la direction de l'auteur, à partir de \texttt{docs/tangent/article.tex} et de la version remaniée du 13 novembre 2026. Elle ne contient aucun résultat nouveau ; en cas de désaccord, l'article fait foi.
+Note de travail écrite par Claude (Opus~5, puis relue et corrigée par Opus~5.5, Anthropic) sous la direction de l'auteur, à partir de \texttt{docs/tangent/article.tex}. Elle ne contient aucun résultat nouveau ; en cas de désaccord, l'article fait foi.
 
 \end{document}
