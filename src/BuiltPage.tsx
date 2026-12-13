@@ -104,6 +104,18 @@ const PREPRINTS: ArticleItem[] = [
     src: 'docs/tangent/article.tex',
   },
   {
+    id: 'article-buffalo-open',
+    title: "The open problems of Grothendieck's 1973 Buffalo lectures, and what became of them",
+    lang: 'English',
+    what: 'The questions, conjectures and problems he states in the topos, algebraic geometry and group-scheme courses, each with its second in the recordings and its status today: most settled, several against his expectation (presheaf topoi, f^!, descent of non-quasi-compact immersions, colimits of accessible categories), one by Perrin in 1976, one independent of ZFC; algebraic theories over a fixed base still look open.',
+    pdf: '/article/grothendieck-buffalo-open.pdf',
+    src: 'docs/buffalo-open/article.tex',
+    more: [
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v1' },
+      { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean' },
+    ],
+  },
+  {
     id: 'article-qcoh-descent',
     title: 'Descent of quasi-coherent sheaves along universal effective epimorphisms of schemes',
     lang: 'English',
@@ -198,14 +210,6 @@ const DRAFTS: ArticleItem[] = [
     what: 'Modernised reading of folder 33, among those that shed the most light on chaotic notes. A seminar draft written on the back of unrelated typescripts, a hundred and eighty pages from which the reading extracts the formalism of étale cohomology, built almost entirely though its announced pretext, L-functions, is never reached.',
     pdf: '/transcripts/33/33.modern.pdf',
     src: 'transcripts/33/33.modern.tex',
-  },
-  {
-    id: 'article-buffalo-open',
-    title: "The open problems of Grothendieck's 1973 Buffalo lectures, and what became of them",
-    lang: 'English',
-    what: 'The questions, conjectures and problems he states in the topos, algebraic geometry and group-scheme courses, each with its second in the recordings and its status today: most settled, several against his expectation (presheaf topoi, f^!, descent of non-quasi-compact immersions, colimits of accessible categories), one by Perrin in 1976, one independent of ZFC; algebraic theories over a fixed base still look open.',
-    pdf: '/article/grothendieck-buffalo-open.pdf',
-    src: 'docs/buffalo-open/article.tex',
   },
   {
     id: 'article-mclarty',
