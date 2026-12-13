@@ -106,3 +106,19 @@ they fix and the canonical pair D_± (adapted B, Coxeter B'). Results (classes f
 exterior automorphisms): A2 0 of 2, A3 8 of 18, A4 0 of 144, A5 192 of 7200, A6 0 of 86400,
 D4 96 per transposition and 12 per 3-cycle of 768, D5 2304 of 28800. See section 8 of
 `docs/kostant/article.tex`.
+
+## Both Borel subgroups varying (`kostant_allpairs.py`, 13 December 2026)
+
+Point 2 of #276: the letter's first question tested as written, with B ⊃ T and B′ ⊃ T′ both varying, in type A_{n−1}. A pair (coordinate ordering π, Fourier ordering σ) is opposite iff every square minor det[ζ^{sr}] (s in the first k labels of σ, r in the last k of π) is nonzero; a minor is counted singular when it vanishes modulo two primes p ≡ 1 mod n above 10⁶. Results (`allpairs_results.json`):
+
+| n | singular minors | pairs | opposite pairs | B standard (π = id): all opposite |
+|---|---|---|---|---|
+| 2 | 0 | 4 | 4 | yes |
+| 3 | 0 | 36 | 36 | yes |
+| 4 | 4 | 576 | 512 | yes |
+| 5 | 0 | 14 400 | 14 400 | yes |
+| 6 | 120 | 518 400 | 343 296 | yes |
+| 7 | 0 | — | all (no singular minor) | — |
+| 8 | 1 396 | — | not all | — |
+
+So with both Borel subgroups varying the answer is yes for n = 2, 3, 5, 7 and no for n = 4, 6, 8, as Theorem A of hexagon:2612.01515 says (all pairs opposite exactly for n prime in type A); with B the Borel subgroup defining the cyclic element it is yes for every n tested, as Theorem 3.1 of the article says. The n = 4 failure is checked in Lean (GrothendieckArchivesProofs, `not_kostantAllPairsOppositeTypeA_four`, PR #126).
