@@ -12,6 +12,12 @@ fixe donc la version exacte de Lean et de mathlib qu'il utilise, dans les fichie
 \fichier{lean-toolchain} et \fichier{lake-manifest.json}. On met à jour quand on le
 décide, d'un coup, et l'on répare ce qui casse dans un commit qui ne fait que cela.
 
+On épingle un commit, pas une branche. Le jour où une dépendance disparaît (un dépôt rendu
+privé, une organisation supprimée), le commit suffit à la retrouver : une copie (un
+\emph{fork}) qui contient le même commit a, par construction, le même contenu. On change
+alors l'adresse et rien d'autre, et l'on écrit à côté, dans le fichier de configuration,
+pourquoi l'adresse a changé.
+
 \begin{terminal}
 # télécharger mathlib déjà compilée
 lake exe cache get
