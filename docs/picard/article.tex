@@ -1,0 +1,159 @@
+% Realising the symmetry invariant of a Picard stack — draft article on Problem p:pic of the problems
+% article (hexagon:2611.00125), folder 134-1, letter to Deligne of 27 August 1974.
+% DRAFT, 14 December 2026: Sections 3 and 4 contain computations not yet checked by a specialist;
+% Conjecture 4.3 is open. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Ab}{\mathrm{Ab}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fun}{\mathcal F}
+\newcommand{\FunZ}{\mathcal F_{\Z}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\fac}[1]{\href{https://grothendieck.umontpellier.fr/#1.pdf}{folder~#1}}
+
+\title[The symmetry invariant of a Picard stack]{Realising the symmetry invariant of a Picard stack:\\ a question of Grothendieck's letter to Deligne of 1974}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\email{michel@commutator.io}
+\thanks{ORCID 0009-0002-8304-0683. Draft of 14 December 2026.}
+\date{14 December 2026 (draft)}
+\subjclass[2020]{18N10; 18G15, 55P42, 18M05}
+\keywords{Picard stack, symmetric monoidal groupoid, stable 1-type, functor cohomology, MacLane cohomology, Grothendieck}
+
+\begin{document}
+\begin{abstract}
+Let $M$ and $N$ be abelian sheaves on a topos. A Picard stack with $\pi_0 = M$ and $\pi_1 = N$ has a symmetry invariant, a homomorphism $M \to {}_2N$. In a letter to Deligne of August 1974, Grothendieck wrote that every such homomorphism comes from a Picard stack, the obstruction lying in $\Ext^3(M, N)$ and vanishing by a ``universal'' argument. In February 1975 he withdrew the vanishing, keeping the obstruction and the reduction to a universal case. We write the obstruction as the composite with a natural class $\kappa_M \in \Ext^3(M, M \otimes \Z/2)$, the $k$-invariant joining the degrees $0$ and $2$ of the stable homology of the Eilenberg--MacLane object of $M$. The universal case is the identity functor $I$ of finite-dimensional $\F$-vector spaces, in the category $\FunZ$ of functors to abelian groups. From the computation of MacLane cohomology of $\F$ by Franjou, Lannes and Schwartz we deduce that $\Ext^1_{\FunZ}(I,I) = \Ext^2_{\FunZ}(I,I) = 0$ and $\Ext^3_{\FunZ}(I,I) \cong \Z/2$, so the obstruction group is not zero. We conjecture that $\kappa_I$ is its generator, which would answer the question negatively. This is a draft: the computations of Sections~3 and~4 have not been checked by a specialist.
+\end{abstract}
+
+\maketitle
+
+\section{The question}
+
+\subsection{The letter}
+The question is on page~5 of \fac{134-1}, a letter of Grothendieck to Deligne dated Lodève, 27 August 1974, in Breen's copy. Let $X$ be a topos and $M$, $N$ abelian sheaves on~$X$. A Picard stack $P$ on $X$ (SGA~4, XVIII~1.4 \cite{sga4}) has a sheaf of isomorphism classes $\pi_0(P)$ and a sheaf of automorphisms of the unit $\pi_1(P)$; we say $P$ is \emph{pinned} by $(M, N)$ when $\pi_0(P) \cong M$ and $\pi_1(P) \cong N$ are given. The symmetry $c_{x,x}$ of an object $x$ with itself is an automorphism of $x \otimes x$, hence a section of~$N$, and $x \mapsto c_{x,x}$ is a homomorphism
+\[
+\varepsilon_P : M \longrightarrow {}_2N,
+\]
+which vanishes exactly when $P$ is strict. Strict Picard stacks pinned by $(M, N)$ are classified by $\Ext^2(M, N)$ \cite[XVIII, 1.4]{sga4}. The letter asserts, \emph{sauf erreur}, that every homomorphism $M \to {}_2N$ is some $\varepsilon_P$; a priori the obstruction is in $\Ext^3(M, N)$, and a ``universal'' argument shows that it vanishes. No argument is written.
+
+\subsection{The withdrawal}
+In a letter to Breen of 5 February 1975 (IHÉS, fonds Grothendieck--Illusie, 1ILL21, p.~1; the copy in the appendix to \emph{Pursuing Stacks}, \fac{134-2}, p.~37, skips its beginning) Grothendieck grants that Breen's doubts were founded. He keeps an obstruction homomorphism $\Hom(M, {}_2N) \to \Ext^3(M, N)$ and the reduction to the universal case $M = N$ the universal sheaf of $\F$-vector spaces, with the identity; but the vanishing of $\Ext^i(M, N)$ for $i \ge 1$ in that case came, he writes, from a \emph{calcul complètement canulé}. He does not say whether the obstruction is zero. The question therefore stands as he left it, and it is Problem~10 (\texttt{p:pic}) of \cite{problems}.
+
+\subsection{What is in print}
+Breen classified strict Picard stacks by $\Ext^2$ in the introduction to \cite{breen1978}, where non-strict and higher Picard categories are mentioned as objects without a precise definition yet; his computations of $\Ext^*(\mathbb G_a, \mathbb G_a)$ there are made in sheaves of $\mathbb F_p$-vector spaces, not of abelian groups. His vanishing theorem \cite{breen1975}, written in the same months and thanking Grothendieck for comments, does not concern Picard stacks. Symmetric and Picard $2$-group stacks are treated by Aldrovandi and Noohi \cite[\S7]{aldrovandinoohi}, stable $1$-types over sets by Johnson and Osorno \cite{johnsonosorno}. We have found no statement of the realisation, or of its failure, on a topos.
+
+\section{The obstruction as a $k$-invariant}
+
+Over a point the answer is yes: Picard groupoids are the stable homotopy $1$-types, classified by $(\pi_0, \pi_1, k)$ with $k : \pi_0 \otimes \Z/2 \to \pi_1$ the action of the Hopf map $\eta$, which is the symmetry invariant \cite{johnsonosorno}. We use the same description over a topos, which we take as standard but do not prove here: Picard stacks pinned by $(M, N)$, up to equivalence, are the sheaves of connective spectra with $\pi_0 = M$, $\pi_1 = N$, and their classes form the group $[HM, \Sigma^2 HN]$ of maps of sheaves of spectra, where $HM$ is the Eilenberg--MacLane object.
+
+\begin{proposition}\label{prop:sequence}
+There is an exact sequence, natural in $M$ and $N$,
+\[
+0 \to \Ext^2(M, N) \to [HM, \Sigma^2 HN] \xrightarrow{\ \varepsilon\ } \Hom(M \otimes \Z/2, N) \xrightarrow{\ o\ } \Ext^3(M, N),
+\]
+where $\varepsilon$ is the symmetry invariant, $\Hom(M \otimes \Z/2, N) = \Hom(M, {}_2N)$, and $o(\varphi) = \varphi_* \kappa_M$ for a class $\kappa_M \in \Ext^3(M, M \otimes \Z/2)$ natural in~$M$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+A map $HM \to \Sigma^2 HN$ is a map of $H\Z$-modules $H\Z \wedge HM \to \Sigma^2 HN$, and since the target has homotopy in one degree only it factors through the truncation $T_M = \tau_{\le 2}(H\Z \wedge HM)$, an object of the derived category $D(X; \Z)$. The stable homology of $H\Z$ is $\Z$ in degree~$0$, zero in degree~$1$ and $\Z/2$ in degree~$2$, so $T_M$ has homology $M$ in degree~$0$, $0$ in degree~$1$ and $M \otimes \Z/2$ in degree~$2$, joined by a $k$-invariant
+\[
+\kappa_M \in \Hom_{D(X;\Z)}(M, (M \otimes \Z/2)[3]) = \Ext^3(M, M \otimes \Z/2).
+\]
+Mapping the triangle $(M \otimes \Z/2)[2] \to T_M \to M \to (M \otimes \Z/2)[3]$ into $N[2]$ gives the sequence, with $o(\varphi) = \varphi \circ \kappa_M$ and $\Ext^1(M \otimes \Z/2, N)$ dropping out for degree reasons. The map $\varepsilon$ reads the degree-$2$ component, which is the $\eta$-action.
+\end{proof}
+
+The statement of the letter is thus that $o = 0$, that is $\varphi \circ \kappa_M = 0$ for every $\varphi$. The left half of the sequence is Deligne's classification of the strict stacks; the whole sequence is, we believe, the exact sequence $(*)$ of the letter, whose page~6 asks whether it is known to Quillen, Breen and Illusie.
+
+\begin{corollary}[The universal case]\label{cor:universal}
+Let $\mathcal B$ be the classifying topos of $\F$-vector spaces and $U$ its universal object. Then the statement of the letter holds on every topos if and only if $o(\mathrm{id}_U) = \kappa_U = 0$ in $\Ext^3_{\mathcal B}(U, U)$.
+\end{corollary}
+
+\begin{proof}
+A homomorphism $\varphi : M \otimes \Z/2 \to N$ factors as $M \to M \otimes \Z/2$, a map into $N$, and $M \otimes \Z/2$ is an $\F$-vector space object, hence pulled back from $U$ along a geometric morphism $f : X \to \mathcal B$. By naturality of $\kappa$ under $f^*$ and under maps of $M$, $o(\varphi)$ is the image of $\kappa_U$. Conversely $\kappa_U$ is $o(\mathrm{id}_U)$ on $\mathcal B$ itself.
+\end{proof}
+
+This is Grothendieck's own reduction, which the letter of 1975 calls correct.
+
+\section{The obstruction group}
+
+The theory of $\F$-vector spaces is algebraic, so $\mathcal B$ is the presheaf topos of functors from finite-dimensional $\F$-vector spaces to sets, and its abelian objects form the category $\FunZ$ of functors from finite-dimensional $\F$-vector spaces to abelian groups. The universal object $U$ is the inclusion functor~$I$. Write $\Fun$ for the category of functors to $\F$-vector spaces, the category of Franjou, Lannes and Schwartz.
+
+\begin{theorem}[Franjou--Lannes--Schwartz \cite{fls}, Thm~0.1; see also \cite{pirashvili}, Thm~3.5]\label{thm:fls}
+$\Ext^k_{\Fun}(I, I)$ is $\F$ for $k$ even and $0$ for $k$ odd.
+\end{theorem}
+
+\begin{proposition}\label{prop:extZ}
+Suppose that the class $\beta \in \Ext^2_{\Fun}(I, I)$ of the functorial complex $\F \otimes^{L}_{\Z} I$ is the non-zero class $e$, and that $e^2 = 0$ in the Yoneda algebra $\Ext^*_{\Fun}(I, I)$. Then
+\[
+\Ext^1_{\FunZ}(I, I) = \Ext^2_{\FunZ}(I, I) = 0, \qquad \Ext^3_{\FunZ}(I, I) \cong \Z/2.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $I$ takes values in $\F$-vector spaces, $\RHom_{\FunZ}(I, I) = \RHom_{\Fun}(\F \otimes^{L}_{\Z} I, I)$. The complex $\F \otimes^L_{\Z} I$ has homology $I$ in degrees $0$ and~$1$, joined by $\beta$, so there is a long exact sequence
+\[
+\cdots \to \Ext^{k-2}_{\Fun}(I,I) \xrightarrow{\ \cdot\beta\ } \Ext^{k}_{\Fun}(I,I) \to \Ext^{k}_{\FunZ}(I,I) \to \Ext^{k-1}_{\Fun}(I,I) \xrightarrow{\ \cdot\beta\ } \Ext^{k+1}_{\Fun}(I,I) \to \cdots
+\]
+With $\beta = e$, multiplication by $\beta$ is an isomorphism $\Ext^0_{\Fun} \to \Ext^2_{\Fun}$ and zero from $\Ext^2_{\Fun}$ to $\Ext^4_{\Fun}$, since $e^2 = 0$. Theorem~\ref{thm:fls} then gives the three groups.
+\end{proof}
+
+\begin{remark}
+Both hypotheses are expected: $\beta$ is the Bockstein class, which Kaledin studies as a universal object \cite{kaledin}; and $e^2 = 0$ holds if, as we believe, the Yoneda algebra $\Ext^*_{\Fun}(I, I)$ is a divided power algebra on $e$, whose square is $2\gamma_2(e) = 0$ in characteristic~$2$. We have not checked either in the sources. If $\beta = 0$, then $\Ext^1_{\FunZ}(I, I) = \F$ and the computation changes.
+\end{remark}
+
+So the universal obstruction group is not zero. This alone refutes the computation of 1974 as Grothendieck reports it in 1975 (all $\Ext^i$ zero for $i \ge 1$), but does not decide the question: $\Hom(I, I) = \F$ and $\Ext^3_{\FunZ}(I, I) \cong \Z/2$, and the obstruction $o$ between them may be zero or an isomorphism.
+
+\section{Is the obstruction zero?}
+
+\begin{conjecture}\label{conj:main}
+$\kappa_I$ is the non-zero element of $\Ext^3_{\FunZ}(I, I)$. Consequently, on the classifying topos of $\F$-vector spaces there is no Picard stack pinned by $(U, U)$ with symmetry invariant the identity, and the statement of the 1974 letter is false.
+\end{conjecture}
+
+We give three reasons.
+
+\begin{enumerate}
+\item \emph{The order of the identity.} Over a point, the stable $1$-type realising $(\Z/2, \Z/2, \mathrm{id})$ is the truncated mod-$2$ Moore spectrum $\tau_{\le 1} S/2$, and its identity has order~$4$: $2 \cdot \mathrm{id} = i\eta p \ne 0$, because $p^* : \pi_1 \to [S/2, \tau_{\le 1} S/2]$ is injective. The endomorphisms of the universal $\F$-vector space are $\F$-linear. A Picard stack realising the identity on $\mathcal B$ would be a functorial choice of these $1$-types on all finite-dimensional $\F$-vector spaces, and we expect the order-$4$ phenomenon to obstruct it.
+\item \emph{Moore spaces.} The stable Moore-space category over finitely generated abelian groups is a non-split linear extension of the category of groups \cite[Rem.~1.5.5]{baues}, which is the same kind of failure of functoriality one degree lower.
+\item \emph{Under the identification of Proposition~\ref{prop:extZ},} $\Ext^3_{\FunZ}(I, I)$ maps isomorphically onto $\Ext^2_{\Fun}(I, I) = \F e$, and $\kappa_I$ maps to the class of the extension of $I$ by $I$ in degrees $0$ and~$2$ of $\F \otimes H_*(HV; \Z)$, which we expect to be detected by the dual of $Sq^2$ in the homology of $H\Z$.
+\end{enumerate}
+
+\begin{remark}[What would settle it]
+Either compute $\kappa_I$ directly, as the $k$-invariant of the functor $V \mapsto \tau_{\le 2}(H\Z \wedge HV)$ on finite-dimensional $\F$-vector spaces, through the identification of MacLane cohomology with topological Hochschild cohomology; or find, for some explicit $V$ and a morphism of vector spaces, two composable maps on which a functorial realisation would contradict the order~$4$ of~(1). A positive answer would require a functorial splitting of $\tau_{\le 2}(H\Z \wedge HV)$, which Proposition~\ref{prop:extZ} does not exclude.
+\end{remark}
+
+\section{Status of this draft}
+
+Proposition~\ref{prop:sequence} uses the identification of Picard stacks with sheaves of stable $1$-types without proof. Proposition~\ref{prop:extZ} rests on two facts we have not checked in the literature. Conjecture~\ref{conj:main} is open. The letters are quoted in a few words only.
+
+\begin{thebibliography}{99}
+\bibitem{aldrovandinoohi} E.~Aldrovandi, B.~Noohi, Butterflies I: morphisms of 2-group stacks, \emph{Adv.\ Math.} 221 (2009), 687--773, \href{https://arxiv.org/abs/0808.3627}{arXiv:0808.3627}.
+\bibitem{baues} H.-J.~Baues, \emph{Homotopy type and homology}, Oxford Mathematical Monographs, Oxford University Press, 1996.
+\bibitem{breen1975} L.~Breen, Un théorème d'annulation pour certains $\mathrm{Ext}^i$ de faisceaux abéliens, \emph{Ann.\ Sci.\ École Norm.\ Sup.}\ (4) 8 (1975), 339--352, \href{https://doi.org/10.24033/asens.1291}{doi:10.24033/asens.1291}.
+\bibitem{breen1978} L.~Breen, Extensions du groupe additif, \emph{Publ.\ Math.\ IHÉS} 48 (1978), 39--125, \href{https://doi.org/10.1007/BF02684313}{doi:10.1007/BF02684313}.
+\bibitem{fls} V.~Franjou, J.~Lannes, L.~Schwartz, Autour de la cohomologie de MacLane des corps finis, \emph{Invent.\ Math.} 115 (1994), 513--538, \href{https://doi.org/10.1007/BF01231771}{doi:10.1007/BF01231771}.
+\bibitem{johnsonosorno} N.~Johnson, A.~M.~Osorno, Modeling stable one-types, \emph{Theory Appl.\ Categ.} 26 (2012), no.~20, 520--537, \href{https://arxiv.org/abs/1201.2686}{arXiv:1201.2686}.
+\bibitem{kaledin} D.~Kaledin, Bokstein homomorphism as a universal object, \href{https://arxiv.org/abs/1510.06258}{arXiv:1510.06258}.
+\bibitem{pirashvili} T.~Pirashvili, Polynomial functors over finite fields, Séminaire Bourbaki 1999/2000, \emph{Astérisque} 276 (2002), 369--388.
+\bibitem{problems} M.~Hua, Open questions from Grothendieck's Montpellier notes: thirteen statements a formalisation could not reach, Hexagon 2611.00125.
+\bibitem{sga4} M.~Artin, A.~Grothendieck, J.-L.~Verdier (eds.), \emph{Théorie des topos et cohomologie étale des schémas} (SGA~4), Lecture Notes in Math.\ 269, 270, 305, Springer, 1972--1973.
+\end{thebibliography}
+\end{document}

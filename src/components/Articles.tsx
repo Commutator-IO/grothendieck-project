@@ -34,8 +34,11 @@ export const STARS: Record<string, 1 | 2 | 3> = {
   'article-bigon': 2,
   'article-mclarty': 2,
   'article-lemma9': 2,
+  'article-picard': 2,
 };
 
+// The modernised readings (ids « reading-<cote> ») are greyed: new readings are paused since 2026-09-23, and these
+// stay listed but recede beside the articles.
 export function Articles({ id = 'articles', title = 'The articles', items, titlesOnly = false }: { id?: string; title?: string; items: ArticleItem[]; titlesOnly?: boolean }) {
   const pill = 'rounded-full border border-ink-200 px-3 py-0.5 text-[12.5px] text-ink-700 transition hover:border-brand-400 hover:text-brand-700';
   return (
@@ -43,7 +46,7 @@ export function Articles({ id = 'articles', title = 'The articles', items, title
       <H2 id={id}>{title}</H2>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {items.map((a) => (
-          <article key={a.id} id={a.id} className="card flex scroll-mt-20 flex-col px-5 py-4">
+          <article key={a.id} id={a.id} className={`card flex scroll-mt-20 flex-col px-5 py-4 ${a.id.startsWith('reading-') ? 'opacity-50 grayscale' : ''}`}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-400">{a.lang}</p>
             <h3 className="mt-1 text-[15px] font-semibold italic leading-snug text-ink-900">
               {a.title}
