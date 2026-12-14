@@ -868,8 +868,10 @@ copyFileSync(resolve(root, 'docs/bridges/notes-fr.pdf'), resolve(served, 'grothe
 copyFileSync(resolve(root, 'docs/dualities/article.pdf'), resolve(served, 'grothendieck-dualities.pdf'));
 // An exercise of Grothendieck and Lemma 9 of Lochak–Schneps (docs/lemma9/), a draft note.
 copyFileSync(resolve(root, 'docs/lemma9/article.pdf'), resolve(served, 'grothendieck-lemma9.pdf'));
+copyFileSync(resolve(root, 'docs/lemma9/note-fr.pdf'), resolve(served, 'grothendieck-lemma9-note-fr.pdf'));
 // The symmetry invariant of a Picard stack, Grothendieck's letter to Deligne of 1974 (docs/picard/), a draft.
 copyFileSync(resolve(root, 'docs/picard/article.pdf'), resolve(served, 'grothendieck-picard.pdf'));
+copyFileSync(resolve(root, 'docs/picard/note-fr.pdf'), resolve(served, 'grothendieck-picard-note-fr.pdf'));
 // The carbon article (docs/carbon/), a draft: what the project cost in energy and CO2e.
 copyFileSync(resolve(root, 'docs/carbon/article.pdf'), resolve(served, 'grothendieck-carbon.pdf'));
 // The sixth, the statements read in Bourbaki rédactions and proved in Lean (docs/bourbaki-lean/).

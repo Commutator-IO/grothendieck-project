@@ -279,6 +279,7 @@ const DRAFTS: ArticleItem[] = [
     what: "Draft note. Folder 145, p. 35 (1981) leaves as « Exercice ! » that l_∞^p l₁^p l₀^p = 1, for a unit p and l_∞ l₁ l₀ = 1 in the profinite free group, forces p = 1; Lochak and Schneps assert the same fact without proof in Lemma 9 of their 1997 Inventiones paper, in other variables and for another range of exponents. The note gives the change of variables, compares the two ranges, and proves by a dihedral quotient, checked in Lean, that the relation holds exactly for p ∈ {0, 1} in Ẑ. Probably folklore; no priority claimed.",
     pdf: '/article/grothendieck-lemma9.pdf',
     src: 'docs/lemma9/article.tex',
+    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-lemma9-note-fr.pdf' }],
   },
   {
     id: 'article-picard',
@@ -287,6 +288,7 @@ const DRAFTS: ArticleItem[] = [
     what: "Draft, unchecked by a specialist. Folder 134-1, p. 5: Grothendieck claims, « sauf erreur », that every homomorphism M → ₂N is the symmetry invariant of a Picard stack, and withdraws the argument in February 1975. The obstruction is written as a natural k-invariant in Ext³; in the universal case, the identity functor of 𝔽₂-vector spaces with values in abelian groups, the computation of Franjou, Lannes and Schwartz gives an obstruction group ℤ/2, assuming two facts not yet checked. Conjecture: the obstruction is its generator, so the claim of 1974 fails.",
     pdf: '/article/grothendieck-picard.pdf',
     src: 'docs/picard/article.tex',
+    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-picard-note-fr.pdf' }],
   },
   {
     id: 'article-dualities',

@@ -1,0 +1,114 @@
+% Note de lecture, en français, accompagnant docs/picard/article.tex : la question de la lettre à
+% Deligne de 1974, reprise depuis le début, sur un ton pédagogique. Compilée par tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+\newtheorem{exemple}{Exemple}
+
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+
+\title[Note de lecture : l'invariant de symétrie d'un champ de Picard]{L'invariant de symétrie d'un champ de Picard,\\ note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{14 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cette note accompagne le brouillon en anglais \emph{Realising the symmetry invariant of a Picard stack} (\nolinkurl{docs/picard/article.tex}). Elle explique, à partir d'exemples, ce qu'est une catégorie de Picard et son invariant de symétrie, la question que Grothendieck pose à Deligne en 1974, pourquoi elle se ramène à un seul calcul, et où en est ce calcul. Rien n'y est démontré de neuf ; le brouillon lui-même n'a été relu par aucun spécialiste, et sa conclusion principale reste une conjecture.
+\end{abstract}
+
+\section{L'histoire en bref}
+
+Le 27 août 1974, Grothendieck écrit à Deligne (cote~134-1, page~5) qu'il sait démontrer, \og sauf erreur \fg, un énoncé sur les champs de Picard : tout \og invariant de symétrie \fg\ possible est réalisé par un tel champ. Il ajoute que l'obstruction vit dans un groupe $\Ext^3$, et qu'un argument \og universel \fg\ montre qu'elle est nulle. Il n'écrit pas l'argument.
+
+Le 5 février 1975, dans une lettre à Breen, il se rétracte : la réduction au cas universel est juste, mais le calcul qui donnait la nullité était faux. Il ne dit pas si l'obstruction est nulle ou non. La question est restée ouverte ; c'est le problème~10 de l'article sur les problèmes ouverts du fonds (Hexagon 2611.00125).
+
+\section{Les catégories de Picard, par l'exemple}
+
+\subsection{Un groupe où l'égalité est remplacée par un isomorphisme}
+Un groupe abélien est un ensemble muni d'une addition commutative. Une \emph{catégorie de Picard} est la même chose \og un cran plus haut \fg : au lieu d'éléments, des objets ; au lieu d'égalités, des isomorphismes. On sait \og ajouter \fg\ deux objets, $x \otimes y$ ; l'addition est associative et commutative, mais seulement à isomorphisme près, et ces isomorphismes doivent être cohérents entre eux. Enfin, chaque objet a un inverse.
+
+L'exemple qui donne son nom à la notion : les fibrés en droites sur un espace $X$. Le produit tensoriel de deux fibrés en droites en est encore un ; l'ordre ne compte pas, à l'isomorphisme $L \otimes L' \simeq L' \otimes L$ près ; et $L \otimes L^{-1}$ est trivial. Les classes d'isomorphisme forment le groupe de Picard de $X$.
+
+\subsection{Deux groupes attachés à une catégorie de Picard}
+D'une catégorie de Picard $P$ on extrait deux groupes abéliens :
+\begin{itemize}
+\item $M = \pi_0(P)$, l'ensemble des objets à isomorphisme près, qui est un groupe pour $\otimes$ ;
+\item $N = \pi_1(P)$, le groupe des automorphismes de l'objet neutre.
+\end{itemize}
+Pour les fibrés en droites, $M$ est le groupe de Picard et $N$ le groupe des fonctions inversibles sur $X$ (un automorphisme du fibré trivial est la multiplication par une telle fonction). On dit que $P$ est \emph{épinglé} par $(M, N)$ quand on s'est donné ces deux identifications.
+
+\subsection{L'invariant de symétrie}
+La commutativité est un isomorphisme $c_{x,y} : x \otimes y \to y \otimes x$. Quand $x = y$, c'est un automorphisme de $x \otimes x$, donc, à translation près, un élément de $N$. On obtient une application
+\[
+\varepsilon : M \to N, \qquad x \mapsto c_{x,x}.
+\]
+Comme $c_{x,x}$ composé avec lui-même redonne l'identité, $\varepsilon(x)$ est d'ordre au plus~$2$ : $\varepsilon$ prend ses valeurs dans ${}_2N$, la partie de $N$ tuée par~$2$. On montre que $\varepsilon$ est un homomorphisme. Quand $\varepsilon = 0$, la catégorie est dite \emph{stricte}.
+
+\begin{exemple}[Les super-espaces vectoriels]
+Prenons les droites $\Z/2$-graduées : une droite paire ou impaire. Leur produit tensoriel est gradué par la somme des degrés. La règle des signes de Koszul impose que, pour une droite impaire $L$, l'échange des deux facteurs de $L \otimes L$ soit la multiplication par $-1$. Ici $M = \Z/2$ (pair ou impair), $N = k^*$, et $\varepsilon$ envoie la classe impaire sur $-1 \in {}_2N$. C'est l'exemple type d'une catégorie de Picard non stricte.
+\end{exemple}
+
+\section{La question}
+
+Sur un ensemble, tout est connu : pour chaque triple $(M, N, \varepsilon)$, avec $\varepsilon : M \to {}_2N$ un homomorphisme, il existe une catégorie de Picard qui le réalise, et elle est unique à équivalence près.
+
+Grothendieck pose la question \og en famille \fg : sur un \emph{topos}, c'est-à-dire, pour fixer les idées, au-dessus d'un espace $X$, avec des faisceaux $M$ et $N$ à la place des groupes, et un \emph{champ} de Picard à la place de la catégorie. Le champ est une catégorie de Picard qui varie avec l'ouvert de $X$, et qui se recolle. La question devient :
+\begin{quote}
+Tout homomorphisme de faisceaux $M \to {}_2N$ est-il l'invariant de symétrie d'un champ de Picard épinglé par $(M, N)$ ?
+\end{quote}
+Localement, oui, puisque c'est vrai pour les groupes. La difficulté est de recoller les solutions locales : c'est typiquement un problème d'obstruction, et l'obstruction vit dans un groupe de cohomologie, ici $\Ext^3(M, N)$.
+
+Pour les champs stricts, la réponse est connue depuis SGA~4 (exposé~XVIII, Deligne) : ils sont classés par le groupe $\Ext^2(M, N)$, qui joue le rôle des extensions \og de degré deux \fg.
+
+\section{Le brouillon, étape par étape}
+
+\subsection{Une suite exacte}
+Le brouillon range les champs de Picard épinglés par $(M, N)$ dans une suite exacte
+\[
+0 \to \Ext^2(M, N) \to \{\text{champs de Picard}\} \xrightarrow{\ \varepsilon\ } \Hom(M, {}_2N) \xrightarrow{\ o\ } \Ext^3(M, N).
+\]
+Elle se lit de gauche à droite : les champs stricts sont ceux d'invariant nul et sont classés par $\Ext^2$ ; un homomorphisme $M \to {}_2N$ est réalisé exactement quand son obstruction $o$ est nulle. La question de Grothendieck est donc : \emph{l'application $o$ est-elle nulle\,?} Nous pensons que cette suite est celle que la lettre appelle $(*)$, et dont la page~6 demande si \og les compétences \fg\ (Quillen, Breen, Illusie) la connaissent.
+
+L'outil est la topologie algébrique : une catégorie de Picard est la même chose qu'un \og spectre \fg\ n'ayant que deux groupes d'homotopie, $M$ et $N$, et l'invariant de symétrie y devient l'action de l'application de Hopf~$\eta$. Le brouillon admet que cette traduction marche aussi sur un topos, sans le démontrer.
+
+\subsection{Le cas universel}
+La réduction de Grothendieck, qu'il maintient en 1975, est la suivante. Il existe un topos, dit \emph{classifiant}, qui porte un \og $\F$-espace vectoriel universel \fg\ $U$ : tout faisceau d'espaces vectoriels sur $\F$, sur n'importe quel topos, s'en déduit par image réciproque. Il suffit donc de traiter un seul cas, $M = N = U$ et l'identité : si l'obstruction y est nulle, elle l'est partout ; sinon, on a un contre-exemple.
+
+Ce topos classifiant a une description très concrète : ses faisceaux abéliens sont simplement les \emph{foncteurs} qui associent un groupe abélien à chaque espace vectoriel de dimension finie sur $\F$. L'objet universel $U$ est le foncteur identité $I$, qui associe à $V$ le groupe $V$ lui-même. Le groupe d'obstruction devient $\Ext^3(I, I)$, calculé dans cette catégorie de foncteurs.
+
+\subsection{Le calcul de l'obstruction}
+Ces groupes $\Ext$ entre foncteurs sont bien étudiés. Franjou, Lannes et Schwartz ont montré en 1994 que, pour les foncteurs à valeurs dans les $\F$-espaces vectoriels, $\Ext^k(I, I)$ vaut $\F$ en degré pair et $0$ en degré impair. Ici les foncteurs sont à valeurs dans les groupes abéliens, ce qui décale un peu le calcul. En admettant deux faits que nous n'avons pas encore vérifiés dans la littérature, le brouillon en déduit
+\[
+\Ext^1(I, I) = \Ext^2(I, I) = 0, \qquad \Ext^3(I, I) \simeq \Z/2.
+\]
+Deux conséquences. D'abord, le groupe où vit l'obstruction n'est pas nul : la nullité de tous les $\Ext^i$, $i \ge 1$, que Grothendieck avait cru obtenir en 1974, est fausse, ce qui s'accorde avec sa rétractation. Ensuite, la question se réduit à un seul bit : l'obstruction de l'identité est-elle l'élément nul ou l'élément non nul de $\Z/2$\,?
+
+\subsection{La conjecture}
+Le brouillon conjecture qu'elle est non nulle, et donc que l'énoncé de 1974 est faux. Il en donne trois raisons, aucune n'étant une preuve :
+\begin{enumerate}
+\item sur un point, la catégorie de Picard qui réalise $(\Z/2, \Z/2, \mathrm{id})$ correspond au spectre de Moore modulo~$2$, dont l'identité est d'ordre~$4$ et non~$2$ ; on s'attend à ce que ce phénomène empêche de la choisir de façon fonctorielle en l'espace vectoriel ;
+\item Baues a montré un défaut de fonctorialité du même genre, un cran plus bas, pour les espaces de Moore stables ;
+\item l'obstruction s'identifie à une classe de degré~$2$ liée au carré de Steenrod $Sq^2$, qu'on s'attend à trouver non nulle.
+\end{enumerate}
+
+\section{Ce qui reste à faire}
+
+Trois points doivent être vérifiés par un spécialiste avant que le brouillon puisse aller plus loin : la traduction des champs de Picard en spectres sur un topos ; les deux faits admis dans le calcul de $\Ext^3(I, I)$ ; et, surtout, le calcul de l'obstruction elle-même, qui déciderait la question. Une réponse dans un sens ou dans l'autre ferait un énoncé net : soit Grothendieck avait raison en 1974 malgré un calcul faux, soit sa rétractation de 1975 était justifiée et il existe un contre-exemple sur le topos classifiant.
+
+Les lettres ne sont citées ici que par quelques mots, conformément à la règle des ayants droit.
+
+\end{document}

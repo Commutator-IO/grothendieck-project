@@ -1,0 +1,101 @@
+% Note de lecture, en français, accompagnant docs/lemma9/article.tex : l'exercice de la cote 145
+% et le lemme 9 de Lochak–Schneps, repris depuis le début, sur un ton pédagogique. Compilée par tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\Fh}{\widehat F}
+
+\title[Note de lecture : un exercice de Grothendieck et le lemme 9]{Un exercice de Grothendieck et le lemme~9 de Lochak--Schneps,\\ note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{14 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cette note accompagne la note en anglais \emph{An exercise of Grothendieck and Lemma 9 of Lochak--Schneps} (\nolinkurl{docs/lemma9/article.tex}). Elle reprend les objets depuis le début, sans supposer connus les groupes profinis, explique pourquoi l'énoncé est plus délicat qu'il n'y paraît, puis suit la démonstration par un quotient diédral. Rien n'y est démontré de neuf ; en cas de désaccord, la note anglaise fait foi.
+\end{abstract}
+
+\section{La question}
+
+Sur la page~35 de la cote~145 du fonds de Montpellier (\emph{Printemps 81}), Grothendieck ramène une question sur certaines symétries à un énoncé de théorie des groupes, qu'il laisse en \og Exercice\,! \fg. Le voici. On prend trois éléments $l_0, l_1, l_\infty$ d'un groupe, liés par une seule relation,
+\[
+l_\infty\, l_1\, l_0 = 1,
+\]
+et l'on élève chacun à la même puissance $p$. A-t-on encore
+\[
+(14)\qquad l_\infty^{\,p}\, l_1^{\,p}\, l_0^{\,p} = 1 \ ?
+\]
+Pour $p = 1$, oui : c'est la relation de départ. Pour $p = 0$, oui aussi, trivialement. Grothendieck affirme qu'il n'y a pas d'autre exposant inversible, au sens qu'on va préciser.
+
+Pourquoi n'est-ce pas évident ? Dans un groupe commutatif, on pourrait regrouper les facteurs, et l'on aurait $l_\infty^p l_1^p l_0^p = (l_\infty l_1 l_0)^p = 1$ pour tout $p$. Toute la question tient donc à la non-commutativité. Il faut choisir le groupe où l'on travaille de sorte que $l_0$ et $l_1$ soient \og aussi libres que possible \fg : c'est le groupe libre sur deux lettres, ou plutôt sa version profinie.
+
+\section{Les objets}
+
+\subsection{Le groupe libre et ses quotients finis}
+Le groupe libre $F$ sur $l_0, l_1$ est formé des mots en $l_0, l_1$ et leurs inverses, sans autre relation que $l_0 l_0^{-1} = 1$. On pose $l_\infty = (l_1 l_0)^{-1}$, de sorte que $l_\infty l_1 l_0 = 1$. Géométriquement, $F$ est le groupe fondamental de la sphère privée de trois points $0, 1, \infty$ : $l_0$, $l_1$, $l_\infty$ sont des lacets autour de chacun d'eux, et un lacet qui entoure les trois points se contracte, d'où la relation.
+
+Un \emph{quotient fini} de $F$ s'obtient en envoyant $l_0$ et $l_1$ sur deux éléments quelconques d'un groupe fini $G$ : comme $F$ est libre, il n'y a aucune condition à vérifier, et tout couple d'éléments de $G$ convient.
+
+\subsection{Les entiers profinis}
+Un \emph{entier profini} $p \in \Zh$ est la donnée, pour chaque entier $N \ge 1$, d'un résidu $p_N \in \mathbb Z/N$, ces résidus étant compatibles : si $N$ divise $N'$, $p_{N'}$ se réduit en $p_N$. Les entiers ordinaires en sont des exemples, mais il y en a beaucoup d'autres, car on peut choisir indépendamment les composantes en chaque nombre premier. Un entier profini est \emph{inversible} quand tous ses résidus le sont ; il est \emph{impair} quand $p_2 = 1$.
+
+Dans un groupe fini $G$, la puissance $g^p$ a un sens : c'est $g^{p_N}$, avec $N$ l'ordre de $G$.
+
+\subsection{Le groupe libre profini}
+Le groupe libre profini $\Fh$ rassemble tous les quotients finis de $F$ à la fois. Pour ce qui suit, une seule propriété compte : une égalité est vraie dans $\Fh$ si et seulement si elle est vraie dans tous les quotients finis, c'est-à-dire pour tout groupe fini $G$ et tout choix de deux éléments de $G$ à la place de $l_0$ et $l_1$. C'est aussi la façon dont la preuve en Lean formule la relation (14), Mathlib n'ayant pas le groupe libre profini.
+
+\section{Le même énoncé chez Lochak et Schneps}
+
+Le groupe de Grothendieck--Teichmüller $\widehat{\mathrm{GT}}$, introduit par Drinfeld, est formé de couples $(\lambda, f)$ soumis à trois relations. Lochak et Schneps l'écrivent avec trois générateurs $x, y, z$ vérifiant $xyz = 1$. Quand $f = 1$, la deuxième relation devient
+\[
+z^m\, y^m\, x^m = 1,
+\]
+et la démonstration de leur lemme~9 (\emph{Invent.\ Math.} 127, 1997, p.~583) affirme sans argument qu'elle n'a lieu que pour $m \in \{0, -1\}$.
+
+C'est le même énoncé que l'exercice de Grothendieck, à un changement de variables près : en posant $l_\infty = z^{-1}$, $l_1 = y^{-1}$, $l_0 = x^{-1}$ et $p = -m$, on a $l_\infty l_1 l_0 = (xyz)^{-1} = 1$ et $l_\infty^p l_1^p l_0^p = z^m y^m x^m$. La conclusion $m \in \{0, -1\}$ devient $p \in \{0, 1\}$.
+
+Les deux énoncés ne portent pas sur les mêmes exposants. Grothendieck suppose $p$ inversible. Lochak et Schneps supposent $1 - 2p$ inversible. Aucune des deux hypothèses n'entraîne l'autre : $p = -1$ est inversible, mais $1 - 2p = 3$ ne l'est pas ; inversement, l'entier profini $e$ qui vaut $0$ en~$2$ et $1$ en chaque premier impair n'est pas inversible, alors que $1 - 2e$ l'est. La note anglaise démontre l'énoncé pour tous les exposants à la fois, ce qui règle les deux.
+
+\section{La démonstration}
+
+\begin{proposition}
+Pour $p \in \Zh$, on a $l_\infty^p l_1^p l_0^p = 1$ dans $\Fh$ si et seulement si $p = 0$ ou $p = 1$.
+\end{proposition}
+
+L'idée est de trouver un seul groupe fini, assez simple, où l'on voit tout. Le bon choix est le \emph{groupe diédral} $D_N$, groupe des symétries d'un polygone régulier à $N$ côtés, d'ordre $2N$. Il contient des réflexions, qui sont d'ordre~$2$, et des rotations. Le produit de deux réflexions $s, t$ bien choisies est la rotation $r = ts$ d'un $N$-ième de tour, qui est d'ordre~$N$.
+
+Envoyons $l_0$ sur $s$ et $l_1$ sur $t$, ce qui est permis puisque le groupe est libre. Alors $l_\infty = (l_1 l_0)^{-1}$ va sur $r^{-1}$. Calculons l'image de $l_\infty^p l_1^p l_0^p$.
+
+\emph{Si $p$ est impair}, une réflexion élevée à une puissance impaire reste elle-même : $s^p = s$, $t^p = t$. L'image vaut donc $r^{-p}\, t s = r^{-p} r = r^{1-p}$. Si la relation a lieu, $r^{1-p} = 1$, donc $p \equiv 1 \pmod N$. Comme c'est vrai pour tout $N$, tous les résidus de $p$ sont ceux de $1$ : $p = 1$.
+
+\emph{Si $p$ est pair}, $s^p = t^p = 1$, et l'image vaut $r^{-p}$. Si la relation a lieu, $p \equiv 0 \pmod N$ pour tout $N$, donc $p = 0$.
+
+Tout entier profini est pair ou impair, ce qui achève la preuve. Elle tient en quelques lignes, et c'est l'édition qui la donne : la page n'en écrit aucune, Lochak et Schneps non plus.
+
+\begin{remarque}[Pourquoi un groupe diédral, et pas un $p$-groupe]
+On pourrait croire que les calculs habituels, nombre premier par nombre premier (dans les quotients pro-$\ell$), suffisent. Ce n'est pas le cas. L'entier $e$ du \S3 agit comme $0$ sur la partie d'ordre une puissance de~$2$ et comme $1$ sur la partie d'ordre impair ; dans un groupe fini nilpotent, produit de ses sous-groupes de Sylow, la relation est donc vraie pour $p = e$. Elle est pourtant fausse dans $D_3$, d'ordre $6 = 2 \times 3$. Il faut un quotient dont l'ordre mêle deux nombres premiers, et le groupe diédral en est le plus simple. C'est aussi pourquoi l'argument qui précède le lemme~9, mené premier par premier, ne pouvait pas donner l'énoncé profini.
+\end{remarque}
+
+\section{Ce qui est vérifié, et ce qui ne l'est pas}
+
+La proposition est démontrée en Lean (\nolinkurl{Grothendieck/NumberTheory/Folder145.lean}, dépôt GrothendieckArchivesProofs) : un entier profini y est une famille compatible de résidus, et la relation est lue dans tous les groupes finis, comme au \S2. Restent hors de Lean le passage de $\Fh$ à ses quotients finis, qui est standard, et le changement de variables du \S3.
+
+La lecture de la page~35 est une transcription faite par un modèle, qu'aucune personne n'a vérifiée sur le fac-similé ; le mot qui porte la réduction (\og revient au même \fg) est noté douteux. La note ne revendique aucune priorité : le fait est élémentaire et relève sans doute du folklore. Une recherche dans les articles de Lochak--Schneps, Harbater--Schneps, Nakamura, Drinfeld, Furusho et Enriquez n'a trouvé aucune démonstration de l'énoncé profini ; restent à lire l'article d'Ihara de 1994 et le livre de Ribes et Zalesskii.
+
+\end{document}
