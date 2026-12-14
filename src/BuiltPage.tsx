@@ -58,7 +58,7 @@ const PREPRINTS: ArticleItem[] = [
     what: "Grothendieck's letter to Kostant of 22 October 1969 asks two questions on quadruples (T, B, T', B') with T, T' maximal tori in apposition. Are B and B' in general position? When B is the Borel subgroup defining the cyclic element, yes, in every type: all |W| Borel subgroups through its centraliser are opposite to B, a short consequence of Kostant (1959) and of a lemma of Bălibanu (2023), given in full and formalised in Lean 4 for the flag forms of the classical types. For another Borel subgroup through T the answer is no in general, already in type A₃ (a counterexample of hexagon:2612.01515, checked in Lean). Is there a distinguished class, invariant under the exterior automorphisms? Not in type A₂ₗ, where the exterior automorphism fixes no class; elsewhere, in rank at least 2, a construction with the Coxeter plane gives a canonical pair of classes, exchanged by the sign of the lowest root vector, and computations list the invariant classes up to A₆ and D₅.",
     pdf: '/article/grothendieck-kostant.pdf',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01016v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01016v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-kostant-note-fr.pdf' },
     ],
