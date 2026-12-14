@@ -22,6 +22,10 @@ sont des bijections réciproques entre graphes circularisés sans sommet isolé 
 Si $D$ est fini et que $\rho_C$ n'a qu'un cycle, le graphe est connexe.
 \end{enonce}
 
+\begin{enonce}[Critère encadré de la page 9, sous forme combinatoire{\protect\verifie[\leanblobmain]{Combinatorics/Folder152Criterion}}]
+Soit $n \geq 1$ et soit un contour formé d'un seul polygone à $2n$ côtés numérotés dans l'ordre, $\rho_C$ étant la rotation $x \mapsto x + 1 \bmod 2n$, muni d'une involution de recollement sans point fixe $\sigma_C$. Le graphe associé a au plus $n + 1$ sommets ; il en a exactement $n + 1$, c'est-à-dire qu'il est un arbre, si et seulement si $\sigma_C$ est sans croisement : il n'existe pas $a < b < \sigma_C(a) < \sigma_C(b)$.
+\end{enonce}
+
 \begin{remarque}
 La tête de la page~9, $\rho_\Gamma = \rho_C$, est incompatible avec le tableau dès que $D$ n'est pas vide : jointe à $\rho_C = \rho_\Gamma \sigma_\Gamma$, elle forcerait $\sigma_\Gamma = \mathrm{id}$.
 \end{remarque}
@@ -32,6 +36,10 @@ Tout repose sur $\sigma^2 = \mathrm{id}$ pour une involution. Partant de $(\sigm
 
 \begin{proof}[Démonstration de la connexité]
 Soient $a, b \in D$. Comme $\rho_C$ n'a qu'un cycle et que $D$ est fini, il existe un entier $k \geq 0$ tel que $b = \rho_C^{\,k}(a)$. Raisonnons par récurrence sur $k$. Pour $k = 0$, $b = a$. Si $\rho_C^{\,k}(a)$ est relié à $a$, alors $\rho_C^{\,k+1}(a) = \rho_\Gamma\bigl(\sigma_\Gamma(\rho_C^{\,k}(a))\bigr)$ l'est aussi, par un pas $\sigma_\Gamma$ suivi d'un pas $\rho_\Gamma$.
+\end{proof}
+
+\begin{proof}[Démonstration du critère]
+Le graphe est connexe par l'énoncé précédent et a $n$ arêtes, les paires de $\sigma_C$ ; il est donc un arbre exactement quand il a $n + 1$ sommets, les cycles de $\rho_\Gamma = \rho_C \sigma_C$. On raisonne par récurrence sur $n$, le cas $n = 1$ étant immédiat. Si deux côtés consécutifs $x$ et $x + 1$ sont recollés, $x + 1$ est un point fixe de $\rho_\Gamma$ et $\rho_\Gamma$ envoie $x$ sur $x + 2$ ; retirer ces deux côtés donne un polygone à $2n - 2$ côtés, enlève exactement un cycle, et ne crée ni ne supprime de croisement, puisqu'un croisement ne peut pas passer par deux côtés consécutifs. S'il n'y a pas de tels côtés, $\rho_\Gamma$ n'a pas de point fixe, donc au plus $n$ cycles ; et $\sigma_C$ a un croisement, car un recollement sans croisement recolle toujours deux côtés consécutifs : un arc $a < \sigma_C(a)$ de longueur minimale. La preuve de la lecture passe par le genre de la surface recollée, que Mathlib n'a pas ; celle-ci n'en a pas besoin. La réciproque \q{arbre $\Rightarrow$ un seul polygone} demanderait la borne du genre pour les cartes à plusieurs faces et n'est pas formalisée.
 \end{proof}
 
 \begin{proof}[Démonstration de la remarque]
@@ -80,4 +88,4 @@ L'équivalence est le dictionnaire classique des cartes combinatoires, où les f
 L'équivalence est établie sur les objets, les deux données vivant sur le même ensemble ; les morphismes ne sont examinés ni ici ni sur la page.
 \end{remarque}
 
-\rubrique{Non démontré ici} Les plongements dans une surface orientée et les circularisations (page~4) ; le critère encadré des arbres (page~9) ; la fonctorialité ; les pages~2, 3 et~10 à~12.
+\rubrique{Non démontré ici} Les plongements dans une surface orientée et les circularisations (page~4) ; dans le critère encadré de la page~9, le sens \q{arbre $\Rightarrow$ un seul polygone} ; la fonctorialité ; les pages~2, 3 et~10 à~12.
