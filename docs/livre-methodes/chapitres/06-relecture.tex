@@ -134,6 +134,82 @@ commentaire qu'elle prolonge et depuis le chapitre concerné. Quand une passe ch
 constat, on met à jour les issues qui le citaient : une issue qui reprend un commentaire
 retiré induit en erreur ceux qui la liront.
 
+\paragraph{Réfuter, puis corriger.} Un énoncé faux n'est que la moitié d'un constat. On
+démontre en Lean sa négation sur le plus petit contre-exemple qu'on trouve, puis la forme
+corrigée : l'hypothèse qui manquait, le terme de reste oublié, la constante agrandie. Les deux
+portent des noms qui se répondent (\texttt{not\_theorem\_2\_4\_8} et
+\texttt{theorem\_2\_4\_8\_corrected}, par exemple), si bien qu'on retrouve l'un depuis l'autre.
+Un énoncé vide, comme une inégalité dont la valeur absolue est sortie de l'espérance et qui
+devient trivialement vraie, se traite de même : on formalise la lecture qu'on croit voulue, et
+l'on dit qu'on l'a choisie.
+
+\paragraph{Dire le cadre.} Quand mathlib n'a pas la théorie du texte, on démontre l'énoncé dans
+un cadre où elle suffit : un nombre fini de variables, un espace d'états fini, un temps
+découpé en cellules. Chaque énoncé dit le sien (« forme finie », « discrétisé »), le tableau
+d'état aussi, et le rapport ne présente jamais une forme finie comme l'énoncé du texte.
+Un cadre fini a pourtant sa valeur propre : il suffit souvent à réfuter, puisqu'un
+contre-exemple fini réfute aussi l'énoncé général.
+
+\paragraph{Refaire le tri.} Le tri du chapitre~\ref{ch:lean} vieillit vite. Les bibliothèques
+grandissent, et celles qu'on a déjà épinglées contiennent souvent plus qu'on ne croit. On
+refait donc le tri des énoncés ouverts à chaque mise à jour, en cherchant dans le code des
+dépendances elles-mêmes, et non dans le souvenir qu'on en a ou dans ce que l'assistant en a dit
+la dernière fois.
+
+\begin{exemple}
+Plusieurs semaines après le premier tri, une relecture du tableau d'état a montré que des
+énoncés marqués « hors de portée, faute de théorie » ne l'étaient plus : les dépendances
+déjà épinglées contenaient des limites de graphes denses, des mesures aléatoires de Poisson
+et un calcul de Malliavin, que le projet n'importait pas. Une vingtaine d'énoncés, sur une
+cinquantaine encore ouverts, sont repassés dans la catégorie atteignable ; les plus simples
+se sont démontrés dans la journée. Pour les autres, la raison du blocage reste écrite :
+une théorie précise qui manque, pas un renvoi vague à la bibliothèque.
+\end{exemple}
+
+\paragraph{Les erreurs du relecteur.} L'assistant se trompe aussi en relisant, et ses erreurs
+entrent dans le rapport avec la même assurance que les vraies. Ce sont des contrôles, pas une
+relecture de plus, qui les arrêtent.
+
+\begin{exemple}
+Trois erreurs du relecteur, dans la même semaine. Un identifiant DOI donné de mémoire dans une
+consigne pointait vers un autre article ; la vérification sur Crossref l'a corrigé avant toute
+citation. Un erratum rédigé à la main déclarait un modèle « échangeable seulement si toutes les
+probabilités sont égales » ; en formalisant le contre-exemple, on a vu que c'était trop dire,
+puisque le modèle l'est aussi quand une classe est vide, et l'erratum est devenu « pas
+échangeable en général ». Enfin, une affirmation « absent de la bibliothèque » datait d'une
+version antérieure.
+\end{exemple}
+
+Une erreur du relecteur se corrige dans le rapport comme les autres, et la version suivante
+de la lettre à l'auteur la signale comme corrigée.
+
+\paragraph{Des contrôles qui ne dépendent pas de l'assistant.} Avant de dire un énoncé
+démontré, on fait tourner, à chaque modification et dans l'intégration continue, des
+contrôles que personne ne peut convaincre :
+\begin{itemize}
+  \item les axiomes de chaque théorème (chapitre~\ref{ch:lean}) ;
+  \item le rejeu de toutes les déclarations du dépôt dans le noyau de Lean, hors de la
+        compilation qui les a produites ;
+  \item la recherche de doublons, qui compare chaque énoncé du dépôt à ceux des
+        bibliothèques et signale ceux qui y sont déjà, parfois sous des hypothèses plus
+        faibles : on cite alors la bibliothèque au lieu de redémontrer ;
+  \item la liste des définitions propres au dépôt dont dépend chaque énoncé.
+\end{itemize}
+Le dernier contrôle trie les énoncés. Ceux qui ne parlent que de mathlib se lisent sans faire
+confiance au projet ; on les recopie dans un fichier d'énoncés publics, démontrés à part et
+comparés par Comparator (chapitre~\ref{ch:publier}). Un lecteur sceptique n'a plus qu'à lire
+ce fichier : si l'énoncé y dit ce que le texte dit, la machine garantit le reste.
+
+\paragraph{La lettre à l'auteur.} Le rapport reste un document de travail ; ce qu'on envoie à
+l'auteur est une lettre, écrite dans sa langue, courte, et ordonnée pour lui. On y sépare les
+énoncés faux, les preuves à reprendre, les hypothèses à énoncer, les coquilles, la
+bibliographie, puis, à part, ce qu'on a trouvé en chemin (une constante plus fine, un énoncé
+plus général) et ce qu'on a vérifié exactement tel qu'il est écrit. Cette dernière rubrique
+compte autant que les autres : elle dit à l'auteur ce qu'il n'a plus à vérifier. Chaque point
+renvoie au fichier Lean ou à la page du rapport qui l'appuie. La lettre attend en brouillon,
+dans une issue, et chaque passe la met à jour ; on ne l'envoie qu'une fois, quand plus rien ne
+bouge.
+
 \begin{tipblock}
 GitHub interprète le Markdown avant les formules : dans \verb+$a_{n}\|x\|$+, les
 barres obliques inverses et les soulignés disparaissent parfois. Écrire les formules en ligne
