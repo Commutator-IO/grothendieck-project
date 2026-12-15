@@ -1,0 +1,128 @@
+% Note de lecture, en français, accompagnant docs/surf/article.tex : l'énoncé de la cote 59 sur les
+% surfaces abéliennes, repris depuis le début, sur un ton pédagogique. Compilée par tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+\newtheorem{exemple}{Exemple}
+
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\title[Note de lecture : surfaces abéliennes et caractéristique d'Euler paire]{Surfaces abéliennes polarisées de caractéristique d'Euler paire,\\ note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{15 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cette note accompagne le brouillon en anglais \emph{Polarised abelian surfaces with even Euler characteristic} (\nolinkurl{docs/surf/article.tex}). Elle explique avec des exemples les objets en jeu (fibrés en droites sur une surface abélienne, torseurs, caractéristique d'Euler), l'énoncé que Grothendieck écrit au bas de la page~13 de la cote~59, ce que sa page démontre vraiment, l'argument que propose le brouillon et la conséquence qu'on peut tester. Le brouillon n'a été relu par aucun spécialiste : son argument principal reste à vérifier.
+\end{abstract}
+
+\section{L'histoire en bref}
+
+La cote~59 du fonds de Montpellier, \emph{Construction des faisceaux inversibles sur schémas de Picard}, n'est pas datée (l'inventaire propose les années 1960--1970). Au bas de la page~13, sur la dernière ligne, serrée contre le bord, Grothendieck écrit un exemple : en dimension~$2$, un certain torseur $\Pic^\delta$ est trivial dès que la caractéristique d'Euler $\chi(\delta)$ est paire.
+
+Une première lecture se demandait si ce petit « Pic$^\delta$ trivial » n'était pas barré, ce qui n'aurait laissé que la trivialité de son carré, un résultat connu. La relecture sur le fac-similé, en décembre 2026, a tranché : il est conservé. Deux petits mots juste avant restent indécis, « on a » (une affirmation) ou « si » (une condition). C'est le problème~6 de l'article sur les problèmes ouverts du fonds (Hexagon 2611.00125, p.~444).
+
+\section{Les objets, par l'exemple}
+
+\subsection{Une surface abélienne}
+Sur les nombres complexes, une surface abélienne est un tore $A = \mathbb C^2/\Lambda$, quotient de $\mathbb C^2$ par un réseau, qui se plonge dans un espace projectif. C'est un groupe : on additionne les points. L'analogue en dimension~$1$ est une courbe elliptique.
+
+\subsection{Les fibrés en droites et leur « forme »}
+Sur $A$ vivent des fibrés en droites $L$. Deux renseignements les décrivent. Le premier est discret : la classe $\delta$ de $L$ dans le groupe de Néron--Severi $\NS(A)$, qu'on peut se représenter comme la \emph{forme} de $L$ (en dimension~$1$, ce serait le degré). Le second est continu : deux fibrés de même classe diffèrent d'un fibré de classe nulle, et ces fibrés de classe nulle forment eux-mêmes une surface abélienne, la duale $B = \Pic^0(A)$.
+
+L'ensemble $\Pic^\delta$ des fibrés de classe $\delta$ est donc une copie de $B$ \emph{sans origine} : on peut y faire agir $B$ (tordre un fibré par un fibré de classe nulle), mais aucun point n'est privilégié. C'est ce qu'on appelle un \emph{torseur} sous $B$, comme un plan affine est un plan vectoriel dont on a oublié l'origine.
+
+\subsection{Trivial ou non}
+Sur $\mathbb C$, il y a toujours un fibré de classe $\delta$ : le torseur a des points, on choisit l'un d'eux comme origine, il est \emph{trivial}. La question devient intéressante sur une base plus pauvre : un corps comme $\Q$, ou une famille de surfaces abéliennes paramétrée par un schéma $S$. Une classe $\delta$ peut être définie sur $\Q$ sans qu'aucun fibré de cette classe ne le soit. On mesure le défaut par une classe $c_\delta$, nulle exactement quand le torseur est trivial.
+
+\begin{exemple}
+En dimension~$1$, l'analogue est une courbe de genre~$1$ sans point rationnel, par exemple $3x^3 + 4y^3 + 5z^3 = 0$ (Selmer) : c'est un torseur non trivial sous sa jacobienne, qui est une courbe elliptique.
+\end{exemple}
+
+\subsection{La caractéristique d'Euler}
+À une classe $\delta$ on associe un entier, sa caractéristique d'Euler $\chi(\delta)$. Pour une surface abélienne, c'est la moitié de l'auto-intersection $\delta \cdot \delta$. Une polarisation \emph{principale}, comme celle d'une jacobienne de courbe de genre~$2$, a $\chi = 1$. L'entier $\chi$ compte aussi la taille du noyau de l'application $\varphi_L : A \to B$ que définit le fibré : elle est de degré $\chi^2$.
+
+\section{La question}
+
+Poonen et Stoll (1999) ont défini la classe $c_\delta$ et montré qu'elle est toujours d'ordre au plus~$2$ : $2c_\delta = 0$. L'astuce tient en une ligne. Si $L$ est de classe $\delta$, le fibré $L \otimes [-1]^*L$ ne change pas quand on tord $L$ par un fibré de classe nulle (la torsion se compense entre les deux facteurs). Il fournit donc un point canonique du torseur $\Pic^{2\delta}$, qui est trivial.
+
+L'énoncé de la page va plus loin :
+
+\begin{quote}
+\emph{Pour une surface abélienne et une classe $\delta$ de caractéristique d'Euler paire, le torseur $\Pic^\delta$ lui-même est trivial.}
+\end{quote}
+
+Poonen et Stoll ne donnent aucun critère de ce genre, et nous n'en avons pas trouvé ailleurs.
+
+\section{Ce que la page démontre}
+
+Grothendieck compare $\Pic^\delta$ sur $A$ avec un torseur analogue sur $B$ (page~11), puis compose les deux comparaisons. Il en tire, en dimension~$n$, deux relations sur la classe $c$ : elle est tuée par $\chi^{n-2}(\chi - 1)$, et, par l'astuce de Poonen--Stoll, par $2\chi^{n-2}$. Si $\chi$ est pair, $\chi - 1$ est impair, premier avec $2$ : $c$ est tuée par $\chi^{n-2}$, et pour $n = 2$, par $\chi^0 = 1$, donc $c = 0$.
+
+Ce calcul est vérifié en Lean, dans un groupe abélien quelconque qui tient lieu du groupe où vit $c$ ; la comparaison de la page~11 y est une hypothèse. Le fichier est \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder59SurfaceTorsor.lean}{\nolinkurl{Folder59SurfaceTorsor.lean}}.
+
+\subsection{Le passage barré}
+Juste avant, un passage cerné et en partie barré essaie de faire mieux : remplacer $\delta$ par $\lambda\delta$ pour tous les entiers $\lambda$, ce qui donne les exposants $\lambda^{n-1}(\lambda\chi - 1)$, et prendre leur plus grand diviseur commun. La page écrit « p.p.c.m. », mais le raisonnement qui suit est celui d'un p.g.c.d.
+
+Ce p.g.c.d. se calcule à la main. Un nombre premier impair $p$ ne les divise jamais tous : on trouve toujours un $\lambda$ non nul modulo $p$ avec $\lambda\chi \not\equiv 1$. Reste $p = 2$, et les valeurs en $\lambda = 1$ et $\lambda = -1$, à savoir $\chi - 1$ et $\pm(\chi + 1)$, suffisent : le p.g.c.d. vaut $1$ si $\chi$ est pair et $2$ si $\chi$ est impair. Faire varier $\lambda$ dans tout $\Z$ n'apporte donc rien de plus que $\lambda = \pm 1$, et c'est précisément ce que la page fait ensuite. On comprend qu'il ait barré le passage. On voit aussi la limite de la méthode : pour $\chi$ impair, elle ne donne pas mieux que $2c = 0$. Ce calcul est lui aussi vérifié en Lean.
+
+\section{L'argument du brouillon}
+
+La page suppose que ses deux comparaisons sont compatibles, ce que les marges du dossier demandent de vérifier et que le dossier n'établit pas. Le brouillon propose un autre chemin, qui n'en a pas besoin.
+
+\subsection{L'idée}
+La transformation de Fourier--Mukai (1981) change un fibré en droites $L$ sur $A$ en un fibré vectoriel $\hat L$ sur la duale $B$, de rang $\chi$. On en prend le déterminant $N = \det \hat L$ : c'est un fibré \emph{en droites} sur $B$. On obtient ainsi une application $\Pic^\delta \to \Pic^{[N]}$, sans avoir rien choisi. Elle respecte l'action de $B$, à une isogénie près.
+
+On recommence dans l'autre sens, de $B$ vers $A$. Un calcul de degrés montre que le retour tombe dans la classe $\pm\chi^{g-2}\delta$, où $g$ est la dimension. Pour $g = 2$, c'est $\pm\delta$ : on revient sur le même torseur. Pour toute autre dimension, on atterrit ailleurs, et l'argument ne se referme pas. C'est le rôle de la dimension~$2$, la même que celle de la page.
+
+\subsection{La conclusion}
+L'aller-retour est une application du torseur dans lui-même qui multiplie l'action par $\mp\chi$. Cela force $(\chi \pm 1)\,c = 0$. Avec $2c = 0$ et $\chi$ pair, $\chi \pm 1$ est impair, donc $c = 0$.
+
+\begin{remarque}
+Les points à vérifier par un spécialiste sont les signes, le passage d'une identité entre isogénies au-dessus d'une base, la réduction au cas d'un fibré ample, et la compatibilité au changement de base quand le fibré n'existe que localement. Le brouillon ne dit pas si la trivialisation obtenue est celle, canonique, que cherche le dossier.
+\end{remarque}
+
+\section{Une conséquence qu'on peut tester}
+
+\subsection{Multiplication réelle}
+Prenons une courbe $C$ de genre~$2$ sur $\Q$. Sa jacobienne $J$ est une surface abélienne principalement polarisée, sa classe $\theta$ a $\chi = 1$, et le torseur $\Pic^1_C$ (les classes de diviseurs de degré~$1$) a pour classe $c_\theta$. Supposons que $J$ ait une \emph{multiplication réelle} : son anneau d'endomorphismes est l'anneau des entiers $\mathcal O_D$ d'un corps $\Q(\sqrt D)$. Alors les classes de $\NS(J)$ correspondent aux éléments de $\mathcal O_D$, $\theta$ correspond à $1$, et la caractéristique d'Euler d'une classe est, au signe près, la norme de l'élément.
+
+L'énoncé dit que $c_\delta = 0$ dès que $\chi(\delta)$ est pair, et $c$ est additive en $\delta$. Si l'on peut écrire $1 = a + b$ avec $N(a)$ et $N(b)$ pairs, on obtient $c_\theta = c_a + c_b = 0$ : le torseur $\Pic^1_C$ serait trivial.
+
+\begin{exemple}
+Pour $D = 17$, $\mathcal O_{17} = \Z[\omega]$ avec $\omega = (1 + \sqrt{17})/2$ et $N(x + y\omega) = x^2 + xy - 4y^2$. Alors $1 = \omega + (1 - \omega)$, avec $N(\omega) = -4$ et $N(1 - \omega) = -4$, tous deux pairs. Pour $D = 5$, $N(x + y\varphi) = x^2 + xy - y^2$ n'est pair que si $x$ et $y$ le sont, et une telle décomposition est impossible.
+\end{exemple}
+
+En général, la décomposition existe exactement quand $2$ se décompose dans $\mathcal O_D$, c'est-à-dire quand $D \equiv 1 \bmod 8$ (lemme démontré dans le brouillon). Pour les autres discriminants, l'énoncé ne prédit rien.
+
+\subsection{Le test}
+Une seule courbe suffirait à réfuter l'énoncé : une courbe de genre~$2$ sur $\Q$, à multiplication réelle par $D \equiv 1 \bmod 8$, dont le torseur $\Pic^1$ n'est pas trivial. Poonen et Stoll donnent un moyen de le voir : il suffit que la courbe soit « déficiente » en un nombre impair de places, une place étant déficiente quand la courbe n'y a aucun diviseur de degré~$1$.
+
+Le brouillon propose de partir d'une courbe $y^2 = f(x)$ à multiplication réelle par $\mathcal O_{17}$, tirée des équations d'Elkies et Kumar, avec $f > 0$ sur $\mathbb R$, et de passer à sa tordue $y^2 = -f(x)$. Celle-ci garde la multiplication réelle et n'a aucun point réel : elle est déficiente à l'infini. L'énoncé prédit alors qu'elle l'est aussi en un nombre impair de nombres premiers, forcément parmi les premiers de mauvaise réduction. C'est un calcul fini, qui n'a pas encore été fait.
+
+Un premier indice va dans le bon sens : en décembre 2026, la base LMFDB recensait six courbes de genre~$2$ sur $\Q$ à multiplication réelle dont le groupe de Tate--Shafarevich est d'ordre non carré, signe que $c_\theta \neq 0$. Leurs discriminants sont $5$, $8$ et $12$, jamais $\equiv 1 \bmod 8$. L'indice est faible : nous ne savons pas si la base contient des courbes de discriminant $\equiv 1 \bmod 8$.
+
+\section{Ce qui reste à faire}
+
+\begin{itemize}
+\item Faire vérifier l'argument de Fourier--Mukai par un spécialiste des variétés abéliennes.
+\item Mener le test sur une courbe de discriminant~$17$, avec un logiciel de calcul (Magma, Sage ou PARI).
+\item Relire les pages~11 et~12 de la cote~59 sur le fac-similé, et trancher, si possible, entre « on a » et « si ».
+\end{itemize}
+
+Rien ici n'affirme que l'énoncé était inconnu, ni que Grothendieck l'a formulé le premier : la cote n'est pas datée.
+
+\end{document}
