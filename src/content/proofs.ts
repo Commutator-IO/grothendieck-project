@@ -309,6 +309,19 @@ export const PROOFS: Proof[] = [
     theorems: ['formules', 'sommets', 'tete_page9_incompatible', 'connexe_of_une_face'],
   },
   {
+    folder: '152',
+    batch: 1,
+    page: '10, 12',
+    name: 'Plane trees and non-crossing chords',
+    statement:
+      'Plane trees correspond to polygons whose 2n sides are glued in pairs by chords that do not cross; the tree is the dual of the cut disc, one vertex per region.',
+    found:
+      'The bijection holds: plane trees with n + 1 vertices are the non-crossing fixed-point-free involutions of 2n sides, and both are counted by the Catalan number C_n (a remark of the edition, not Grothendieck’s); with page 9’s criterion, so are the gluings of one 2n-gon that give a tree. The plane trees are those of the vendored Enumerative Combinatorics, and through the tree its proof of Stanley’s Proposition 6.2.1 links these gluings to dissections by diagonals. Not proved: that the tree is the dual of the cut disc as a topological statement, and statement (ii) as an equivalence of categories.',
+    verdict: 'partly proved',
+    lean: 'lean/Grothendieck/Combinatorics/Folder152Catalan.lean',
+    theorems: ['card_planeTree', 'forestEquivMatching', 'dualTree', 'card_nonCrossingMatching', 'card_numCycles_eq_succ', 'nonempty_sDissections_equiv'],
+  },
+  {
     folder: '88',
     batch: 1,
     page: '8',

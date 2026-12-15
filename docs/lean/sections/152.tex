@@ -26,6 +26,10 @@ Si $D$ est fini et que $\rho_C$ n'a qu'un cycle, le graphe est connexe.
 Soit $n \geq 1$ et soit un contour formé d'un seul polygone à $2n$ côtés numérotés dans l'ordre, $\rho_C$ étant la rotation $x \mapsto x + 1 \bmod 2n$, muni d'une involution de recollement sans point fixe $\sigma_C$. Le graphe associé a au plus $n + 1$ sommets ; il en a exactement $n + 1$, c'est-à-dire qu'il est un arbre, si et seulement si $\sigma_C$ est sans croisement : il n'existe pas $a < b < \sigma_C(a) < \sigma_C(b)$.
 \end{enonce}
 
+\begin{enonce}[Arbres plans et cordes sans croisement, pages 10 et 12{\protect\verifie[\leanblobmain]{Combinatorics/Folder152Catalan}}]
+Soit $n \geq 0$. Les arbres plans à $n + 1$ sommets sont en bijection avec les involutions sans point fixe et sans croisement des $2n$ côtés d'un polygone : l'arbre est l'arbre dual du disque découpé par les cordes, un sommet par région, une arête par corde. Les uns et les autres sont comptés par le nombre de Catalan $C_n = \frac{1}{n+1}\binom{2n}{n}$. Pour $n \geq 1$, avec le critère précédent, les involutions sans point fixe des côtés d'un polygone à $2n$ côtés dont le recollement est un arbre sont donc au nombre de $C_n$.
+\end{enonce}
+
 \begin{remarque}
 La tête de la page~9, $\rho_\Gamma = \rho_C$, est incompatible avec le tableau dès que $D$ n'est pas vide : jointe à $\rho_C = \rho_\Gamma \sigma_\Gamma$, elle forcerait $\sigma_\Gamma = \mathrm{id}$.
 \end{remarque}
@@ -40,6 +44,10 @@ Soient $a, b \in D$. Comme $\rho_C$ n'a qu'un cycle et que $D$ est fini, il exis
 
 \begin{proof}[Démonstration du critère]
 Le graphe est connexe par l'énoncé précédent et a $n$ arêtes, les paires de $\sigma_C$ ; il est donc un arbre exactement quand il a $n + 1$ sommets, les cycles de $\rho_\Gamma = \rho_C \sigma_C$. On raisonne par récurrence sur $n$, le cas $n = 1$ étant immédiat. Si deux côtés consécutifs $x$ et $x + 1$ sont recollés, $x + 1$ est un point fixe de $\rho_\Gamma$ et $\rho_\Gamma$ envoie $x$ sur $x + 2$ ; retirer ces deux côtés donne un polygone à $2n - 2$ côtés, enlève exactement un cycle, et ne crée ni ne supprime de croisement, puisqu'un croisement ne peut pas passer par deux côtés consécutifs. S'il n'y a pas de tels côtés, $\rho_\Gamma$ n'a pas de point fixe, donc au plus $n$ cycles ; et $\sigma_C$ a un croisement, car un recollement sans croisement recolle toujours deux côtés consécutifs : un arc $a < \sigma_C(a)$ de longueur minimale. La preuve de la lecture passe par le genre de la surface recollée, que Mathlib n'a pas ; celle-ci n'en a pas besoin. La réciproque \q{arbre $\Rightarrow$ un seul polygone} demanderait la borne du genre pour les cartes à plusieurs faces et n'est pas formalisée.
+\end{proof}
+
+\begin{proof}[Démonstration des arbres plans]
+Une forêt plane $(t_1, \dots, t_k)$, où $t_1$ a pour enfants la forêt $c$, donne la corde de $0$ à $2|c| + 1$, les cordes de $c$ à l'intérieur et celles de $(t_2, \dots, t_k)$ après : c'est une involution sans point fixe et sans croisement. Réciproquement, une telle involution se coupe au partenaire de $0$ : un croisement interdit à une corde de sortir de l'intervalle intérieur, ce qui donne les deux forêts par récurrence. Les forêts planes à $n$ sommets sont en bijection avec les arbres binaires à $n$ nœuds (correspondance de rotation), comptés par $C_n$ dans Mathlib. Les arbres plans sont ceux de la bibliothèque \emph{Enumerative Combinatorics}, copiée dans le dépôt ; par l'arbre dual, sa démonstration de la proposition~6.2.1 de Stanley relie aussi ces involutions aux découpages d'un polygone convexe par des diagonales. Que l'arbre construit soit l'arbre dual du disque découpé est l'image de la lecture ; la bijection est démontrée, pas la topologie. Le compte par $C_n$ est une remarque de l'édition, pas de Grothendieck.
 \end{proof}
 
 \begin{proof}[Démonstration de la remarque]
@@ -88,4 +96,4 @@ L'équivalence est le dictionnaire classique des cartes combinatoires, où les f
 L'équivalence est établie sur les objets, les deux données vivant sur le même ensemble ; les morphismes ne sont examinés ni ici ni sur la page.
 \end{remarque}
 
-\rubrique{Non démontré ici} Les plongements dans une surface orientée et les circularisations (page~4) ; dans le critère encadré de la page~9, le sens \q{arbre $\Rightarrow$ un seul polygone} ; la fonctorialité ; les pages~2, 3 et~10 à~12.
+\rubrique{Non démontré ici} Les plongements dans une surface orientée et les circularisations (page~4) ; dans le critère encadré de la page~9, le sens \q{arbre $\Rightarrow$ un seul polygone} ; la fonctorialité ; les pages~2 et~3 ; l'énoncé (ii) des pages~10 et~12 comme équivalence de catégories, avec des disques non nécessairement orientés.
