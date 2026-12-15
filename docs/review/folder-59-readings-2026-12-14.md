@@ -23,7 +23,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 - [x] 59 p13 batch-01:693 | reading | « Soit α le … des », after the struck « p.g.c.d. » | « p.p.c.m. » | « p.g.c.d. » kept | P1
 - [x] 59 p13 batch-01:695 | reading | the sentence on the prime p dividing α | « Donc un nb premier p divise α ssi on a » | another wording, or « si » for « ssi » | P1
 - [x] 59 p13 batch-01:698 | reading | the step with λ = ±1 | « Faisant λ = ±1 et ajoutant ou retranchant » | other verbs | P1
-- [ ] 59 p13 batch-01:704 | reading | the end of the same step | « et de même » | another word | P2
+- [x] 59 p13 batch-01:704 | reading | the end of the same step | « et de même » | another word | P2
 
 ## 4. P. 13, the opening lines and the columns
 
