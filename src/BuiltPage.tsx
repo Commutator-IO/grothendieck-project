@@ -72,7 +72,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-effective.pdf',
     src: 'docs/effective/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01019v1' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01019v2' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-effective-note-fr.pdf' },
     ],
@@ -84,7 +84,7 @@ const PREPRINTS: ArticleItem[] = [
     what: 'Folder 80: every arrangement of pseudolines (not all through one point) without bigonal pseudolines is four pseudolines in general position or contains II₅, II′₃,₂ or the complete quadrangle. A proof, the ordering of page 28, the near-pencils as the only arrangements of n ≥ 6 pseudolines avoiding the three, a counterexample to page 24 as written, an enumeration up to nine pseudolines, and the Lean proof.',
     pdf: '/article/grothendieck-bigon.pdf',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2611.00188v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2611.00188v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-bigon-note-fr.pdf' },
     ],
@@ -123,7 +123,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-qcoh-descent.pdf',
     src: 'docs/qcoh-descent/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00854v1' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00854v2' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-qcoh-descent-note-fr.pdf' },
     ],
