@@ -1,0 +1,53 @@
+% Chapitre 2 : le schéma de clarification de D. Allen, redessiné, avec l'équivalent sur un dépôt.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  q/.style={boite, fill=tonregle!6, draw=tonregle!50, text width=3.5cm, align=center,
+            minimum height=0.8cm, font=\sffamily\footnotesize},
+  r/.style={boite, text width=2.6cm, align=center, minimum height=0.95cm,
+            font=\sffamily\footnotesize},
+  eq/.style={font=\sffamily\tiny, text=tonexemple, align=center, text width=2.7cm},
+  oui/.style={etiq, pos=0.45, above}, non/.style={etiq, pos=0.5, right}]
+  \node[r] (inbox) at (0,0) {\textbf{Boîte de réception}};
+  \node[eq, right=1mm of inbox, anchor=west] {une issue ouverte d'un geste};
+  \node[q] (act) at (0,-1.4) {Faut-il agir ?};
+  \node[q] (plus) at (0,-2.8) {Plus d'une action ?};
+  \node[q] (next) at (0,-4.2) {Quelle prochaine action ?};
+  \node[q] (deux) at (0,-5.6) {Moins de deux minutes ?};
+  \node[q] (moi) at (0,-7.0) {Est-ce à moi de la faire ?};
+  \node[r] (faire) at (4.3,-5.6) {\textbf{La faire}\\[-1pt]\tiny tout de suite};
+  \node[eq, below=0mm of faire] {un commit, sans issue};
+  \node[r] (attente) at (4.3,-7.0) {\textbf{En attente}};
+  \node[eq, below=0mm of attente] {étiquette \texttt{en-attente}, date dans le fil};
+  \node[r] (reporter) at (0,-8.6) {\textbf{Prochaines actions}};
+  \node[eq, below=0mm of reporter] {la première case non cochée};
+  \node[r] (projet) at (4.3,-2.8) {\textbf{Projet}};
+  \node[eq, below=0mm of projet] {issue avec liste de cases};
+  \node[r] (ref) at (-4.3,-0.2) {\textbf{Référence}};
+  \node[eq, below=0mm of ref] {\fichier{README}, documentation};
+  \node[r] (unjour) at (-4.3,-1.75) {\textbf{Un jour, peut-être}};
+  \node[eq, below=0mm of unjour] {étiquette, issue sans jalon};
+  \node[r] (jeter) at (-4.3,-3.3) {\textbf{Jeter}};
+  \node[eq, below=0mm of jeter] {issue fermée, avec la raison};
+  \draw[fleche] (inbox) -- (act);
+  \draw[fleche] (act) -- node[non]{oui} (plus);
+  \draw[fleche] (plus) -- node[non]{non} (next);
+  \draw[fleche] (plus) -- node[oui]{oui} (projet);
+  \draw[fleche, rounded corners=4pt] (projet.south) ++(0,-0.45) |- (next.east);
+  \draw[fleche] (next) -- (deux);
+  \draw[fleche] (deux) -- node[oui]{oui} (faire);
+  \draw[fleche] (deux) -- node[non]{non} (moi);
+  \draw[fleche] (moi) -- node[oui]{non} (attente);
+  \draw[fleche] (moi) -- node[non]{oui} (reporter);
+  \coordinate (g) at (-2.1,-1.4);
+  \draw[draw=black!60, line width=0.6pt] (act.west) -- node[etiq, below]{non} (g);
+  \draw[fleche, rounded corners=4pt] (g) |- (ref.east);
+  \draw[fleche] (g) -- (unjour.east);
+  \draw[fleche, rounded corners=4pt] (g) |- (jeter.east);
+\end{tikzpicture}
+\caption{Le tri d'un élément de la boîte de réception, d'après le schéma de \emph{Getting
+Things Done} (D.~Allen), redessiné. En noir, les catégories de la méthode ; en couleur, leur
+équivalent sur un dépôt. La revue hebdomadaire repasse sur toutes les boîtes de droite et de
+gauche.}
+\label{fig:gtd}
+\end{figure}
