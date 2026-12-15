@@ -1,0 +1,180 @@
+% Polarised abelian surfaces with even Euler characteristic — draft article on Problem p:surf of the
+% problems article (hexagon:2611.00125, Problem 6, p. 444), folder 59, pp. 11-13.
+% DRAFT, 15 December 2026: the argument of Section 4 has not been checked by a specialist, and the
+% numerical test of Section 6 has not been run. Compile: tectonic -X compile article.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OD}{\mathcal O_D}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\fac}[1]{\href{https://grothendieck.umontpellier.fr/#1.pdf}{folder~#1}}
+\newcommand{\lean}{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder59SurfaceTorsor.lean}
+
+\title[Polarised abelian surfaces with even Euler characteristic]{Polarised abelian surfaces with even Euler characteristic:\\ a statement of Grothendieck's notes on Picard schemes}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\email{michel@commutator.io}
+\thanks{ORCID 0009-0002-8304-0683. Draft of 15 December 2026.}
+\date{15 December 2026 (draft)}
+\subjclass[2020]{14K15; 11G10, 14K05, 11G30}
+\keywords{abelian surface, polarisation, Poonen--Stoll class, torsor, Fourier--Mukai transform, real multiplication, Grothendieck}
+
+\begin{document}
+\begin{abstract}
+Let $A/S$ be an abelian scheme of relative dimension~$2$ with dual $B$, and $\delta$ a section of $\NS_{A/S}$. The line bundles of class $\delta$ form a $B$-torsor $\Pic^\delta_{A/S}$; over a field $k$ its class is the class $c_\delta \in H^1(k, B)$ of Poonen and Stoll, who prove $2c_\delta = 0$. In undated notes on the construction of invertible sheaves on Picard schemes (Montpellier, folder~59), Grothendieck states that this torsor is trivial when the Euler characteristic $\chi(\delta)$ is even. We check his reading of the page on the facsimile, verify the arithmetic of his argument in Lean, and show that the method of the page cannot go beyond $2c_\delta = 0$ when $\chi(\delta)$ is odd. We then give an argument, independent of the compatibilities the page leaves open, that $c_\delta = 0$ when $\chi(\delta)$ is even, through the determinant of the Fourier--Mukai transform; its dimension count closes only in relative dimension~$2$. A consequence is that, for a genus-$2$ curve whose Jacobian has real multiplication by the maximal order of $\Q(\sqrt D)$ with $D \equiv 1 \bmod 8$, defined over the base field, the torsor $\Pic^1_C$ is trivial; we explain why the discriminants $D \not\equiv 1 \bmod 8$ escape the statement, and propose a test on curves of discriminant~$17$. This is a draft: the argument has not been checked by a specialist, and the test has not been run.
+\end{abstract}
+
+\maketitle
+
+\section{The question}
+
+\subsection{The page}
+Folder~59 of the Montpellier fonds, \emph{Construction des faisceaux inversibles sur schémas de Picard} (\fac{59}, inventory dating [années 1960--1970]), studies the torsors $\Pic^\delta_{A/S}$ for an abelian scheme $A/S$ of relative dimension~$n$ with dual $B = \Pic^0_{A/S}$, and a section $\delta$ of $\NS_{A/S}$. Page~11 gives a canonical isomorphism
+\[
+\Pic^{\delta'}_{B/S} \simeq \tilde\delta'_{*}\Pic^{\delta}_{A/S},
+\]
+where $\delta'$ is the class on $B$ attached to $\delta$ and $\tilde\delta' : B \to A$ the corresponding homomorphism. Page~13 composes it with its analogue on $B$ and concludes, writing $c$ for the class of the torsor and $\chi = \chi(\delta)$, that $c$ is killed by $\chi^{n-2}(\chi - 1)$; with the elementary relation that kills it by $2\chi^{n-2}$, $c$ is killed by $\chi^{n-2}$ when $\chi$ is even. The last line of the page reads, for $n = 2$: \emph{Pic$^\delta$ trivial}, and its square trivial, if $\chi(\delta)$ is even.
+
+\subsection{The reading}
+That line is written on two heights at the bottom edge of the leaf, and an earlier reading thought the small ``Pic$^\delta$ trivial'' might be struck, leaving only the triviality of the square, which is the theorem of Poonen and Stoll below. A reader checked it on the facsimile in December 2026: it is kept, not struck. The page therefore asserts the triviality of $\Pic^\delta$ itself. The two short words before it remain uncertain: ``on a'' (an assertion) or ``si'' (a condition). The transcription and its apparatus are in the edition, \texttt{transcripts/59/batch-01.fr.tex}, page~13.
+
+\subsection{The question}
+\begin{conjecture}[Problem~6 of \cite{problems}]\label{conj:main}
+Let $A/S$ be an abelian scheme of relative dimension~$2$ and $\delta$ a section of $\NS_{A/S}$ with $\chi(\delta)$ even. Then the $B$-torsor $\Pic^\delta_{A/S}$ is trivial.
+\end{conjecture}
+
+The page's own proof depends on the compatibility of the isomorphism of page~11 with its analogue, which the margins of the folder ask to verify and which the folder does not establish. Section~4 gives an argument that does not need it.
+
+\section{The Poonen--Stoll class}
+
+Over a field $k$, the $B$-torsor $\Pic^\delta_{A}$ has a class $c_\delta \in H^1(k, B)$ \cite[\S4]{poonenstoll}. Two facts are elementary.
+
+\begin{lemma}\label{lem:additive}
+$\delta \mapsto c_\delta$ is a homomorphism $\NS(A_{\bar k})^{\mathrm{Gal}} \to H^1(k, B)$.
+\end{lemma}
+
+\begin{proof}
+Tensor product of line bundles gives a $B$-equivariant map $\Pic^\delta \times \Pic^{\delta'} \to \Pic^{\delta+\delta'}$, which identifies $\Pic^{\delta + \delta'}$ with the contracted product of the two torsors.
+\end{proof}
+
+\begin{lemma}[{\cite[\S4]{poonenstoll}}]\label{lem:two}
+$2c_\delta = 0$ for every $\delta$.
+\end{lemma}
+
+\begin{proof}
+$L \mapsto L \otimes [-1]^*L$ is constant on $\Pic^\delta$ (translating $L$ by $b \in B$ multiplies $L$ by $P_b$ and $[-1]^*L$ by $P_b^{-1}$), and its value is a $k$-rational point of $\Pic^{2\delta}$; so $c_{2\delta} = 0$, and $2c_\delta = 0$ by Lemma~\ref{lem:additive}.
+\end{proof}
+
+For the Jacobian $J$ of a curve $C$ of genus $g$ and the class $\theta$ of the theta divisor, $c_\theta$ is the class of the torsor $\Pic^{g-1}_C$ \cite[\S4]{poonenstoll}. When $c_\theta = 0$ the Cassels--Tate pairing on $\Sha(J)$ is alternating, so the order of $\Sha(J)$, if finite, is a square \cite{poonenstoll}.
+
+\section{What the page can prove}
+
+Write $\chi = \chi(\delta)$ and let $n$ be the relative dimension. Granting the isomorphism of page~11 and the identities between classes that page~13 uses, the page gives two relations, $\chi^{n-2}(\chi - 1)\,c = 0$ and, replacing $\delta$ by $\lambda\delta$ for $\lambda \in \Z$, $\chi^{n-2}\,\lambda^{n-1}(\lambda\chi - 1)\,c = 0$.
+
+\begin{proposition}\label{prop:page}
+Let $G$ be an abelian group, $c \in G$, $\chi \in \Z$ even and $n \ge 2$. If $\chi^{n-2}(\chi - 1)c = 0$ and $2\chi^{n-2}c = 0$, then $\chi^{n-2}c = 0$; for $n = 2$, $c = 0$.
+\end{proposition}
+
+\begin{proof}
+$\chi - 1$ is odd, so $\gcd(\chi - 1, 2) = 1$.
+\end{proof}
+
+\begin{proposition}\label{prop:gcd}
+Let $n \ge 2$ and $\chi \in \Z$. An integer $d$ divides $\lambda^{n-1}(\lambda\chi - 1)$ for every $\lambda \in \Z$ if and only if $d \mid 1$ when $\chi$ is even, and $d \mid 2$ when $\chi$ is odd.
+\end{proposition}
+
+\begin{proof}
+Let $p$ be a prime dividing all these integers. If $p$ is odd, choose $\lambda \not\equiv 0$ with $\lambda\chi \not\equiv 1 \bmod p$, which is possible since $p \ge 3$: a contradiction. So $p = 2$. The values at $\lambda = 1$ and $\lambda = -1$ are $\chi - 1$ and $\pm(\chi + 1)$, whose greatest common divisor is $\gcd(\chi - 1, 2)$; it is $1$ if $\chi$ is even and $2$ if $\chi$ is odd. Conversely, for $\chi$ odd, $\lambda^{n-1}(\lambda\chi - 1)$ is even for every $\lambda$.
+\end{proof}
+
+Both are proved in Lean, in an abelian group standing for $H^1(S, B)$. The file, in the proofs repository, is
+\href{\lean}{\texttt{Folder59SurfaceTorsor.lean}}:
+\begin{itemize}
+\item \href{\lean\#L94}{\texttt{pow\_zsmul\_eq\_zero\_of\_even}} and \href{\lean\#L105}{\texttt{eq\_zero\_of\_even}}: Proposition~\ref{prop:page};
+\item \href{\lean\#L129}{\texttt{eq\_zero\_of\_comp\_of\_even}}: the composition step of the page;
+\item \href{\lean\#L144}{\texttt{dvd\_forall\_pow\_mul\_sub\_one\_iff}}: Proposition~\ref{prop:gcd}.
+\end{itemize}
+Nothing about abelian schemes is formalised; the isomorphism of page~11 and the identities between classes are hypotheses.
+
+\begin{remark}
+A circled and partly struck passage of page~13 lets $\lambda$ range over~$\Z$ and calls the common divisor of the exponents a ``p.p.c.m.'' (the reading was checked on the facsimile), although the argument written after it is that of a greatest common divisor. Proposition~\ref{prop:gcd} shows that the general $\lambda$ adds nothing to $\lambda = \pm 1$, which is what the page uses next. It also shows the limit of the method: when $\chi$ is odd, the relations of the page give no more than $2c = 0$, Lemma~\ref{lem:two}.
+\end{remark}
+
+\section{An argument through the Fourier--Mukai transform}
+
+This section has not been checked by a specialist. Let $S$ be a scheme, $A/S$ an abelian scheme of relative dimension $g$ with dual $B$, and $\delta$ a section of $\NS_{A/S}$ with $\chi = \chi(\delta) \neq 0$. For a line bundle $L$ of class $\delta$ write $\varphi_L : A \to B$ for the isogeny it defines, of degree $\chi^2$.
+
+\emph{Step 1, the map.} Suppose first that $L$ is relatively ample of index~$0$. Its Fourier--Mukai transform $\hat L$ is a vector bundle of rank $\chi$ on $B$, and $\varphi_L^*\hat L \cong \pi^*(\pi_*L) \otimes L^{-1}$ \cite[\S3]{mukai}. Put $N = \det \hat L$. Then $\varphi_L^*N \cong L^{-\chi}$ up to a line bundle from $S$, so $\varphi_L \circ \varphi_N \circ \varphi_L = -\chi\,\varphi_L$, and since $\varphi_L$ is an isogeny, $\varphi_L \circ \varphi_N = [-\chi]$ on $B$. The construction commutes with base change, $\hat L$ being computed in degree~$0$, and defines a morphism of fppf sheaves $\Psi : \Pic^\delta_{A/S} \to \Pic^{[N]}_{B/S}$, which needs $L$ only fppf-locally.
+
+\emph{Step 2, equivariance.} For $b \in B = \Pic^0_{A/S}$, $\widehat{L \otimes P_b} \cong T_b^*\hat L$ \cite[\S3]{mukai}. Taking determinants and using the theorem of the square, $\Psi(L \otimes P_b) = N \otimes P_{\varphi_N(b)}$: $\Psi$ is equivariant along $\varphi_N : B \to A = \Pic^0_{B/S}$.
+
+\emph{Step 3, the way back.} The same construction on $B$ sends $N$ to $N' = \det \hat N$ on $A$, equivariantly along $\varphi_{N'}$. From $\varphi_L\varphi_N = [-\chi]$ and $\deg \varphi_N = \chi^{2g}/\chi^2$ one gets $\chi(N) = \pm\chi^{g-1}$ and $\varphi_{N'} = \pm\chi^{g-2}\varphi_L$. For $g = 2$, $N'$ has class $\pm\delta$, and composing with $L \mapsto L^{-1}$ if the sign is negative, $\Psi' \circ \Psi$ maps $\Pic^\delta_{A/S}$ to itself. For $g \neq 2$ the way back lands in the class $\pm\chi^{g-2}\delta$, and the argument does not close; this is where the dimension of the page enters.
+
+\emph{Step 4, the class.} The composite is equivariant along $\pm\varphi_L\varphi_N = [\mp\chi]$. A morphism from a $B$-torsor to itself that is equivariant along an endomorphism $\psi$ of $B$ shows $\psi_*c = c$; so $(\chi \pm 1)\,c = 0$. With Lemma~\ref{lem:two}, $c = 0$ when $\chi$ is even, whatever the sign.
+
+\begin{remark}
+The points to check are the sign conventions of Steps~1 and~2, which decide whether the composite is $[\chi]$ or $[-\chi]$ but not the conclusion; the passage from $\varphi_L\varphi_N\varphi_L = -\chi\varphi_L$ to $\varphi_L\varphi_N = [-\chi]$ over a base; the reduction from an arbitrary class of nonzero $\chi$ to a relatively ample one of index~$0$; and base change when $L$ exists only fppf-locally. Whether the trivialisation obtained is the canonical one the folder asks for is a separate question, not addressed here.
+\end{remark}
+
+\section{Real multiplication}
+
+Let $C$ be a curve of genus~$2$ over a field $k$, $J$ its Jacobian with the principal polarisation $\theta$, and suppose that $\mathrm{End}_k(J) = \OD$ is the maximal order of the real quadratic field of discriminant $D$. The Rosati involution is trivial on $\OD$, and $\alpha \mapsto \theta \circ \alpha$ identifies $\OD$ with $\NS(J)$, $1$ with $\theta$. For $\alpha \in \OD$ with class $\delta_\alpha$, $\varphi_{\delta_\alpha} = \varphi_\theta\circ\alpha$ has degree $\deg \alpha = N(\alpha)^2$, so $\chi(\delta_\alpha) = \pm N(\alpha)$.
+
+\begin{lemma}\label{lem:split}
+There are $a, b \in \OD$ with $a + b = 1$ and $N(a)$, $N(b)$ both even if and only if $D \equiv 1 \bmod 8$.
+\end{lemma}
+
+\begin{proof}
+If $D \equiv 1 \bmod 8$, the prime $2$ splits, $2\OD = \mathfrak p\mathfrak p'$, and by the Chinese remainder theorem there is $a \in \mathfrak p$ with $a \equiv 1 \bmod \mathfrak p'$; then $b = 1 - a \in \mathfrak p'$, and $N(a)$, $N(b)$ are even. If $D \equiv 5 \bmod 8$, $2$ is inert and $N(a)$ is even only for $a \in 2\OD$. If $2$ is ramified, $2\OD = \mathfrak p^2$ and $N(a)$ is even only for $a \in \mathfrak p$. In both cases $a$ and $1 - a$ cannot both lie in the prime above~$2$.
+\end{proof}
+
+\begin{corollary}\label{cor:rm}
+Assume Conjecture~\ref{conj:main} over $k$. If $D \equiv 1 \bmod 8$, then $c_\theta = 0$: the torsor $\Pic^1_C$ is trivial, and when $k$ is a number field and $\Sha(J)$ is finite, its order is a square.
+\end{corollary}
+
+\begin{proof}
+Write $1 = a + b$ as in Lemma~\ref{lem:split}. The classes $\delta_a$, $\delta_b$ are defined over $k$ with even Euler characteristic, so $c_{\delta_a} = c_{\delta_b} = 0$, and $c_\theta = 0$ by Lemma~\ref{lem:additive}. The last assertion is \S2.
+\end{proof}
+
+For $D \not\equiv 1 \bmod 8$, Lemma~\ref{lem:split} shows that $\theta$ is not a sum of two classes of even Euler characteristic, and the statement predicts nothing about $c_\theta$.
+
+\section{Testing the statement}
+
+Corollary~\ref{cor:rm} is strong, and a single curve would refute it: a genus-$2$ curve over $\Q$ with $\mathrm{End}_\Q(J) = \OD$, $D \equiv 1 \bmod 8$, and $\Pic^1_C$ non-trivial. By Poonen and Stoll, $\Pic^1_C$ is non-trivial as soon as $C$ is deficient at an odd number of places, a place $v$ being deficient when $C$ has no $k_v$-rational divisor of degree~$1$ \cite[\S8]{poonenstoll}; for $\Sha(J)$ finite, this is when $\#\Sha(J)$ is twice a square.
+
+\subsection{What the tables say}
+On 15 December 2026 the L-functions and modular forms database listed six genus-$2$ curves over $\Q$ with real multiplication defined over $\Q$ and analytic $\Sha$ of non-square order (labels 961.a.961.1, 961.a.961.2, 7225.b.614125.1, 7569.a.613089.1, 15129.b.408483.1, 18225.c.54675.1) \cite{lmfdb}. Their real multiplication fields are $\Q(\sqrt5)$, $\Q(\sqrt2)$ and $\Q(\sqrt3)$, of discriminants $5$, $8$ and $12$: none is $\equiv 1 \bmod 8$, in agreement with Corollary~\ref{cor:rm} and Lemma~\ref{lem:split}. This is weak evidence: we could not check whether the database contains curves with real multiplication by a discriminant $\equiv 1 \bmod 8$ at all.
+
+\subsection{A sharper test}
+Take a curve $y^2 = f(x)$ over $\Q$ with real multiplication by $\mathcal O_{17}$ defined over~$\Q$, from the equations of Elkies and Kumar for the Hilbert modular surface of discriminant~$17$ \cite{elkieskumar}, with $f$ positive on~$\mathbb R$. Its quadratic twist $y^2 = -f(x)$ has the same endomorphism ring over $\Q$, since real multiplication commutes with the hyperelliptic involution, and no real point, so it is deficient at~$\infty$. Corollary~\ref{cor:rm} then predicts that it is deficient at an odd number of finite places, hence at least one. A good prime is never deficient, since the reduction has smooth points over $\mathbb F_{p^m}$ for $m$ odd and large; so the prediction is about the bad primes, and it is a finite computation for each curve. We have not run it.
+
+\section{Status of this draft}
+Proved: Lemmas~\ref{lem:additive}, \ref{lem:two} and~\ref{lem:split}, and Propositions~\ref{prop:page} and~\ref{prop:gcd} (the two propositions also in Lean). Not checked by a specialist: the argument of Section~4, hence Conjecture~\ref{conj:main} and Corollary~\ref{cor:rm}. Not run: the test of Section~6. Nothing here claims that the statement was unknown, or was first stated in folder~59: the folder is undated, and the search for a criterion in terms of $\chi(\delta)$ beyond \cite{poonenstoll} found none.
+
+\begin{thebibliography}{9}
+\bibitem{elkieskumar} N.~D.~Elkies, A.~Kumar, K3 surfaces and equations for Hilbert modular surfaces, \emph{Algebra Number Theory} 8 (2014), no.~10, 2297--2411, \href{https://arxiv.org/abs/1209.3527}{arXiv:1209.3527}.
+\bibitem{lmfdb} The LMFDB Collaboration, The L-functions and modular forms database, genus~2 curves over~$\Q$, \url{https://www.lmfdb.org/Genus2Curve/Q/}, consulted 15 December 2026.
+\bibitem{mukai} S.~Mukai, Duality between $D(X)$ and $D(\hat X)$ with its application to Picard sheaves, \emph{Nagoya Math.\ J.} 81 (1981), 153--175.
+\bibitem{poonenstoll} B.~Poonen, M.~Stoll, The Cassels--Tate pairing on polarized abelian varieties, \emph{Ann.\ of Math.} (2) 150 (1999), 1109--1149.
+\bibitem{problems} M.~Hua, Open questions from Grothendieck's Montpellier notes: thirteen statements a formalisation could not reach, Hexagon 2611.00125, Problem~6, p.~444.
+\end{thebibliography}
+
+\end{document}

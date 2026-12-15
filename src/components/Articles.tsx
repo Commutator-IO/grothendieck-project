@@ -35,6 +35,7 @@ export const STARS: Record<string, 1 | 2 | 3> = {
   'article-mclarty': 2,
   'article-lemma9': 2,
   'article-picard': 2,
+  'article-surf': 2,
 };
 
 // The modernised readings (ids « reading-<cote> ») are greyed: new readings are paused since 2026-09-23, and these
