@@ -42,6 +42,7 @@ for (const name of names) {
   const tex = readFileSync(src, 'utf8');
   const reads = [...tex.matchAll(/\\(?:input|include|includegraphics|bibliography|addbibresource)(?:\[[^\]]*\])?\{([^}]+)\}/g)];
   if (reads.length) fail(`article.tex reads « ${reads[0][1]} »; the preprint must be self-contained`);
+  if (/\\usepackage(?:\[[^\]]*\])?\{(?:fontspec|polyglossia|unicode-math|luacode)\}/.test(tex)) fail('article.tex needs XeLaTeX or LuaLaTeX; Hexagon compiles with pdfLaTeX');
   if (/\\begin\{(?:lstlisting|minted)\}|\\lstinputlisting|\\inputminted/.test(tex)) fail('article.tex carries a code listing');
   if (!/\\begin\{thebibliography\}/.test(tex)) fail('no inline bibliography');
 
