@@ -34,6 +34,10 @@ Soient $p, q \geq 1$ des entiers, le type $(p, q)$ étant atteint au sens de l'a
 \end{enumerate}
 \end{enonce}
 
+\begin{enonce}[Article (6), page 14 : le triangle hyperbolique{\protect\verifie[\leanblobmain]{Combinatorics/Folder88Hyperbolic}}]
+Soient $p, q \geq 2$. Il existe dans le plan hyperbolique un triangle d'angles $\frac\pi2$, $\frac\pi p$, $\frac\pi q$ si et seulement si $2(p + q) < pq$, c'est-à-dire dans le cas hyperbolique de~(3) ; le groupe engendré par les réflexions par rapport à ses trois côtés est alors discret.
+\end{enonce}
+
 On pose $\pi = \sigma_{\ell-1}\sigma_{\ell-2}$, le produit avec lequel calcule la page~6, et, pour $(r, u)$ donné, $a = \varphi(r, u(\ell-1))$ et $b = \varphi(r, u(\ell))$.
 
 \begin{lemme}\label{lem:88-invol}
@@ -124,4 +128,8 @@ Dans la lecture, la présentation de Coxeter du groupe cartographique,
 est une définition reprise de l'\emph{Esquisse d'un programme}. Elle n'appelle pas de démonstration.
 \end{remarque}
 
-\rubrique{Non démontré ici} L'application $\mathrm{Aut}(\Sigma) \to \mathrm{Aut}(\Phi(\Sigma))$ (pages~3 et~4) ; les autres relations entre les $\sigma_i$ ; la triangulation de la sphère ; les articles (1) à~(5) et~(7) ; le contenu géométrique de~(6).
+\begin{proof}[Démonstration du triangle hyperbolique]
+L'écart $\pi - (\frac\pi2 + \frac\pi p + \frac\pi q)$ vaut $\frac{\pi}{2pq}\bigl(pq - 2(p + q)\bigr)$ ; il est donc positif exactement quand $2(p + q) < pq$. Or un triangle hyperbolique d'angles $\alpha, \beta, \gamma \geq 0$ existe si et seulement si $\alpha + \beta + \gamma < \pi$, et le groupe engendré par les réflexions par rapport aux côtés d'un triangle dont les angles sont de la forme $\pi/n$ est discret \cite[§§~7.16 et~10.6]{beardon1983}. Ces deux résultats sont ceux de la bibliothèque \emph{lean-low-dimensional-topology}, dont le dépôt dépend ; la preuve ne fait que les appliquer aux angles $\frac\pi2$, $\frac\pi p$, $\frac\pi q$. Les images du triangle par ce groupe pavent le plan, et le groupe cartographique $\Gamma_{p,q}$ y opère par sa présentation de Coxeter. Que cette opération soit fidèle, c'est-à-dire que $\Gamma_{p,q}$ soit ce groupe de réflexions, n'est pas démontré.
+\end{proof}
+
+\rubrique{Non démontré ici} L'application $\mathrm{Aut}(\Sigma) \to \mathrm{Aut}(\Phi(\Sigma))$ (pages~3 et~4) ; les autres relations entre les $\sigma_i$ ; la triangulation de la sphère ; les articles (1) à~(5) et~(7) ; dans~(6), que le groupe cartographique soit le groupe de réflexions du triangle, et les cas sphérique et euclidien sur la sphère et le plan.
