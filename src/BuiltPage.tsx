@@ -136,7 +136,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-problem-three.pdf',
     src: 'docs/problem-three/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00855v1' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00855v2' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-problem-three-note-fr.pdf' },
     ],
