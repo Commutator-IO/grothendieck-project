@@ -111,7 +111,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-buffalo-open.pdf',
     src: 'docs/buffalo-open/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v1' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v2' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean' },
     ],
   },
@@ -276,10 +276,13 @@ const DRAFTS: ArticleItem[] = [
     id: 'article-lemma9',
     title: 'An exercise of Grothendieck and Lemma 9 of Lochak–Schneps',
     lang: 'English',
-    what: "Draft note. Folder 145, p. 35 (1981) leaves as « Exercice ! » that l_∞^p l₁^p l₀^p = 1, for a unit p and l_∞ l₁ l₀ = 1 in the profinite free group, forces p = 1; Lochak and Schneps assert the same fact without proof in Lemma 9 of their 1997 Inventiones paper, in other variables and for another range of exponents. The note gives the change of variables, compares the two ranges, and proves by a dihedral quotient, checked in Lean, that the relation holds exactly for p ∈ {0, 1} in Ẑ. Probably folklore; no priority claimed.",
+    what: "Folder 145, p. 35 (1981) leaves as « Exercice ! » that l_∞^p l₁^p l₀^p = 1, for a unit p and l_∞ l₁ l₀ = 1 in the profinite free group, forces p = 1; Lochak and Schneps assert the same fact without proof in Lemma 9 of their 1997 Inventiones paper, in other variables and for another range of exponents. The note gives the change of variables, compares the two ranges, and proves by a dihedral quotient, checked in Lean, that the relation holds exactly for p ∈ {0, 1} in Ẑ. Probably folklore; no priority claimed.",
     pdf: '/article/grothendieck-lemma9.pdf',
     src: 'docs/lemma9/article.tex',
-    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-lemma9-note-fr.pdf' }],
+    more: [
+      { label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2612.02550v2' },
+      { label: 'Note de lecture (fr)', href: '/article/grothendieck-lemma9-note-fr.pdf' },
+    ],
   },
   {
     id: 'article-surf',
