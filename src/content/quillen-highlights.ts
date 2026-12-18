@@ -11,7 +11,7 @@
 
 export const YEAR_NOTES: Record<string, string> = {
   '1968':
-    "Grothendieck's « Tapis de Quillen », his notes of September 1968 on what Quillen explained to him (folder 162-5, notes of 6.9.68; a third copy in 111). Folder 162-5 also holds Quillen's typescript « On a conjecture of Adams ». In Luke's index, December 1968 is the month of motives (1968-13, 1968-14).",
+    "Grothendieck's « Tapis de Quillen », his notes of September 1968 on what Quillen explained to him (folder 162-5, notes of 6.9.68; a third copy in 111). Folder 162-5 also holds Quillen's typescript « On a conjecture of Adams », printed as « Some remarks on etale homotopy theory and a conjecture of Adams », Topology 7 (1968), 111–116. In Luke's index, December 1968 is the month of motives (1968-13, 1968-14).",
   '1969':
     'The year after the « Tapis »: the model categories the fonds takes up by name in folders 105, 108 and 117; and, in 1969-17, a typed paper on tubular neighbourhoods in locally ringed topoi.',
   '1971':
