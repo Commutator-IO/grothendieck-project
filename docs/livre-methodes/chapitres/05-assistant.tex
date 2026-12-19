@@ -3,8 +3,13 @@
 Un assistant fondé sur un modèle de langage lit des fichiers, lance des commandes, écrit du
 texte et du code. Dans le projet qui sert d'exemple, il a transcrit des pages manuscrites,
 écrit des preuves en Lean, cherché des références et rédigé des brouillons. C'était
-Claude, d'Anthropic, utilisé dans un terminal avec l'outil Claude Code. Ce chapitre décrit
-l'organisation qui garde ce travail vérifiable.
+Claude, d'Anthropic, utilisé dans un terminal avec l'outil Claude Code. Ce n'est pas le seul
+choix. Mistral Vibe, l'agent de code de l'entreprise française Mistral AI, fait le même
+travail dans un terminal ou dans VS Code : il lit les mêmes \emph{skills}, un fichier
+d'instructions \texttt{AGENTS.md} à la racine du dépôt, se branche sur des serveurs MCP, et
+peut tourner sur un modèle Devstral hébergé par Mistral ou, pour la petite version, sur sa
+propre machine. Ce chapitre décrit l'organisation qui garde ce travail vérifiable, quel que
+soit l'assistant.
 
 La figure~\ref{fig:ecran-terminal} montre à quoi ressemble une telle session.
 
@@ -58,7 +63,8 @@ l'éditeur montre les buts de Lean, le PDF et les diffs.
 Un assistant ne garde pas de mémoire d'une session à l'autre, sauf ce qu'on lui écrit. On
 rédige donc les procédures récurrentes comme on rédigerait un protocole d'expérience : un
 fichier par tâche, qui dit ce qu'il faut produire, dans quel ordre, avec quelles règles,
-et ce qu'il ne faut jamais faire. Claude Code appelle ces fichiers des \emph{skills}.
+et ce qu'il ne faut jamais faire. Claude Code et Mistral Vibe appellent ces fichiers des \emph{skills}, et les deux suivent le
+même format ouvert : une procédure écrite pour l'un sert à l'autre.
 
 \begin{exemple}
 La procédure de transcription d'une page manuscrite tient en quelques pages. Elle fixe le
@@ -105,7 +111,8 @@ compilation) avant de les reprendre.
 Claude Code ne tourne pas seulement sur sa propre machine. On peut ouvrir une session dans
 le cloud, depuis le site de Claude ou depuis l'application de bureau : une machine
 distante clone le dépôt depuis GitHub, y travaille, et pousse ses commits. La machine
-locale reste libre, et l'on peut fermer l'ordinateur pendant que la tâche avance.
+locale reste libre, et l'on peut fermer l'ordinateur pendant que la tâche avance. Mistral
+Vibe offre la même chose avec Vibe Code Web, dans un bac à sable relié à un dépôt GitHub.
 
 L'inverse existe aussi. Une session lancée sur sa propre machine peut se suivre à distance, depuis un téléphone ou un autre ordinateur, avec le mode \emph{Remote Control} de l'application : on lit ses comptes rendus, on répond à ses questions, on lui confie la suite, sans être devant l'écran. Encore faut-il que la machine reste allumée. Une transcription audio de plusieurs heures, par exemple, tourne sous \cmd{caffeinate} sur un Mac, qui empêche la mise en veille tant que le calcul dure, et détachée de la session, pour survivre à un redémarrage de l'assistant. On part en promenade ; les comptes rendus arrivent toutes les quinze minutes.
 
@@ -159,7 +166,9 @@ de soumettre, on déclare l'usage dans les termes demandés, et l'on écrit soi-
 publie sous son nom.
 
 \begin{outils}
-Claude Code (terminal, application de bureau, sessions dans le cloud) ; Codex
+Claude Code (terminal, application de bureau, sessions dans le cloud) ; Mistral Vibe
+(terminal, VS Code, application de bureau, Vibe Code Web), sur les modèles Devstral ou sur
+tout modèle servi derrière une API compatible OpenAI ; Codex
 d'OpenAI ; GitHub Copilot dans l'éditeur ; VS Code et ses extensions Lean 4, LaTeX Workshop, GitHub Pull Requests et Live Share ; OpenCode, ouvert, qui peut tourner sur un modèle
 hébergé en Europe ou sur ses propres machines. Les \emph{skills} suivent un format ouvert,
 décrit sur \url{https://agentskills.io} ; le répertoire \url{https://skills.sh} en recense
