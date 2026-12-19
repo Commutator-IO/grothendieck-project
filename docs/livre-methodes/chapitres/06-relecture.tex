@@ -66,8 +66,8 @@ mathématique au mathématicien, et à Lean ce qu'il sait vérifier.
 
 \section{Relire un texte en le formalisant}\label{sec:relire-formaliser}
 
-La même discipline sert à relire le texte d'un autre. Je l'ai appliquée à une thèse récente
-d'analyse stochastique, d'environ cent trente pages, en formalisant dans Lean ce que mathlib
+La même discipline sert à relire le texte d'un autre. Je l'ai appliquée à un long texte
+récent, en formalisant dans Lean ce que mathlib
 permettait d'énoncer. Le rapport qui en sort n'est pas un rapport de jury : c'est un brouillon
 de travail, dont celui qui le garde répond, et que l'on montre à l'auteur avant d'en parler
 ailleurs (chapitre~\ref{ch:litterature}).
@@ -103,7 +103,7 @@ reste dans le rapport, marqué comme corrigé, avec la raison.
 \begin{exemple}
 La deuxième passe a confirmé tous les points que la première avait seulement signalés. Elle a
 aussi corrigé la première deux fois : un renvoi pointait vers la mauvaise page, et un
-commentaire déclarait fausse une réciproque que l'énoncé de la thèse restreignait déjà au bon
+commentaire déclarait fausse une réciproque que l'énoncé du texte restreignait déjà au bon
 cadre. Ce commentaire est devenu une remarque pour le lecteur : la réciproque ne vaut pas en
 général, ce qui explique pourquoi on ne peut pas la formaliser sans la structure du chapitre.
 \end{exemple}
@@ -125,7 +125,8 @@ réputation ou par ce qu'en dit un autre article.
 \end{regle}
 
 La liste des sources non lues sert aussi de demande : on la donne au mainteneur, qui fournit
-les PDF qu'il peut obtenir, et la passe suivante raye ce qu'elle a lu. À la fin, le rapport
+les PDF auxquels il a légalement accès (abonnement de son institution, version de l'auteur,
+archive ouverte), et la passe suivante raye ce qu'elle a lu. À la fin, le rapport
 dit sur combien de résultats cités porte la vérification, et lesquels restent hors de portée.
 
 \paragraph{Les suites.} Ce qu'il faudrait démontrer pour corriger un énoncé, ou pour aller
@@ -137,8 +138,8 @@ retiré induit en erreur ceux qui la liront.
 \paragraph{Réfuter, puis corriger.} Un énoncé faux n'est que la moitié d'un constat. On
 démontre en Lean sa négation sur le plus petit contre-exemple qu'on trouve, puis la forme
 corrigée : l'hypothèse qui manquait, le terme de reste oublié, la constante agrandie. Les deux
-portent des noms qui se répondent (\texttt{not\_theorem\_2\_4\_8} et
-\texttt{theorem\_2\_4\_8\_corrected}, par exemple), si bien qu'on retrouve l'un depuis l'autre.
+portent des noms qui se répondent (\texttt{not\_theorem\_X} et
+\texttt{theorem\_X\_corrected}, par exemple), si bien qu'on retrouve l'un depuis l'autre.
 Un énoncé vide, comme une inégalité dont la valeur absolue est sortie de l'espérance et qui
 devient trivialement vraie, se traite de même : on formalise la lecture qu'on croit voulue, et
 l'on dit qu'on l'a choisie.
@@ -238,22 +239,22 @@ d'être reprises.
         cinq étaient réelles, dont une dans un article qu'il avait cosigné. Vérifier un signalement prend des minutes, certifier un article des
         semaines. Il propose un registre public des erreurs signalées et de leurs
         corrections.
-  \item \textbf{Distinguer « correct » et « démontré ».} Stepan Nesterov propose de dire
+  \item \textbf{Distinguer « correct » et « démontré ».} S.~Nesterov propose de dire
         qu'un énoncé est \emph{correct} quand une preuve formelle existe, et
         \emph{démontré} quand une démonstration en langue naturelle a été comprise et
         acceptée par des experts. C'est la distinction de ce chapitre entre ce que la
         machine a vérifié et ce qu'une personne a relu.
-  \item \textbf{Reconstruire une preuve opaque.} Timothy Chow conseille, devant une
+  \item \textbf{Reconstruire une preuve opaque.} T.~Chow conseille, devant une
         démonstration produite par un modèle, de supposer qu'elle combine des idées
         connues, et de la reconstruire à partir d'elles et de leur littérature plutôt que de
         l'avaler d'un bloc.
-  \item \textbf{Faire tourner la boucle des contre-exemples.} Yushang Cheng décrit une
+  \item \textbf{Faire tourner la boucle des contre-exemples.} Y.~Cheng décrit une
         boucle : retirer une hypothèse, chercher un contre-exemple, garder le
         contre-exemple comme nouvel objet, écrire les chaînes de dépendances. On reconnaît la
         boucle du chapitre sur LaTeX et Lean, vue du côté de l'exploration.
-  \item \textbf{Déclarer précisément.} Maximilian Kaipel propose une taxonomie des tâches
+  \item \textbf{Déclarer précisément.} M.~Kaipel propose une taxonomie des tâches
         confiées à l'assistant et un paquet LaTeX, \texttt{mathaidisclose}, qui produit la
-        déclaration ; Hendrik De Bie, après une enquête sur des dépôts arXiv, recommande de
+        déclaration ; H.~De Bie, après une enquête sur des dépôts arXiv, recommande de
         dire quel modèle a servi, pour quelle section, et à quel titre (exploration,
         démonstration, relecture). András Juhász plaide pour que les universités hébergent
         des modèles ouverts, pour rester indépendantes des intérêts des entreprises.
