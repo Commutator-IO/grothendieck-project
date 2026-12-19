@@ -2,13 +2,12 @@
 
 Un assistant fondé sur un modèle de langage lit des fichiers, lance des commandes, écrit du
 texte et du code. Dans le projet qui sert d'exemple, il a transcrit des pages manuscrites,
-écrit des preuves en Lean, cherché des références et rédigé des brouillons. C'était
-Claude, d'Anthropic, utilisé dans un terminal avec l'outil Claude Code. Ce n'est pas le seul
-choix. Mistral Vibe, l'agent de code de l'entreprise française Mistral AI, fait le même
-travail dans un terminal ou dans VS Code : il lit les mêmes \emph{skills}, un fichier
-d'instructions \texttt{AGENTS.md} à la racine du dépôt, se branche sur des serveurs MCP, et
-peut tourner sur un modèle hébergé par Mistral ou, avec les modèles à poids ouverts de la
-famille Mistral 5, sur ses propres serveurs. Ce chapitre décrit l'organisation qui garde ce travail vérifiable, quel que
+écrit des preuves en Lean, cherché des références et rédigé des brouillons. C'était un
+assistant de code utilisé dans un terminal, branché sur un modèle commercial ; l'encadré de
+fin de chapitre dit lesquels, et cite d'autres assistants qui font le même travail, dont
+certains tournent sur des modèles à poids ouverts installés sur ses propres serveurs. Tous
+lisent des procédures écrites dans le dépôt et se branchent sur d'autres outils par des
+serveurs MCP (\emph{Model Context Protocol}). Ce chapitre décrit l'organisation qui garde ce travail vérifiable, quel que
 soit l'assistant.
 
 La figure~\ref{fig:ecran-terminal} montre à quoi ressemble une telle session.
@@ -27,25 +26,22 @@ Tout ce que l'assistant produit est un brouillon jusqu'à ce qu'une vérificatio
 machine ou par une personne, l'ait établi. Le fichier dit lequel des deux.
 \end{regle}
 
-\section{L'éditeur : VS Code}
+\section{L'éditeur}
 
 L'assistant travaille dans le terminal, mais on lit, on relit et on corrige dans un
-éditeur. Le plus répandu est VS Code (Visual Studio Code), gratuit, qui tourne sous macOS,
-Windows et Linux ; on y installe des extensions selon ses besoins :
+éditeur. Peu importe lequel, pourvu qu'il fasse ce qui suit, directement ou par des
+extensions :
 \begin{itemize}
-  \item \emph{Lean 4}, l'extension officielle, qui affiche à côté du code les buts restant à
-        démontrer et les erreurs, ligne par ligne (figure~\ref{fig:ecran-lean}) ;
-  \item \emph{LaTeX Workshop}, qui compile à chaque enregistrement, montre le PDF à côté
-        de la source et passe d'un endroit du PDF à la ligne correspondante d'un clic
-        (SyncTeX) ;
-  \item l'onglet de gestion de versions, intégré, qui montre les fichiers modifiés et
-        leurs diffs avant un commit ; l'extension \emph{GitHub Pull Requests} pour relire
-        et commenter une pull request sans quitter l'éditeur ;
-  \item l'extension de Claude Code, ou GitHub Copilot, pour voir les modifications de
-        l'assistant comme des diffs qu'on accepte ou refuse ;
-  \item \emph{Live Share}, pour éditer à deux le même fichier à distance.
-  \item sous Windows, l'extension \emph{WSL}, qui ouvre le projet dans le Linux de WSL
-        et y lance Lean, LaTeX et l'assistant.
+  \item afficher à côté du code Lean les buts restant à démontrer et les erreurs, ligne
+        par ligne (figure~\ref{fig:ecran-lean}) ;
+  \item compiler le LaTeX à chaque enregistrement, montrer le PDF à côté de la source et
+        passer d'un endroit du PDF à la ligne correspondante d'un clic (SyncTeX) ;
+  \item montrer les fichiers modifiés et leurs diffs avant un commit, et permettre de
+        relire et commenter une pull request sans quitter l'éditeur ;
+  \item montrer les modifications de l'assistant comme des diffs qu'on accepte ou refuse ;
+  \item éditer à deux le même fichier à distance ;
+  \item sous Windows, ouvrir le projet dans le Linux de WSL et y lancer Lean, LaTeX et
+        l'assistant.
 \end{itemize}
 
 \begin{tipblock}
@@ -53,18 +49,17 @@ La relecture la plus efficace d'un travail d'assistant se fait sur le diff, pas 
 fichier entier : l'éditeur montre en couleur ce qui a changé, et c'est cela qu'on signe.
 \end{tipblock}
 
-D'autres éditeurs font le même travail : VSCodium, la version libre de VS Code sans
-télémétrie ; Cursor, une variante de VS Code centrée sur l'assistant ; les éditeurs de
-JetBrains ; Emacs et Neovim, qui ont leurs modes Lean et LaTeX. Il suffit que
-l'éditeur montre les buts de Lean, le PDF et les diffs.
+L'encadré de fin de chapitre nomme l'éditeur utilisé ici et ses extensions, et d'autres
+qui conviennent aussi. Il suffit que l'éditeur montre les buts de Lean, le PDF et les diffs.
 
 \section{Des procédures écrites}
 
 Un assistant ne garde pas de mémoire d'une session à l'autre, sauf ce qu'on lui écrit. On
 rédige donc les procédures récurrentes comme on rédigerait un protocole d'expérience : un
 fichier par tâche, qui dit ce qu'il faut produire, dans quel ordre, avec quelles règles,
-et ce qu'il ne faut jamais faire. Claude Code et Mistral Vibe appellent ces fichiers des \emph{skills}, et les deux suivent le
-même format ouvert : une procédure écrite pour l'un sert à l'autre.
+et ce qu'il ne faut jamais faire. Plusieurs assistants appellent ces fichiers des
+\emph{skills} et suivent le même format ouvert : une procédure écrite pour l'un sert à
+l'autre, et elle survit au changement d'assistant.
 
 \begin{exemple}
 La procédure de transcription d'une page manuscrite tient en quelques pages. Elle fixe le
@@ -108,13 +103,12 @@ compilation) avant de les reprendre.
 
 \section{Des sessions dans le cloud}
 
-Claude Code ne tourne pas seulement sur sa propre machine. On peut ouvrir une session dans
-le cloud, depuis le site de Claude ou depuis l'application de bureau : une machine
-distante clone le dépôt depuis GitHub, y travaille, et pousse ses commits. La machine
-locale reste libre, et l'on peut fermer l'ordinateur pendant que la tâche avance. Mistral
-Vibe offre la même chose avec Vibe Code Web, dans un bac à sable relié à un dépôt GitHub.
+Un assistant de code ne tourne pas seulement sur sa propre machine. Plusieurs permettent
+d'ouvrir une session dans le cloud : une machine distante clone le dépôt, y travaille, et
+pousse ses commits. La machine locale reste libre, et l'on peut fermer l'ordinateur pendant
+que la tâche avance.
 
-L'inverse existe aussi. Une session lancée sur sa propre machine peut se suivre à distance, depuis un téléphone ou un autre ordinateur, avec le mode \emph{Remote Control} de l'application : on lit ses comptes rendus, on répond à ses questions, on lui confie la suite, sans être devant l'écran. Encore faut-il que la machine reste allumée. Une transcription audio de plusieurs heures, par exemple, tourne sous \cmd{caffeinate} sur un Mac, qui empêche la mise en veille tant que le calcul dure, et détachée de la session, pour survivre à un redémarrage de l'assistant. On part en promenade ; les comptes rendus arrivent toutes les quinze minutes.
+L'inverse existe aussi. Une session lancée sur sa propre machine peut se suivre à distance, depuis un téléphone ou un autre ordinateur, avec le mode de contrôle à distance que proposent certaines applications : on lit ses comptes rendus, on répond à ses questions, on lui confie la suite, sans être devant l'écran. Encore faut-il que la machine reste allumée. Une transcription audio de plusieurs heures, par exemple, tourne sous \cmd{caffeinate} sur un Mac, qui empêche la mise en veille tant que le calcul dure, et détachée de la session, pour survivre à un redémarrage de l'assistant. On part en promenade ; les comptes rendus arrivent toutes les quinze minutes.
 
 On s'en sert pour une tâche longue et bien délimitée : une série de preuves à
 compléter, une relecture de tout un dossier, la mise à jour des chiffres d'un article. Trois
@@ -170,7 +164,10 @@ Claude Code (terminal, application de bureau, sessions dans le cloud) ; Mistral 
 (terminal, VS Code, application de bureau, Vibe Code Web), sur les modèles de Mistral, dont Mistral 5, ou sur
 tout modèle servi derrière une API compatible OpenAI ; Codex
 d'OpenAI ; GitHub Copilot dans l'éditeur ; VS Code et ses extensions Lean 4, LaTeX Workshop, GitHub Pull Requests et Live Share ; OpenCode, ouvert, qui peut tourner sur un modèle
-hébergé en Europe ou sur ses propres machines. Les \emph{skills} suivent un format ouvert,
+hébergé en Europe ou sur ses propres machines. Le projet a utilisé Claude, d'Anthropic, avec
+Claude Code et son mode \emph{Remote Control} ; Mistral Vibe lit les mêmes skills et le
+fichier \texttt{AGENTS.md}, et offre des sessions distantes avec Vibe Code Web. Autres
+éditeurs : VSCodium, Cursor, ceux de JetBrains, Emacs et Neovim. Les \emph{skills} suivent un format ouvert,
 décrit sur \url{https://agentskills.io} ; le répertoire \url{https://skills.sh} en recense
 beaucoup. Les serveurs MCP branchent l'assistant sur d'autres outils : Linear, un navigateur,
 Lean, une base d'articles. Dans ce projet : des skills de transcription
@@ -178,4 +175,5 @@ de manuscrits, de carnets et de tapuscrits, un pour chaque fonds d'archives, de 
 modernisée et d'étiquetage par mots-clés, de recherche
 (\texttt{find-novelty}), de vérification des citations (\texttt{citation-verification}) et de
 relecture (\texttt{peer-review}).
+\par\emph{Pour en choisir un autre :} un assistant qui lit des procédures écrites dans le dépôt, dans un format ouvert ; dont on règle les permissions ; et dont on peut changer le modèle, y compris pour un modèle à poids ouverts.
 \end{outils}
