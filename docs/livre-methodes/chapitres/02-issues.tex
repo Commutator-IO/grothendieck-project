@@ -129,6 +129,44 @@ partagées et souvent publiques : on n'y capture pas tout, en particulier rien d
 recherche peut rester ouverte des années sans qu'aucune prochaine action ne s'impose ; une
 telle issue n'est pas un échec de la méthode, elle documente un problème ouvert.
 
+\section{Un autre projet : les théories équationnelles}
+
+Les règles de ce chapitre ne sont pas propres à un projet mené seul. En septembre 2024,
+T.~Tao a lancé en ligne l'\emph{Equational Theories Project} : déterminer, pour les 4694 lois
+équationnelles les plus simples sur un magma (un ensemble muni d'une opération binaire, sans
+autre axiome), lesquelles en impliquent lesquelles. Plus de cinquante personnes y ont
+contribué, de tous horizons, par des preuves écrites à la main et des preuves trouvées par
+des programmes, toutes vérifiées en Lean. Le projet a tranché les quelque 22 millions
+d'implications en avril 2025 ; son rapport, signé par trente-quatre contributeurs, consacre
+une section entière à l'organisation (\url{https://arxiv.org/abs/2512.07087}).
+
+Le problème qu'il décrit est celui des issues, à une autre échelle. Dans un projet
+précédent, la formalisation de la conjecture de Freiman--Ruzsa polynomiale, les tâches
+étaient listées dans des fils de discussion, et l'organisateur notait à la main qui avait
+pris quoi ; le rapport dit que cela lui prenait beaucoup de temps. Le nouveau projet a
+confié ce suivi au dépôt :
+\begin{itemize}
+  \item chaque tâche est une issue, proposée par les organisateurs ; un contributeur peut en
+        suggérer une par une issue ou dans la discussion ;
+  \item on prend une tâche en laissant un commentaire sous l'issue, et un script
+        d'intégration continue garantit qu'une seule personne la tient à la fois ; on peut la
+        rendre de la même façon ;
+  \item le travail arrive par une pull request liée à l'issue, relue par d'autres, et
+        l'intégration continue vérifie que tout compile, puis repasse les preuves dans deux
+        vérificateurs supplémentaires (\texttt{leanchecker}, qui rejoue tout
+        l'environnement, et \texttt{lean4lean}, un vérificateur écrit à part) ;
+  \item la fusion de la pull request ferme la tâche, et un tableau à colonnes (les
+        \emph{projects} de GitHub) montre où en est chacune.
+\end{itemize}
+La discussion mathématique, elle, se tenait avant, sur le forum Zulip de la communauté Lean ;
+la règle d'entrée était écrite dans un fichier \fichier{CONTRIBUTING.md} du dépôt. Le rapport
+note que la formalisation du dernier théorème de Fermat a repris la même méthode.
+
+On y retrouve, appliquées à cinquante personnes, les règles des sections précédentes : une
+question par issue, un lien entre la question et le travail qui la règle, une fermeture qui
+dit comment. Ce qui change avec l'échelle, c'est que la machine fait respecter les règles au
+lieu de compter sur la discipline de chacun (chapitre suivant).
+
 \section{Le README et la documentation}
 
 Une issue dit ce qu'on cherche ; le \fichier{README} dit ce qu'est le dépôt et comment s'en
@@ -142,10 +180,7 @@ courtes, un sujet par paragraphe, le lecteur d'abord.
 
 Sur un dépôt public, les issues sont lisibles par tous. Elles montrent comment le travail a
 été fait, ce qui a été vérifié, ce qui reste douteux. La confiance
-qu'on peut accorder au résultat y gagne. Le rapport sur l'\emph{Equational Theories Project}
-(T.~Tao et al., 2025, \url{https://arxiv.org/abs/2512.07087}) décrit un projet collectif
-de formalisation organisé de cette façon, autour d'un dépôt GitHub, de son intégration
-continue et d'une discussion publique, et dit ce que cette organisation a demandé. Il y a une contrepartie : on n'y écrit rien qu'on ne
+qu'on peut accorder au résultat y gagne. Il y a une contrepartie : on n'y écrit rien qu'on ne
 publierait pas, ni citation longue d'un texte protégé, ni information personnelle
 (chapitre~\ref{ch:droits}).
 
