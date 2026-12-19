@@ -378,11 +378,30 @@ export function TranscriptPane({
       {isCommunity ? (
         <CommunityPane docs={community} cote={cote} facsimilePages={pages} />
       ) : present ? (
-        // The legal notice is the document's own, tiled down its whole height
-        // by the renderer — not drawn here. A copy in this pane had to be
-        // `position: sticky`, and sticky resolves against the nearest scroll
-        // container, which is this card's `overflow-hidden`: it never scrolls,
-        // so the mark sat at the top of the transcript and slid away with it.
+        <>
+        {/* A modernised reading reads like a finished text, and it is the one a
+            visitor is most likely to quote by mistake. Say where the results
+            that can be cited are. */}
+        {view === 'modern' && (
+          <p className="border-b border-ink-100 bg-ink-50 px-4 py-2 text-[12.5px] leading-relaxed text-ink-600">
+            A working interpretation written by a language model, not reviewed as an article and
+            not Grothendieck's text. Quote the transcription; for results, cite the{' '}
+            <a
+              href="https://github.com/Commutator-IO/grothendieck-project/blob/main/transcripts/README.md#articles-on-the-folders"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-brand-700"
+            >
+              articles posted on Hexagon ↗
+            </a>
+            .
+          </p>
+        )}
+        {/* The legal notice is the document's own, tiled down its whole height
+            by the renderer — not drawn here. A copy in this pane had to be
+            `position: sticky`, and sticky resolves against the nearest scroll
+            container, which is this card's `overflow-hidden`: it never scrolls,
+            so the mark sat at the top of the transcript and slid away with it. */}
         <iframe
           key={url}
           ref={frame}
@@ -392,6 +411,7 @@ export function TranscriptPane({
           style={{ height }}
           className="w-full border-0 bg-white"
         />
+        </>
       ) : (
         <MissingTranscript
           cote={cote}
