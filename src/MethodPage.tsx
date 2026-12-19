@@ -40,6 +40,7 @@ const LIVRES: typeof ARTICLES = [
     what: 'A short book for mathematicians on the practices this edition runs on: git as a laboratory notebook, continuous integration, Lean and mathlib, working with an AI assistant, keeping apart what the machine produced from what a person checked, rights.',
     pdf: '/article/maths-toolbox.pdf',
     src: 'docs/livre-methodes/livre.tex',
+    more: [{ label: 'commutator.io', href: 'https://www.commutator.io/livres/mathematiques-outillees.pdf' }],
   },
   {
     id: 'book-archives',
