@@ -13,7 +13,8 @@ visible et durable. Il faut donc séparer, avant de pousser quoi que ce soit, ce
   \item[Privé] les copies locales de documents, les transcriptions de textes protégés,
         tant que les ayants droit n'ont pas donné leur accord ;
   \item[Jamais stocké] les images des documents eux-mêmes, quand la source les sert déjà :
-        on les affiche depuis la source, on ne les recopie pas.
+        on renvoie à la visionneuse de la source, ou l'on y fait un lien, si ses conditions
+        d'utilisation le permettent ; on ne les recopie pas.
 \end{description}
 
 \section{Le fichier \texttt{.gitignore}}
@@ -54,22 +55,32 @@ chaque document. Les copies d'images des documents ne sont dans aucun des deux.
 
 Trois précautions. Un dépôt privé n'est pas un lieu de publication : on n'y met que ce qu'on
 a le droit de conserver pour son travail, et l'on se renseigne auprès des ayants droit en
-cas de doute. On ne copie jamais d'un dépôt privé vers un dépôt public, même un extrait,
+cas de doute. La copie privée ne couvre que l'usage de celui qui copie : ouvrir le dépôt à
+des collaborateurs suppose l'accord des ayants droit, ou une exception qui s'applique. On ne copie jamais d'un dépôt privé vers un dépôt public, même un extrait,
 sans vérifier ce qu'on copie. Et l'histoire d'un dépôt public ne s'efface pas : ce qui y a
 été poussé une fois y reste, d'où l'intérêt de séparer avant, plutôt qu'après.
 
 \section{Un interrupteur à la compilation}
 
-Quand la question des droits n'est pas réglée, on peut garder les documents dans le dépôt
-sans les montrer sur le site. Une variable lue au moment de la construction du site (par
-exemple \texttt{RENDER\_TRANSCRIPTS=false}) retire l'affichage en un réglage, sans toucher
-au contenu. Si les ayants droit le demandent, on retire ; s'ils l'accordent, on rallume.
+Le site se construit à partir du dépôt public, mais il peut ne pas tout montrer. Une
+variable lue au moment de la construction (par exemple \texttt{RENDER\_TRANSCRIPTS=false})
+décide de l'affichage d'un fonds en un réglage, sans toucher au contenu. Elle reste éteinte
+tant que les ayants droit n'ont pas donné leur accord, et l'on ne l'allume qu'après cet
+accord. Elle ne remplace pas la séparation des dépôts : ce qui est dans un dépôt public est
+public, affiché ou non, et les documents dont les droits ne sont pas réglés restent dans le
+dépôt privé. Si un accord est retiré, on éteint l'affichage et l'on retire aussi les fichiers
+du dépôt public, en sachant que leur histoire et les copies déjà faites ne s'effacent pas.
+L'autorisation vient avant la diffusion : un retrait ne répare pas une diffusion sans droit.
 
 \section{Citations courtes}
 
 Dans les issues, les messages de commit et les articles, on cite quelques mots à la fois,
-avec la source précise, et l'on résume le reste dans ses propres mots. La règle vaut pour
-l'assistant comme pour soi, et on l'écrit dans ses procédures.
+avec l'auteur et la source précise, et l'on résume le reste dans ses propres mots. La
+citation doit servir l'analyse, et l'exception de courte citation ne vaut que pour une œuvre
+déjà divulguée. Un manuscrit inédit ne se cite pas sans l'accord des ayants droit, qui
+détiennent le droit de le divulguer ; on le décrit (son numéro, son sujet, ce qu'on en a
+tiré) sans le citer. La règle vaut pour l'assistant comme pour soi, et on l'écrit dans ses
+procédures.
 
 \section{Ne pas désigner les personnes}
 
@@ -82,10 +93,12 @@ dans les documents, ni les correspondants qui ont répondu à une demande sans s
 Le rapport de Harvard cité au chapitre~\ref{ch:publier} recommande deux choses à tout site
 de mathématiques. Une page « à propos » qui dise qui le fait et l'entretient, ce qu'il
 cherche, et ce que deviennent les données qu'on y dépose. Et une licence choisie et visible :
-MIT, Apache ou CC0 laissent toute latitude, GPL, Mozilla ou CC-BY-SA imposent des
-conditions qui protègent les usages de la communauté ; l'essentiel est d'en afficher une. Ce
-projet met ses fichiers sous CC0 et ses preuves Lean publiées à part sous Apache-2.0, et le
-dit dans chaque dépôt.
+CC0 ne demande rien, MIT et Apache demandent peu (garder la notice de licence, et pour
+Apache signaler ses modifications), GPL, Mozilla ou CC-BY-SA imposent des conditions qui
+protègent les usages de la communauté ; l'essentiel est d'en afficher une. Ce projet met
+sous CC0 ce qu'il a écrit lui-même, et ses preuves Lean publiées à part sous Apache-2.0, et
+le dit dans chaque dépôt. Une licence ne couvre que ce dont on détient les droits : les
+extraits et les documents d'autrui restent sous les droits de leurs titulaires.
 
 \begin{outils}
 \fichier{.gitignore} et les dépôts privés de GitHub ou GitLab pour ce qui ne doit pas
