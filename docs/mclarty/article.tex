@@ -1,10 +1,11 @@
 \documentclass[11pt]{article}
-% Built with XeTeX: cd docs/mclarty && xelatex article.tex (twice).
-% Same page design as docs/problems/article.tex: Charter, 27 mm margins, 1.1 spacing.
-\usepackage{fontspec}
-\IfFontExistsTF{Charter}{\setmainfont{Charter}}{\setmainfont{XCharter}}
-\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=0.82]}{\setmonofont{DejaVu Sans Mono}[Scale=0.82]}
-\usepackage{polyglossia}\setmainlanguage{english}\setotherlanguage{french}
+% Built with pdfLaTeX (pdflatex article.tex, twice) or tectonic, for Hexagon.
+% Charter (XCharter), 27 mm margins, 1.1 spacing.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[french,english]{babel}
 \usepackage{microtype}
 \usepackage[a4paper,margin=27mm]{geometry}
 \usepackage{setspace}\setstretch{1.1}
@@ -21,19 +22,18 @@
 \newcommand{\fac}[1]{\href{https://grothendieck.umontpellier.fr/#1.pdf}{folder~#1}}
 \newcommand{\Fac}[1]{\href{https://grothendieck.umontpellier.fr/#1.pdf}{Folder~#1}}
 \newcommand{\entry}[1]{\par\medskip\noindent\textbf{#1}\enspace}
-\newcommand{\tocheck}{\entry{To check.}}
 \newcommand{\Top}{\mathrm{Top}}
 
 \title{Five historical questions of Colin McLarty\\ and the documents of the Grothendieck fonds}
 \author{Michel Hua\\ \small Independent researcher, Paris\\ \small\texttt{michel@commutator.io} · ORCID 0009-0002-8304-0683}
-\date{Draft, 5 December 2026}
+\date{December 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Colin McLarty's writings on Grothendieck raise historical questions that he answers from the printed record, from conversations, and from the tapes of the Buffalo lectures of 1973. This note sets thirteen of them beside an edition of the Grothendieck fonds of Montpellier and its index of the Bourbaki archive, and finds that the documents bear most directly on six of them, taken in five sections. One is answered, narrowly: course notes in English, in a folder the edition matches to the Buffalo lectures, write \q{topoi}. Four receive a partial answer: for the two on universes there are written remarks from 1958 and 1965 in the Bourbaki archive and a few in the working notes, a written list of reasons for the notion of topos, and a lecture of 25 May 1973 that compares his topoi with the elementary ones. On the sixth, how much set theory the theory uses, the edition has only an oral estimate of his, which settles nothing. Every document cited is a machine transcription, a dating proposed by the edition or the captions of a recording, and each section says what to check first.
+Colin McLarty's writings on Grothendieck raise historical questions that he answers from the printed record, from conversations, and from the tapes of the Buffalo lectures of 1973. This note sets thirteen of them beside an edition of the Grothendieck fonds of Montpellier and its index of the Bourbaki archive, and finds that the documents bear most directly on six of them, taken in five sections. One is answered, narrowly: course notes in English, in a folder the edition matches to the Buffalo lectures, write \q{topoi}. Four receive a partial answer: for the two on universes there are written remarks from 1958 and 1965 in the Bourbaki archive and a few in the working notes, a written list of reasons for the notion of topos, and a lecture of 25 May 1973 that compares his topoi with the elementary ones. On the sixth, how much set theory the theory uses, the edition has only an oral estimate of his, which settles nothing. Every document cited is a machine transcription, a dating proposed by the edition or the captions of a recording, and a last section lists what to check first.
 \end{abstract}
 
 \section{The questions and the documents}
@@ -42,7 +42,7 @@ The University of Montpellier has put online the facsimiles of 178 folders of Al
 
 The numbering Q1 to Q13 is the edition's, not McLarty's, and he may not regard all thirteen as open. The list is that of the research pass; each question is tied to the passage cited with it. Q2 and Q3, both on universes, share a section, so the five sections that follow take six questions; the last section takes the other seven more briefly.
 
-We use three kinds of document, and none of them is firm. \emph{A transcription} is a first pass by a language model, not checked against the page by a reader unless the section says so; the transcriptions are not public, the facsimiles are, and each quotation gives the page in the archive's pagination. \emph{A dating} is the inventory's unless it is said to be proposed by the edition. \emph{The tape index}~\cite{index} gives statements in the edition's words, with the minute of the video, from automatic captions or a machine transcription of the sound; nobody listened again for this note. For the Bourbaki documents we use only the archive's own notices, as catalogued by the edition~\cite{bourbakicat}; we read none of the typescripts. Quotations from the fonds are kept to a few words, the most the holder of the rights allows; longer passages are paraphrased.
+We use three kinds of document, and none of them is firm. \emph{A transcription} is a first pass by a language model, not checked against the page by the author unless the section says so; the transcriptions are not public, the facsimiles are, and each quotation gives the page in the archive's pagination. \emph{A dating} is the inventory's unless it is said to be proposed by the edition. \emph{The tape index}~\cite{index} of the four public videos of the topos lectures~\cite{videos}, cited as \q{video 1/4} to \q{video 4/4} with the time in the video, gives statements in the edition's words, with the minute of the video, from automatic captions or a machine transcription of the sound; nobody listened again for this note. For the Bourbaki documents we use only the archive's own notices, as catalogued by the edition~\cite{bourbakicat}; this note uses none of the typescripts. Quotations from the fonds are kept to a few words, the most the holder of the rights allows; longer passages are paraphrased.
 
 We claim no priority and do not say that any of this has gone unnoticed. McLarty's chapter of 2025 with the title quoted in \S\ref{sec:univ} was not obtained (we read a one-page abstract); of his talk of 2018 at the École normale supérieure on the Buffalo lectures~\cite{talk} we read only the automatic captions. Either may already say what follows. For n°~307, Krömer already has it (\S\ref{sec:univ}).
 
@@ -59,14 +59,9 @@ In 1990 McLarty argued that the English plural should be \emph{toposes}: \q{In w
 \end{itemize}
 The French page~42 of the same run has the invariant plural, \q{Morphismes de topos}. The English tables of contents of \emph{Pursuing Stacks} at the head of \fac{134-2} (1983, typed and revised by hand) have the same plural: \q{Back to topoi} (p.~2), \q{Stacks over topoi as the unifying concept for homotopical and cohomological algebra} (p.~3). That text has circulated since 1983 and is in print, so this part adds nothing.
 
-\emph{How firm.} The pages of 161-3 are a first machine pass of August 2026. A reader checked on the facsimile that pages 42, 44 and 46 are French, and that the word \q{topoi} stands on pages 34, 36, 38 and~48 as transcribed. A reader confirmed on the facsimile that the hand is his. That they are the notes of the Buffalo course is a dating \emph{proposed by the edition}~\cite{datings}: pages 34 to 54 follow the order of the topos lectures on the tape, matched by minute at three places on automatic captions, and page~34 cites Artin and Mazur's \emph{Etale Homotopy} (1969).
+\emph{How firm.} The pages of 161-3 are a first machine pass of August 2026. The author checked on the facsimile that pages 42, 44 and 46 are French, and that the word \q{topoi} stands on pages 34, 36, 38 and~48 as transcribed. The author confirmed on the facsimile that the hand is his. That they are the notes of the Buffalo course is a dating \emph{proposed by the edition}~\cite{datings}: pages 34 to 54 follow the order of the topos lectures on the tape, matched by minute at three places on automatic captions, and page~34 cites Artin and Mazur's \emph{Etale Homotopy} (1969).
 
 \emph{What it answers.} Only this: in English notes for a course, written for himself, he formed the plural in \emph{-oi}, at least in the folder the edition matches to Buffalo. That makes Freyd's report plausible. The tape gives one spoken instance: comparing his topoi with Lawvere's on 25 May 1973, he calls Lawvere's notion \q{pseudo-topoi} (video 1/4, 10:03:02, checked by ear), and in the session \q{Definitions of a topos} the plural he says is \q{topoi} (video 1/4, 8:37:46, checked by ear). Beyond that, what he said aloud is a matter for the tape, and McLarty's point about French and about the printed record stands.
-
-\tocheck
-\begin{enumerate*}[label=(\arabic*)]
-\item Whether McLarty's later writings, or the printed \emph{Pursuing Stacks}, already make the point.
-\end{enumerate*}
 
 \section{Q2--Q3. Universes before print and outside it}\label{sec:univ}
 
@@ -91,29 +86,17 @@ The first half of this is known. Krömer reconstructed the Bourbaki discussion o
 \end{itemize}
 The tape index has the oral counterpart of the first: on 2 July 1973 he notes that universal problems for other exactness conditions \q{can have natural solutions too large to lie in the universe}, in the index's words (video 3/4, 0:35:03).
 
-\emph{How firm.} For the Bourbaki documents everything comes from the archive's notices: dates, titles, authors and summaries. The attribution of n°~307 rests on the archive's title. The pages of 161-2, 113 and~37 are machine passes, not checked by a reader at these places.
-
-\tocheck
-\begin{enumerate*}[label=(\arabic*)]
-\item On the archive's scans: the author and date of n°~307, and the letter of 21 January 1965 in n°~433.
-\item Krömer's article of 2006~\cite{kromer2006}, beyond its first pages, and McLarty's chapter of 2025, which we did not obtain: what they say of n°~433 and of the galaxies.
-\item On the facsimiles: 161-2, pp.~80 and~84; 113, p.~9; 37, p.~35 (the doubtful word).
-\end{enumerate*}
+\emph{How firm.} For the Bourbaki documents everything comes from the archive's notices: dates, titles, authors and summaries. The attribution of n°~307 rests on the archive's title. The pages of 161-2, 113 and~37 are machine passes, not checked by the author at these places.
 
 \section{Q4. His own estimate of how much set theory is used}\label{sec:est}
 
 McLarty founds the theorems of EGA and SGA \q{at the level of finite order arithmetic}, which speaks of the iterated power sets $P^{n}(\mathbb{N})$ one fixed $n$ at a time, and he notes that large-structure tools \q{stay close to arithmetic in practice}~\cite[p.~1]{large}. Of Wiles's proof he writes that nobody who has looked at it doubts it could be unwound \q{to work in sets of rank perhaps 7 or 8 over the natural numbers}~\cite[p.~373]{fermat}. Q4 asks whether Grothendieck himself ever said how far up one goes.
 
-The edition's draft article on the working notes~\cite{rhmdraft} reports such a remark from the last topos session at Buffalo (video 4/4, 5:21:57--5:23:01). In its paraphrase: in practice one climbs only two or three steps; sets of cardinal $2^{2^{2^{c}}}$, with $c$ the cardinal of the continuum, already leave a lot of room; a countable sequence of exponentiations should be enough for everything one writes; and galaxies are \q{perhaps} the right framework. A reader has listened to the passage and confirmed all four points: the cardinal, the \q{two, three steps}, the $\aleph_0$ exponentiations and the word \q{perhaps}. The tape index has entries at 5:15:36, 5:16:37 and 5:17:41 (Deligne's proof, the universe axiom, Samuel's galaxies) and now one at 5:21:57 for this estimate. McLarty does not give the estimate: in his talk of 2018 the quotation, read from a slide, stops at \q{Take each functor category $C^{D}$ as another category} (\cite{talk}, 1:21:00--1:22:10, checked by ear and on the slide), and his slides of 2020 stop at the same place~\cite[p.~101]{slides}.
+The edition's draft article on the working notes~\cite{rhmdraft} reports such a remark from the last topos session at Buffalo (video 4/4, 5:21:57--5:23:01). In its paraphrase: in practice one climbs only two or three steps; sets of cardinal $2^{2^{2^{c}}}$, with $c$ the cardinal of the continuum, already leave a lot of room; a countable sequence of exponentiations should be enough for everything one writes; and galaxies are \q{perhaps} the right framework. The author has listened to the passage and confirmed all four points: the cardinal, the \q{two, three steps}, the $\aleph_0$ exponentiations and the word \q{perhaps}. The tape index has entries at 5:15:36, 5:16:37 and 5:17:41 (Deligne's proof, the universe axiom, Samuel's galaxies) and now one at 5:21:57 for this estimate. McLarty does not give the estimate: in his talk of 2018 the quotation, read from a slide, stops at \q{Take each functor category $C^{D}$ as another category} (\cite{talk}, 1:21:00--1:22:10, checked by ear and on the slide), and his slides of 2020 stop at the same place~\cite[p.~101]{slides}.
 
 Since $c = |P(\mathbb{N})|$, the cardinal $2^{2^{2^{c}}}$ is that of $P^{4}(\mathbb{N})$, and \q{a countable sequence of exponentiations} is the family of all the $P^{n}(\mathbb{N})$. McLarty's systems prove that each $P^{n}(\mathbb{N})$ exists for a given $n$ and do not prove it for all $n$ at once~\cite[pp.~1--2]{large}. Read this way, the first half of the remark lies within finite order arithmetic and the second names the bound where McLarty's foundation stops.
 
 \emph{The comparison is the edition's and settles nothing logically.} A remark on cardinals at the end of a workshop is not a statement about which axioms a proof needs: the size of the sets and the strength of separation or replacement are different questions, and McLarty's theorems are about the second. The remark shows only what Grothendieck expected in 1973, and we know it from a recording of the room.
-
-\tocheck
-\begin{enumerate*}[label=(\arabic*)]
-\item See whether McLarty's chapter of 2025 discusses the estimate, which his talk of 2018 and his slides of 2020 leave out.
-\end{enumerate*}
 
 \section{Q7. The \texorpdfstring{\q{geometric idea}}{geometric idea} of a topos, in writing}\label{sec:geom}
 
@@ -127,13 +110,6 @@ The tape index of 30 May 1973 (video 2/4) has the oral form of items c) and f). 
 
 \emph{How firm.} Same pass and same proposed dating as in \S\ref{sec:topoi}. Video 2/4 is indexed from a machine transcription of the sound, noisier than captions.
 
-\tocheck
-\begin{enumerate*}[label=(\arabic*)]
-\item The list of p.~36 on the facsimile, item by item, with the struck words of d).
-\item Video 2/4, 1:40:43 to 1:47:01, by ear, for the two entries of the index quoted above.
-\item Whether pages 38 to 54 of 161-3, where many words were not read, contain the étalé-space reading.
-\end{enumerate*}
-
 \section{Q8. Lawvere and Tierney}\label{sec:lt}
 
 McLarty reports Barr's recollection of a conference in 1971 where Grothendieck tried, without success, to persuade logicians that toposes resemble the category of sets; Barr \q{knew Lawvere and Tierney's work, as Grothendieck did not at that time}. Their axioms date from a collaboration of 1969--71~\cite[pp.~358 and~361]{uses}. Q8 asks when Grothendieck took that work in, and what he made of it.
@@ -142,14 +118,7 @@ The tape index of 25 May 1973 (video 1/4) has two entries. At 10:00:55, in our w
 
 So by May 1973 the comparison was part of his exposition. The written notes do not show it: on p.~38 of \fac{161-3}, under \q{Topos. 1) Definition}, the transcription notes that many equivalent sets of properties are possible (\q{axioms} struck for \q{properties}) and gives a definition by a fully faithful functor into some $\widehat{C}$ with a left exact left adjoint, and names neither Lawvere nor Tierney.
 
-\emph{How firm.} The entries are written by the edition from captions. A reader has listened to the first: he states it himself and names Lawvere and Tierney, without saying when he learned of their axioms. Whether Lawvere speaks, and whose the remark on internal Hom is, cannot be told by ear without knowing the voices in the room.
-
-\tocheck
-\begin{enumerate*}[label=(\arabic*)]
-\item Video 1/4, 9:55:24 to 10:05:07: who speaks besides him, which needs someone who knows the voices.
-\item The facsimile of 161-3, p.~38, where several words of the paragraph on \q{the original definition} were not read.
-\item McLarty's account of the same session: the captions of the talk of 2018~\cite{talk} never name Lawvere or Tierney.
-\end{enumerate*}
+\emph{How firm.} The entries are written by the edition from captions. The author has listened to the first: he states it himself and names Lawvere and Tierney, without saying when he learned of their axioms. Whether Lawvere speaks, and whose the remark on internal Hom is, cannot be told by ear without knowing the voices in the room.
 
 \section{What the edition does not have}\label{sec:not}
 
@@ -159,7 +128,7 @@ Seven further questions were matched by the research pass. On four the edition h
 
 \emph{Q6, 21 April 1958 (context only).} McLarty asks what persuaded Grothendieck, during Serre's talk, that the construction would work in all dimensions: \q{Why was Grothendieck so sure? What persuaded him at that time?}~\cite[p.~24]{slides}; Serre recalled that \q{Grothendieck was always an optimist in those days}~\cite[pp.~21--22]{risingsea}. The edition has no leaf of 1958 on it. One document gives context: a typed curriculum vitae in \fac{119}, p.~304, written after September 1970, dates a first overall view of his programme for algebraic geometry to 1958.
 
-\emph{Q9, when \q{topos} appears.} McLarty places the conception of toposes at the meeting of schemes with Serre's isotrivial covers~\cite[p.~12]{risingsea}; how the notion formed between 1958 and SGA~4 is open. The register of findings has a leaf of \fac{2}, a folder inventoried as earlier than 1958, with \q{Topos annelé} on p.~15. The edition dates that leaf after 1963 \emph{from the published date of the word}~\cite{datings}, so the argument is circular and the leaf is no independent evidence. \Fac{161-1}, p.~15, derives a recognition criterion for topoi (\q{on sait que c'est OK si E est un topos. Réciproque~?}); it is undated.
+\emph{Q9, when \q{topos} appears.} McLarty places the conception of toposes at the meeting of schemes with Serre's isotrivial covers~\cite[p.~12]{risingsea}; how the notion formed between 1958 and SGA~4 is open. The register of findings has a leaf of \fac{2}, a folder inventoried as earlier than 1958, with \q{Topos annelé} on p.~15. The edition dates that leaf after 1963 \emph{from the published date of the word}~\cite{datings}, so the argument is circular and the leaf is no independent evidence. \Fac{161-1}, p.~15, derives a recognition criterion for topoi: the condition is known to hold when $E$ is a topos, and the page asks for the converse; it is undated.
 
 \emph{Q10, \q{schemes} before Grothendieck (nothing).} In Paris at the time \q{there was only an idea behind “schemes”, and no accepted definition}; Chevalley and Nagata, as far as McLarty's search of Mathematical Reviews shows, \q{never published using the term}, and Grothendieck's four sessions in the Chevalley seminar of 1956--57 went by \q{not mentioning “schemes”}~\cite[pp.~15--16 and n.~27]{risingsea}. The edition has nothing on it.
 
@@ -173,11 +142,28 @@ The slides make further remarks on which the edition has nothing: whether Cartie
 
 \emph{Two dates for the last session.} The edition's tape index and its draft article say that McLarty dates the last session, with the news of Deligne's proof, to 13 July 1973, against 12 July in the descriptions of the videos. His slides of 2020 say \q{July 12, 1973, the last day of the Buffalo workshop}~\cite[p.~98]{slides}. In the talk of 2018 he says \q{July 13th 1973}, introducing the letter on Deligne's proof (\cite{talk}, 1:28:13, checked by ear). The edition reported him correctly; the two dates are both his. The abstract~\cite{chapman} places the 33 hours in \q{June and July 1973}; the index dates the first session to 4 April.
 
-\tocheck
-\begin{enumerate*}[label=(\arabic*)]
-\item The labels of the tapes in the descriptions of the four videos, for the dates of the first and last sessions.
-\item On the facsimiles, 2, p.~15, and 12, p.~96.
-\end{enumerate*}
+\section{Open points}\label{sec:open}
+
+What should be checked first, section by section, before any of the above is relied on.
+\begin{enumerate}[label=(\arabic*)]
+\item \S\ref{sec:topoi}. Whether McLarty's later writings, or the printed \emph{Pursuing Stacks}, already make the point.
+\item \S\ref{sec:univ}. On the archive's scans: the author and date of n°~307, and the letter of 21 January 1965 in n°~433.
+\item \S\ref{sec:univ}. Krömer's article of 2006~\cite{kromer2006}, beyond its first pages, and McLarty's chapter of 2025, which we did not obtain: what they say of n°~433 and of the galaxies.
+\item \S\ref{sec:univ}. On the facsimiles: 161-2, pp.~80 and~84; 113, p.~9; 37, p.~35 (the doubtful word).
+\item \S\ref{sec:est}. Whether McLarty's chapter of 2025 discusses the estimate, which his talk of 2018 and his slides of 2020 leave out.
+\item \S\ref{sec:geom}. The list of p.~36 on the facsimile, item by item, with the struck words of d).
+\item \S\ref{sec:geom}. Video 2/4, 1:40:43 to 1:47:01, by ear, for the two entries of the index quoted above.
+\item \S\ref{sec:geom}. Whether pages 38 to 54 of 161-3, where many words were not read, contain the étalé-space reading.
+\item \S\ref{sec:lt}. Video 1/4, 9:55:24 to 10:05:07: who speaks besides him, which needs someone who knows the voices.
+\item \S\ref{sec:lt}. The facsimile of 161-3, p.~38, where several words of the paragraph on \q{the original definition} were not read.
+\item \S\ref{sec:lt}. McLarty's account of the same session: the captions of the talk of 2018~\cite{talk} never name Lawvere or Tierney.
+\item \S\ref{sec:not}. The labels of the tapes in the descriptions of the four videos, for the dates of the first and last sessions.
+\item \S\ref{sec:not}. On the facsimiles, 2, p.~15, and 12, p.~96.
+\end{enumerate}
+
+\section*{Use of generative AI}
+
+This note was drafted with Claude Opus~5.5 (Anthropic), through Claude Code, from the edition's files: the machine transcriptions of the fonds, written by models of the same family, the tape index and the catalogue of the Bourbaki notices. The author chose the questions, read McLarty's and Krömer's texts as the bibliography says, checked the facsimile and the recordings where the note says so, revised the text and takes responsibility for it.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
 
@@ -201,13 +187,15 @@ The slides make further remarks on which the edition has nothing: whether Cartie
 
 \bibitem{talk} C.~McLarty, \emph{Grothendieck's 1973 topos lectures}, talk, CultureMath (DMA, École normale supérieure), video published 7 October 2018, \url{https://www.youtube.com/watch?v=5AR55ZsHmKI}. Minutes of the video; read in its automatic captions, the date at 1:28:13 checked by ear.
 
-\bibitem{index} M.~Hua, \emph{Buffalo Lectures on Topos Theory (1973): Index of Results}, November 2026, \texttt{docs/buffalo-topos/index.tex} in the repository of the edition.
+\bibitem{videos} \emph{Grothendieck at Buffalo 1973. Lectures on topos theory}, four videos (1/4 to 4/4), YouTube, \url{https://www.youtube.com/watch?v=URU5jgTvjhU}, \url{https://www.youtube.com/watch?v=PqCQM3Pcl6Q}, \url{https://www.youtube.com/watch?v=4gynb9uTEE4}, \url{https://www.youtube.com/watch?v=ORG14LNb5gE}.
 
-\bibitem{rhmdraft} M.~Hua, draft article on the working notes, \texttt{docs/rhm/article.tex} in the repository, line~265 (the last Buffalo session).
+\bibitem{index} M.~Hua, \emph{Buffalo Lectures on Topos Theory (1973): Index of Results}, November 2026, \url{https://grothendieck.commutator.io/article/buffalo-topos.pdf}; the Buffalo page of the edition, \url{https://grothendieck.commutator.io/buffalo/}.
 
-\bibitem{datings} Edition of the Grothendieck fonds, proposed datings, \texttt{src/content/proposed-datings.json}, records 161-3, 161-2, 113, 119 and 2; register of findings, \texttt{src/content/findings.ts}, entries \texttt{2-mixed-campaigns}, \texttt{161-1-giraud-recognition-half-page}, \texttt{12-weights-paper-typescript}; Lean cards for the Buffalo lectures, \texttt{src/content/buffalo-lean.json}, card \texttt{ORG14LNb5gE-18997}.
+\bibitem{rhmdraft} M.~Hua, article on the working notes of the fonds, December 2026, \url{https://grothendieck.commutator.io/article/grothendieck-rhm.pdf}, passage on the last Buffalo session.
 
-\bibitem{bourbakicat} Edition of the Grothendieck fonds, catalogue of the Bourbaki archive built from the notices of \url{https://archives-bourbaki.ahp-numerique.fr}, \texttt{src/content/bourbaki.json}, items 875, 876, 982, 1031.
+\bibitem{datings} Edition of the Grothendieck fonds, \url{https://grothendieck.commutator.io}: the proposed datings shown on the pages of folders 161-3, 161-2, 113, 119 and~2; the register of findings, \url{https://grothendieck.commutator.io/findings/} (entries on folder~2, on 161-1, p.~15, and on folder~12, p.~96); the Lean card on the universe axiom for video 4/4, on \url{https://grothendieck.commutator.io/buffalo/}.
+
+\bibitem{bourbakicat} Archives Bourbaki, Archives Henri Poincaré, notices of items 875, 876, 982 and 1031, \url{https://archives-bourbaki.ahp-numerique.fr/items/show/876} and the neighbouring notices, as catalogued by the edition, \url{https://grothendieck.commutator.io/bourbaki/}.
 
 
 \end{thebibliography}
