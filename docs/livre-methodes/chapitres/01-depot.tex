@@ -52,6 +52,32 @@ quatrième droite n'évite ses sommets ; preuve en Lean, vérification sur 37\,2
 suffit à savoir ce qui a changé et où regarder.
 \end{exemple}
 
+\section{Laisser le fichier plus propre qu'on ne l'a trouvé}
+
+Les programmeurs appellent cela la règle du scout, d'après Robert C. Martin : on quitte le
+campement plus propre qu'on ne l'a trouvé. Quand on ouvre un fichier pour y corriger un lemme et
+qu'on y voit une hypothèse mal nommée, une référence morte ou un avertissement que personne n'a
+traité, on le répare en passant. Aucun chantier de nettoyage n'est alors nécessaire : le dépôt
+s'améliore là où l'on travaille, c'est-à-dire là où cela compte.
+
+\begin{regle}
+On répare ce qu'on croise dans le fichier qu'on touche, et dans un commit à part.
+\end{regle}
+
+La règle a deux limites. La première vient de la section précédente : le nettoyage est une idée,
+la correction du lemme en est une autre, et chacune a son commit. La seconde est la portée : on
+nettoie le fichier qu'on a ouvert, pas le dépôt entier. Un assistant à qui l'on demande une
+correction propose volontiers de « nettoyer » vingt fichiers au passage ; le diff devient
+illisible et la relecture impossible. Ce qu'on a vu sans le réparer va dans une issue
+(chapitre~\ref{ch:issues}).
+
+\begin{exemple}
+En rouvrant une transcription pour corriger une lecture douteuse, on y trouve un \verb|\dots|
+écrit dans la prose, que le rendu web n'affiche pas. Un premier commit corrige la lecture, un
+second remplace le \verb|\dots| ; si la lecture se révèle fausse, on défait le premier sans
+perdre le second.
+\end{exemple}
+
 \section{Retrouver quand et pourquoi}
 
 Deux commandes répondent à presque toutes les questions d'histoire.
