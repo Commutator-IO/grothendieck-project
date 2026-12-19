@@ -345,7 +345,7 @@ export function BuiltPage() {
               the open problems of both stated as propositions.
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-ink-500">
-              About 165,000 lines of Lean in 423 files, drawing on 131 modules of the Stacks library.
+              About 185,000 lines of Lean in 479 files, drawing on 133 modules of the Stacks library.
             </p>
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px]">
               <a href="/built/map/?layout=city&links=1" className={link}>See it in the city &rarr;</a>
