@@ -31,6 +31,47 @@ La figure~\ref{fig:ci} résume la chaîne, de l'envoi au déploiement.
 
 \input{figures/ci}
 
+\section{Ce qui compile, et ce qu'on peut en croire}
+
+\emph{Compiler}, c'est transformer des fichiers sources en un \emph{artefact} : un PDF à
+partir d'un \fichier{.tex}, un programme à partir de son code, des modules vérifiés à
+partir de fichiers Lean. Le compilateur refuse ce qu'il ne sait pas traduire, et ce refus
+est la première vérification que fait un ingénieur logiciel. Son premier but est un code
+qui compile ; un code qui ne compile pas ne se discute pas, ne se teste pas et ne se livre
+pas. Mais « ça compile » ne dit que ce que le compilateur contrôle, et ce n'est pas la
+même chose d'un outil à l'autre.
+
+\begin{itemize}
+  \item \textbf{LaTeX.} Un article qui compile a une syntaxe correcte et, après la
+        dernière passe, des références résolues. Rien sur ce qu'il affirme : une
+        démonstration fausse compile aussi bien qu'une juste.
+  \item \textbf{Un programme.} Le compilateur vérifie la syntaxe et, dans un langage typé,
+        que les types s'accordent. Qu'il calcule ce qu'on voulait, ce sont les tests qui le
+        disent.
+  \item \textbf{Lean.} Ici la compilation \emph{est} la vérification : le noyau contrôle
+        chaque pas de chaque preuve. Ce qu'on accorde au résultat se ramène alors à trois
+        questions, qui ne se compilent pas : l'énoncé dit-il ce qu'on croit qu'il dit ;
+        n'y a-t-il ni \texttt{sorry} ni axiome ajouté (\texttt{\#print axioms} le
+        montre) ; et a-t-on vérifié ce fichier-là, à ce commit-là.
+\end{itemize}
+
+La dernière question vaut pour tous les artefacts. On ne fait confiance qu'à l'artefact
+produit par l'intégration continue à partir d'un commit donné, avec des versions
+épinglées, et non au PDF resté sur sa machine depuis la veille. Quand on publie un PDF,
+on vérifie que le fichier servi est bien celui qu'on vient de compiler, en comparant les
+deux fichiers. B.~Friedman rappelle sur \emph{Proofs and Prompts} que croire un résultat
+parce que Lean l'a vérifié reste un argument d'autorité, même si c'est un test solide ;
+J.~A.~Samper demande comment s'assurer qu'un agent n'a pas triché pour faire passer la
+vérification. La réponse pratique est la même : relire l'énoncé, lire la liste des
+axiomes, et regarder ce que le commit a changé, y compris dans les fichiers de
+l'intégration continue.
+
+\begin{regle}
+« Ça compile » est la condition pour discuter, pas la conclusion. On sait ce que le
+compilateur a contrôlé, on relit ce qu'il n'a pas contrôlé, et on ne fait confiance qu'à
+l'artefact rebâti à partir d'un commit.
+\end{regle}
+
 \section{Que vérifier ?}
 
 Tout ce qui peut échouer sans qu'on le voie :
