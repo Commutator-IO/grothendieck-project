@@ -3,7 +3,10 @@
 Un article en LaTeX qui compilait hier ne compile plus aujourd'hui ; une preuve formelle
 qui passait se casse quand la bibliothèque change. On s'en aperçoit au pire moment, la
 veille d'un envoi. L'\emph{intégration continue} consiste à confier ces vérifications à une
-machine, qui les refait à chaque modification envoyée sur le dépôt distant.
+machine, qui les refait à chaque modification envoyée sur le dépôt distant. M.~Fowler l'a
+décrite dans un article révisé plusieurs fois depuis 2000 (« Continuous Integration »,
+\url{https://martinfowler.com/articles/continuousIntegration.html}) ; J.~Humble et D.~Farley,
+\emph{Continuous Delivery} (2010), en tirent le déploiement automatique.
 
 \section{Le principe}
 
@@ -59,7 +62,13 @@ La dernière question vaut pour tous les artefacts. On ne fait confiance qu'à l
 produit par l'intégration continue à partir d'un commit donné, avec des versions
 épinglées, et non au PDF resté sur sa machine depuis la veille. Quand on publie un PDF,
 on vérifie que le fichier servi est bien celui qu'on vient de compiler, en comparant les
-deux fichiers. B.~Friedman rappelle sur \emph{Proofs and Prompts} que croire un résultat
+deux fichiers. La question est ancienne : K.~Thompson montrait en 1984 qu'on ne peut se fier
+entièrement à un programme qu'on n'a pas compilé soi-même, puisque le compilateur peut
+lui-même tricher (« Reflections on Trusting Trust », \emph{Communications of the ACM} 27,
+\url{https://doi.org/10.1145/358198.358210}). Le projet Reproducible Builds
+(\url{https://reproducible-builds.org}) cherche à ce que deux compilations du même commit
+donnent le même artefact, octet pour octet. B.~Friedman rappelle sur \emph{Proofs and Prompts}
+(\url{https://proofsandprompts.com}) que croire un résultat
 parce que Lean l'a vérifié reste un argument d'autorité, même si c'est un test solide ;
 J.~A.~Samper demande comment s'assurer qu'un agent n'a pas triché pour faire passer la
 vérification. La réponse pratique est la même : relire l'énoncé, lire la liste des
@@ -92,7 +101,7 @@ Un avertissement qu'on ne lit jamais est une erreur qu'on n'a pas encore vue. On
 \section{Des tests pour les énoncés}
 
 Les développeurs écrivent des tests avant ou pendant le code (le \emph{test-driven
-development}) : un test dit ce que le programme doit faire, et l'intégration continue le
+development} de K.~Beck, \emph{Test-Driven Development: By Example}, 2002) : un test dit ce que le programme doit faire, et l'intégration continue le
 rejoue à chaque modification. Un projet de formalisation a ses tests tout trouvés. Chaque
 énoncé Lean, avec \texttt{sorry} comme preuve, est un test qui échoue ; la preuve le fait
 passer ; et l'intégration continue vérifie qu'aucun ne repasse au rouge quand la

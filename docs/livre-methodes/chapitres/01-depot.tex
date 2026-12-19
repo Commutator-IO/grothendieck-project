@@ -4,13 +4,18 @@ Un texte mathématique change sans cesse : une hypothèse ajoutée, une notation
 démonstration réécrite. Trois mois plus tard on veut savoir quand l'hypothèse est apparue,
 et pourquoi. Un dossier de fichiers numérotés \fichier{article-v3-final-bis.tex} ne le dit
 pas. Un gestionnaire de versions (\emph{version control}) le dit, pourvu qu'on lui ait donné de quoi répondre.
+J.~Bryan en a plaidé l'usage auprès des statisticiens, pour les mêmes raisons (« Excuse me, do
+you have a moment to talk about version control? », \emph{The American Statistician} 72,
+2018, \url{https://doi.org/10.1080/00031305.2017.1399928}).
 
 \section{Le dépôt et ses commits}
 
 L'outil est \texttt{git}. Un dépôt est un dossier dont \texttt{git} garde l'histoire : chaque
 état enregistré, appelé \emph{commit}, porte la liste des fichiers modifiés, la différence
 ligne à ligne, une date, un auteur et un message. On peut revenir à n'importe quel état,
-comparer deux états, et chercher dans l'histoire.
+comparer deux états, et chercher dans l'histoire. Le livre de S.~Chacon et B.~Straub,
+\emph{Pro Git} (2\textsuperscript{e} édition, 2014), libre et traduit en français
+(\url{https://git-scm.com/book/fr/v2}), décrit l'outil en entier.
 
 \begin{terminal}
 # créer un dépôt dans le dossier courant
@@ -40,6 +45,9 @@ Un commit contient une seule idée, et son message dit pourquoi.
 « Corrige le lemme 3 » dit quoi. « Lemme 3 : l'hypothèse de finitude est nécessaire,
 contre-exemple en 3.4 » dit pourquoi, et l'on cherchera justement cela. Le message est écrit
 pour un lecteur qui n'a pas le contexte : soi-même dans six mois, ou une collaboratrice.
+Les conventions répandues chez les développeurs disent la même chose : un titre court, puis un
+corps qui explique pourquoi plutôt que comment (C.~Beams, « How to Write a Git Commit
+Message », 2014, \url{https://cbea.ms/git-commit/}).
 
 Avec une idée par commit, on défait une idée sans toucher aux autres. Si la correction du
 lemme 3 et le renommage d'une notation sont dans le même commit, on ne peut annuler l'un
@@ -54,7 +62,7 @@ suffit à savoir ce qui a changé et où regarder.
 
 \section{Laisser le fichier plus propre qu'on ne l'a trouvé}
 
-Les programmeurs appellent cela la règle du scout, d'après R.~C.~Martin : on quitte le
+Les programmeurs appellent cela la règle du scout, d'après R.~C.~Martin (\emph{Clean Code}, 2008) : on quitte le
 campement plus propre qu'on ne l'a trouvé. Quand on ouvre un fichier pour y corriger un lemme et
 qu'on y voit une hypothèse mal nommée, une référence morte ou un avertissement que personne n'a
 traité, on le répare en passant. Aucun chantier de nettoyage n'est alors nécessaire : le dépôt
@@ -123,7 +131,8 @@ peut chercher ce qu'elle a entraîné dans l'intervalle.
 
 Presque tout se défait dans \texttt{git}, encore faut-il savoir comment : annuler le
 dernier commit, retrouver un fichier effacé, revenir sur une fusion. Le billet de GitHub
-« How to undo (almost) anything with Git » en fait le tour ; on le garde à portée de main.
+« How to undo (almost) anything with Git »
+(\url{https://github.blog/open-source/git/how-to-undo-almost-anything-with-git/}) en fait le tour ; on le garde à portée de main.
 
 \section{Branches, ou pas}
 
