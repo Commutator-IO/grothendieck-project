@@ -187,6 +187,50 @@ Les règles de contribution des bibliothèques communes évoluent, en particulie
 de l'intelligence artificielle. On les relit avant chaque contribution.
 \end{warningblock}
 
+\section{Une autre porte : lean-pool}
+
+mathlib n'est pas la seule bibliothèque commune. lean-pool (\url{https://github.com/LeanPool/lean-pool})
+rassemble des projets de formalisation que mathlib n'accueillerait pas, ou pas encore :
+des théories plus spécialisées, des résultats de recherche récents. Elle accepte le code écrit
+avec un assistant, pourvu que chaque projet déclare sa provenance (écrit par des personnes,
+par une IA, ou les deux). La relecture de la pertinence et de l'intérêt y est confiée à un
+modèle de langage, et les petites contributions attendent ensuite qu'un mainteneur les
+fusionne. Les règles restent strictes : aucun \texttt{sorry}, aucun axiome au-delà des trois
+habituels, rien de recopié de mathlib, et l'on ne touche jamais à l'intégration continue ni
+aux règles de vérification du projet ; si une vérification échoue, on corrige le code, pas
+la vérification.
+
+On peut y déposer un résultat en attendant qu'il mûrisse pour mathlib, ou y laisser ce qui
+n'y entrera jamais. Dans le projet qui sert d'exemple, un article sur les topos classifiants
+s'appuie sur les constructions de lean-pool, et deux lemmes généraux écrits pour lui y ont
+été proposés plutôt que gardés dans le dépôt de l'article.
+
+\section{Découper en bibliothèques}
+
+Un projet Lean qui grossit gagne à être découpé comme un logiciel : en paquets, chacun dans
+son dépôt, qui dépendent les uns des autres par des versions épinglées. Les preuves d'un
+fonds d'archives forment un paquet ; il dépend de mathlib et de bibliothèques plus
+spécialisées, comme le projet Stacks, sans les recopier. Un article qui démontre quelques
+énoncés forme un autre paquet, qui dépend du premier ou de lean-pool à un commit donné.
+
+\begin{regle}
+Un paquet par usage, des dépendances épinglées à un commit, et rien de recopié d'une
+bibliothèque qu'on peut importer.
+\end{regle}
+
+Le découpage a trois avantages. Chaque paquet compile seul, et son intégration continue ne
+recompile que lui. Un lecteur qui veut vérifier un article n'a besoin que du paquet de
+l'article et de ses dépendances. Et quand un lemme passe d'un paquet à une bibliothèque
+commune, on change une ligne du fichier \fichier{lakefile.toml} au lieu de déplacer des
+fichiers entre dépôts.
+
+\begin{exemple}
+Un lemme écrit pour un article est proposé à lean-pool. Tant que la contribution n'est pas
+fusionnée, l'article garde sa propre copie et le dit (« proposé à lean-pool »). Une fois la
+contribution fusionnée, on avance l'épingle de lean-pool d'un commit, on supprime la copie,
+et l'article cite le lemme de la bibliothèque.
+\end{exemple}
+
 \section{Feuilles de route}
 
 Certains projets collectifs publient des \emph{feuilles de route} de formalisation : pour
