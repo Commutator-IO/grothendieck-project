@@ -7,6 +7,19 @@ application web qui tourne sur sa propre machine, à l'adresse \texttt{localhost
 pas besoin d'être belle ni d'être publique ; elle doit montrer côte à côte ce qu'on veut
 comparer, et laisser une trace de ce qu'on a décidé.
 
+Le principe dépasse ce projet. Quand un assistant produit plus qu'on ne peut relire dans des
+fichiers, la relecture devient le goulet d'étranglement, et un éditeur de texte n'est pas la
+bonne forme pour elle. On se construit alors une vue jetable qui présente le travail sous la
+forme où on le vérifie : la page à côté de sa lecture, la question fermée avec ses boutons,
+le tableau d'état d'un chapitre, le contre-exemple dessiné. Écrire cette page coûte peu
+quand l'assistant l'écrit ; ne pas l'avoir coûte des heures de relecture mal faite.
+
+\begin{regle}
+Une page locale se reconstruit depuis le dépôt et n'écrit que dans le dépôt : ce qu'elle
+affiche vient d'un fichier, et ce qu'on y décide finit dans un fichier ou dans un commit.
+On peut la jeter à tout moment sans rien perdre.
+\end{regle}
+
 \section{L'outillage}
 
 On n'a pas besoin d'être développeur web. L'assistant installe un \emph{dev server}
@@ -19,7 +32,7 @@ npm run dev
 # puis ouvrir http://localhost:5173
 \end{terminal}
 
-L'application de bureau de Claude a un navigateur intégré. L'assistant y ouvre lui-même la
+Certaines applications d'assistant ont un navigateur intégré. L'assistant y ouvre lui-même la
 page, lit la console, fait une capture d'écran et vérifie qu'un bouton fait ce qu'il doit
 faire avant de dire que c'est fini. On travaille donc en conversation : « mets le scan à
 gauche et la transcription à droite », « coche ce filtre par défaut », et l'on voit le
@@ -84,6 +97,29 @@ arrangement, avec ses sommets et ses triangles, et colorer ceux où une hypothè
 défaut. Regarder ces cas apprend souvent plus que lire les chiffres : on voit quelle
 hypothèse supplémentaire manque.
 \end{exemple}
+
+\section{Un autre projet : les explorateurs des théories équationnelles}
+
+L'\emph{Equational Theories Project}, présenté au chapitre~\ref{ch:issues}, en est venu au
+même besoin. Son rapport (\url{https://arxiv.org/abs/2512.07087}, section~12) décrit quatre
+pages construites pour le projet, en partie avec l'aide d'un assistant :
+\begin{itemize}
+  \item un tableau de bord, qui compte les implications démontrées, conjecturées et
+        inconnues ;
+  \item un explorateur des équations, qui montre pour une loi donnée ce qu'elle implique, ce
+        qui l'implique, les lois équivalentes et le plus petit magma qui la satisfait ;
+  \item Graphiti, qui dessine le graphe des implications en diagramme de Hasse ;
+  \item un explorateur des magmas finis : on y entre la table d'une opération, la page dit
+        quelles lois elle satisfait et, si elle réfute une implication encore ouverte, le
+        signale et explique comment l'ajouter au dépôt.
+\end{itemize}
+Ces pages sont publiques et non locales, mais elles suivent la règle de ce chapitre : leurs
+données sont extraites des preuves Lean du dépôt et refaites par l'intégration continue à
+chaque modification, si bien qu'elles montrent toujours l'état réel du travail. Le rapport
+dit ce qu'elles ont apporté : chacun pouvait trouver seul une question à traiter, et
+vérifier le travail des autres avant même qu'il soit formalisé. Un contre-exemple se
+proposait par un lien vers l'explorateur des magmas finis, que tout le monde pouvait ouvrir
+et contrôler aussitôt.
 
 \section{Garder, jeter}
 
