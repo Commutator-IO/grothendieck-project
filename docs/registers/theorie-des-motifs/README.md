@@ -43,7 +43,7 @@ The chapter numbers are ours; he did not number these folders.
 | 5. Algebraic cycles and Albanese equivalence | 14 | [chapter-5-algebraic-cycles.md](chapter-5-algebraic-cycles.md) | [`Grothendieck/AlgebraicGeometry/Folder14AlbaneseProduct.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder14AlbaneseProduct.lean) |
 | 6. Arithmetic theory | 15 | [chapter-6-arithmetic-theory.md](chapter-6-arithmetic-theory.md) | none |
 | 7. Hard Lefschetz and the standard conjectures | 16 | [chapter-7-hard-lefschetz.md](chapter-7-hard-lefschetz.md) | [`Grothendieck/AlgebraicGeometry/Folder16.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder16.lean), [`Grothendieck/AlgebraicGeometry/Folder16Primitive.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder16Primitive.lean), [`Grothendieck/AlgebraicGeometry/Folder16Problem5.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder16Problem5.lean), [`Grothendieck/AlgebraicGeometry/Folder16Graduation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder16Graduation.lean), [`Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean) |
-| 8. Motives and Hodge theory | 18 | [chapter-8-hodge-theory.md](chapter-8-hodge-theory.md) | [`Grothendieck/AlgebraicGeometry/Folder18.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder18.lean), [`Grothendieck/AlgebraicGeometry/Folder18Coboundary.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder18Coboundary.lean) |
+| 8. Motives and Hodge theory | 18 | [chapter-8-hodge-theory.md](chapter-8-hodge-theory.md) | [`Grothendieck/AlgebraicGeometry/Folder18.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder18.lean), [`Grothendieck/AlgebraicGeometry/Folder18Coboundary.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder18Coboundary.lean), [`Grothendieck/AlgebraicGeometry/Folder18Lattices.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder18Lattices.lean), [`Grothendieck/AlgebraicGeometry/Folder18RealFrobenius.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder18RealFrobenius.lean) |
 
 A chapter document has five sections: what the chapter does (and what Mathlib has and lacks);
 setting and notation; the results in the order of the pages, every labelled statement numbered
@@ -124,8 +124,8 @@ checks each row and the Total against the chapters.
 | 14 | · | · | · | 2 | 40 | 17 | 5 | 6 | 12 | 4 | 86 |
 | 15 | · | · | · | · | 85 | 24 | 1 | 37 | 10 | 9 | 166 |
 | 16 | 22 | 3 | 2 | 13 | 10 | 1 | 1 | · | · | · | 52 |
-| 18 | 1 | · | · | 1 | · | 10 | 4 | 23 | 1 | 4 | 44 |
-| **Total** | **48** | **7** | **12** | **74** | **277** | **142** | **25** | **86** | **31** | **33** | **735** |
+| 18 | 2 | · | 3 | 12 | 12 | 10 | 5 | · | · | · | 44 |
+| **Total** | **49** | **7** | **15** | **85** | **289** | **142** | **26** | **63** | **30** | **29** | **735** |
 
 ## Conjectures, errata and review
 
