@@ -288,7 +288,7 @@ const DRAFTS: ArticleItem[] = [
     id: 'article-surf',
     title: 'Polarised abelian surfaces with even Euler characteristic: a statement of Grothendieck’s notes on Picard schemes',
     lang: 'English',
-    what: "Draft, unchecked by a specialist. Folder 59, p. 13, as read on the facsimile: for an abelian surface and a class δ with χ(δ) even, the torsor Pic^δ is trivial, which would sharpen Poonen–Stoll's 2c_δ = 0. The page's arithmetic is checked in Lean, and its method cannot go further when χ is odd. An argument through the determinant of the Fourier–Mukai transform closes only in dimension 2. Consequence: for genus-2 Jacobians with real multiplication by a discriminant D ≡ 1 mod 8, Pic¹ is trivial; a test on discriminant 17 is proposed, not yet run.",
+    what: "Draft, unchecked by a specialist. Folder 59, p. 13, as read on the facsimile: for an abelian surface and a class δ with χ(δ) even, the torsor Pic^δ is trivial, which would sharpen Poonen–Stoll's 2c_δ = 0. The page's arithmetic is checked in Lean, and its method cannot go further when χ is odd. An argument through the determinant of the Fourier–Mukai transform, for polarisations, closes only in dimension 2. If it holds, then for genus-2 Jacobians with real multiplication by a discriminant D ≡ 1 mod 8, Pic¹ is trivial; a test on discriminant 17 is proposed, not yet run.",
     pdf: '/article/grothendieck-surf.pdf',
     src: 'docs/surf/article.tex',
     more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-surf-note-fr.pdf' }],

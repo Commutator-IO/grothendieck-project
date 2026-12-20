@@ -39,7 +39,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $A/S$ be an abelian scheme of relative dimension~$2$ with dual $B$, and $\delta$ a section of $\NS_{A/S}$. The line bundles of class $\delta$ form a $B$-torsor $\Pic^\delta_{A/S}$; over a field $k$ its class is the class $c_\delta \in H^1(k, B)$ of Poonen and Stoll, who prove $2c_\delta = 0$. In undated notes on the construction of invertible sheaves on Picard schemes (Montpellier, folder~59), Grothendieck states that this torsor is trivial when the Euler characteristic $\chi(\delta)$ is even. We check his reading of the page on the facsimile, verify the arithmetic of his argument in Lean, and show that the method of the page cannot go beyond $2c_\delta = 0$ when $\chi(\delta)$ is odd. We then give an argument, independent of the compatibilities the page leaves open, that $c_\delta = 0$ when $\chi(\delta)$ is even, through the determinant of the Fourier--Mukai transform; its dimension count closes only in relative dimension~$2$. A consequence is that, for a genus-$2$ curve whose Jacobian has real multiplication by the maximal order of $\Q(\sqrt D)$ with $D \equiv 1 \bmod 8$, defined over the base field, the torsor $\Pic^1_C$ is trivial; we explain why the discriminants $D \not\equiv 1 \bmod 8$ escape the statement, and propose a test on curves of discriminant~$17$. This is a draft: the argument has not been checked by a specialist, and the test has not been run.
+Let $A/S$ be an abelian scheme of relative dimension~$2$ with dual $B$, and $\delta$ a section of $\NS_{A/S}$. The line bundles of class $\delta$ form a $B$-torsor $\Pic^\delta_{A/S}$; over a field $k$ its class is the class $c_\delta \in H^1(k, B)$ of Poonen and Stoll, who prove $2c_\delta = 0$. In undated notes on the construction of invertible sheaves on Picard schemes (Montpellier, folder~59), Grothendieck states that this torsor is trivial when the Euler characteristic $\chi(\delta)$ is even. We check his reading of the page on the facsimile, verify the arithmetic of his argument in Lean, and show that the method of the page cannot go beyond $2c_\delta = 0$ when $\chi(\delta)$ is odd. We then give an argument, independent of the compatibilities the page leaves open, that $c_\delta = 0$ when $\delta$ is a polarisation with $\chi(\delta)$ even, through the determinant of the Fourier--Mukai transform; its dimension count closes only in relative dimension~$2$. If that argument holds, it follows that, for a genus-$2$ curve whose Jacobian has real multiplication by the maximal order of $\Q(\sqrt D)$ with $D \equiv 1 \bmod 8$, defined over the base field, the torsor $\Pic^1_C$ is trivial; we explain why the discriminants $D \not\equiv 1 \bmod 8$ escape the statement, and propose a test on curves of discriminant~$17$. This is a draft: the argument has not been checked by a specialist, and the test has not been run.
 \end{abstract}
 
 \maketitle
@@ -58,7 +58,7 @@ That line is written on two heights at the bottom edge of the leaf, and an earli
 
 \subsection{The question}
 \begin{conjecture}[Problem~6 of \cite{problems}]\label{conj:main}
-Let $A/S$ be an abelian scheme of relative dimension~$2$ and $\delta$ a section of $\NS_{A/S}$ with $\chi(\delta)$ even. Then the $B$-torsor $\Pic^\delta_{A/S}$ is trivial.
+Let $A/S$ be an abelian scheme of relative dimension~$2$ and $\delta$ a polarisation, a section of $\NS_{A/S}$ that is relatively ample, with $\chi(\delta)$ even. Then the $B$-torsor $\Pic^\delta_{A/S}$ is trivial.
 \end{conjecture}
 
 The page's own proof depends on the compatibility of the isomorphism of page~11 with its analogue, which the margins of the folder ask to verify and which the folder does not establish. Section~4 gives an argument that does not need it.
@@ -151,7 +151,7 @@ Assume Conjecture~\ref{conj:main} over $k$. If $D \equiv 1 \bmod 8$, then $c_\th
 \end{corollary}
 
 \begin{proof}
-Write $1 = a + b$ as in Lemma~\ref{lem:split}. The classes $\delta_a$, $\delta_b$ are defined over $k$ with even Euler characteristic, so $c_{\delta_a} = c_{\delta_b} = 0$, and $c_\theta = 0$ by Lemma~\ref{lem:additive}. The last assertion is \S2.
+Write $1 = a + b$ as in Lemma~\ref{lem:split}. Replacing $a$ by $a - 2m$ and $b$ by $b + 2m$ for a large integer $m$ keeps both norms even, since $2\OD = \mathfrak p\mathfrak p'$, and makes $a$ totally negative and $b$ totally positive. Then $-\delta_a$ and $\delta_b$ are polarisations, defined over $k$, with even Euler characteristic, so $c_{-\delta_a} = c_{\delta_b} = 0$; and $c_\theta = c_{\delta_b} - c_{-\delta_a} = 0$ by Lemma~\ref{lem:additive}. The last assertion is \S2.
 \end{proof}
 
 For $D \not\equiv 1 \bmod 8$, Lemma~\ref{lem:split} shows that $\theta$ is not a sum of two classes of even Euler characteristic, and the statement predicts nothing about $c_\theta$.
