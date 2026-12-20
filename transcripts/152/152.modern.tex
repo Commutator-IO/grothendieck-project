@@ -337,8 +337,13 @@ corde qui joint $a$ à $\sigma_{C}a$ dans l'ordre circulaire du polygone.
 En effet, $\Gamma$ est connexe puisque $\rho_{C}$ n'a qu'un cycle\footnote{Vérifié
 en Lean (lean/Grothendieck/Combinatorics/Folder152.lean, \texttt{connexe\_of\_une\_face}),
 pour un ensemble d'arcs fini. La suite, par la formule d'Euler et le genre de
-la surface recollée, ne l'est pas : mathlib n'a ni surfaces ni genre des
-cartes combinatoires. La proposition de la page 4, qui identifie les
+la surface recollée, ne l'est pas telle quelle : mathlib n'a ni surfaces ni
+genre des cartes combinatoires. Elle est vérifiée par une autre voie,
+combinatoire : pour une carte connexe, le nombre de sommets plus le nombre de
+faces est au plus $|A| + 2$, c'est-à-dire $g \geq 0$
+(lean/Grothendieck/Combinatorics/Folder152Genus.lean,
+\texttt{numCycles\_add\_numCycles\_le}), d'où le critère tout entier, comme
+équivalence (\texttt{critere}). La proposition de la page 4, qui identifie les
 plongements dans une surface orientée aux systèmes de rotation, ne l'est pas
 non plus.}, et la formule
 d'Euler $|S| - |A| + 1 = 2 - 2g$ montre que $\Gamma$ est un arbre si et seulement

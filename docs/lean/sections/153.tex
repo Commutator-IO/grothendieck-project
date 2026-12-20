@@ -130,8 +130,23 @@ Soit $K_0$ une $k_0$-algèbre commutative quelconque.
 \end{proof}
 
 \begin{remarque}
-L'hypothèse de la lecture, $K_0[X] \otimes_{k_0} K_0[Y] = K_0[X, Y]$, revient à $K_0 \otimes_{k_0} K_0 = K_0$, le premier membre étant $(K_0 \otimes_{k_0} K_0)[X, Y]$. Sur la page, l'indice de ce produit tensoriel est repassé à l'encre et se lit $K_0$ ou $k_0$ (révision du 27~novembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur, qui retient $K_0$ avec doute) ; écrite sur $K_0$, l'identité de la page est triviale, et l'hypothèse de la lecture porte alors sur le passage de $K_0[X] \otimes_{K_0} K_0[Y]$ à $\Omega \otimes_{k_0} \Omega$. Elle suffit ici avec la platitude de $K_0$, qui couvre les localisés. Sans platitude, la démonstration demande l'injectivité de $\beta$, et l'on ne sait pas ici si $K_0 \otimes_{k_0} K_0 = K_0$ et la liberté de $\Omega$ la donnent. Ni l'inclusion $k_0 \subset K_0$ ni le passage par $K_0[X] \otimes_{k_0} K_0[Y]$ ne servent.
+L'hypothèse de la lecture, $K_0[X] \otimes_{k_0} K_0[Y] = K_0[X, Y]$, revient à $K_0 \otimes_{k_0} K_0 = K_0$, le premier membre étant $(K_0 \otimes_{k_0} K_0)[X, Y]$. Sur la page, l'indice de ce produit tensoriel est repassé à l'encre et se lit $K_0$ ou $k_0$ (révision du 27~novembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur, qui retient $K_0$ avec doute) ; écrite sur $K_0$, l'identité de la page est triviale, et l'hypothèse de la lecture porte alors sur le passage de $K_0[X] \otimes_{K_0} K_0[Y]$ à $\Omega \otimes_{k_0} \Omega$. Elle suffit ici avec la platitude de $K_0$, qui couvre les localisés. Sans platitude, la démonstration demande l'injectivité de $\beta$ ; l'énoncé suivant dit ce qu'en donnent $K_0 \otimes_{k_0} K_0 = K_0$ et la liberté de $\Omega$. Ni l'inclusion $k_0 \subset K_0$ ni le passage par $K_0[X] \otimes_{k_0} K_0[Y]$ ne servent.
 \end{remarque}
+
+\begin{enonce}[Énoncé de l'édition, page 3, l'injectivité de $\beta$\piste{153-relative-int-coproducts}]\verifie[\leanblobmain]{RingTheory/Folder153Injective}\leavevmode
+\begin{enumerate}
+\item Sans hypothèse sur $\Omega$, $K_0 \otimes_{k_0} K_0 = K_0$ ne suffit pas : pour $k_0 = \mathbf Z \subset K_0 = \mathbf Q \times \mathbf F_2$ (diagonal), $\mathbf Z \to K_0$ est injectif et $K_0 \otimes_{\mathbf Z} K_0 = K_0$, mais $\beta$ n'est pas injective ; le $\mathbf Z$-module $\Omega$ a de la torsion.
+\item Si $k_0 / (s)$ est fini et que $s$ agit injectivement sur $\Omega$, il agit injectivement sur $K_0$.
+\item Si $k_0$ est un anneau de Dedekind dont les quotients par les idéaux non nuls sont finis (par exemple $\mathbf Z$, ou un anneau d'entiers), que $\Omega$ est sans torsion (par exemple libre) et que $K_0 \otimes_{k_0} K_0 = K_0$, alors $\beta$ est injective.
+\end{enumerate}
+\end{enonce}
+
+\begin{proof}
+(1) Avec $\omega = (1, 0)(T^2 - T) \in \Omega$, le tenseur $(0, 1) \otimes \omega$ a pour image $0$ et n'est pas nul : l'application additive $\Omega \to \mathbf F_2$, $F \mapsto (F(2) - F(0))/2 \bmod 2$ sur la composante $\mathbf Q$, entière parce que $F(2) \equiv F(0) \bmod 2$ sur la composante $\mathbf F_2$, le détecte. (2) Si $s \cdot a = 0$ dans $K_0$, $a \prod_c (T - c)$, $c$ parcourant des représentants de $k_0 / (s)$, est dans $\Omega$ et tué par $s$ ; il est donc nul, et $a = 0$ puisque le produit est unitaire. (3) Par~(2), $K_0$ est sans torsion, donc plat sur l'anneau de Dedekind $k_0$ (étiquette 0AUW du Stacks Project), et l'énoncé précédent s'applique.
+\end{proof}
+
+\begingroup\raggedright
+\noindent Voir \texttt{Counterexample.not\_omegaBaseChange\_injective}, \texttt{Counterexample.not\_isTorsionFree}, \texttt{eq\_zero\_of\_smul\_eq\_zero}, \texttt{omegaBaseChange\_injective\_of\_hasFiniteQuotients} et \texttt{omegaBaseChange\_injective\_int} dans \href{\leanblobmain/RingTheory/Folder153Injective.lean}{\texttt{Folder153Injective.\allowbreak{}lean}}. La réponse est un complément de l'édition, pas un énoncé de la page. Pour $\Omega$ libre sur un $k_0$ quelconque, la question reste ouverte ; un contre-exemple demanderait $K_0$ non plat, $K_0 \otimes K_0 = K_0$, et une torsion de $K_0$ que les polynômes unitaires de l'argument~(2) ne voient pas.\par\endgroup
 
 \medskip
 \noindent\textit{Pólya et Vandermonde (page~2).} Pour $k_0 = \mathbf Z \subset K_0 = \mathbf Q$, $\Omega = \mathrm{Int}(\mathbf Z)$ ; on pose $F_n = \binom{T}{n} = T(T-1)\cdots(T-n+1)/n!$, et l'on note $\Delta f(x) = f(x+1) - f(x)$ la différence finie.
@@ -207,4 +222,4 @@ Soit $K_0$ une $k_0$-algèbre commutative telle que $K_0 \otimes_{k_0} K_0 = K_0
 \end{theoreme}
 \end{encadre}
 
-\rubrique{Non démontré ici} L'isomorphisme $(\Omega_A)_0 \simeq \Gamma A$ pour un anneau d'un topos et l'exemple $\mathrm{End}(W_k(A))$ ; les constantes de $k[[T]]^+$ et les séries à terme constant nilpotent ; les co-opérations sous la seule hypothèse $K_0 \otimes_{k_0} K_0 = K_0$, sans platitude ; le contre-exemple de 3a) pour $\mathrm{Appl}(A,A)$, $A$ pseudo-anneau infini quelconque ; les analyseurs des puissances divisées et des $\lambda$-anneaux.
+\rubrique{Non démontré ici} L'isomorphisme $(\Omega_A)_0 \simeq \Gamma A$ pour un anneau d'un topos et l'exemple $\mathrm{End}(W_k(A))$ ; les constantes de $k[[T]]^+$ et les séries à terme constant nilpotent ; les co-opérations sous la seule hypothèse $K_0 \otimes_{k_0} K_0 = K_0$, sans platitude, avec $\Omega$ libre sur un $k_0$ qui n'est pas un anneau de Dedekind à quotients finis ; le contre-exemple de 3a) pour $\mathrm{Appl}(A,A)$, $A$ pseudo-anneau infini quelconque ; les analyseurs des puissances divisées et des $\lambda$-anneaux.

@@ -1056,7 +1056,18 @@ marginale de la page donne la version sans hypothèse sur $\alpha$ :
 « [$u^n = 1$ et $u_s$ d'ordre $n$ premier aux caractéristiques résiduelles]
 $\Leftrightarrow$ [$\Psi_n(\alpha) = 0$ et $\alpha^2 - 4$ inversible] » ; il faut
 y ajouter, à droite, « $n$ inversible », pour la même raison. Le dernier signe
-de 1°) ressemble à un « 1 » ; on lit $F_n(\alpha) = 0$.}.
+de 1°) ressemble à un « 1 » ; on lit $F_n(\alpha) = 0$. La proposition est
+vérifiée en Lean pour $\mathrm{PGL}_2$ déployé, $u$ relevé en une matrice $g$
+de $\mathrm{GL}_2(R)$, $R$ anneau commutatif quelconque : 1°) pour tout $n$
+(lean/Grothendieck/Geometry/Folder85Factorisation.lean,
+\texttt{isScalar\_pow\_iff\_F}), avec la factorisation $F_n = \prod_{d \mid n,\,
+d \geq 3} \Psi_d$ (\texttt{F\_eq\_prod\_Psi}) ; 2°) avec l'hypothèse ajoutée
+« $n$ inversible », l'ordre exact étant pris en tout point à valeurs dans un
+corps (lean/Grothendieck/Geometry/Folder85Order.lean,
+\texttt{exactOrder\_everywhere\_iff}), sans hypothèse de réduction sur $R$. Ne
+sont pas vérifiés : les autres formes de $\mathrm{PGL}_2$ et les formes de
+$\mathrm{SL}_2$, la variante de la marge, et le contre-exemple sur
+$\mathbf{F}_5$.}.
 
 \textbf{Corollaires} (page 30). Si les caractéristiques résiduelles sont $\neq 3$
 (resp. $\neq 2, 3$), $u$ est d'ordre exactement $3$ (resp. $6$) en tout point
@@ -1087,9 +1098,10 @@ premiers, « $g^3$ (resp. $g^5$) scalaire » suffit à l'ordre exact. Plus
 généralement, $g^{2k+1}$ est scalaire si et seulement si $P_{2k+1}(\alpha) =
 0$, sans hypothèse sur $(\alpha + 2)(\alpha - 2)$
 (\texttt{isScalar\_pow\_odd\_iff}), où les $P_n$ sont donnés par $P_0 = 0$,
-$P_1 = 1$ et une récurrence de Tchebychev ; ils valent $F_n$ pour $n \leq 7$,
-l'identification $P_n = F_n$ pour tout $n$ n'étant pas vérifiée. Ces
-précisions sont de l'édition.}.
+$P_1 = 1$ et une récurrence de Tchebychev ; on a $P_n = F_n$ pour tout $n$,
+sur tout anneau commutatif
+(lean/Grothendieck/Geometry/Folder85Factorisation.lean, \texttt{chebP\_eq\_eval}).
+Ces précisions sont de l'édition.}.
 
 \textbf{Les ordres dans $\mathrm{SL}_2(k)$} (pages 30 et 31). L'ordre d'un
 élément de $\mathrm{SL}_2(k)$, $k$ un corps de caractéristique $p$, est infini,

@@ -43,7 +43,7 @@ Soient $a, b \in D$. Comme $\rho_C$ n'a qu'un cycle et que $D$ est fini, il exis
 \end{proof}
 
 \begin{proof}[Démonstration du critère]
-Le graphe est connexe par l'énoncé précédent et a $n$ arêtes, les paires de $\sigma_C$ ; il est donc un arbre exactement quand il a $n + 1$ sommets, les cycles de $\rho_\Gamma = \rho_C \sigma_C$. On raisonne par récurrence sur $n$, le cas $n = 1$ étant immédiat. Si deux côtés consécutifs $x$ et $x + 1$ sont recollés, $x + 1$ est un point fixe de $\rho_\Gamma$ et $\rho_\Gamma$ envoie $x$ sur $x + 2$ ; retirer ces deux côtés donne un polygone à $2n - 2$ côtés, enlève exactement un cycle, et ne crée ni ne supprime de croisement, puisqu'un croisement ne peut pas passer par deux côtés consécutifs. S'il n'y a pas de tels côtés, $\rho_\Gamma$ n'a pas de point fixe, donc au plus $n$ cycles ; et $\sigma_C$ a un croisement, car un recollement sans croisement recolle toujours deux côtés consécutifs : un arc $a < \sigma_C(a)$ de longueur minimale. La preuve de la lecture passe par le genre de la surface recollée, que Mathlib n'a pas ; celle-ci n'en a pas besoin. La réciproque \q{arbre $\Rightarrow$ un seul polygone} demanderait la borne du genre pour les cartes à plusieurs faces et n'est pas formalisée.
+Le graphe est connexe par l'énoncé précédent et a $n$ arêtes, les paires de $\sigma_C$ ; il est donc un arbre exactement quand il a $n + 1$ sommets, les cycles de $\rho_\Gamma = \rho_C \sigma_C$. On raisonne par récurrence sur $n$, le cas $n = 1$ étant immédiat. Si deux côtés consécutifs $x$ et $x + 1$ sont recollés, $x + 1$ est un point fixe de $\rho_\Gamma$ et $\rho_\Gamma$ envoie $x$ sur $x + 2$ ; retirer ces deux côtés donne un polygone à $2n - 2$ côtés, enlève exactement un cycle, et ne crée ni ne supprime de croisement, puisqu'un croisement ne peut pas passer par deux côtés consécutifs. S'il n'y a pas de tels côtés, $\rho_\Gamma$ n'a pas de point fixe, donc au plus $n$ cycles ; et $\sigma_C$ a un croisement, car un recollement sans croisement recolle toujours deux côtés consécutifs : un arc $a < \sigma_C(a)$ de longueur minimale. La preuve de la lecture passe par le genre de la surface recollée, que Mathlib n'a pas ; celle-ci n'en a pas besoin. La réciproque \q{arbre $\Rightarrow$ un seul polygone} demande la borne du genre pour les cartes à plusieurs faces ; elle est démontrée plus bas, sans surfaces.
 \end{proof}
 
 \begin{proof}[Démonstration des arbres plans]
@@ -96,4 +96,20 @@ L'équivalence est le dictionnaire classique des cartes combinatoires, où les f
 L'équivalence est établie sur les objets, les deux données vivant sur le même ensemble ; les morphismes ne sont examinés ni ici ni sur la page.
 \end{remarque}
 
-\rubrique{Non démontré ici} Les plongements dans une surface orientée et les circularisations (page~4) ; dans le critère encadré de la page~9, le sens \q{arbre $\Rightarrow$ un seul polygone} ; la fonctorialité ; les pages~2 et~3 ; l'énoncé (ii) des pages~10 et~12 comme équivalence de catégories, avec des disques non nécessairement orientés.
+\begin{enonce}[Borne du genre, et le critère encadré de la page 9 tout entier{\protect\verifie[\leanblobmain]{Combinatorics/Folder152Genus}}]\leavevmode
+\begin{enumerate}
+\item Soient $D$ un ensemble fini à $2n$ éléments, $\sigma$ une involution sans point fixe de $D$ et $\rho$ une permutation de $D$ telle que le groupe engendré par $\sigma$ et $\rho$ soit transitif. Le nombre de cycles de $\rho$ plus celui de $\rho\sigma$ est au plus $n + 2$ : pour la carte, sommets plus faces $\leq$ arêtes $+ 2$, c'est-à-dire genre $\geq 0$.
+\item Un arbre à $n \geq 1$ arêtes a un contour formé d'un seul polygone.
+\item (Critère) Pour $n \geq 1$, $\Gamma$ est un arbre si et seulement si son contour est un seul polygone, c'est-à-dire qu'une numérotation des côtés envoie $\rho_C$ sur la rotation $x \mapsto x + 1 \bmod 2n$, et que le recollement $\sigma_C$ est sans croisement dans cette numérotation.
+\end{enumerate}
+\end{enonce}
+
+\begin{proof}
+1) On recolle les arêtes une à une. Pour une partie $S$ de $D$ stable par $\sigma$, soient $\tau_S$ égale à $\sigma$ sur $S$ et à l'identité ailleurs, et $k_S$ le nombre d'orbites du groupe engendré par $\rho$ et $\tau_S$. Par récurrence sur $|S| = 2m$, le nombre de cycles de $\rho$ plus celui de $\rho\tau_S$ est au plus $2k_S + m$. Ajouter l'arête $\{d, \sigma d\}$ multiplie $\rho\tau_S$ par la transposition $(d\ \sigma d)$, qui change le nombre de cycles d'au plus un. Si $d$ et $\sigma d$ étaient déjà dans une même orbite, $k$ ne change pas et le nombre de cycles croît d'au plus un ; sinon $k$ baisse d'un, et, $d$ et $\sigma d$ étant dans des cycles distincts de $\rho\tau_S$, la transposition les fusionne et le nombre de cycles baisse. Pour $S = D$, la transitivité donne $k = 1$. 2) Pour un arbre, connexe, les sommets sont au nombre de $n + 1$, cycles de $\rho_\Gamma$, et les faces sont les cycles de $\rho_C = \rho_\Gamma\sigma_\Gamma$ ; par~1), $\rho_C$ a au plus un cycle, donc exactement un. 3) Le sens direct est~2), suivi du critère sous forme combinatoire, que l'on applique après avoir numéroté les côtés dans l'ordre du cycle de $\rho_C$ ; la réciproque est ce même critère.
+\end{proof}
+
+\begin{remarque}
+La lecture obtient la borne par la formule d'Euler et le genre de la surface recollée, preuve qu'elle donne comme la sienne ; celle-ci est combinatoire, et la borne~1) est un complément de l'édition, pas un énoncé de la page. Le mot illisible de \q{totalement non \dots} est lu, comme dans la lecture, \q{sans croisement}. Voir \texttt{numCycles\_add\_numCycles\_le}, \texttt{une\_face\_of\_arbre}, \texttt{arbre\_iff\_nonCrossing\_of\_polygone} et \texttt{critere} dans \href{\leanblobmain/Combinatorics/Folder152Genus.lean}{\texttt{Folder152Genus.\allowbreak{}lean}}.
+\end{remarque}
+
+\rubrique{Non démontré ici} Les plongements dans une surface orientée et les circularisations (page~4) ; la formule d'Euler et le genre de la surface recollée eux-mêmes ; la fonctorialité ; les pages~2 et~3 ; l'énoncé (ii) des pages~10 et~12 comme équivalence de catégories, avec des disques non nécessairement orientés.

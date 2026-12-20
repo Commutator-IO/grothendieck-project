@@ -89,6 +89,20 @@ Pour $(R, r)$ défini par un schéma $Z$ muni d'un groupe fini d'opérateurs $G$
 \end{enonce}
 \end{encadre}
 
+\begin{enonce}[Grothendieck, page 216, proposition, (ii), sens $\Leftarrow$ : un foncteur exact bijectif sur les sous-objets est pleinement fidèle]\footnote{Preuve vérifiée : \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/CategoryTheory/Alderliefste2612_04464SubobjectFullyFaithful.lean}{\texttt{\detokenize{Literature/CategoryTheory/Alderliefste2612_04464SubobjectFullyFaithful.lean}}}.}
+Soient $\mathcal C$ une catégorie à limites finies et $F : \mathcal C \to \mathcal D$ un foncteur qui commute aux limites finies ; il envoie monomorphismes sur monomorphismes et induit, pour tout objet $X$, une application $F_*$ des sous-objets de $X$ vers ceux de $F(X)$.
+\begin{enumerate}
+\item Si toutes les $F_*$ sont injectives, $F$ est fidèle et conservatif.
+\item Si toutes les $F_*$ sont bijectives, $F$ est pleinement fidèle.
+\end{enumerate}
+\end{enonce}
+
+\begin{proof}
+(1) Deux flèches $f, g : A \to X$ avec $F(f) = F(g)$ : leur égaliseur est un sous-objet de $A$ que $F$ envoie sur $F(A)$ tout entier, donc il est $A$ et $f = g$. Si $F(f)$ est un isomorphisme, $f$ est un monomorphisme, puisqu'un foncteur fidèle reflète les monomorphismes ; le sous-objet qu'il représente est envoyé sur le sous-objet maximal, il est donc maximal, et $f$ est un isomorphisme. (2) Une flèche $u : F(X) \to F(Y)$ a pour graphe un sous-objet de $F(X) \times F(Y) = F(X \times Y)$, qui est l'image d'un sous-objet $\Gamma \subset X \times Y$ ; la première projection $\Gamma \to X$ devient un isomorphisme par $F$, donc en est un par~(1), et $\Gamma$ est le graphe d'une flèche $X \to Y$ dont l'image est $u$.
+\end{proof}
+
+{\small La page~216 énonce, pour un foncteur exact $u : C \to C'$ entre catégories multigaloisiennes : (ii) \q{$u$ pleinement fidèle $\Longleftrightarrow$ pour tout objet $X$ de $C$, l'application $Y \mapsto u(Y)$ est une bijection de l'ensemble des sous-objets de $X$} sur ceux de $u(X)$. Le sens $\Leftarrow$ est démontré ici pour tout foncteur qui commute aux limites finies, au départ d'une catégorie à limites finies ; la fidélité et la conservativité tirées de la seule injectivité sont des compléments de l'édition, et (i) de la page~216 (\q{fidèle $\Leftrightarrow$ conservatif $\Leftrightarrow$ $u(X) = \varnothing \Rightarrow X = \varnothing$}) n'est pas démontré. C'est le critère par lequel hexagon:2612.04464 (Alderliefste, texte produit par une IA, vérifié par aucun humain) déduit le corollaire \q{nécessairement pleinement fidèle} de la proposition~6 : un homomorphisme de domaines de ramification serait, fibre à fibre, un foncteur exact bijectif sur les sous-objets par l'axiome R2. Ce pas, les domaines de ramification, R2 et les réalisations ne sont pas formalisés, et la proposition~6 reste non vérifiée en Lean. Voir \texttt{faithful\_of\_injective}, \texttt{reflectsIsomorphisms\_of\_injective}, \texttt{full\_of\_bijective} et \texttt{fullyFaithful\_of\_bijective}.\par}
+
 
 \begin{encadre}
 \begin{theoreme*}[Grothendieck, pages 87 à 97, $\pi_1$ modéré et auto-intersection\pisteresolue{29-formal-tame-pi1-self-intersection}]\nonverifie
