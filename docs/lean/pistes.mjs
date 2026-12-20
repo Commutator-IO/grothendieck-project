@@ -3,7 +3,8 @@
 // (\piste or \pisteresolue, in the order article.tex \inputs the sections) and
 // its row in src/content/findings.ts has a `lean` entry whose `scope` is `full`
 // or `partial`; refuted rows are counterexamples, not proved pistes. Open means
-// status `candidate` or `unsearched`; settled means `matched` or `confirmed`.
+// status `candidate` or `unsearched`; settled means `matched` or `confirmed`, except a piste
+// confirmed only by the editor against its Lean proof (EDITOR_CONFIRMED), which stays open.
 //
 //   node docs/lean/pistes.mjs
 //
@@ -41,8 +42,12 @@ for (const [, path] of article.matchAll(/\\input\{(sections\/[^}]+)\}/g)) {
 
 const OPEN = ['candidate', 'unsearched'];
 const SETTLED = ['matched', 'confirmed'];
+// Pistes whose `confirmed` is the editor's check against the Lean proof, with no match in the
+// literature: they stay open here (issue #289, A8).
+const EDITOR_CONFIRMED = new Set(['138-spherical-maps-census-6']);
+const statusOf = (id) => (EDITOR_CONFIRMED.has(id) ? 'candidate' : rows.get(id).status);
 const pick = (statuses, scope) =>
-  cited.filter((id) => statuses.includes(rows.get(id).status) && rows.get(id).scope === scope);
+  cited.filter((id) => statuses.includes(statusOf(id)) && rows.get(id).scope === scope);
 
 // French numerals up to 199, as the article writes them.
 const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];
