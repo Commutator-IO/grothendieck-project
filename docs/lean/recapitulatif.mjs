@@ -45,13 +45,11 @@ const verdicts = {};
 for (const m of proofs.matchAll(/folder: '([^']+)',[\s\S]*?verdict: (\[[^\]]*\]|'[^']+')/g)) {
   (verdicts[m[1]] ??= []).push(...[...m[2].matchAll(/'([^']+)'/g)].map((v) => v[1]));
 }
-// Cards written with double quotes are read only for a folder that has no single-quoted card
-// (the double-quoted cards of folders that have one are not taken into account here).
-const doubleQuoted = {};
+// Cards written with double quotes count as well: every card of a folder gives its verdicts,
+// whichever quotes it is written with.
 for (const m of proofs.matchAll(/folder: "([^"]+)",[\s\S]*?verdict: (\[[^\]]*\]|"[^"]+")/g)) {
-  (doubleQuoted[m[1]] ??= []).push(...[...m[2].matchAll(/"([^"]+)"/g)].map((v) => v[1]));
+  (verdicts[m[1]] ??= []).push(...[...m[2].matchAll(/"([^"]+)"/g)].map((v) => v[1]));
 }
-for (const [folder, vs] of Object.entries(doubleQuoted)) verdicts[folder] ??= vs;
 // The verdicts of the cards of one Lean file, for a section whose cards share their folder
 // with cards of other files (the Buffalo lectures).
 const byLean = {};
