@@ -35,6 +35,35 @@ For a group $G$, Bridge~\ref{br:pts} says that the forgetful functor $U$ from $G
 
 Two theorems of a third-year course, the \emph{fundamental theorem of Galois theory} (intermediate fields of a finite Galois extension $L/K$ $\leftrightarrow$ subgroups of $\mathrm{Gal}(L/K)$) and the \emph{classification of covering spaces} (connected coverings of a nice connected space $X$ $\leftrightarrow$ conjugacy classes of subgroups of $\pi_1(X)$), are two readings of one bridge, which Grothendieck made explicit \cite{sga1}. The category of finite étale $K$-algebras split by $L$ and the category of coverings of $X$ are both equivalent to a category of $G$-sets ($G = \mathrm{Gal}(L/K)$, resp.\ $\pi_1(X)$), and the invariant is the poset of \emph{connected objects with a point}, which on the $G$-set side is the poset of subgroups. (These decks are not presheaf topoi on a finite shape, and this bridge is not in the Lean library; see \cite{szamuely} for an undergraduate account.)
 
+\subsection{Database schemas with equivalent dependencies}\label{sec:dependencies}
+
+A table has a finite set $U$ of columns. The \emph{functional dependency} $X\to Y$ holds in it when two rows that agree on the columns $X$ agree on the columns $Y$: in a list of steel members, the grade determines the yield strength. A schema is $U$ with a set $F$ of dependencies that its tables must satisfy. The \emph{closure} $X^+$ is the set of the columns determined by $X$ in every such table, and $X$ is \emph{closed} when $X^+ = X$.
+
+\begin{itemize}
+\item \emph{Deck:} the preorder $C_F$ of the sets of columns, with one arrow $X\to Y$ when $F$ implies $X\to Y$, that is, when $Y\subseteq X^+$. Two sets are isomorphic in $C_F$ iff they have the same closure, so $C_F$ is equivalent to the poset of closed sets ordered by $\supseteq$. Reading each column as a proposition and each dependency as an implication makes $F$ a propositional Horn theory, and $\PSh(C_F)$ is its classifying topos.
+\item \emph{Arch:} Bridge~\ref{br:morita}. In a preorder the only idempotents are identities, so $\Kar(C_F)\simeq C_F$, and two schemas, possibly with different columns, satisfy $\PSh(C_F)\simeq\PSh(C_G)$ iff their posets of closed sets are isomorphic.
+\item \emph{Reading 1 (logic):} the closed sets are the models of the Horn theory $F$, the sets of columns stable under its implications.
+\item \emph{Reading 2 (tables):} the closed sets are exactly the sets of columns on which two rows of a table satisfying $F$ can agree. Such a set is closed by the definition of a dependency. Conversely, for $C$ closed, a table of two rows that agree on $C$ and differ on every other column satisfies $F$; this is the two-row table behind Armstrong's theorem \cite{armstrong}.
+\end{itemize}
+
+Two examples show what the topos keeps. Take the columns \emph{grade} and \emph{strength} with $\text{grade}\to\text{strength}$. The closed sets are $\emptyset$, $\{\text{strength}\}$ and both columns, a chain of three. Add a column \emph{code} that determines the grade and is determined by it, a second key for the same table. The closed sets still form a chain of three, so the topos does not change: in general, a column equivalent to an existing one can be added or dropped freely. If instead the strength also determined the grade, only $\emptyset$ and the pair would be closed, and the topos would be different.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},x=1cm,y=0.95cm]
+\foreach \x/\a/\b/\c in {0/{$\emptyset$}/{$\{$strength$\}$}/{$\{$grade, strength$\}$},5/{$\emptyset$}/{$\{$strength$\}$}/{$\{$code, grade, strength$\}$}}{
+\node (a\x) at (\x,0) {\a}; \node (b\x) at (\x,1) {\b}; \node (c\x) at (\x,2) {\c}; \draw (a\x)--(b\x)--(c\x);}
+\node (a) at (10,0) {$\emptyset$}; \node (c) at (10,2) {$\{$grade, strength$\}$}; \draw (a)--(c);
+\node at (0,-0.8) {grade $\to$ strength};
+\node[align=center] at (5,-0.8) {the same, with\\ code $\leftrightarrow$ grade};
+\node at (10,-0.8) {grade $\leftrightarrow$ strength};
+\node at (2.5,1) {$\sim$}; \node at (7.6,1) {$\not\sim$};
+\end{tikzpicture}
+\end{center}
+
+The equivalence is coarser than the one used in databases, where two sets of dependencies on the \emph{same} columns are equivalent when they imply each other, that is, when they have the same closed sets and not just isomorphic posets of them. On two columns, $a\to b$ alone and $b\to a$ alone are not equivalent in that sense, but exchanging the names shows that they have equivalent topoi. The topos forgets the names and the number of the columns.
+
+The other arches say little here. Since $U$ determines every set of columns, $C_F$ has an initial object and $\PSh(C_F)$ is always De Morgan (Bridge~\ref{br:dm}); it is Boolean iff $\emptyset^+ = U$, that is, iff every column is constant (Bridge~\ref{br:bool}). The deck describes the dependencies and not the rows: it does not say when a given table can be split without loss. The lattice of closed sets is a known tool of database theory \cite{demetrovics}; we use it only as a deck. Lean: \lean{moritaEquivalentCat_schema_iff}, \lean{isClosed_iff_exists_agree}, \lean{moritaEquivalentCat_addSynonym}, \lean{not_moritaEquivalentCat_oneWay_bothWays}; the Horn theory and its classifying topos are not formalised.
+
 \subsection{Confluence and extremal disconnectedness}
 
 The last pair is already in the calibration log: a preorder is confluent iff its Alexandrov space is extremally disconnected \cite[Prop.~7.10]{caramello-stone} (Lean: \lean{extremallyDisconnected_iff_confluent}). Read on a rewriting system, the Church--Rosser theorem for $\beta$-reduction becomes the extremal disconnectedness of a space of $\lambda$-terms. Here the bridge re-derives two known theorems and also shows that a property from programming-language theory and a property from general topology are the same property.
