@@ -35,6 +35,35 @@ Pour un groupe $G$, le pont~\ref{br:pts} dit deux choses: le foncteur d'oubli $U
 
 Deux théorèmes de troisième année de licence, le \emph{théorème fondamental de la théorie de Galois} (corps intermédiaires d'une extension galoisienne finie $L/K$ $\leftrightarrow$ sous-groupes de $\mathrm{Gal}(L/K)$) et la \emph{classification des revêtements} (revêtements connexes d'un espace connexe raisonnable $X$ $\leftrightarrow$ classes de conjugaison de sous-groupes de $\pi_1(X)$), sont deux lectures d'un même pont, explicité par Grothendieck \cite{sga1}: la catégorie des $K$-algèbres étales finies déployées par $L$ et la catégorie des revêtements de $X$ sont toutes deux équivalentes à une catégorie de $G$-ensembles ($G = \mathrm{Gal}(L/K)$, resp.\ $\pi_1(X)$); l'invariant est l'ensemble ordonné des \emph{objets connexes pointés}, qui, du côté des $G$-ensembles, est l'ensemble ordonné des sous-groupes. (Ces tabliers ne sont pas des topos de préfaisceaux sur une forme finie, et ce pont n'est pas dans la bibliothèque Lean; voir \cite{szamuely} pour un exposé de niveau licence.)
 
+\subsection{Schémas de base de données aux dépendances équivalentes}\label{sec:dependencies}
+
+Une table a un ensemble fini $U$ de colonnes. La \emph{dépendance fonctionnelle} $X\to Y$ y est satisfaite quand deux lignes qui coïncident sur les colonnes $X$ coïncident sur les colonnes $Y$: dans une liste de barres d'acier, la nuance détermine la limite d'élasticité. Un schéma est la donnée de $U$ et d'un ensemble $F$ de dépendances que ses tables doivent satisfaire. La \emph{clôture} $X^+$ est l'ensemble des colonnes déterminées par $X$ dans toutes ces tables, et $X$ est \emph{fermé} quand $X^+ = X$.
+
+\begin{itemize}
+\item \emph{Tablier:} le préordre $C_F$ des ensembles de colonnes, avec une flèche $X\to Y$ quand $F$ entraîne $X\to Y$, c'est-à-dire quand $Y\subseteq X^+$. Deux ensembles sont isomorphes dans $C_F$ si et seulement s'ils ont la même clôture, donc $C_F$ est équivalent à l'ensemble des fermés ordonné par $\supseteq$. Si l'on lit chaque colonne comme une proposition et chaque dépendance comme une implication, $F$ devient une théorie de Horn propositionnelle, et $\PSh(C_F)$ est son topos classifiant.
+\item \emph{Arche:} le pont~\ref{br:morita}. Dans un préordre, les seuls idempotents sont les identités, donc $\Kar(C_F)\simeq C_F$, et deux schémas, dont les colonnes peuvent différer, vérifient $\PSh(C_F)\simeq\PSh(C_G)$ si et seulement si leurs ensembles ordonnés de fermés sont isomorphes.
+\item \emph{Lecture 1 (logique):} les fermés sont les modèles de la théorie de Horn $F$, les ensembles de colonnes stables par ses implications.
+\item \emph{Lecture 2 (tables):} les fermés sont exactement les ensembles de colonnes sur lesquels deux lignes d'une table satisfaisant $F$ peuvent coïncider. Un tel ensemble est fermé par définition d'une dépendance. Réciproquement, pour $C$ fermé, une table de deux lignes qui coïncident sur $C$ et diffèrent sur toutes les autres colonnes satisfait $F$; c'est la table de deux lignes du théorème d'Armstrong \cite{armstrong}.
+\end{itemize}
+
+Deux exemples montrent ce que le topos retient. Prenons les colonnes \emph{nuance} et \emph{limite} avec $\text{nuance}\to\text{limite}$. Les fermés sont $\emptyset$, $\{\text{limite}\}$ et les deux colonnes: une chaîne de trois éléments. Ajoutons une colonne \emph{code} qui détermine la nuance et qui est déterminée par elle, une seconde clé pour la même table. Les fermés forment encore une chaîne de trois éléments, et le topos ne change pas: en général, on peut ajouter ou retirer librement une colonne équivalente à une autre. Si, en revanche, la limite déterminait aussi la nuance, seuls $\emptyset$ et la paire seraient fermés, et le topos serait différent.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},x=1cm,y=0.95cm]
+\foreach \x/\a/\b/\c in {0/{$\emptyset$}/{$\{$limite$\}$}/{$\{$nuance, limite$\}$},5/{$\emptyset$}/{$\{$limite$\}$}/{$\{$code, nuance, limite$\}$}}{
+\node (a\x) at (\x,0) {\a}; \node (b\x) at (\x,1) {\b}; \node (c\x) at (\x,2) {\c}; \draw (a\x)--(b\x)--(c\x);}
+\node (a) at (10,0) {$\emptyset$}; \node (c) at (10,2) {$\{$nuance, limite$\}$}; \draw (a)--(c);
+\node at (0,-0.8) {nuance $\to$ limite};
+\node[align=center] at (5,-0.8) {de même, avec\\ code $\leftrightarrow$ nuance};
+\node at (10,-0.8) {nuance $\leftrightarrow$ limite};
+\node at (2.5,1) {$\sim$}; \node at (7.6,1) {$\not\sim$};
+\end{tikzpicture}
+\end{center}
+
+Cette équivalence est plus grossière que celle des bases de données, où deux ensembles de dépendances sur les \emph{mêmes} colonnes sont équivalents quand ils s'entraînent l'un l'autre, c'est-à-dire quand ils ont les mêmes fermés, et pas seulement des ensembles de fermés isomorphes. Sur deux colonnes, $a\to b$ seule et $b\to a$ seule ne sont pas équivalentes en ce sens, mais il suffit d'échanger les noms pour voir que leurs topos sont équivalents. Le topos oublie les noms des colonnes et leur nombre.
+
+Les autres arches disent peu de chose ici. Comme $U$ détermine tous les ensembles de colonnes, $C_F$ a un objet initial et $\PSh(C_F)$ est toujours de De Morgan (pont~\ref{br:dm}); il est booléen si et seulement si $\emptyset^+ = U$, c'est-à-dire si toutes les colonnes sont constantes (pont~\ref{br:bool}). Le tablier décrit les dépendances et non les lignes: il ne dit pas quand une table donnée se découpe sans perte. Le treillis des fermés est un outil connu de la théorie des bases de données \cite{demetrovics}; nous l'utilisons seulement comme tablier. Lean: \lean{moritaEquivalentCat_schema_iff}, \lean{isClosed_iff_exists_agree}, \lean{moritaEquivalentCat_addSynonym}, \lean{not_moritaEquivalentCat_oneWay_bothWays}; la théorie de Horn et son topos classifiant ne sont pas formalisés.
+
 \subsection{Confluence et espaces extrêmement discontinus}
 
 La dernière paire figure au journal d'étalonnage: un préordre est confluent si et seulement si son espace d'Alexandrov est extrêmement discontinu \cite[Prop.~7.10]{caramello-stone} (Lean: \lean{extremallyDisconnected_iff_confluent}). Lu sur un système de réécriture, le théorème de Church--Rosser pour la $\beta$-réduction devient le fait qu'un espace de $\lambda$-termes est extrêmement discontinu. Ici, le pont fait plus que redémontrer deux théorèmes connus: une propriété issue de la théorie des langages de programmation et une propriété de topologie générale se révèlent être la même propriété.

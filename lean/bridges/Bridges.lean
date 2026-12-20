@@ -20,6 +20,7 @@ public import Bridges.Preorders
 public import Bridges.QuiversCyclic
 public import Bridges.QuiversDeMorgan
 public import Bridges.QuiversMorita
+public import Bridges.RelationalDependencies
 public import Bridges.Rewrite
 public import Bridges.SimplexTest
 public import Bridges.SubterminalArches
