@@ -167,3 +167,74 @@ characters. Nothing in Lean overstates.
 *Evidence:* the four Lean files read.
 *Action:* in 13.26 add that `groupH` and the page's $H$ have the same invariants on $V$ (not on
 $V \otimes K$).
+
+## Answers
+
+Answered on 20 December 2026 in the register (edition) and in GAP pull request #298 (merged), which
+changes docstrings of `Folder13Hodge.lean` only; that file compiles with no error and no warning
+under the library's options with `warningAsError`. Facsimile read for the answers on pp. 28 and 50.
+
+- **13.11, M3 (to correct): fixed.** The `j = 0` quotients of $y^2 = x^6 + 1$ are now those by
+  $(x, y) \mapsto (-x, \pm y)$, $y^2 = u^3 + 1$ and $w^2 = u^4 + u$; the quotient by
+  $x \mapsto 1/x$ is given with $j = 54000$, isogenous to them. A sentence says the Hodge group of
+  the transcendental part is commutative, the case his parenthesis puts aside, so the example
+  answers the question as asked, not the test he wanted. The first question of p. 14 (compact,
+  non-commutative Hodge group) is recorded within 13.11, *not formalised*, open as far as we know.
+- **13.9, 13.13, M4 (to correct): fixed.** Both say « non-classical flag domains » (not fibring
+  holomorphically or antiholomorphically over a Hermitian symmetric domain), with the reference
+  Algebraic Geometry 1 (2014); 13.9 no longer says « only in the Hermitian case ». 13.13 names the
+  conjecture as his expectation that the $\mathcal{J}/\Gamma$ are algebraic over $\mathbb{Q}$
+  (Book II's reading of the sentence of p. 16, recorded in `review/transcriptions.md`), matches
+  « $G_{\mathbb{R}}$ has no compact factor » with Deligne's axiom 2.1.1.3 (his condition being
+  stronger, on $\mathbb{R}$-factors) and keeps the type condition 2.1.1.1 as the other axiom.
+- **13.20, M2 (to correct): fixed.** Rewritten with Book II's reading: 2) « motivique », 1)
+  « (condition ouverte) », 3) « grâce à 1) »; the sentence « not defined on the page » is gone.
+  New row « 13, 28 (conditions 1)–3)) » in `review/transcriptions.md`.
+- **13.21, M2: fixed.** « doit être alors le sous-groupe » (facsimile), so the page claims the
+  equality; the insertion « si on admet la conjecture de Hodge » is underlined, not struck. The
+  two transcription rows are settled for Book II, and a row for the insertion is added.
+- **13.22, M2 (to correct): fixed.** $\overline{T^{pq}} = T^{qp}$ (facsimile); status *not
+  formalised* (the unique Hodge-symmetric splitting $T^{pq} = F^p \cap \overline{F^q}$, Deligne,
+  Hodge II, § 1.2). Not proved in Lean: Mathlib has no Hodge structures, and a linear-algebra model
+  of the splitting is not short.
+- **13.43, 13.44, M1 (to correct): fixed.** Both rewritten from Book II (scan 051), confirmed on
+  the facsimile (« tore » underlined, « tot. réelle », « [Cas des motifs effectifs de poids 0] »,
+  $T_{DR}(M) = L$); status *not formalised*. One correction to the review's summary: what the
+  test $M = \mathbb{Q}[G]$ shows is that b) holds on the whole of $T_{DR}(M) = L$ iff $L$ is
+  totally real (an $x \in L$ is real iff fixed by every conjugate of complex conjugation), so for
+  $G \ne (e)$ and $L$ totally real neither condition cuts anything; the converse of b) does not
+  hold in that case. 13.44 now says « a torus of dimension $\ge 3$ » and why the claim holds
+  ($\dim T \le 2$). Not proved in Lean (Artin motives and tori are not in Mathlib; a model with
+  $L = \mathbb{Q}(\sqrt 2)$ would only restate the hand check). Row « 13, 50 » added to
+  `review/transcriptions.md`.
+- **13.4, M2, M7: fixed.** The register records that the facsimile leans to Book II (« symétrique »
+  inserted); the docstring of `not_parity_of_pos` now says « under a reading where « symétrique »
+  is struck; the facsimile leans to its being inserted » and the module's *Readings* section
+  records the facsimile (#298).
+- **13.18, M5: fixed.** 13.18 says the quoted first half of the N.B. is Book II's reading alone,
+  ours being illegible there, and that the N.B. is unstruck on the facsimile.
+- **13.26, 13.39, M8: fixed.** 13.26 says `groupH` and the page's closed subgroup $H$ have the same
+  invariants on $V$, not on $V \otimes K$. 13.39 records the bar over the first $V$ (struck in
+  Book II) and which Lean statement covers each reading; new row « 13, 48 (first line) ».
+- **13.14: fixed.** Griffiths, « Periods of integrals on algebraic manifolds, I, II », Amer. J.
+  Math. 90 (1968).
+- **13.36: fixed.** André, *Une introduction aux motifs*, Panoramas et Synthèses 17 (2004), § 7.5
+  and ch. 23; the margin « N.B. $G$ connexe » of p. 47 is recorded there.
+- **13.27: fixed.** Page « 36 » in the heading and the table.
+- **M7, attributes: replied, kept.** In this repository a counterexample to a page's claim, or a
+  model of it, carries that page (`reciproque_trois_un_fausse` « 16, 12 », the refutations of
+  folders 11 and 101), so `not_lie_subalgebra` « 13, 24 » and `tate` « 13, 47 » keep theirs;
+  Divergence 1 now lists both and says the model of `tate` is the edition's.
+- **M7, errata: fixed.** New row 13.39 (p. 48, $s^{-1}t$ for $t\,s^{-1}$) in `errata.md`.
+- **M6: fixed**, as sub-items, not counted separately: p. 14 first question (13.11); p. 23 N.B.,
+  $\omega_k$ unique in characteristic 0 (13.17, true: $\Omega^1_{k/k_0} \otimes_k K \to
+  \Omega^1_{K/k_0}$ is injective for $K/k$ separable); p. 27 margin, $G' \simeq G''$ « pas
+  canoniquement » (13.19, Book II's is right); p. 45, $\xi^*$ faithful and the margin question on
+  dropping the filtration (13.33, the latter a relative form of the period conjecture); p. 47
+  margin « $G$ connexe » (13.36).
+- **Transcription rows: added** for p. 16, p. 23, p. 27 (« canoniquement »), p. 28 (conditions and
+  the insertion), p. 29 (« arithmétique » / « intrinsèque »), p. 45 (margin), p. 48 (bar over $V$;
+  « disproportion » / « disjonction », with Book II's reason for « idiot ! », now also in 13.40)
+  and p. 50; the p. 4 row records the facsimile.
+- **Totals.** Folder 13: 45 statements (proved 3, corrected 1, partial 6, not formalised 17,
+  conjecture 18, reading to check 0).

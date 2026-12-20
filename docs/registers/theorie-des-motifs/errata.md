@@ -91,6 +91,7 @@ the convolution unit $\eta\varepsilon$) were removed: neither is false on the pa
 | [13.19](chapter-4-motivic-galois-group.md) | 13, 27 | (12) has target `G'`. | — | `G''`. |
 | [13.26](chapter-4-motivic-galois-group.md) | 13, 34 | `T'(W)`. | — | `T'(V)`. |
 | [13.29](chapter-4-motivic-galois-group.md) | 13, 38 | Two items numbered 13). | — | 13) and 14). |
+| [13.39](chapter-4-motivic-galois-group.md) | 13, 48 | `R̄` the closure of `(s, t) ↦ s^{-1} t`, two lines after `t s^{-1} ∈ G_x(ℂ)` (both transcriptions and the facsimile). | `fixed_inter_eq_invariants` | `(s, t) ↦ t s^{-1}`, as on p. 33 (`s^{-1} t` fixes `g^{-1}x`, a conjugate stabiliser). |
 
 ## 14
 
