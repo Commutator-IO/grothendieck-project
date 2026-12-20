@@ -1706,17 +1706,26 @@ les lieux sont les $P_{x}$, et l'ensemble des lieux s'identifie à $L$.
 
 \begin{quote}
 \textbf{Propriétés} (pages 92 et 93). a) Mag L 1 équivaut à la divisibilité de
-$L$. b) Mag L 2 équivaut à : si $x$ est comparable et distinct de tout point de
-$]a,b[$, alors $x \leq a$ ou $x \geq b$. c) $\mathcal{M}$ est fidèle si et
-seulement si $L$ est totalement ordonné.
+$L$. b) Mag L 2 équivaut à : (i) $L$ est divisible, et (ii) si $x$ est
+comparable et distinct de tout point de $]a,b[$, alors $x \leq a$ ou $x \geq
+b$. c) $\mathcal{M}$ est fidèle si et seulement si $L$ est totalement ordonné.
 \end{quote}
 
-Pour b), la page donne une forme équivalente en termes des
-$L_{\leq c}$\footnote{« (iii) a) pour $a$ non maximal, $\bigcap_{c > a}
-L_{\leq c} = L_{\leq a}$ ; b) l'énoncé dual ». Les conditions (i) et (ii) qui
-précèdent sont en partie illisibles et l'équivalence n'est pas démontrée ; nous
-ne la garantissons pas. La condition de l'énoncé b) est, elle, toujours vraie si
-$L$ est totalement ordonné.}, et note qu'elle n'est « le plus souvent pas
+La divisibilité (i) est nécessaire à b)\footnote{Les deux transcriptions
+portent (i). Sans elle l'énoncé est faux : sur la chaîne à deux éléments, (ii)
+est vraie et Mag L 2 ne l'est pas. Vérifié en Lean
+(lean/Grothendieck/Order/Folder156\_8Magasin.lean, \texttt{magL2\_iff},
+\texttt{magL1\_iff} et \texttt{fin2\_condII\_not\_magL2}).}. La page donne
+encore, « ou encore », une forme en termes des $L_{\leq c}$\footnote{« (iii)
+a) pour $a$ non maximal, $\bigcap_{c > a} L_{\leq c} = L_{\leq a}$ ; b)
+l'énoncé dual ». Elle n'est pas équivalente à (ii) : telle qu'elle est écrite,
+elle échoue sur un ensemble de deux éléments incomparables qui vérifie Mag L 2 ;
+lue « pour $a$ ayant un majorant strict », elle découle de (i) et (ii) mais ne
+les entraîne pas, comme le montre un modèle infini fait de trois copies de
+$\mathbb Q$. Vérifié en Lean (même fichier, \texttt{anti\_magL2\_not\_condIII},
+\texttt{condIII'\_of\_condII} et \texttt{threeLines\_condIII'\_not\_magL2}). La
+condition (ii) est, elle, toujours vraie si $L$ est totalement ordonné.}, et
+note qu'elle n'est « le plus souvent pas
 satisfaite » pour les ensembles ordonnés tirés d'espaces topologiques (croquis
 d'un fuseau traversé par deux bandes). Pour c) (page 93) : il faut que deux
 points distincts soient comparables, et cela suffit, car si deux intervalles
