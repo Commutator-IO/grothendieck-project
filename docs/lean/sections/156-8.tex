@@ -137,4 +137,59 @@ $P_a$ n'est pas intérieurement disjoint de $S_{c,b}$, puisque $a$ n'est ni $\le
 L'hypothèse~H ne peut pas pour autant être retirée du corollaire~1 : pour deux éléments incomparables $a$ et $c$, le magasin n'a que deux points, qui ne sont pas disjoints, et $\mathrm{supp}^\circ(\{P_a\}) = \{P_a, P_c\}$ (\texttt{anti\_supp\_pa}). La page~102 avait donc le bon diagnostic, que H sert, mais sur le mauvais élément : l'exemple $a < b > c$ défait le lemme~1 pour $S_{a,b}$, non pour $P_a$.
 \end{remarque}
 
-\rubrique{Non démontré ici} Que le magasin d'un ensemble ordonné vérifie Mag\,1 à Mag\,4 (page~91), les modèles finis les vérifiant seuls ; le lemme~1 et ses corollaires~2 à~4 pour un intervalle sous l'hypothèse~H ; les propriétés des pages~92 et~93 (divisibilité, fidélité ssi $L$ totalement ordonné) ; la description des figures finies par les drapeaux de drapeaux (pages~97 et~98).
+\subsection*{Ce que le magasin dit de l'ensemble ordonné (pages 91 à 101)}
+
+\rubrique{Énoncés} Les pages~91 à~101 établissent que le magasin de $L$ satisfait les axiomes, puis lisent sur lui des propriétés de $L$\verifie[\leanblobmain]{Order/Folder156_8Magasin} (\lot{156-8}{5}{91}, \lot{156-8}{5}{92}, \lot{156-8}{5}{93}). On écrit $|P_x|^\circ = \{x\}$ et $|S_{a,b}|^\circ = \,]a,b[$ ; le raffinement est $X \ll Y \iff |X| \subset |Y|$. L'ensemble $L$ est \emph{divisible} si $a < b$ entraîne $]a,b[ \neq \emptyset$. Un magasin est \emph{strictement divisible} (Mag\,L\,2) si $X \mathrel{|\circ|} Y$ dès que tout lieu intérieur à $X$ est disjoint de tout lieu intérieur à $Y$ ; il est \emph{fidèle} si $X \mathrel{|\circ|} Y$ dès que rien n'est intérieur à la fois à $X$ et à $Y$.
+
+\noindent\emph{L'idée.} Les lieux du magasin sont les points $P_x$, et ceux qui sont intérieurs à $S_{a,b}$ sont les $P_x$ avec $a < x < b$. Chaque condition sur le magasin devient une condition sur la position d'un point par rapport à un intervalle. Dans un ordre total, un point qui n'est pas dans $]a,b[$ est avant $a$ ou après $b$ ; dans un ordre partiel, il peut aussi être incomparable, et c'est ce qu'il faut contrôler.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 91 à 93]
+Soit $L$ un ensemble ordonné.
+\begin{enumerate}
+\item[a)] Le magasin de $L$ satisfait Mag\,1 à Mag\,4. Deux de ses éléments sont compatibles si et seulement s'ils sont égaux ou intérieurement disjoints.
+\item[b)] Il est strictement divisible si et seulement si (i) $L$ est divisible et (ii) tout $x$ comparable à chaque point de $]a,b[$ et distinct de lui vérifie $x \leq a$ ou $x \geq b$.
+\item[c)] Il est fidèle si et seulement si $L$ est totalement ordonné.
+\item[d)] Il est strictement divisible, avec des lieux deux à deux disjoints, si et seulement si $L$ est totalement ordonné et divisible.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+a) Cela se vérifie sur les formes $P_x$ et $S_{a,b}$. Si $P_x \ll S_{a,b}$, la plus petite strate qui contient $x$ est $P_a$ pour $x = a$, $P_b$ pour $x = b$, et $S_{a,b}$ sinon : c'est Mag\,2. Deux strates distinctes de $S_{a,b}$ sont disjointes parce que $a < b$. Comme $S_{a,b}$ est sa propre strate, la compatibilité de deux éléments distincts et non incidents les rend disjoints, et deux éléments incidents distincts le sont par Mag\,4 ; la réciproque se vérifie sur les trois formes de la disjonction.
+
+b) Un magasin strictement divisible a un lieu intérieur à chaque $S_{a,b}$, sans quoi $S_{a,b}$ serait disjoint de lui-même : c'est (i). La condition (ii) est le cas d'un point et d'un intervalle. Inversement, il reste le cas de deux intervalles. Supposons tout point de $]a,b[$ comparable à tout point de $]a',b'[$ et distinct de lui. Par (ii), chaque $y \in \,]a,b[$ vérifie $y \leq a'$ ou $y \geq b'$. Si tous vérifient $y \leq a'$, tous vérifient $y < a'$, puisque $L$ est divisible ; $a'$ est alors comparable à tout $]a,b[$, et (ii) donne $b \leq a'$. Si tous vérifient $y \geq b'$, on a de même $b' \leq a$. Sinon, il y a $z_1 \leq a'$ et $z_2 \geq b'$ dans $]a,b[$, donc $]a',b'[\, \subset \,]a,b[$, et un point de $]a',b'[$ serait distinct de lui-même.
+
+c) Deux points distincts n'ont rien qui leur soit intérieur en commun ; la fidélité les rend comparables. Inversement, si $L$ est totalement ordonné et si $S_{a,b}$ et $S_{a',b'}$ ne sont pas disjoints, l'intervalle d'extrémités $\max(a,a') < \min(b,b')$ est intérieur aux deux ; de même un point qui n'est pas disjoint de $S_{a,b}$ est dans $]a,b[$. d) Les lieux sont deux à deux disjoints si et seulement si $L$ est totalement ordonné, et (ii) est alors automatique.
+\end{proof}
+
+\begin{remarque}
+La page~92 propose, après un \q{ou encore}, une condition (iii) qui porte sur les intersections des $L_{\leq c}$ pour $c > a$. Elle n'équivaut pas à la stricte divisibilité. Deux éléments incomparables donnent un magasin strictement divisible où (iii) échoue, l'intersection étant prise sur l'ensemble vide. Si l'on écarte ce cas, (iii) suit de (i) et (ii) sans les entraîner : soient $a$ et $x$ deux points incomparables et trois copies de $\mathbb Q$, la première au-dessus de $a$ et de $x$, la deuxième de $a$ seul, la troisième de $x$ seul ; (iii) a lieu, et $x$ est comparable à tout point d'un intervalle $]a,b[$ de la première copie sans être sous $a$ ni au-dessus de $b$ (\texttt{threeLines\_condIII'\_not\_magL2}). L'hypothèse (i) ne peut pas non plus être omise, comme le faisait la lecture : la chaîne à deux éléments satisfait (ii) et n'est pas divisible.
+\end{remarque}
+
+Les figures du magasin se lisent de même sur les drapeaux de $L$, ses parties finies totalement ordonnées (\lot{156-8}{5}{96}, \lot{156-8}{5}{97}, \lot{156-8}{5}{98}). Un élément est \emph{interstitiel} pour une partie $T$ de $L$ si c'est un $P_t$, $t \in T$, ou un $S_{a,b}$ avec $a, b \in T$ et sans point de $T$ entre les deux. Soit $F_T$ l'ensemble de ces éléments : pour $T = \{t_0 < \dots < t_n\}$, ce sont les $P_{t_i}$ et les $S_{t_{i-1}, t_i}$, la ligne brisée de sommets~$T$.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 96 à 101]
+Soit $L$ un ensemble ordonné.
+\begin{enumerate}
+\item[a)] Les éléments d'une partie $F$ du magasin sont deux à deux compatibles si et seulement si l'ensemble $\delta F$ de leurs extrémités est totalement ordonné et si chacun est interstitiel pour $\delta F$.
+\item[b)] Pour deux drapeaux $T$ et $T'$, tout élément de $F_T$ est disjoint de tout élément de $F_{T'}$ si et seulement si $T$ est tout entier avant $T'$ ou tout entier après.
+\item[c)] Sous l'hypothèse~H, $\mathrm{supp}^\circ(\widetilde X) = \mathrm{Omb}(X)$ pour tout élément $X$, et $\mathrm{supp}^\circ(\{S_{a,b}\})$ est $\mathrm{Omb}(S_{a,b})$ privé de $P_a$ et $P_b$.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+a) Deux éléments compatibles sont égaux ou disjoints. Leurs extrémités sont alors comparables, et aucune extrémité de l'un n'est strictement entre celles de l'autre. Inversement, deux éléments interstitiels pour une même chaîne sont égaux ou disjoints : deux intervalles $S_{a,b}$ et $S_{a',b'}$ dont aucune extrémité n'est à l'intérieur de l'autre sont confondus, ou l'un finit avant que l'autre ne commence.
+
+b) Si $F_T$ et $F_{T'}$ sont disjoints, tout $t \in T$ est comparable à tout $t' \in T'$ et distinct de lui. Un $t' \in T'$ ne peut être entre deux points de $T$ : il serait strictement entre deux points consécutifs $a < b$, et $P_{t'}$ ne serait pas disjoint de $S_{a,b}$. Chaque $t'$ est donc avant ou après tout $T$, et de même en échangeant les rôles. Si un $t'_1$ était avant $T$ et un $t'_2$ après, un point de $T$ serait strictement entre deux points de $T'$. La réciproque est claire.
+
+c) L'ombre $\mathrm{Omb}(X)$ est toujours dans le support. Le cas d'un point est démontré plus haut. Soient $X = S_{a,b}$ et $Z$ dans le support de $\widetilde X$. Si $a$ n'est pas le plus petit élément, l'hypothèse~H donne $x < a$, et $S_{x,a}$ est disjoint de $P_a$, $P_b$ et $S_{a,b}$ ; $Z$ en est donc disjoint. Les extrémités de $Z$ sont alors toutes $\geq a$ ou toutes $\leq x$ ; dans le second cas, $Z$ serait dans le cosupport de $\widetilde X$ et disjoint de lui-même. De même en $b$, d'où $|Z| \subset [a,b]$. Pour $\{S_{a,b}\}$ seul, $P_a$ et $P_b$ sont dans le cosupport, donc hors du support, et le reste de l'ombre, intérieur à $S_{a,b}$, est dedans par Mag\,3.
+\end{proof}
+
+\begin{remarque}
+Le a) vaut pour une partie quelconque ; la page raisonne par récurrence sur le cardinal d'une partie finie. Le b) ne demande que la finitude de $T$ et $T'$. La page~98 en déduit qu'une famille de drapeaux a des figures deux à deux disjointes si et seulement si elle est elle-même totalement ordonnée par « être avant » (\texttt{canonFig\_pairwise\_dis\_iff}), puis énonce que les figures finies sont exactement celles des drapeaux de drapeaux ; elle n'en donne qu'une indication de démonstration, et ce théorème n'est pas formalisé. Le c) complète le calcul de la page~102 : l'hypothèse~H est ce qui manquait à l'exemple $a < b > c$.
+\end{remarque}
+
+\rubrique{Non démontré ici} Le théorème de la page~98 sur les drapeaux de drapeaux et la maximalité de $F_T$ (page~96) ; la théorie générale des magasins des pages~11 à~88, des figures et des fonctions supports ; les préfigures et les supports constructibles (pages~103 à~117) ; la composition des intervalles (page~114).

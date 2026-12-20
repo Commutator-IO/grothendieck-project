@@ -93,4 +93,28 @@ Le préordre recollé est $x \leq_{\tau'} y$ si et seulement si $x = y$ ou $y = 
 La page~48 conclut juste après le croquis par la condition évidente, encadrée ci-dessus, et la lecture la démontre ; la formalisation confirme les deux gestes de la page. Le lemme et la condition valent pour des préordres quelconques, sans hypothèse de finitude. Dans le langage des figures, la condition est la réunion des conditions c) et d) de la page~31, que le dossier croyait chacune suffisante (\lot{156-5}{2}{31}) ; la marge de la page~42, \q{C'est une condition que j'avais d'abord oubliée à la page~31 !}, le dit. La subdivision prolongée $F' = G' \cup (F \smallsetminus G)$ de la page~29 reprend la formule de C\,4 dans la première version des axiomes de la première mouture (\lot{156-4}{3}{47}). Le recollement d'un ouvert et d'un fermé complémentaire est, pour les topos, celui de SGA~4, exposé~IV, §~9 \cite{sga4-1} ; la page ne fait pas le rapprochement.
 \end{remarque}
 
-\rubrique{Non démontré ici} La proposition~1 et le dictionnaire avec les ensembles ordonnés (pages~1 à~5) ; les propositions sur les sous-figures et la compatibilité (pages~6 à~11) et les axiomes C\,1 à C\,3 ; le raffinement, la subdivision et la figure intersection (pages~19 à~29) ; le corollaire de la page~31 et ses contre-exemples ; l'ensemble ordonné $K$ de la page~35 ; les corollaires homotopiques de la page~46.
+\subsection*{Reconnaître une subdivision prolongée (page 31)}
+
+\rubrique{Conventions} On revient aux figures comme familles de parties\verifie[\leanblobmain]{Order/Folder156_5Sets}. Une subdivision $F''$ d'une figure $F$ a le même support et raffine $F$ ; chaque $A \in F''$ est alors contenu dans un plus petit membre $\varphi(A)$ de $F$. Étant données une sous-figure $G$ de $F$ et une subdivision $G'$ de $G$, la manière la plus simple de prolonger $G'$ est de ne rien changer hors de $G$ : $F' = G' \cup (F \smallsetminus G)$.
+
+\rubrique{Énoncés} Le corollaire de la page~31 veut reconnaître $F'$ parmi les subdivisions $F''$ de $F$ qui induisent $G'$ sur $G$. Il donne pour équivalentes à $F'' = F'$ les trois conditions suivantes (\lot{156-5}{2}{31}) : b) $\varphi$ induit une bijection de $F'' \smallsetminus G'$ sur $F \smallsetminus G$ ; c) la strate ouverte $A^\circ$ de tout $A \in F \smallsetminus G$ est une strate ouverte de $F''$ ; d) $F''$ contient $F \smallsetminus G$.
+
+\noindent\emph{L'idée.} La condition d) dit seulement que $F' \subset F''$ : rien n'interdit à $F''$ d'avoir des membres de plus. À l'inverse, b) et c) regardent les strates ouvertes, et deux familles peuvent avoir les mêmes strates ouvertes avec des incidences différentes.
+
+\begin{encadre}
+\begin{contrexemple}[Corollaire de la page 31]
+Soit $L = \{p, q\}$.
+\begin{enumerate}
+\item[(i)] Pour $F = \{\{p,q\}\}$ et $G = G' = \emptyset$, la subdivision $F'' = \{\{p\}, \{p,q\}\}$ satisfait d), ne satisfait pas b), et n'est pas $F'$.
+\item[(ii)] Pour $F = \{\{p\}, \{p,q\}\}$ et $G = G' = \{\{p\}\}$, la subdivision $F'' = \{\{p\}, \{q\}\}$ satisfait b) et c), ne satisfait pas d), et n'est pas $F'$.
+\end{enumerate}
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+(i) $F' = F$ est contenu dans $F''$. L'application $\varphi$ envoie $\{p\}$ et $\{p,q\}$ sur $\{p,q\}$ : elle n'est pas injective. (ii) Ici $F \smallsetminus G = \{\{p,q\}\}$ et $F'' \smallsetminus G' = \{\{q\}\}$, et $\varphi(\{q\}) = \{p,q\}$. La strate ouverte de $\{p,q\}$ dans $F$ est $\{q\}$, qui est aussi celle de $\{q\}$ dans $F''$. Mais $\{p,q\} \notin F''$. Que les familles soient des figures et des subdivisions se vérifie sur la définition ; en Lean, par énumération.
+\end{proof}
+
+Les deux exemples viennent de la lecture. Dans le second, la subdivision a détaché $\{q\}$ de $\{p\}$, qui en était une face : les strates ouvertes sont restées les mêmes, l'incidence a changé. Ensemble, c) et d) caractérisent $F'$ d'après la lecture ; ce point n'est pas formalisé.
+
+\rubrique{Non démontré ici} La proposition~1 et le dictionnaire avec les ensembles ordonnés (pages~1 à~5) ; les propositions sur les sous-figures et la compatibilité (pages~6 à~11) et les axiomes C\,1 à C\,3 ; les propriétés générales du raffinement, de la subdivision et de la figure intersection (pages~19 à~29), dont seules les définitions sont codées ; la forme corrigée du corollaire de la page~31 ; l'ensemble ordonné $K$ de la page~35 ; les corollaires homotopiques de la page~46.

@@ -194,4 +194,89 @@ Le cosupport d'un sommet est l'ensemble de ses voisins, et le cosupport d'une pa
 Le Lemme~3 est la \emph{loi orthomodulaire} : pour $S' \leq \complement S$, $S' = (S \vee S') \wedge \complement S$. Le graphe de la page~98 est le graphe de disjonction du modèle à sept éléments de la section~\ref{sec:156-4} : les paires disjointes y sont $\{a, b\}$, $\{b, c\}$, $\{c, d\}$, la chaîne $a - b - c - d$, et ses parties saturées $\varnothing$, $\{b\}$, $\{c\}$, $\{a, c\}$, $\{b, d\}$, $\mathcal M$ sont celles de la chaîne, avec $A = b$ et $B = c$. Le graphe qui réfute dans l'édition la présomption d'une algèbre de Boole de la première mouture est donc celui que Grothendieck trouve lui-même, deux semaines plus tard, contre son propre lemme. La conclusion est plus forte : ce treillis hexagonal, l'orthotreillis classique à six éléments, n'est même pas orthomodulaire. La page~98 ne renonce pas : la formule $S_{A \smallsetminus B} = S_A \cap \complement S_B$ devrait être vraie, écrit-il, \q{du moins sous l'hypothèse de divisibilité At\,L1}.
 \end{remarque}
 
-\rubrique{Non démontré ici} Les axiomes de l'atelier (pages~1 à~60) et l'identification de $\Sigma_{\mathfrak F}$ à $\Sigma_{\mathcal M}$ (page~61) ; le changement d'ensemble de référence $\Lambda$ (pages~64 à~68) ; les Lemmes des pages~76 à~79 sous les seules hypothèses (iii)$_{\mathcal M}$, (vi\,a)$_{\mathcal M}$ et Hyp. ; l'unicité de $P$ annoncée page~81 ; le théorème de la page~93 sur les intérieurs et ce que la page~98 espère sous At\,L1 ; pour la ficelle, les grilles dont un côté vaut~$1$, la lecture de $z < z'$ stricte sur les deux coordonnées hors de la grille $5 \times 5$, et, pour les brins denses $]0, 1[$, l'orthomodularité et la modularité ; les magasins (pages~101 à~113).
+\subsection*{Reconstruire la compatibilité à partir des lieux (pages 24 à 33)}
+
+\rubrique{Conventions} Les pages~24 à~34 cherchent à ne garder d'un atelier que ses multistrates\verifie[\leanblobmain]{Order/Folder156_7ML}. On se donne un ensemble $\mathcal M$, deux ordres $\leq$ et $\ll$ et une relation $\parallel$ ; un \emph{lieu} est un élément minimal pour $\ll$, $\mathrm{omb}\, X$ est l'ensemble des lieux $x \ll X$, et $Z \mathrel{\mathring\ll} X$ signifie que $Z \ll X$ et que $Z$ ne raffine aucun $X' < X$. La page~34 numérote les axiomes (\lot{156-7}{2}{34}) :
+\begin{itemize}
+\item[ML\,0] $X \leq Y$ entraîne $X \ll Y$ ;
+\item[ML\,1] si $Z \ll X \geq X'$ et si un lieu $x$ raffine $Z$ et $X'$, il existe $Z' \leq Z$ avec $Z' \ll X'$ et $x \ll Z'$ ; si de plus $Z \leq X$, on peut prendre $Z' \leq X'$ ;
+\item[ML\,2] tout $X$ a un lieu $x \mathrel{\mathring\ll} X$ ;
+\item[ML\,3] tout lieu $x \ll X$ vérifie $x \mathrel{\mathring\ll} X'$ pour un $X' \leq X$ ;
+\item[ML\,4] $\parallel$ est symétrique et antiréflexive ;
+\item[ML\,5] si $Y \leq X$ et si des lieux vérifient $y \ll Y$, $x \ll X$ et $x \not\ll Y$, alors $x \parallel y$.
+\end{itemize}
+La compatibilité n'est plus une donnée. Soit $L$ la réunion des $\mathrm{omb}\, Z$ pour $Z \leq X$ et $Z \leq Y$ ; la page~29 pose $X \between Y$ si $x \parallel y$ pour tout lieu $x$ de $X$ et tout lieu $y$ de $Y$ qui sont hors de $L$ (\lot{156-7}{2}{29}).
+
+\rubrique{Énoncés} \emph{L'idée.} Un lieu intérieur à $X$ marque $X$ : parmi les strates d'une même multistrate, $X$ est la plus petite que ce lieu raffine. On peut donc comparer deux strates en regardant où tombe un seul lieu, et les axiomes de l'atelier qui parlent de compatibilité deviennent des conséquences de ce qui se passe sur les lieux.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, lemmes~1 à~8, pages 25 à 33]
+Sous ML\,0 à ML\,5 :
+\begin{enumerate}
+\item[a)] si $X$ et $Y$ sont majorés par un même élément, ou si $X \between Y$, les conditions $X \leq Y$, $X \ll Y$, $\mathrm{omb}\, X \subset \mathrm{omb}\, Y$, et « un lieu intérieur à $X$ raffine $Y$ » sont équivalentes ;
+\item[b)] si $Z \ll X$, il y a un plus petit $X' \leq X$ que $Z$ raffine, et $Z \mathrel{\mathring\ll} X'$ ; la relation $\mathring\ll$ est transitive ;
+\item[c)] deux éléments majorés par un même élément sont compatibles, et $X \between Y$ passe à tous $X' \leq X$ et $Y' \leq Y$ ;
+\item[d)] si $X \between Y$, $Z \mathrel{\mathring\ll} X$ et $Z \mathrel{\mathring\ll} Y$, alors $X = Y$ ;
+\item[e)] deux lieux $x$ et $y$ sont compatibles si et seulement si $x = y$ ou $x \parallel y$ ; $X$ et $Y$ sont compatibles et sans minorant commun si et seulement si tout lieu de $X$ est disjoint de tout lieu de $Y$.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+a) Les implications de gauche à droite sont immédiates, la dernière par ML\,2. Soit $x \mathrel{\mathring\ll} X$ un lieu qui raffine $Y$. Si $X, Y \leq W$, ML\,1 appliqué à $X \leq W \geq Y$ donne $Z' \leq X$, $Z' \leq Y$ avec $x \ll Z'$ ; par définition de $\mathring\ll$, $Z' = X$, donc $X \leq Y$. Si $X \between Y$, le lieu $x$ est commun à $X$ et $Y$, et l'antiréflexivité de $\parallel$ le place dans $L$ ; on a de nouveau un tel $Z'$.
+
+b) Soit $x \mathrel{\mathring\ll} Z$ un lieu. ML\,3 donne $X' \leq X$ avec $x \mathrel{\mathring\ll} X'$. ML\,1 appliqué à $Z \ll X \geq X'$ montre que $Z \ll X'$, et tout $X'' \leq X$ que $Z$ raffine est aussi raffiné par $x$, donc vérifie $X' \leq X''$ par a). La transitivité se lit de même sur un lieu intérieur.
+
+c) Soient $X, Y \leq W$, $x$ un lieu de $X$ et $y$ un lieu de $Y$, tous deux hors de $L$. Par ML\,1, $x$ ne raffine pas $Y$, et ML\,5 donne $x \parallel y$. Pour l'hérédité, soient $x$ un lieu de $X'$ et $y$ un lieu de $Y'$, hors du $L$ de $X'$ et $Y'$. S'ils sont hors de celui de $X$ et $Y$, la compatibilité de $X$ et $Y$ conclut. Si $x$ est dans celui-ci, deux applications de ML\,1 montrent que $x$ raffine une strate commune à $X'$ et à $Y$ sans raffiner $Y'$, et ML\,5 dans $Y$ donne $x \parallel y$ ; le cas de $y$ est symétrique.
+
+d) Un lieu intérieur à $Z$ l'est à $X$ et à $Y$ par b), et a) donne $X \leq Y \leq X$. e) Pour deux lieux distincts, $L$ est vide, ce qui donne le premier point. Pour le second, si $X$ et $Y$ ont un minorant commun, un lieu de celui-ci serait disjoint de lui-même.
+\end{proof}
+
+\begin{remarque}
+L'hypothèse « majorés par un même élément » du lemme~1 est restituée : celle de la page~25 ne se lit pas, mais sa démonstration l'emploie, et un lemme de la page~40 l'énonce. Les points b), c) et d) redonnent des axiomes ou des énoncés de la deuxième mouture (At\,5, At\,7) ; la page~33 en tire le théorème-scholie selon lequel ces données équivalent à un atelier, dont la construction n'est pas formalisée.
+\end{remarque}
+
+\subsection*{Le théorème de la page 93, sous sa forme formelle}
+
+\rubrique{Énoncés} La page~93 associe à une figure $F$ et à un ensemble $J$ de strates de $F$ le support $S_J$ engendré par les intérieurs des strates de $J$. Elle énonce : (a) $S_J \subset S_K$ équivaut à $J \subset K$ ; (b) $J \mapsto S_J$ commute aux bornes supérieures et inférieures ; (c) il commute à la différence ; (d) $S_J$ est le support de $F$ quand $J$ est l'ensemble de toutes les strates (\lot{156-7}{5}{93}). La page~96 y voit un énoncé formel : $\parallel$ est une relation symétrique et antiréflexive sur $\mathcal M$, $(A_i)_{i \in I}$ une famille de parties non vides deux à deux disjointes, et $S_J = \mathrm{supp}\bigl(\bigcup_{i \in J} A_i\bigr)$ (\lot{156-7}{5}{96}).
+
+\noindent\emph{L'idée.} Le passage au support ne perd aucune information sur $J$, mais il ajoute des éléments. Deux supports $S_J$ et $S_K$ peuvent recevoir le même élément supplémentaire sans qu'il vienne de $J \cap K$, et c'est ce qui défait l'intersection.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.1cm, pt/.style={circle, fill, inner sep=1.5pt}]
+\begin{scope}
+\node[pt, label=left:{$0$}] (0) at (0,0) {};
+\node[pt, label=above:{$1$}] (1) at (1,0.8) {};
+\node[pt, label=below:{$2$}] (2) at (1,-0.8) {};
+\node[pt, label=right:{$3$}] (3) at (2,0) {};
+\node[pt, label=left:{$4$}] (4) at (-0.8,0.8) {};
+\draw (0) -- (1) -- (2) -- (0) -- (4) (1) -- (3) -- (2);
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\foreach \x/\n in {0/A',1/A,2/B,3/B'} \node[pt, label=above:{$\n$}] (n\x) at (\x,0) {};
+\draw (n0) -- (n1) -- (n2) -- (n3);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small Les arêtes joignent les points disjoints. À gauche, le contre-exemple de l'édition pour les bornes inférieures ; à droite, le graphe de la page~98, qui sert ici pour la différence.\par}
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 93 à 97, points (a), (b) pour les bornes supérieures et (d)]
+Sous les hypothèses de la page~96, $S_J \subset S_K$ équivaut à $J \subset K$, et $S_{\bigcup J_k} = \mathrm{supp}\bigl(\bigcup S_{J_k}\bigr)$. Si les éléments disjoints de la figure $F$ sont exactement ceux qui sont disjoints de tous les $A_i$, alors $S_I$ est le support de~$F$.
+\end{theoreme}
+\begin{contrexemple}[Points (b) pour les bornes inférieures et (c), sous la forme de la page 96]
+Dans le graphe de gauche, avec $A_i = \{i\}$ pour $i = 0, 1, 2$, on a $S_{\{0,1\}} \cap S_{\{0,2\}} = \{0, 3\}$, alors que $S_{\{0\}} = \{0\}$. Dans celui de droite, avec les singletons $\{A\}$ et $\{B\}$, on a $S_{\{A,B\}} \cap \complement S_{\{A\}} = \{A', B\}$, alors que $S_{\{B\}} = \{B\}$.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+Si $J$ et $K$ sont sans élément commun, tout élément de $S_J$ est disjoint de tout élément de $S_K$ : c'est vrai des $A_i$, et cela passe aux supports. Si $S_J \subset S_K$ et $i \in J$, alors $A_i \subset S_K$ ; pour $i \notin K$, un élément de $A_i$ serait disjoint de lui-même. La formule pour les réunions est générale pour une polarité, et le dernier point réécrit la définition du support.
+
+Dans le graphe de gauche, le seul voisin commun de $0$ et $1$ est $2$, dont les voisins sont $0$, $1$ et $3$ : $S_{\{0,1\}} = \{0,1,3\}$. Par symétrie $S_{\{0,2\}} = \{0,2,3\}$. Les voisins de $0$ sont $1$, $2$ et $4$, et $4$ n'a que $0$ pour voisin : $S_{\{0\}} = \{0\}$. À droite, $A$ et $B$ n'ont aucun voisin commun, donc $S_{\{A,B\}}$ est l'ensemble entier, et $\complement S_{\{A\}} = \{A', B\}$ ; enfin $\{B\}$ est son propre support.
+\end{proof}
+
+\begin{remarque}
+Les contre-exemples portent sur l'énoncé formel de la page~96. Ils ne disent pas encore que la page~93 est fausse pour les figures d'un atelier : il faudrait vérifier que ces graphes proviennent d'ateliers satisfaisant les axiomes du chapitre, ce qui n'est pas fait en Lean. Le cinq-cycle met aussi (c) en défaut (\texttt{thm93\_diff\_false\_cycle}). L'hypothèse du dernier point est un corollaire de la page~89, que la page~94 emploie et que nous ne démontrons pas.
+\end{remarque}
+
+\rubrique{Non démontré ici} Le théorème-scholie des pages~33 à~37 (la construction de l'atelier et la réciproque) et les restrictions des pages~8 à~21 ; l'identification de $\Sigma_{\mathfrak F}$ à $\Sigma_{\mathcal M}$ (page~61) ; le changement d'ensemble de référence $\Lambda$ (pages~64 à~68) ; les lemmes des pages~76 à~79 sous les seules hypothèses (iii)$_{\mathcal M}$, (vi\,a)$_{\mathcal M}$ et Hyp. ; l'unicité de $P$ annoncée page~81 ; le lemme~4 de la page~93, que le théorème formel prend pour hypothèse, et ce que la page~98 espère sous At\,L1 ; pour la ficelle, les grilles dont un côté vaut~$1$, la lecture de $z < z'$ stricte sur les deux coordonnées hors de la grille $5 \times 5$, et, pour les brins denses $]0, 1[$, l'orthomodularité et la modularité ; les magasins (pages~101 à~113).

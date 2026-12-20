@@ -44,4 +44,63 @@ Deux éléments sont compatibles quand un même $\mathcal M_{\leq v}$ les contie
 Le treillis obtenu est un hexagone : deux chaînes $\emptyset \subset \{b\} \subset \{b, d\} \subset \mathcal M$ et $\emptyset \subset \{c\} \subset \{a, c\} \subset \mathcal M$. La lecture notait que la distributivité tombe en général pour une relation symétrique quelconque ; le modèle montre qu'elle tombe déjà sous les hypothèses que le dossier pose sur $(\mathcal M, \leq, R)$ jusqu'à la page~64. Le modèle ne code que cette structure ; les figures et les axiomes C\,1 à C\,3, qui portent sur elles, ne sont pas représentés.
 \end{remarque}
 
-\rubrique{Non démontré ici} Que les axiomes de disjonction ultérieurs (C\,5 de la page~69, le \q{paquet d'axiomes de disjonction} de la page~85) rétablissent la distributivité ; le cas d'une relation $R$ toujours vraie, où les parties saturées sont les ouverts réguliers de $(\mathcal M, \leq)$ et forment une algèbre de Boole complète.
+\subsection*{Les strates d'une figure (pages 53 à 57)}
+
+\rubrique{Énoncés} À partir de la page~52, l'objet de départ est l'ensemble $\mathfrak F$ des figures, ordonné par la relation \q{être une sous-figure}\verifie[\leanblobmain]{Order/Folder156_4Axioms}. Quatre axiomes portent sur cet ordre seul : toute famille majorée de figures a une borne supérieure (C\,1) ; toute figure est la borne supérieure de ses \emph{strates}, les figures irréductibles qu'elle majore (C\,2), une figure étant irréductible, ou multistrate, quand elle appartient à toute famille dont elle est la borne supérieure ; deux figures dont les strates sont deux à deux compatibles, c'est-à-dire majorées, sont compatibles (C\,3) ; deux multistrates de composantes connexes différentes sont compatibles (C\,4) (\lot{156-4}{3}{53}, \lot{156-4}{3}{54}, \lot{156-4}{3}{58}, \lot{156-4}{4}{64}). On note $\overline F$ l'ensemble des strates de $F$.
+
+Le corollaire~1 de la page~54 dit que $F \mapsto \overline F$ transforme les bornes supérieures en réunions. La Proposition de la page~56 en tire a) que toute partie de $\overline F$ stable vers le bas est l'ensemble des strates d'une sous-figure de $F$, et b) que toute famille non vide de figures a une borne inférieure, de strates les strates communes. Celle des pages~56 et~57 décompose les sous-figures de $F \vee G$, pour $F$ et $G$ disjointes, en $F' \vee G'$ avec $F' \leq F$ et $G' \leq G$ (\lot{156-4}{3}{56}, \lot{156-4}{3}{57}).
+
+\noindent\emph{L'idée.} Une figure irréductible n'est pas une borne supérieure de figures plus petites. Cela ne l'empêche pas d'être sous une borne supérieure $F \vee G$ sans être sous $F$ ni sous $G$. C'est la différence, dans un treillis, entre un élément irréductible et un élément premier ; elle disparaît dans un treillis distributif, et le losange $M_3$, qui ne l'est pas, la montre.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.95cm]
+\node (z) at (0,0) {$0$};
+\node (a) at (-1,1) {$a$};
+\node (b) at (0,1) {$b$};
+\node (c) at (1,1) {$c$};
+\node (u) at (0,2) {$1$};
+\foreach \n in {a,b,c} { \draw (z) -- (\n) -- (u); }
+\end{tikzpicture}
+\end{center}
+
+\begin{encadre}
+\begin{contrexemple}[Énoncés des pages 54, 56 et 57]
+Le treillis $M_3 = \{0, a, b, c, 1\}$, où $a$, $b$, $c$ sont trois éléments incomparables, satisfait C\,1 à C\,4, et ses multistrates sont $a$, $b$ et $c$. On a $a \vee b = 1$, mais $\overline 1 = \{a,b,c\}$ n'est pas $\overline a \cup \overline b = \{a, b\}$. La partie $\{a, b\}$ de $\overline 1$ est stable vers le bas et n'est l'ensemble des strates d'aucune figure. Enfin $a$ et $b$ sont disjointes, et la sous-figure $c$ de $a \vee b$ n'est pas de la forme $F' \vee G'$ avec $F' \leq a$ et $G' \leq b$.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+Toute famille d'un treillis fini a une borne supérieure, et deux figures y sont toujours compatibles : C\,1, C\,3 et C\,4 sont immédiats. La borne supérieure de la famille vide est $0$, et $1 = a \vee b$ : ni $0$ ni $1$ n'est irréductible, et chacun est la borne supérieure de ses strates. Les ensembles de strates des cinq figures sont $\emptyset$, $\{a\}$, $\{b\}$, $\{c\}$ et $\{a,b,c\}$, ce qui donne les deux premiers points. Les $F' \vee G'$ du dernier point sont $0$, $a$, $b$ et $1$.
+\end{proof}
+
+\begin{enonce}[Forme corrigée de la lecture, pages 54 et 56]
+Supposons C\,1 et que toute strate d'une borne supérieure de figures soit sous l'une d'elles. Alors $F \mapsto \overline F$ transforme les bornes supérieures en réunions, et toute partie de $\overline F$ stable vers le bas est l'ensemble des strates d'une sous-figure de $F$. Le b) de la page~56 vaut sous C\,1 seul.
+\end{enonce}
+
+\begin{proof}
+L'hypothèse est exactement l'inclusion non évidente de la première assertion. Si $A \subset \overline F$ est stable vers le bas, elle est majorée par $F$ et a une borne supérieure $F' \leq F$, dont toute strate est sous un élément de $A$, donc dans $A$. Pour b), la famille des minorants d'une famille non vide est majorée, et sa borne supérieure, donnée par C\,1, est la borne inférieure cherchée ; une multistrate est sous elle si et seulement si elle est sous chaque membre.
+\end{proof}
+
+\subsection*{Le raffinement est un ordre (pages 69 à 84)}
+
+\rubrique{Conventions} Un second ordre $F' \preccurlyeq F$, \q{$F'$ subdivise $F$}, s'ajoute à celui des sous-figures. L'axiome C\,6\,a) demande que, pour $F' \preccurlyeq F$ et $G \leq F$, il existe un unique $G'$ avec $G' \preccurlyeq G$ et $G' \leq F'$ : c'est la subdivision que $F'$ induit sur $G$. L'axiome C\,7$_0$ demande que toute subdivision d'une sous-figure $G$ de $F$ soit contenue dans une subdivision de $F$. Le \emph{raffinement} combine les deux ordres : $G \ll F$ s'il existe $F'$ avec $G \leq F' \preccurlyeq F$ (\lot{156-4}{4}{71}, \lot{156-4}{4}{72}, \lot{156-4}{4}{73}).
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 73, 82 et 83, démonstration complétée par l'édition]
+Sous C\,6\,a), $F \preccurlyeq K \leq F$ entraîne $K = F$, et $F \leq H \preccurlyeq F$ entraîne $H = F$. Sous C\,6\,a) et C\,7$_0$, le raffinement $\ll$ est un ordre.
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+Soit $F \preccurlyeq K \leq F$. La figure $F$, subdivision d'elle-même, induit sur $K$ une unique subdivision contenue dans $F$ ; or $K$ et $F$ conviennent toutes deux. De même, si $F \leq H \preccurlyeq F$, les figures $F$ et $H$ sont deux subdivisions de $F$ contenues dans $H$.
+
+La réflexivité de $\ll$ est claire. Si $F \leq G' \preccurlyeq G$ et $G \leq H' \preccurlyeq H$, C\,7$_0$ donne $H'' \preccurlyeq H'$ avec $G' \leq H''$, et $F \leq H'' \preccurlyeq H$ : $\ll$ est transitive. Supposons $F \leq G' \preccurlyeq G \leq F' \preccurlyeq F$. De même, C\,7$_0$ donne $H \preccurlyeq F'$ avec $G' \leq H$, d'où $F \leq H \preccurlyeq F$ et $H = F$. Alors $G' \leq F \leq G'$, donc $G' = F$, et $F \preccurlyeq F' \preccurlyeq F$ donne $F' = F$. Il reste $F \preccurlyeq G \leq F$, donc $G = F$.
+\end{proof}
+
+\begin{remarque}
+La page~73 passe par l'axiome de disjonction C\,5 et par un corollaire de la page~74, selon lequel une sous-figure stricte $K$ de $F$ aurait toujours une figure disjointe d'elle et non de $F$. La page~74 observe elle-même que ce corollaire ne suit pas des axiomes : les parties stables vers le bas de l'ensemble ordonné $\{0 < 1\}$, avec l'égalité pour subdivision, satisfont C\,1 à C\,8, et les figures $\{0\}$ et $\{0, 1\}$ y sont disjointes de la seule figure vide, l'une comme l'autre (\texttt{not\_cor\_p74}). Le lemme n'en a pas besoin. À la page~83, la page invoque pour une figure quelconque un axiome C\,8 qu'elle n'a posé que pour les multistrates ; C\,6\,a) suffit encore, et rend superflu l'axiome provisoire C\,8\,(0) de la page~82.
+\end{remarque}
+
+Le même fichier vérifie des énoncés voisins : le corollaire~3 de la page~48, qui demande que toute figure se subdivise elle-même, et la Proposition de la page~50 ; le lemme~1 de la page~77 ; la plus grande sous-figure de $G$ qui raffine $F'$, pour $G \ll F$ et $F' \leq F$ (page~76), sans la propriété de borne inférieure ; et le a) de la page~78, sous l'hypothèse ajoutée plus haut.
+
+\rubrique{Non démontré ici} Que les axiomes de disjonction ultérieurs (C\,5 de la page~69, le \q{paquet d'axiomes de disjonction} de la page~85) rétablissent la distributivité des parties saturées ; le cas d'une relation $R$ toujours vraie, où les parties saturées sont les ouverts réguliers de $(\mathcal M, \leq)$ et forment une algèbre de Boole complète ; le lemme~2 de la page~78, que la page abandonne, et le b) de sa Proposition ; l'équivalence des pages~59 à~61 entre $(\mathfrak F, \leq)$ et $(\mathcal M, \leq, R)$ ; la décomposition des pages~56 et~57 sous l'hypothèse ajoutée.

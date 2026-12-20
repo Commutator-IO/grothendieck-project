@@ -6,6 +6,36 @@
 
 \rubrique{Conventions} Dans un treillis muni d'une application $\complement$, on écrit $x \mathrel{|\circ|} y$ pour $x \leq \complement y$. Pour une disposition finie, l'orthogonal d'une partie $A$ est $A^{\perp} = \{x \mid x \mathrel{|\circ|} y \text{ pour tout } y \in A\}$, le support est $A^{\perp\perp}$ ; sur les supports, la borne inférieure est l'intersection, la borne supérieure le support de la réunion, et $\complement A = A^{\perp}$.
 
+\subsection*{Les spatios sont les treillis de supports (pages 71 à 86)}
+
+\rubrique{Énoncés} Une disposition est soumise à une seconde condition, qui règle le cas d'un élément disjoint de lui-même : $x \mathrel{|\circ|} x$ entraîne $x \mathrel{|\circ|} y$ pour tout $y$\verifie[\leanblobmain]{Order/Folder156_9Spatios}. On note $\Sigma_E$ l'ensemble ordonné des supports d'une disposition $E$, et $\sigma_E(x) \in \Sigma_E$ le support de $\{x\}$. L'orthogonal y est une involution qui renverse l'inclusion, et un support ne rencontre son orthogonal que dans le plus petit support : $\Sigma_E$ est un spatios. Les pages~79 à~83 montrent que tous les spatios s'obtiennent ainsi, et reconnaissent $\Sigma_E$ parmi eux (\lot{156-9}{4}{79}, \lot{156-9}{4}{80}, \lot{156-9}{5}{83}).
+
+\noindent\emph{L'idée.} Tout support est la borne supérieure des $\sigma_E(x)$ de ses éléments. Une application $\alpha : E \to \Sigma$ qui respecte la disjonction et dont l'image engendre $\Sigma$ par bornes supérieures contient donc toute l'information : le support $A$ doit aller sur la borne supérieure des $\alpha(x)$, $x \in A$. C'est le principe de la complétion par coupures, où un treillis complet se retrouve à partir d'une partie dense.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, propositions~1 et~2, pages 79 à 83]
+Soit $\Sigma$ un spatios.
+\begin{enumerate}
+\item[a)] On munit $\Sigma$ de la disposition $x \mathrel{|\circ|} y \iff x \leq \complement y$. Le support de $\{x\}$ est $\{y \mid y \leq x\}$, et $x \mapsto \{y \mid y \leq x\}$ est un isomorphisme de spatios de $\Sigma$ sur $\Sigma_\Sigma$, d'inverse $S \mapsto \sup S$.
+\item[b)] Soient $E$ une disposition et $\alpha : E \to \Sigma$ une application. Il existe un isomorphisme de spatios $\widetilde\alpha : \Sigma_E \to \Sigma$ avec $\widetilde\alpha \circ \sigma_E = \alpha$ si et seulement si
+\[
+x \mathrel{|\circ|} y \iff \alpha(x) \leq \complement \alpha(y) \quad (x, y \in E), \qquad s = \sup \{\alpha(x) \mid \alpha(x) \leq s\} \quad (s \in \Sigma).
+\]
+Il est alors unique, et $\widetilde\alpha(A) = \sup_{x \in A} \alpha(x)$.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+a) Un élément est disjoint de tous ceux d'une partie $A$ si et seulement s'il est $\leq \complement \sup A$. L'orthogonal de $A$ est donc $\{x \mid x \leq \complement \sup A\}$, et son support $\{x \mid x \leq \sup A\}$. Les supports sont ainsi les $\{y \mid y \leq x\}$, dont $x$ est la borne supérieure, et l'orthogonal de $\{y \mid y \leq x\}$ est $\{y \mid y \leq \complement x\}$.
+
+b) Les conditions sont nécessaires, puisque $\sigma_E$ les satisfait et qu'un isomorphisme les transporte. Supposons-les satisfaites, et posons $\beta(s) = \{x \in E \mid \alpha(x) \leq s\}$. D'après la seconde condition, appliquée à $\complement s$, on a $\alpha(x) \leq s$ si et seulement si $\alpha(x) \leq \complement \alpha(y)$ pour tout $y \in \beta(\complement s)$ : par la première, $\beta(s)$ est l'orthogonal de $\beta(\complement s)$, donc un support. La seconde condition dit que $\widetilde\alpha(\beta(s)) = s$. Enfin, si $A$ est un support et si $\alpha(x) \leq \sup_{z \in A} \alpha(z)$, tout $y$ disjoint de $A$ est disjoint de $x$, donc $x \in A$ : $\beta(\widetilde\alpha(A)) = A$. Les deux applications sont croissantes et inverses l'une de l'autre, et $\beta(\complement s)$ étant l'orthogonal de $\beta(s)$, elles commutent aux complémentaires. L'unicité vient de ce que tout support est la borne supérieure des $\sigma_E(x)$ de ses éléments.
+\end{proof}
+
+\begin{remarque}
+Le lemme de la page~71 donne la même formule pour une application $\Sigma_E \to \Sigma_{E'}$ qui commute aux bornes supérieures quelconques, et en déduit qu'elle est déterminée par sa composée avec $\sigma_E$ (\lot{156-9}{4}{71}). La page annonce à côté une bijection avec toutes les applications $E \to \Sigma_{E'}$, et ce point est faux. Sur deux points dont rien n'est disjoint, les seuls supports sont le vide et l'ensemble entier, et $\sigma_E$ est constante ; une application non constante ne se factorise pas par elle (\texttt{lemme\_p71\_not\_bijective}). Sont aussi démontrés le lemme de la page~82, celui de la page~85, et le corollaire~2 de la page~86, selon lequel la seconde condition de b) équivaut, sous la première, à ce que $\beta$ soit injective à valeurs dans les supports.
+\end{remarque}
+
 \subsection*{Deux éléments comparables}
 
 \rubrique{Énoncés}
@@ -17,7 +47,35 @@ Soient $b \leq c$ dans un treillis muni d'une application décroissante $\comple
 Si $b^{*} \leq \complement b$ et $b \vee b^{*} = c$, alors $b^{*} \leq c$, donc $b^{*} \leq \complement b \wedge c$, et $c = b \vee b^{*} \leq b \vee (\complement b \wedge c) \leq c$. Inversement, $b^{*}_0 = \complement b \wedge c$ est disjoint de $b$, puisqu'il est sous $\complement b$.
 \end{proof}
 
-Le corollaire de la page~108 demande que tout couple $b \leq c$ satisfasse ce lemme : c'est la \emph{loi orthomodulaire} $b \leq c \Rightarrow c = b \vee (\complement b \wedge c)$, due à Husimi (1937), qui caractérise, parmi les treillis orthocomplémentés, ceux où deux éléments disjoints engendrent une sous-algèbre de Boole. Le treillis des sous-espaces fermés d'un espace de Hilbert la satisfait. La question de la page~110 en pose trois : ces conditions sont-elles toujours vérifiées ? le sont-elles si $\Sigma$ est fini ? si elles le sont, $\Sigma$ est-il une algèbre de Boole ? (\lot{156-9}{6}{110}). Le premier énoncé ci-dessous répond aux trois.
+Le corollaire de la page~108 demande que tout couple $b \leq c$ satisfasse ce lemme : c'est la \emph{loi orthomodulaire} $b \leq c \Rightarrow c = b \vee (\complement b \wedge c)$, due à Husimi (1937), qui caractérise, parmi les treillis orthocomplémentés, ceux où deux éléments disjoints engendrent une sous-algèbre de Boole. Le treillis des sous-espaces fermés d'un espace de Hilbert la satisfait. La question de la page~110 en pose trois : ces conditions sont-elles toujours vérifiées ? le sont-elles si $\Sigma$ est fini ? si elles le sont, $\Sigma$ est-il une algèbre de Boole ? (\lot{156-9}{6}{110}). Deux spatios à six éléments, plus bas, répondent aux trois.
+
+\subsection*{Quatre formes de la loi orthomodulaire (pages 108 à 110)}
+
+\rubrique{Énoncés} On dit que des éléments d'un spatios \emph{engendrent une algèbre de Boole} si les éléments obtenus à partir d'eux par $\vee$, $\wedge$ et $\complement$ vérifient la loi distributive. Le lemme~2 de la page~108 traite d'un couple $b \leq c$, et le corollaire en tire quatre formes d'une même condition sur $\Sigma$ (\lot{156-9}{6}{108}, \lot{156-9}{6}{110}).
+
+\noindent\emph{L'idée.} Deux éléments $b \leq c$ devraient découper $\Sigma$ en trois morceaux disjoints : $b$, ce que $c$ ajoute à $b$, et ce qui reste hors de $c$. Le lemme~1 dit quand les deux premiers redonnent $c$. Si le découpage est bon dans les deux sens, les réunions partielles des trois morceaux sont stables par complémentaire et se comportent comme les parties d'un ensemble à trois éléments.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, lemme~2 et corollaire, pages 108 à 110]
+Soit $\Sigma$ un spatios.
+\begin{enumerate}
+\item[a)] Soient $b \leq c$ dans $\Sigma$, supposé avoir plus d'un élément. Il y a équivalence entre : $b$ et $c$ engendrent une algèbre de Boole ; ils engendrent une algèbre de Boole finie, à $2$, $4$ ou $8$ éléments ; $b \vee (\complement b \wedge c) = c$ et $\complement c \vee (c \wedge \complement b) = \complement b$.
+\item[b)] Il y a équivalence entre : tout couple $b \leq c$ satisfait la loi orthomodulaire $b \vee (\complement b \wedge c) = c$ ; tout couple $b \leq c$ engendre une algèbre de Boole ; deux éléments disjoints engendrent toujours une algèbre de Boole ; toute famille finie d'éléments deux à deux disjoints engendre une algèbre de Boole.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+\emph{Un fait général.} Soit $(e_i)$ une famille finie dont les bornes supérieures partielles $e_s = \sup_{i \in s} e_i$ vérifient $\complement e_s = e_{s^c}$, où $s^c$ est le complémentaire de $s$. Alors $e_s \wedge e_t = e_{s \cap t}$, en passant aux complémentaires, et la loi distributive des parties d'un ensemble passe aux $e_s$ ; ils sont au nombre de $2^n$, où $n$ compte les $e_i$ non nuls.
+
+a) Si la loi distributive vaut, $\complement b \wedge (b \vee \complement c) = \complement b \wedge \complement c = \complement c$, dont le complémentaire est la première égalité ; la seconde s'obtient de même. Inversement, soient $\alpha = b$, $\beta = c \wedge \complement b$ et $\gamma = \complement c$. Les deux égalités disent que $\alpha \vee \beta = c$ et $\beta \vee \gamma = \complement b$, et l'on a toujours $\complement(\gamma \vee \alpha) = \beta$ : le fait général s'applique à $\alpha$, $\beta$, $\gamma$, qui engendrent $b$ et $c$. Comme $\Sigma$ a plus d'un élément, l'un des trois n'est pas nul.
+
+b) Supposons la loi orthomodulaire, et soient $a_1, \dots, a_n$ deux à deux disjoints. On leur ajoute $a_0 = \complement(\sup a_i)$. Soient $x$ et $y$ les bornes supérieures de deux sous-familles complémentaires : $x \leq \complement y$ et $x \vee y = 1$. La loi, appliquée à $x \leq \complement y$, donne $\complement y = x \vee (\complement x \wedge \complement y) = x \vee \complement(x \vee y) = x$, et le fait général conclut. Le cas de deux éléments est un cas particulier ; appliqué à $b$ et $\complement c$, qui sont disjoints quand $b \leq c$, il donne la deuxième forme, qui redonne la première par~a).
+\end{proof}
+
+\begin{remarque}
+La page donne au lemme~2 une quatrième condition, sur $\alpha$, $\beta$ et $\gamma$ : $\complement(\alpha \vee \beta) = \gamma$, $\complement(\beta \vee \gamma) = \alpha$, $\complement(\gamma \vee \alpha) = \beta$, relations que la lecture restitue et qui équivalent bien aux autres. La dernière ligne de la page, $\complement\alpha \wedge (\gamma \vee \alpha) = \gamma$ et $\complement\beta \wedge (\gamma \vee \alpha) = \alpha$, ne convient pas telle que nous la lisons : elle force $c = 1$. Avec $\complement\gamma$ à la place de $\complement\beta$, autre lecture possible de l'encre, elle équivaut à la troisième condition (\texttt{lemme2\_iv\_page\_iff}, \texttt{lemme2\_iv\_variant\_iff}) ; le fac-similé doit trancher.
+\end{remarque}
 
 \subsection*{Deux spatios à six éléments}
 
@@ -83,4 +141,4 @@ En remplaçant $y$ par $\complement' y$ dans la définition de la transposée et
 
 La question de la page~107 est lue en partie avec doute (\q{Si $\alpha_*$ et $\beta_*$ commutent à $\complement$ [\dots] un iso.\ de spatios, inverses l'un de l'autre ?}, \lot{156-9}{6}{107}). La réponse n'utilise ni les bornes supérieures ni aucune hypothèse booléenne, alors que les équivalences voisines de la page~104, établies pour des parties d'ensembles, passent selon la page~106 par des hypothèses \q{draconiennes} (\lot{156-9}{6}{106}).
 
-\rubrique{Non démontré ici} L'équivalence, au corollaire de la page~108, de la loi orthomodulaire avec la condition sur les familles finies d'éléments deux à deux disjoints (le théorème de Foulis et Holland) ; l'équivalence d'Atmagsupp~1 avec l'orthomodularité pour l'atelier universel d'un spatios ; l'équivalence, établie par les pages~89 à~99, entre les correspondances transposables et les applications qui commutent aux bornes supérieures, que la recherche a retrouvée dans la théorie des concepts formels\pisteresolue{156-9-disposition-correspondences}.
+\rubrique{Non démontré ici} Les pages~1 à~70, sur les places occupées et les premiers axiomes ; l'équivalence d'Atmagsupp~1 avec l'orthomodularité pour l'atelier universel d'un spatios ; l'équivalence, établie par les pages~89 à~99, entre les correspondances transposables et les applications qui commutent aux bornes supérieures, que la recherche a retrouvée dans la théorie des concepts formels\pisteresolue{156-9-disposition-correspondences} ; le début du chapitre~IX~bis.

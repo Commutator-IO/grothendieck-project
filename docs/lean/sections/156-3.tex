@@ -61,4 +61,74 @@ La version large de l'intermédiarité est $\mathcal R(a,b,c)$, ou $b \in \{a,c\
 La reconstruction d'un ordre partiel, à l'opposé près, à partir de son intermédiarité stricte, objet des pages~11 à~13, est étudiée par Courcelle (2020, §~1 et théorème~7) \cite{courcelle2020}, qui cite pour l'axiomatisation J.~Lihová (2000).
 \end{remarque}
 
-\rubrique{Non démontré ici} Les axiomes des réseaux par découpages (pages~1 à~5) ; les remarques de la page~16 ; les parties modérées fermées (pages~17 à~21) ; la topologie (pages~21 à~24) ; le bord et les pseudo-tronçons (pages~24 à~28) ; l'algèbre des parties modérées (pages~29 à~39).
+\subsection*{La comparabilité se lit aussi sur l'intermédiarité (page 11)}
+
+\rubrique{Énoncés} Le lemme de la page~11 ne suppose, pour les tronçons, que l'intermédiarité stricte (\lot{156-3}{1}{11}). La divisibilité permet en effet d'en tirer la comparabilité.
+
+\begin{enonce}[Grothendieck, lemme de la page 11]
+Dans un ensemble ordonné dense, deux éléments distincts $a$ et $b$ sont comparables si et seulement s'il existe $c$ tel que $\mathcal R(a,c,b)$. Une bijection entre deux tronçons ordonnés qui respecte l'intermédiarité stricte est donc un isomorphisme d'ordres ou un anti-isomorphisme.
+\end{enonce}
+
+\begin{proof}
+Si $a < b$, la densité donne $c$ avec $a < c < b$ ; et $\mathcal R(a,c,b)$ entraîne $a < b$ ou $b < a$. Une bijection qui respecte $\mathcal R$ respecte donc la comparabilité, et l'énoncé des pages~11 à~13 s'applique.
+\end{proof}
+
+\subsection*{L'interstice entre deux tronçons (pages 24 à 28)}
+
+\rubrique{Conventions} Un \emph{pseudo-tronçon} d'un tronçon $\mathcal L$ est un point $\{a\}$, ou une partie non vide décrite par une extrémité inférieure et une extrémité supérieure, chacune présente ou absente, incluse ou exclue : $]a,b[$, $[a,b]$, $\mathcal L_{<a}$, $\mathcal L_{\geq b}$ et ainsi de suite (\lot{156-3}{2}{24}, \lot{156-3}{2}{26}). On écrit $T \prec T'$ si $t < t'$ pour tous $t \in T$, $t' \in T'$. Deux pseudo-tronçons sont en \emph{position modérée} si leurs extrémités, prises ensemble, forment une chaîne. Ils \emph{se raccordent} si l'extrémité supérieure de $T$ est l'extrémité inférieure de $T'$ et appartient à l'un des deux (\lot{156-3}{2}{27}).
+
+\rubrique{Énoncés} Soient $a$ l'extrémité supérieure de $T$ et $b$ l'extrémité inférieure de $T'$. La Proposition de la page~28 donne pour équivalentes trois conditions (\lot{156-3}{2}{28}) :
+\begin{enumerate}
+\item[a)] $T \prec T'$, et $T$, $T'$ ne se raccordent pas ;
+\item[b)] il existe $x$ avec $T \subset \mathcal L_{<x}$ et $T' \subset \mathcal L_{>x}$ ;
+\item[c)] il existe un pseudo-tronçon $S$, $T \prec S \prec T'$, qui se raccorde à $T$ et à $T'$.
+\end{enumerate}
+L'ensemble $S$, l'\emph{interstice}, y est décrit comme celui de tous les $x$ de la condition b). Le corollaire~1 fait de même à gauche d'un seul tronçon $T$ : ses minorants stricts formeraient un pseudo-tronçon qui se raccorde à $T$ ; le corollaire~2 est l'énoncé dual.
+
+\noindent\emph{L'idée.} Dans une chaîne, tout cela est clair. Mais un tronçon n'est pas une chaîne : deux points incomparables peuvent avoir les mêmes minorants stricts et les mêmes majorants stricts. La droite à origine dédoublée, que la lecture donne à propos de la page~22, en est le modèle, et elle met en défaut les trois énoncés.
+
+Soit $\mathcal D$ l'ensemble des rationnels dont on a dédoublé l'origine en $0$ et $0'$, incomparables, tous deux au-dessus des rationnels négatifs et au-dessous des positifs. C'est un tronçon ordonné.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm]
+\draw[line width=0.8pt] (-2.2,0) -- (-0.12,0);
+\draw[line width=0.8pt] (0.12,0) -- (2.2,0);
+\fill (0,0.22) circle (1.8pt) node[above] {$0$};
+\fill (0,-0.22) circle (1.8pt) node[below] {$0'$};
+\foreach \x/\n in {-1/-1,1/1} { \draw (\x,-0.07) -- (\x,0.07); \node[below] at (\x,-0.1) {$\n$}; }
+\end{tikzpicture}
+\end{center}
+
+\begin{encadre}
+\begin{contrexemple}[Proposition et corollaires de la page 28]
+Dans le tronçon $\mathcal D$ :
+\begin{enumerate}
+\item[(i)] $T = \,]{-1}, 0[$ et $T' = \{0'\}$ satisfont a), mais ni b) ni c) ;
+\item[(ii)] pour $T = \,]{-1}, 0[$ et $T' = \,]0, 1[$, en position modérée, les $x$ de la condition b) sont $0$ et $0'$, et $\{0, 0'\}$ n'est pas un pseudo-tronçon ;
+\item[(iii)] les minorants stricts de $]0, 1[$ sont $\mathcal D_{<0} \cup \{0, 0'\}$, et les majorants stricts de $]{-1}, 0[$ sont $\{0, 0'\} \cup \mathcal D_{>0}$ : aucun des deux n'est un pseudo-tronçon.
+\end{enumerate}
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+(i) Tout élément de $]{-1},0[$ est strictement négatif, donc au-dessous de $0'$, et les extrémités $0$ et $0'$ sont distinctes : a) a lieu. Un $x < 0'$ est strictement négatif, et il y a des éléments de $]{-1}, 0[$ au-dessus de lui : b) est en défaut. Un $S$ comme en c) aurait $0$ et $0'$ pour extrémités, alors qu'ils sont incomparables. (ii) et (iii) Un pseudo-tronçon qui contient $0$ et $0'$ a toute extrémité inférieure strictement négative et toute extrémité supérieure strictement positive ; il contient donc des points de $]{-1}, 0[$ et de $]0, 1[$. Aucun des trois ensembles n'est dans ce cas.
+\end{proof}
+
+La Proposition redevient vraie quand on inclut la position modérée dans la relation $\prec$, ce que suggère une note marginale de la page~27, et quand on décrit l'interstice par ses extrémités.
+
+\begin{encadre}
+\begin{theoreme}[Page 28, forme corrigée par l'édition]
+Soient $T$ et $T'$ deux pseudo-tronçons d'un tronçon, en position modérée, $a$ l'extrémité supérieure de $T$ et $b$ l'extrémité inférieure de $T'$. Si $T \prec T'$, alors $a \leq b$. Les conditions a), b) et c), où $\prec$ comprend la position modérée, sont équivalentes. Sous ces conditions, $S$ est unique : c'est le pseudo-tronçon d'extrémités $a$ et $b$ qui contient $a$ si et seulement si $a \notin T$, et $b$ si et seulement si $b \notin T'$.
+
+De même, si $T$ a une extrémité inférieure $c$ et un minorant strict, un seul pseudo-tronçon $S \prec T$ se raccorde à $T$ et n'a pas de minorant strict : c'est $\mathcal L_{\leq c}$ si $c \notin T$ et $\mathcal L_{<c}$ si $c \in T$. L'énoncé dual vaut à droite.
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+La position modérée rend $a$ et $b$ comparables. Si l'on avait $b < a$, la densité donnerait un élément commun à $T$ et $T'$, ou un élément de $T'$ au-dessous d'un élément de $T$, contre $T \prec T'$.
+
+a)~$\Rightarrow$~b). Si $a < b$, tout $x$ strictement entre $a$ et $b$ convient. Si $a = b$, ce point n'est ni dans $T$ ni dans $T'$, puisqu'ils ne se raccordent pas, et $x = a$ convient. b)~$\Rightarrow$~a). Il faut exclure $a = b \in T$ (le cas $a = b \in T'$ est dual). On aurait $a < x$ et $a \notin T'$ ; comme $\mathcal L_{>a}$ est filtrant décroissant, $T'$ a un élément sous $x$, ce qui contredit b). a)~$\Rightarrow$~c). Le pseudo-tronçon de l'énoncé convient, et ses extrémités $a \leq b$ sont comparables à celles de $T$ et de $T'$. c)~$\Rightarrow$~a). On a $T \prec S \prec T'$, d'où $T \prec T'$. Si $T$ et $T'$ se raccordaient, les deux extrémités de $S$ seraient confondues avec $a$, $S$ serait le point $\{a\}$, et $a$ serait aussi dans $T$ ou dans $T'$, contre $T \prec S \prec T'$. L'unicité vient de ce que le raccord impose les extrémités de $S$, et $\prec$ leur appartenance.
+
+Pour l'interstice de gauche, l'énoncé se vérifie sur les deux formes de $S$. Un minorant strict $x$ de $S$ vérifierait $x < c$, donc $x \in S$ et $x < x$.
+\end{proof}
+
+\rubrique{Non démontré ici} Les axiomes des réseaux par découpages (pages~1 à~5) ; les remarques de la page~16 ; les parties modérées fermées (pages~17 à~21) ; la topologie (pages~21 à~24) ; les opérations sur le bord (pages~24 à~26) ; l'algèbre des parties modérées (pages~29 à~39).

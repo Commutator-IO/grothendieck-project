@@ -63,4 +63,33 @@ Le sens direct n'utilise ni F3 ni F5 : il suffit de F1, F2, F$'$3 et F4. F$'$3 d
 L'ordre n'est pas total en général, comme la lecture le signale. Soit, sur $\mathbb Q^2$, l'ordre du cône ouvert, $p \prec q$ si $|q_2 - p_2| < q_1 - p_1$, et soit $T$ l'ensemble des points compris, pour cet ordre, entre $(0,0)$ et $(2,0)$. C'est un ensemble ordonné borné et dense (le milieu de $p \prec q$ est strictement entre eux). Il est localement filtrant dans les deux sens : si $x \prec y_1, y_2$, le point $x + (\varepsilon, 0)$ convient pour $\varepsilon > 0$ assez petit, et dualement $x - (\varepsilon, 0)$. Les points $(1, \tfrac12)$ et $(1, -\tfrac12)$ y sont incomparables. Ses intervalles forment donc un modèle-segment dont l'ordre n'est pas total.
 \end{remarque}
 
-\rubrique{Non démontré ici} Les corollaires de F1 et F2 hors du modèle-segment et la transitivité de \q{même branche} ; les corollaires~1 et~2 de F4 et l'équivalence F5~$\Leftrightarrow$~F$'$5 ; la restriction (pages~8 et~9) ; l'orientation (pages~14 à~17) ; le contre-exemple de la page~21 et F6 ; les réseaux (pages~23 et~24) ; les pages~24 à~26.
+\subsection*{Prolonger un segment au-delà d'une extrémité (pages 7 et 8)}
+
+\rubrique{Énoncés} La page~7 tire de F4 un corollaire~1 : si l'extrémité $x$ d'un segment $I$ est régulière, on peut prolonger $I$ au-delà de $x$ ; la page~8 en déduit un corollaire~2, où l'on prolonge des deux côtés à la fois (\lot{156-1}{1}{7}, \lot{156-1}{1}{8}). On dit que $I$, de bord $\{x,y\}$, \emph{se prolonge en $x$} s'il existe un segment $J$ avec $\widetilde I \subset \widetilde J$, $\partial J = \{y', y\}$, $y' \neq x$ et $x \in J^\circ$. La page ne donne qu'une esquisse : prendre un segment issu de $x$ dans l'autre direction et le recoller à~$I$.
+
+\noindent\emph{L'idée.} Pour recoller $K$ à $I$ par F4, il faut que $K$ et $I$ ne se rencontrent qu'en $x$. Or F3 ne compare que des débuts de segments : il assure que $K$ et $I$ se séparent en quittant $x$, mais rien n'empêche $K$ de revenir couper $I$ plus loin, ni n'assure qu'on puisse raccourcir $K$ avant ce retour.
+
+\begin{encadre}
+\begin{theoreme}[D'après les pages 7 et 8, forme de l'édition]
+Soient un modèle de F1 à F5 avec F$'$3, $x$ un lieu régulier et $I$ un segment, $\partial I = \{x, y\}$.
+\begin{enumerate}
+\item[a)] $I$ se prolonge en $x$ si et seulement s'il existe un segment $K$ issu de $x$ tel que $\widetilde K \cap \widetilde I = \{x\}$.
+\item[b)] Il existe toujours un segment $K$ issu de $x$, un lieu $u \in \widetilde I \smallsetminus \{x\}$ et un lieu $v \in \widetilde K \smallsetminus \{x\}$ tels que $\widetilde I_{x,u} \cap \widetilde K_{x,v} = \{x\}$.
+\item[c)] Si tout segment se prolonge en chacune de ses extrémités régulières, alors tout segment $I$ dont les deux extrémités sont régulières vérifie $\widetilde I \subset J^\circ$ pour un segment~$J$.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+a) Si $J$ prolonge $I$, soit $K = J_{y',x}$. Le segment $I$ est $J_{y,x}$, et F2 dans $J$, au lieu intérieur $x$, donne $\widetilde K \cap \widetilde I = \{x\}$. Inversement, soit $\partial K = \{v, x\}$. F4 recolle $K$ et $I$ en un segment $J$ de bord $\{v, y\}$ qui les contient ; comme $v \neq x$ et $y \neq x$, le lieu $x$ est intérieur à~$J$.
+
+b) Le lieu $x$ est intérieur à un segment de bord $\{a, b\}$, qu'il coupe en deux segments $A$ et $B$ issus de $x$, avec $\widetilde A \cap \widetilde B = \{x\}$ par F2. On applique F3 à $I$ et $A$, puis à $I$ et $B$. Si aucun des deux ne donne la disjonction annoncée, $I$ a un début commun avec $A$ et un début commun avec $B$ ; F$'$3 fournit un début de $I$ contenu dans les deux, donc un lieu de $\widetilde A \cap \widetilde B$ distinct de $x$, ce qui est exclu.
+
+c) On prolonge $I$ en $x$, ce qui donne $J_1$ de bord $\{y', y\}$, puis $J_1$ en $y$, ce qui donne $J_2$ de bord $\{y'', y'\}$ avec $y'' \neq y$. F2 dans $J_1$, en $x$, montre que $y' \notin \widetilde I$ ; F2 dans $J_2$, en $y$, montre que $y'' \notin \widetilde J_1$. Donc $\widetilde I$ évite le bord de $J_2$.
+\end{proof}
+
+\begin{remarque}
+Le point~b) est ce que l'esquisse de la page~7 établit, et a) est ce dont elle a besoin. L'écart se comble par une hypothèse que la page n'énonce pas : un segment issu de $x$ qui se sépare de $I$ au départ peut être raccourci de façon à ne rencontrer $I$ qu'en $x$. Sous cette hypothèse, les deux corollaires sont démontrés (\texttt{cor1At\_of\_shrink}, \texttt{cor2\_of\_cor1}). Nous ne connaissons pas de modèle des axiomes où le corollaire~1 tombe ; la question reste ouverte.
+\end{remarque}
+
+\rubrique{Non démontré ici} Les corollaires de F1 et F2 hors du modèle-segment et la transitivité de \q{même branche} ; le corollaire~1 de F4 sans l'hypothèse ajoutée, et l'équivalence F5~$\Leftrightarrow$~F$'$5 ; la restriction (pages~8 et~9) ; l'orientation (pages~14 à~17) ; le contre-exemple de la page~21 et F6 ; les réseaux (pages~23 et~24) ; les pages~24 à~26.

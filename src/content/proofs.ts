@@ -186,10 +186,23 @@ export const PROOFS: Proof[] = [
     statement:
       'Two multistrates are disjoint when they are compatible and have no common lower bound; the cosupport of Φ is the set of multistrates disjoint from all of Φ, a part is saturated when it is the cosupport of its cosupport, and page 68 presumes that the saturated parts form a Boolean algebra (« ultra-stonienne »).',
     found:
-      'The presumption fails. For any poset and any symmetric relation the saturated parts form a complete ortholattice: closed under arbitrary intersections, with the cosupport an inclusion-reversing involution such that S ∩ cosupp S = ∅ and supp(S ∪ cosupp S) = 𝓜. In the seven-element model a, b, c, d with v_ab, v_bc, v_cd above the pairs ab, bc, cd, R generated inside each 𝓜_{≤v} (reflexive, symmetric, inherited downwards, 𝓜 connected so C 4 is vacuous), the saturated parts are ∅, {b}, {c}, {a, c}, {b, d}, 𝓜, a non-distributive hexagon: {b, d} ∧ ({b} ∨ {c}) = {b, d} but ({b, d} ∧ {b}) ∨ ({b, d} ∧ {c}) = {b}. Checked by exhaustive computation in the kernel. The figures and the axioms C 1–C 3 on them are not encoded.',
+      'The presumption fails. For any poset and any symmetric relation the saturated parts form a complete ortholattice: closed under arbitrary intersections, with the cosupport an inclusion-reversing involution such that S ∩ cosupp S = ∅ and supp(S ∪ cosupp S) = 𝓜. In the seven-element model a, b, c, d with v_ab, v_bc, v_cd above the pairs ab, bc, cd, R generated inside each 𝓜_{≤v} (reflexive, symmetric, inherited downwards, 𝓜 connected so C 4 is vacuous), the saturated parts are ∅, {b}, {c}, {a, c}, {b, d}, 𝓜, a non-distributive hexagon: {b, d} ∧ ({b} ∨ {c}) = {b, d} but ({b, d} ∧ {b}) ∨ ({b, d} ∧ {c}) = {b}. Checked by exhaustive computation in the kernel. The figures and the axioms C 1–C 3 on them are in the next card.',
     verdict: 'conjecture of the page refuted',
     lean: 'lean/Grothendieck/Order/Folder156_4.lean',
     theorems: ['isSaturated_iInter', 'isSaturated_cosupp', 'inter_cosupp_eq_empty', 'supp_union_cosupp', 'hexagon_hyp', 'hexagon_saturated', 'hexagon_not_distrib'],
+  },
+  {
+    folder: '156-4',
+    batch: 3,
+    page: '48–57, 72–84',
+    name: 'The axioms C 1–C 8 on figures; refinement is an order',
+    statement:
+      'Page 54: the strates (irreducible sub-figures) of a supremum of figures are the strates of its members. Page 56: every closed part of the strates of F comes from a sub-figure, and non-empty families have infima. Pages 56–57: a sub-figure of F ∨ G, for F and G disjoint, splits. Pages 73–83: F ≼ K ≤ F gives K = F, and G ≪ F (G ≤ F′ ≼ F for some F′) is an order.',
+    found:
+      'The first three claims, infima apart, fail in the lattice with three atoms a, b, c, which satisfies C 1–C 4: a ∨ b also has the strate c. The first two hold once strates are sup-prime, the notion the second mouture adopts; infima need C 1 only. The lemma of p. 73 needs only C 6 a), not the disjunction axiom the page calls on, and C 6 a) with C 7₀ makes ≪ an order, so the provisional C 8 (0) of p. 82 is superfluous. The corollary of p. 74 does not follow from the axioms, as the page itself says. Not formalised: lemma 2 of p. 78, which the page abandons, and pp. 59–61.',
+    verdict: ['holds', 'false on the page'],
+    lean: 'lean/Grothendieck/Order/Folder156_4Axioms.lean',
+    theorems: ['DiamondM3.axioms', 'cor1_p54_of_supPrime', 'prop_p56_a_of_supPrime', 'prop_p56_b', 'lemma_p73', 'eq_of_le_sd', 'not_cor_p74', 'raff_trans', 'raff_antisymm', 'c8₀_of_c6a', 'lemma1_p77', 'prop_p76', 'cor3_p48', 'prop_p50'],
   },
   {
     folder: '80',
@@ -639,10 +652,10 @@ export const PROOFS: Proof[] = [
     statement:
       "A model of a one-dimensional form that is a single segment (F1–F5 with F′3) is the same as a poset with distinct least and greatest elements, dense and locally directed both ways, segments being the intervals; the order need not be total.",
     found:
-      "Holds in both directions, with a non-total example in ℚ². The forward direction uses only F1, F2, F′3 and F4; F′3 is exactly the two directedness conditions; in the converse F4 holds without its regularity hypothesis.",
+      "Holds in both directions, with a non-total example in ℚ². The forward direction uses only F1, F2, F′3 and F4; F′3 is exactly the two directedness conditions; in the converse F4 holds without its regularity hypothesis. Corollary 1 of p. 7 (a segment with a regular end x extends beyond x) is equivalent to the existence of a segment issued from x that meets the first only in x; the axioms give such a segment near x only, so the corollary is proved under the added hypothesis that it can be shortened accordingly, and corollary 2 of p. 8 follows from corollary 1. No counter-model is known.",
     verdict: 'holds',
     lean: 'lean/Grothendieck/Order/Folder156_1.lean',
-    theorems: ["biorder", "le_swap", "intervals_axioms", "intervals_segModel", "example_segModel"],
+    theorems: ["biorder", "le_swap", "intervals_axioms", "intervals_segModel", "example_segModel", "cor1At_iff", "exists_branch_disjoint", "cor1At_of_shrink", "cor2_of_cor1"],
   },
   {
     folder: '156-2',
@@ -665,10 +678,10 @@ export const PROOFS: Proof[] = [
     statement:
       "For a tronçon ordonné, comparability and the unlabelled partitions of the C(ε) determine strict betweenness, hence the order up to reversal; comparability alone does not.",
     found:
-      "Holds; only density and directedness are used. The reading’s footnote on p. 11 is false when the extremities are incomparable: R̄(a, b, c) ⇔ R(a, b, c) ∨ b ∈ {a, c} needs a and c comparable (counterexample: the product order on ℕ²); the lemma of p. 13 never meets that case.",
-    verdict: 'holds',
+      "Holds; only density and directedness are used. The reading’s footnote on p. 11 is false when the extremities are incomparable: R̄(a, b, c) ⇔ R(a, b, c) ∨ b ∈ {a, c} needs a and c comparable (counterexample: the product order on ℕ²); the lemma of p. 13 never meets that case. The Proposition of p. 28 (T ≺ T′ not adjoining, a point between them, an interstitial pseudo-tronçon: equivalent) and its corollaries are false in the line with doubled origin, e.g. T = ]−1, 0[ and T′ = {0′}; they hold when the extremities form a chain (« position modérée ») and the interstice is described by its ends.",
+    verdict: ['holds', 'false on the page'],
     lean: 'lean/Grothendieck/Order/Folder156_3.lean',
-    theorems: ["middle_iff", "order_of_cuts", "cmp_alone_insufficient", "btwLe_reading_fails"],
+    theorems: ["middle_iff", "order_of_cuts", "cmp_alone_insufficient", "btwLe_reading_fails", "troncon_order_of_btw", "lemma_p13", "DO.troncon", "not_prop28", "not_prop28Set", "not_cor1", "not_cor2", "PT.prop28_corrected", "interstitial_unique", "cor1_corrected", "cor2_corrected"],
   },
   {
     folder: '156-5',
@@ -678,10 +691,23 @@ export const PROOFS: Proof[] = [
     statement:
       'Page 13: the multiplicities 𝓜 of a set L (admissible figures with a greatest member) form one connected component, at least for finite figures, so the axiom C 4 of the first mouture is automatic. Pages 40–48: for T closed in an Alexandrov space (S, τ) and τ′₀ finer than τ on T, the glued topology τ′ is the least fine topology finer than τ inducing τ′₀ on T, and a topology τ″ of that set equals τ′ iff it gives every part of U = S ∖ T its τ-closure; the characterisation e) of pp. 41–42 is « ultra faux » (p. 48).',
     found:
-      'The gluing lemma and the closing condition of p. 48 hold for arbitrary preorders, and the three-point model S = {a, b, c}, T = {a, c} refutes e) as page 48 says. The connectedness claimed on pp. 12–14 is false for every L with two points, finite figures included: {L} is alone in its component and incompatible with {{x}}, so C 4 fails in the set-theoretic model; the multiplicities used on pp. 12 and 14 are not admissible. Not formalised: the connectedness for finite figures with finite members of an infinite L, the dictionary with ordered sets (pp. 1–5), refinement and subdivision (pp. 19–29).',
+      'The gluing lemma and the closing condition of p. 48 hold for arbitrary preorders, and the three-point model S = {a, b, c}, T = {a, c} refutes e) as page 48 says. The connectedness claimed on pp. 12–14 is false for every L with two points, finite figures included: {L} is alone in its component and incompatible with {{x}}, so C 4 fails in the set-theoretic model; the multiplicities used on pp. 12 and 14 are not admissible. Not formalised: the connectedness for finite figures with finite members of an infinite L, the dictionary with ordered sets (pp. 1–5), the general properties of refinement and subdivision (pp. 19–29).',
     verdict: ['holds', 'false on the page'],
     lean: 'lean/Grothendieck/Order/Folder156_5.lean',
     theorems: ['sameComp_univ', 'not_compatible_univ', 'not_C4', 'glue_isPreorder', 'glue_admits', 'le_glue', 'glue_downClosed_iff', 'eq_glue_iff', 'eq_glue_iff_closure', 'threePoint_e_false'],
+  },
+  {
+    folder: '156-5',
+    batch: 2,
+    page: '31',
+    name: 'Recognising the extended subdivision',
+    statement:
+      'For G a sub-figure of F and G′ a subdivision of G, the subdivisions F″ of F inducing G′ on G: equivalence of F″ = G′ ∪ (F ∖ G), b) φ is a bijection F″ ∖ G′ → F ∖ G, c) the open strata of F ∖ G are open strata of F″, d) F″ contains F ∖ G.',
+    found:
+      'False on a set with two points {p, q}. F = {{p, q}} and F″ = {{p}, {p, q}} satisfy d) and not b); F = {{p}, {p, q}}, G = G′ = {{p}} and F″ = {{p}, {q}} satisfy b) and c) and not d). In both F″ differs from G′ ∪ (F ∖ G). The examples are those of the reading; its corrected form, c) and d) together, is not formalised.',
+    verdict: 'false on the page',
+    lean: 'lean/Grothendieck/Order/Folder156_5Sets.lean',
+    theorems: ['condD_iff'],
   },
   {
     folder: '156-6',
@@ -691,10 +717,23 @@ export const PROOFS: Proof[] = [
     statement:
       'Page 49: for ordered sets I, I′, φ ↦ φ⁻¹ from increasing maps I → I′ to maps of closed (down-closed) parts 𝔓_f(I′) → 𝔓_f(I) is injective, with image the maps commuting with arbitrary unions and intersections. Page 40: a family of parts of I stable under subsets is spécieuse iff it is 𝔓(I′) for some I′ ⊂ I, binary unions sufficing « du moins si I est fini ». Pages 49–50: At 8 is « des plus restrictives » for the trivial atelier ≪ = ≤.',
     found:
-      'The lemma holds for I′ ordered and only then: the struck « pré » of p. 49 is needed (two equivalent points, identity and swap have the same inverse image), though existence needs no antisymmetry; arbitrary unions cannot be weakened to finite ones (I′ = ℕ, a closed set with no generic point, the « sobrifié » of the margin). The restriction « si I est fini » of p. 40 is needed (finite parts of ℕ). At 8 holds in a trivial atelier iff its order is discrete; the « successeur » paraphrase of p. 49 is strictly weaker. Not formalised: the Proposition of p. 41, the théorème-scholie of pp. 32–33, the ateliers themselves.',
+      'The lemma holds for I′ ordered and only then: the struck « pré » of p. 49 is needed (two equivalent points, identity and swap have the same inverse image), though existence needs no antisymmetry; arbitrary unions cannot be weakened to finite ones (I′ = ℕ, a closed set with no generic point, the « sobrifié » of the margin). The restriction « si I est fini » of p. 40 is needed (finite parts of ℕ). At 8 holds in a trivial atelier iff its order is discrete; the « successeur » paraphrase of p. 49 is strictly weaker. Not formalised: the théorème-scholie of pp. 32–33.',
     verdict: 'holds',
     lean: 'lean/Grothendieck/Order/Folder156_6.lean',
     theorems: ['pull_iSup₂', 'pull_iInf₂', 'pull_injective', 'exists_pull', 'not_pull_injective_preorder', 'topOnly_sInf', 'topOnly_sup', 'topOnly_bot', 'topOnly_ne_pull', 'specious_iff', 'finset_mem_of_union', 'specious_of_union', 'finite_parts_not_specious', 'at8_iff', 'at8_iff_discrete', 'at8Cover_not_at8'],
+  },
+  {
+    folder: '156-6',
+    batch: 2,
+    page: '12–73',
+    name: 'The ateliers: shadows, spécieuses parts, restriction of a refinement',
+    statement:
+      'In an atelier (two orders ≤, ≪ on figures, At 1–At 7): pages 23–27, F ≤ G and F ≪ G are read on the shadows; page 41, spécieuses closed parts of figures correspond to closed parts of multistrates; pages 64–67, a refinement F′ ≪ F restricts to every sub-figure G of F, the restriction being the infimum of F′ and G for ≪ and commuting with suprema and non-empty infima; page 72, under At 8–At 10, a sub-figure other than F misses some lieu of F.',
+    found:
+      'All hold. The formalisation finds which axioms each uses: page 41 needs At 2 only, and At 6 serves on pp. 23 and 66 without being named. At 10, doubtful on p. 64, is taken for compatible multistrates, as p. 83 writes it. The Proposition of p. 73, which the page marks with a question mark, is proved in the direct sense only. Not formalised: the théorème-scholie of pp. 32–33, corollary 4 of p. 67, subdivisions and At 13 (pp. 74–93).',
+    verdict: 'holds',
+    lean: 'lean/Grothendieck/Order/Folder156_6Atelier.lean',
+    theorems: ['prop23', 'll_iff_multombLl', 'speciousEquiv', 'le_iff_omb', 'multomb_injOn', 'exists_multomb_eq', 'disj_iff_strates', 'prop64', 'lemma65', 'restr_isGLB', 'restr_isLUB', 'restr_isGLB_of_nonempty', 'cor3_66', 'cor5_72', 'prop73_of_compat'],
   },
   {
     folder: '156-7',
@@ -704,7 +743,7 @@ export const PROOFS: Proof[] = [
     statement:
       'Page 80: under Supp¹_P (X ∥ Y iff |X| ∩ |Y| = ∅) and Supp²_P (every point is some |X|), A ↦ |A| is an order isomorphism of the supports onto 𝔓(P), taking the cosupport to the complement. Pages 81–83: in the two-strand string the singletons are supports and the lattice of supports is not distributive. Pages 97–98: Lemme 3, S ∥ S′ ⇒ S′ = (S ∨ S′) ∩ ∁S, is « faux », by the graph A′ − A − B − B′.',
     found:
-      'All three passages hold as stated. Page 80 holds for any relation, and the surjectivity the page leaves unwritten comes from Supp²_P. The two-strand string needs only strands without least element (neither density nor extremities); for two 3-chains {(0, 2)} is not a support. The graph of p. 98 is the disjointness graph of the edition’s seven-element model of 156-4: the same hexagon, which is not even orthomodular. Not formalised: Σ_𝔉 ≃ Σ_𝓜 (p. 61), the lemmas of pp. 76–79 under their own hypotheses, the uniqueness of P (p. 81), the theorem of p. 93 on interiors.',
+      'All three passages hold as stated. Page 80 holds for any relation, and the surjectivity the page leaves unwritten comes from Supp²_P. The two-strand string needs only strands without least element (neither density nor extremities); for two 3-chains {(0, 2)} is not a support. The graph of p. 98 is the disjointness graph of the edition’s seven-element model of 156-4: the same hexagon, which is not even orthomodular. Not formalised: Σ_𝔉 ≃ Σ_𝓜 (p. 61), the lemmas of pp. 76–79 under their own hypotheses, the uniqueness of P (p. 81).',
     verdict: 'holds',
     lean: 'lean/Grothendieck/Order/Folder156_7.lean',
     theorems: ['orth_iff', 'img_cosupp', 'supp_eq', 'img_supp', 'subset_supp_iff', 'supp_subset_supp_iff', 'supportsIso', 'supportsIso_cosupp', 'ficelle_supp_singleton', 'ficelle_finite_not_supp', 'ficelle_mem_supp', 'ficelle_not_distrib', 'ficelle_not_supp1', 'ficelle_img_ssubset', 'coe_cosuppP', 'path_supports', 'path_lemma3_false'],
@@ -723,6 +762,19 @@ export const PROOFS: Proof[] = [
     theorems: ['supports_not_distrib', 'not_distrib_of_between', 'not_distrib_of_noMinOrder', 'mem_extent_lieu_sup_of_between', 'extent_lieu_eq_singleton', 'extent_lieu_between', 'not_mem_extent_lieu_left', 'not_mem_extent_lieu_right', 'fin3_distrib_corner', 'fin5_extent_lieu', 'fin5_extent_lieu_iff', 'fin5_not_orthomodular', 'fin5_not_modular', 'fin5_strictBoth_not_distrib', 'sup_orth'],
   },
   {
+    folder: '156-7',
+    batch: 2,
+    page: '24–33, 93–98',
+    name: 'Compatibility recovered from the lieux; the theorem of page 93',
+    statement:
+      'Pages 25–33: under the axioms ML 0–ML 5 on multistrates, with compatibility defined by the lieux, lemmas 1–8. Page 93, in the formal version of p. 96 (∥ symmetric and antireflexive, A_i non-empty and pairwise disjoint, S_J the support of the union of the A_i for i ∈ J): S_J ⊂ S_K iff J ⊂ K, and J ↦ S_J commutes with suprema, infima and differences.',
+    found:
+      'The eight lemmas hold; in lemma 1 the hypothesis « under a common element » is restored, the page being illegible there. Of the theorem, the order and the suprema hold. Infima fail on a graph with five vertices, where S_{0,1} ∩ S_{0,2} = {0, 3} and S_{0} = {0}, and differences on the path A′ − A − B − B′ of p. 98. Whether these graphs come from ateliers satisfying the axioms of the chapter is not settled in Lean. Not formalised: the théorème-scholie of pp. 33–37.',
+    verdict: ['holds', 'false on the page'],
+    lean: 'lean/Grothendieck/Order/Folder156_7ML.lean',
+    theorems: ['lemme1', 'lemme2', 'cor4_29', 'thm93_a', 'thm93_sup', 'thm93_d', 'thm93_inf_false', 'thm93_diff_false', 'thm93_diff_false_cycle'],
+  },
+  {
     folder: '156-8',
     batch: 1,
     page: '7–10, 89–102',
@@ -730,10 +782,23 @@ export const PROOFS: Proof[] = [
     statement:
       'Pages 7–10: the axioms Mag 1–4 of a magasin (incidence ≤, refinement ≪, interior disjointness |∘|) and their first consequences, prop. 1₀, prop. 2, cor. 1–3, prop. 3 and the NB of p. 10. Pages 99–101: for the magasin of an ordered set L under Hyp. H, supp°{P_a} = {P_a}. Page 102, for a < b > c without H: supp°{P_a} = {P_a, P_b} and supp°(S̃_{a,b}) = 𝓜 ≠ Omb(S_{a,b}), « Canular ».',
     found:
-      'The consequences hold in the reading’s form, and the drawing of the NB of p. 10 is a six-element model of the axioms. Two forms of the page are too strong, as the reading says: the margin’s converse of prop. 2 and cor. 3 with interior incidence both fail in a six-cell model of two plane segments. On p. 102 the computation for the point is wrong: supp°{P_a} = {P_a}, though L violates H; the one for the interval is right, so lemma 1 fails for intervals, not points. A two-element antichain shows H cannot be dropped for points. Not formalised: Mag 1–4 for the magasin of an ordered set (p. 91), lemma 1 for intervals under H, pp. 92–93 and 97–98.',
+      'The consequences hold in the reading’s form, and the drawing of the NB of p. 10 is a six-element model of the axioms. Two forms of the page are too strong, as the reading says: the margin’s converse of prop. 2 and cor. 3 with interior incidence both fail in a six-cell model of two plane segments. On p. 102 the computation for the point is wrong: supp°{P_a} = {P_a}, though L violates H; the one for the interval is right, so lemma 1 fails for intervals, not points. A two-element antichain shows H cannot be dropped for points.',
     verdict: ['holds', 'false on the page'],
     lean: 'lean/Grothendieck/Order/Folder156_8.lean',
     theorems: ['compat_mono', 'dis_of_compat', 'le_of_compat_of_intLe', 'eq_of_compat_of_intLe', 'ref_iff_le_of_compat', 'intLe_trans', 'intLe_of_ref_of_ref', 'twoSegments_isMagasin', 'twoSegments_not_compat', 'twoSegments_cor3_as_transcribed', 'subSegment_isMagasin', 'subSegment_nb', 'supp_pt', 'can_cosupp_pa', 'can_supp_pa', 'can_cosupp_pb', 'can_supp_segment', 'can_not_hypH', 'anti_supp_pa'],
+  },
+  {
+    folder: '156-8',
+    batch: 5,
+    page: '91–101',
+    name: 'The magasin of an ordered set: divisible, faithful, flags',
+    statement:
+      'For an ordered set L: the magasin of L satisfies Mag 1–4 (p. 91); Mag L 2 holds iff L is divisible and a point strictly comparable with all of ]a, b[ is ≤ a or ≥ b (p. 92); it is faithful iff L is totally ordered (p. 93); its elements are pairwise compatible iff their ends form a chain and they are interstitial for it (p. 96); the figures of two flags are disjoint iff one flag precedes the other (p. 97); under H the support of the strates of X is its shadow (p. 99).',
+    found:
+      'All hold, p. 96 without finiteness. The condition (iii) that p. 92 offers as a variant is not equivalent: it fails on a two-element antichain, and once that case is excluded it follows from (i) and (ii) without implying (ii), by a model made of two points and three copies of ℚ. Divisibility cannot be dropped, as the reading had done (two-element chain). Not formalised: the theorem of p. 98 on flags of flags, the maximality of F_T.',
+    verdict: ['holds', 'false on the page'],
+    lean: 'lean/Grothendieck/Order/Folder156_8Magasin.lean',
+    theorems: ['isMagasin_cell', 'compat_iff', 'magL1_iff', 'magL2_iff', 'anti_magL2_not_condIII', 'fin2_condII_not_magL2', 'isFidele_iff', 'magL2_lieux_iff', 'compat_pairwise_iff', 'canonFig_dis_iff', 'canonFig_pairwise_dis_iff', 'supp_tilde', 'supp_iv'],
   },
   {
     folder: '156-9',
@@ -743,10 +808,23 @@ export const PROOFS: Proof[] = [
     statement:
       'Lemme 1 of p. 108: for b ≤ c, some b* disjoint from b has b ∨ b* = c iff b ∨ (∁b ∧ c) = c, and ∁b ∧ c is the largest such b*. Page 110 asks whether every spatios (complete ortholattice of supports) satisfies this orthomodular law, whether a finite one does, and whether one that does is Boolean, and answers « J’en doute fort ! ». Page 107 asks whether transposes that commute with the complements are inverse isomorphisms.',
     found:
-      'Both doubts of p. 110 are right: on four points, the path 0 − 1 − 2 − 3 gives the spatios O₆, not orthomodular (the hexagon already found in 156-4), and the pairs {0, 1}, {2, 3} give MO₂, orthomodular but not distributive. The question of p. 107 has a positive answer for any posets with order-reversing involutions, without suprema or a Boolean hypothesis. Not formalised: the corollary of p. 108 (Foulis–Holland), Atmagsupp 1 ⇔ orthomodularity (p. 116), the correspondences with a transpose (pp. 89–99).',
+      'Both doubts of p. 110 are right: on four points, the path 0 − 1 − 2 − 3 gives the spatios O₆, not orthomodular (the hexagon already found in 156-4), and the pairs {0, 1}, {2, 3} give MO₂, orthomodular but not distributive. The question of p. 107 has a positive answer for any posets with order-reversing involutions, without suprema or a Boolean hypothesis. Not formalised: Atmagsupp 1 ⇔ orthomodularity (p. 116), the correspondences with a transpose (pp. 89–99).',
     verdict: 'holds',
     lean: 'lean/Grothendieck/Order/Folder156_9.lean',
     theorems: ['lemme1', 'lemme1_max', 'transpose_inverse', 'o6_supports', 'o6_spatios', 'o6_not_orthomodular', 'mo2_supports', 'mo2_spatios', 'mo2_orthomodular', 'mo2_not_distrib'],
+  },
+  {
+    folder: '156-9',
+    batch: 4,
+    page: '71–86, 108–110',
+    name: 'Spatios are the lattices of supports; four forms of the orthomodular law',
+    statement:
+      'Propositions 1 and 2 (pp. 79–83): a spatios Σ is isomorphic to the supports of its own disposition, and α : E → Σ extends to an isomorphism from the supports of E iff it respects disjunction exactly and every s is the supremum of the α(x) ≤ s. Lemma of p. 71: a map between supports commuting with suprema is determined by its composite with σ_E. Lemma 2 and corollary (pp. 108–110): the orthomodular law, and the fact that comparable pairs, disjoint pairs or finite disjoint families generate Boolean algebras, are equivalent.',
+    found:
+      'All hold, lemma 2 for a spatios with more than one element. The bijection announced beside the lemma of p. 71 is only an injection: on two points with nothing disjoint, σ_E is constant. The last line of condition (iv) of lemma 2, as read, forces c = 1; with ∁γ for ∁β it is equivalent to condition (iii), and the facsimile must decide.',
+    verdict: ['holds', 'false on the page'],
+    lean: 'lean/Grothendieck/Order/Folder156_9Spatios.lean',
+    theorems: ['lemme_p71', 'lemme_p71_injective', 'lemme_p71_not_bijective', 'prop1', 'prop1Iso', 'prop2', 'prop2_unique', 'lemme2', 'lemme2_iv_page_iff', 'lemme2_iv_variant_iff', 'corollaire_p108'],
   },
   {
     folder: '77',

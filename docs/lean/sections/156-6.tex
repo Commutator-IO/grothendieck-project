@@ -2,7 +2,7 @@
 
 \rubrique{Le feuillet} La cote 156-6, chapitre~VI de \emph{Vers une géométrie des formes}, \q{Analysis situs (deuxième mouture)}, quatre-vingt-treize pages datées de sa main du 18 au 22~juin 1986, reprend huit jours après la première mouture (cote 156-4, section~\ref{sec:156-4}) l'axiomatique des \emph{ateliers} : un ensemble $\mathfrak F$ de figures muni de deux ordres, la sous-figure $\leq$ et le raffinement $\ll$, ses éléments irréductibles $\mathcal M$, les \emph{multistrates}, et les plus petites figures non vides pour $\ll$, les \emph{lieux}.
 
-\rubrique{Conventions} Tout le dossier travaille avec les \emph{parties fermées} d'un ensemble ordonné, celles qui contiennent tout élément plus petit qu'un de leurs éléments ; on note $\mathfrak P_{\mathrm f}(I)$ leur ensemble. Ce sont les fermés de la topologie d'Alexandrov de l'ordre. On démontre ici trois énoncés des pages~40 à~50, qui ne portent que sur des ensembles ordonnés et leurs parties fermées ; les ateliers eux-mêmes (At\,1 à At\,7, les figures, $\ll$ sur $\mathfrak F$) ne sont pas codés.
+\rubrique{Conventions} Tout le dossier travaille avec les \emph{parties fermées} d'un ensemble ordonné, celles qui contiennent tout élément plus petit qu'un de leurs éléments ; on note $\mathfrak P_{\mathrm f}(I)$ leur ensemble. Ce sont les fermés de la topologie d'Alexandrov de l'ordre. Les trois premiers énoncés, des pages~40 à~50, ne portent que sur des ensembles ordonnés et leurs parties fermées ; le dernier paragraphe traite des ateliers eux-mêmes, avec leurs axiomes At\,1 à At\,7.
 
 \subsection*{Le lemme de la page 49}
 
@@ -62,4 +62,67 @@ Si $X$ n'est pas minimal et si $x \in \mathrm{omb}(X)$, alors $x \neq X$, donc $
 
 \noindent \q{Des plus restrictives} est donc en dessous de la vérité : At\,8 élimine tous les ateliers triviaux, sauf les discrets. La parenthèse \q{successeur} semble viser une autre condition, que $x$ soit couvert par $X$, sans $Y$ avec $x < Y < X$. Elle est strictement plus faible : la chaîne à deux éléments $0 < 1$ la satisfait, avec $x = 0$, mais ne satisfait pas At\,8. Le \q{$x \leq Y$} écrit sur la page est, lui, conforme à l'axiome de la page~45, et c'est lui qui force la discrétion. La lecture le relève en note, et Lean le confirme. Dans la première mouture, la propriété correspondante était une proposition, sans démonstration (cote 156-4, page~88) ; la deuxième mouture en fait un axiome.
 
-\rubrique{Non démontré ici} La proposition de la page~41 (bijection entre parties fermées spécieuses de $\mathfrak F$ et parties fermées de $\mathcal M$, sous At\,1 et At\,2), le théorème-scholie des pages~32 et~33, et l'équivalence, annoncée à la page~49, entre la surjectivité de (1.54) et la condition sur les topologies ; aucun énoncé sur les ateliers eux-mêmes n'est codé. La seule piste ouverte pour cette cote dans le tableau des pistes porte sur les dates du dossier ; elle est codicologique, et la formalisation n'en dit rien.
+\subsection*{Les ateliers : ombres, parties spécieuses, restrictions (pages 12 à 73)}
+
+\rubrique{Conventions} Un \emph{atelier} est un ensemble $\mathfrak F$ de figures muni de deux ordres, $\leq$ et $\ll$, le premier entraînant le second\verifie[\leanblobmain]{Order/Folder156_6Atelier}. Les \emph{multistrates} sont les figures $X$ telles que $X \leq \sup F_i$ entraîne $X \leq F_i$ pour un $i$ : c'est l'élément premier de la section~\ref{sec:156-4}, et non plus seulement irréductible, de sorte que le contre-exemple du losange $M_3$ n'a plus cours. On note $\mathcal M$ leur ensemble et $\widetilde F$ celui des \emph{strates} de $F$, les multistrates $X \leq F$. Les axiomes sont les suivants (\lot{156-6}{1}{16}, \lot{156-6}{2}{21}) :
+\begin{itemize}
+\item[At\,1] toute famille majorée de figures a une borne supérieure ;
+\item[At\,2] toute figure est la borne supérieure de ses strates ;
+\item[At\,3] deux figures dont les strates sont deux à deux compatibles, c'est-à-dire majorées, sont compatibles ;
+\item[At\,4] $G \ll F$ si et seulement si toute strate de $G$ raffine une strate de $F$ ;
+\item[At\,5] si une multistrate $X$ raffine $F$, il y a une plus petite strate $Y$ de $F$ avec $X \ll Y$ ; on écrit $X \mathrel{\mathring\ll} Y$ ;
+\item[At\,6] entre multistrates compatibles, $X \ll Y$ entraîne $X \leq Y$ ;
+\item[At\,7] la relation $\mathring\ll$ est transitive.
+\end{itemize}
+Les \emph{lieux} sont les figures non vides sans autre raffinement non vide qu'elles-mêmes. La \emph{grande ombre} $\mathrm{Omb}\, F$ est l'ensemble des multistrates qui raffinent $F$, la \emph{petite ombre} $\mathrm{omb}\, F$ celui des lieux qui raffinent $F$, et la \emph{multiombre} de $F$ est la famille des grandes ombres de ses strates.
+
+\rubrique{Énoncés} \emph{L'idée.} Une figure est déterminée par ses strates, et les strates par leurs ombres : on peut donc remplacer les figures par des familles d'ensembles. L'axiome At\,5 associe à chaque multistrate qui raffine $F$ la strate de $F$ où elle tombe, comme une cellule d'une subdivision tombe dans l'intérieur d'une seule cellule de la figure de départ, et cette application règle la restriction d'un raffinement à une sous-figure.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 23 à 27 et 41]
+Dans un atelier :
+\begin{enumerate}
+\item[a)] $F \leq G$ équivaut à $\widetilde F \subset \widetilde G$, et à l'inclusion de la multiombre de $F$ dans celle de $G$ ; la multiombre de $F \vee G$ est la réunion des deux multiombres, celle de $F \wedge G$ leur intersection, quand ces figures existent ;
+\item[b)] $G \ll F$ équivaut à $\mathrm{Omb}\, G \subset \mathrm{Omb}\, F$ et à l'existence d'une application croissante $f : \widetilde G \to \widetilde F$ telle que $Z \mathrel{\mathring\ll} X$ entraîne $Z \mathrel{\mathring\ll} f(X)$ ;
+\item[c)] $\mathfrak F' \mapsto \mathfrak F' \cap \mathcal M$ est une bijection des parties de $\mathfrak F$ stables vers le bas et par bornes supérieures sur les parties de $\mathcal M$ stables vers le bas ; l'inverse envoie $\mathcal M'$ sur $\{F \mid \widetilde F \subset \mathcal M'\}$.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+a) La première équivalence est At\,2. Si $\mathrm{Omb}\, X = \mathrm{Omb}\, Y$, alors $X \ll Y \ll X$ et $X = Y$ : une strate se retrouve à partir de son ombre, d'où la seconde. Les strates d'une borne supérieure sont celles de ses membres, par définition des multistrates, et celles d'une borne inférieure sont les strates communes.
+
+b) Si $G \ll F$, on prend pour $f(X)$ la plus petite strate de $F$ que $X$ raffine (At\,5) ; $f$ est croissante, et $Z \mathrel{\mathring\ll} X \mathrel{\mathring\ll} f(X)$ donne la dernière condition par At\,7. Inversement, $X \mathrel{\mathring\ll} X$ donne $X \ll f(X)$ pour toute strate $X$ de $G$, et At\,4 conclut.
+
+c) Si $\mathfrak F'$ est stable vers le bas et par bornes supérieures, $F \in \mathfrak F'$ équivaut à $\widetilde F \subset \mathfrak F'$ par At\,2. Si $\mathcal M'$ est stable vers le bas, une multistrate $X$ vérifie $\widetilde X \subset \mathcal M'$ si et seulement si $X \in \mathcal M'$, et l'ensemble $\{F \mid \widetilde F \subset \mathcal M'\}$ est stable par bornes supérieures parce que les strates d'une borne supérieure sont celles de ses membres.
+\end{proof}
+
+Le c) n'utilise que At\,2, alors que la page suppose aussi At\,1. Le théorème suivant étend aux raffinements la restriction à une sous-figure (\lot{156-6}{4}{64}, \lot{156-6}{4}{66}).
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 64 à 67, \emph{la restriction d'un raffinement}]
+Soient $F' \ll F$ et $G \leq F$ dans un atelier. Les strates de $F'$ qui raffinent $G$ sont les strates d'une sous-figure $F'|G$ de $F'$. Elle raffine $G$, et c'est la borne inférieure de $F'$ et $G$ pour l'ordre $\ll$. Si $F' \leq F$, c'est $F' \wedge G$. L'application $G \mapsto F'|G$ commute aux bornes supérieures de sous-figures de $F$ et aux bornes inférieures de familles non vides. En particulier, si $F = \sup F_i$, alors $F' = \sup (F'|F_i)$, et $F'|F_i$ et $F'|F_j$ induisent le même raffinement de $F_i \wedge F_j$.
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+L'ensemble $D$ des strates de $F'$ qui raffinent $G$ est majoré par $F'$ et stable vers le bas ; At\,1 lui donne une borne supérieure, dont les strates sont exactement $D$. Elle raffine $G$ par At\,4.
+
+Pour la borne inférieure, il faut le lemme de la page~65 : si une strate $X'$ de $F'$ et une multistrate $Z \mathrel{\mathring\ll} X'$ sont telles que $Z \ll G$, alors $X' \ll G$. Soit en effet $X$ la plus petite strate de $F$ que $X'$ raffine ; $Z \mathrel{\mathring\ll} X$ par At\,7, donc $X$ est aussi la plus petite strate de $F$ que $Z$ raffine. Or $Z$ raffine une strate $Y$ de $G$, qui est une strate de $F$ : $X \leq Y \leq G$, et $X' \ll X \leq G$. Soit alors $H \ll F'$ et $H \ll G$. Une strate $Z$ de $H$ vérifie $Z \mathrel{\mathring\ll} X'$ pour une strate $X'$ de $F'$, et $X' \ll G$ par le lemme : $X' \in D$, et $H \ll F'|G$ par At\,4.
+
+Si $F' \leq F$, une strate de $F'$ qui raffine une strate de $G$ lui est compatible, donc est sous elle par At\,6 : $D = \widetilde{F'} \cap \widetilde G$. Pour la commutation, soit $\varphi(X)$ la plus petite strate de $F$ que raffine la strate $X$ de $F'$ ; pour toute sous-figure $G$ de $F$, $X \ll G$ équivaut à $\varphi(X) \leq G$, d'après At\,4. Les strates de $F'|G$ sont donc l'image réciproque de $\widetilde G$ par $\varphi$, et une image réciproque commute aux réunions et aux intersections. La dernière phrase en résulte, avec $F'|F = F'$.
+\end{proof}
+
+\begin{enonce}[Grothendieck, corollaire~5 de la page 72]
+Supposons de plus que toute multistrate $X$ ait un lieu $x \mathrel{\mathring\ll} X$ (At\,8), que deux multistrates dont les lieux sont deux à deux disjoints soient disjointes (At\,9), et que les lieux intérieurs à deux multistrates compatibles distinctes soient disjoints (At\,10). Si $G$ est une sous-figure de $F$ distincte de $F$, il existe un lieu $x \ll F$ disjoint de $G$.
+\end{enonce}
+
+\begin{proof}
+Soient $X$ une strate de $F$ qui n'est pas dans $G$, et $x \mathrel{\mathring\ll} X$ un lieu. D'après la Proposition de la page~59, deux figures sont disjointes si et seulement si leurs strates le sont deux à deux ; il suffit donc de montrer que $x$ est disjoint de chaque strate $Y$ de $G$, et, par At\,9, de chaque lieu $y \ll Y$. Soit $Y_0$ la plus petite strate de $F$ que $y$ raffine. On a $Y_0 \leq Y \leq G$, donc $Y_0 \neq X$, et At\,10 s'applique à $x \mathrel{\mathring\ll} X$ et $y \mathrel{\mathring\ll} Y_0$.
+\end{proof}
+
+\begin{remarque}
+Les énoncés des pages~64 à~67 ne nomment pas tous les axiomes qu'ils emploient : l'existence de la restriction demande At\,1 et At\,2, la borne inférieure At\,5 et At\,7, le cas $F' \leq F$ At\,6. L'axiome At\,10 est lu avec doute à la page~64 : on l'a pris pour des multistrates compatibles, comme la page~83 l'écrit. Sous At\,8, les petites ombres suffisent à reconnaître une sous-figure de $F$ : $F' \mapsto \{\mathrm{omb}\, X \mid X \in \widetilde{F'}\}$ est une bijection sur les sous-familles stables (pages~45 et~46, \texttt{multomb\_injOn}, \texttt{exists\_multomb\_eq}). La Proposition de la page~73, que Grothendieck marque d'un point d'interrogation, n'est démontrée que dans le sens direct (\texttt{prop73\_of\_compat}) ; la réciproque est devenue l'axiome At\,12.
+\end{remarque}
+
+\rubrique{Non démontré ici} Le théorème-scholie des pages~32 et~33, dont la page ne précise pas la catégorie ; les ateliers ensemblistes ; l'équivalence, annoncée à la page~49, entre la surjectivité de (1.54) et la condition sur les topologies ; le corollaire~4 de la page~67, énoncé sans démonstration ; les subdivisions et l'axiome At\,13 (pages~74 à~93), qui demandent que la disjonction passe aux raffinements. La seule piste ouverte pour cette cote dans le tableau des pistes porte sur les dates du dossier ; elle est codicologique, et la formalisation n'en dit rien.
