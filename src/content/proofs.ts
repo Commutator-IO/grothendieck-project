@@ -717,7 +717,7 @@ export const PROOFS: Proof[] = [
     statement:
       'Page 49: for ordered sets I, I′, φ ↦ φ⁻¹ from increasing maps I → I′ to maps of closed (down-closed) parts 𝔓_f(I′) → 𝔓_f(I) is injective, with image the maps commuting with arbitrary unions and intersections. Page 40: a family of parts of I stable under subsets is spécieuse iff it is 𝔓(I′) for some I′ ⊂ I, binary unions sufficing « du moins si I est fini ». Pages 49–50: At 8 is « des plus restrictives » for the trivial atelier ≪ = ≤.',
     found:
-      'The lemma holds for I′ ordered and only then: the struck « pré » of p. 49 is needed (two equivalent points, identity and swap have the same inverse image), though existence needs no antisymmetry; arbitrary unions cannot be weakened to finite ones (I′ = ℕ, a closed set with no generic point, the « sobrifié » of the margin). The restriction « si I est fini » of p. 40 is needed (finite parts of ℕ). At 8 holds in a trivial atelier iff its order is discrete; the « successeur » paraphrase of p. 49 is strictly weaker. Not formalised: the théorème-scholie of pp. 32–33.',
+      'The lemma holds for I′ ordered and only then: the struck « pré » of p. 49 is needed (two equivalent points, identity and swap have the same inverse image), though existence needs no antisymmetry; arbitrary unions cannot be weakened to finite ones (I′ = ℕ, a closed set with no generic point, the « sobrifié » of the margin). The restriction « si I est fini » of p. 40 is needed (finite parts of ℕ). At 8 holds in a trivial atelier iff its order is discrete; the « successeur » paraphrase of p. 49 is strictly weaker.',
     verdict: 'holds',
     lean: 'lean/Grothendieck/Order/Folder156_6.lean',
     theorems: ['pull_iSup₂', 'pull_iInf₂', 'pull_injective', 'exists_pull', 'not_pull_injective_preorder', 'topOnly_sInf', 'topOnly_sup', 'topOnly_bot', 'topOnly_ne_pull', 'specious_iff', 'finset_mem_of_union', 'specious_of_union', 'finite_parts_not_specious', 'at8_iff', 'at8_iff_discrete', 'at8Cover_not_at8'],
@@ -730,10 +730,23 @@ export const PROOFS: Proof[] = [
     statement:
       'In an atelier (two orders ≤, ≪ on figures, At 1–At 7): pages 23–27, F ≤ G and F ≪ G are read on the shadows; page 41, spécieuses closed parts of figures correspond to closed parts of multistrates; pages 64–67, a refinement F′ ≪ F restricts to every sub-figure G of F, the restriction being the infimum of F′ and G for ≪ and commuting with suprema and non-empty infima; page 72, under At 8–At 10, a sub-figure other than F misses some lieu of F.',
     found:
-      'All hold. The formalisation finds which axioms each uses: page 41 needs At 2 only, and At 6 serves on pp. 23 and 66 without being named. At 10, doubtful on p. 64, is taken for compatible multistrates, as p. 83 writes it. The Proposition of p. 73, which the page marks with a question mark, is proved in the direct sense only. Not formalised: the théorème-scholie of pp. 32–33, corollary 4 of p. 67, subdivisions and At 13 (pp. 74–93).',
+      'All hold. The formalisation finds which axioms each uses: page 41 needs At 2 only, and At 6 serves on pp. 23 and 66 without being named. At 10, doubtful on p. 64, is taken for compatible multistrates, as p. 83 writes it. The Proposition of p. 73, which the page marks with a question mark, is proved in the direct sense only. Not formalised: corollary 4 of p. 67, subdivisions and At 13 (pp. 74–93).',
     verdict: 'holds',
     lean: 'lean/Grothendieck/Order/Folder156_6Atelier.lean',
     theorems: ['prop23', 'll_iff_multombLl', 'speciousEquiv', 'le_iff_omb', 'multomb_injOn', 'exists_multomb_eq', 'disj_iff_strates', 'prop64', 'lemma65', 'restr_isGLB', 'restr_isLUB', 'restr_isGLB_of_nonempty', 'cor3_66', 'cor5_72', 'prop73_of_compat'],
+  },
+  {
+    folder: '156-6',
+    batch: 2,
+    page: '25–33',
+    name: 'The théorème-scholie: ateliers as families of set figures',
+    statement:
+      'Pages 32–33: through F ↦ Multomb F, an atelier (At 1–At 7) is the same as a set 𝓜 with a family 𝔉_𝓜 of set figures satisfying the five conditions At*1–At*5 listed on p. 33.',
+    found:
+      'False as listed: the list drops the clause of p. 31 that Φ_A, the strates of Φ contained in a strate A, belongs to the family. On two points, the empty figure and {{0}, {0, 1}} satisfy At*1–At*5 and come from no atelier, even after relabelling the points; the page itself hopes it has forgotten no axiom. The two-point witness is in the working version of an AI-produced book by Alderliefste. With the clause restored, and At*3 read with the refinement of p. 25, the pair of an atelier satisfies the list, such a pair gives an atelier, and the two round trips are isomorphisms. Not formalised: the category of p. 32, which the page does not specify, and functoriality.',
+    verdict: 'false on the page',
+    lean: 'lean/Grothendieck/Order/Folder156_6Scholie.lean',
+    theorems: ['theoremeScholie_corrige', 'isAtStarPair_range_MultombM', 'ofAtStar_at6', 'ofAtStar_at7', 'unitIso_ll', 'relabel_counit', 'atStar2_of_atStar3', 'atStar3_raffE_H₀'],
   },
   {
     folder: '156-7',
