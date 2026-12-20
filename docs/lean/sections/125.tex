@@ -14,7 +14,19 @@ Soient $X$ une variété projective de dimension $r$, $Y \subset X$ un fermé de
 Le deuxième étage est \q{le premier étage lu à travers la suite exacte} ; le troisième lui est équivalent par la dualité, qui met $H^p$ et $\mathrm{Ext}^{r-p}(-, \Omega^r)$ en accouplement parfait, et \q{les bornes se répondent comme il faut : $p \geqslant m$ d'un côté, $q < r - m$ de l'autre, et $p + q = r$}.
 \end{enonce}
 
-On démontre ici la forme abstraite de ces deux passages. Pour le premier, on se donne une suite exacte longue quelconque indexée par les entiers naturels,
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, boite/.style={draw, rounded corners=2pt, inner sep=5pt, align=center, font=\small}]
+\node[boite] (A) at (0,0) {$H^p(X - Y, F) = 0$\\ pour $p \geqslant m$};
+\node[boite] (B) at (0,-2.1) {$H^p_Y(X, F) \to H^p(X, F)$\\ bijectif pour $p > m$, surjectif pour $p = m$};
+\node[boite] (C) at (0,-4.2) {$\mathrm{Ext}^q(F, \Omega^r) \to \mathrm{Ext}^q(\widehat F, \widehat\Omega^r)$\\ bijectif pour $q < r - m$, injectif pour $q = r - m$};
+\draw[{Implies}-{Implies}, double, double distance=2pt] (A) -- node[right=4pt] {\small suite exacte (lemme~\ref{lem:125-etage12})} (B);
+\draw[{Implies}-{Implies}, double, double distance=2pt] (B) -- node[right=4pt] {\small dualité, $p + q = r$ (lemme~\ref{lem:125-etage23})} (C);
+\end{tikzpicture}
+\end{center}
+{\small Les trois premiers étages de la carte du feuillet~2. La dualité renverse les flèches : surjectif en $p = m$ devient injectif en $q = r - m$.\par}
+\medskip
+
+\noindent On démontre ici la forme abstraite de ces deux passages. Pour le premier, on se donne une suite exacte longue quelconque indexée par les entiers naturels,
 \[
   \cdots \to L^p \xrightarrow{\ a_p\ } G^p \xrightarrow{\ b_p\ } C^p \xrightarrow{\ \delta_p\ } L^{p+1} \xrightarrow{\ a_{p+1}\ } \cdots
 \]

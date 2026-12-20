@@ -6,6 +6,33 @@
 
 \rubrique{Énoncés} \emph{L'idée.} Une rive est un germe, le long de $A$, de partie ouverte et fermée de $V \smallsetminus A$. Deux rives distinctes diffèrent déjà en un point $x$ de $A$, et deux germes distincts en $x$ sont séparés par un morphisme $B_x \to \mathbf F_2$, l'évaluation le long d'un ultrafiltre ; la fermeture de $A$ n'y sert pas. L'anneau est nul quand aucun point de $A$ n'est adhérent à $X \smallsetminus A$, c'est-à-dire quand $A$ est ouvert.
 
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=black!5] (0,0) circle (1.4);
+\draw[line width=1.5pt] (-1.4,0) -- (1.4,0);
+\draw[blue!60!black, densely dashed] (-1.3,0.15) -- (1.3,0.15) (-1.3,-0.15) -- (1.3,-0.15);
+\node[blue!60!black] at (0,0.45) {\small $1$};
+\node[blue!60!black] at (0,-0.45) {\small $2$};
+\node at (0,-1.8) {\small $\mathrm{Riv}(A, X) \simeq \mathbf F_2^{\,2}$};
+\begin{scope}[shift={(4.3,0)}]
+\draw[fill=black!5] (0,0) circle (1.4);
+\draw[line width=1.5pt] (-1.4,0) -- (0.4,0);
+\fill (0.4,0) circle (1.8pt);
+\draw[blue!60!black, densely dashed] (-1.3,0.15) -- (0.4,0.15) arc[start angle=90, end angle=-90, radius=0.15] -- (-1.3,-0.15);
+\node[blue!60!black] at (0.8,0) {\small $1$};
+\node at (0,-1.8) {\small $\mathrm{Riv}(A, X) \simeq \mathbf F_2$};
+\end{scope}
+\begin{scope}[shift={(8.6,0)}]
+\draw[fill=black!5] (0,0) circle (1.4);
+\foreach \a in {90,210,330} \draw[line width=1.5pt] (0,0) -- (\a:1.4);
+\foreach \a/\n in {30/1,150/2,270/3} { \draw[blue!60!black, densely dashed] ([shift={(\a:0.17)}]\a+60:1.2) -- (\a:0.17) -- ([shift={(\a:0.17)}]\a-60:1.2); \node[blue!60!black] at (\a:0.62) {\small $\n$}; }
+\node at (0,-1.8) {\small $\mathrm{Riv}(A, X) \simeq \mathbf F_2^{\,3}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small Exemples de rives, dans un disque fermé $X$ ; $A$ est en trait épais. Un segment d'un bord à l'autre a deux côtés ; s'il s'arrête à l'intérieur, on passe d'un côté à l'autre en contournant le bout, et il n'y en a plus qu'un ; trois branches qui atteignent le bord en ont trois. L'anneau $\mathrm{Riv}(A, X)$ est celui des parties de l'ensemble des côtés.\par}
+\medskip
+
 \begin{encadre}
 \begin{theoreme}[D'après les pages 14 et 15, injectivité\piste{156-2-rives-cut-along-closed-set}]
 Pour toute partie $A$ de tout espace $X$, l'image de chaque rive par $(*)$ est ouverte et fermée dans $\widetilde A$, $(*)$ est un morphisme d'algèbres de Boole, et $(*)$ est injective. L'anneau $\mathrm{Riv}(A, X)$ est nul si et seulement si $A$ est ouvert.

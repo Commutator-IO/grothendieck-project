@@ -39,6 +39,25 @@ Supposons (M$'$1) à (M$'$4) et (M11), $R$ étant un corps. Soient $X \in \mathc
 \end{theoreme}
 \end{encadre}
 
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.1cm]
+\draw[fill=black!5] (0,-1) rectangle (1.6,1);
+\draw[line width=2pt, blue!65!black] (0,-1) -- (0,1);
+\foreach \y in {-0.5,0,0.5} \draw[black!55] (0,\y) -- (1.6,\y);
+\node[left, blue!65!black] at (0,0) {$Y$};
+\node at (0.8,-1.4) {$X$};
+\draw[-{Stealth}] (2.1,0) -- node[above] {\small $(x, y) \mapsto (x, xy)$} (4.3,0);
+\begin{scope}[shift={(4.9,0)}]
+\draw[fill=black!5] (0,0) -- (1.6,-1) -- (1.6,1) -- cycle;
+\foreach \y in {-0.5,0,0.5} \draw[black!55] (0,0) -- (1.6,\y);
+\fill[blue!65!black] (0,0) circle (2.4pt);
+\node at (0.8,-1.4) {$X/Y$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small L'exemple le plus simple, sur $\mathbf R$ : $X = [0, 1] \times [-1, 1]$ et $Y$ le côté $x = 0$, défini par la seule fonction $f = x$. La fonction $y$ sépare les points d'une même verticale, mais ne s'annule pas sur $Y$ ; le produit $xy$ fait les deux. L'image est un triangle, où $Y$ est devenu un sommet.\par}
+\medskip
+
 \begin{proof}
 Par le lemme~\ref{lem:120-anneau}, la constante $e_\alpha$ est modérée parce que $e_\alpha \in R_0$, donc $f_\alpha - e_\alpha$ aussi, et les produits $(f_\alpha - e_\alpha)\,g_\beta$ le sont. Les zéros communs des $f_\alpha - e_\alpha$ forment $Y$. Pour $x \neq y$ dans $X \smallsetminus Y$, un $f_\alpha - e_\alpha$ ne s'annule pas en $x$, et comme les $g_\beta$ plongent $X$, l'un d'eux sépare $x$ et $y$ : le lemme~\ref{lem:120-separation} conclut. Pour l'énoncé d'existence, les coordonnées, modérées par le lemme~\ref{lem:120-anneau}, plongent $X$, et la famille est indexée par $A \sqcup (A \times I)$, qui est fini.
 \end{proof}

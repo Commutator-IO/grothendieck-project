@@ -105,6 +105,32 @@ Soient $F' \ll F$ et $G \leq F$ dans un atelier. Les strates de $F'$ qui raffine
 \end{theoreme}
 \end{encadre}
 
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\fill[blue!13] (0,0) -- (2,0) -- (1,1.6) -- cycle;
+\draw[line width=0.9pt] (0,0) -- (2,0) -- (1,1.6) -- cycle (2,0) -- (3,1.6) -- (1,1.6);
+\foreach \p in {(0,0),(2,0),(1,1.6),(3,1.6)} \fill \p circle (1.6pt);
+\node at (1,0.6) {$G$};
+\node at (1.5,-0.5) {\small $F$ et la sous-figure $G$};
+\begin{scope}[shift={(4.2,0)}]
+\fill[blue!13] (0,0) -- (2,0) -- (1,1.6) -- cycle;
+\draw[line width=0.9pt] (0,0) -- (2,0) -- (1,1.6) -- cycle (2,0) -- (3,1.6) -- (1,1.6);
+\draw (1,0) -- (1,1.6) (1,0) -- (1.5,0.8) -- (3,1.6);
+\foreach \p in {(0,0),(2,0),(1,1.6),(3,1.6),(1,0),(1.5,0.8)} \fill \p circle (1.6pt);
+\node at (1.5,-0.5) {\small $F' \ll F$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\fill[blue!13] (0,0) -- (2,0) -- (1,1.6) -- cycle;
+\draw[line width=0.9pt] (0,0) -- (2,0) -- (1,1.6) -- cycle;
+\draw (1,0) -- (1,1.6) (1,0) -- (1.5,0.8);
+\foreach \p in {(0,0),(2,0),(1,1.6),(1,0),(1.5,0.8)} \fill \p circle (1.6pt);
+\node at (1,-0.5) {\small $F'|G$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small La restriction d'un raffinement, sur un exemple : $F$ est formée de deux triangles avec leurs côtés et leurs sommets, $G$ du triangle teinté. Les strates de $F'$ contenues dans $G$ forment $F'|G$, qui subdivise $G$.\par}
+\medskip
+
 \begin{proof}
 L'ensemble $D$ des strates de $F'$ qui raffinent $G$ est majoré par $F'$ et stable vers le bas ; At\,1 lui donne une borne supérieure, dont les strates sont exactement $D$. Elle raffine $G$ par At\,4.
 
@@ -125,4 +151,28 @@ Soient $X$ une strate de $F$ qui n'est pas dans $G$, et $x \mathrel{\mathring\ll
 Les énoncés des pages~64 à~67 ne nomment pas tous les axiomes qu'ils emploient : l'existence de la restriction demande At\,1 et At\,2, la borne inférieure At\,5 et At\,7, le cas $F' \leq F$ At\,6. L'axiome At\,10 est lu avec doute à la page~64 : on l'a pris pour des multistrates compatibles, comme la page~83 l'écrit. Sous At\,8, les petites ombres suffisent à reconnaître une sous-figure de $F$ : $F' \mapsto \{\mathrm{omb}\, X \mid X \in \widetilde{F'}\}$ est une bijection sur les sous-familles stables (pages~45 et~46, \texttt{multomb\_injOn}, \texttt{exists\_multomb\_eq}). La Proposition de la page~73, que Grothendieck marque d'un point d'interrogation, n'est démontrée que dans le sens direct (\texttt{prop73\_of\_compat}) ; la réciproque est devenue l'axiome At\,12.
 \end{remarque}
 
-\rubrique{Non démontré ici} Le théorème-scholie des pages~32 et~33, dont la page ne précise pas la catégorie ; les ateliers ensemblistes ; l'équivalence, annoncée à la page~49, entre la surjectivité de (1.54) et la condition sur les topologies ; le corollaire~4 de la page~67, énoncé sans démonstration ; les subdivisions et l'axiome At\,13 (pages~74 à~93), qui demandent que la disjonction passe aux raffinements. La seule piste ouverte pour cette cote dans le tableau des pistes porte sur les dates du dossier ; elle est codicologique, et la formalisation n'en dit rien.
+\subsection*{Le théorème-scholie des pages 32 et 33}
+
+La page~33 veut caractériser par cinq conditions, At$^*$1 à At$^*$5, les familles de figures ensemblistes qui viennent d'un atelier, et doute elle-même de sa liste. Elle y omet une clause que la page~31 donnait : pour une strate $A$ d'une figure $\Phi$ de la famille, la sous-figure $\Phi_A$ formée des strates de $\Phi$ contenues dans $A$ est encore dans la famille. Sans cette clause, l'équivalence est fausse (\texttt{Ensembliste.\allowbreak{}theoremeScholie\_false}, dans \href{\leanblobmain/Order/Folder156_6Lieux.lean}{\texttt{Folder156\_6Lieux.\allowbreak{}lean}}). Le contre-exemple a deux points : la famille a pour seuls membres la figure vide et $\Phi = \{A, B\}$, avec $A = \{0\}$ et $B = \{0, 1\}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=black!5] (1,0) ellipse (2.2 and 1.3);
+\draw[fill=blue!15] (0,0) circle (0.55);
+\fill (0,0) circle (1.8pt) node[below] {$0$};
+\fill (2,0) circle (1.8pt) node[below] {$1$};
+\node at (0,0.8) {$A$};
+\node at (2.5,0.5) {$B$};
+\node at (1,-1.75) {\small $\Phi = \{A, B\}$, dans la famille};
+\begin{scope}[shift={(6.5,0)}]
+\draw[fill=blue!15] (0,0) circle (0.55);
+\fill (0,0) circle (1.8pt) node[below] {$0$};
+\node at (0,0.8) {$A$};
+\node at (0,-1.75) {\small $\Phi_A = \{A\}$, absente de la famille};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small Le contre-exemple au théorème-scholie des pages~32 et~33. La strate $A$ de $\Phi$ donne la sous-figure $\Phi_A$, qui devrait appartenir à la famille si celle-ci venait d'un atelier.\par}
+\medskip
+
+\rubrique{Non démontré ici} L'équivalence du théorème-scholie des pages~32 et~33, une fois rétablie la clause de la page~31 ; les ateliers ensemblistes ; l'équivalence, annoncée à la page~49, entre la surjectivité de (1.54) et la condition sur les topologies ; le corollaire~4 de la page~67, énoncé sans démonstration ; les subdivisions et l'axiome At\,13 (pages~74 à~93), qui demandent que la disjonction passe aux raffinements. La seule piste ouverte pour cette cote dans le tableau des pistes porte sur les dates du dossier ; elle est codicologique, et la formalisation n'en dit rien.
