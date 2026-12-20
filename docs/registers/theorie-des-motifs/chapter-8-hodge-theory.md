@@ -14,9 +14,10 @@ Five runs, each opened by a cover in his hand, on one question: how the realisat
 (Betti, de Rham, Hodge, $\ell$-adic, crystalline) are compared, and what the comparisons cost in
 periods. Pages 4–8: two parallel lists of conjectural descriptions of motives (over a number
 field, and for $p$-divisible groups over a local field), an extension with two splittings, and the
-Tate twist of mixed Hodge structures. Pages 10–12: the comparisons as torsors $P$, $P'$, $P''$, the
-transcendence conjecture $\deg\mathrm{tr}\, k(g_0) = \dim G - 1$ (today Grothendieck's period
-conjecture), and three questions on elliptic curves. Pages 14–28: the analytic and topological
+Tate twist of mixed Hodge structures. Pages 10–12: the comparisons as torsors $P$, $P'$, $P''$, a diagram of
+transcendence bounds and the boxed « Conj. de transcendance forte » $\deg\mathrm{tr}\,
+k(\alpha,\beta)/k = g + u$ (p. 10), the struck conjecture $\deg\mathrm{tr}\, k(g_0) = \dim G - 1$
+(p. 11; both today Grothendieck's period conjecture), and three questions on elliptic curves. Pages 14–28: the analytic and topological
 fundamental classes differ by $(2i\pi)^p$, for cycles, proper maps and correspondences; over a
 field abstractly isomorphic to $\mathbb{C}$ the choice is that of $\sqrt{-1}$. Pages 31–40: real
 Hodge theory, the real Frobenius $f_\infty$, the period torsor of a motive over $\mathbb{R}$ as the
@@ -44,6 +45,8 @@ Hodge decompositions (pp. 31, 38–40) are classical Hodge theory, not formalise
 | $T_B$, $T_{DR}$, $T_{Hdg}$; Betti( ), DR( ) | fibre functors (realisations) | — |
 | $G$, $G_{M,\xi_0}$, $\mathrm{Aut}_\otimes(T_B)$ | motivic Galois (Mumford–Tate) group | the group `A` of `Folder18Coboundary.lean` |
 | $P = \mathrm{Isom}(T_B \otimes k, T_{DR})$, $P'$, $P''$ | period torsors | — |
+| $\alpha, \beta, \gamma$; $K = k(\alpha,\beta)$ (p. 10) | comparison points, $\beta$ a Levi point; the field they generate | — |
+| $g, u, b, \ell$ (p. 10) | $\dim G$, $\dim U'$, $\dim B'$, $\dim L'$ ($u + \ell = b$) | — |
 | $G''$ (ours), $G^{u}$ (Book II) (p. 11) | the group of dimension $\dim G - 1$ | — |
 | $P_{\mathrm{top}}$, $P_{\mathrm{an}}$, $P_{\mathrm{alg}}$, $a^p(X)$ | cycle class maps, cycles of codim. $p$ | — |
 | $\xi = \xi_K$ (pp. 26–28) | integral Betti functor over $K \simeq \mathbb{C}$ | — |
@@ -99,7 +102,30 @@ $U' \subset B' \subset G'$, $B'/U' \simeq L'$ with a central $G_m$.
 $\alpha\gamma = \beta^{-1}$ are equivalent (each says the triangle commutes). Not formalised: the
 torsors $P, P', P''$ and their composition maps, and Big over Fil as a torsor under a unipotent
 group (standard: splittings of a filtration form a torsor under its unipotent radical); Mathlib has
-no fibre functors.
+no fibre functors. The lower half of the leaf (the diagram of bounds and the boxed conjecture) was
+missing from our transcription until the revision of 20 December 2026; it is 18.45.
+
+**18.45 — Conj. de transcendance forte (p. 10, boxed).** Numbered after the last row (added after
+the review). With $\varphi = q(\alpha) \in \mathrm{Fil}(\mathbb{C})$, $\psi = r(\gamma) \in
+\mathrm{Big}(\mathbb{C})$, $g = \dim G$, $u = \dim U'$, $b = \dim B'$, $\ell = \dim L'$ ($u + \ell =
+b$), and $K = k(\alpha,\beta) = k(\beta,\gamma) = k(\gamma,\alpha)$, a boxed diagram bounds the
+transcendence degrees: $K$ over $k(\gamma)$ and over $k(\alpha)$ by $u$, over $k(\beta)$ by $g$;
+$k(\gamma)/k(\psi) \le \ell$, $k(\alpha)/k(\varphi) \le b$, $k(\beta)/k \le u$, $k(\psi)/k(\varphi) \le
+u$, $k(\varphi)/k \le g - b$, and the same over $\mathbb{Q}$ for $\mathbb{Q}(\psi)$, $\mathbb{Q}(\varphi)$;
+$(2i\pi)^n \in k(\alpha)$ if $\mathbb{Q}(-n)$ is an object of $M$. Then, boxed and not struck: if
+$k \subset \overline{\mathbb{Q}}$, then (a « ? » after « alors », doubtful) $\deg\mathrm{tr}\, K/k =
+g + u$, with seven consequences: $k(\alpha)/k$ and $k(\gamma)/k$ of degree $g$, $k(\beta)/k$ of degree
+$u$, $K/k(\beta)$ of degree $g$, $K/k(\alpha)$ and $K/k(\gamma)$ of degree $u$, $\mathbb{Q}(\varphi)/\mathbb{Q}$
+of degree $g - b$, $\mathbb{Q}(\psi)/\mathbb{Q}$ of degree $g - b + u = g - \ell$.
+**Lean:** none. Status: *conjecture*. The conjecture says every bound of the diagram along the
+path $k \subset k(\beta) \subset K$ is attained ($u + g$). Its first consequence, $\deg\mathrm{tr}\,
+k(\alpha)/k = \dim G$ for the Betti–de Rham comparison of a motive over a number field, is
+Grothendieck's period conjecture in its current form (André, *Une introduction aux motifs*, 2004,
+on periods); open in general, known for elliptic curves with complex multiplication (Chudnovsky; see
+18.5, 18.7). The count of the Levi point $\beta$ (the extra $u$) we have not found stated in this
+form; not checked further. Unlike p. 11 (18.5), the box is not struck (facsimile; Book II likewise).
+Transcription: added in the revision of 20 December 2026 (`review/transcriptions.md`, « 18, 10 »);
+Book II (scan011) reads the first two consequences over $K$, the facsimile over $k$.
 
 **18.5 — Conjecture (p. 11).** For $k$ suitable (Book II: « pré-minimal pour $M$ »),
 $\deg\mathrm{tr}\, k(g_0) = \dim G''$ $(= \dim G - 1)$, i.e. $g_0$ is a generic point. It
@@ -110,7 +136,9 @@ $\omega'_1\eta'_2 - \omega'_2\eta'_1 = 1$ for the normalised periods).
 degree of the periods = dimension of the motivic Galois group », the $-1$ coming from $2i\pi$
 counted apart). Open in general; for an elliptic curve with complex multiplication it holds
 (Chudnovsky, as cited in `Folder18.lean`). The whole leaf is crossed by two diagonals; Book II reads
-it as struck throughout and much more fully than ours.
+it as struck throughout and much more fully than ours. The unstruck form is on the facing leaf:
+p. 10's « Conj. de transcendance forte » (18.45), which counts $K = k(\alpha,\beta)$ and $g + u$ rather
+than $k(g_0)$ and $\dim G - 1$; how the two normalisations relate is not said on the leaves.
 
 **18.6 — Corollaire (p. 11).** $G''$ is the algebraic group generated by $g_0$ (Book II: if $G$
 connected, $G^u$ is the $k$-group generated by $g_0$, and $G$ by $g_0$ and the homotheties).
@@ -256,7 +284,11 @@ H^*(X_{\mathbb{C}\,\mathrm{top}}, \mathbb{R})^\pi \simeq H^*(X_{\mathbb{C}\,\mat
 transfer, not formalised). The hand example $\mathbb{P}^1_\mathbb{R}$ (degree 1: $X(\mathbb{R})$ a
 circle, $V^f = \mathbb{Q}$ in degree 0) needs $H^1(S^1)$, not in Mathlib. Book II adds that the
 isomorphism $V \simeq W$ is not compatible with $\otimes$ and that the two functors may not be
-isomorphic as $\otimes$-functors (not formalised).
+isomorphic as $\otimes$-functors (not formalised). The verdict reads $X(\mathbb{R})$ as the space of
+real points, the natural reading of the symbol. His own margin of p. 39 (18.30) names the space of
+a real $X$ « $X_{\mathrm{top}}$ » and makes it the quotient $X_{\mathbb{C}\,\mathrm{top}}/\pi$; if p. 34's
+$X(\mathbb{R})$ stands for that space, the line holds (transfer, rational coefficients). *Refuted*
+stays: it refutes the line as written, and the corrected line is not in Lean.
 
 **18.23 — $\bar\alpha = f_\infty\alpha$ (p. 35).** Hence $f_\infty = 1 \iff \alpha \in
 P(\mathbb{R}) \iff \mathbb{R}(\alpha) = \mathbb{R}$.
@@ -294,8 +326,17 @@ $\mathbb{Q}(1)$, so $M = L$ « ne contient pas le motif de Tate »; $(1, c)$ act
 object of the ⊗-category generated by the $\mathbb{Q}(-2n)$ (closed under $\otimes$ and duals; sums
 and subquotients clearly) and by $-1$ on $L$, so $L$ is not in it. Here $G = G_m$ and $n = 1$ is
 odd. No conjecture is used (the page's « moyennant conj. de Hodge » is not needed for Artin–Tate
-motives). The first equivalence (18.23) and « $f_\infty = 1 \Rightarrow G \in \{G_m, e\}$ » are not
-contested; the corrected class is generated by the $\mathbb{Q}(-n) \otimes \varepsilon^n$. The boxed
+motives). The last $\Updownarrow$ also fails from right to left: $L' = \mathbb{Q}(-2) \otimes \varepsilon$ has
+$G \simeq G_m$ (the image of $(\lambda, c) \mapsto \lambda^2c$; by hand), its ⊗-category contains
+no $\mathbb{Q}(\pm1)$, and $f_\infty = -1$ (`frob_counterexample_converse`, which also proves that
+$L'$ is not even Tate). So only the first equivalence (18.23) and « $f_\infty = 1 \Rightarrow G \in
+\{G_m, e\}$ » (true modulo the Hodge conjecture) are not contested. `IsEvenTate` (« $(1, c)$ acts
+trivially ») holds for every Tate twist $\mathbb{Q}(-n)$, odd $n$ included; the name refers to the
+class it bounds, and its docstring now says so (no rename). Lean proves closure under $\otimes$ and
+duals; closure under sums and subquotients holds because the category is semisimple and its
+objects are sums of the characters `atChar n s`. The corrected class, generated by the
+$\mathbb{Q}(-n) \otimes \varepsilon^n$, is proved for Artin–Tate motives only; for a general $M$ it
+needs the Hodge conjecture (the full faithfulness of p. 33, 18.21). The boxed
 margin (Book II: if $f_\infty$ is central then $G^0 = \mathrm{Im}\, i$, and $M$ lies in the
 subcategory generated by « $\mathbb{Q}$ tordu » and $\mathbb{Q}(2)$) is not in the count: « tordu »
 (Book II, doubtful, alternative « droite »; ours has another word for « central ») is a reading to
@@ -345,7 +386,11 @@ with $\pi = \mathbb{Z}/2\mathbb{Z}$ and descend; for $X$ projective non-singular
 compact archimedean field, $H^{p,q}(X) = \varphi(H^q(X,\Omega^p_X)) \subset F^pH^q(X)$.
 **Lean:** none. Status: *not formalised*: the descent is formal once the decomposition over $K'$ is
 given, but that decomposition is Hodge theory. « $F^pH^q$ » for $F^pH^{p+q}$, both transcriptions
-(Divergence 4).
+(Divergence 4). The margin of the same page (Book II scan040), $H^* = H^{*+} \oplus H^{*-}$ and
+$H^{*+} \simeq H^*(X_{\mathbb{C}\,\mathrm{top}}, \mathbb{R})^\pi \simeq H^*(X_{\mathrm{top}} =
+X_{\mathbb{C}\,\mathrm{top}}/\pi)$, belongs here too: *not formalised*, true by transfer with rational or
+real coefficients ($\pi$ finite); Mathlib has no singular cohomology. It gives the space 18.22
+should have had.
 
 **18.31 — One decomposition per archimedean topology (p. 40).** For $K$ not topological, each
 archimedean topology $T$ gives $\varphi_T$ (boxed), subspaces $H^{p,q}_T(X)$,
@@ -365,15 +410,20 @@ $p$-adic Hodge theory and crystalline cohomology; step 10 gives the references.
 
 **18.33 — $C \times C'$ (p. 44).** For non-isogenous $C$, $C'$ without CM, $G \simeq SL_2 \times
 SL_2 \times G_m$ (up to isogeny, $\dim 7$), $B \simeq B(2) \times B(2) \times G_m$ ($\dim 5$), so
-$K$ has transcendence degree $\le 5$ over $k(\pi)$, where $\dim G - 1 = 6$ was expected (Book II:
-« et non pas égal à … 6 »); « for every embedding $k \subset \mathbb{C}$ ».
-**Lean:** none. Status: *reading to check*. $K$ is not defined on the leaf, and the verdict depends
-on it. If $K$ is the field of all periods, a bound $5$ would contradict the period conjecture ($\dim
-G = 7$, i.e. $6$ over $k(\pi)$). But $B$ is the parabolic of the Hodge filtration ($B(2) \times B(2)
-\times G_m$), and a point of a $B$-torsor, such as $\beta \in Q(\mathbb{C})$ of p. 10, has
-transcendence degree at most $\dim B = 5$: for that $K$ the bound is right and contradicts nothing.
-His bracket (Book II « et non pas égal à … 6 ») records the gap himself. The earlier *suspect*
-assumed the first reading.
+$K$ has transcendence degree $\le 5$ over $k(\pi)$, where $\dim G - 1 = 6$ was expected (ours and the
+facsimile: « alors qu'on s'att. à … 6 »; Book II: « et non pas égal à … 6 »); « for every embedding
+$k \subset \mathbb{C}$ ».
+**Lean:** none. Status: *reading to check*. $K$ is not defined on p. 44, but p. 10 defines $K =
+k(\alpha,\beta) = k(\beta,\gamma) = k(\gamma,\alpha)$ (18.45), and that is probably the $K$ meant. With
+it, the bound $\le 5$ falls short of what the period conjecture predicts: $g + u = 7 + 2 = 9$ by
+p. 10's strong conjecture ($u = \dim U' = 2$ for the parabolic of $SL_2 \times SL_2 \times G_m$), and
+$\dim G - 1 = 6$ by p. 11. The conjecture is open, so the gap refutes nothing; it says the argument
+of p. 44 does not reach the expected count. Which step gives $\le 5$ is not on the leaf. The
+earlier explanation (a point of a torsor under $B$, $\dim B = 5$) does not fit the folder: $Q$ is
+the fibre of Levi subgroups of $B'$, a torsor under $U'$, and p. 10 bounds $k(\beta)$ by $u$, not by
+$b$; the only bound by $b$ on p. 10 is $k(\alpha)$ over $k(\varphi)$. On the facsimile the bracket
+reads like ours, « alors qu'on s'att. à … 6 », rather than Book II's « et non pas égal à »: he
+records the shortfall himself, as a gap, not as a contradiction.
 
 **18.34 — The bound $(n-1)\dim G$ (pp. 46–48).** For $n$ places $v_1, \ldots, v_n$, the torsors
 $P_i = \mathrm{Isom}(\xi, \xi_{v_i})$ give a point of $[(\prod P_i)/G](\widehat{\mathbb{Q}})$, a
@@ -396,7 +446,10 @@ $P$ has all its components generic over $\mathbb{Q}$.
 **Lean:** `exists_algebraicIndependent_mem_open`, `exists_generic_matrix`, `exists_generic_padic`,
 `interior_zeroSet_eq_empty` in `Grothendieck/AlgebraicGeometry/Folder18Lattices.lean`. Status:
 *partial*. Stated, not proved on the page (« Donc en admettant ce lemme », p. 50). Proved for $G$ an
-open subscheme of affine space, hence for $GL_n$, the group of pp. 46–48: in a complete nontrivially
+open subscheme of affine space, hence for $GL_n$; p. 48 applies the lemma to the motivic group $G$
+($g_i \in G(\widehat{\mathbb{Z}})$; Book II's margin « le $G$ géom. donc connexe »), and $GL(n)$
+appears only on p. 46, in the alternative double-coset description, so the case p. 48 needs is not
+covered. For $GL_n$: in a complete nontrivially
 normed field of characteristic 0 ($\mathbb{Q}_\ell$, $\mathbb{R}$, $\mathbb{C}$) every nonempty open
 set of matrices contains one with entries algebraically independent over $\mathbb{Q}$ (the zero set
 of a nonzero polynomial has empty interior, by Mathlib's `MvPolynomial.funext_set` on a box of
@@ -494,7 +547,8 @@ hypotheses, as on the page. The exponent $\sigma$ in the box was confirmed on th
 | 18.2 | 5 | — | two splittings, $\sigma_1^{-1}\sigma_2$ | — | — | reading to check | Labels doubtful. |
 | 18.3 | 8 | Twist de Tate | twist of a mixed Hodge structure | — | — | reading to check | Sign of $n$ differs; Gr misprint. |
 | 18.4 | 10 | — | torsors $P, P', P''$; Big over Fil | — | `cycle_relations` | partial | Cyclic relations only. |
-| 18.5 | 11 | Conjecture | $\deg\mathrm{tr}\,k(g_0) = \dim G - 1$ | — | — | conjecture | Period conjecture; leaf struck. |
+| 18.45 | 10 | Conj. de transcendance forte (boxed) | $\deg\mathrm{tr}\, k(\alpha,\beta)/k = g + u$, seven consequences | $k \subset \overline{\mathbb{Q}}$ | — | conjecture | Period conjecture with the Levi point; unstruck; open. |
+| 18.5 | 11 | Conjecture | $\deg\mathrm{tr}\,k(g_0) = \dim G - 1$ | — | — | conjecture | Period conjecture; leaf struck; unstruck form 18.45. |
 | 18.6 | 11 | Corollaire | $g_0$ generates $G''$ | 18.5 | — | conjecture | |
 | 18.7 | 12 | Question a) | $\deg\mathrm{tr}\,\mathbb{Q}(g) = 4$ or $2$ | $C$ over $\overline{\mathbb{Q}}$ | `EllipticPeriodConjecture`, `HasCM` | conjecture | Statement only; non-CM case. |
 | 18.8 | 12 | Question b) | locus of $g$ generates $G$ | — | — | conjecture | |
@@ -511,21 +565,21 @@ hypotheses, as on the page. The exponent $\sigma$ in the box was confirmed on th
 | 18.19 | 32 | — | independence of $u$; $\sigma\tau = f_\mathbb{R}$ | $\sigma\tau = \tau\sigma$ | `frob_of_commute` | partial | Reading says « dépend ». |
 | 18.20 | 33 | — | real Frobenius $f_\mathbb{R}$ | motive over $\mathbb{R}$ | `frob_conj_hodge`, `frob_conj_circle` | partial | $f h(\lambda) f^{-1} = h(\bar\lambda)$, $(*)$. |
 | 18.21 | 33 | — | $M \mapsto (V, f_\mathbb{R})$ fully faithful | Hodge conj. | — | conjecture | |
-| 18.22 | 34 | — | Betti tordu; $H^*(X(\mathbb{R})) = V^f$ | — | `inter_twisted_eq`, `real_points_ne_invariants` | refuted | $V \cap W = V^f$ true; conic without real point. |
+| 18.22 | 34 | — | Betti tordu; $H^*(X(\mathbb{R})) = V^f$ | — | `inter_twisted_eq`, `real_points_ne_invariants` | refuted | $V \cap W = V^f$ true; conic without real point; holds for p. 39's $X_{\mathbb{C}\,\mathrm{top}}/\pi$. |
 | 18.23 | 35 | — | $f_\infty = 1 \iff \mathbb{R}(\alpha) = \mathbb{R}$ | $\bar\alpha = f_\infty\alpha$ | `real_iff_frob_eq_one` | partial | |
 | 18.24 | 35 | boxed | $\varepsilon(f_\infty) = -1$ | Tate motive in $M$ | `conj_two_pi_I`, `atChar_tate_frob` | partial | Realisation not formalised. |
-| 18.25 | 35 | boxed | $f_\infty = 1 \iff$ even Tate twists | Hodge conj. | `frob_counterexample`, `isEvenTate_tprod`, `isEvenTate_dual` | refuted | $\mathbb{Q}(-1) \otimes \varepsilon$. |
+| 18.25 | 35 | boxed | $f_\infty = 1 \iff$ even Tate twists | Hodge conj. | `frob_counterexample`, `frob_counterexample_converse`, `isEvenTate_tprod`, `isEvenTate_dual` | refuted | $\mathbb{Q}(-1) \otimes \varepsilon$; converse $\mathbb{Q}(-2) \otimes \varepsilon$. |
 | 18.26 | 36 | Motifs sur $\mathbb{R}$, boxed | $P$ = twist of $G$ by $f_\infty$ | — | `isCocycle_order_two`, `isCocycle_order_two_of_real` | partial | Twisted form not. |
 | 18.27 | 37 | — | $\mathbb{R}(\gamma) = \mathbb{R}(\alpha)$ | $\beta$ real | `real_iff_of_real` | proved | |
 | 18.28 | 37 | Remarque | $f_\infty = \mathrm{id}$ ⇒ powers of $\mathbb{Q}(2)$ | — | `frob_counterexample` | refuted | Same counterexample. |
 | 18.29 | 38 | — | comparison independent of $u$ | $K \simeq \mathbb{C}$ | — | not formalised | Hodge theory. |
-| 18.30 | 39 | boxed | $H^{p,q}(X)$ over archimedean $K$ | — | — | not formalised | $F^pH^{p+q}$ meant. |
+| 18.30 | 39 | boxed | $H^{p,q}(X)$ over archimedean $K$; margin $H^{*+} \simeq H^*(X_{\mathbb{C}\,\mathrm{top}}/\pi)$ | — | — | not formalised | $F^pH^{p+q}$ meant; margin by transfer. |
 | 18.31 | 40 | boxed | $\varphi_T$; $K_r$ totally real | — | — | not formalised | Hodge theory; embeddings. |
 | 18.32 | 42 | Pbs 1)–4) | comparison problems | — | — | conjecture | 3), 4): $p$-adic theories. |
-| 18.33 | 44 | — | $C \times C'$: bound 5, expected 6 | no CM | — | reading to check | $K$ undefined; right if $K = k(\beta)$. |
+| 18.33 | 44 | — | $C \times C'$: bound 5, expected 6 | no CM | — | reading to check | $K = k(\alpha,\beta)$ (p. 10): below $g + u = 9$ and $6$; open. |
 | 18.34 | 46–48 | — | $\deg\mathrm{tr} \le (n-1)\dim G$ | — | — | not formalised | Dimension theory. |
 | 18.35 | 48 | conjecture de Tate renforcée | Galois image open in $G(\widehat{\mathbb{Z}})$ | — | — | conjecture | Serre for non-CM elliptic curves. |
-| 18.36 | 48 | lemma (bracket) | generic element in $U.a$ | $U$ open | `exists_algebraicIndependent_mem_open`, `exists_generic_matrix`, `exists_generic_padic` | partial | $GL_n$ (Baire); general $G$ not. |
+| 18.36 | 48 | lemma (bracket) | generic element in $U.a$ | $U$ open | `exists_algebraicIndependent_mem_open`, `exists_generic_matrix`, `exists_generic_padic` | partial | $GL_n$ (Baire); p. 48's motivic $G$ not. |
 | 18.37 | 50 | — | generic places, commensurable lattices | 18.35, 18.36 | — | reading to check | |
 | 18.38 | 52 | — | $M^\mathbb{Z}_{\sigma v} = \dot\sigma M^\mathbb{Z}_v$ | — | — | not formalised | Lattices of a motive. |
 | 18.39 | 54 | — | $M^\mathbb{Z}_w = gM^\mathbb{Z}_v$ | fibre functors isomorphic | `smul_eq_smul_iff` | partial | $g$ mod stabiliser. |
@@ -549,16 +603,22 @@ hypotheses, as on the page. The exponent $\sigma$ in the box was confirmed on th
 6. **False** (18.22, p. 34). $H^*(X(\mathbb{R}), \mathbb{Q}) \neq V^f$: refuted in Lean in degree 0
    for the conic $x^2 + y^2 + z^2 = 0$ ($X(\mathbb{R}) = \emptyset$, $1 \in V^f$;
    `real_points_ne_invariants`); also for $\mathbb{P}^1_\mathbb{R}$ in degree 1, by hand.
-   $V^f = H^*(X(\mathbb{C})/\mathrm{conj})$, as p. 39's margin has it in both transcriptions.
+   $V^f = H^*(X(\mathbb{C})/\mathrm{conj})$, as p. 39's margin has it in both transcriptions. The
+   verdict reads $X(\mathbb{R})$ as the real points; with his own « $X_{\mathrm{top}} =
+   X_{\mathbb{C}\,\mathrm{top}}/\pi$ » of p. 39 the line holds, so p. 34's symbol may be a slip for that
+   space.
 7. **False** (18.25, 18.28, pp. 35, 37). $\mathbb{Q}(-1) \otimes \varepsilon$ over $\mathbb{R}$ has
    $F_\infty = 1$ and is not generated by even Tate twists. Finding
    `18-real-frobenius-trivial-converse`; in Lean in the Artin–Tate model $\mathrm{Rep}(G_m \times
-   \mathbb{Z}/2)$, $f_\infty = (-1, c)$ (`frob_counterexample`). The modernised reading repeats the
-   chain and needs the correction.
-8. **Doubt** (18.33, p. 44). The bound $5$ against the expected $6$: either the argument bounds a
-   smaller field than the periods ($k(\beta)$ for a point of a torsor under the parabolic $B$ of
-   dimension 5, and then it is right), or it contradicts the period conjecture. $K$ is not defined
-   on the leaf; *reading to check*.
+   \mathbb{Z}/2)$, $f_\infty = (-1, c)$ (`frob_counterexample`); the converse fails too, by $\mathbb{Q}(-2)
+   \otimes \varepsilon$ (`frob_counterexample_converse`). The modernised reading repeats the chain
+   and needs the correction. It also calls the Remarque of p. 37 « exacte » (« trivialement
+   exactement sur les twists pairs »), and explains the bound of p. 44 by the parabolic $B$
+   (« le parabolique $B$ suffit à majorer »), which p. 10 does not support (18.33). Flagged for the
+   next revision of the reading, not changed here.
+8. **Doubt** (18.33, p. 44). The bound $5$ against the expected $6$ (p. 11) or $g + u = 9$ (p. 10,
+   18.45), with $K = k(\alpha,\beta)$ as defined on p. 10. The period conjecture is open, so the gap
+   refutes nothing; which step of p. 44 gives $5$ is not on the leaf. *Reading to check*.
 9. **Doubt** (18.36, p. 48). Book II reads « ouvert cpt »; the lemma holds either way (proved in
    Lean for $GL_n$, `exists_generic_matrix`).
 10. **Reading** (18.31, p. 40). The reading's reservation « when $K$ is algebraic over $\mathbb{Q}$ »

@@ -125,3 +125,51 @@ Action: none.
 
 `python3 scripts/check_register.py --gap /home/user/grothendieckarchivesproofs` prints OK at the
 reviewed commits.
+
+## Answers
+
+Answered on 20 December 2026 in the register (edition), in a revision of
+`transcripts/18/batch-01.fr.tex`, and in GAP pull request #300 (merged), which adds one theorem
+and changes docstrings in `Folder18RealFrobenius.lean`; that file compiles with no error and no
+warning under the library's options with `warningAsError`. Facsimile read for the answers on
+p. 10 (lower half, at 300 dpi) and p. 44.
+
+- **p. 10, M1 (to correct): fixed.** The lower half of p. 10 is now transcribed from the
+  facsimile (Book II scan011 as a cross-check only): the fibration paragraph completed, the
+  commutative square, $\varphi = q(\alpha)$, $\psi = r(\gamma)$, the dimensions $g, u, b, \ell$, the
+  boxed diagram of bounds with $K = k(\alpha,\beta) = k(\beta,\gamma) = k(\gamma,\alpha)$, and the
+  boxed « Conj. de transcendance forte » with its seven consequences. Recorded in the file's header
+  and in `docs/review/revision-145/pages.json`. The three framed notes of the right column are left
+  for a later pass, and the file says so. New row **18.45**, *conjecture* (period conjecture,
+  with the Levi point $\beta$ counted; open; no Lean). New row « 18, 10 » in
+  `review/transcriptions.md`: on the facsimile the first two consequences are over $k$, not over
+  $K$ as in Book II.
+- **18.5: fixed.** Points to 18.45 as the unstruck form, which counts $k(\alpha,\beta)$ and $g + u$.
+- **18.33, M2 (to correct): fixed.** Rewritten with $K = k(\alpha,\beta)$ from p. 10: the bound
+  $\le 5$ falls short of $g + u = 9$ (p. 10) and of $\dim G - 1 = 6$ (p. 11); the conjecture is
+  open, so nothing is refuted; the step giving $5$ is not on the leaf. The « $\dim B = 5$ »
+  explanation and « right and contradicts nothing » are gone. The bracket is quoted as on the
+  facsimile and in ours (« alors qu'on s'att. à … 6 »), Book II's reading given beside it. Still
+  *reading to check*; Divergence 8 and the errata row rewritten to match. Re-read on the facsimile:
+  agreed.
+- **18.25, M3: fixed.** (a) The last $\Updownarrow$ also fails from right to left, now in Lean:
+  `frob_counterexample_converse` ($\mathbb{Q}(-2) \otimes \varepsilon$: $f_\infty = -1$, no tensor
+  power is $\mathbb{Q}(\pm1)$, not even Tate); $G \simeq G_m$ stays a hand check. « Not
+  contested » now covers only 18.23 and « $f_\infty = 1 \Rightarrow G \in \{G_m, e\}$ ». (b)
+  `IsEvenTate`: docstring clarified (holds for every Tate twist), no rename. (c) Closure under sums
+  and subquotients said to follow from semisimplicity. (d) The corrected class is said to be proved
+  for Artin–Tate motives only, the general case needing the Hodge conjecture (18.21). Errata row
+  updated.
+- **18.22, M4: fixed.** One sentence: the verdict reads $X(\mathbb{R})$ as the real points; with
+  his p. 39 space $X_{\mathbb{C}\,\mathrm{top}}/\pi$ the line holds; *refuted* stays. Same in
+  Divergence 6. The p. 39 margin ($H^{*+} \simeq H^*(X_{\mathbb{C}\,\mathrm{top}}/\pi)$) is attached
+  to 18.30, *not formalised*, true by transfer.
+- **18.36, M5: fixed.** p. 48 applies the lemma to the motivic $G$ ($g_i \in G(\widehat{\mathbb{Z}})$),
+  $GL(n)$ appears only on p. 46; the Lean covers $GL_n$, not p. 48's case. *Partial* stays.
+- **M6: flagged.** Divergence 7 now also records that `18.modern.tex` calls the Remarque of p. 37
+  « exacte » and explains p. 44 by the parabolic bound; the modernised reading is not changed here.
+- **18.27, 18.28 (remarks): kept.** Not asked to change; the review counts them as faithful.
+
+Totals: folder 18 has 45 rows (proved 2, refuted 3, partial 12, not formalised 12, conjecture 11,
+reading to check 5); the register's total is 736. `python3 scripts/check_register.py --gap
+<GAP at origin/main>` prints OK.
