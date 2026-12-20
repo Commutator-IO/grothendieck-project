@@ -445,6 +445,9 @@ proposed upstream to mathlib as draft pull requests, through
 | [`docs/cicm/`](docs/cicm/README.md) | *Formalising a Mathematician's Working Notes* — the statements formalised in Lean, for CICM (LNCS) | [/article/grothendieck-cicm.pdf](https://grothendieck.commutator.io/article/grothendieck-cicm.pdf) |
 | [`docs/conjectures/`](docs/conjectures/article.tex) | *Conjectures in Grothendieck's working notes* — dated first appearances, open questions, what can be formalised | not yet on the site |
 
+Before every Hexagon version an article goes through the
+[review checklist](docs/review-checklist.md) of issue #276.
+
 Each PDF is compiled locally and committed, excepted by name from `*.pdf` in
 `.gitignore`, since these are ours and not the fonds'. The deploy
 copies the served ones into `public/article/` (`npm run article-tei`, which
