@@ -9,6 +9,8 @@ Fix A and B before posting; fix C, or say why not.
 
 Articles change only by pull request. Review notes and this file may go to main directly.
 
+The registers of the long texts (`docs/registers/`) also go to main directly; check them with `python3 scripts/check_register.py --gap ../grothendieckarchivesproofs` (see [docs/registers/README.md](registers/README.md)).
+
 ## 0. Setup
 
 ```sh
