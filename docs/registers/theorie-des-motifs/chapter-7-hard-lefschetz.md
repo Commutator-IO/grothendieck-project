@@ -642,27 +642,27 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.29 | 32 | Formulaire A) | images, kernels of $L_X$, $\Lambda_X$ | hard Lefschetz | `DecompositionPrimitive.bas_mul_L`, `DecompositionPrimitive.lambda_mul_bas`, `mem_range_L_iff`, `lambda_apply_eq_zero_iff` | proved | From (6.7) and the degree. |
 | 16.30 | 32 | Formulaire B) (4) | $\Lambda_XL_X$, $L_X\Lambda_X$ | — | `mul_pseudoInverse`, `pseudoInverse_mul` | proved | = (6.7). |
 | 16.31 | 32 | Formulaire C) (5)–(7) | $\varphi_*\Lambda_Y\varphi^*$, $T_X$ | — | `formule_cinq`, `formule_sept` | partial | First equality of (5) is 16.37. |
-| 16.32 | 32 | Corollaire | $A(X\times X) \wedge C(Y) ⇒ C(X)$ | — | — | not formalised | Hyperplane sections, cycles on $X \times X$. |
+| 16.32 | 32 | Corollaire | $A(X\times X) \wedge C(Y) ⇒ C(X)$ | — | — | not formalised | Hyperplane sections, cycles on $X \times X$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.33 | 33 | Prop. | $P^i(X)$ vs $P^i(Y)$ | weak, hard Lefschetz | — | not formalised | Weak Lefschetz not in Mathlib. |
 | 16.34 | 33–35 | (Cor., Book II) | $H^*(Y)$ and $E^{n-1}$ | — | — | not formalised | « Cor » / « Car »; decomposition of $H^*(Y)$. |
 | 16.35 | 35 | Corollaire | $\operatorname{Ker}\varphi_*$, $\operatorname{Im}\varphi_*$, projection formulas | — | — | not formalised | Used as hypotheses on pp. 37–41. |
 | 16.36 | 37 | A) | $L_Y$, $\Lambda_Y$ via the identification | — | — | not formalised | A hypothesis of 16.37. |
 | 16.37 | 39 | boxed | $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$ | — | `formule_encadree_q`, `formule_encadree` | partial | From the formulas of p. 37. |
-| 16.38 | 39 | — | $C(X) ⇒ C(Y)$ | — | `C_X_implique_C_Y` | partial | « implique » over « équivaut à ». |
+| 16.38 | 39 | — | $C(X) ⇒ C(Y)$ | — | `C_X_implique_C_Y` | partial | « implique » over « équivaut à ». [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.39 | 39 | — | $\varphi_*p^{i,j}_Y\varphi^* = p^{i,j+1}_X$ | $D(Y)$ | — | reading to check | True with $\Lambda_Y$ inserted and $i + j < n - 1$ (Book II); false for $i + j = n - 1$ or with $L_Y$. |
-| 16.40 | 41 | — | $C(X) \iff C(Y) \wedge A^0(X \times Y)$; descent | — | `formule_page_41` | partial | Identity proved; equivalences not. |
-| 16.41 | 44 | Proposition | (i)–(iv bis) | $X$ polarised | — | not formalised | Cycles on products. |
+| 16.40 | 41 | — | $C(X) \iff C(Y) \wedge A^0(X \times Y)$; descent | — | `formule_page_41` | partial | Identity proved; equivalences not. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.41 | 44 | Proposition | (i)–(iv bis) | $X$ polarised | — | not formalised | Cycles on products. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.42 | 44–45 | Corollaire | (v), (vi) | — | — | not formalised | Rests on 16.41. |
 | 16.52 | 45 | margin, N.B. | transpose of the identity of p. 41 | — | `formule_marge_page_45` | partial | $\varphi^*L_X = L_Y\varphi^*$, $\varphi^*p^X_n = 0$ as hypotheses. |
-| 16.43 | 47 | Proposition | $C \iff$ a) $\iff$ b) | — | `inverse_mem_of_charpoly`, `inverse_Lefschetz_algebrique` | partial | b) ⇒ $C$ only; `hD` is not $D(X)$. |
-| 16.44 | 48 | NB | char. 0 simplification | char. 0 | `rationalite_car_zero`, `inverse_algebrique_car_zero` | partial | Comparison with rational cohomology is the hypothesis `h𝒜`. |
-| 16.45 | 48 | Corollary | $u^{-1}$ algebraic | $C(X)$, $C(X')$ | `inverse_Lefschetz_algebrique`, `classe_algebrique_of_image` | partial | Needs rationality (b). |
-| 16.46 | 48 | — | motives semi-simple; $C + I ⇒$ semi-simple | — | — | conjecture | Numerical case settled (Jannsen 1992). |
-| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero` | partial | $C(Y) ⇒ A''$ not formalised. |
-| 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd` | partial | Splitting hypothesis for $n$ odd. |
-| 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | — | not formalised | Rests on 16.48 and 16.41. |
+| 16.43 | 47 | Proposition | $C \iff$ a) $\iff$ b) | — | `inverse_mem_of_charpoly`, `inverse_Lefschetz_algebrique` | partial | b) ⇒ $C$ only; `hD` is not $D(X)$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.44 | 48 | NB | char. 0 simplification | char. 0 | `rationalite_car_zero`, `inverse_algebrique_car_zero` | partial | Comparison with rational cohomology is the hypothesis `h𝒜`. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.45 | 48 | Corollary | $u^{-1}$ algebraic | $C(X)$, $C(X')$ | `inverse_Lefschetz_algebrique`, `classe_algebrique_of_image` | partial | Needs rationality (b). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.46 | 48 | — | motives semi-simple; $C + I ⇒$ semi-simple | — | — | conjecture | Numerical case settled (Jannsen 1992). [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
+| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero` | partial | $C(Y) ⇒ A''$ not formalised. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd` | partial | Splitting hypothesis for $n$ odd. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | — | not formalised | Rests on 16.48 and 16.41. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.50 | 50–54 | Lemme | ring containing the Lefschetz inverses | — | `lefschetz_of_transposition`, `lemme_page_50` | proved | True; his step on $\zeta^{n-k}T_k$ fails. |
-| 16.51 | 50 | Corollaire | « $L$ » algebraic ⇔ inverses algebraic | — | `corollaire_page_50`, `corollaire_page_50_le` | proved | $\zeta^{n-i}$ for $\zeta^i$; page $1 \le i \le n$, Lean $i < n$ and $i \le n$. |
+| 16.51 | 50 | Corollaire | « $L$ » algebraic ⇔ inverses algebraic | — | `corollaire_page_50`, `corollaire_page_50_le` | proved | $\zeta^{n-i}$ for $\zeta^i$; page $1 \le i \le n$, Lean $i < n$ and $i \le n$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 
 ## 5. Divergences and doubts
 

@@ -1359,14 +1359,14 @@ pp. 115–116).
 | 10.18 | 10–11 | 6 | §14 criterion | — | — | reading to check | $\ge$; twist sign |
 | 10.19 | 11 | 6 | §15 a) | — | — | not formalised | core: $\mathrm{Tr}(P^{-1}c^{\mathsf T}Qc) > 0$ |
 | 10.20 | 11–12 | 6 | §15 b)–c) | $\varepsilon(C) = 1$ | — | not formalised | real algebraic groups |
-| 10.21 | 12 | 6/7 | Questions §16 | — | — | conjecture | Deligne–Milne §4 (§5 graded) |
+| 10.21 | 12 | 6/7 | Questions §16 | — | — | conjecture | Deligne–Milne §4 (§5 graded) [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.22 | 12 | 6 | NB §16 | $G$ connected | — | not formalised | see 10.26 |
 | 10.23 | 12 | 6 | Re NB, hodgien | — | — | reading to check | iff / if |
 | 10.24 | 13–14 | 7 | §17 | — | — | not formalised | real groups; core within reach |
 | 10.25 | 14 | 7 | §17, $\eta \ne 1$ | — | — | not formalised | real algebraic groups |
 | 10.26 | 15 | 7 | §18 torsor | $G'$ connected | — | not formalised | maximal compacts |
 | 10.27 | 16 | 6 | §19 free action | — | — | not formalised | centre ${}_2Z$ |
-| 10.28 | 16 | 6 | Question §19 | — | — | conjecture | |
+| 10.28 | 16 | 6 | Question §19 | — | — | conjecture | [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.29 | 18–20 | 6 | Notes anciennes | — | `transpose_form_eq`, `adj_adj` | proved | $\delta$ undefined on the page |
 | 10.30 | 22 | 6 | rules of $u^\varphi$ | — | `adj_add`, `adj_mul`, `adj_adj`, `adj_mul_form` | proved |  |
 | 10.31 | 23 | 6 | Riemann algebra | — | `adj_smul_form` | partial | form finer than involution |
@@ -1377,7 +1377,7 @@ pp. 115–116).
 | 10.36 | 27–28 | 6 | Abstraitement | — | — | reading to check | |
 | 10.37 | 29 | 6 | riemannien | — | — | not formalised |  |
 | 10.38 | 29–30 | 6 | cones $P_\alpha$ | — | — | not formalised | Hilbert algebras |
-| 10.39 | 30 | 6 | Question | — | — | conjecture | open |
+| 10.39 | 30 | 6 | Question | — | — | conjecture | open [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.40 | 59 | 3/5 | band $D(\Gamma)$ | — | — | not formalised | gerbes |
 | 10.41 | 60 | 3/5 | reconstruction | — | — | not formalised | his « A expliciter ! » |
 | 10.42 | 61 | 3 | a) | — | — | not formalised | Bourbaki, Algèbre VIII |
@@ -1388,17 +1388,17 @@ pp. 115–116).
 | 10.47 | 63–64 | 3 | not determined | — | `dihedral_not_iso_quaternion` | partial | $D_4 \not\simeq Q_8$; character tables not formalised |
 | 10.48 | 64 | 3/5 | diagonalisable band | — | — | not formalised | |
 | 10.49 | 64–65 | 3/5 | c) | mult. type | — | not formalised | $u(\xi)$ / $u_\sigma(\xi)$ |
-| 10.50 | 65 | 3/5 | Question | — | — | conjecture | |
+| 10.50 | 65 | 3/5 | Question | — | — | conjecture | [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.51 | 65 | 3/5 | Exemple 1 | finite Galois level | `NormOneTorus.torus_H2_injective`, `NormOneTorus.norm_one_torus_H2_injective`, `NormOneTorus.norm_one_torus_H2_injective_quadratic` | partial | limit, Br, tannakian conclusion missing |
 | 10.52 | 66 | 5/9 | 1 crystals | — | — | not formalised | crystalline site |
 | 10.53 | 66–67 | 5/9 | 2 $F$-crystals | — | — | not formalised | |
 | 10.54 | 67–68 | 9 | 3 effective | $k$ perfect | — | not formalised | $F$-isocrystals |
-| 10.55 | 68–70 | 5 | 4 $H_{\mathrm{cris}}$ | motives | — | conjecture | |
+| 10.55 | 68–70 | 5 | 4 $H_{\mathrm{cris}}$ | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 10.56 | 70 | 5 | Prop. 5.1 | — | — | not formalised | Katz 1973 |
 | 10.57 | 70–71 | 5 | Cor. 5.1 | $k$ perfect | — | not formalised | $F$-isocrystals |
 | 10.58 | 72 | 5 | Prop. 6.1 | — | — | not formalised | « A prouver »; Galois descent |
-| 10.59 | 72 | 5 | Question 6.2 | — | — | conjecture | answered for $k$ finite |
-| 10.60 | 73–74 | 5 | 7 | 6.2 | — | conjecture | conditional |
+| 10.59 | 72 | 5 | Question 6.2 | — | — | conjecture | answered for $k$ finite [map: T2](conjectures.md#t2-motives-over-finite-fields) |
+| 10.60 | 73–74 | 5 | 7 | 6.2 | — | conjecture | conditional [map: T2](conjectures.md#t2-motives-over-finite-fields) |
 | 10.61 | 74 | 9 | effectivity | — | — | not formalised | $\ge$ / $>$ |
 | 10.62 | 74–76 | 5 | 8.1 | — | — | not formalised | eigenvalue criterion within reach |
 | 10.63 | 76–77 | 5 | 8.2 | — | — | not formalised | |
@@ -1407,7 +1407,7 @@ pp. 115–116).
 | 10.66 | 78–79 | 5 | 8.5 | — | — | not formalised | |
 | 10.67 | 79 | 5 | 8.6 | — | — | not formalised | margin to check |
 | 10.68 | 80 | 5 | 9 slopes | — | — | not formalised | |
-| 10.69 | 80 | 5 | 9 « on devine » | $k$ perfect | — | conjecture | true |
+| 10.69 | 80 | 5 | 9 « on devine » | $k$ perfect | — | conjecture | true [map: T2](conjectures.md#t2-motives-over-finite-fields) |
 | 10.70 | 81 | 5 | p-divisible groups | — | — | not formalised | |
 | 10.71 | 81–82 | 5 | Prop. 10.1 | — | — | not formalised | |
 | 10.72 | 82–83 | 5 | 10.2 | — | — | not formalised | |
@@ -1418,7 +1418,7 @@ pp. 115–116).
 | 10.77 | 92 | 4 | Résumé | $\mathcal{M}$ semisimple | — | not formalised | rests on 10.75 |
 | 10.78 | 92 | 4 | complementary | — | — | not formalised | opposite parabolics |
 | 10.79 | 94 | 4 | Tate structure | — | — | reading to check | |
-| 10.80 | 94–95 | 4 | Exemple De Rham | motives | — | conjecture | |
+| 10.80 | 94–95 | 4 | Exemple De Rham | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 10.81 | 95 | 4/8 | Betti, Hodge | — | — | not formalised | |
 | 10.82 | 96 | 4 | $U \subset P \subset G$ | — | `bracket_mem_weight`, `mapsTo_eigenspace` | partial | Lie-algebra part |
 | 10.83 | 97 | 4 | $\mathfrak p$, $\mathfrak u$ | faithful $V$ | `fil_stable`, `fil_shift` | partial | sufficiency; sign slip |
@@ -1427,22 +1427,22 @@ pp. 115–116).
 | 10.86 | 98 | 4 | Remarque | — | — | not formalised | |
 | 10.87 | 101 | 3 | 1) $\underline{C}_M$ | — | — | not formalised | comodules |
 | 10.88 | 101 | 3 | central criterion | — | — | not formalised | « rang 2 » slip |
-| 10.89 | 102 | 3/8 | Hodge functor | motives | — | conjecture | |
+| 10.89 | 102 | 3/8 | Hodge functor | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 10.90 | 102 | 3/8 | 2) De Rham | — | — | not formalised | |
 | 10.91 | 103–104 | 4 | filtered dictionary | 10.75 | — | not formalised | same gap as 10.75 |
 | 10.92 | 104–105 | 4 | pro-unipotent $H'$ | countable | — | not formalised | |
 | 10.93 | 105 | 8 | 3) pré-Hodge | — | — | not formalised | bigradings |
-| 10.94 | 106 | 8 | Hodge conjecture | — | — | conjecture | open |
+| 10.94 | 106 | 8 | Hodge conjecture | — | — | conjecture | open [map: H1](conjectures.md#h1-hodge-conjecture) |
 | 10.95 | 106 | 8 | polarisation | — | — | not formalised | |
-| 10.96 | 107 | 8 | Question | — | — | conjecture | open |
+| 10.96 | 107 | 8 | Question | — | — | conjecture | open [map: H1](conjectures.md#h1-hodge-conjecture) |
 | 10.97 | 107 | 8 | semisimple | — | — | refuted | as written; true for polarisable ones (not in Lean) |
 | 10.98 | 107 | 8 | exercise | — | — | not formalised | |
-| 10.99 | 107 | 8 | 4) $f_\infty$ | — | — | conjecture | question |
+| 10.99 | 107 | 8 | 4) $f_\infty$ | — | — | conjecture | question [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.100 | 108 | 2/3 | 5) profinite | char. 0 | — | not formalised | « A prouver »; known |
 | 10.101 | 110 | 2 | Ind | — | — | not formalised | comodules |
 | 10.102 | 110–111 | 2 | $\underline{C}(G_T)$ | — | — | not formalised | |
 | 10.103 | 112 | 2 | $G(A) \to \mathrm{Aut}_\otimes$ | — | `TannakaDuality.FiniteGroup.equiv` (Mathlib, finite groups) | partial | surjectivity « à détailler »; finite groups in Mathlib |
-| 10.104 | 112 | 2 | Question | — | — | conjecture | settled over a field |
+| 10.104 | 112 | 2 | Question | — | — | conjecture | settled over a field [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.105 | 117 | 1 §1–2 | Définition | — | `rightUnitor_eq_leftUnitor_iff`, `braiding_unit_unit` | proved | Mathlib's symmetric monoidal preadditive categories |
 | 10.106 | 117 | 1 §1.3 | unit unique | — | `UnitData.hom_eq_of_compatible`, `UnitData.compatible_unique` | partial | uniqueness only |
 | 10.107 | 118 | 1 §4 | ⊗-functors, b) not from a) | — | `not_unit_of_tensor`, `unit_of_tensor_of_isIso` | partial | his corrected guess confirmed; invertible case proved; N.B. on $i$ not formalised |
@@ -1455,16 +1455,16 @@ pp. 115–116).
 | 10.114 | 121–122 | 1 §5.7, 2 | 8) twisted | — | — | not formalised | comodules, super algebras; his gap stays |
 | 10.115 | 122 | 2 | 9) group-likes | — | `acts_monoidally_iff`, `unitAct_eq_one_iff` | partial | elementwise criterion |
 | 10.116 | 123 | 2 | $\mu_2$ central | — | — | not formalised | Deligne 2002 |
-| 10.117 | 123 | 3 | 10) motives | standard conj. C | — | conjecture | |
-| 10.118 | 124 | 3 | Koko on motives | motives | — | conjecture | |
-| 10.119 | 124 | 5 | 11) gerbes | — | — | conjecture | char. 0 settled |
+| 10.117 | 123 | 3 | 10) motives | standard conj. C | — | conjecture | [map: S2](conjectures.md#s2-standard-conjecture-of-künneth-type) |
+| 10.118 | 124 | 3 | Koko on motives | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 10.119 | 124 | 5 | 11) gerbes | — | — | conjecture | char. 0 settled [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.120 | 125 | 2 | symmetry data $\sigma$ | — | — | not formalised | topological $U \hat\otimes U$; factor order a convention |
 | 10.121 | 126–127 | 2 | base change | — | — | not formalised | torsors |
 | 10.122 | 128 | 2 | Question | — | `twisted_group_algebra_not_comm`, `pauli_not_coboundary` | refuted | answered no on p. 130 |
-| 10.123 | 128 | 2 | $\tau$ invariant | — | — | conjecture | contradicted p. 130 |
-| 10.124 | 128–129 | 5 | intrinsic $F$ | — | — | conjecture | false in general |
+| 10.123 | 128 | 2 | $\tau$ invariant | — | — | conjecture | contradicted p. 130 [map: Q](conjectures.md#q-questions-on-tensor-categories) |
+| 10.124 | 128–129 | 5 | intrinsic $F$ | — | — | conjecture | false in general [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.125 | 129 | 3 | 12) a) | — | — | not formalised | $G$-graded categories not set up; the example is correct |
-| 10.126 | 129 | 2 | Question | rigidity | — | conjecture | settled |
+| 10.126 | 129 | 2 | Question | rigidity | — | conjecture | settled [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.127 | 130 | 3 | 12) b) | — | `pauli_not_coboundary` | partial | $H^2 \ne 0$ for $(\mathbb{Z}/2)^2$ |
 | 10.128 | 131 | 3 | constraints | — | — | not formalised | needs the category of $k(G)$-modules |
 | 10.129 | 131 | 3 | « sans doute » | — | `int_degree_eq_zero`, `two_eq_zero_of_int_graded` | reading to check | $\mathbb{Z}$-graded (n° 8): his guess holds; $\mathbb{Z}/2$-graded (margin p. 130): fails (super vector spaces) |
@@ -1473,10 +1473,10 @@ pp. 115–116).
 | 10.132 | 133 | 1 §6 | 13) | — | — | not formalised | $\mathrm{End}(F \otimes F) = U \hat\otimes U$ topological |
 | 10.133 | 134 | 1 App. | Théorème (Husemöller) | cocomplete | — | not formalised | Milnor–Moore |
 | 10.134 | 134–135 | 3 | Exemple 1 | — | — | not formalised | |
-| 10.135 | 135 | 3 | Exemple 2, conjecture | — | — | conjecture | « fini » false |
+| 10.135 | 135 | 3 | Exemple 2, conjecture | — | — | conjecture | « fini » false [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.136 | 136 | 2 | Corollaire | — | — | not formalised | rests on 10.133 |
 | 10.137 | 138 | 3 | $\underline{C}^{K'}$ | — | — | not formalised | base change of representations |
-| 10.138 | 139 | 3/6 | $(E_\varphi)^\vee$ | motives | — | conjecture | |
+| 10.138 | 139 | 3/6 | $(E_\varphi)^\vee$ | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 10.139 | 139 | 3 | $L_\chi^\vee \simeq L_\chi$ | — | `line_iso_iff`, `line_dual_iso_iff` | proved |  |
 | 10.140 | 142 | 3 | (1)–(3) | — | `res_comp`, `tensor_eq_res_diag` | proved |  |
 | 10.141 | 143 | 3 | (4)–(10) | — | `res_ind_sgn_ne` | refuted | (5) false (Mackey) |
@@ -1494,7 +1494,7 @@ pp. 115–116).
 | 10.153 | 151 | 3 | Chern ring | — | — | not formalised | Chern rings; « Il faudrait prouver » |
 | 10.154 | 152 | 3 | $CK(G)$ | — | — | not formalised | |
 | 10.155 | 153 | 3 | Proposition (torus) | — | — | not formalised | sign slip $1 - x^i t$ (both transcriptions) |
-| 10.156 | 154 | 3 | (5), (5 bis) | — | — | conjecture | Borel |
+| 10.156 | 154 | 3 | (5), (5 bis) | — | — | conjecture | Borel [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.157 | 156 | 1 §6, 2 | Lemme I | — | Mathlib `ModuleCat.ringEquivEndForget₂` | partial | case $\underline{C} = \mathrm{Mod}(R)$ |
 | 10.158 | 157–158 | 2 | permitted modules | — | — | reading to check | |
 | 10.159 | 159–160 | 2 | morphisms | — | — | not formalised | needs 10.157 in general |
@@ -1528,7 +1528,7 @@ pp. 115–116).
 | 10.187 | 196–197 | 3 | leading term | — | `xi_tensor_string` | partial | |
 | 10.188 | 197 | 3 | Proposition | — | `string_dual`, `xi_tensor_string` | partial | ring not formalised |
 | 10.189 | 168 | 2 | Conclusion (boxed) | $G$ total | `antipode_unique_of_total`; Mathlib `HopfAlgebra.antipode_mul_antidistrib` | partial | uniqueness and $s^\vee = s^{-1}$; coalgebra automorphism not formalised |
-| 10.190 | 131 | 3 | question, bialgebra example | — | — | conjecture | settled in characteristic 0 for moderate growth (Deligne 2002) |
+| 10.190 | 131 | 3 | question, bialgebra example | — | — | conjecture | settled in characteristic 0 for moderate growth (Deligne 2002) [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 
 **Totals (190 statements).** proved 9 · corrected 1 · refuted 9 · partial 35 · not formalised 99 ·
 conjecture 24 · reading to check 13.

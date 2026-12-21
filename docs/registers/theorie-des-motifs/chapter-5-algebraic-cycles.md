@@ -833,15 +833,15 @@ $k[x,y]/xy$, sketches) carries no statement.
 
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
-| 14.1 | 2 | 4°), structure d'effectivité | motives | — | conjecture | Conjectural category of motives (standard conjectures); items 1°–3° absent; the cone contains $\varepsilon$ (Book II). |
-| 14.2 | 2 | Axiome (finiteness) | motives | — | conjecture | Wished for and questioned (« (?!) »; Book II « ??? »); false as read for all motives (non-isogenous elliptic curves); end of the box « En tous cas … motifs effectifs de poids … tels que $G^\circ$ opère » (facsimile, Book II), last word illegible. |
+| 14.1 | 2 | 4°), structure d'effectivité | motives | — | conjecture | Conjectural category of motives (standard conjectures); items 1°–3° absent; the cone contains $\varepsilon$ (Book II). [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 14.2 | 2 | Axiome (finiteness) | motives | — | conjecture | Wished for and questioned (« (?!) »; Book II « ??? »); false as read for all motives (non-isogenous elliptic curves); end of the box « En tous cas … motifs effectifs de poids … tels que $G^\circ$ opère » (facsimile, Book II), last word illegible. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 14.3 | 4 | effective cocharacters, $\mathrm{Pl}(i)$ | motives | `Folder14.Effectivity.zero_mem_Pl`, `Folder14.Effectivity.add_mem_Pl`, `Folder14.Effectivity.tensor_mem_Pl`, `Folder14.Effectivity.mem_Pl_of_le`, `Folder14.Effectivity.singleton_mem_Pl_iff`, `Folder14.Effectivity.exists_twist_mem_Pl`, `Folder14.Effectivity.isEffective_comp`, `Folder14.Effectivity.isEffectivityStructure_Pl`, `Folder14.Effectivity.isEffectivityStructure_iInter` | partial | Weight model; Tannaka step not formalised; finite intersections; $E(n)$ (ours) vs $E(-n)$ (second transcription); intersections satisfy the axioms « sauf peut être » positivity of the grading (Book II). |
 | 14.4 | 6 | cones of cocharacters | motives | — | not formalised | Reductive groups, Weyl groups not in Mathlib. |
 | 14.5 | 8 | structures from cocharacters | motives | `Folder14.Effectivity.eff`, `Folder14.Effectivity.cone`, `Folder14.Effectivity.zero_mem_cone`, `Folder14.Effectivity.cone_add_mem`, `Folder14.Effectivity.cone_nsmul_mem`, `Folder14.Effectivity.cone_comp_mem`, `Folder14.Effectivity.cone_subset_halfSpace`, `Folder14.Effectivity.eff_cone_eff`, `Folder14.Effectivity.cone_eff_ne_even`, `Folder14.Effectivity.exists_twist_mem_eff`, `Folder14.Effectivity.pos_of_exists_twist_mem_eff` | partial | Saturation $C = \mathrm{cone}(\mathrm{eff}\,C)$ (ours); « automatiquement satisfaite ? »: no (`cone_eff_ne_even`); « strictement » ⟺ twist axiom proved for finite families; the polar-cone margin not formalised. |
-| 14.6 | 8–10 | $I(G) \to \mathrm{Eff}(G)$; Questions | motives | — | conjecture | Generalised Hodge conjecture (open); first map not injective as such. |
+| 14.6 | 8–10 | $I(G) \to \mathrm{Eff}(G)$; Questions | motives | — | conjecture | Generalised Hodge conjecture (open); first map not injective as such. [map: H2](conjectures.md#h2-generalised-hodge-conjecture) |
 | 14.7 | 12 | torus: $\dim S = 1$ | motives, polarisation | — | not formalised | True (Weil operator a Cartan involution, Deligne 1979, 1.1.15); his proof struck; real tori not in Mathlib. |
 | 14.8 | 14 | $K(T) = \mathbb{Z}[M]^\pi$ of finite type | — | `Folder14.Effectivity.finiteType_fixedPoints`, `Folder14.Effectivity.finiteType_K` | proved | Noether, via Artin–Tate. |
-| 14.9 | 14 | effective characters, finiteness over $\mathbb{Q}$ | motives | — | conjecture | Book II and facsimile: he sets out to prove finiteness over $\mathbb{Q}$ (torus case of 14.2); « Fausse » is the real analogue for $\dim T \ge 3$; « motivique ». Modern reading to revise. |
+| 14.9 | 14 | effective characters, finiteness over $\mathbb{Q}$ | motives | — | conjecture | Book II and facsimile: he sets out to prove finiteness over $\mathbb{Q}$ (torus case of 14.2); « Fausse » is the real analogue for $\dim T \ge 3$; « motivique ». Modern reading to revise. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 14.10 | 18–20 | Example E, $\Theta_0^2 = -2$ | — | `Folder14.theta0_sq`, `Folder14.thetaMatrix`, `Folder14.theta0_sq_model`, `Folder14.sign_flip` | proved | Only the intersection arithmetic: numbers on $A \times A$ as hypotheses, consistent by the matrix model; the geometric steps neither proved nor hypotheses; « K » read « tr » (degree) by the second transcription. |
 | 14.11 | 23 | Définition 1.1 | — | — | not formalised | Albanese equivalence; « [projectif] » bracketed (ours) or struck (second transcription). |
 | 14.12 | 23–27 | Proposition 1.2 (i)–(v) | — | — | not formalised | No cycles or intersection theory in Mathlib; (iii) « à vérifier »; (i) gives $\mathfrak{z} + \mathfrak{z}'$. |
@@ -859,12 +859,12 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.24 | 35–36 | N.B., algebraic homomorphisms | — | — | not formalised | Invertibility left as a question. |
 | 14.25 | 36 | Dualité | — | — | not formalised | « il faut vérifier » independence of the cycle; follows from 14.26 over $\mathbb{C}$. |
 | 14.26 | 37–38 | Théorème 3.1 | — | — | not formalised | « dém. pas faite »; true over $\mathbb{C}$ by Abel–Jacobi (by hand). |
-| 14.27 | 40–41 | Astuce de Tate | Tate conj. for divisors | — | not formalised | « pour tt $i$ » and $\mathfrak{g}$ (Book II, facsimile); true (Tate's argument); « Par Tate » vs « Pr. Tits » open. |
-| 14.28 | 43 | Conjecture A | — | — | conjecture | Lefschetz type; false for algebraic equivalence (Griffiths 1969); homological form open. |
-| 14.29 | 44 | Conjecture A', A' ⇒ A | — | — | conjecture | False for algebraic equivalence (Clemens 1983). |
-| 14.30 | 44 | Conjecture B | — | — | conjecture | Letter's form (mod algebraic equivalence) open; homological form (Hodge standard conjecture) known in char. 0, open in char. $p$. |
-| 14.31 | 44–46 | consequences of A, B; « Généralisation de A » (p. 45) | A, B | — | conjecture | « $\tau$ = num » false (Griffiths); numerical motives semisimple (Jannsen 1992); « Généralisation de A » false for algebraic equivalence (Griffiths' cycle, by hand). |
-| 14.32 | 45 | Conjecture A'' | — | — | conjecture | Stated equivalent to A'. |
+| 14.27 | 40–41 | Astuce de Tate | Tate conj. for divisors | — | not formalised | « pour tt $i$ » and $\mathfrak{g}$ (Book II, facsimile); true (Tate's argument); « Par Tate » vs « Pr. Tits » open. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 14.28 | 43 | Conjecture A | — | — | conjecture | Lefschetz type; false for algebraic equivalence (Griffiths 1969); homological form open. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.29 | 44 | Conjecture A', A' ⇒ A | — | — | conjecture | False for algebraic equivalence (Clemens 1983). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.30 | 44 | Conjecture B | — | — | conjecture | Letter's form (mod algebraic equivalence) open; homological form (Hodge standard conjecture) known in char. 0, open in char. $p$. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.31 | 44–46 | consequences of A, B; « Généralisation de A » (p. 45) | A, B | — | conjecture | « $\tau$ = num » false (Griffiths); numerical motives semisimple (Jannsen 1992); « Généralisation de A » false for algebraic equivalence (Griffiths' cycle, by hand). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.32 | 45 | Conjecture A'' | — | — | conjecture | Stated equivalent to A'. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.33 | 48–49 | Résumé | — | — | not formalised | Summary of 14.35–14.48. |
 | 14.34 | 50 | table of four cases | — | — | not formalised | $\varphi_X$ written for $\psi_X$ in case II. |
 | 14.35 | 51 | Théorème 1.1 | — | — | not formalised | Classical functoriality of Albanese. |
@@ -879,7 +879,7 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.44 | 61 | Proposition 2.3 | — | — | not formalised | « Vérification … par AQT »; same sign remark. |
 | 14.45 | 61–63 | Proposition 2.4 | — | — | not formalised | Denominator claim partly illegible, a gap. |
 | 14.46 | 63–64 | Corollaire 2.5 | — | — | reading to check | Torsion clause struck (ours) or kept (second transcription); open on the facsimile; both readings give a true corollary. |
-| 14.47 | 64–67 | Corollaire 2.6 (Lefschetz for $H^1$) | — | — | not formalised | Known (cf. Kleiman 1968). |
+| 14.47 | 64–67 | Corollaire 2.6 (Lefschetz for $H^1$) | — | — | not formalised | Known (cf. Kleiman 1968). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 14.48 | 67–69 | Proposition 2.7 (second) | — | — | not formalised | Converse of 2.4. |
 | 14.49 | 70 | Questions 1), 2) | — | — | not formalised | Questions on integral cycles. |
 | 14.50 | 72 | Kummer sequences | — | — | not formalised | Étale cohomology. |
@@ -889,8 +889,8 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.54 | 79 | 3) degree of an isogeny | — | `Folder14.alternatingMap_comp_basis`, `Folder14.det_eq_zero_iff_not_injective`, `Folder14.card_quotient_range_eq_natAbs_det` | partial | Top degree acts by the determinant; index = $|\det|$ over $\mathbb{Z}$, equal rank only; « contenu » of p. 82 = index in the saturation ($n \le n'$), not formalised; $\deg u = \det T(u)$ not formalised. |
 | 14.55 | 80–84 | image cycle, multivector | — | `Folder14.ιMulti_ne_zero`, `Folder14.ι_mul_ιMulti_eq_zero_iff`, `Folder14.range_eq_of_ιMulti_eq` | partial | Plücker part proved; image cycle class not; slips $\bigwedge^{2n-1}$, $\mathcal{C}(A)$. |
 | 14.56 | 86–88 | NS and homomorphisms | — | — | not formalised | The $\bigwedge^2$ identity is elementary. |
-| 14.57 | 88 | Question (algebraic classes) | — | — | reading to check | Book II « pour qu'une classe … soit algébrique » (criterion broken off); start uncertain; Tate conjecture for divisors on $A \times B$ (Tate 1966, Faltings 1983). |
-| 14.58 | 91 | Tableau des anneaux | — | `Folder14.CycleTable`, `Folder14.CycleTable.alg_le_tau`, `Folder14.CycleTable.tau_le_qlHom`, `Folder14.CycleTable.tau_le_num`, `Folder14.CycleTable.alb_le_tau`, `Folder14.mem_tauIdeal_iff_torsion` | conjecture | Several « ? »; mostly settled (Griffiths, Clemens, Mumford); conjecture D open; braces « Groupe fini ? » (divisors yes), « V.A. ? » (divisors, codim. 2), « $A_{\mathrm{alb}} \simeq A_{\mathrm{pic}}$ ? » (pic undefined) answered in the row. Lean: only the arrows, as inclusions of ideals. |
+| 14.57 | 88 | Question (algebraic classes) | — | — | reading to check | Book II « pour qu'une classe … soit algébrique » (criterion broken off); start uncertain; Tate conjecture for divisors on $A \times B$ (Tate 1966, Faltings 1983). [map: T1](conjectures.md#t1-tate-conjecture) |
+| 14.58 | 91 | Tableau des anneaux | — | `Folder14.CycleTable`, `Folder14.CycleTable.alg_le_tau`, `Folder14.CycleTable.tau_le_qlHom`, `Folder14.CycleTable.tau_le_num`, `Folder14.CycleTable.alb_le_tau`, `Folder14.mem_tauIdeal_iff_torsion` | conjecture | Several « ? »; mostly settled (Griffiths, Clemens, Mumford); conjecture D open; braces « Groupe fini ? » (divisors yes), « V.A. ? » (divisors, codim. 2), « $A_{\mathrm{alb}} \simeq A_{\mathrm{pic}}$ ? » (pic undefined) answered in the row. Lean: only the arrows, as inclusions of ideals. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.59 | 93–94 | Théorème de Mumford–Nakai | — | — | not formalised | Proof plan incomplete on the page; finding « 14-nakai-euler-characteristic-criterion ». |
 | 14.60 | 94 | Lemmes 1, 2 | — | — | not formalised | True for $X$ projective (steps of Nakai–Moishezon); « cf. lettre de Mumford ». |
 | 14.61 | 93 | critère numérique (margin) | — | — | not formalised | Over every integral subscheme: Nakai–Moishezon, true; for $X$ alone false for $d \ge 3$ ($\mathbb{P}(\mathcal{O} \oplus A)$ over Mumford's surface, by hand). |
@@ -900,23 +900,23 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.65 | 97 | higher dimension, Question | — | — | not formalised | Equivalence boxed without proof; for $d = 2$ the Question is answered no (Mumford's nef divisor). |
 | 14.66 | 99 | positivity of products | — | — | not formalised | Divisors: yes (Kleiman 1966); cone inclusion false (Debarre–Ein–Lazarsfeld–Voisin 2011). |
 | 14.67 | 102 | surface and hyperplane section | — | — | not formalised | Classical except the guess « en général $K$ fini ». |
-| 14.68 | 105–106 | local Lefschetz conjectures (1)–(3) | — | — | conjecture | $i = 1$: SGA 2, exp. XI. |
+| 14.68 | 105–106 | local Lefschetz conjectures (1)–(3) | — | — | conjecture | $i = 1$: SGA 2, exp. XI. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.69 | 106 | Problem (4) | — | — | not formalised | Problem. |
 | 14.70 | 106 | $N = 2$, « th. de Mumford–Hodge » | — | — | not formalised | Theorem (Mumford 1961). |
-| 14.71 | 107 | $N = 3$ | — | — | conjecture | Instances of 14.68. |
+| 14.71 | 107 | $N = 3$ | — | — | conjecture | Instances of 14.68. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.72 | 107–108 | $N = 4$ | — | `Folder14.injective_of_four`, `Folder14.bijective_not_forced` | partial | Injectivity follows (four lemma); « bij. » does not, and is false (completed node $xy = zw$, $\mathrm{Cl} = \mathbb{Z}$, by hand; references unchecked). |
-| 14.73 | 108 | $N = 2m+1$, $N = 2m$ | — | — | conjecture | Consequences of 14.68. |
-| 14.74 | 110 | global (1) restriction | — | — | conjecture | $2i = n-1$ as written false (quadric in $\mathbb{P}^3$); $i = 1$: SGA 2, exp. XII; no failing 0-cycle case ($n = 2$ « ok », p. 114). |
-| 14.75 | 110–111 | global (2) Gysin | — | — | conjecture | $2i = n-1$ is A' (Clemens); 0-cycles fail (K3 in $\mathbb{P}^3$). |
-| 14.76 | 111 | global (3) hard Lefschetz | — | — | conjecture | A of the letter (Griffiths). |
-| 14.77 | 112 | (2'), (3') | — | — | conjecture | $\dim E = 2n+1$ in both transcriptions, for $n+1$; (2') for 0-cycles false when $p_g > 0$ (Mumford; Bloch–Srinivas). |
+| 14.73 | 108 | $N = 2m+1$, $N = 2m$ | — | — | conjecture | Consequences of 14.68. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.74 | 110 | global (1) restriction | — | — | conjecture | $2i = n-1$ as written false (quadric in $\mathbb{P}^3$); $i = 1$: SGA 2, exp. XII; no failing 0-cycle case ($n = 2$ « ok », p. 114). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.75 | 110–111 | global (2) Gysin | — | — | conjecture | $2i = n-1$ is A' (Clemens); 0-cycles fail (K3 in $\mathbb{P}^3$). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.76 | 111 | global (3) hard Lefschetz | — | — | conjecture | A of the letter (Griffiths). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.77 | 112 | (2'), (3') | — | — | conjecture | $\dim E = 2n+1$ in both transcriptions, for $n+1$; (2') for 0-cycles false when $p_g > 0$ (Mumford; Bloch–Srinivas). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.78 | 113 | Théorème 4 ($\mathrm{cd}\,U \le \dim A$) | — | — | not formalised | Proof unfinished; Gabber's affine Lefschetz theorem, same bound (Astérisque 363–364, exp. XV, Cor. 1.2.4). |
-| 14.79 | 114–115 | checks $n = 2, 3, 4$ | — | — | conjecture | « ok » for 0-cycles rest on alb = rat (false); « question numérique » cases fail. |
-| 14.80 | 117 | hypotheses 1), 2) | — | — | conjecture | Both false over $\mathbb{C}$. |
-| 14.81 | 117 | consequences of 1), 2) | 1), 2) | — | conjecture | « est nul » (Book II, facsimile); consequences of false hypotheses. |
+| 14.79 | 114–115 | checks $n = 2, 3, 4$ | — | — | conjecture | « ok » for 0-cycles rest on alb = rat (false); « question numérique » cases fail. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.80 | 117 | hypotheses 1), 2) | — | — | conjecture | Both false over $\mathbb{C}$. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
+| 14.81 | 117 | consequences of 1), 2) | 1), 2) | — | conjecture | « est nul » (Book II, facsimile); consequences of false hypotheses. [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.82 | 119 | limited families in $K(X)$ | — | — | not formalised | (ii) ⇒ (iii) broken off; completed by boundedness of the kernels. |
 | 14.83 | 120, 122 | limited families of cycles | — | — | not formalised | Hilbert schemes; (v) ⇒ (i) false and not claimed. |
-| 14.84 | 125 | statements 1°–6° bis | — | — | conjecture | Compared, not asserted; false over $\mathbb{C}$ (Mumford 1969). |
+| 14.84 | 125 | statements 1°–6° bis | — | — | conjecture | Compared, not asserted; false over $\mathbb{C}$ (Mumford 1969). [map: L](conjectures.md#l-lefschetz-conjectures-for-chow-groups) |
 | 14.85 | 125, 127 | implications between them | — | `Folder14.extProd_mem_iff`, `Folder14.extProd_sub_deg_mem` | partial | 2° ⟺ 3° in Lean; others need Chow groups. |
 | 14.86 | 130 | $A(Y(y)) = \mathrm{Im}\,A(X) + \mathrm{Im}\,A(C)$ | — | — | not formalised | Argument on the page (blow-up formula). |
 

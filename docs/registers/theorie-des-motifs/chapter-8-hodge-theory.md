@@ -543,16 +543,16 @@ hypotheses, as on the page. The exponent $\sigma$ in the box was confirmed on th
 
 | No. | Page | Label | Content | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|---|
-| 18.1 | 4 | Descriptions conjecturales | realisations describing motives | — | — | conjecture | Programme. |
+| 18.1 | 4 | Descriptions conjecturales | realisations describing motives | — | — | conjecture | Programme. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 18.2 | 5 | — | two splittings, $\sigma_1^{-1}\sigma_2$ | — | — | reading to check | Labels doubtful. |
 | 18.3 | 8 | Twist de Tate | twist of a mixed Hodge structure | — | — | reading to check | Sign of $n$ differs; Gr misprint. |
 | 18.4 | 10 | — | torsors $P, P', P''$; Big over Fil | — | `cycle_relations` | partial | Cyclic relations only. |
-| 18.45 | 10 | Conj. de transcendance forte (boxed) | $\deg\mathrm{tr}\, k(\alpha,\beta)/k = g + u$, seven consequences | $k \subset \overline{\mathbb{Q}}$ | — | conjecture | Period conjecture with the Levi point; unstruck; open. |
-| 18.5 | 11 | Conjecture | $\deg\mathrm{tr}\,k(g_0) = \dim G - 1$ | — | — | conjecture | Period conjecture; leaf struck; unstruck form 18.45. |
-| 18.6 | 11 | Corollaire | $g_0$ generates $G''$ | 18.5 | — | conjecture | |
-| 18.7 | 12 | Question a) | $\deg\mathrm{tr}\,\mathbb{Q}(g) = 4$ or $2$ | $C$ over $\overline{\mathbb{Q}}$ | `EllipticPeriodConjecture`, `HasCM` | conjecture | Statement only; non-CM case. |
-| 18.8 | 12 | Question b) | locus of $g$ generates $G$ | — | — | conjecture | |
-| 18.9 | 12 | Question c), N.B. | splitting period transcendental | no CM | — | conjecture | Margin (CM) right. |
+| 18.45 | 10 | Conj. de transcendance forte (boxed) | $\deg\mathrm{tr}\, k(\alpha,\beta)/k = g + u$, seven consequences | $k \subset \overline{\mathbb{Q}}$ | — | conjecture | Period conjecture with the Levi point; unstruck; open. [map: P](conjectures.md#p-period-conjecture) |
+| 18.5 | 11 | Conjecture | $\deg\mathrm{tr}\,k(g_0) = \dim G - 1$ | — | — | conjecture | Period conjecture; leaf struck; unstruck form 18.45. [map: P](conjectures.md#p-period-conjecture) |
+| 18.6 | 11 | Corollaire | $g_0$ generates $G''$ | 18.5 | — | conjecture | [map: P](conjectures.md#p-period-conjecture) |
+| 18.7 | 12 | Question a) | $\deg\mathrm{tr}\,\mathbb{Q}(g) = 4$ or $2$ | $C$ over $\overline{\mathbb{Q}}$ | `EllipticPeriodConjecture`, `HasCM` | conjecture | Statement only; non-CM case. [map: P](conjectures.md#p-period-conjecture) |
+| 18.8 | 12 | Question b) | locus of $g$ generates $G$ | — | — | conjecture | [map: P](conjectures.md#p-period-conjecture) |
+| 18.9 | 12 | Question c), N.B. | splitting period transcendental | no CM | — | conjecture | Margin (CM) right. [map: P](conjectures.md#p-period-conjecture) |
 | 18.10 | 14–16 | boxed | $P_{\mathrm{an}} = 2i\pi P_{\mathrm{top}}$ | — | `residue_eq_two_pi_I` | partial | $\oint dz/z = 2i\pi$ only. |
 | 18.11 | 16 | Ex. | square with $(2i\pi)^{-p}$ commutes | — | — | not formalised | No singular/Hodge cohomology. Degree $i + p$ for $i + 2p$. |
 | 18.12 | 18 | — | $P^{(p)}_\sigma = (2i\pi)^{-p}P_{\mathrm{alg}}$ | $k \simeq \mathbb{C}$ | — | not formalised | No cycle class map. |
@@ -564,28 +564,28 @@ hypotheses, as on the page. The exponent $\sigma$ in the box was confirmed on th
 | 18.18 | 31 | — | Betti$(M)_K \simeq$ DR$(M)$, bigrading | — | — | not formalised | Hodge theory. |
 | 18.19 | 32 | — | independence of $u$; $\sigma\tau = f_\mathbb{R}$ | $\sigma\tau = \tau\sigma$ | `frob_of_commute` | partial | Reading says « dépend ». |
 | 18.20 | 33 | — | real Frobenius $f_\mathbb{R}$ | motive over $\mathbb{R}$ | `frob_conj_hodge`, `frob_conj_circle` | partial | $f h(\lambda) f^{-1} = h(\bar\lambda)$, $(*)$. |
-| 18.21 | 33 | — | $M \mapsto (V, f_\mathbb{R})$ fully faithful | Hodge conj. | — | conjecture | |
+| 18.21 | 33 | — | $M \mapsto (V, f_\mathbb{R})$ fully faithful | Hodge conj. | — | conjecture | [map: H1](conjectures.md#h1-hodge-conjecture) |
 | 18.22 | 34 | — | Betti tordu; $H^*(X(\mathbb{R})) = V^f$ | — | `inter_twisted_eq`, `real_points_ne_invariants` | refuted | $V \cap W = V^f$ true; conic without real point; holds for p. 39's $X_{\mathbb{C}\,\mathrm{top}}/\pi$. |
 | 18.23 | 35 | — | $f_\infty = 1 \iff \mathbb{R}(\alpha) = \mathbb{R}$ | $\bar\alpha = f_\infty\alpha$ | `real_iff_frob_eq_one` | partial | |
 | 18.24 | 35 | boxed | $\varepsilon(f_\infty) = -1$ | Tate motive in $M$ | `conj_two_pi_I`, `atChar_tate_frob` | partial | Realisation not formalised. |
-| 18.25 | 35 | boxed | $f_\infty = 1 \iff$ even Tate twists | Hodge conj. | `frob_counterexample`, `frob_counterexample_converse`, `isEvenTate_tprod`, `isEvenTate_dual` | refuted | $\mathbb{Q}(-1) \otimes \varepsilon$; converse $\mathbb{Q}(-2) \otimes \varepsilon$. |
+| 18.25 | 35 | boxed | $f_\infty = 1 \iff$ even Tate twists | Hodge conj. | `frob_counterexample`, `frob_counterexample_converse`, `isEvenTate_tprod`, `isEvenTate_dual` | refuted | $\mathbb{Q}(-1) \otimes \varepsilon$; converse $\mathbb{Q}(-2) \otimes \varepsilon$. [map: H1](conjectures.md#h1-hodge-conjecture) |
 | 18.26 | 36 | Motifs sur $\mathbb{R}$, boxed | $P$ = twist of $G$ by $f_\infty$ | — | `isCocycle_order_two`, `isCocycle_order_two_of_real` | partial | Twisted form not. |
 | 18.27 | 37 | — | $\mathbb{R}(\gamma) = \mathbb{R}(\alpha)$ | $\beta$ real | `real_iff_of_real` | proved | |
 | 18.28 | 37 | Remarque | $f_\infty = \mathrm{id}$ ⇒ powers of $\mathbb{Q}(2)$ | — | `frob_counterexample` | refuted | Same counterexample. |
 | 18.29 | 38 | — | comparison independent of $u$ | $K \simeq \mathbb{C}$ | — | not formalised | Hodge theory. |
 | 18.30 | 39 | boxed | $H^{p,q}(X)$ over archimedean $K$; margin $H^{*+} \simeq H^*(X_{\mathbb{C}\,\mathrm{top}}/\pi)$ | — | — | not formalised | $F^pH^{p+q}$ meant; margin by transfer. |
 | 18.31 | 40 | boxed | $\varphi_T$; $K_r$ totally real | — | — | not formalised | Hodge theory; embeddings. |
-| 18.32 | 42 | Pbs 1)–4) | comparison problems | — | — | conjecture | 3), 4): $p$-adic theories. |
-| 18.33 | 44 | — | $C \times C'$: bound 5, expected 6 | no CM | — | reading to check | $K = k(\alpha,\beta)$ (p. 10): below $g + u = 9$ and $6$; open. |
+| 18.32 | 42 | Pbs 1)–4) | comparison problems | — | — | conjecture | 3), 4): $p$-adic theories. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 18.33 | 44 | — | $C \times C'$: bound 5, expected 6 | no CM | — | reading to check | $K = k(\alpha,\beta)$ (p. 10): below $g + u = 9$ and $6$; open. [map: P](conjectures.md#p-period-conjecture) |
 | 18.34 | 46–48 | — | $\deg\mathrm{tr} \le (n-1)\dim G$ | — | — | not formalised | Dimension theory. |
-| 18.35 | 48 | conjecture de Tate renforcée | Galois image open in $G(\widehat{\mathbb{Z}})$ | — | — | conjecture | Serre for non-CM elliptic curves. |
+| 18.35 | 48 | conjecture de Tate renforcée | Galois image open in $G(\widehat{\mathbb{Z}})$ | — | — | conjecture | Serre for non-CM elliptic curves. [map: G](conjectures.md#g-motivic-galois-groups-and-open-image) |
 | 18.36 | 48 | lemma (bracket) | generic element in $U.a$ | $U$ open | `exists_algebraicIndependent_mem_open`, `exists_generic_matrix`, `exists_generic_padic` | partial | $GL_n$ (Baire); p. 48's motivic $G$ not. |
 | 18.37 | 50 | — | generic places, commensurable lattices | 18.35, 18.36 | — | reading to check | |
 | 18.38 | 52 | — | $M^\mathbb{Z}_{\sigma v} = \dot\sigma M^\mathbb{Z}_v$ | — | — | not formalised | Lattices of a motive. |
 | 18.39 | 54 | — | $M^\mathbb{Z}_w = gM^\mathbb{Z}_v$ | fibre functors isomorphic | `smul_eq_smul_iff` | partial | $g$ mod stabiliser. |
 | 18.40 | 56 | — | $\varphi_{v,\infty}$; cocycle identities | — | `IsCocycle`, `IsCocycleStd`, `isCocycle_iff_inv` | partial | Identity assumed, not derived. |
 | 18.41 | 58 | — | torsor $P_{v,k}$, form over $k_0$ | 18.40 | `twistedSMul`, `twistedSMul_mul`, `twistedSMul_mul_left` | partial | Descent to $k_0$ not. |
-| 18.42 | 58 | — | generic ⟺ Zariski-dense image | 18.5 | — | conjecture | |
+| 18.42 | 58 | — | generic ⟺ Zariski-dense image | 18.5 | — | conjecture | [map: P](conjectures.md#p-period-conjecture) |
 | 18.43 | 60 | — | density in $G(\mathbb{A}_\mathbb{C})$ | — | — | reading to check | |
 | 18.44 | 61 | boxed | change of place is a coboundary | $v$, $w$ $M$-equivalent | `Cohomologous`, `isCocycle_coboundary`, `cohomologous_equivalence`, `inv_coboundary`, `smul_eq_of_lattice`, `not_isCocycle_conj` | proved | His convention of p. 56. |
 

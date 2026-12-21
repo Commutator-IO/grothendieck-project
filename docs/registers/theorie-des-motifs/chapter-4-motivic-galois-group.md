@@ -509,42 +509,42 @@ complex places, a strong form of the Hodge conjecture combined with the period c
 | 13.7 | 6–7 | `G`-subordination, `𝒥` | | — | not formalised | Griffiths–Schmid. |
 | 13.8 | 8–10 | classification | | — | not formalised | |
 | 13.9 | 10–11 | `𝒥/Γ_0` | | — | not formalised | Analytic (Cartan); algebraic in the Hermitian case (Baily–Borel), not for non-classical flag domains (GRT 2014). |
-| 13.10 | 13 | letter | Tate | — | conjecture | Fixed part theorem for geometric families. |
+| 13.10 | 13 | letter | Tate | — | conjecture | Fixed part theorem for geometric families. [map: T1](conjectures.md#t1-tate-conjecture) |
 | 13.11 | 14 | question | | — | not formalised | Yes: `C × C`, `J(C) ~ E^g`, `E` CM; Hodge group commutative, the case he puts aside. First question (compact non-commutative `G`): open. |
 | 13.12 | 15–16 | P.S., `𝒥` | | — | not formalised | Griffiths–Schmid. |
-| 13.13 | 16–18 | `𝒥/Γ` | | — | conjecture | `𝒥/Γ` algebraic over `ℚ`: false for non-classical `𝒥` (GRT 2014); « no compact factor » ~ Deligne 2.1.1.3. |
-| 13.14 | 18 | Borel argument | GAGA yoga, Tate | — | not formalised | Resolved by Griffiths transversality (Amer. J. Math. 90, 1968). |
-| 13.15 | 19 | necessary condition | Tate, Hodge | — | conjecture | |
+| 13.13 | 16–18 | `𝒥/Γ` | | — | conjecture | `𝒥/Γ` algebraic over `ℚ`: false for non-classical `𝒥` (GRT 2014); « no compact factor » ~ Deligne 2.1.1.3. [map: V](conjectures.md#v-modular-varieties) |
+| 13.14 | 18 | Borel argument | GAGA yoga, Tate | — | not formalised | Resolved by Griffiths transversality (Amer. J. Math. 90, 1968). [map: V](conjectures.md#v-modular-varieties) |
+| 13.15 | 19 | necessary condition | Tate, Hodge | — | conjecture | [map: V](conjectures.md#v-modular-varieties) |
 | 13.16 | 19 | question | | — | not formalised | Borel density. |
 | 13.17 | 22–23 | connections | | `Grothendieck.Folder13.curvature_eq`, `Grothendieck.Folder13.integrable_iff` | partial | Matrices; Tannakian step not formalised. N.B. p. 23 (`ω_k` unique in char. 0): not formalised. |
 | 13.18 | 24 | `𝔫` | | `Grothendieck.Folder13.not_lie_subalgebra`, `Grothendieck.Folder13.lieSpan_le_commutant` | corrected | `𝔫` not a Lie subalgebra (`GL₂`, `ℚ(t)`); Lie span suffices. |
-| 13.19 | 26–27 | torsor of periods | standard conj. | — | conjecture | (12): `G'` for `G''`. Margin p. 27: `G' ≃ G''` not canonically (Book II). |
-| 13.20 | 27–28 | a)–g), 1)–3) | standard conj. | — | conjecture | 2) « motivique » (Book II, facsimile); « On ne sait pas expliciter ». |
-| 13.21 | 29 | image of `π` | Hodge | — | conjecture | « doit être alors » (facsimile): equality. |
+| 13.19 | 26–27 | torsor of periods | standard conj. | — | conjecture | (12): `G'` for `G''`. Margin p. 27: `G' ≃ G''` not canonically (Book II). [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 13.20 | 27–28 | a)–g), 1)–3) | standard conj. | — | conjecture | 2) « motivique » (Book II, facsimile); « On ne sait pas expliciter ». [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 13.21 | 29 | image of `π` | Hodge | — | conjecture | « doit être alors » (facsimile): equality. [map: H1](conjectures.md#h1-hodge-conjecture) |
 | 13.22 | 29 | `ψ` | | — | not formalised | `\overline{T^{pq}} = T^{qp}` (facsimile); the Hodge splitting, classical. |
 | 13.23 | 29 | `2iπ` | | — | not formalised | Period of `ℚ(1)`. |
-| 13.24 | 30–31 | converse | Hodge | — | conjecture | Not sufficient. |
+| 13.24 | 30–31 | converse | Hodge | — | conjecture | Not sufficient. [map: H1](conjectures.md#h1-hodge-conjecture) |
 | 13.25 | 33 | doubles réseaux | | `Grothendieck.Folder13.mem_inter_smul_iff` | partial | Sets with an action. |
 | 13.26 | 33–34 | `V^H = V^G` | | `Grothendieck.Folder13.inter_eq_invariants`, `Grothendieck.Folder13.inter_eq_iff`, `Grothendieck.Folder13.closure_pairs` | partial | Galois descent on points; `groupH`, `H` same invariants on `V`; `T'(W)`. |
-| 13.27 | 36 | A)–G), 1)–9) | Tate, Hodge | — | conjecture | 1): conjugate (second transcription). |
+| 13.27 | 36 | A)–G), 1)–9) | Tate, Hodge | — | conjecture | 1): conjugate (second transcription). [map: T1](conjectures.md#t1-tate-conjecture) |
 | 13.28 | 38 | 12) | | — | not formalised | Period map. |
-| 13.29 | 38 | 13), 13) | Hodge | — | conjecture | Two items numbered 13). |
-| 13.30 | 39 | 10) | Hodge | — | conjecture | MT group = motivic group. |
-| 13.31 | 39 | 16) | Hodge, 9) | — | conjecture | |
-| 13.32 | 40–43 | A)–E), N.B. | motives over S | — | conjecture | Questions; « Jugendtraum ? ». |
-| 13.33 | 45 | 1) a), b) | Hodge | — | conjecture | `ξ^*` faithful; margin: without the filtration? (period conjecture). |
-| 13.34 | 46 | 2) | Tate; Hodge | — | conjecture | Faltings for abelian varieties. |
-| 13.35 | 46 | 3) | Hodge | — | conjecture | |
-| 13.36 | 47 | 4) double réseau | | — | conjecture | Period conjecture; open (André 2004). Margin « `G` connexe ». |
+| 13.29 | 38 | 13), 13) | Hodge | — | conjecture | Two items numbered 13). [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 13.30 | 39 | 10) | Hodge | — | conjecture | MT group = motivic group. [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 13.31 | 39 | 16) | Hodge, 9) | — | conjecture | [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 13.32 | 40–43 | A)–E), N.B. | motives over S | — | conjecture | Questions; « Jugendtraum ? ». [map: G](conjectures.md#g-motivic-galois-groups-and-open-image) |
+| 13.33 | 45 | 1) a), b) | Hodge | — | conjecture | `ξ^*` faithful; margin: without the filtration? (period conjecture). [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 13.34 | 46 | 2) | Tate; Hodge | — | conjecture | Faltings for abelian varieties. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 13.35 | 46 | 3) | Hodge | — | conjecture | [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 13.36 | 47 | 4) double réseau | | — | conjecture | Period conjecture; open (André 2004). Margin « `G` connexe ». [map: P](conjectures.md#p-period-conjecture) |
 | 13.37 | 47 | `V^G ⊂ V ∩ g(V̄)` | | `Grothendieck.Folder13.invariants_subset_inter_smul` | proved | |
 | 13.38 | 47 | rank one | `π` transcendental | `Grothendieck.Folder13.tate`, `isAlgebraic_I`, `isAlgebraic_of_zpow` | partial | Lindemann as hypothesis; model not on the page (attribute « 13, 47 », Divergence 1). |
 | 13.39 | 48 | `R̄ ⊂ G_x` | | `Grothendieck.Folder13.fixed_inter_eq_invariants` | partial | As 13.26; `s^{-1}t` read `t s^{-1}` (errata); bar over `V` struck in Book II. |
 | 13.40 | 48 | 5) | | — | not formalised | « idiot ! »; « disjonction » (Book II). |
-| 13.41 | 49 | 6) | Tate or Hodge | — | conjecture | Double-level conjecture. |
+| 13.41 | 49 | 6) | Tate or Hodge | — | conjecture | Double-level conjecture. [map: P](conjectures.md#p-period-conjecture) |
 | 13.42 | 50 | a), b) | | — | not formalised | Classical. |
 | 13.43 | 50 | 1° | | — | not formalised | Artin motives: a) empty; b) empty iff `L` totally real (`M = ℚ[G]`). Book II, facsimile. |
 | 13.44 | 50 | 2° | | — | not formalised | A torus of dim `≥ 3`: `V'^T ≠ V'^{G'}`. Book II, facsimile. |
-| 13.45 | 51 | 3° | | — | conjecture | Question, open. |
+| 13.45 | 51 | 3° | | — | conjecture | Question, open. [map: P](conjectures.md#p-period-conjecture) |
 
 Totals: proved 3, corrected 1, partial 6, not formalised 17, conjecture 18; no reading to check,
 ready, gap or suspect left; 45 statements.

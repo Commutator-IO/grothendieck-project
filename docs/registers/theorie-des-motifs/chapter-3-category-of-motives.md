@@ -929,83 +929,83 @@ on the page).
 
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
-| 12.1 | 1 | § 2–3 | | — | conjecture | Standard conjectures; Jannsen for numerical motives. |
+| 12.1 | 1 | § 2–3 | | — | conjecture | Standard conjectures; Jannsen for numerical motives. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 12.2 | 1 | § 4 | | — | reading to check | Variance; exponent `°`. |
-| 12.3 | 1 | § 4 | | — | conjecture | Standard conjectures. |
-| 12.4 | 1 | § 5 | | — | conjecture | Universal property of pure motives. |
+| 12.3 | 1 | § 4 | | — | conjecture | Standard conjectures. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 12.4 | 1 | § 5 | | — | conjecture | Universal property of pure motives. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 12.5 | 2 | § 6 | | `Grothendieck.Folder12.page_two_twist_ne`, `twistWeight_corrected` | corrected | Twist `(i-n)/2`, not `(n-i)/2`. |
-| 12.6 | 2 | § 6 | Lefschetz | — | conjecture | Lefschetz standard conjecture. |
-| 12.7 | 2–3 | § 6 | resolution, standard conj. | — | conjecture | Generalised Hodge conjecture (coniveau). |
+| 12.6 | 2 | § 6 | Lefschetz | — | conjecture | Lefschetz standard conjecture. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 12.7 | 2–3 | § 6 | resolution, standard conj. | — | conjecture | Generalised Hodge conjecture (coniveau). [map: H2](conjectures.md#h2-generalised-hodge-conjecture) |
 | 12.8 | 3–4 | § 7 | | — | not formalised | Saavedra; Deligne–Milne. |
 | 12.9 | 4–5 | § 7, Cor. | | — | not formalised | Deligne 1990. |
 | 12.10 | 5 | § 8 | | — | not formalised | « à expliciter »; no cycles in Mathlib. |
-| 12.11 | 5–6 | § 8 | | — | conjecture | Standard conjectures. |
+| 12.11 | 5–6 | § 8 | | — | conjecture | Standard conjectures. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 12.12 | 6 | § 8 | | `Grothendieck.Folder12.no_ringHom_quaternion` | partial | No ring map `ℍ[ℚ] → M_2(ℚ)`; Deuring not formalised. |
-| 12.13 | 6 | § 8 | | — | conjecture | Standard conjectures. |
-| 12.14 | 6–8 | § 9, `(*)` | Tate, Hodge | — | conjecture | `(*)` epi, iso under Tate. |
-| 12.15 | 8–9 | § 9, NB | | — | conjecture | |
-| 12.16 | 9–11 | § 10 | | — | conjecture | Box formal given the data. |
-| 12.17 | 11 | § 10 | | — | conjecture | Tate conjecture. |
-| 12.18 | 11–12 | § 10 | | — | conjecture | Tate over finite fields. |
-| 12.19 | 12–13 | § 10 | | — | conjecture | |
+| 12.13 | 6 | § 8 | | — | conjecture | Standard conjectures. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 12.14 | 6–8 | § 9, `(*)` | Tate, Hodge | — | conjecture | `(*)` epi, iso under Tate. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.15 | 8–9 | § 9, NB | | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 12.16 | 9–11 | § 10 | | — | conjecture | Box formal given the data. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 12.17 | 11 | § 10 | | — | conjecture | Tate conjecture. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.18 | 11–12 | § 10 | | — | conjecture | Tate over finite fields. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.19 | 12–13 | § 10 | | — | conjecture | [map: T1](conjectures.md#t1-tate-conjecture) |
 | 12.20 | 14 | § 12 a) | | — | not formalised | Tannakian theorem. |
 | 12.21 | 14–15 | § 12 | | `Grothendieck.Folder12.barOp_i₁`, `page_fifteen_conj_ne` | corrected | `\overline{i_1(λ)} = i_2(λ̄)`. |
 | 12.22 | 15 | § 12 b), box | | `Grothendieck.Folder12.det_tate` | proved | |
 | 12.23 | 15–16 | § 12 c) | | `Grothendieck.Folder12.sub_one_pow_eq_zero` | partial | `H` unipotent; `H(α)` not built. |
 | 12.24 | 16–18 | § 13 | | — | not formalised | Mumford; Deligne. |
-| 12.25 | 18 | § 13 | | — | conjecture | Hodge conjecture. |
-| 12.26 | 22–25 | 1)–4) | | — | conjecture | Mixed motives. |
-| 12.27 | 25–27 | 5) | | — | conjecture | `ℤ_S` for `ℚ_S`; purity shift. |
-| 12.28 | 27–28 | 6) | | — | conjecture | Cancellation. |
-| 12.29 | 28 | 7) | | — | conjecture | |
-| 12.30 | 29 | 8) | | — | conjecture | Independence of `ℓ`. |
-| 12.31 | 29–30 | 8), boxes | `End(1) = ℚ` | — | conjecture | Conjecture C; Katz–Messing over finite fields. |
-| 12.32 | 30–33 | 9) 1° | | — | conjecture | Weight filtration. |
-| 12.33 | 33 | 9) | | — | conjecture | By twisting only even `i`; not called false. |
-| 12.34 | 34–35 | 9) b) | | — | conjecture | |
-| 12.35 | 35–36 | 10) | | — | conjecture | Settled negatively (Kummer, `DM`). |
+| 12.25 | 18 | § 13 | | — | conjecture | Hodge conjecture. [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 12.26 | 22–25 | 1)–4) | | — | conjecture | Mixed motives. [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.27 | 25–27 | 5) | | — | conjecture | `ℤ_S` for `ℚ_S`; purity shift. [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.28 | 27–28 | 6) | | — | conjecture | Cancellation. [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.29 | 28 | 7) | | — | conjecture | [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.30 | 29 | 8) | | — | conjecture | Independence of `ℓ`. [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.31 | 29–30 | 8), boxes | `End(1) = ℚ` | — | conjecture | Conjecture C; Katz–Messing over finite fields. [map: S2](conjectures.md#s2-standard-conjecture-of-künneth-type) |
+| 12.32 | 30–33 | 9) 1° | | — | conjecture | Weight filtration. [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.33 | 33 | 9) | | — | conjecture | By twisting only even `i`; not called false. [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.34 | 34–35 | 9) b) | | — | conjecture | [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.35 | 35–36 | 10) | | — | conjecture | Settled negatively (Kummer, `DM`). [map: X](conjectures.md#x-mixed-motives-over-a-base) |
 | 12.36 | 36 | 10) | | `Grothendieck.Folder12.mapDomain_injective_xi` | proved | |
 | 12.37 | 37–38 | 10) | | `Grothendieck.Folder12.SimpleClasses.xi_weight` | corrected | `ξ` of degree `2`. |
 | 12.38 | 38–39 | 10) | | `Grothendieck.Folder12.SimpleClasses.page_thirtynine_table_ne`, `mem_D_weight_iff`, `level_eq_iff` | corrected | Table and quotient recomputed; `⋃_{α ≥ 0}` for `α ≥ 1` in the definition of `σ_i` (`prim`). |
 | 12.39 | 39–40 | 10), N.B. | | `Grothendieck.Folder12.SimpleClasses.prim_decomposition_unique` | partial | Additive part only. |
-| 12.40 | 40 | 10) | | — | conjecture | Hodge standard conjecture. |
-| 12.41 | 41–42, 57 | 11) | `X` smooth | — | conjecture | Generalised Hodge conjecture; `n - p` for `n - 2p`. |
-| 12.42 | 42 | 11), box | | — | conjecture | |
-| 12.43 | 42–43 | 12) | | — | conjecture | Settled in char. 0 (Gillet–Soulé; Guillén–Navarro Aznar). |
+| 12.40 | 40 | 10) | | — | conjecture | Hodge standard conjecture. [map: S3](conjectures.md#s3-standard-conjecture-of-hodge-type) |
+| 12.41 | 41–42, 57 | 11) | `X` smooth | — | conjecture | Generalised Hodge conjecture; `n - p` for `n - 2p`. [map: H2](conjectures.md#h2-generalised-hodge-conjecture) |
+| 12.42 | 42 | 11), box | | — | conjecture | [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.43 | 42–43 | 12) | | — | conjecture | Settled in char. 0 (Gillet–Soulé; Guillén–Navarro Aznar). [map: X](conjectures.md#x-mixed-motives-over-a-base) |
 | 12.44 | 43, 51 | 12), questions | | — | not formalised | Questions. |
-| 12.45 | 44–46 | 12) | | — | conjecture | |
-| 12.46 | 47 | 12) | | — | conjecture | |
+| 12.45 | 44–46 | 12) | | — | conjecture | [map: X](conjectures.md#x-mixed-motives-over-a-base) |
+| 12.46 | 47 | 12) | | — | conjecture | [map: X](conjectures.md#x-mixed-motives-over-a-base) |
 | 12.47 | 47–48 | Question, Ex. | | — | not formalised | Questions; negative answers by hand. |
 | 12.48 | 49 | Remarque | | — | not formalised | Question; Enriques surface. |
 | 12.49 | 50 | | `X` smooth | `Grothendieck.Folder12.page_fifty_weight_le` | partial | Upper bound only. |
-| 12.50 | 52 | 13) | | — | conjecture | Tate conjecture. |
-| 12.51 | 52–53 | 13) | | — | conjecture | Weil (Deligne); Tate. |
-| 12.52 | 53–54 | 13), box | | — | conjecture | Kronecker step in Mathlib. |
-| 12.53 | 55–56 | 14) | | — | conjecture | Tate conjecture. |
+| 12.50 | 52 | 13) | | — | conjecture | Tate conjecture. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.51 | 52–53 | 13) | | — | conjecture | Weil (Deligne); Tate. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.52 | 53–54 | 13), box | | — | conjecture | Kronecker step in Mathlib. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.53 | 55–56 | 14) | | — | conjecture | Tate conjecture. [map: T1](conjectures.md#t1-tate-conjecture) |
 | 12.54 | 55 | 14) | | `Grothendieck.Folder12.commutant_commutant` | partial | Double commutant. |
-| 12.55 | 56 | 14), Question | | — | conjecture | Tate; Faltings for abelian varieties. |
-| 12.56 | 58 | | | — | conjecture | Motivic Lie algebra. |
-| 12.57 | 58 | | | — | conjecture | Settled negatively (homotheties; Bogomolov). |
-| 12.58 | 59–62 | 15) | | — | conjecture | Motivic cohomology. |
-| 12.59 | 62–63 | 15) 4° | | — | conjecture | Tate–Beilinson. |
-| 12.60 | 63–64 | box | | — | conjecture | Tate conjecture. |
-| 12.61 | 64, 70 | table | | — | conjecture | Inconsistent with p. 63; not refuted. |
-| 12.62 | 66–68 | dualité absolue | | — | conjecture | Motivic Artin–Verdier. |
+| 12.55 | 56 | 14), Question | | — | conjecture | Tate; Faltings for abelian varieties. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.56 | 58 | | | — | conjecture | Motivic Lie algebra. [map: G](conjectures.md#g-motivic-galois-groups-and-open-image) |
+| 12.57 | 58 | | | — | conjecture | Settled negatively (homotheties; Bogomolov). [map: G](conjectures.md#g-motivic-galois-groups-and-open-image) |
+| 12.58 | 59–62 | 15) | | — | conjecture | Motivic cohomology. [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
+| 12.59 | 62–63 | 15) 4° | | — | conjecture | Tate–Beilinson. [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
+| 12.60 | 63–64 | box | | — | conjecture | Tate conjecture. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.61 | 64, 70 | table | | — | conjecture | Inconsistent with p. 63; not refuted. [map: T1](conjectures.md#t1-tate-conjecture) |
+| 12.62 | 66–68 | dualité absolue | | — | conjecture | Motivic Artin–Verdier. [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
 | 12.63 | 68 | | | `Grothendieck.Folder12.finrank_ker_eq_finrank_coker_dual` | partial | Dimensions. |
-| 12.64 | 70 | | | — | conjecture | Tate; Deligne for vanishing. |
+| 12.64 | 70 | | | — | conjecture | Tate; Deligne for vanishing. [map: T1](conjectures.md#t1-tate-conjecture) |
 | 12.65 | 72 | | | `Grothendieck.Folder12.window_iff`, `page_seventytwo_ne` | corrected | `i = 1`: `ρ ≤ 0`, not `≤ 1`. |
-| 12.66 | 73–74 | 16), box | | — | conjecture | Finiteness of Ш(ℓ). |
-| 12.67 | 75–78 | (D), box | | — | conjecture | Brauer form. |
+| 12.66 | 73–74 | 16), box | | — | conjecture | Finiteness of Ш(ℓ). [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
+| 12.67 | 75–78 | (D), box | | — | conjecture | Brauer form. [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
 | 12.68 | 77 | NB | | — | not formalised | `H^2 ≠ 0`. |
-| 12.69 | 79 | | | — | conjecture | Birch–Swinnerton-Dyer. |
+| 12.69 | 79 | | | — | conjecture | Birch–Swinnerton-Dyer. [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
 | 12.70 | 81 | | | — | not formalised | Contradicts p. 77. |
 | 12.71 | 83 | | | — | not formalised | Kummer theory. |
-| 12.72 | 83 | | | — | conjecture | Artin's conjecture (Brauer). |
-| 12.73 | 85–87 | 17), axioms | | — | conjecture | Hodge standard conjecture. |
-| 12.74 | 87–88 | 17) | axioms | — | conjecture | Formal from 12.73. |
+| 12.72 | 83 | | | — | conjecture | Artin's conjecture (Brauer). [map: A](conjectures.md#a-absolute-cohomology-and-arithmetic) |
+| 12.73 | 85–87 | 17), axioms | | — | conjecture | Hodge standard conjecture. [map: S3](conjectures.md#s3-standard-conjecture-of-hodge-type) |
+| 12.74 | 87–88 | 17) | axioms | — | conjecture | Formal from 12.73. [map: S3](conjectures.md#s3-standard-conjecture-of-hodge-type) |
 | 12.75 | 89–90 | 18) | | `Grothendieck.Folder12.page_ninety_not_injective`, `not_injective_comp` | refuted | `L(k, 0) = 1`; `ℕ`/`ℤ` overwritten on pp. 89–90, `ℕ` read (with `ℤ` injective). |
 | 12.76 | 91–92 | 18) | Weil | — | not formalised | Trace formula. |
-| 12.77 | 92–93 | 18) | | — | conjecture | Tate. |
+| 12.77 | 92–93 | 18) | | — | conjecture | Tate. [map: T1](conjectures.md#t1-tate-conjecture) |
 | 12.78 | 94 | 18) | | — | not formalised | Programme. |
 | 12.79 | 100 | « inj ? » | | — | not formalised | Answer no. |
 | 12.80 | 103 | | | — | not formalised | Deligne. |
@@ -1019,7 +1019,7 @@ on the page).
 | 12.88 | 111 | Proposition 3.3 | | — | not formalised | `2n - P` slip. |
 | 12.89 | 112 | Proposition 4.2 | | — | not formalised | |
 | 12.90 | 112–113 | Théorème 5.1 | | — | not formalised | Weil II, decomposition. |
-| 12.91 | 113 | Corollaire 5.2 | Tate (semisimplicity) | — | conjecture | Semisimplicity of Frobenius. |
+| 12.91 | 113 | Corollaire 5.2 | Tate (semisimplicity) | — | conjecture | Semisimplicity of Frobenius. [map: T1](conjectures.md#t1-tate-conjecture) |
 | 12.92 | 113 | Corollaire 5.3 | | — | not formalised | |
 | 12.93 | 114 | Corollaire 5.4 | | — | not formalised | |
 | 12.94 | 115 | `E_2` bounds | | `Grothendieck.Folder12.PageBounds` | not formalised | Hypotheses in Lean. |
@@ -1032,22 +1032,22 @@ on the page).
 | 12.101 | 124 | Lemme 2 | | — | not formalised | |
 | 12.102 | 126–132 | Lemme 3 | resolution | — | not formalised | |
 | 12.103 | 132–136 | Proposition 1 | | — | reading to check | Index overwritten; `- 1` fails by hand. |
-| 12.104 | 139–140 | motifs lisses | | — | conjecture | |
+| 12.104 | 139–140 | motifs lisses | | — | conjecture | [map: X](conjectures.md#x-mixed-motives-over-a-base) |
 | 12.105 | 140–141 | | | — | not formalised | Question; Néron–Ogg–Šafarevič in dim. 1. |
 | 12.106 | 143–145 | enveloppe | | `Grothendieck.Folder12.toKaroubi_full_faithful`, `restriction_isEquivalence` | partial | Mathlib `Karoubi`; all functors. |
-| 12.107 | 145–147 | | semisimple `End` | `Grothendieck.Folder12.page_one_forty_six` | partial | p. 146 lemma; Jannsen not formalised. |
+| 12.107 | 145–147 | | semisimple `End` | `Grothendieck.Folder12.page_one_forty_six` | partial | p. 146 lemma; Jannsen not formalised. [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
 | 12.108 | 148 | | char. 0 | `Grothendieck.Folder12.isIdempotentElem_symmetriser` | partial | `S^n` only. |
 | 12.109 | 149 | | | — | not formalised | True; by hand. |
-| 12.110 | 149–151 | Exemple | hom = num, Hodge | — | conjecture | Standard conjectures C, D, Hodge. |
-| 12.111 | 151–153 | | | — | not formalised | Abstract; conjecture C in geometry. |
+| 12.110 | 149–151 | Exemple | hom = num, Hodge | — | conjecture | Standard conjectures C, D, Hodge. [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
+| 12.111 | 151–153 | | | — | not formalised | Abstract; conjecture C in geometry. [map: S2](conjectures.md#s2-standard-conjecture-of-künneth-type) |
 | 12.112 | 154 | Niveau | | — | not formalised | `K_{i+j,k}`. |
 | 12.113 | 155–156 | Duals | | `Grothendieck.Folder12.injective_iff_surjective_flip`, `injective_iff_surjective_self` | partial | Vector spaces; « ? » yes. |
 | 12.114 | 157 | Involutions | | `Grothendieck.Folder12.adj_mul`, `adj_adj`, `adj_change` | partial | Matrices. |
-| 12.115 | 160 | axioms | | — | conjecture | Hodge standard conjecture. |
-| 12.116 | 158 | | | `Grothendieck.Folder12.isSemisimpleRing_of_trace_pos`, `sign_eq_pow` | partial | Riemann ⇒ semisimple. |
+| 12.115 | 160 | axioms | | — | conjecture | Hodge standard conjecture. [map: S3](conjectures.md#s3-standard-conjecture-of-hodge-type) |
+| 12.116 | 158 | | | `Grothendieck.Folder12.isSemisimpleRing_of_trace_pos`, `sign_eq_pow` | partial | Riemann ⇒ semisimple. [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
 | 12.117 | 162 | (iii bis) | | `Grothendieck.Folder12.nonneg_quadratic_of_trace` | partial | Over `ℝ`. |
 | 12.118 | 164 | | | `Grothendieck.Folder12.trace_adj_comp` | partial | The trace identity. |
-| 12.119 | 166 | | | — | conjecture | Axioms of p. 160. |
+| 12.119 | 166 | | | — | conjecture | Axioms of p. 160. [map: S3](conjectures.md#s3-standard-conjecture-of-hodge-type) |
 | 12.120 | 111 | 3.2 | | — | not formalised | `ℓ`-adic sheaves. |
 
 Totals: proved 2, corrected 5, refuted 2, partial 16, not formalised 37, conjecture 55, reading to

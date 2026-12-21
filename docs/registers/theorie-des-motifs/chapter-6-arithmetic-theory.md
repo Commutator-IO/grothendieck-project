@@ -545,9 +545,9 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
-| 15.1 | 2 | fibre functors $T_\ell$, $T_p$ | motives over $\mathbb{F}_p$ | — | conjecture | Conjectural category of motives (standard conjectures). |
-| 15.2 | 2 | $F^0$ on motives of level 0 | motives over $\mathbb{F}_p$ | — | conjecture | Same. |
-| 15.3 | 2–4 | $G$ of multiplicative type, characters = Weil $p$-numbers | Tate and Tate–Honda conjectures | — | conjecture | Conjecture (Tate); page's conditions give a monoid. |
+| 15.1 | 2 | fibre functors $T_\ell$, $T_p$ | motives over $\mathbb{F}_p$ | — | conjecture | Conjectural category of motives (standard conjectures). [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 15.2 | 2 | $F^0$ on motives of level 0 | motives over $\mathbb{F}_p$ | — | conjecture | Same. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 15.3 | 2–4 | $G$ of multiplicative type, characters = Weil $p$-numbers | Tate and Tate–Honda conjectures | — | conjecture | Conjecture (Tate); page's conditions give a monoid. [map: T2](conjectures.md#t2-motives-over-finite-fields) |
 | 15.4 | 4 | torsion of $\Gamma' = \Gamma/(\mu \cdot p^{\mathbb{Z}})$ | — | `sq_mem_of_torsion`, `torsion_classes`, `sqrt_class_ne_one` | proved | On elements: torsion $\{1, [p^{1/2}]\}$. |
 | 15.5 | 4 | $H \simeq H^0 \times \mu_2$ | — | `splitting_bijective` | partial | Splitting on characters; tori not formalised. |
 | 15.6 | 6 | classification by $\xi_0 \in H^2(\mathbb{Q}, H)$ | motives; Giraud | — | not formalised | Non-abelian $H^2$ and gerbes are not in Mathlib. |
@@ -556,7 +556,7 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.9 | 8–10 | « Donc on connaît $\xi$ » | motives | — | not formalised | Gerbes; needs Ш² = 0 (not argued). |
 | 15.10 | 10 | N.B.: no fibre functor over $\mathbb{R}$ | motives | — | not formalised | Paragraph very lacunary. |
 | 15.11 | 12 | diagrams: $G^0 \to G \to \widehat{\mathbb{Z}}$, canonical Frobenius | motives | — | not formalised | Diagram sheet. |
-| 15.12 | 12 | $\mathrm{End}(M)$ of a simple motive | Tate conjecture | — | conjecture | Theorem for abelian varieties (Tate 1966). |
+| 15.12 | 12 | $\mathrm{End}(M)$ of a simple motive | Tate conjecture | — | conjecture | Theorem for abelian varieties (Tate 1966). [map: T1](conjectures.md#t1-tate-conjecture) |
 | 15.13 | 13 | $H^2(\mathbb{Q}, H)$ by Tate–Nakayama | — | — | not formalised | Tate cohomology of class formations not in Mathlib. |
 | 15.14 | 13 | $i^* \varepsilon^* = 2\,\mathrm{Id}$; Weil units | — | `weight_eps` | proved | Weight of $p^n$ is $2n$. |
 | 15.15 | 13 | $u = \zeta p^\nu$ a Weil unit ⇒ $\nu = 0$ | — | `weilUnit_eq` | proved | Absolute values. |
@@ -612,9 +612,9 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.65 | 75 | Proposition (independence of $X$) | (C) | — | not formalised | Proof given. |
 | 15.66 | 77 | Conclusion: the Brandt Picard category $\mathcal{B}$ | (C) | — | not formalised | Picard categories not in Mathlib. |
 | 15.67 | 80–81 | § 1, a)–e) | — | — | not formalised | Stacks of linear categories. |
-| 15.68 | 83 | $U^\circ$ is a compact torus | motives; polarisation | — | conjecture | Rests on the conjectural category of motives. |
-| 15.69 | 85 | $B = \prod L_i$ CM; $H^u$ compact | motives; polarisation | — | conjecture | Classical algebraic core. |
-| 15.70 | 87 | general band: $(\operatorname{Ker}\varepsilon)^\circ$ compact | motives | — | conjecture | — |
+| 15.68 | 83 | $U^\circ$ is a compact torus | motives; polarisation | — | conjecture | Rests on the conjectural category of motives. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 15.69 | 85 | $B = \prod L_i$ CM; $H^u$ compact | motives; polarisation | — | conjecture | Classical algebraic core. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 15.70 | 87 | general band: $(\operatorname{Ker}\varepsilon)^\circ$ compact | motives | — | conjecture | — [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 15.71 | 89 | a) ⟺ b) ⟺ c): $(T, f)$, $M \subset \overline{\mathbb{Q}}^*$, $(V, f)$ | — | — | not formalised | Tannakian duality for multiplicative type. |
 | 15.72 | 89–91 | a) ⇒ b) ⟺ c): absolute values $q^{j^*(m)/\alpha}$ | — | — | not formalised | Tori over $\mathbb{Q}$, $\mathbb{R}$. |
 | 15.73 | 91 | a) ⟺ a « positive » structure on $M$ | — | — | not formalised | Sentence cut. |
@@ -625,11 +625,11 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.78 | 95 | N.B.: $\lambda\bar\lambda = p^i$, $p$ not split ⇒ $\lambda = p^{i/2}\zeta$ | — | `rootOfUnity_of_isIntegral` | partial | Kronecker step; integrality from non-splitting assumed. |
 | 15.79 | 97 | the group $U$ of absolute units outside $p$ with $u\bar u = 1$ | — | — | not formalised | $S$-unit theorem not in Mathlib. |
 | 15.80 | 99 | necessary conditions for Frobenius eigenvalues | — | — | not formalised | Weil conjectures not in Mathlib. |
-| 15.81 | 99 | « Conjecture fondamentale » | — | — | conjecture | Weight 1: Honda–Tate. |
+| 15.81 | 99 | « Conjecture fondamentale » | — | — | conjecture | Weight 1: Honda–Tate. [map: T2](conjectures.md#t2-motives-over-finite-fields) |
 | 15.82 | 101 | $M(q)$, $G(q)$ and the transition maps | — | `IsWeilNumber.of_pow`, `IsWeilNumber.pow` | partial | Inclusions and transition maps. |
 | 15.83 | 103 | $M^\circ(q^\infty) \simeq M^\circ(q) \otimes \mathbb{Q} \simeq P/U$ | — | — | not formalised | True; direct limit not formalised. |
-| 15.84 | 105 | geometric form: the motivic Galois group of $\overline{\mathbb{F}}_p$ | — | — | conjecture | — |
-| 15.85 | 105 | « Conjecture affaiblie » | — | — | conjecture | Status in all weights not checked here. |
+| 15.84 | 105 | geometric form: the motivic Galois group of $\overline{\mathbb{F}}_p$ | — | — | conjecture | — [map: T2](conjectures.md#t2-motives-over-finite-fields) |
+| 15.85 | 105 | « Conjecture affaiblie » | — | — | conjecture | Status in all weights not checked here. [map: T2](conjectures.md#t2-motives-over-finite-fields) |
 | 15.86 | 107 | A) $L = K(x)$ totally imaginary ⟺ $(x - \bar x)^2$ totally negative | — | `totallyImaginary_iff` | proved | On elements. |
 | 15.87 | 107 | B) $x$ generates a CM field ⟺ $x \in \mathbf{Q}'(i) - \mathbf{Q}'$ | — | `condB_tfae` | proved | On elements; via A). |
 | 15.88 | 107 | C) $x \in \mathbf{Q}'(i)$, and 3) ⇒ 4) « ? » | — | `condC_iff`, `totallyPositive_of_isWeilien` | partial | 1) ⟺ 3) ⟹ 4); his « ? » open. |
@@ -672,9 +672,9 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.125 | 153 | $H^1(\mathbb{Q}, T)'$ for the torus of $\varphi(\rho\sigma) = -\varphi(\sigma)$ | — | — | not formalised | Tate–Nakayama not in Mathlib. |
 | 15.126 | 158 | totally positive units: index $2^\alpha$ | — | — | not formalised | True (signs at real places); not in Lean. |
 | 15.127 | 158 | abelianised Galois group | — | — | not formalised | Second kernel right for $\mathrm{Pic}(A)$; the first is that of the narrow class group (by hand). |
-| 15.128 | 158–160 | $G^\circ = \underline{A}^*/\mathfrak{N}$; Hodge structures at the places | motives | — | conjecture | Serre group of $K$. |
+| 15.128 | 158–160 | $G^\circ = \underline{A}^*/\mathfrak{N}$; Hodge structures at the places | motives | — | conjecture | Serre group of $K$. [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 15.129 | 162 | « Comment se relient ces structures de Hodge ?? » | motives | — | not formalised | Question. |
-| 15.130 | 164 | $H_\xi(V)$ and the Galois group of the Hodge structure | motives | — | conjecture | — |
+| 15.130 | 164 | $H_\xi(V)$ and the Galois group of the Hodge structure | motives | — | conjecture | — [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 15.131 | 169 | programme « À examiner » 0)–9) | motives | — | not formalised | Programme, not statements. |
 | 15.132 | 172 | $H^*(\widehat{\mathbb{Z}}, M)$ | — | — | not formalised | Profinite cohomology not in Mathlib. |
 | 15.133 | 172 | $H^1(\pi, \mathbb{Z}_\ell(n)) \simeq \mathbb{Z}_\ell/(1 - q^n)$; $w_\ell(q)$ | — | `dvd_one_sub_pow_iff` | partial | Arithmetic core; cohomology not. |
@@ -687,30 +687,30 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.140 | 175 | $H^1(X, \mathcal{D}iv_X) = 0$; Proposition 5.4 | — | — | not formalised | Le groupe de Brauer II. |
 | 15.141 | 175 | Corollaire 5.5: $\mathrm{Br}(X) \hookrightarrow \mathrm{Br}(K)$ | — | — | not formalised | Le groupe de Brauer II. |
 | 15.142 | 175 | Théorème 5.6 a) | — | — | not formalised | Le groupe de Brauer I–II. |
-| 15.143 | 182 | $\mathbb{R}$-motivic points: $c(s')$ and $u(s')$ | motives | — | conjecture | Framework sketch. |
-| 15.144 | 184 | compatibility of the $\pi$-structures | motives; Tate conj. | — | conjecture | — |
+| 15.143 | 182 | $\mathbb{R}$-motivic points: $c(s')$ and $u(s')$ | motives | — | conjecture | Framework sketch. [map: M](conjectures.md#m-the-category-of-pure-motives) |
+| 15.144 | 184 | compatibility of the $\pi$-structures | motives; Tate conj. | — | conjecture | — [map: T1](conjectures.md#t1-tate-conjecture) |
 | 15.145 | 186 | eigenvalues of the Frobenius $f(s')$ are algebraic integers | motives | — | not formalised | Theorem for varieties. |
-| 15.146 | 190 | 1°) canonical points $\xi_\ell$, $\xi_p$, $\xi_p^0$ in characteristic $p$ | integral motives | — | conjecture | Motives with integral coefficients are conjectural. |
-| 15.147 | 190 | uniqueness of points (Lang); $T_\infty(k)$ | integral motives | — | conjecture | His expectation (« sans doute »); $\ell$-adic part Lang + Hensel for smooth groups. |
+| 15.146 | 190 | 1°) canonical points $\xi_\ell$, $\xi_p$, $\xi_p^0$ in characteristic $p$ | integral motives | — | conjecture | Motives with integral coefficients are conjectural. [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
+| 15.147 | 190 | uniqueness of points (Lang); $T_\infty(k)$ | integral motives | — | conjecture | His expectation (« sans doute »); $\ell$-adic part Lang + Hensel for smooth groups. [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
 | 15.148 | 192 | dependence on geometric points; $\pi_1$, $F$, $V$ | integral motives | — | not formalised | — |
-| 15.149 | 194 | 2°) mixed characteristic: conjectured relation $\xi_{y,p}$ / $\xi_{x,p} \otimes W(k)$ | integral motives | — | conjecture | — |
-| 15.150 | 194–196 | (iii) $\xi_{x,\infty}$ by Hodge–de Rham; points over $\mathbb{Q}$ | integral motives | — | conjecture | — |
-| 15.151 | 198–200 | (iv) complex and real points: $\xi_{x,\mathbb{Z}}$ | integral motives | — | conjecture | — |
-| 15.152 | 202 | types, $\tau = \tau'\tau''$, Frobenius at infinity | integral motives | — | conjecture | His expectation; both « à vérifier » theorems for realisations (Deligne 1979). |
-| 15.153 | 204 | N.B.: the Hodge conjecture as $\xi_{\mathbb{Q}} \cap F^\rho \cap f_\infty F^\rho$ | integral motives | — | conjecture | This form false (Grothendieck 1969). |
+| 15.149 | 194 | 2°) mixed characteristic: conjectured relation $\xi_{y,p}$ / $\xi_{x,p} \otimes W(k)$ | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
+| 15.150 | 194–196 | (iii) $\xi_{x,\infty}$ by Hodge–de Rham; points over $\mathbb{Q}$ | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
+| 15.151 | 198–200 | (iv) complex and real points: $\xi_{x,\mathbb{Z}}$ | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
+| 15.152 | 202 | types, $\tau = \tau'\tau''$, Frobenius at infinity | integral motives | — | conjecture | His expectation; both « à vérifier » theorems for realisations (Deligne 1979). [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
+| 15.153 | 204 | N.B.: the Hodge conjecture as $\xi_{\mathbb{Q}} \cap F^\rho \cap f_\infty F^\rho$ | integral motives | — | conjecture | This form false (Grothendieck 1969). [map: H2](conjectures.md#h2-generalised-hodge-conjecture) |
 | 15.154 | 206 | distinct places give non-isomorphic $\xi_{x,\mathbb{Z}}$ — « faux » | integral motives | — | not formalised | Withdrawn by him (« faux »). |
 | 15.155 | 206–208 | Définition: motivic point; types of points | integral motives | — | not formalised | Definitions. |
 | 15.156 | 210 | Questions: points and motivic points | integral motives | — | not formalised | Questions. |
-| 15.157 | 212 | discrete motivic fundamental group; finiteness by Borel | integral motives | — | conjecture | — |
-| 15.158 | 214 | full faithfulness from Hodge + Tate; Serre's example | integral motives; Hodge, Tate | — | conjecture | Rests on the Hodge conjecture. |
-| 15.159 | 216 | rigidity: $X \to \mathcal{M}$ determined by one point and $\pi_1$ | integral motives | — | conjecture | — |
+| 15.157 | 212 | discrete motivic fundamental group; finiteness by Borel | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
+| 15.158 | 214 | full faithfulness from Hodge + Tate; Serre's example | integral motives; Hodge, Tate | — | conjecture | Rests on the Hodge conjecture. [map: H1](conjectures.md#h1-hodge-conjecture) |
+| 15.159 | 216 | rigidity: $X \to \mathcal{M}$ determined by one point and $\pi_1$ | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
 | 15.160 | 218 | two archimedean places: a) over $k_0$, b) | integral motives | — | not formalised | Reading partly uncertain. |
 | 15.161 | 220 | countable $k$: $\varprojlim \pi^1(x_i, y_i) \ne \emptyset$ | integral motives | `nonempty_limit` | partial | Limit lemma; path sets not. |
-| 15.162 | 220 | 2) $E \ne k_0$: non-isomorphic restrictions « je pense » | integral motives | — | conjecture | — |
+| 15.162 | 220 | 2) $E \ne k_0$: non-isomorphic restrictions « je pense » | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
 | 15.163 | 222 | conjugate varieties with non-isomorphic $H^*(\cdot, \mathbb{Z})$ | — | — | not formalised | Question. |
-| 15.164 | 222 | torsors $P_v$; $v \ne v' \Rightarrow P_v \ne P_{v'}$ | integral motives | — | conjecture | — |
+| 15.164 | 222 | torsors $P_v$; $v \ne v' \Rightarrow P_v \ne P_{v'}$ | integral motives | — | conjecture | — [map: Z](conjectures.md#z-integral-motives-and-the-motivic-fundamental-group) |
 | 15.165 | 224 | is a motive determined by its fibre functor with Hodge structure? | motives | — | not formalised | Question. |
-| 15.166 | 226 | which functors to Hodge structures are motivated? | motives; Hodge conj. | — | not formalised | Question; the folder ends. |
+| 15.166 | 226 | which functors to Hodge structures are motivated? | motives; Hodge conj. | — | not formalised | Question; the folder ends. [map: H1](conjectures.md#h1-hodge-conjecture) |
 
 Totals (166 statements): proved 8, corrected 0, refuted 1, partial 22, not formalised 108, ready 0, gap 0, suspect 0, conjecture 26, reading to check 1.
 
