@@ -96,13 +96,14 @@ the convolution unit $\eta\varepsilon$) were removed: neither is false on the pa
 ## 14
 
 Statements of folder 14 found false, incomplete or mis-written, from the literature and the
-modernised reading; nothing here is checked in Lean yet. The number is that of
+modernised reading; in step 8 of #235 the asserted ones were checked against the page, and the row
+of p. 107 has Lean for its valid part. The number is that of
 [chapter 5](chapter-5-algebraic-cycles.md) (`—` for a slip inside a statement or outside the
 count); the status is only in the chapter.
 
 | No. | Page | What fails | Lean | Corrected form |
 |---|---|---|---|---|
-| 14.2 | 2 | Finitely many types of effective motives of each weight: false for all motives (non-isogenous elliptic curves). | — | Within a subcategory of finite type. |
+| 14.2 | 2 | Finitely many types of effective motives of each weight, an axiom he questions (« (?!) »): false as read for all motives (non-isogenous elliptic curves). | — | Within a subcategory of finite type. |
 | 14.3 | 4 | « $E(n)$ » where the twist $E(-n)$ is meant (as on p. 2; the second transcription has $E(-n)$). | — | $E(-n) \in \mathrm{Pl}(i)$ for $n \gg 0$. |
 | — | 23, 25 | $S_Y$ for $S_T$ (old name of the parameter variety). | — | $S_T$. |
 | 14.12 | 25 | Announces $\mathfrak{z} - \mathfrak{z}'$, computes $\mathfrak{z} + \mathfrak{z}'$ (the step $-\mathfrak{z}$ is struck). | — | Closure under sums and negatives. |
@@ -113,15 +114,16 @@ count); the status is only in the chapter.
 | 14.34, 14.42 | 50, 58 | $\varphi_X$ for $\psi_X$ (case II); $\varphi_X^{(1)}$ for $\varphi_Y^{(1)}$. | — | — |
 | 14.55 | 82, 80 | $\bigwedge^{2n-1}$ for $\bigwedge^{2n-i}$; $\mathcal{C}^{n'-n}(A)$ for $\mathcal{C}^{n'-n}(A')$. | — | — |
 | 14.58 | 91 | $A_\tau \simeq A_{\mathrm{num}}$, $A_\tau \simeq A_{\mathrm{hom}}$, $\mathrm{CH} \simeq A_{\mathrm{alb}}$ (« ? »): false (Griffiths, Clemens, Mumford). | — | — |
-| 14.61 | 93 | Numerical criterion $D \cdot C > 0$, $D^d > 0$ omits the intermediate conditions. | — | Nakai–Moishezon: $D^{\dim V} \cdot V > 0$ for all $V$. |
+| 14.61 | 93 | Numerical criterion $D \cdot C > 0$, $D^d > 0$ (a margin; sufficiency not asserted): as a criterion it omits the intermediate conditions for $d \ge 3$. | — | Nakai–Moishezon: $D^{\dim V} \cdot V > 0$ for all $V$. |
 | 14.63 | 95 | « $\ell(nx) \ge 2$ si $n$ grand » for effectivity. | — | $h^0(nx) \ge 1$ for some $n$. |
 | 14.64 | 95 | Question $x \cdot P > 0 \Rightarrow x$ ample: answered no (Mumford's example, $D^2 = 0$). | — | Nakai: $x \cdot P > 0$ and $x^2 > 0$. |
+| 14.65 | 97 | Question $\alpha_{d-1}(P_{d-1}^{+\circ}) \subset P_1^+$: for $d = 2$, nef classes need not be effective (Mumford's divisor, $D^2 = 0$). | — | Nef classes lie in $\overline{P^+}$; ample ones in $P^+$. |
 | 14.66 | 99 | $P_i^{+\circ} P_j^{+\circ} \subset P_{i+j}^{+\circ}$: false in higher codimension (Debarre–Ein–Lazarsfeld–Voisin 2011). | — | True for divisors (Kleiman 1966). |
-| 14.72 | 107 | $N = 4$: « $\mathcal{A}^1(X) \to \mathcal{A}^1(Y)$ bij. »: false (3-dimensional node, $\mathrm{Pic}(X) = 0$, $\mathrm{Pic}(Y) = \mathbb{Z}$). | — | Injective. |
+| 14.72 | 107 | $N = 4$: « $\mathcal{A}^1(X) \to \mathcal{A}^1(Y)$ bij. »: does not follow from his premises and is false (3-dimensional node, $\mathrm{Pic}(X) = 0$, $\mathrm{Pic}(Y) = \mathbb{Z}$, by hand). | `injective_of_four`, `bijective_not_forced` | Injective (his table of p. 106). |
 | 14.74 | 110 | $2i = n-1$: « $\mathcal{A}^i_a(X) \to \mathcal{A}^i_a(Y)$ bijectif »: false (quadric in $\mathbb{P}^3$). | — | Bijective on classes algebraically equivalent to zero. |
 | 14.74, 14.75, 14.79 | 110–115 | The parts on 0-cycles: false over $\mathbb{C}$ when $p_g > 0$ (Mumford 1969); $\mathrm{CH}_0$ of a K3 section of $\mathbb{P}^3$. | — | — |
 | 14.77 | 112 | $\dim E = 2n+1$ (both transcriptions); exponents of $L$ in the primitive parts. | — | $\dim E = n+1$; $L^{n-2i+1}$, $L^{n-2i+2}$. |
-| 14.80, 14.84 | 117, 125 | Hypotheses 1), 2) and the statements 1°–6° bis: false over $\mathbb{C}$ (Griffiths, Clemens; Mumford). | — | — |
+| 14.80, 14.84 | 117, 125 | Hypotheses 1), 2) and the statements 1°–6° bis (compared, not asserted): false over $\mathbb{C}$ (Griffiths, Clemens; Mumford). | — | — |
 | 14.83 | 120 | « $Z \in M$ » for $Z \in M'$. | — | — |
 | 14.86 | 130 | $y'$ for $y_y = i'^*_y(y')$. | — | — |
 

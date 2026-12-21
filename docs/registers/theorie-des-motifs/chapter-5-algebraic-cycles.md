@@ -3,7 +3,9 @@
 *Théorie des cycles algébriques : conjectures de Hodge, Tate, Lefschetz, Weil : notes manuscrites
 (s.d.), lettre (1965)*, Montpellier, Grothendieck fonds, folder 14 (131 pages, dated by the
 archive 1965 to about 1971). Lean: `Grothendieck/AlgebraicGeometry/Folder14AlbaneseProduct.lean`
-(page 29 only). Issue #235, steps 0 and 1. [Back to the register](README.md).
+(page 29), and, from step 8 (GAP #301), `Folder14Effectivity.lean` (pp. 2–14), `Folder14Cycles.lean`
+(pp. 18–20, 33, 91, 107, 125), `Folder14Exterior.lean` (pp. 79–84), `Folder14Cones.lean` (p. 95).
+Issue #235, steps 0, 1 and 8. [Back to the register](README.md).
 
 ## 1. What the chapter does
 
@@ -33,8 +35,14 @@ algebraic, homological, numerical), correspondences, abelian varieties with thei
 Albanese and Picard varieties, ℓ-adic cohomology with cycle classes, ample cones, motives. The
 existing Lean file isolates the bilinear computation of page 29 and takes the identification
 $\mathrm{Alb}(T \times T') = \mathrm{Alb}(T) \times \mathrm{Alb}(T')$ as a hypothesis built into a
-definition. The statements within reach now are the few whose core is linear algebra or
-elementary group theory (14.3, 14.8, 14.10, 14.22, 14.54, 14.55); they are marked *ready*.
+definition. Step 8 formalised the cores within reach: effectivity structures read on the weights
+of a torus (14.3, 14.5), Noether's finiteness for $K(T)$ (14.8), the computation $\Theta_0^2 = -2$
+(14.10), Cor. 2.4 from Th. 1.6 and Cor. 2.3 (14.22), the arrows of the table of p. 91 as
+inclusions of ideals (14.58), determinants and Plücker on exterior powers (14.54, 14.55), the
+self-polar positive cone of a surface (14.63), a four lemma for the $N = 4$ example (14.72) and
+2° ⟺ 3° on 0-cycles (14.85). Mathlib had what these need (exterior powers with bases, the
+Artin–Tate lemma, invariant extensions, the index of a sublattice as a determinant); it has no
+weights of representations of reductive groups, no real tori, no cones of cycles.
 
 ## 2. Setting and notation
 
@@ -79,19 +87,38 @@ Assumes: motives. Items 1°–3° are not in the folder. Status: *conjecture* (t
 the conjectural category of motives; Grothendieck's standard conjectures).
 
 **14.2 — Axiome (p. 2, boxed, « (?!) »).** For each weight $i$ only finitely many types of
-effective motives of weight $i$. Assumes: motives. False for the category of all motives (the
-infinitely many pairwise non-isogenous elliptic curves over $\mathbb{Q}$ give as many simple
-effective motives of weight 1); the reading restricts it to a subcategory of finite type. The end
-of the box is not read. Status: *suspect*.
+effective motives of weight $i$. Assumes: motives. He doubts it on the page: « (?!) » in ours, a
+circled « ??? » in the second transcription, which also reads the end of the box, « En tous cas,
+on veut que les motifs effectifs de poids $0$ soient tels que $G^\circ$ opère en eux
+trivial[ement] » (ours: « En fait … motifs effectifs … tels que $G^{\circ}$ », the rest unread).
+So it is an axiom wished for and questioned, not asserted. If « types » means isomorphism classes,
+it fails for the category of all motives (pairwise non-isogenous elliptic curves over
+$\mathbb{Q}$ give infinitely many simple effective motives of weight 1). The weight-0 clause is
+what one expects: effective motives of weight 0 are Artin motives, on which $G^\circ$ acts
+trivially. Status: *conjecture* (a wished-for axiom he questions; false as read for all
+motives).
 
 **14.3 — Effective cocharacters and $\mathrm{Pl}(i)$ (p. 4).** Conjugates of an effective
 cocharacter $i$ (by $G(\mathbb{C})$ and by complex conjugation) are effective; $\mathrm{Pl}(i)$ is
 strictly full, stable under $\otimes$, sums, subobjects, contains $\Lambda(-1)$ if $\langle i,
 \varepsilon\rangle \ge 0$, and contains a twist of every object if $\langle i,
 \varepsilon\rangle > 0$ (boxed); intersections of such categories give effectivity structures.
-Assumes: motives. Algebraic core: a cocharacter grading on representations; the twist by
-$\Lambda(-1)^{\otimes n}$ shifts the degrees by $n\langle i, \varepsilon\rangle$. Our transcription
-writes $E(n)$, the second transcription $E(-n)$, which is what the sentence needs. Status: *ready*.
+Assumes: motives. Our transcription writes $E(n)$, the second transcription $E(-n)$, which is what
+the sentence needs. **Lean:** `Folder14.Effectivity.zero_mem_Pl`, `Folder14.Effectivity.add_mem_Pl`,
+`Folder14.Effectivity.tensor_mem_Pl`, `Folder14.Effectivity.mem_Pl_of_le`,
+`Folder14.Effectivity.singleton_mem_Pl_iff`, `Folder14.Effectivity.exists_twist_mem_Pl`,
+`Folder14.Effectivity.isEffective_comp`, `Folder14.Effectivity.isEffectivityStructure_Pl`,
+`Folder14.Effectivity.isEffectivityStructure_iInter` in
+`Grothendieck/AlgebraicGeometry/Folder14Effectivity.lean`. An object is read on the weights of
+$E_{\mathbb{C}}$ under a torus (a multiset in the character group $M$, an element of
+$\mathbb{Z}(M)^+$ as on p. 12); $\otimes$ adds weights pairwise, a subobject has fewer weights,
+$\Lambda(-1)$ is the weight $\varepsilon$; a conjugate of $i$ is $i \circ \sigma$ for an
+automorphism $\sigma$ of $M$ under which the class of effective objects is stable (Weyl-invariance
+of characters, definition over $\mathbb{Q}$). The twist for $\langle i, \varepsilon\rangle > 0$ is
+$E(-n)$ with $n \ge \sum |i(\chi)|$. Status: *partial*: every assertion of the paragraph is
+proved in this model; the passage from a motive to its weights (Tannaka duality for the
+conjectural $G$) is not formalised, and the intersections are proved for finite families (an
+infinite family needs a common twist).
 
 **14.4 — Cones of cocharacters (p. 6).** With $T$ a maximal torus, $\Gamma = \mathrm{Hom}(\mathbb{G}_m,
 T_{\mathbb{C}})$, $W \subset W'$: an effectivity structure gives a $W$-invariant cone $\Gamma^+$ in
@@ -104,8 +131,19 @@ the scheme of conjugacy classes of cocharacters are not in Mathlib).
 **14.5 — Structures defined by cocharacters (p. 8).** Effectivity structures that are
 intersections of $\mathrm{Pl}(i)$ correspond to $\pi_1$-invariant cones in $\Gamma'$ « strictly »
 inside the half-space of $\varepsilon$, containing the class of $i$, with a saturation condition
-« que nous ne préciserons pas ». Assumes: motives. Status: *gap* (the saturation condition is never
-stated; the reading proposes one).
+« que nous ne préciserons pas »; margin « !!! i.e. $\varepsilon$ est intérieur au cône
+polaire ! ». Assumes: motives. **Lean:** `Folder14.Effectivity.eff`, `Folder14.Effectivity.cone`,
+`Folder14.Effectivity.zero_mem_cone`, `Folder14.Effectivity.cone_add_mem`,
+`Folder14.Effectivity.cone_nsmul_mem`, `Folder14.Effectivity.cone_comp_mem`,
+`Folder14.Effectivity.cone_subset_halfSpace`, `Folder14.Effectivity.eff_cone_eff`,
+`Folder14.Effectivity.exists_twist_mem_eff`, `Folder14.Effectivity.pos_of_exists_twist_mem_eff`.
+In the weight model of 14.3: the cocharacters effective on a class form a cone (with $0$, sums,
+positive multiples), stable under the automorphisms that preserve the class, in the half-space
+$\varepsilon \ge 0$ once $\Lambda(-1)$ is effective; the class defined by a family is recovered
+from its cone, which is how we read his saturation (our choice: the page leaves it open). The
+margin is right: for a finite family the twist axiom holds iff $\varepsilon$ is strictly positive
+on every non-zero member. Status: *partial* (torus model; $\Gamma' = \Gamma/W$ and the scheme $S$
+are not formalised; the saturation condition is supplied, not his).
 
 **14.6 — The maps $I(G) \to \mathrm{Eff}(G)$, $I^*(G) \to \mathrm{Pol}(G) \times \mathrm{Eff}(G)$ and two
 questions (pp. 8–10).** Are they injective? Is every motivic effectivity structure of the form
@@ -119,13 +157,20 @@ a torus $T$ over $\mathbb{Q}$ with character lattice $M$, $\varepsilon \in M^\pi
 \check{M}^\pi$, $\langle i, \varepsilon\rangle = 2$: a polarisation depends only on $T_{\mathbb{R}}$,
 which is an extension of a split $S$ by a compact $U$; « J'affirme » that $\dim S = 1$, i.e.
 $\operatorname{Ker} \varepsilon$ is compact. His attempted proof is struck. Assumes: motives,
-polarisation. The reading proves it under a polarisation (Weil operator in a compact orthogonal
-group). Status: *gap* (no proof on the page; real tori are not in Mathlib).
+polarisation. True: a polarisation makes the Weil operator a Cartan involution of $G_{\mathbb{R}}$
+(cf. P. Deligne, Variétés de Shimura, Proc. Symp. Pure Math. 33, 1979, § 1.1; section to check), and for a torus this
+forces $T_{\mathbb{R}}$ modulo the weight to be compact; the reading proves it the same way.
+Status: *not formalised* (real algebraic tori and Hodge structures are not in Mathlib; no proof on
+the page).
 
 **14.8 — The ring $K(T)$ (p. 14).** $K(T) = \mathbb{Z}[M]^\pi$ is a finitely generated ring, the
-affine ring of $D_{\mathbb{Z}}(M)/\pi$. Algebraic core: the invariants of a finite group acting on
-a finitely generated commutative $\mathbb{Z}$-algebra form a finitely generated algebra (Noether).
-Status: *ready*.
+affine ring of $D_{\mathbb{Z}}(M)/\pi$. **Lean:** `Folder14.Effectivity.finiteType_fixedPoints`,
+`Folder14.Effectivity.finiteType_K`. Noether's theorem: for a finite group acting on a finitely
+generated algebra over a noetherian ring, the algebra is integral, hence finite, over the
+invariants, and the invariants are finitely generated by the Artin–Tate lemma (Mathlib
+`fg_of_fg_of_fg`); applied to $\mathbb{Z}[M]$ with $\pi$ acting through $M$ finitely generated.
+The second assertion (affine ring of the quotient) is the definition of the quotient. Status:
+*proved*.
 
 **14.9 — Effective characters, and a finiteness « fausse » (p. 14).** Question: are the effective
 characters those $\ge 0$ on $S(\mathbb{R})^\circ$? The standard procedure: fix $i_1$, a character
@@ -140,11 +185,14 @@ Status: *reading to check*.
 A \times 0 - 0 \times A$, $z$ a codimension-2 cycle on $A \times X$ with $X$ the projective closure
 of a line bundle on $Y$: $\Theta_0^2 = -2\,(0,0)$ (using $\Delta^2 = 0$ since $\chi(A) = 0$), whence
 $\deg s_*(z^2) = -2\,c(0,0)$, and replacing $c$ by $-c$ gives $\pm 2$, « des signes différents !! ».
-Algebraic core: the intersection numbers $\Delta^2 = 0$, $\Delta \cdot (A \times 0) = \Delta \cdot
-(0 \times A) = (A \times 0)\cdot(0 \times A) = 1$, $(A \times 0)^2 = (0 \times A)^2 = 0$ give
-$\Theta_0^2 = -2$ by bilinearity. The letter read $K$ is read « tr » (degree) by the second
-transcription. The reading: no ample class is involved, which is what conjecture B will
-incorporate. Status: *ready*.
+The letter read $K$ is read « tr » (degree) by the second transcription. **Lean:**
+`Folder14.theta0_sq`, `Folder14.thetaMatrix`, `Folder14.theta0_sq_model`, `Folder14.sign_flip` in
+`Grothendieck/AlgebraicGeometry/Folder14Cycles.lean`. His expansion of $\Theta_0^2$ by bilinearity
+from $\Delta^2 = 0$, $\Delta \cdot (A \times 0) = \Delta \cdot (0 \times A) = (A \times 0)\cdot(0
+\times A) = 1$, $(A \times 0)^2 = (0 \times A)^2 = 0$ (hypotheses; the matrix model shows they
+hold together), and the sign change. The reading: no ample class is involved, which is what
+conjecture B will incorporate. Status: *proved* (his computation, the intersection numbers on $A
+\times A$ and the projection formula being his inputs).
 
 ### Théorie de l'équivalence d'Albanese des cycles (pp. 23–38)
 
@@ -210,7 +258,8 @@ the $\tau$-class of $Z$; (ii) up to an isogeny $\varphi : A' \to A_Y$ it is indu
 on $X \times A'$ with $Z'(0) = 0$. Proof via a cycle $U$ on $Y \times A_Y$ with $S_Y(U(a)) = na$ and
 the divisibility of $A_Y(k)$; « à priori on ne sait pas si on peut trouver $U$ » (this is Question
 1 of p. 70). (i) uses Th. 1.6 and divisibility: if $mu = 0$ on a divisible group then $u = 0$.
-Status: *not formalised* (abelian varieties).
+**Lean:** `Folder14.eq_zero_of_nsmul_eq_zero` (that last step). Status: *partial* (only the
+divisibility step; abelian varieties are not in Mathlib).
 
 **14.20 — Corollaire 2.2 (p. 33; numbered 1.7 in the second transcription).** A cycle is
 algebraically trivial iff it is Albanese-equivalent to $Z(a_0)$ for $Z$ on $A \times X$, $A$ an
@@ -222,9 +271,12 @@ divisible group by a homomorphism is divisible, and by 14.20 $P^i(X)$ is a sum o
 Status: *not formalised* (rests on 14.20).
 
 **14.22 — Corollaire 2.4 (p. 33).** If one of $Z, Z'$ is algebraically and the other
-$\tau$-trivial, $ZZ' = 0$. Algebraic core: in a commutative ring, if the product of two elements
-of an ideal $P$ vanishes, $P$ is divisible, and $mZ' \in P$, then $ZZ' = 0$ (write $Z = mZ_1$).
-Status: *ready* (the reading supplies this proof).
+$\tau$-trivial, $ZZ' = 0$. **Lean:** `Folder14.tauIdeal`, `Folder14.mul_eq_zero_of_mem_tauIdeal`.
+In a commutative ring (here $A^*_{\mathrm{alb}}(X)$) with an ideal $P$ (algebraically trivial
+classes) such that products of two elements of $P$ vanish (Th. 1.6) and $P$ is divisible (Cor.
+2.3): if $mZ' \in P$, write $Z = mZ_1$ with $Z_1 \in P$, then $ZZ' = Z_1 (mZ') = 0$. This is the
+route the reading supplies; the page gives no proof. Status: *proved* (Th. 1.6 and Cor. 2.3 are
+hypotheses, as the page uses them).
 
 **14.23 — Définition 2.5 and Propositions 2.6, 2.7 (p. 34).** Algebraic maps $Y(k) \to
 A^i_{\mathrm{alb}}(X)$; a map defined by a cycle is algebraic (« C'est 2.1 »); they form a group,
@@ -240,12 +292,19 @@ question).
 **14.25 — Dualité (p. 36).** For $i + j = n + 1$ and dual abelian varieties $A$, $B$,
 $\mathrm{Homalg}(A, P^i(X)) \leftrightarrow \mathrm{Homalg}(P^j(X), B)$ by transposition; « il faut
 vérifier » that the result depends only on the map, not on the cycle; transposition in general
-« cf. plus bas ». Status: *gap* (the needed independence is what Th. 3.1 would give).
+« cf. plus bas ». The independence is the claim of p. 37 that $a({}^tZ)$ depends only on $u_Z$
+(14.26), and holds over $\mathbb{C}$ by the same Abel–Jacobi argument. Status: *not formalised*
+(abelian varieties, Albanese and Picard varieties are not in Mathlib; the needed check is not on
+the page).
 
 **14.26 — Théorème 3.1 (p. 37).** $u_Z = 0 \Rightarrow a({}^tZ) : H^{2(n-i)+1}(X)(n-i) \to H^1(A)$
 is zero mod torsion; « dém. pas faite »; « A-t-on une réciproque ? ». Sketch: reduce to an ample
 curve $C \subset A$, assume the Künneth decomposition of $H^{2i}(X \times C)$ algebraic (« comme on
-vérifie aisément »), reduce to the middle factor; stops on p. 38. Status: *gap*.
+vérifie aisément »: true, the Künneth projectors of a curve are algebraic), reduce to the middle
+factor; stops on p. 38. Over $\mathbb{C}$ the theorem holds: the Abel–Jacobi map of $Z$ factors
+through the Albanese, so $u_Z = 0$ kills the homomorphism $A \to J^i(X)$ and with it the map on
+$H^1$ (checked by hand, not in the literature cited here). Status: *not formalised* (ℓ-adic
+cohomology and intermediate Jacobians are not in Mathlib; his proof is unfinished).
 
 ### Astuce de Tate (pp. 39–41)
 
@@ -321,7 +380,9 @@ $\mathrm{Pic}^0(A_X)$. The page writes « diviseur » for the 0-cycle. Status: *
 
 **14.38 — Lemme 1.5 (pp. 54–55).** A divisor $D$ in the class of $\Theta$ with
 $D(\varphi_{X*}({}^tZ(\mathfrak{A}))) = C(\mathfrak{A})$; « théorie d'intersections standard, que
-nous nous dispensons ici d'expliciter ». Status: *gap*.
+nous nous dispensons ici d'expliciter ». A moving-lemma statement of standard intersection theory.
+Status: *not formalised* (intersection theory on varieties is not in Mathlib; the proof is omitted
+on the page).
 
 **14.39 — Théorème 1.6 (p. 55).** The square $\varphi_Y^* \circ u_Z^{(1)} = a(\gamma^n(Z)) \circ
 \varphi_X^*$ in $\mathbb{Z}_\ell$-cohomology commutes; « on vérifie sans difficulté ». Status: *not
@@ -342,10 +403,14 @@ only on the numerical class; two proofs (via 1.7, and directly via 1.1 applied t
 formalised*.
 
 **14.43 — Corollaire 2.2, second (p. 61).** ${}^t(u_Z) = u_{{}^tZ}$; « vérification par voie
-cohomologique », « Attention aux signes éventuels ! ». Status: *gap* (sign not settled).
+cohomologique », « Attention aux signes éventuels ! ». The equality holds up to a sign fixed by
+the normalisation of the duality between $A_X$ and $B_X$ (the Poincaré class); he leaves the sign
+open. Status: *not formalised* (abelian varieties and their duals are not in Mathlib).
 
 **14.44 — Proposition 2.3, bracketed (p. 61).** $\sigma_Z = {}^t(u_Z) : B_X \to B_Y$ computes
-${}^tZ(D)$; « devrait remonter au n° 1 »; « Vérification de 2.3 par AQT ». Status: *gap*.
+${}^tZ(D)$; « devrait remonter au n° 1 »; « Vérification de 2.3 par AQT ». The same sign remark as
+14.43. Status: *not formalised* (Picard schemes are not in Mathlib; the check is not on the
+page).
 
 **14.45 — Proposition 2.4 (pp. 61–63).** $a(\gamma(Z)) : H^1(Y) \to H^{2n-1}(X)(n-1)$ is an
 isomorphism iff $u_Z$ is an isogeny; then the inverse is given by a $\mathbb{Q}$-divisor $D$ on $X
@@ -400,19 +465,32 @@ classical (divisorial correspondences).
 **14.53 — ℓ-adic realisation (p. 77).** $T_{\mathbb{Q}_\ell}$, $H^1$ faithful additive, $H^* =
 \bigwedge^* H^1$, compatibility with duality up to isomorphism, cycle map a ring homomorphism; 2:
 the trace isomorphisms $\eta_A$, $\eta_{A^*}$ correspond, « vérifier s'il n'y a pas un signe ! ».
-Status: *gap* (sign question left open; the answer depends on conventions).
+The sign depends on the convention that pairs $\bigwedge^{2n}$ of a space with $\bigwedge^{2n}$
+of its dual, so the question has no answer independent of conventions.
+Status: *not formalised* (ℓ-adic cohomology of abelian varieties is not in Mathlib).
 
 **14.54 — 3) Degree of an isogeny (p. 79).** For $u : A' \to A$ of equal dimension $n$,
 $u^{2n} : H^{2n}(A) \to H^{2n}(A')$ is multiplication by $\deg u$, zero iff $u$ is not an isogeny;
-$u_*(1_A) = d \cdot 1_{A'}$. Algebraic core: on $\bigwedge^{\mathrm{top}}$ a linear map acts by its
-determinant, and $\det(u^{(1)}) = \deg u$. Status: *ready*.
+$u_*(1_A) = d \cdot 1_{A'}$; N.B. of p. 82: $d$ is the « contenu » of $T_{\mathbb{Z}_\ell}(A)$ in
+$T_{\mathbb{Z}_\ell}(A')$. **Lean:** `Folder14.alternatingMap_comp_basis`,
+`Folder14.det_eq_zero_iff_not_injective`, `Folder14.card_quotient_range_eq_natAbs_det` in
+`Grothendieck/AlgebraicGeometry/Folder14Exterior.lean`. On the line of top-degree forms
+($H^{2n} = \bigwedge^{2n} H^1$), pulling back along $u_1$ is multiplication by $\det u_1$ in
+chosen bases, and $\det u_1 = 0$ iff $u_1$ is not injective; for lattices of the same rank the
+index of the image is $|\det|$ (over $\mathbb{Z}$, the Betti version; the page's $\mathbb{Z}_\ell$
+« contenu » is its $\ell$-part). Status: *partial* ($\deg u = \det T(u)$ and $u_*$ are not
+formalised).
 
 **14.55 — Image cycle and the multivector (pp. 80–84).** For dimensions $n \le n'$, $u_*(1_A)$ is
 the class of the image cycle, $d \cdot \gamma(B)$; it is the image of the fundamental class under
 $\bigwedge^{2n} u_1$; $d$ is the index of $T_{\mathbb{Z}_\ell}(A)$ in $T_{\mathbb{Z}_\ell}(A')$; and
 $u_*(1)$ determines the image of $u_1$ when $u_1$ is injective. The page writes
-$\bigwedge^{2n-1}$ for $\bigwedge^{2n-i}$ and $\mathcal{C}(A)$ for $\mathcal{C}(A')$. Algebraic
-core: a non-zero decomposable vector determines its subspace (Plücker). Status: *ready*.
+$\bigwedge^{2n-1}$ for $\bigwedge^{2n-i}$ and $\mathcal{C}(A)$ for $\mathcal{C}(A')$. **Lean:**
+`Folder14.ιMulti_ne_zero`, `Folder14.ι_mul_ιMulti_eq_zero_iff`, `Folder14.range_eq_of_ιMulti_eq`.
+The last assertion (Plücker): $x \wedge v_1 \wedge \dots \wedge v_k = 0$ iff $x$ is in the span of
+the linearly independent $v_i$, so two injective $u_1, u_1'$ whose images of the fundamental class
+are proportional by a non-zero scalar have the same image. Status: *partial* (the image cycle
+class $d \cdot \gamma(B)$ and the identification with $u_*$ are not formalised).
 
 **14.56 — Néron–Severi and homomorphisms (pp. 86–88).** The square $C^1(A) \to H^2(A)(1)$,
 $\mathrm{Hom}(A, A^*) \to \mathrm{Hom}(H^1(A^*), H^1(A))$, the graph map (« pas additive ! »); a
@@ -451,23 +529,34 @@ projective schemes is only partly available; the equivalence is not proved in fu
 
 **14.60 — Lemme 1, Lemme 2 (p. 94).** If $L$ restricted to every integral proper closed subscheme
 is ample, $H^i(X, L^n) = 0$ for $i \ge 2$, $n \gg 0$ (« il faut supposer $X$ projectif »); with a
-section of some $L^n$, $|L^n|$ is base-point free and non-constant for $n \gg 0$. Status: *gap*
-(referred to a letter of Mumford).
+section of some $L^n$, $|L^n|$ is base-point free and non-constant for $n \gg 0$. Both are true for
+$X$ projective: they are the two steps of the standard proof of the Nakai–Moishezon criterion
+(S. Kleiman, Ann. of Math. 84, 1966; R. Lazarsfeld, Positivity I, Thm. 1.2.23). Status: *not
+formalised* (coherent cohomology on projective schemes is only partly in Mathlib; the proofs are
+referred to a letter of Mumford).
 
 **14.61 — Critère numérique, margin (p. 93).** $D \cdot C > 0$ for every irreducible curve and
-$D^d > 0$ (intersections in $GK(X)$). As a criterion of ampleness this omits the intermediate
-conditions $D^{\dim V} \cdot V > 0$ of the Nakai–Moishezon criterion. Status: *suspect* (as
-written, for $\dim X \ge 3$).
+$D^d > 0$ (intersections in $GK(X)$). The margin lists conditions; it does not say they suffice.
+They are necessary for ampleness; for $d = 2$ they are Nakai's criterion; for $d \ge 3$ the
+Nakai–Moishezon criterion also asks $D^{\dim V} \cdot V > 0$ for the intermediate subvarieties
+$V$. Not called false: sufficiency is not asserted on the page. Status: *not formalised*
+(intersection theory is not in Mathlib).
 
 **14.62 — Questions (p. 94).** Can one drop, in d) and d'), the existence of a non-zero section?
 Can one drop « $X$ projectif »? Status: *not formalised* (questions).
 
 **14.63 — Cones on a surface (p. 95).** With $P^+$ effective, $Q^+$ positive ($x^2 \ge 0$, $x \cdot
 a \ge 0$), $R$ ample: $\mathring{Q}^+ \subset P^+$ (boxed; « Prop. de Castel.? » in the second
-transcription); by polarity $\overline{P^+}^{\circ} \subset Q^+$; « $x \in R \iff x \cdot P > 0$ et
-$x^2 > 0$ » (th. de Nakai); $R = \mathrm{int}(P^\circ)$, $\overline{R} = P^\circ$ (boxed). Status:
-*not formalised* (Riemann–Roch on surfaces; the boxed statements are classical: S. Kleiman, Ann.
-of Math. 84, 1966). The page writes $\ell(nx) \ge 2$ for effectivity where $\ge 1$ is meant.
+transcription); by polarity $\overline{P^+}^{\circ} \subset Q^+$, using $Q^+ = Q^{+\circ}$; « $x \in R
+\iff x \cdot P > 0$ et $x^2 > 0$ » (th. de Nakai); $R = \mathrm{int}(P^\circ)$, $\overline{R} =
+P^\circ$ (boxed). The page writes $\ell(nx) \ge 2$ for effectivity where $\ge 1$ is meant.
+**Lean:** `Folder14.Cones.posCone`, `Folder14.Cones.posConeInt`, `Folder14.Cones.polar`,
+`Folder14.Cones.polar_posCone`, `Folder14.Cones.polar_subset_posCone` in
+`Grothendieck/AlgebraicGeometry/Folder14Cones.lean`: $Q^+$ is its own polar, and $\mathring{Q}^+
+\subset P$ gives $P^\circ \subset Q^+$ for any set $P$, the intersection form being of signature
+$(1, \rho - 1)$ (Hodge index theorem, the hypothesis built into the model $\mathbb{R} \times E$).
+Status: *partial* (Riemann–Roch, effective and ample classes, Nakai's criterion are not
+formalised; the boxed statements are classical: S. Kleiman, Ann. of Math. 84, 1966).
 
 **14.64 — Question (p. 95).** Does $x \cdot P > 0$ imply $x \in R$? Reduced to $x^2 \ne 0$, then to
 a divisor with $D^2 = 0$, unfinished. Answered no: Mumford's example of a divisor positive on
@@ -476,8 +565,12 @@ every curve with $D^2 = 0$ (R. Hartshorne, Ample subvarieties of algebraic varie
 
 **14.65 — Higher dimension (p. 97).** $\{D^d > 0, D \cdot C > 0\} \iff \{D \in P_1^{+\circ},
 \alpha_{d-1} D^{d-1} \in P_1^+\}$; Question $\alpha_{d-1}(P_{d-1}^{+\circ}) \subset P_1^+$; the maps
-$\alpha_i$ between cones and their polars. Status: *gap* (the equivalence is stated, not proved;
-the question is open on the page).
+$\alpha_i$ between cones and their polars. The equivalence is boxed without proof, and its sense
+depends on whether $\circ$ is a polar or an interior (strict or weak inequalities). For $d = 2$
+the Question asks whether nef classes are effective: no (Mumford's divisor of 14.64 is nef with
+$D^2 = 0$, so no multiple is effective), though they lie in $\overline{P^+}$ (Kleiman 1966); the
+last line of the box, $\mathrm{int}(P_i^{+\circ}) \to P_{d-i}^+$, is the form that holds there.
+Status: *not formalised* (cones of cycles in higher codimension are not in Mathlib; a question).
 
 **14.66 — Positivity of products (p. 99).** Does $D \cdot C \ge 0$ for curves imply $D^i \cdot X_i
 \ge 0$? (« ?? »); equivalent forms with the cones, implied by $P_i^{+\circ} P_j^{+\circ} \subset
@@ -515,9 +608,17 @@ exceptional curves). Status: *not formalised*.
 J^1(Y)^\pi$, the Hodge index theorem as negativity. Status: *conjecture* (instances of 14.68).
 
 **14.72 — Example $N = 4$ (pp. 107–108).** $N^2(X)$, $\mathcal{A}^3(X)$ finite; $J^1$ bijective,
-$N^1$ injective, « $\Rightarrow \mathcal{A}^1(X) \to \mathcal{A}^1(Y)$ bij. exc. $p$ ». The last
-conclusion does not follow and is false: for $A = k[[x,y,z,w]]$, $f = xy - zw$, $\mathrm{Pic}(X)
-= 0$ and $\mathrm{Pic}(Y) = \mathbb{Z}$. Status: *suspect*.
+$N^1$ injective, « $\Rightarrow \mathcal{A}^1(X) \to \mathcal{A}^1(Y)$ bij. exc. $p$ » (« bij exc. »
+underlined; both transcriptions; unstruck on the facsimile). **Lean:** `Folder14.injective_of_four`,
+`Folder14.bijective_not_forced`. From $0 \to J \to \mathcal{A} \to N \to 0$ on $X$ and $Y$, $J$
+bijective and $N$ injective give $\mathcal{A}$ injective (four lemma), which is what his own table
+of p. 106 says for $i \le (N-2)/2$; bijectivity does not follow from the two premises. It is false:
+for $A = k[[x,y,z,w]]$, $f = xy - zw$, $Y$ is regular, $\mathrm{Pic}(X) = 0$ and $\mathrm{Pic}(Y)
+= \mathbb{Z}$ (the class group of the three-dimensional node; R. Hartshorne, Algebraic Geometry,
+Ex. II.6.5 for the affine cone), while the premises hold ($\mathrm{Pic}(Y) = \mathbb{Z}$ is discrete, so $J^1 = 0$ on both sides and
+$N^1(X) = 0 \to N^1(Y)$ is injective). The node is
+by hand, not in Lean. Status: *partial* (the injectivity proved from the premises; the claimed
+bijectivity false by a hand counterexample; the premises are his local Lefschetz conjectures).
 
 **14.73 — Cases $N = 2m+1$, $N = 2m$ (p. 108).** $\mathcal{A}^i(X) \equiv 0$ for $i \ge m+1$;
 $N^m(X) \equiv 0$ for $N = 2m$. Status: *conjecture* (consequences of 14.68).
@@ -548,8 +649,12 @@ groups. Both transcriptions write $\dim E = 2n+1$ for $n+1$. Status: *conjecture
 
 **14.78 — Théorème 4 (p. 113).** $A$ local noetherian complete, equidimensional, $f \in
 \mathfrak{m}$, $U = S_f$: $\mathrm{cd}\, U \le \dim A$. Proof begun (reduction to $H^i(U,
-\mathbb{Z}/\ell) = 0$ for $i > n$, finite over a power-series ring), unfinished. A statement of
-this type is Gabber's local affine Lefschetz theorem (reference to check). Status: *gap*.
+\mathbb{Z}/\ell) = 0$ for $i > n$, finite over a power-series ring), unfinished. For $A$ with
+separably closed residue field (the setting of the section, « $k$ alg. clos ») a statement of this
+type, with the sharper bound $\dim A - 1$, is Gabber's affine Lefschetz theorem (L. Illusie, Y.
+Laszlo, F. Orgogozo (eds.), Travaux de Gabber…, Astérisque 363–364, 2014, exp. XV; reference to
+check); for a general residue field its cohomological dimension must be added. Status: *not
+formalised* (étale cohomology is not in Mathlib; his proof is unfinished).
 
 **14.79 — Checks in dimensions 2, 3, 4 (pp. 114–115).** Instances of 14.74–14.77 marked « ok »,
 « ? », « question continue », « question numérique », several « si équiv. num. = équiv. Alb. ».
@@ -570,7 +675,10 @@ Y)^a$ « est une [illegible] » (ours) or « est nul » (second transcription); 
 **14.82 — Limited families in $K(X)$ (p. 119).** For $M \subset K(X)$, three equivalent conditions
 (bounded families of locally free sheaves; finitely many Hilbert polynomials and quotients of
 $\mathcal{O}(-n)^N$; …); (iii) ⇒ (ii) trivial, (ii) ⟺ (i) by the characterisation of bounded
-families, (ii) ⇒ (iii) broken off. Status: *gap*.
+families, (ii) ⇒ (iii) broken off after $\xi + \gamma(\mathcal{O}(-n)^N) = \gamma(F + R)$. His last
+step can be completed: the kernels $R$ form a bounded family, hence are quotients of one
+$\mathcal{O}(-n')^{N'}$. Status: *not formalised* (Hilbert schemes and bounded families are not in
+Mathlib).
 
 **14.83 — Limited families of cycles (pp. 120, 122).** For $M' \subset Z^i(X)$, five conditions
 (i)–(v); « Ceci prouve » (ii) ⇒ (i) ⟺ (iv) ⇒ (iii) ⇒ (v) (by bounded families, the definition
@@ -583,14 +691,20 @@ and is false (Griffiths). Status: *not formalised* (Hilbert schemes, $K$-theory 
 $X$, on $X \times Y$, for 0-cycles); $(x,y) - (x,b) - (a,y) + (a,b) \sim 0$; on an abelian variety
 $x \mapsto (x) - (0)$ is a homomorphism, $A_0(A)^a \to A$ an isomorphism; $A_0(X)^a \to
 \mathrm{Alb}$ an isomorphism for every $X$; $A_0(X \times Y)^a \simeq A_0(X)^a \times A_0(Y)^a$.
-All false over $\mathbb{C}$ for rational equivalence (Mumford 1969: products of curves of genus
-$\ge 1$, abelian surfaces). Status: *suspect*.
+He does not assert them: the page lists them, joined by double arrows, to compare them (the
+implications are 14.85). All are false over $\mathbb{C}$ for rational equivalence (Mumford 1969:
+products of curves of genus $\ge 1$, abelian surfaces); over the algebraic closure of a finite
+field they are open (Bloch–Beilinson). Status: *conjecture* (hypotheses he compares; false over
+$\mathbb{C}$).
 
 **14.85 — The implications between them (pp. 125, 127).** The double arrows of p. 125 and the
 scheme $[2, 2\text{ bis}, 3, 3\text{ bis}] \Leftrightarrow [4, 4\text{ bis}] \Rightarrow [5]$, $5^\circ
 \Rightarrow [6, 6\text{ bis}] \Rightarrow [2, \dots]$ of p. 127, with a struck « th. de Weil ». The
-reading verifies 2° ⟺ 3°, 3° bis ⇒ 4°, 4° ⇒ 4° bis, 3° ⟺ 6°. Status: *not formalised* (Chow
-groups); the others are *gap* on the page. Counted once.
+reading verifies 2° ⟺ 3°, 3° bis ⇒ 4°, 4° ⇒ 4° bis, 3° ⟺ 6°. **Lean:** `Folder14.extProd_mem_iff`,
+`Folder14.extProd_sub_deg_mem`: 2° ⟺ 3° for any subgroup of 0-cycles on $X \times Y$ (the cycles
+$\sim 0$), degree-0 cycles being combinations of $(x) - (a)$, reusing the exterior product of
+`Folder14AlbaneseProduct`. Status: *partial* (the other arrows need Chow groups; those the
+reading does not verify are *gap* on the page). Counted once.
 
 ### The generic member of a linear system (pp. 130–131)
 
@@ -609,15 +723,15 @@ $k[x,y]/xy$, sketches) carries no statement.
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
 | 14.1 | 2 | 4°), structure d'effectivité | motives | — | conjecture | Conjectural category of motives (standard conjectures); items 1°–3° absent. |
-| 14.2 | 2 | Axiome (finiteness) | motives | — | suspect | False for all motives (infinitely many non-isogenous elliptic curves); end of the box unread. |
-| 14.3 | 4 | effective cocharacters, $\mathrm{Pl}(i)$ | motives | — | ready | Linear algebra of gradings; $E(n)$ (ours) vs $E(-n)$ (second transcription). |
+| 14.2 | 2 | Axiome (finiteness) | motives | — | conjecture | Wished for and questioned (« (?!) »; Book II « ??? »); false as read for all motives (non-isogenous elliptic curves); Book II reads the end of the box (weight 0). |
+| 14.3 | 4 | effective cocharacters, $\mathrm{Pl}(i)$ | motives | `Folder14.Effectivity.zero_mem_Pl`, `Folder14.Effectivity.add_mem_Pl`, `Folder14.Effectivity.tensor_mem_Pl`, `Folder14.Effectivity.mem_Pl_of_le`, `Folder14.Effectivity.singleton_mem_Pl_iff`, `Folder14.Effectivity.exists_twist_mem_Pl`, `Folder14.Effectivity.isEffective_comp`, `Folder14.Effectivity.isEffectivityStructure_Pl`, `Folder14.Effectivity.isEffectivityStructure_iInter` | partial | Weight model; Tannaka step not formalised; finite intersections; $E(n)$ (ours) vs $E(-n)$ (second transcription). |
 | 14.4 | 6 | cones of cocharacters | motives | — | not formalised | Reductive groups, Weyl groups not in Mathlib. |
-| 14.5 | 8 | structures from cocharacters | motives | — | gap | Saturation condition never stated. |
+| 14.5 | 8 | structures from cocharacters | motives | `Folder14.Effectivity.eff`, `Folder14.Effectivity.cone`, `Folder14.Effectivity.zero_mem_cone`, `Folder14.Effectivity.cone_add_mem`, `Folder14.Effectivity.cone_nsmul_mem`, `Folder14.Effectivity.cone_comp_mem`, `Folder14.Effectivity.cone_subset_halfSpace`, `Folder14.Effectivity.eff_cone_eff`, `Folder14.Effectivity.exists_twist_mem_eff`, `Folder14.Effectivity.pos_of_exists_twist_mem_eff` | partial | Saturation read as closure under the Galois connection (ours); margin « ε intérieur au cône polaire » proved for finite families. |
 | 14.6 | 8–10 | $I(G) \to \mathrm{Eff}(G)$; Questions | motives | — | conjecture | Generalised Hodge conjecture (open); first map not injective as such. |
-| 14.7 | 12 | torus: $\dim S = 1$ | motives, polarisation | — | gap | His proof struck; the reading proves it. |
-| 14.8 | 14 | $K(T) = \mathbb{Z}[M]^\pi$ of finite type | — | — | ready | Noether's theorem on invariants of a finite group. |
+| 14.7 | 12 | torus: $\dim S = 1$ | motives, polarisation | — | not formalised | True (Weil operator a Cartan involution); his proof struck; real tori not in Mathlib. |
+| 14.8 | 14 | $K(T) = \mathbb{Z}[M]^\pi$ of finite type | — | `Folder14.Effectivity.finiteType_fixedPoints`, `Folder14.Effectivity.finiteType_K` | proved | Noether, via Artin–Tate. |
 | 14.9 | 14 | effective characters, finiteness « fausse » | motives | — | reading to check | Last paragraph very uncertain. |
-| 14.10 | 18–20 | Example E, $\Theta_0^2 = -2$ | — | — | ready | Bilinear algebra on four intersection numbers; « K » read « tr » (degree) by the second transcription. |
+| 14.10 | 18–20 | Example E, $\Theta_0^2 = -2$ | — | `Folder14.theta0_sq`, `Folder14.thetaMatrix`, `Folder14.theta0_sq_model`, `Folder14.sign_flip` | proved | Intersection numbers on $A \times A$ as hypotheses, consistent by the matrix model; « K » read « tr » (degree) by the second transcription. |
 | 14.11 | 23 | Définition 1.1 | — | — | not formalised | Albanese equivalence; « [projectif] » bracketed (ours) or struck (second transcription). |
 | 14.12 | 23–27 | Proposition 1.2 (i)–(v) | — | — | not formalised | No cycles or intersection theory in Mathlib; (iii) « à vérifier »; (i) gives $\mathfrak{z} + \mathfrak{z}'$. |
 | 14.13 | 25 | « Lemme à dégager » | — | `Folder14.albSum_extProd`, `Folder14.deg_extProd` | partial | Bilinear formula proved, with $\mathrm{Alb}(T \times T') = \mathrm{Alb}(T) \times \mathrm{Alb}(T')$ built into `albSum`; attributed to p. 29 in Lean. |
@@ -626,14 +740,14 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.16 | 28 | Remarque 1.5 | — | — | not formalised | Question; answered no (Mumford 1969). |
 | 14.17 | 29 | Théorème 1.6 | — | `Folder14.extProd_sub_single`, `Folder14.deg_extProd_sub_single`, `Folder14.albSum_extProd_sub_single`, `Folder14.albSum_extProd_eq_zero` | partial | Only the 0-cycle computation; Albanese of a product is a hypothesis; « lisse » (ours, checked by a reader) vs « qu. pr. » (second transcription). |
 | 14.18 | 29 | N.B. (is $\mathfrak{t}$ rationally trivial?) | — | — | not formalised | Question; answered no (Mumford 1969). |
-| 14.19 | 30–33 | Théorème 2.1 | — | — | not formalised | Abelian varieties; the cycle $U$ is Question 1 of p. 70. |
+| 14.19 | 30–33 | Théorème 2.1 | — | `Folder14.eq_zero_of_nsmul_eq_zero` | partial | Only the divisibility step of (i); the cycle $U$ is Question 1 of p. 70. |
 | 14.20 | 33 | Corollaire 2.2 | — | — | not formalised | Numbered 1.7 in the second transcription; « diviseur » for cycle. |
 | 14.21 | 33 | Corollaire 2.3 | — | — | not formalised | Rests on 14.20. |
-| 14.22 | 33 | Corollaire 2.4 | — | — | ready | Ring-theoretic core with divisibility. |
+| 14.22 | 33 | Corollaire 2.4 | — | `Folder14.tauIdeal`, `Folder14.mul_eq_zero_of_mem_tauIdeal` | proved | From Th. 1.6 and Cor. 2.3 as hypotheses; the reading's route. |
 | 14.23 | 34 | Déf. 2.5, Prop. 2.6, 2.7 | — | — | not formalised | Algebraic maps to $A^i_{\mathrm{alb}}$. |
 | 14.24 | 35–36 | N.B., algebraic homomorphisms | — | — | not formalised | Invertibility left as a question. |
-| 14.25 | 36 | Dualité | — | — | gap | « il faut vérifier » independence of the cycle. |
-| 14.26 | 37–38 | Théorème 3.1 | — | — | gap | « dém. pas faite »; sketch stops p. 38. |
+| 14.25 | 36 | Dualité | — | — | not formalised | « il faut vérifier » independence of the cycle; follows from 14.26 over $\mathbb{C}$. |
+| 14.26 | 37–38 | Théorème 3.1 | — | — | not formalised | « dém. pas faite »; true over $\mathbb{C}$ by Abel–Jacobi (by hand). |
 | 14.27 | 40–41 | Astuce de Tate | Tate conj. for divisors | — | reading to check | « peut-être » (ours) vs « pour tt $i$ » (second); $U$ vs $\mathfrak{g}$; « Par Tate » vs « Pr. Tits ». |
 | 14.28 | 43 | Conjecture A | — | — | conjecture | Lefschetz type; false for algebraic equivalence (Griffiths 1969); homological form open. |
 | 14.29 | 44 | Conjecture A', A' ⇒ A | — | — | conjecture | False for algebraic equivalence (Clemens 1983). |
@@ -645,13 +759,13 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.35 | 51 | Théorème 1.1 | — | — | not formalised | Classical functoriality of Albanese. |
 | 14.36 | 51 | Corollaire 1.2 | — | — | not formalised | Immediate from 14.35; fills the reference of 14.15. |
 | 14.37 | 52–54 | Corollaire 1.3, Lemme 1.4 | — | — | not formalised | « diviseur » for 0-cycle in 1.4. |
-| 14.38 | 54–55 | Lemme 1.5 | — | — | gap | « nous nous dispensons ici d'expliciter ». |
+| 14.38 | 54–55 | Lemme 1.5 | — | — | not formalised | Standard intersection theory, omitted on the page. |
 | 14.39 | 55 | Théorème 1.6 (ℓ-adic square) | — | — | not formalised | ℓ-adic cohomology. |
 | 14.40 | 56 | Corollaire 1.7 | — | — | not formalised | Classical. |
 | 14.41 | 56–57 | Remarques 1.8 | — | — | not formalised | Relative version. |
 | 14.42 | 57–60 | Proposition 2.1 | — | — | not formalised | Struck Cor. 2.2 of p. 60 not counted. |
-| 14.43 | 61 | Corollaire 2.2 (second) | — | — | gap | Sign question. |
-| 14.44 | 61 | Proposition 2.3 | — | — | gap | « Vérification … par AQT ». |
+| 14.43 | 61 | Corollaire 2.2 (second) | — | — | not formalised | Holds up to a sign fixed by the duality convention. |
+| 14.44 | 61 | Proposition 2.3 | — | — | not formalised | « Vérification … par AQT »; same sign remark. |
 | 14.45 | 61–63 | Proposition 2.4 | — | — | not formalised | Denominator claim partly illegible, a gap. |
 | 14.46 | 63–64 | Corollaire 2.5 | — | — | reading to check | Torsion clause struck (ours) or kept (second transcription). |
 | 14.47 | 64–67 | Corollaire 2.6 (Lefschetz for $H^1$) | — | — | not formalised | Known (cf. Kleiman 1968). |
@@ -660,43 +774,43 @@ $k[x,y]/xy$, sketches) carries no statement.
 | 14.50 | 72 | Kummer sequences | — | — | not formalised | Étale cohomology. |
 | 14.51 | 73 | Alb, Pic and $H^1$, $H^{2n-1}$ | — | — | not formalised | Up to torsion; questions in brackets. |
 | 14.52 | 75 | I (1)–(3) | — | — | not formalised | Abelian varieties up to isogeny. |
-| 14.53 | 77 | ℓ-adic realisation, trace isomorphisms | — | — | gap | « vérifier s'il n'y a pas un signe ! ». |
-| 14.54 | 79 | 3) degree of an isogeny | — | — | ready | Top exterior power acts by the determinant. |
-| 14.55 | 80–84 | image cycle, multivector | — | — | ready | Plücker; slips $\bigwedge^{2n-1}$, $\mathcal{C}(A)$. |
+| 14.53 | 77 | ℓ-adic realisation, trace isomorphisms | — | — | not formalised | « vérifier s'il n'y a pas un signe ! »: convention-dependent. |
+| 14.54 | 79 | 3) degree of an isogeny | — | `Folder14.alternatingMap_comp_basis`, `Folder14.det_eq_zero_iff_not_injective`, `Folder14.card_quotient_range_eq_natAbs_det` | partial | Top degree acts by the determinant; index = $|\det|$ over $\mathbb{Z}$; $\deg u = \det T(u)$ not formalised. |
+| 14.55 | 80–84 | image cycle, multivector | — | `Folder14.ιMulti_ne_zero`, `Folder14.ι_mul_ιMulti_eq_zero_iff`, `Folder14.range_eq_of_ιMulti_eq` | partial | Plücker part proved; image cycle class not; slips $\bigwedge^{2n-1}$, $\mathcal{C}(A)$. |
 | 14.56 | 86–88 | NS and homomorphisms | — | — | not formalised | The $\bigwedge^2$ identity is elementary. |
 | 14.57 | 88 | Question (algebraic classes) | — | — | reading to check | Start of the sentence illegible; Tate conjecture for divisors on $A \times B$ (Tate 1966, Faltings 1983). |
-| 14.58 | 91 | Tableau des anneaux | — | — | conjecture | Several « ? »; mostly settled (Griffiths, Clemens, Mumford); conjecture D open. |
+| 14.58 | 91 | Tableau des anneaux | — | `Folder14.CycleTable`, `Folder14.CycleTable.alg_le_tau`, `Folder14.CycleTable.tau_le_qlHom`, `Folder14.CycleTable.tau_le_num`, `Folder14.CycleTable.alb_le_tau`, `Folder14.mem_tauIdeal_iff_torsion` | conjecture | Several « ? »; mostly settled (Griffiths, Clemens, Mumford); conjecture D open. Lean: only the arrows, as inclusions of ideals. |
 | 14.59 | 93–94 | Théorème de Mumford–Nakai | — | — | not formalised | Proof plan incomplete on the page; finding « 14-nakai-euler-characteristic-criterion ». |
-| 14.60 | 94 | Lemmes 1, 2 | — | — | gap | « cf. lettre de Mumford ». |
-| 14.61 | 93 | critère numérique (margin) | — | — | suspect | Omits the intermediate conditions of Nakai–Moishezon. |
+| 14.60 | 94 | Lemmes 1, 2 | — | — | not formalised | True for $X$ projective (steps of Nakai–Moishezon); « cf. lettre de Mumford ». |
+| 14.61 | 93 | critère numérique (margin) | — | — | not formalised | Necessary conditions; sufficiency not asserted; Nakai–Moishezon adds intermediate $V$ for $d \ge 3$. |
 | 14.62 | 94 | Questions | — | — | not formalised | Questions. |
-| 14.63 | 95 | cones on a surface | — | — | not formalised | Classical (Kleiman 1966); $\ell(nx) \ge 2$ for $\ge 1$. |
+| 14.63 | 95 | cones on a surface | — | `Folder14.Cones.posCone`, `Folder14.Cones.posConeInt`, `Folder14.Cones.polar`, `Folder14.Cones.polar_posCone`, `Folder14.Cones.polar_subset_posCone` | partial | $Q^+ = Q^{+\circ}$ and the polarity step; Nakai and Riemann–Roch not formalised; $\ell(nx) \ge 2$ for $\ge 1$. |
 | 14.64 | 95 | Question $x \cdot P > 0 \Rightarrow x \in R$ | — | — | not formalised | Answered no (Mumford's example). |
-| 14.65 | 97 | higher dimension, Question | — | — | gap | Stated, not proved. |
+| 14.65 | 97 | higher dimension, Question | — | — | not formalised | Equivalence boxed without proof; for $d = 2$ the Question is answered no (Mumford's nef divisor). |
 | 14.66 | 99 | positivity of products | — | — | not formalised | Divisors: yes (Kleiman 1966); cone inclusion false (Debarre–Ein–Lazarsfeld–Voisin 2011). |
 | 14.67 | 102 | surface and hyperplane section | — | — | not formalised | Classical except the guess « en général $K$ fini ». |
 | 14.68 | 105–106 | local Lefschetz conjectures (1)–(3) | — | — | conjecture | $i = 1$: SGA 2, exp. XI. |
 | 14.69 | 106 | Problem (4) | — | — | not formalised | Problem. |
 | 14.70 | 106 | $N = 2$, « th. de Mumford–Hodge » | — | — | not formalised | Theorem (Mumford 1961). |
 | 14.71 | 107 | $N = 3$ | — | — | conjecture | Instances of 14.68. |
-| 14.72 | 107–108 | $N = 4$ | — | — | suspect | « $\mathcal{A}^1$ bij. » false: 3-dimensional node. |
+| 14.72 | 107–108 | $N = 4$ | — | `Folder14.injective_of_four`, `Folder14.bijective_not_forced` | partial | Injectivity follows (four lemma); « bij. » does not, and is false (node $xy = zw$, by hand). |
 | 14.73 | 108 | $N = 2m+1$, $N = 2m$ | — | — | conjecture | Consequences of 14.68. |
 | 14.74 | 110 | global (1) restriction | — | — | conjecture | $2i = n-1$ as written false (quadric in $\mathbb{P}^3$); $i = 1$: SGA 2, exp. XII. |
 | 14.75 | 110–111 | global (2) Gysin | — | — | conjecture | $2i = n-1$ is A' (Clemens); 0-cycles fail (K3 in $\mathbb{P}^3$). |
 | 14.76 | 111 | global (3) hard Lefschetz | — | — | conjecture | A of the letter (Griffiths). |
 | 14.77 | 112 | (2'), (3') | — | — | conjecture | $\dim E = 2n+1$ in both transcriptions, for $n+1$. |
-| 14.78 | 113 | Théorème 4 ($\mathrm{cd}\,U \le \dim A$) | — | — | gap | Proof unfinished; Gabber's local affine Lefschetz (reference to check). |
+| 14.78 | 113 | Théorème 4 ($\mathrm{cd}\,U \le \dim A$) | — | — | not formalised | Proof unfinished; Gabber's affine Lefschetz for separably closed residue field (reference to check). |
 | 14.79 | 114–115 | checks $n = 2, 3, 4$ | — | — | conjecture | « ok » for 0-cycles rest on alb = rat (false); « question numérique » cases fail. |
 | 14.80 | 117 | hypotheses 1), 2) | — | — | conjecture | Both false over $\mathbb{C}$. |
 | 14.81 | 117 | consequences of 1), 2) | 1), 2) | — | reading to check | « est une [illegible] » (ours) vs « est nul » (second transcription). |
-| 14.82 | 119 | limited families in $K(X)$ | — | — | gap | (ii) ⇒ (iii) broken off. |
+| 14.82 | 119 | limited families in $K(X)$ | — | — | not formalised | (ii) ⇒ (iii) broken off; completed by boundedness of the kernels. |
 | 14.83 | 120, 122 | limited families of cycles | — | — | not formalised | Hilbert schemes; (v) ⇒ (i) false and not claimed. |
-| 14.84 | 125 | statements 1°–6° bis | — | — | suspect | False over $\mathbb{C}$ (Mumford 1969). |
-| 14.85 | 125, 127 | implications between them | — | — | not formalised | Some verified by the reading. |
+| 14.84 | 125 | statements 1°–6° bis | — | — | conjecture | Compared, not asserted; false over $\mathbb{C}$ (Mumford 1969). |
+| 14.85 | 125, 127 | implications between them | — | `Folder14.extProd_mem_iff`, `Folder14.extProd_sub_deg_mem` | partial | 2° ⟺ 3° in Lean; others need Chow groups. |
 | 14.86 | 130 | $A(Y(y)) = \mathrm{Im}\,A(X) + \mathrm{Im}\,A(C)$ | — | — | not formalised | Argument on the page (blow-up formula). |
 
-Totals (86 statements): proved 0, corrected 0, refuted 0, partial 2, not formalised 40, ready 6,
-gap 12, suspect 4, conjecture 17, reading to check 5.
+Totals (86 statements): proved 3, corrected 0, refuted 0, partial 10, not formalised 49,
+conjecture 19, reading to check 5; no ready, gap or suspect left (step 8 of #235).
 
 ### Leaves outside the count
 
@@ -727,10 +841,13 @@ gap 12, suspect 4, conjecture 17, reading to check 5.
    used for p. 29. The docstring describes Th. 1.6 as about « the quotient ring of
    correspondences »; on the page it is the ring $A'^*(X)$ of cycles modulo Albanese
    equivalence.
-2. **Suspect** (14.2, 14.61, 14.72, 14.84). The finiteness axiom fails for all motives; the
-   numerical criterion of the margin of p. 93 is weaker than Nakai–Moishezon; the conclusion
-   « bijectif » for $N = 4$ contradicts the page's own table (node in dimension 3); the chain of
-   p. 125 is false over $\mathbb{C}$. Checked against the literature cited, not in Lean.
+2. **The former suspect rows** (14.2, 14.61, 14.72, 14.84), reclassified in step 8 after the
+   page was checked for what he asserts. The finiteness axiom (p. 2) is questioned by him
+   (« (?!) », Book II « ??? »): *conjecture*. The numerical criterion of p. 93 is a margin that
+   lists conditions without saying they suffice: *not formalised*. The statements of p. 125 are
+   compared, not asserted: *conjecture*. Only 14.72 is asserted as written (« ⇒ … bij exc. »,
+   both transcriptions, unstruck on the facsimile): the injectivity that does follow is in Lean,
+   the bijectivity is false by the node (by hand): *partial*.
 3. **Conjecture** (14.28–14.32, 14.58, 14.68–14.80). The letter's conjectures are for algebraic
    equivalence; in that form A, A' and the claim « $\tau$ = numerical » are false (Griffiths 1969,
    Clemens 1983). The standard conjectures are their homological reformulation. The local and
@@ -745,8 +862,13 @@ gap 12, suspect 4, conjecture 17, reading to check 5.
 5. **Gaps announced by him.** « à vérifier » (p. 27), « il faut vérifier » (p. 36), « dém. pas
    faite » (p. 37), « nous nous dispensons » (p. 54), the AQT of p. 61, signs (pp. 61, 77), the
    denominators of p. 63, the letter of Mumford (p. 94), the unfinished Th. 4 (p. 113) and (ii) ⇒
-   (iii) of p. 119.
-6. **Within reach of Lean now** (*ready*): 14.3 (gradings and twists), 14.8 (invariants of a
-   finite group), 14.10 ($\Theta_0^2 = -2$), 14.22 (Cor. 2.4, ring core), 14.54 (degree of an
-   isogeny on $\bigwedge^{\mathrm{top}}$), 14.55 (Plücker). Each states the algebraic core with the
-   geometric input as a hypothesis, as the existing file does.
+   (iii) of p. 119. In step 8 these rows became *not formalised* (or *partial* for 14.5), each with
+   what is known of the statement; none is called false.
+6. **Models used in step 8.** Each Lean statement takes the geometric input as a hypothesis, as
+   the existing file does: objects of $\mathcal{M}$ as multisets of weights (14.3, 14.5); a ring of
+   cycle classes as a commutative ring and an equivalence as an ideal (14.22, 14.58); the
+   intersection numbers on $A \times A$ (14.10); $H^1$ as a vector space with $H^{2n} =
+   \bigwedge^{2n}$ (14.54, 14.55); the Néron–Severi space with the Hodge index theorem as
+   $\mathbb{R} \times E$ (14.63); Chow groups as abstract exact sequences (14.72) and 0-cycles as
+   finitely supported functions (14.85). The saturation condition of p. 8 is ours (14.5); the
+   index of p. 82 is over $\mathbb{Z}$, not $\mathbb{Z}_\ell$ (14.54).

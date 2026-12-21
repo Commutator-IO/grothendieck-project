@@ -121,6 +121,7 @@ that bear on a statement.
 
 | Folder, page | Ours | Book II | Kept, and why |
 |---|---|---|---|
+| 14, 2 (14.2) | « (?!) »; « En fait … motifs effectifs … tels que $G^{\circ}$ … » (end unread) | a circled « ??? »; « En tous cas, on veut que les motifs effectifs de poids $0$ soient tels que $G^\circ$ opère en eux trivial[ement] » | Book II's for the end of the box (not checked on the facsimile); both mark the axiom as doubtful, so it is not counted as asserted. |
 | 14, 4 (14.3) | $E(n) \in \mathrm{Pl}(i)$ | $E(-n) \in P(i)$ | Book II's: the twist of p. 2. |
 | 14, 14 (14.9) | « groupe des relations rationnelles » (doubtful); « structure d'effectivité intrinsèque » | « groupe des caractères rationnels »; « motivique » | No effect on a statement; the last paragraph stays *reading to check*. |
 | 14, 20 (14.10) | « $K$ » (doubtful) | « tr » | Same: the degree. |
@@ -133,6 +134,7 @@ that bear on a statement.
 | 14, 64 (14.46) | « Pour que de plus $H^{2n-1}$ soit sans torsion » struck | kept | Undecided: an extra claim. *Reading to check*. |
 | 14, 93 (14.59) | c'') « $\dim Z = 1$ ($\dim Z \ge 2$) » | « ($\dim Z \ge 1$) » | Ours, parallel to b''). |
 | 14, 95 (14.63) | margin « Prop. de [illegible] » | « Prop de Castel.? » | No effect. |
+| 14, 107 (14.72) | « $\Rightarrow \mathcal{A}^1(X) \to \mathcal{A}^1(Y)$ bij exc. $p$ » | the same, « bij exc. » underlined | Both; unstruck on the facsimile (checked in step 8). |
 | 14, 112 (14.77) | $P^i_a(X)$ | $M^i_a(X)$ | Same object (primitive part); both write $\dim E = 2n+1$. |
 | 14, 117 (14.81) | products « est une [illegible] » | « est nul » | Undecided; « nul » fits 1° of p. 125. *Reading to check*. |
 
