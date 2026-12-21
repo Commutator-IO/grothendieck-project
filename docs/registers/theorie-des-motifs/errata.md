@@ -141,28 +141,28 @@ checked in Lean the rows with a Lean name; the others are by hand. 15.106 was re
 | 15.5 | 4 | $i|\mu_2 : \mu_2 \to H^0$ cannot split $H \to \mu_2$. | `splitting_bijective` | $i|\mu_2 : \mu_2 \to H$, a section of $H \to \mu_2$. |
 | 15.9 | 10 | « on connaît $\xi$ » from its local components. | — | Needs $\text{Ш}^2(\mathbb{Q}, H^0) = 0$. |
 | 15.18 | 16 | $\mathcal{O}\mathcal{O}' \subset K$. | — | $\subset E$. |
-| 15.20 | 17 | Strictly Deuring categories ↔ « $\mathrm{Br}(K)$ ». | — | ↔ isomorphism classes of central simple algebras (class and degree). |
+| 15.20 | 17 | Strictly Deuring categories ↔ « $\mathrm{Br}(K)$ ». | — | ↔ isomorphism classes of central simple algebras (class and degree). Read literally (Azumaya « sur $A$ », p. 15 has « sur $K$ ») the classes would lie in $\mathrm{Br}(A) \subset \mathrm{Br}(K)$. |
 | 15.22 | 18 | $\mathrm{Brd} = \pi_1$, $\mathcal{O}^{\natural *} = \pi_0$. | — | $\pi_0$ and $\pi_1$ exchanged. |
 | 15.36 | 29 | Local case: $\pi_0 = 1$. | — | Only when $E$ is unramified; else $\mathbb{Z}/e$ (p. 69). |
 | 15.42 | 39 | « $= H^1(\mathbb{Z}_p, \mu_2)$ ». | — | $H^1(\mathbb{Q}_p, \mu_2) = \mathbb{Z}_p^*/\mathbb{Z}_p^{*2} \times \mathbb{Z}/2$, split. |
-| 15.46 | 45 | $\mathbb{F}_p[T]/\Phi_{p^n-1}(T)$ « $= \mathbb{F}_{p^n}$ ». | `not_isField_adjoinRoot_cyclotomic` | A product of $\varphi(p^n-1)/n$ fields $\mathbb{F}_{p^n}$. Already for $\mathbb{F}_{p^2}$: $\Phi_8 = (T^2+T+2)(T^2+2T+2)$ over $\mathbb{F}_3$ (in Lean); also $\Phi_{15} = (T^4+T+1)(T^4+T^3+1)$ over $\mathbb{F}_2$. |
-| 15.51 | 55 | « $R$ l'anneau des entiers de $\mathbb{Q}[T]/(T^2+p)$ ». | — | $\mathbb{Z}[\sqrt{-p}]$, the ring of integers only when $-p \equiv 2, 3 \bmod 4$; $F^2 + p = 0$ needs $p \ge 5$. |
+| 15.46 | 45 | $\mathbb{F}_p[T]/\Phi_{p^n-1}(T)$ « $= \mathbb{F}_{p^n}$ » (a tentative definition, « On veut s'en tirer en définissant »). | `not_isField_adjoinRoot_cyclotomic` | A product of $\varphi(p^n-1)/n$ fields $\mathbb{F}_{p^n}$. Already for $\mathbb{F}_{p^2}$: $\Phi_8 = (T^2+T+2)(T^2+2T+2)$ over $\mathbb{F}_3$ (in Lean); also $\Phi_{15} = (T^4+T+1)(T^4+T^3+1)$ over $\mathbb{F}_2$. The repair: a coherent choice of one factor of each $\Phi_{p^n-1}$ (Conway polynomials). |
+| 15.51 | 55 | « $R$ l'anneau des entiers de $\mathbb{Q}[T]/(T^2+p)$ ». | — | $\mathbb{Z}[\sqrt{-p}]$, the ring of integers only when $-p \equiv 2, 3 \bmod 4$. $F^2 + p = 0$ (trace $0$) is forced for $p \ge 5$; for $p = 2, 3$ it occurs ($y^2 + y = x^3$ over $\mathbb{F}_2$, $y^2 = x^3 - x$ over $\mathbb{F}_3$) but is not forced. |
 | 15.57 | 65 | « si $\mathrm{Brdt}(A) = 0$ ». | — | $\mathrm{Pic}(A)$; no hypothesis needed for the stabiliser. |
 | 15.60 | 69 | $j = 0 \leftrightarrow \mathbb{Z}/4$, $j = 12^3 \leftrightarrow \mathbb{Z}/6$ (both transcriptions; the facsimile confirms the order). | — | $j = 1728 \leftrightarrow \mathbb{Z}/4$, $j = 0 \leftrightarrow \mathbb{Z}/6$ ($p \ne 2, 3$). |
 | 15.68 | 83 | $\varphi(u)\varphi(u)' = \varepsilon(u)$. | — | $\varepsilon(u)^w$ for $E$ of weight $w$. |
 | 15.69 | 85 | The $L_i$ all CM. | — | CM or totally real with trivial involution. |
 | 15.71 | 89 | c) stable under $\otimes$, $\oplus$, subobjects. | — | And under duals. |
 | 15.75 | 93 | Real Weil numbers $(q^{1/2})^i$. | `sq_eq_of_mem` | $\pm(q^{1/2})^i$. |
-| 15.77 | 95 | Proof concludes divisor $h(\mathfrak{p} - \mathfrak{p}')$, computes $2h$. | — | $2h(\mathfrak{p} - \mathfrak{p}')$ (the statement allows any $h$). |
+| 15.77 | 95 | Proof concludes divisor $h(\mathfrak{p} - \mathfrak{p}')$, computes $2h$; margin « Plus précisément »: divisors of norm-1 elements = divisors of norm 0. | — | $2h(\mathfrak{p} - \mathfrak{p}')$ (the statement allows any $h$); the margin holds only up to finite index. |
 | 15.79 | 97 | $\lambda \in K$. | — | $\lambda \in L$. |
 | 15.86 | 107 | A): $x^2 + ax + b = 0$ with $a = x + \bar x$, $b = x\bar x$. | `totallyImaginary_iff` | $x^2 - ax + b = 0$. |
 | 15.80 | 99 | Struck 4): $v_{\mathfrak{p}}(\lambda) + v_{\mathfrak{p}'}(\lambda) = in/2$. | — | $in$. |
-| 15.82 | 101 | $M(q) \simeq \mathbb{Z} \times M^\circ(q)$ « si $q$ … pair ». | — | For every $q$. |
+| 15.82 | 101 | $M(q) \simeq \mathbb{Z} \times M^\circ(q)$ « si $q$ … pair ». | — | True under the hypothesis, which is unnecessary: it holds for every $q$ ($q^{1/2}$ has weight 1). |
 | 15.89 | 109 | $M_0(q)/\mathrm{tors} \simeq (\mathbb{Z}^{\mathcal{P}})'$. | — | A subgroup of finite index (p. 97); equality fails in general (p. 113). |
 | 15.96 | 118 | $\varepsilon = \mathrm{pr}_2$, $j = j_1^2$. | — | $\chi = \mathrm{pr}_2$, $\varepsilon = \chi^2$. |
 | 15.107 | 132 | $\lambda\bar\lambda = Q$. | — | $Q^i$. |
 | 15.113 | 141 | $[K_0 : K] = r$. | — | $[K_0 : \mathbb{Q}] = r$. |
-| 15.127 | 158 | $\mathrm{Gal}^{\mathrm{ab}}$ an extension of $\mathrm{Pic}(A)$ by $\underline{A}^*(\widehat{\mathbb{Z}})/E^\circ$. | — | Of the narrow class group by $\underline{A}^*(\widehat{\mathbb{Z}})/\overline{E^\circ}$. |
+| 15.127 | 158 | $\mathrm{Gal}^{\mathrm{ab}}$ an extension of $\mathrm{Pic}(A)$ by $\underline{A}^*(\widehat{\mathbb{Z}})/E^\circ$ « ou encore » by $\underline{A}^*(\widehat{\mathbb{Z}} \times \mathbb{R}^*)/\underline{A}^*(\mathbb{Z})$ mod the connected component. | — | The two kernels differ: the second (with closure) is right for $\mathrm{Pic}(A)$; the first, $\underline{A}^*(\widehat{\mathbb{Z}})/\overline{E^\circ}$, is that of the narrow class group, a subgroup with quotient $\operatorname{Ker}(\mathrm{Cl}^+(A) \to \mathrm{Pic}(A))$. |
 | 15.134 | 172 | $\mathbb{H}^i(\operatorname{Spec}\mathbb{Z}, \mathbb{Q}(n)) \simeq \mathbb{H}^i(U, \mathbb{Q}(n))$ for $n \ne 0$. | — | $n \ne 1$ (as p. 173). |
 | 15.153 | 204 | Level-$\rho$ part $= \xi_{\mathbb{Q}} \cap F^\rho \cap f_\infty F^\rho$ (Hodge's 1950 form). | — | The largest rational sub-Hodge structure in $F^\rho$ (Grothendieck 1969). |
 | 15.154 | 206 | Distinct places give non-isomorphic integral fibre functors. | — | His own margin: « faux, cf. groupoïde fondamental sur $\mathbb{Z}$ ». |

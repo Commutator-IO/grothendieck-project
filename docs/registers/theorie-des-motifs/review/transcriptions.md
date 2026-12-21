@@ -161,12 +161,17 @@ Second transcription: Book II, `raw/clean_book/II/pages/fr/15/15_scanPPP.tex`, s
 
 | Folder, page | Ours | Book II | Kept, and why |
 |---|---|---|---|
+| 15, 17 (15.20) | « … $\mathrm{Br}(K)$ », the $K$ written over an $A$ | $\mathrm{Br}$ with $A$ and $K$ superposed, the order of the overwrite left open | Ours ($K$ last): the sentence is about $\mathrm{Br}(K)$; either way the degree is forgotten. |
+| 15, 29 (15.36) | Ex 1: gaps after « [corps des fractions $K$] » | fills the start: « Pour tt » [class of isomorphism of semisimple algebras $E$ over $K$] | Book II's fills the sentence; no effect on 15.36. |
+| 15, 45 (15.46) | « On veut s'en tirer en définissant » | « On peut s'en tirer » | Ours: on the facsimile the verb's first letter has no descender, unlike the « p » of « par » below. A tentative definition either way. |
 | 15, 69 (15.60) | $j = 0$ or $12^3$, « $\mathbb{Z}/4$ resp. $\mathbb{Z}/6$ » | the same | Both: a slip of his (inverted pairing). |
 | 15, 95 (15.78) | the hypothesis of the N.B. partly illegible | « $L$ … supposée galoisienne sur $Q$ » | Book II's fills the hypothesis. |
 | 15, 99 (15.80) | « variété projective [illegible] »; 3) $\lambda^2 = q^i u$; « diophantiennes » | « projective lisse »; $\lambda = q^{i/2}u$; « linéaires? » | Equivalent forms; « lisse » adopted. |
 | 15, 107 (15.86) | margin: $H$ « contient tous les conjugués de $\tau$ » | « ne contient aucun conjugué de $\tau$ » | Ours: that is what « totally real » means; Book II's would make $K$ totally imaginary. |
 | 15, 113 (15.92) | fragmentary | « Ce n'est en général pas le cas, même si $K_0 = Q$ » | Book II's fills the sentence. |
 | 15, 116 (15.93, 15.94) | (ii) « primitif dans l'ens. des caractères $G \to \mathbf{G}_m$ »; « carré « normalisé » » | « caractères $G^0 \to G_m$ »; « carré dans $\mathrm{Hom}(G^0, G_m)$ » | Same content; $G^0$ is the natural group. |
+| 15, 116 (15.93, 15.94) | « Le fait que (i) [équivaut à] (ii) » (doubtful); the margin « N.B. » mostly illegible | « Le fait que i) implique ii) [dans prop 1 resp. 2] »; margin « On n'utilise que les élémts de structure 1, 2, 3 » | Undecided; the argument from $\varepsilon j(\lambda) = \lambda^2$ gives both directions, so no effect. Book II's margin recorded. |
+| 15, 130 (15.106) | a struck index; the other root « [qui est égale : $\bar\lambda_\alpha$] » | $T^2 - a_\alpha T + Q_\alpha$; « (qui peut être égale à $\lambda_\alpha$) » | No effect: $Q_\alpha = Q$ ($Q$ rational); both glosses are true (the other root is $\bar\lambda_\alpha$, equal to $\lambda_\alpha$ when real). |
 | 15, 158 (15.126) | « unités positives », index $2^\alpha$, « $\alpha \le r_1$ » | « unités absolues », « $\alpha \mid r_1$ » | Ours: only the totally positive units have index a power of 2 at most $2^{r_1}$. |
 | 15, 167 (outside the count) | the leaf « Unités » | the same text | Agree. |
 

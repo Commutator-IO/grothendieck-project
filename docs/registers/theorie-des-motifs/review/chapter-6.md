@@ -278,3 +278,71 @@ the start of Ex. 1 (« Pour tt classe d'isomorphie d'algèbres finies ass. semi-
 (Propositions, Corollaires, Scholie, Définitions, Remarques, Questions, Conjectures, Théorème 5.6)
 has a row, except those struck or of another subject that the register lists outside the count
 (p. 154, p. 131's boxed corollary). Evidence: transcription. Action: none.
+
+## Answers
+
+Answered on 21 December 2026 in the register (edition) and in GAP pull request #308 (merged),
+which adds four declarations, `primitive_of_eq_two_smul` (p. 116), `remarque_132` (p. 132),
+`card_affine_points_zmod_two` and `card_affine_points_zmod_three` (no page attribute: they check
+the register, not the page), with their docstrings; both folder-15 files compile with no error and
+no warning under the library's options with `warningAsError`. No declaration was renamed,
+removed or changed in statement. No status changes; the folder-15 totals are unchanged (166).
+
+- **15.51, M3 (to correct): fixed.** The row, the status-table note, § 5 item 2 and the errata line
+  now say: for `p ≥ 5` every supersingular curve over `𝔽_p` has trace 0 (`p | a`, `|a| ≤ 2√p < p`),
+  so `F² + p = 0`; for `p = 2, 3` trace 0 occurs (`y² + y = x³` over `𝔽_2`, 3 points;
+  `y² = x³ − x` over `𝔽_3`, 4 points; affine counts by `decide` in GAP #308) but is not forced
+  (traces `±2` over `𝔽_2`, `±3` over `𝔽_3` also occur, e.g. `y² + y = x³ + x`, `y² = x³ − x + 1`).
+- **15.127, M4 (to correct): fixed.** Row, status note, § 5 item 2 and errata: the slip is the
+  « ou encore ». The second kernel (with closure) is right and the page's `Pic(A)` is right with
+  it; the first, `Â^*/Ē°`, is the kernel for the narrow class group, a subgroup of the second
+  with quotient `Ker(Cl⁺(A) → Pic(A))`. *Not formalised* kept.
+- **M1, 15.46: fixed.** The row and errata say it is a tentative definition (« On veut s'en tirer
+  en définissant »; Book II « On peut »; the facsimile favours « veut », recorded in
+  `review/transcriptions.md`), left with a dash and never revisited; *refuted* stands (fails at
+  `n = 2` for every `p ≥ 3`). The repair named: Conway polynomials. The reference given in the
+  review (J. Symbolic Comput. 38, 2004) could not be confirmed; the row cites Heath–Loehr, « New
+  algorithms for generating Conway polynomials over finite fields », Proc. 10th ACM-SIAM SODA
+  (1999), pp. 429–437, which is confirmed (Lübeck's tables), and marks the 2004 journal version
+  unchecked.
+- **M2: no action** (as proposed).
+- **M5, 15.20 (p. 17): fixed.** The row and errata add that `Br(K)` is written over an `A` and that
+  p. 17 says Azumaya « sur `A` » where p. 15 says « sur `K` »: read literally the classes would lie
+  in `Br(A) ⊂ Br(K)`. The other hand-found errors: no action.
+- **M6: fixed.** § 5 item 6 now splits the six rows: 15.77, 15.83, 15.126 and the commutative case
+  of 15.33 elementary; 15.30 and 15.137 elementary on the units side only (Kummer, Artin–Verdier);
+  15.33's Morita equivalence needs non-commutative Morita theory.
+- **M7: fixed.** 15.147 and 15.152 say they are his own expectations, not named conjectures.
+  15.152: both « à vérifier » are theorems for the realisations of a variety over `ℝ` — checked
+  in Deligne, « Valeurs de fonctions L et périodes d'intégrales », PSPM 33 part 2 (1979),
+  pp. 313–346: 0.2–0.3 (`F_∞` on Betti cohomology, carried by the comparison to complex
+  conjugation acting on `ℓ`-adic cohomology) and Prop. 1.4 (de Rham = fixed points of `F_∞ ⊗ c`).
+  15.147: the `ℓ`-adic uniqueness is Lang plus Hensel for a smooth group scheme over `ℤ_ℓ` with
+  connected special fibre. Both stay *conjecture*: the statements about integral motives (and the
+  uniqueness of `T_∞(k)`) remain open; the rows and the status notes say which parts are known.
+- **M8: fixed.** § 5 item 1 states the rule: *conjecture* for a property the motives are expected
+  to have that rests on a conjecture beyond the existence of the Tannakian category (positivity of
+  polarisations for 15.68–15.70, Tate, integral motives, his « sans doute »); *not formalised* for
+  definitions, questions and deductions valid in any Tannakian category with the stated structure
+  (15.6–15.11, 15.95–15.100, 15.108–15.110), where only the tools are missing. The rows already
+  follow it; no status changed.
+- **M9: decided, no change.** Both attributes are kept. `isSquare_iff_toZMod` is the page's own
+  parenthesis on p. 23 (« ⟺ `p` carré dans `(ℤ/ℓℤ)^*` »), a statement on the page.
+  `splitting_bijective` is the page's splitting `H ≃ H⁰ × μ_2` of p. 4 stated on character groups,
+  the row's (partial) formalisation of 15.5, not a helper; the docstring says it is the dual form.
+- **M10: fixed.** `review/transcriptions.md` has new rows for p. 17 (order of the `A`/`K`
+  overwrite), p. 29 (Book II's start of Ex. 1), p. 45 (« veut » / « peut »), p. 116 (« implique »
+  / « équivaut », and Book II's margin) and p. 130 (`Q_α`, and the gloss on the other root, both
+  true since `Q_α = Q`).
+- **M11: no action.**
+- **15.14: fixed.** The row says `weight_eps` is the one-line computation `|p^n|² = p^{2n}`.
+- **15.77: fixed.** The row and errata say the margin « Plus précisément » overstates (true up to
+  finite index) and that « up to torsion » is the reading's.
+- **15.82: fixed.** Row and errata: « `r` pair » is an unnecessary hypothesis, not an error.
+- **15.88: fixed.** The row says why « négatif » is read `≤ 0` (French « positif » `≥ 0`, his
+  « str. » for strict) and that `totallyPositive_of_isWeilien`'s `x ≠ 0` and `> 0` are a harmless
+  strengthening.
+- **15.93: fixed.** The even-degree step is `primitive_of_eq_two_smul` (`@[montpellier "15, 116"]`),
+  added to the row; *partial* kept ((iii) not formalised).
+- **15.107: fixed.** The end of p. 132, `ℚ(λ')` purely imaginary containing `K`, is
+  `remarque_132` (`@[montpellier "15, 132"]`); *partial* kept (integrality not formalised).

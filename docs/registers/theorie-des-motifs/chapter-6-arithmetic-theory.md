@@ -3,7 +3,7 @@
 *Théorie arithmétique. Théorie de Galois des motifs (1965) : notes manuscrites (s.d.), tapuscrit
 (s.d.)*, Montpellier, Grothendieck fonds, folder 15 (227 pages, dated by the archive 1965 to about
 1977). Lean: `Grothendieck/NumberTheory/Folder15WeilNumbers.lean`,
-`Grothendieck/NumberTheory/Folder15Arithmetic.lean` (GAP #306). Issue #235, steps 0 and 6.
+`Grothendieck/NumberTheory/Folder15Arithmetic.lean` (GAP #306, #308). Issue #235, steps 0 and 6.
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -110,7 +110,7 @@ Status: *not formalised*. Gerbes and $H^2$ of tori are not in Mathlib, and « on
 
 **15.14 — $i^* \varepsilon^* = 2\,\mathrm{Id}$; Weil units (p. 13).** $\Gamma^0 = \operatorname{Ker} i^*$ is the group of Weil units, and $i^*\varepsilon^* = 2\,\mathrm{Id}$ (since $|p| = p^{2/2}$).
 **Lean:** `weight_eps`.
-Status: *proved*. The weight of $p^n$ is $2n$ at every embedding.
+Status: *proved*. The weight of $p^n$ is $2n$ at every embedding. The Lean statement is this one-line computation $|p^n|^2 = p^{2n}$; $i^*$ and $\varepsilon^*$ are not defined as maps, and the page writes no more than the computation (« $|\lambda| = p^{i^*(\lambda)/2}$ », « $\varepsilon^*(1) = p$ »).
 
 **15.15 — $u = \zeta p^\nu$ a Weil unit ⇒ $\nu = 0$ (p. 13).** If a Weil unit is $\zeta p^\nu$ with $\zeta$ a root of unity, then $\nu = 0$ and $u$ is a root of unity.
 **Lean:** `weilUnit_eq`.
@@ -128,7 +128,7 @@ Status: *proved*. His argument by absolute values.
 
 **15.20 — classes ↔ $\mathrm{Br}(K)$ (p. 17).** Classes of « strictement Deuringiennes » categories correspond to classes of Azumaya algebras over $A$, « i.e. » to $\mathrm{Br}(K)$. The reading: to isomorphism classes of central simple algebras (Brauer class and degree), not to $\mathrm{Br}(K)$.
 **Lean:** none.
-Status: *not formalised*. Maximal orders are not in Mathlib. The « i.e. $\mathrm{Br}(K)$ » forgets the degree: classes of Deuring categories correspond to central simple algebras up to isomorphism (class and degree). $M_2(\mathbb{Q})$ and $\mathbb{Q}$ have the same class, but objects of $\mathbb{P}(M_2(\mathbb{Z}))$ and $\mathbb{P}(\mathbb{Z})$ have endomorphism rings of ranks 4 and 1 (by hand).
+Status: *not formalised*. Maximal orders are not in Mathlib. The « i.e. $\mathrm{Br}(K)$ » forgets the degree: classes of Deuring categories correspond to central simple algebras up to isomorphism (class and degree). $M_2(\mathbb{Q})$ and $\mathbb{Q}$ have the same class, but objects of $\mathbb{P}(M_2(\mathbb{Z}))$ and $\mathbb{P}(\mathbb{Z})$ have endomorphism rings of ranks 4 and 1 (by hand). On the page $\mathrm{Br}(K)$ is written over an $A$ (ours; Book II leaves the order of the overwrite open, see [review/transcriptions.md](review/transcriptions.md)), and p. 17 says Azumaya « sur $A$ » where p. 15 says « sur $K$ »: read literally (Azumaya algebras over $A$) the classes would lie in $\mathrm{Br}(A)$, a subgroup of $\mathrm{Br}(K)$ (the classes unramified at every prime of $A$), not in all of $\mathrm{Br}(K)$. The sentence before, on maximal orders of algebras over $K$, shows $K$ is meant; the degree is forgotten in either reading.
 
 **15.21 — $\mathrm{Equiv}(C, C')$ and bimodules (p. 17).** $\mathrm{Equiv}(C, C')$ is a torsor category under $\mathrm{Equiv}(C)$; an equivalence is known by $(\varphi(X), \mathcal{O} \simeq \mathrm{End}\,\varphi(X))$; autoequivalences are the biinvertible bimodules, composition is $\otimes$; automorphisms of the identity are the units of the centre. Status: *not formalised*.
 
@@ -198,7 +198,7 @@ Status: *not formalised*. The bracket « $= H^1(\mathbb{Z}_p, \mu_2)$ » stands 
 
 **15.46 — « canonical » $\overline{\mathbb{F}}_p = \varinjlim \mathbb{F}_p[T]/\Phi_{p^n-1}$ (p. 45).** He would define $\mathbb{F}_{p^n} = \mathbb{F}_p[T]/\Phi_{p^n-1}(T)$ canonically. This ring is a product of $\varphi(p^n-1)/n$ copies of $\mathbb{F}_{p^n}$ ($\Phi_{p^n-1}$ splits over $\mathbb{F}_p$ into irreducible factors of degree $n$), not a field in general (e.g. $p = 2$, $n = 4$: $\Phi_{15} = (T^4+T+1)(T^4+T^3+1)$ in $\mathbb{F}_2[T]$).
 **Lean:** `not_isField_adjoinRoot_cyclotomic`, `cyclotomic_eight_zmod_three`.
-Status: *refuted*. In the case he asks for first, $\mathbb{F}_{p^2}$: for $p = 3$, $\Phi_8 = T^4 + 1 = (T^2 + T + 2)(T^2 + 2T + 2)$ over $\mathbb{F}_3$, so $\mathbb{F}_3[T]/\Phi_8$ has zero divisors ($\simeq \mathbb{F}_9 \times \mathbb{F}_9$). The formula is not struck (facsimile, both transcriptions); it is introduced by « On veut s'en tirer en définissant ».
+Status: *refuted*. In the case he asks for first, $\mathbb{F}_{p^2}$: for $p = 3$, $\Phi_8 = T^4 + 1 = (T^2 + T + 2)(T^2 + 2T + 2)$ over $\mathbb{F}_3$, so $\mathbb{F}_3[T]/\Phi_8$ has zero divisors ($\simeq \mathbb{F}_9 \times \mathbb{F}_9$). The formula is not struck (facsimile, both transcriptions). It is a tentative definition, not a claim he tests: « On veut s'en tirer en définissant » (Book II « On peut »; the facsimile favours « veut », see [review/transcriptions.md](review/transcriptions.md)), left with a trailing dash at the foot of the page and never revisited (p. 47 goes on with the gerbe). *Refuted* stands for the formula: it fails at $n = 2$ for every $p \ge 3$, since $\Phi_{p^2-1}$ has $\varphi(p^2-1)/2 \ge 2$ irreducible factors, and holds at $n = 2$ only for $p = 2$. The modern repair of his wish for a canonical $\mathbb{F}_{p^n}$ is a coherent choice of one irreducible factor of each $\Phi_{p^n-1}$, compatible under norms: the Conway polynomials (L. S. Heath, N. A. Loehr, « New algorithms for generating Conway polynomials over finite fields », Proc. 10th ACM-SIAM SODA, 1999, pp. 429–437; a 2004 journal version, J. Symbolic Comput. 38, is unchecked).
 
 **15.47 — 2-category $\mathcal{S}$; torsor $\mathcal{T}_p$ (p. 47).** The $(C, \alpha)$ form a 2-category with $\pi_0 = \pi_1 = 0$, $\pi_2 = \mathbb{Z}/2$; the chain $\mathrm{Éq}(C_\pi) \to \mathrm{Éq}(C, T) \to \mathrm{Éq}(C_p, T_p)$ is fully faithful with rigid quotient; the classes of equivalences mod $\mathrm{Éq}(C)$ form a torsor $\mathcal{T}_p$ under $\mathbb{Z}_p^*/\mathbb{Z}_p^{*2}$. Status: *not formalised*.
 
@@ -212,9 +212,9 @@ Status: *not formalised*. Left open by him (the sign at infinity).
 **Lean:** none.
 Status: *not formalised*. A question he leaves open; $F$-crystals are not in Mathlib.
 
-**15.51 — triples $(M_0, o, i)$, $R$ = integers of $\mathbb{Q}[T]/(T^2+p)$ (p. 55).** Equivalently data on triples with $i : R \to o$, $R$ the ring of integers of $\mathbb{Q}(\sqrt{-p})$, i.e. a descent of $M$ to $\mathbb{F}_p$ with $F^2 + p = 0$. The reading: Frobenius generates $\mathbb{Z}[\sqrt{-p}]$, the full ring of integers only when $-p \equiv 2, 3 \bmod 4$; $F^2 + p = 0$ needs $p \ge 5$.
+**15.51 — triples $(M_0, o, i)$, $R$ = integers of $\mathbb{Q}[T]/(T^2+p)$ (p. 55).** Equivalently data on triples with $i : R \to o$, $R$ the ring of integers of $\mathbb{Q}(\sqrt{-p})$, i.e. a descent of $M$ to $\mathbb{F}_p$ with $F^2 + p = 0$. The reading: Frobenius generates $\mathbb{Z}[\sqrt{-p}]$, the full ring of integers only when $-p \equiv 2, 3 \bmod 4$. For $p \ge 5$ every supersingular curve over $\mathbb{F}_p$ has trace $0$, so $F^2 + p = 0$; for $p = 2, 3$ trace $0$ occurs but is not forced.
 **Lean:** none.
-Status: *not formalised*. $F$-crystals and endomorphism rings of supersingular curves are not in Mathlib. As written « l'anneau des entiers » is too strong: Frobenius generates $\mathbb{Z}[\sqrt{-p}]$, the ring of integers only for $p \equiv 1, 2 \bmod 4$, so the equivalence with descents satisfying $F^2 + p = 0$ needs $\mathbb{Z}[T]/(T^2 + p)$; $F^2 + p = 0$ over $\mathbb{F}_p$ needs $p \ge 5$ (by hand).
+Status: *not formalised*. $F$-crystals and endomorphism rings of supersingular curves are not in Mathlib. As written « l'anneau des entiers » is too strong: Frobenius generates $\mathbb{Z}[\sqrt{-p}]$, the ring of integers only for $p \equiv 1, 2 \bmod 4$, so the equivalence with descents satisfying $F^2 + p = 0$ needs $\mathbb{Z}[T]/(T^2 + p)$ (by hand). $F^2 + p = 0$ holds for every supersingular curve over $\mathbb{F}_p$ when $p \ge 5$ (the trace is divisible by $p$ and at most $2\sqrt{p}$ in absolute value, hence $0$); for $p = 2, 3$ trace-$0$ supersingular curves exist ($y^2 + y = x^3$ over $\mathbb{F}_2$, 3 points; $y^2 = x^3 - x$ over $\mathbb{F}_3$, 4 points: `card_affine_points_zmod_two`, `card_affine_points_zmod_three`, GAP #308, affine counts, not page statements), but supersingular curves with traces $\pm 2$ over $\mathbb{F}_2$ and $\pm 3$ over $\mathbb{F}_3$ also occur (e.g. $y^2 + y = x^3 + x$, 5 points; $y^2 = x^3 - x + 1$, 7 points), for which $F^2 + p \ne 0$.
 
 ### The typescript « Catégories de Deuring » and the Brandt Picard category (pp. 58–77)
 
@@ -286,7 +286,7 @@ Status: *partial*. (i) ⟺ (ii) ⟺ (ii bis), with $\mathbf{Q}'(i)$ in the form 
 
 **15.77 — Prop.: $x\,\sigma x = 1$ with divisor $h(\mathfrak{p} - \mathfrak{p}')$ (p. 95).** $L/K$ quadratic, $\mathfrak{p}$ of $K$ split into $\mathfrak{p}, \mathfrak{p}'$: some $x \in L^*$ with $x\,\sigma x = 1$ and divisor $h(\mathfrak{p} - \mathfrak{p}')$ for some $h \in \mathbb{N}^*$. His proof (with $h$ first the order of a class) ($y$ of divisor $h(\mathfrak{p} - \mathfrak{p}')$, $x = y^2/Ny$) gives $2h(\mathfrak{p} - \mathfrak{p}')$, as the page itself writes under the formula. Margin: divisors of norm-1 elements are those of norm zero (up to torsion). With $2h$ the statement holds, and is elementary given the finiteness of the class group (in Mathlib).
 **Lean:** none.
-Status: *not formalised*. The ideal theory of $L/K$ with the Galois action on ideals is not set up here. The statement holds as written (« où $h \in \mathbb{N}^*$ »), his proof giving $2h$ (by hand, with the finiteness of the class group, in Mathlib).
+Status: *not formalised*. The ideal theory of $L/K$ with the Galois action on ideals is not set up here. The statement holds as written (« où $h \in \mathbb{N}^*$ »), his proof giving $2h$ (by hand, with the finiteness of the class group, in Mathlib). The margin « Plus précisément … » overstates (our reading « norme $1$ » is uncertain): read exactly, the divisors of norm-1 elements are not all the divisors of norm 0 ($\mathfrak{p} - \mathfrak{p}'$ itself need not be the divisor of an element); they form a subgroup of finite index. The « up to torsion » above is the reading's, not the page's.
 
 **15.78 — N.B.: $\lambda\bar\lambda = p^i$, $p$ not split ⇒ $\lambda = p^{i/2}\zeta$ (p. 95).** $K$ totally real, $L$ CM, Galois over $\mathbb{Q}$ (the hypothesis is filled by the second transcription), $\lambda$ integral with $\lambda\bar\lambda = p^i$ and the primes over $p$ not split: $\mu = \lambda^2/p^i$ has $\mu\bar\mu = 1$ and is a unit, hence a root of unity, so $\lambda = p^{i/2} u$, $u$ a root of unity. Uses Kronecker's theorem (Mathlib: `NumberField.Embeddings.pow_eq_one_of_norm_eq_one`).
 **Lean:** `rootOfUnity_of_isIntegral`.
@@ -300,7 +300,7 @@ Status: *partial*. The last step: if $\mu = \lambda^2/p^i$ is integral and $|\la
 
 **15.82 — $M(q)$, $G(q)$ and the transition maps (p. 101).** $M(q^m) \subset M(q) \subset M(p)$, $M(q)^m \subset M(q^m)$; $G(q)$, dual to $M(q)$, is the motivic Galois group of $\mathbb{F}_q$ (conjecturally); $G(q^m) \to G(q)$, $f_{q^m} \mapsto f_q^m$, is dual to raising to the $m$-th power, with finite kernel and cokernel killed by $m$; the limit $M(q^\infty)$ is torsion-free; margin $M(q) \simeq \mathbb{Z} \times M^\circ(q)$ (the reading: for every $q$). Elementary on groups of Weil numbers.
 **Lean:** `IsWeilNumber.of_pow`, `IsWeilNumber.pow`.
-Status: *partial*. $M(q^m) \subset M(q)$ (weight $m w$) and $\lambda \mapsto \lambda^m$ from $M(q)$ to $M(q^m)$; the finiteness of the kernel and the margin $M(q) \simeq \mathbb{Z} \times M^\circ(q)$ are not formalised.
+Status: *partial*. $M(q^m) \subset M(q)$ (weight $m w$) and $\lambda \mapsto \lambda^m$ from $M(q)$ to $M(q^m)$; the finiteness of the kernel and the margin $M(q) \simeq \mathbb{Z} \times M^\circ(q)$ are not formalised. The margin's hypothesis « si … $r$ pair » is unnecessary rather than wrong: under it the splitting is true, and it is true for every $q$, $q^{1/2}$ being a Weil $q$-number of weight 1.
 
 **15.83 — $M^\circ(q^\infty) \simeq M^\circ(q) \otimes \mathbb{Q} \simeq P/U$ (p. 103).** $M^\circ(q^\infty) = \varinjlim M^\circ(q^m) \simeq M^\circ(q) \otimes \mathbb{Q}$, a quotient $P/U$ ($U$ roots of unity, $P$ the $\lambda$ with a power in $M^\circ(q)$). A boxed attempt and the question whether $\lambda^h \in M^\circ(p^{hn})$ are struck (not counted).
 **Lean:** none.
@@ -320,7 +320,7 @@ Status: *proved*. On elements, 1) ⟺ 2) ⟺ 2') with $\bar x$ the conjugate at 
 
 **15.88 — C) $x \in \mathbf{Q}'(i)$, and 3) ⇒ 4) « ? » (p. 107).** 1) $x + \bar x$ totally real, $(x - \bar x)^2$ totally $\le 0$ ⟺ 2) $x$ in some CM or totally real field ⟺ 3) $x \in \mathbf{Q}'(i)$; 3) ⇒ 4) $x_\alpha\bar x_\alpha$ totally positive for every conjugate; the converse is marked « ? ⇑ ».
 **Lean:** `condC_iff`, `totallyPositive_of_isWeilien`.
-Status: *partial*. 1) ⟺ 3) and 3) ⟹ 4) (« négatif » read $\le 0$). His « ? » on 4) ⟹ 3) is not settled here; 2) is 15.105.
+Status: *partial*. 1) ⟺ 3) and 3) ⟹ 4) (« négatif » read $\le 0$: in French « positif, négatif » mean $\ge 0$, $\le 0$, and B) writes « str. » when the inequality is strict, so the reading is the page's own usage). `totallyPositive_of_isWeilien` adds $x \ne 0$ and concludes $> 0$; with « positif » read $\ge 0$ the page needs no such hypothesis, and the Lean statement is the stronger form, harmless. His « ? » on 4) ⟹ 3) is not settled here; 2) is 15.105.
 
 **15.89 — $M_0(q)/\mathrm{tors} \simeq (\mathbb{Z}^{\mathcal{P}})'$ (p. 109).** For $L$ CM Galois, $M(q)$ the $\lambda \in L$ integral outside $p$ with $\lambda\bar\lambda = q^i$: « On a vu que » $M_0(q)/\mathrm{Torsion} \simeq (\mathbb{Z}^{\mathcal{P}})'$. Page 97 gives only a subgroup of finite index; p. 111 notes that a lift exists only if equality holds, and p. 113 looks for a counterexample. N.B. $M_0(q) = M_0(p)$.
 **Lean:** none.
@@ -333,8 +333,8 @@ Status: *not formalised*. The $S$-unit theorem is not in Mathlib. « On a vu que
 **15.92 — failure for $K_0 = \mathbb{Q}$: $\mathrm{Pic}(A)$ not a 2-group (p. 113).** « Ce n'est en général pas le cas, même si $K_0 = \mathbb{Q}$ » (filled from the second transcription): it suffices that $\mathbb{Z}/2$ act non-trivially on $\mathrm{Pic}(A)$, $A$ the integers of $L$; it acts by symmetry, so one needs $\mathrm{Pic}(A)$ not a 2-group; « demander à Serre ? ». For an imaginary quadratic field conjugation acts as $-1$ on the class group, so any class number with an odd part (e.g. $\mathbb{Q}(\sqrt{-23})$, $h = 3$) qualifies. Status: *not formalised*.
 
 **15.93 — Proposition 1: $U$ a torus ⟺ $\varepsilon$ primitive ⟺ real fibre functor (p. 116).** $G$ commutative from a motivic situation, $U = \operatorname{Ker}(G^\circ \to \mathbb{G}_m)$: (i) $U$ a torus ⟺ (ii) $\varepsilon$ primitive among the characters (« normalisés ») ⟺ (iii) $\mathcal{M}_{\mathbb{R}}$ has a (« normalisé ») fibre functor; always for even degrees. Proofs: (i) ⟺ (ii) from $\varepsilon j(\lambda) = \lambda^2$; (iii) ⇒ (ii) by the fundamental alternating form; (i) ⇒ (iii) since $H^2(\mathbb{R}, T) = 0$ for a compact torus. (i) ⟺ (ii) is lattice algebra: $X/\mathbb{Z}\varepsilon$ is torsion-free iff $\varepsilon$ is primitive. Finding « 15-real-fibre-functor-criterion ».
-**Lean:** `quotTorsionFree_iff_primitive`, `not_primitive_iff`.
-Status: *partial*. (i) ⟺ (ii) on the character lattice $\mathbb{Z}^n$: $X/\mathbb{Z}\varepsilon$ is torsion-free iff $\varepsilon$ is primitive; with $\langle\varepsilon, j\rangle = 2$, $\varepsilon$ is not primitive iff $\varepsilon = 2\chi$ ((1 ii) ⟺ non (2 ii)). (iii), real fibre functors, is not formalised.
+**Lean:** `quotTorsionFree_iff_primitive`, `not_primitive_iff`, `primitive_of_eq_two_smul`.
+Status: *partial*. (i) ⟺ (ii) on the character lattice $\mathbb{Z}^n$: $X/\mathbb{Z}\varepsilon$ is torsion-free iff $\varepsilon$ is primitive; with $\langle\varepsilon, j\rangle = 2$, $\varepsilon$ is not primitive iff $\varepsilon = 2\chi$ ((1 ii) ⟺ non (2 ii)); the page's last step for even degrees, $j = 2j'$ so $\langle\varepsilon, j'\rangle = 1$ and $\varepsilon$ is primitive (`primitive_of_eq_two_smul`, GAP #308). (iii), real fibre functors, is not formalised.
 
 **15.94 — Proposition 2: $U = U^\circ \times \mu_2$ ⟺ $\varepsilon$ a square ⟺ no real fibre functor (p. 116).** (i) $U \simeq U^\circ \times \mu_2$ ⟺ (ii) $\varepsilon$ a « normalised » square (« carré » without « pas », both transcriptions; the second adds « dans $\mathrm{Hom}(G^0, G_m)$ ») ⟺ (iii) no real fibre functor; (1 ii) ⟺ not (2 ii). Lattice core: if $\langle \varepsilon, j\rangle = 2$ and $\varepsilon = 2\chi$, the torsion of $X/\mathbb{Z}\varepsilon$ is $\mathbb{Z}/2$, split by $x \mapsto \langle x, j\rangle \bmod 2$.
 **Lean:** `torsion_of_square`, `not_primitive_iff`, `splitting_bijective`.
@@ -381,8 +381,8 @@ Status: *partial*. On elements: $x \in \mathbb{L}$ iff $x$ is a root of $T^2 - s
 Status: *proved*. All five conditions, his proof, for $Q \in \mathbb{Q}^*$ as written; (b) in the form of A) of p. 107, (c) with $\mathbb{L}$ in the form (i) of p. 128.
 
 **15.107 — Remarque: CM fields generated by Weil numbers (pp. 131–132).** $K$ totally real, $Q \in \mathbb{Q}$, $Q > 1$: some CM quadratic extension $L$ of $K$ is generated over $\mathbb{Q}$ by $\lambda$ with $\lambda\bar\lambda = Q^i$ (take $K = \mathbb{Q}(a)$, $i$ with $4Q^i - a^2$ totally $> 0$), integral if $Q \in \mathbb{Z}$; then $\lambda' = \lambda^{1/i} \in \mathbb{L}$ with $|\lambda'|^2 = Q$ (the page writes $\lambda\bar\lambda = Q$ for $Q^i$). A boxed corollary before it is struck, rightly (not counted).
-**Lean:** `exists_pow_totPos`, `remarque_131`.
-Status: *partial*. The choice of $i$, $|\lambda_\alpha|^2 = Q^i$, no real conjugate, $a = \lambda + Q^i/\lambda$ (so $\mathbb{Q}(\lambda) \supset K$), and $\lambda' = \lambda^{1/i} \in \mathbb{L}$ with $|\lambda'_\alpha|^2 = Q$. Integrality for $Q \in \mathbb{Z}$ is not formalised.
+**Lean:** `exists_pow_totPos`, `remarque_131`, `remarque_132`.
+Status: *partial*. The choice of $i$, $|\lambda_\alpha|^2 = Q^i$, no real conjugate, $a = \lambda + Q^i/\lambda$ (so $\mathbb{Q}(\lambda) \supset K$), and $\lambda' = \lambda^{1/i} \in \mathbb{L}$ with $|\lambda'_\alpha|^2 = Q$; the end of p. 132, $\mathbb{Q}(\lambda')$ purely imaginary and containing $K = \mathbb{Q}(a)$ (`remarque_132`, GAP #308). Integrality for $Q \in \mathbb{Z}$ is not formalised.
 
 ### Groupes de Galois motiviques commutatifs (pp. 134–138)
 
@@ -440,9 +440,9 @@ Status: *proved*. In the form he reduces it to: $\sigma_1(x) \cdots \sigma_{d'}(
 **Lean:** none.
 Status: *not formalised*. The signs at the real places give $E/E^\circ \hookrightarrow \{\pm 1\}^{r_1}$, so the index is $2^\alpha$ with $\alpha \le r_1$, and $1$ if $r_1 = 0$ (by hand); not written in Lean.
 
-**15.127 — abelianised Galois group (p. 158).** The abelianised Galois group of $K$ is an extension of $\mathrm{Pic}(A)$ by $\underline{A}^*(\widehat{\mathbb{Z}})/E^\circ$ (« vérification » in the margin). By class field theory it is an extension of the narrow class group by the closure-quotient $\underline{A}^*(\widehat{\mathbb{Z}})/\overline{E^\circ}$.
+**15.127 — abelianised Galois group (p. 158).** The abelianised Galois group of $K$ is an extension of $\mathrm{Pic}(A)$ by $\underline{A}^*(\widehat{\mathbb{Z}})/E^\circ$ (« vérification » in the margin). The page then says « ou encore » $\underline{A}^*(\widehat{\mathbb{Z}} \times \mathbb{R}^*)/\underline{A}^*(\mathbb{Z})$ modulo the connected component.
 **Lean:** none.
-Status: *not formalised*. Class field theory is not in Mathlib. As written the description is off: with the totally positive units $E^\circ$ one needs the narrow class group, and the closure of $E^\circ$ in $\underline{A}^*(\widehat{\mathbb{Z}})$.
+Status: *not formalised*. Class field theory is not in Mathlib. The two kernels differ, and the slip is the « ou encore ». The second, $(\underline{A}^*(\widehat{\mathbb{Z}}) \times \{\pm 1\}^{r_1})/\overline{E}$ (with closure), is the right kernel for $\mathrm{Pic}(A)$, so the page's extension of $\mathrm{Pic}(A)$ is right with it ($\mathrm{Gal}^{\mathrm{ab}} = \mathbb{A}_K^*/\overline{K^* K_\infty^{*,0}}$). The first, $\underline{A}^*(\widehat{\mathbb{Z}})/\overline{E^\circ}$ ($E^\circ$ the totally positive units), is the kernel for the narrow class group $\mathrm{Cl}^+(A)$; it is a subgroup of the second, with quotient $\{\pm 1\}^{r_1}/\mathrm{sign}(E) = \operatorname{Ker}(\mathrm{Cl}^+(A) \to \mathrm{Pic}(A))$. His margin « vérification » flags the point (by hand).
 
 **15.128 — $G^\circ = \underline{A}^*/\mathfrak{N}$; Hodge structures at the places (pp. 158–160).** The connected group scheme attached to $K$ by the classification of abelian motives « semble être » $\underline{A}^*/\mathfrak{N}$ ($\mathfrak{N}$ the closure of $E^\circ$); $0 \to G^\circ \to G \to \mathrm{Pic}(A) \to 0$; at each place a functor to « réseaux de Hodge », so a $\mathbb{Q}$-space with $G$-action gets a Hodge structure on $V \otimes \mathbb{C}$ at every place. For CM motives and absolute Hodge cycles: P. Deligne, LNM 900, 1982. Status: *conjecture*.
 
@@ -494,7 +494,7 @@ Status: *not formalised*. The units of $\mathbb{Z}[1/S]$ are $\pm\prod_{p \in S}
 
 **15.147 — uniqueness of points (Lang); $T_\infty(k)$ (p. 190).** The points of $T_\alpha(\mathbb{Z}_\ell)$ are « sans doute » unique up to isomorphism (Lang), likewise $T_\alpha(W_p(k))$ for $k$ finite or of cohomological dimension 1 (?); $T_\infty(k) = \varprojlim T_\alpha(k)$ might have a single element, that of De Rham–Hodge (margin « cf. Manin »).
 **Lean:** none.
-Status: *conjecture*. Rests on integral motives, and he writes « sans doute ».
+Status: *conjecture*. Rests on integral motives, and he writes « sans doute ». Not a named conjecture: his own expectation inside the theory of integral motives, still open there. The $\ell$-adic part would follow from Lang's theorem plus Hensel's lemma (a torsor under a smooth group scheme over $\mathbb{Z}_\ell$ with connected special fibre is trivial: Lang gives a point over $\mathbb{F}_\ell$, smoothness lifts it) if the integral motivic group were such a scheme over $\mathbb{Z}_\ell$; the uniqueness of $T_\infty(k)$ is open in any framework.
 
 **15.148 — dependence on geometric points; $\pi_1$, $F$, $V$ (p. 192).** $\xi_\ell$ depends on a geometric point up to unique isomorphism ($\pi_1(X)$ acts); $\pi_1(X)$ does not act on $\xi_p$, but $\mathrm{Aut}(k/k(x))$ acts semilinearly, and an automorphism trivial on $k(x)$ may move $\xi_{x,p}$ to a non-isomorphic one; structure $F$, $V$, $FV = p$. Status: *not formalised*.
 
@@ -506,7 +506,7 @@ Status: *conjecture*. Rests on integral motives, and he writes « sans doute ».
 
 **15.152 — types, $\tau = \tau'\tau''$, Frobenius at infinity (p. 202).** The decomposition into types (compatible with the canonical filtration) is given by the semilinear involution $\tau'$; at a real point a second one $\tau''$, and $\tau = \tau'\tau'' = \tau''\tau'$ « à vérifier »; boxed: $\tau$ on $\xi_{x,\ell}$ is the Frobenius at the real place, « à vérifier ».
 **Lean:** none.
-Status: *conjecture*. Rests on integral motives; « à vérifier » twice.
+Status: *conjecture*. Rests on integral motives; « à vérifier » twice. Not a named conjecture: his own expectation, open for the integral structure. For the realisations of a variety over $\mathbb{R}$ both « à vérifier » are theorems: the comparison between Betti and $\ell$-adic cohomology carries $F_\infty$ (induced by complex conjugation on $X(\mathbb{C})$) to the action of complex conjugation in $\mathrm{Gal}(\mathbb{C}/\mathbb{R})$, the Frobenius at the real place, and de Rham cohomology is the part of $H_B \otimes \mathbb{C}$ fixed by $F_\infty \otimes c$ (P. Deligne, « Valeurs de fonctions L et périodes d'intégrales », Proc. Sympos. Pure Math. 33, part 2, 1979, pp. 313–346, 0.2–0.3 and Prop. 1.4).
 
 **15.153 — N.B.: the Hodge conjecture as $\xi_{\mathbb{Q}} \cap F^\rho \cap f_\infty F^\rho$ (p. 204).** The level-$\le \rho$ part of $\xi_{x,\mathbb{Q}}(F)$ is $\xi_{x,\mathbb{Q}}(F) \cap \xi_{x,\infty}(F)^{(\rho)} \cap f_\infty\xi_{x,\infty}(F)^{(\rho)}$, hence motivic. In this form it is Hodge's 1950 generalised conjecture, false in general (A. Grothendieck, Hodge's general conjecture is false for trivial reasons, Topology 8, 1969); the corrected form uses the largest rational sub-Hodge structure; in the middle degree it is the Hodge conjecture, open. Status: *conjecture*.
 
@@ -595,7 +595,7 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.48 | 49 | canonical gerbe on the adèles; the « élément de Deuring » | 15.27 | — | not formalised | Value of $\delta_p$ never determined. |
 | 15.49 | 51 | at infinity: sign ambiguity | 15.27 | — | not formalised | Left open by him. |
 | 15.50 | 53 | « Détermination de $\xi_p$ ? » | 15.27 | — | not formalised | Question left open. |
-| 15.51 | 55 | triples $(M_0, o, i)$, $R$ = integers of $\mathbb{Q}[T]/(T^2+p)$ | 15.27 | — | not formalised | « anneau des entiers » too strong for $p \equiv 3 \bmod 4$ (by hand). |
+| 15.51 | 55 | triples $(M_0, o, i)$, $R$ = integers of $\mathbb{Q}[T]/(T^2+p)$ | 15.27 | — | not formalised | « anneau des entiers » too strong for $p \equiv 3 \bmod 4$ (by hand); $F^2 + p = 0$ forced for $p \ge 5$, possible but not forced for $p = 2, 3$. |
 | 15.52 | 58 | admissible functors (typescript § 1) | — | — | not formalised | Linear categories. |
 | 15.53 | 58 | $C(1)$ and the Yoneda embedding | — | — | not formalised | Yoneda is in Mathlib; admissibility is not. |
 | 15.54 | 58–59 | strict generator: $C_{sp}(1)$ = projective $o$-modules | — | — | not formalised | Karoubi envelope. |
@@ -637,7 +637,7 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.90 | 109 | $v_{\mathfrak{P}}$, decomposition field $L_0$ | — | — | not formalised | Tori over number fields. |
 | 15.91 | 111 | the torus $G'$ and the isogeny $G' \to G^\circ$ | — | — | not formalised | — |
 | 15.92 | 113 | failure for $K_0 = \mathbb{Q}$: $\mathrm{Pic}(A)$ not a 2-group | — | — | not formalised | Example exists; not checked in Lean. |
-| 15.93 | 116 | Proposition 1: $U$ a torus ⟺ $\varepsilon$ primitive ⟺ real fibre functor | motives | `quotTorsionFree_iff_primitive`, `not_primitive_iff` | partial | (i) ⟺ (ii) on characters; (iii) not. |
+| 15.93 | 116 | Proposition 1: $U$ a torus ⟺ $\varepsilon$ primitive ⟺ real fibre functor | motives | `quotTorsionFree_iff_primitive`, `not_primitive_iff`, `primitive_of_eq_two_smul` | partial | (i) ⟺ (ii) on characters, and the even-degree step; (iii) not. |
 | 15.94 | 116 | Proposition 2: $U = U^\circ \times \mu_2$ ⟺ $\varepsilon$ a square ⟺ no real fibre functor | motives | `torsion_of_square`, `not_primitive_iff`, `splitting_bijective` | partial | Torsion $\mathbb{Z}/2$, split; (iii) not. |
 | 15.95 | 116 | Cor.: $\mathcal{M}^{\mathrm{pair}}$ has a real fibre functor | motives | — | not formalised | Real gerbes. |
 | 15.96 | 118 | Cor. in the case of Prop. 2 | motives | — | not formalised | — |
@@ -651,7 +651,7 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.104 | 128 | (i) ⟺ (ii) ⟺ (iii); uniqueness of $\mathbb{L}$ | — | `card_eq_two_of_generators_eq`, `condB_tfae` | partial | Group core and element form. |
 | 15.105 | 129 | Corollaire: $L \subset \mathbb{L}$ ⟺ totally real or CM; N.B. | — | `condC_iff`; Mathlib `NumberField.IsCMField.of_isAbelianGalois` | partial | Element form; N.B. finite form in Mathlib. |
 | 15.106 | 130–131 | Proposition (a) ⟺ (b) ⟺ (b') ⟺ (b'') ⟺ (c) | — | `weil_tfae` | proved | As written, $Q \in \mathbb{Q}^*$. |
-| 15.107 | 131–132 | Remarque: CM fields generated by Weil numbers | — | `exists_pow_totPos`, `remarque_131` | partial | Integrality not formalised. |
+| 15.107 | 131–132 | Remarque: CM fields generated by Weil numbers | — | `exists_pow_totPos`, `remarque_131`, `remarque_132` | partial | Integrality not formalised. |
 | 15.108 | 134 | Tate part: $\varepsilon$, the gerbe $\mathcal{G}_\varphi$ | motives | — | not formalised | Gerbes. |
 | 15.109 | 134–136 | Artin part, neutral component, $\mathcal{M}^{(0)}$ | motives | — | not formalised | — |
 | 15.110 | 138 | base change $k'/k$ | motives | — | not formalised | — |
@@ -671,7 +671,7 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.124 | 151 | Question: enough quadratic $E$? | — | — | not formalised | Question. |
 | 15.125 | 153 | $H^1(\mathbb{Q}, T)'$ for the torus of $\varphi(\rho\sigma) = -\varphi(\sigma)$ | — | — | not formalised | Tate–Nakayama not in Mathlib. |
 | 15.126 | 158 | totally positive units: index $2^\alpha$ | — | — | not formalised | True (signs at real places); not in Lean. |
-| 15.127 | 158 | abelianised Galois group | — | — | not formalised | Narrow class group, closure of $E^\circ$ (by hand). |
+| 15.127 | 158 | abelianised Galois group | — | — | not formalised | Second kernel right for $\mathrm{Pic}(A)$; the first is that of the narrow class group (by hand). |
 | 15.128 | 158–160 | $G^\circ = \underline{A}^*/\mathfrak{N}$; Hodge structures at the places | motives | — | conjecture | Serre group of $K$. |
 | 15.129 | 162 | « Comment se relient ces structures de Hodge ?? » | motives | — | not formalised | Question. |
 | 15.130 | 164 | $H_\xi(V)$ and the Galois group of the Hodge structure | motives | — | conjecture | — |
@@ -691,12 +691,12 @@ Status: *partial*. A sequential limit of non-empty sets along surjections is non
 | 15.144 | 184 | compatibility of the $\pi$-structures | motives; Tate conj. | — | conjecture | — |
 | 15.145 | 186 | eigenvalues of the Frobenius $f(s')$ are algebraic integers | motives | — | not formalised | Theorem for varieties. |
 | 15.146 | 190 | 1°) canonical points $\xi_\ell$, $\xi_p$, $\xi_p^0$ in characteristic $p$ | integral motives | — | conjecture | Motives with integral coefficients are conjectural. |
-| 15.147 | 190 | uniqueness of points (Lang); $T_\infty(k)$ | integral motives | — | conjecture | Integral motives; « sans doute ». |
+| 15.147 | 190 | uniqueness of points (Lang); $T_\infty(k)$ | integral motives | — | conjecture | His expectation (« sans doute »); $\ell$-adic part Lang + Hensel for smooth groups. |
 | 15.148 | 192 | dependence on geometric points; $\pi_1$, $F$, $V$ | integral motives | — | not formalised | — |
 | 15.149 | 194 | 2°) mixed characteristic: conjectured relation $\xi_{y,p}$ / $\xi_{x,p} \otimes W(k)$ | integral motives | — | conjecture | — |
 | 15.150 | 194–196 | (iii) $\xi_{x,\infty}$ by Hodge–de Rham; points over $\mathbb{Q}$ | integral motives | — | conjecture | — |
 | 15.151 | 198–200 | (iv) complex and real points: $\xi_{x,\mathbb{Z}}$ | integral motives | — | conjecture | — |
-| 15.152 | 202 | types, $\tau = \tau'\tau''$, Frobenius at infinity | integral motives | — | conjecture | Integral motives; « à vérifier ». |
+| 15.152 | 202 | types, $\tau = \tau'\tau''$, Frobenius at infinity | integral motives | — | conjecture | His expectation; both « à vérifier » theorems for realisations (Deligne 1979). |
 | 15.153 | 204 | N.B.: the Hodge conjecture as $\xi_{\mathbb{Q}} \cap F^\rho \cap f_\infty F^\rho$ | integral motives | — | conjecture | This form false (Grothendieck 1969). |
 | 15.154 | 206 | distinct places give non-isomorphic $\xi_{x,\mathbb{Z}}$ — « faux » | integral motives | — | not formalised | Withdrawn by him (« faux »). |
 | 15.155 | 206–208 | Définition: motivic point; types of points | integral motives | — | not formalised | Definitions. |
@@ -748,6 +748,14 @@ Pages 58 and 80–81 are the folder's own typescript, with his additions on 58: 
    $P_v \ne P_{v'}$ (15.164); several « je pense » (15.154, 15.162). The points with integral
    coefficients of pp. 190–226 presuppose integral motives. A Lean treatment states these as
    `Prop` and proves only the implications drawn from them.
+   Rule for statements conditional on motives: *conjecture* when the statement is a property the
+   motives are expected to have and rests on a conjecture beyond the existence of the Tannakian
+   category (positivity of polarisations, i.e. the Hodge standard conjecture, for 15.68–15.70;
+   Tate; integral motives; his own « sans doute », « je pense »); *not formalised* when it is a
+   definition, a question, or a deduction that holds in any Tannakian category with the stated
+   structure, so that only the tools (gerbes, Galois cohomology, real forms) are missing from
+   Mathlib: 15.6–15.11 (classification by a gerbe class), 15.95–15.100 (real fibre functors),
+   15.108–15.110 (Tate and Artin parts).
 2. **False or overstated on the page** (the nine *suspect* rows of step 0, decided in step 6).
    Refuted in Lean: 15.46, $\mathbb{F}_3[T]/\Phi_8$ is not a field. That is the case
    $\mathbb{F}_{p^2}$ he wants first; the formula is not struck on the facsimile. By hand, with the
@@ -757,17 +765,20 @@ Pages 58 and 80–81 are the folder's own typescript, with his additions on 58: 
    - 15.36: « $\pi_0 = 1$ » fails when the algebra ramifies, as his own p. 69 finds.
    - 15.42: $H^1(\mathbb{Z}_p, \mu_2)$ is written for $H^1(\mathbb{Q}_p, \mu_2)$.
    - 15.51: « l'anneau des entiers » of $\mathbb{Q}(\sqrt{-p})$ is too strong for
-     $p \equiv 3 \bmod 4$.
+     $p \equiv 3 \bmod 4$ ($F^2 + p = 0$ itself is forced for $p \ge 5$ and possible for
+     $p = 2, 3$).
    - 15.60: the automorphism groups $\mathbb{Z}/4$, $\mathbb{Z}/6$ are attached to $j = 0$,
      $j = 12^3$ the wrong way round. The facsimile confirms the order as transcribed.
    - 15.89: an equality where p. 97 gives only finite index; he corrects it himself on pp.
      111–113.
-   - 15.127: the description of the abelianised Galois group needs the narrow class group and a
-     closure.
+   - 15.127: « ou encore » identifies two different kernels; the second (with closure) is right
+     for $\mathrm{Pic}(A)$, the first, $\underline{A}^*(\widehat{\mathbb{Z}})/\overline{E^\circ}$,
+     is that of the narrow class group.
    - 15.154: withdrawn by his own « faux ».
 3. **Slips that do not change the status.** $i|\mu_2$ « into $H^0$ » for into $H$ (15.5); the
    page's conditions on $\Gamma$ describe a monoid (15.3); $\pi_0$, $\pi_1$ exchanged (15.22);
-   $2h$ for $h$ in the proof of 15.77 (the statement has some $h \in \mathbb{N}^*$, so it holds);
+   $2h$ for $h$ in the proof of 15.77 (the statement has some $h \in \mathbb{N}^*$, so it holds;
+   its margin holds only up to finite index); the unnecessary « $r$ pair » of 15.82;
    $\lambda \in K$ for $L$ (15.79); $in/2$ for $in$ in the struck 4) of 15.80; $x^2 + ax + b$
    for $x^2 - ax + b$ in A) (15.86); $\lambda\bar\lambda = Q$ for $Q^i$ (15.107); $[K_0 : K]$ for $[K_0 :
    \mathbb{Q}]$ (15.113); $n \ne 0$ for $n \ne 1$ (15.134); « Brdt(A) » for $\mathrm{Pic}(A)$
@@ -777,8 +788,10 @@ Pages 58 and 80–81 are the folder's own typescript, with his additions on 58: 
    Deuring element (15.50), the positive structure (15.73), C) 4) ⇒ 3) (15.88), « est-ce vrai ??
    » (15.135), « à vérifier » (15.152), « sans doute » (15.147), the « Ш² » needed in 15.9.
    Step 6 classifies them: 15.88 *partial* (1) ⟺ 3) ⟹ 4) proved, his « ? » left open);
-   15.147 and 15.152 *conjecture* (integral motives); the others *not formalised*, with the
-   reason.
+   15.147 and 15.152 *conjecture* (integral motives; his own expectations, not named
+   conjectures, with the parts now known stated in the rows: Lang + Hensel for the $\ell$-adic
+   part of 15.147, Deligne 1979 for the realisations in 15.152); the others *not formalised*,
+   with the reason.
 5. **Reading to check** (15.101). Most disagreements between the two transcriptions bear on
    words that do not change a statement; those that do are in
    [review/transcriptions.md](review/transcriptions.md) (the margin of p. 107, the units of p.
@@ -798,8 +811,12 @@ Pages 58 and 80–81 are the folder's own typescript, with his additions on 58: 
      (15.118, 15.119), $w_\ell(q)$ (15.133), the limit of p. 220 (15.161);
    - the jotting of p. 76 (15.61, Mathlib).
 
-   Not formalised although elementary, by choice of scope: 15.30, 15.33, 15.77, 15.83, 15.126,
-   15.137, all true by hand. What Mathlib lacks for the rest: the infinite Galois theory of
+   Not formalised although elementary, by choice of scope: 15.77, 15.83, 15.126 and the
+   commutative case of 15.33, all true by hand; 15.30 and 15.137 are true and elementary on the
+   units side only (units and Picard group of $\mathbb{Z}[1/p]$, $\mathbb{Z}[1/S]$), their
+   identification with $H^1(\mathbb{Z}[1/p], \mu_2)$ and $H^0$, $H^1(\overline{U}, \mathbb{G}_m)$
+   needing Kummer and Artin–Verdier theory, and 15.33's Morita equivalence non-commutative
+   Morita theory. What Mathlib lacks for the rest: the infinite Galois theory of
    $\mathbb{K}$ and $\mathbb{L}$ as subfields of $\overline{\mathbb{Q}}$; groups of multiplicative
    type and real tori; gerbes and non-abelian $H^2$; Galois and étale cohomology; class field
    theory; $S$-units; maximal orders; elliptic curves with their automorphism and endomorphism
