@@ -86,7 +86,7 @@ for (const tex of process.argv.slice(2)) {
   for (const a of args) {
     const t = clean(a);
     if (!t || t.includes('#') || t.startsWith('\\')) continue;
-    if (/\.lean$/.test(t)) paths.add(t.replace(/\s+/g, ''));
+    if (t.endsWith('.lean')) paths.add(t.replace(/\s+/g, ''));
     else if (IDENT.test(t) && !SKIP.has(t) && !/^\d/.test(t) && !/^[0-9a-f]{7,40}$/.test(t)) names.add(t);
   }
   for (const m of src.matchAll(/\\leanfile\{([^}#]*)\}/g)) paths.add(`Grothendieck/${clean(m[1])}.lean`);
