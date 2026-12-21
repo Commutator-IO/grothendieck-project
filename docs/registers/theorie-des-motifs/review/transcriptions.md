@@ -121,22 +121,26 @@ that bear on a statement.
 
 | Folder, page | Ours | Book II | Kept, and why |
 |---|---|---|---|
-| 14, 2 (14.2) | « (?!) »; « En fait … motifs effectifs … tels que $G^{\circ}$ … » (end unread) | a circled « ??? »; « En tous cas, on veut que les motifs effectifs de poids $0$ soient tels que $G^\circ$ opère en eux trivial[ement] » | Book II's for the end of the box (not checked on the facsimile); both mark the axiom as doubtful, so it is not counted as asserted. |
+| 14, 2 (14.1) | cone « contenant $0$, [struck $E$] stable par multiplication » | « contenant $0$, $\varepsilon$, stable pr multiplication » | Book II's: the cone contains the class of $\Lambda(-1)$, as the axiom requires. |
+| 14, 2 (14.2) | « (?!) »; « En fait … motifs effectifs … tels que $G^{\circ}$ … » (end unread) | a circled « ??? »; « En tous cas, on veut que les motifs effectifs de poids $0$ soient tels que $G^\circ$ opère en eux trivial[ement] » | Book II's: on the facsimile (review of chapter 5) the circled mark is « ??? » and the box ends « En tous cas … motifs effectifs de poids … tels que $G^\circ$ opère »; the last word is not legible at the facsimile's resolution. Both mark the axiom as doubtful, so it is not counted as asserted. |
+| 14, 4 (14.3) | illegible words after « satisfaisant aux axiomes » | « sauf peut être au dernier sur la graduation » | Book II's: intersections of $\mathrm{Pl}(i)$ satisfy the axioms except perhaps positivity of the grading; `IsEffectivityStructure` omits that axiom. |
 | 14, 4 (14.3) | $E(n) \in \mathrm{Pl}(i)$ | $E(-n) \in P(i)$ | Book II's: the twist of p. 2. |
-| 14, 14 (14.9) | « groupe des relations rationnelles » (doubtful); « structure d'effectivité intrinsèque » | « groupe des caractères rationnels »; « motivique » | No effect on a statement; the last paragraph stays *reading to check*. |
+| 14, 14 (14.9) | « groupe des relations rationnelles » (doubtful); « structure d'effectivité intrinsèque » | « groupe des caractères rationnels »; « motivique » | Book II's « motivique » (underlined on the facsimile). |
+| 14, 14 (14.9, last paragraph) | « [illegible] possible [illegible] qu'il n'y en a qu'un nombre fini. Comme … quand on passe de $\mathbb{Q}$ par $\mathbb{R}$, [Alors struck] on [illegible] si $T$ est de dim $\ge 3$, la condition de finitude correspondante est fausse » (very uncertain) | « prouvons qu'il n'y en a qu'un nb fini. On ne peut pas simplifier dans cette question $\mathbb{Q}$ pr $\mathbb{R}$, [Alors struck] car si $T$ est de dim $\ge 3$, la notion de finitude correspondante est Fausse » | Book II's, confirmed on the facsimile (double-underlined « ne … pas », struck « Alors »): he sets out to prove finiteness over $\mathbb{Q}$; « Fausse » concerns the real analogue. 14.9 is now *conjecture*; the modernised reading's paragraph on p. 14 follows ours and is flagged in 14.9. |
 | 14, 20 (14.10) | « $K$ » (doubtful) | « tr » | Same: the degree. |
 | 14, 23 (14.11) | « [projectif] » bracketed by him; « un cycle $\mathfrak{t}$ » (« 0- » struck) | « [projectif] » struck; « 0-cycle » kept | Ours; the margin of p. 28 says the proof uses $T$ projective. |
 | 14, 29 (14.17) | « lisse » rewritten, « lisse projective » struck (checked on the facsimile by a reader) | « qu. pr. » | Ours; no effect on the Lean, which takes arbitrary types. |
 | 14, 33 (14.20) | « Corollaire 2.2 » (overwritten) | « Corollaire 1.7? » | Label only. |
 | 14, 40 (14.27) | « pseudo-alg. de Lie »; margin « Par Tate » (doubtful) | « pro-alg. de Lie »; « Pr. Tits » | Undecided; an attribution in a margin. |
-| 14, 41 (14.27) | « Alors on a peut-être »; exponent $U$; « l'hypothèse indique » | « Alors on a pour tt $i$ »; $\mathfrak{g}$; « implique » | Undecided: whether the conclusion is asserted. *Reading to check*. |
+| 14, 41 (14.27) | « Alors on a peut-être »; exponent $U$; « l'hypothèse indique » | « Alors on a pour tt $i$ »; $\mathfrak{g}$; « implique » | Book II's for the first two, on the facsimile (review of chapter 5): the conclusion is asserted for every $i$, with the letter $\mathfrak{g}$ of hypothesis a). 14.27 leaves *reading to check*. |
 | 14, 51 (14.35) | « projectives » struck | kept | The reading restores it; no effect. |
-| 14, 64 (14.46) | « Pour que de plus $H^{2n-1}$ soit sans torsion » struck | kept | Undecided: an extra claim. *Reading to check*. |
+| 14, 64 (14.46) | « Pour que de plus $H^{2n-1}$ soit sans torsion » struck | kept | Undecided, also on the facsimile (one stroke touches the interlinear clause). Both readings give a true corollary. *Reading to check*. |
+| 14, 88 (14.57) | « Prouver que [illegible] [illegible] élts de … sont algébriques » | « Prouver que pour qu'une classe de … soit algébrique » (a criterion broken off) | Undecided; the facsimile is compatible with Book II's « pour qu'un… ». *Reading to check*. |
 | 14, 93 (14.59) | c'') « $\dim Z = 1$ ($\dim Z \ge 2$) » | « ($\dim Z \ge 1$) » | Ours, parallel to b''). |
 | 14, 95 (14.63) | margin « Prop. de [illegible] » | « Prop de Castel.? » | No effect. |
 | 14, 107 (14.72) | « $\Rightarrow \mathcal{A}^1(X) \to \mathcal{A}^1(Y)$ bij exc. $p$ » | the same, « bij exc. » underlined | Both; unstruck on the facsimile (checked in step 8). |
 | 14, 112 (14.77) | $P^i_a(X)$ | $M^i_a(X)$ | Same object (primitive part); both write $\dim E = 2n+1$. |
-| 14, 117 (14.81) | products « est une [illegible] » | « est nul » | Undecided; « nul » fits 1° of p. 125. *Reading to check*. |
+| 14, 117 (14.81) | products « est une [illegible] » | « est nul » | Book II's: on the facsimile the word ends with a tall stroke (review of chapter 5); « nul » fits Th. 1.6 and 1° of p. 125. 14.81 leaves *reading to check*. |
 
 ## 15
 

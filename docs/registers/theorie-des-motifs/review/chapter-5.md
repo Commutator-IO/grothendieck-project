@@ -190,3 +190,84 @@ Page attributes: every `@[montpellier]` in the five files names a page that carr
 Two exceptions: `bijective_not_forced` (M4), and the p. 25 lemma attributed to p. 29 in
 `Folder14AlbaneseProduct`, already recorded in Divergence 1. `python3 scripts/check_register.py
 --gap /home/user/grothendieckarchivesproofs` prints OK.
+
+## Answers
+
+Answered on 21 December 2026 in the register (edition) and in GAP pull request #302 (merged),
+which adds `Folder14.Effectivity.cone_eff_ne_even` and changes docstrings of
+`Folder14Effectivity.lean`; that file compiles with no error and no warning under the library's
+options with `warningAsError` (axioms: propext, Quot.sound). No declaration was renamed or
+removed. Facsimile read for the answers on pp. 2, 14, 41, 88 and 117 (no crop committed).
+
+- **14.9, M1 (to correct): fixed.** Rewritten from Book II, confirmed on the facsimile: he sets
+  out to prove finiteness over $\mathbb{Q}$ (« prouvons qu'il n'y en a qu'un nb fini »), the
+  torus case of the axiom of p. 2 (linked to 14.2); « Fausse » concerns the real analogue (one
+  cannot replace $\mathbb{Q}$ by $\mathbb{R}$ when $\dim T \ge 3$), which the reading's own
+  analysis confirms (over $\mathbb{R}$ only $i_1$, $\bar i_1$, spanning at most a plane).
+  « motivique » for « intrinsèque ». Status *conjecture* (finiteness over $\mathbb{Q}$ to be
+  proved; true under the Mumford–Tate condition). New row « 14, 14 (14.9, last paragraph) » and
+  the « motivique » row updated in `review/transcriptions.md`. The modernised reading's paragraph
+  on p. 14 still follows the former reading; it is flagged in 14.9, not edited.
+- **14.61, M3 (to correct): fixed.** Both readings: over every integral subscheme,
+  Nakai–Moishezon (true; Nakai 1963, Moishezon 1964, Kleiman 1966, Lazarsfeld Thm. 1.2.23); for
+  $X$ alone false for $d \ge 3$, with the hand counterexample $X = \mathbb{P}(\mathcal{O}_S \oplus
+  A)$ over Mumford's surface, $D = \pi^*N + \mathcal{O}(1)$ (Hartshorne, LNM 156, I.10). *Not
+  formalised* kept, justified by the first reading being the natural one, not by « sufficiency
+  not asserted ». Divergence 2 and the errata row rewritten.
+- **14.74, M8 (to correct): fixed.** The 0-cycle clause is gone; the row says part (1) has no
+  failing 0-cycle case ($n = 2$, $2i = n$ holds, his « ok » of p. 114). The errata row now names
+  14.75, 14.77, 14.79.
+- **14.78, M2 (to correct): fixed.** The « sharper bound $\dim A - 1$ » is gone (false: $k[[t]]$,
+  $f = t$). Th. 4 is Gabber's affine Lefschetz theorem with the same bound; statement number
+  checked: Astérisque 363–364, exp. XV (Pilloni–Stroh), Th. 1.1.2 and its Cor. 1.2.4 ($X$ strictly
+  local quasi-excellent of dimension $d$, $U$ affine open: $H^q(U, \mathbb{Z}/n) = 0$ for $q > d$).
+- **14.72, M4: fixed, attribute kept.** References for $\mathrm{Cl}(k[[x,y,z,w]]/(xy - zw)) =
+  \mathbb{Z}$ added (Samuel's Tata lectures, Fossum's book, SGA 2 exp. XI), marked unchecked; the
+  row says Hartshorne Ex. II.6.5 covers only the affine cone, Mori's injectivity gives
+  $\mathbb{Z} \subseteq \mathrm{Cl}$, and equality is what gives $J^1(Y) = 0$. Replied on the
+  attribute: `bijective_not_forced` keeps `@[montpellier "14, 107"]`, by the repository's
+  convention that a counterexample carries the page whose claim it answers (as
+  `reciproque_trois_un_fausse` « 16, 12 », `not_lie_subalgebra` « 13, 24 »).
+- **14.5, M6: fixed.** The row says `eff_cone_eff` holds for every family (the formal half of a
+  Galois connection); his « automatiquement satisfaite ? » has answer no, now in Lean
+  (`cone_eff_ne_even`: the even multiples of a cocharacter, a cone whose saturation contains the
+  cocharacter); saturated cones are the lattice points of closed convex cones (by hand, not
+  formalised: a Lean proof would need rational polyhedral geometry, not short). Lean proves
+  « strictement » ⟺ twist axiom, not the polar-cone margin, which is named as a standard fact not
+  formalised. Divergence 6 and the GAP docstrings say the same.
+- **14.27, 14.81, M5: fixed.** Both settled for Book II on the facsimile: « pour tt $i$ » and
+  $\mathfrak{g}$ (14.27, now *not formalised*: true, Tate's argument, with the ordinary and
+  supersingular cases); « est nul » (14.81, now *conjecture*: consequences of the false
+  hypotheses 1), 2)). Transcription rows updated.
+- **14.46, M5: fixed.** The row records that the facsimile leaves the reading open and that both
+  readings give a true corollary; *reading to check* stays.
+- **14.57, M5: fixed.** Book II's « pour qu'une classe … soit algébrique » given in the row and in a
+  new transcription row; the facsimile is compatible with its start; *reading to check* stays.
+- **14.2, M7: fixed.** The row and the transcription row record the facsimile: « ??? », « En tous
+  cas … motifs effectifs de poids … tels que $G^\circ$ opère », last word not legible.
+- **14.58, M9: fixed.** **Lean:** line added. The braces: « Groupe fini ? » true for divisors
+  (torsion of NS finite), not settled here in higher codimension; « V.A. ? » true for divisors
+  ($\mathrm{Pic}^0$), for codimension 2 (Murre's algebraic representative, LNM 1124) and over
+  $\mathbb{C}$ for Abel–Jacobi equivalence, otherwise dependent on the definition; « $A_{\mathrm{alb}}
+  \simeq A_{\mathrm{pic}}$ ? »: Pic-equivalence is not defined in the folder, both are linear
+  equivalence for divisors, otherwise open as far as checked.
+- **14.10, M10: fixed.** The status says *proved* covers the intersection arithmetic only; the
+  geometric steps are neither proved nor stated as hypotheses. Status kept (the arithmetic is the
+  whole of what the page computes; the geometric steps are his inputs).
+- **14.30, M8: fixed.** The letter's form (modulo algebraic equivalence) and the homological form
+  are separated; « known in characteristic 0 » only for the latter.
+- **14.77, M8: fixed.** (2') for 0-cycles fails when $p_g > 0$ (Mumford 1969; Bloch–Srinivas,
+  Amer. J. Math. 105, 1983); his p. 114 check is conditional.
+- **14.7: fixed.** Deligne, Variétés de Shimura, PSPM 33 (1979), 1.1.15 (recalling « La conjecture
+  de Weil pour les surfaces K3 », 2.8), checked on Milne's English translation; the torus case
+  is stated.
+- **14.54, p. 82: fixed.** Lean covers equal rank only; « contenu » is the index in the
+  saturation for $n \le n'$. The general case is not proved in Lean (not short).
+- **14.31, p. 45: fixed.** The « Généralisation de A » joins 14.31 (counted within it): false for
+  algebraic equivalence (zero correspondence, Griffiths' cycle), its homological form a
+  consequence of the standard conjectures (outline, unchecked); new errata row.
+- **14.1, 14.3: fixed.** The cone contains $\varepsilon$ (Book II); intersections satisfy the axioms
+  « sauf peut être » the positivity of the grading (Book II), which `IsEffectivityStructure`
+  omits. Two transcription rows added.
+- **Totals.** Folder 14: 86 statements (proved 3, corrected 0, refuted 0, partial 10, not
+  formalised 50, conjecture 21, reading to check 2).
