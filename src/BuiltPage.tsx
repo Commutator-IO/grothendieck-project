@@ -27,7 +27,7 @@ const LEAN_ARTICLES: ArticleItem[] = [
     lang: 'French',
     what: 'For each folder proved in Lean: the leaf in context, the statement as the reading has it, a proof written out for a mathematician, and what is not proved. In the chronological order of the fonds’ themes.',
     pdf: '/article/grothendieck-lean.pdf',
-    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2611.00125v3' }],
+    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2611.00125v4' }],
     src: 'docs/lean/article.tex',
   },
   {
@@ -44,7 +44,7 @@ const LEAN_ARTICLES: ArticleItem[] = [
     lang: 'English',
     what: 'Statements from the folders that the formalisation could not settle, each with its page, the context, what the literature search found, the ideas of proof, and what would settle it. Answers have since been announced for seven of them in machine notes and Hexagon papers, AI-produced and checked by no person; the revision of 20 December 2026 records each with what the edition checked.',
     pdf: '/article/grothendieck-problems.pdf',
-    more: [{ label: 'Hexagon (part II)', href: 'https://hexagonmath.org/pdf/2611.00125v3' }],
+    more: [{ label: 'Hexagon (part II)', href: 'https://hexagonmath.org/pdf/2611.00125v4' }],
     src: 'docs/problems/article.tex',
   },
 ];
