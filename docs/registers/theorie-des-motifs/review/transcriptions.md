@@ -76,15 +76,24 @@ pages are absent (scans 20, 103, 110, 124).
 |---|---|---|---|
 | 12, 1 (§ 1) | « Résumé » | « Réserves » | No effect. |
 | 12, 1 (§ 3) | `𝓜^+(X)` (doubtful) | `𝓜^{+0}(k)` | No effect on 12.1. |
+| 12, 1 (§§ 4–5) | « La connexion « discrète » », « Connexion continue » | « Le car.tère "discret" », « Car.tère continu » | No effect: the statement (full faithfulness under extension of algebraically closed fields, 12.3) is the same. |
+| 12, 6 (margin) | `ε y(λ) = λ²` | `ε y(λ) = λ^1` | Ours: `ℚ(-1)` has weight `2` (p. 15, boxed, 12.22). |
 | 12, 8 (box `(*)`) | « se factorise donc en un isomorphisme canonique » | « en un épimorphisme canonique », then « on peut voir … que `(*)` est un isomorphisme » | Book II's: the argument that follows proves the isomorphism under Tate (12.14), as the modern reading has it. |
+| 12, 14 (§ 12 a)) | grading « de type `M` », `D_K(M)`; « sous-⊗-catégorie grad. » | « de type `Π` », `D_K(Π)`; « sous-⊗-catégorie `ℚ`-linéaire » | No effect on 12.20. |
+| 12, 16 | « comme on pense » | « comme on verra » | Book II's fits the margin « expliciter la construction de `H(α)` »; no effect on 12.23. |
 | 12, 29 (box) | `Tr T_ℓ(u) = Tr T_{ℓ'}(u)` | `Tr T_ℓ(u) = Tr T_ℓ(u')` | Ours: the line before introduces `T_{ℓ'}(u)` (12.31). |
 | 12, 33 | « tous \uncertain{équiv. can.} à `𝓖_0(X)` » | « tous équiv. can. à `𝓖_0(X)` » | Same reading; by twisting it holds for even `i` only (12.33, not called false). |
 | 12, 36 (point 10) | « les `Ext^i` (`i > 0`) \uncertain{sont nuls} » | « sont nuls » | Same reading; 12.35 settled negatively either way (Kummer extensions). |
+| 12, 89–90 (point 18) | `k[ℕ]`, `R(ℕ; k)`, the letter « fortement surchargée », read `ℕ` | at the three places of p. 89, `ℕ` and `ℤ` both, the order left open (« ℤ struck, ℕ » or « ℕ struck, ℤ »); `R(ℕ, k)` on p. 90 | The facsimile shows `ℤ` and `ℕ` superposed three times on p. 89 and once on p. 90 (`R(·, k)`). `ℕ` kept: « munis d'un endomorphisme `f` », `k[t]` in clear, all monic irreducible `P ∈ k[t]` as a basis, and a plain `R(ℕ, k)` on pp. 91–92 in both. With `ℤ` (`f` invertible) the injectivity of 12.75 would be true; with `ℕ` it is refuted. |
+| 12, 111 (3.2) | « Supposons `S` qu. cpt \uncertain{sép}. » | « Supposons `S` qu. cpt qu. sép. » | No effect on 12.120. |
+| 12, 115 (bracket after the `E_2^{p0}` bound) | « avec \uncertain{égalité} si `p ≥ n-1` » | « au complet si `p ≥ n-1` » | Undecided; no effect on `PageBounds` (upper bounds only), 12.94. |
+| 12, 115 (summary line) | « En tous cas, » | « en tous cas? » | Ours: the facsimile has a comma, no question mark; the line is asserted (12.95). |
 | 12, 124 (definition) | `gr^i` isomorphic to « \uncertain{sommes directes} d'un » sheaf `R^n g_*(ℚ_ℓ)` (margin) | « quotient ess. const. … d'un sous-quotient ess. const. » of such a sheaf | Open; with Book II's sub-quotients Lemme 1 is the modern reading's (12.100, *reading to check*). |
 | 12, 132 (label) | « Proposition 1 » | « Proposition 4 » | Ours kept for the numbering; both read `d + d' - 1` with doubt (Book II: `-2` struck, `-1` written, or `d + d' 1`), 12.103, *reading to check*. |
 
-The slips of 12.5 (p. 2), 12.33 (p. 33), 12.37 (p. 38), 12.65 (p. 72), 12.75 (p. 90) and 12.88
-(p. 111) are read the same way by both.
+The slips of 12.5 (p. 2), 12.33 (p. 33), 12.37 (p. 38), 12.38 (p. 39, `⋃_{α ≥ 0}` in the
+definition of `σ_i`; Book II over a struck `0 < j < i`), 12.65 (p. 72), 12.75 (p. 90, « injectif »)
+and 12.88 (p. 111) are read the same way by both.
 
 ## 13
 

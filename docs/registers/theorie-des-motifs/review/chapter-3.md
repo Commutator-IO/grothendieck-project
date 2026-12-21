@@ -205,3 +205,59 @@ non-isomorphic curves of equal genus `≥ 2`. Action: add it.
 **M10.** Location: hand arguments (12.47, 12.48, 12.54, 12.103, 12.75). Observation: each was
 checked and holds (12.54 is in Lean; the others are short and correct, see the rows). Evidence:
 checked by hand. Action: none.
+
+## Answers
+
+Answered on 21 December 2026 in the register (edition) and in GAP pull request #307 (merged),
+which changes docstrings of `Folder12Weights.lean`, `Folder12ImmersionLevel.lean` and
+`Folder12Forms.lean` and removes three page attributes; the three files compile with no error and
+no warning under the library's options with `warningAsError`. No declaration was renamed, removed
+or changed in statement. Facsimile read for the answers on pp. 89 and 90 (no crop committed).
+
+- **12.75, M1 (to correct): fixed.** *Refuted* kept. The row, the errata row and a new row
+  « 12, 89–90 » of `review/transcriptions.md` record the overwrite: `ℤ` and `ℕ` superposed three
+  times on p. 89 (`k[·]`-modules twice, `R(·; k)`) and once on p. 90 (`R(·, k)`) on the facsimile;
+  Book II leaves the order open at the three places of p. 89. Under `ℤ` (`f` invertible) the
+  injectivity is true. `ℕ` is taken for « munis d'un endomorphisme `f` », `k[t]` in clear, all
+  monic irreducible `P` (`t` included) as a basis, and the plain `R(ℕ, k)` of pp. 91–92 in both
+  transcriptions. The module docstring of `Folder12Weights.lean` says the same.
+- **12.38, M2 (to correct): fixed.** The slip `⋃_{α ≥ 0}` (which makes `σ_i` empty) for `α ≥ 1` is
+  in the row, the status-table note, the errata row and the docstring of `SimpleClasses.prim`.
+- **p. 111, 3.2, M6 (to correct): fixed.** New row **12.120**, numbered after 12.119 so that cited
+  numbers stay valid, *not formalised* (`ℓ`-adic sheaves); 12.88 points to it; one transcription
+  row (« sép. » / « qu. sép. »).
+- **12.21, M4: fixed.** The row says the formula is false pointwise and true read as an identity of
+  conjugate cocharacters, which is his gloss; *corrected* stays.
+- **12.37 and 12.22, M5: fixed.** 12.37 says `xi_weight` shows the inconsistency between pp. 31
+  and 38 through `wt_tw` (which encodes p. 31), not a refutation from p. 38 alone (also in the
+  docstring of `xi_weight`); 12.22 says `det_tate` is a one-line consequence of the page's premise.
+- **12.95, M3: fixed.** The row and the errata give the hand counterexample: punctured affine cone
+  over a smooth plane cubic `E`, `n = i = 2`, `R^2 f_* ℚ_ℓ` at the vertex `= H^1(E)(-1)` (Gysin
+  sequence of a `𝔾_m`-bundle of nonzero degree), weight `3`, level `1`, against `0`; it is
+  `E_2^{1,1}` in the page's factorisation and agrees with the box of p. 119. Not formalised (no
+  étale cohomology). Status kept *refuted*: the Lean counterexample `not_summary_bound` lives in the
+  model of the page's own bounds, and the row now says that the geometric falsity is by hand. The
+  docstring of `not_summary_bound` mentions the example.
+- **Attributes, M7 and 12.65, 12.97: fixed.** The repository convention (in these files: the
+  page's statements and the counterexamples to them carry the page, corrected forms and helpers do
+  not, e.g. `twistWeight_corrected`, `barOp_i₁`, `mem_D_weight_iff`, `page_seventytwo_weaker`)
+  applied: `@[montpellier]` removed from `window_iff` (the corrected form at `i = 1`; the page's
+  claim is `page_seventytwo_ne`), `level_add_one_eq` and `level_zero_general` (statements about the
+  finding and a variant formula). An attribute removal, not a rename.
+- **12.116, 12.117: fixed.** 12.116 notes the left-regular trace with an arbitrary `σ` against the
+  page's trace on `h^i` (same proof, other statement); 12.117 notes that `Aᵀ = A` is unused, the
+  statement left unchanged. Both also in the docstrings.
+- **12.47, M9: fixed.** Reference added: E. W. Howe, « Infinite families of pairs of curves over Q
+  with isomorphic Jacobians », arXiv math/0304471 (checked: geometrically non-isomorphic genus-2
+  curves with isomorphic unpolarised jacobians, infinitely many over `ℚ`); journal reference
+  J. London Math. Soc. (2) 72 (2005) marked unchecked.
+- **M8, Book II differences: fixed.** Rows added to `review/transcriptions.md` for p. 1
+  (« caractère » / « connexion »; « Réserves » / « Résumé » was there), p. 6 margin (`λ^1` / `λ²`,
+  ours kept), p. 14 (type `Π` / type `M`, « `ℚ`-linéaire » / « grad. »), p. 16 (« on verra » /
+  « on pense »), p. 115 (« au complet » / « avec égalité », undecided; « en tous cas? » / comma,
+  ours from the facsimile). § 5, item 7 of the chapter lists them.
+- **12.65, 12.105, M10.** 12.65: the attribute answered above. 12.105: kept « not decided here »;
+  a reference for the purity results over regular bases of mixed characteristic would need
+  checking, not added. M10: no action.
+- **Totals.** Folder 12: 120 statements (proved 2, corrected 5, refuted 2, partial 16, not
+  formalised 37, conjecture 55, reading to check 3).
