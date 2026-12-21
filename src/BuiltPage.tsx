@@ -113,6 +113,7 @@ const PREPRINTS: ArticleItem[] = [
     more: [
       { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean' },
+      { label: 'Note de lecture (fr)', href: '/article/grothendieck-buffalo-open-note-fr.pdf' },
     ],
   },
   {
@@ -218,6 +219,7 @@ const DRAFTS: ArticleItem[] = [
     what: "Thirteen questions from McLarty's writings on Grothendieck, set beside the fonds, the Bourbaki notices and the Buffalo tapes. English course notes in folder 161-3 write « topoi »; a typescript on universes under his name dates from 1958, as Krömer showed, and a letter with Samuel on galaxies from 1965; a written list of reasons for the notion of topos; the 1973 lecture comparing his topoi with Lawvere and Tierney's; and his spoken estimate of how far up the power sets one goes, which McLarty's talk and slides do not quote. Each section says what is firm and what to check.",
     pdf: '/article/grothendieck-mclarty.pdf',
     src: 'docs/mclarty/article.tex',
+    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-mclarty-note-fr.pdf' }],
   },
   {
     id: 'article-bucur',

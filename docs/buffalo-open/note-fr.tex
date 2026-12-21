@@ -1,0 +1,390 @@
+% Note de travail, en français, accompagnant docs/buffalo-open/article.tex :
+% les définitions de l'article reprises depuis le début, sur un ton pédagogique,
+% pour un lecteur venu des mathématiques appliquées. Compilée par tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+\newunicodechar{«}{\guillemotleft}
+\newunicodechar{»}{\guillemotright}
+\emergencystretch=2em
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\newtheorem{probleme}{Problème}
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Cat}{\mathbf{Cat}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ts}[3]{\href{https://www.youtube.com/watch?v=#1&t=#2}{#3}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ed}{\emph{(argument de l'édition)}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title[Note de lecture : les problèmes ouverts de Buffalo]{Les problèmes ouverts des cours de Grothendieck\\ à Buffalo en 1973, et leur devenir,\\ note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{21 décembre 2026}
+
+\begin{document}
+
+\begin{abstract}
+Cette note accompagne l'article \emph{The open problems of Grothendieck's 1973 Buffalo lectures, and what became of them} (Hexagon 2612.01107, v.~3, \url{https://hexagonmath.org/2612.01107v3}). Elle en reprend les définitions depuis le début, sans supposer connus les topos, les catégories accessibles ni les schémas, puis suit les problèmes un par un : la question posée sur l'enregistrement, son devenir, les auteurs de la réponse, et la part vérifiée en Lean. Elle garde les distinctions de l'article entre questions réglées et ouvertes, entre arguments propres à l'édition et résultats de la littérature, et entre réponses publiées et réponses seulement annoncées. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
+\end{abstract}
+
+\maketitle
+
+\section{De quoi parle l'article}
+
+Au printemps et à l'été 1973, Grothendieck donne trois cours à l'université d'État de New York à Buffalo : un cours sur les topos (d'avril à juillet), un cours de géométrie algébrique (de mai à juillet) et un cours sur les schémas en groupes (juin et juillet). Les enregistrements sont en ligne, sur une chaîne YouTube tenue sous un pseudonyme : quatre vidéos pour les topos, quatre pour la géométrie algébrique, deux pour les schémas en groupes, ces deux dernières portant aussi quelques séances du cours de géométrie algébrique. L'édition dont l'article fait partie a dressé pour chaque cours un index des résultats, avec la seconde où chacun est énoncé, et reconstitué les tableaux.
+
+Dans ces cours, Grothendieck pose une vingtaine de questions auxquelles il ne sait pas répondre, énonce des conjectures et confie des problèmes à l'auditoire. L'article les relève et donne, pour chacune, l'état de la littérature. Pour les trouver, on a cherché dans les transcriptions les endroits où il dit qu'une chose n'est pas connue, qu'il ne sait pas la démontrer, qu'il s'y attend ou la soupçonne, ou bien où il parle de conjecture ou de problème. On a gardé les questions qu'il formule comme telles, et laissé de côté les apartés et les omissions de routine. Chaque problème de l'article donne la vidéo et le moment (un lien vers la seconde), la façon dont il le formule, et son statut, avec les références vérifiées.
+
+L'article ne date pas chaque séance. Il repère chaque question par l'identifiant de la vidéo et par l'instant, et ne donne de date que pour quelques séances (le 2, le 10 et le 11 juillet). La note fait de même ; les instants y sont des liens vers l'enregistrement.
+
+Trois précautions encadrent le travail. Les transcriptions sont des premiers jets, tirés des sous-titres automatiques et d'un modèle de reconnaissance de la parole, que personne n'a relus ; quelques échanges avec la salle sont difficiles à attribuer. Grothendieck s'est aussi corrigé lui-même : le 10 juillet, il est revenu sur plusieurs affirmations du 2 juillet sur les théories algébriques (la transitivité de la cogénération stricte, une construction en deux étapes, un critère par cogénérateurs stricts), et l'article rapporte la question telle qu'il l'a finalement posée. Enfin, l'article distingue les arguments qu'il donne lui-même, qu'il n'a pas trouvés dans la littérature, en les marquant d'un signe ; ils sont signalés ici par la mention \ed.
+
+Voici les réponses en bref. La plupart des questions sont réglées. Plusieurs l'ont été contre ce qu'il attendait : sa caractérisation des topos de préfaisceaux par deux propriétés d'exactitude de $\Set$, que les faisceaux sur une chaîne vérifient sans être un topos de préfaisceaux ; la non-existence d'un adjoint à droite $f^!$ ; les colimites de catégories accessibles ; la descente des immersions non quasi-compactes. Pour les faisceaux quasi-cohérents, dont il disait qu'on ne sait pas s'ils se descendent le long des épimorphismes effectifs universels, l'image inverse est pleinement fidèle le long de tous ces morphismes, et la descente elle-même peut échouer. Perrin a démontré en 1976 sa conjecture principale sur les schémas en groupes, et Venken avait répondu en 1971 à la question de l'effectivité des relations d'équivalence finies, deux ans avant qu'il ne la pose de nouveau à Buffalo. Des réponses aux points que l'article laissait ouverts ont été annoncées en décembre 2026, et attendent un lecteur.
+
+\section{Le vocabulaire}
+
+Les problèmes touchent à quatre domaines : les catégories, les topos, les catégories accessibles et les schémas. On rassemble ici le minimum pour les lire ; chaque section reprendra au besoin.
+
+\subsection{Catégories, foncteurs, adjoints}
+
+Une \emph{catégorie} est la donnée d'objets, de flèches $f\colon X\to Y$ entre objets, d'une composition associative et d'une flèche identité sur chaque objet. L'exemple de base est $\Set$, les ensembles et les applications. Un \emph{foncteur} $F\colon C\to E$ envoie objets sur objets et flèches sur flèches en respectant composition et identités. Une \emph{équivalence} est un foncteur qui induit des bijections sur les ensembles de flèches et dont tout objet d'arrivée est, à isomorphisme près, une image ; deux catégories équivalentes sont « les mêmes ». La \emph{catégorie opposée} $C^{\mathrm{op}}$ a les mêmes objets et les flèches renversées. Une catégorie est \emph{petite} si ses objets et ses flèches forment un ensemble (et non une classe propre, comme la classe de tous les ensembles).
+
+Un foncteur $F\colon C\to E$ est \emph{adjoint à gauche} d'un foncteur $G\colon E\to C$, et $G$ adjoint à droite de $F$, s'il existe des bijections naturelles
+\[
+\Hom_E(FX,Y)\cong\Hom_C(X,GY).
+\]
+L'exemple type : le groupe libre sur un ensemble est adjoint à gauche de l'oubli, qui envoie un groupe sur son ensemble sous-jacent. Un adjoint, s'il existe, est unique à isomorphisme près.
+
+\subsection{Limites et colimites}
+
+Un \emph{diagramme} dans $C$ est une famille d'objets reliés par des flèches, indexée par une petite catégorie $J$, sa \emph{forme}. Sa \emph{limite} est un objet muni de flèches vers chaque objet du diagramme, compatibles avec celles-ci, et universel pour cette propriété. Dans $\Set$, la limite de deux objets sans flèche est le produit $X\times Y$ ; celle de deux flèches parallèles $f,g\colon X\rightrightarrows Y$ est l'\emph{égaliseur} $\{x: f(x)=g(x)\}$. Les \emph{colimites} sont la notion duale, flèches renversées : dans $\Set$, la somme est la réunion disjointe $\sqcup$, et le coégaliseur est un quotient. Une flèche $f$ est un \emph{épimorphisme} si $u\circ f=v\circ f$ entraîne $u=v$ ; dans $\Set$, ce sont les surjections. Une sous-catégorie pleine est \emph{réflexive} si son inclusion a un adjoint à gauche : tout objet a une meilleure approximation dans la sous-catégorie, comme l'abélianisé d'un groupe parmi les groupes abéliens.
+
+\subsection{Topos}
+
+Sur un espace topologique $X$, un \emph{faisceau} d'ensembles attache à chaque ouvert $U$ un ensemble $F(U)$, des « sections sur $U$ », avec des restrictions à des ouverts plus petits, de sorte que des sections données sur les morceaux d'un recouvrement et qui coïncident sur les intersections se recollent en une unique section. Un \emph{topos} est une catégorie équivalente à une catégorie de faisceaux, sur un espace ou, plus généralement, sur un site. Pour une petite catégorie $C$, les \emph{préfaisceaux} sur $C$ sont les foncteurs $C^{\mathrm{op}}\to\Set$ ; ils forment le \emph{topos de préfaisceaux} $\widehat C$. L'exemple le plus simple est $\Set$ elle-même, préfaisceaux sur la catégorie à un objet et une flèche.
+
+Un \emph{morphisme de topos} $f\colon E\to F$ est une paire de foncteurs, l'image directe $f_*\colon E\to F$ et l'image inverse $f^*\colon F\to E$, adjointe à gauche de $f_*$ et qui préserve les limites finies. Tout topos $E$ a un unique morphisme vers $\Set$ : son image directe est le foncteur $\Gamma$ des \emph{sections globales}, son image inverse le foncteur du \emph{faisceau constant}. La question~\ref{p:fshriek} demande si $f_*$ peut avoir aussi un adjoint à droite.
+
+Un objet $P$ est \emph{projectif} si toute flèche de $P$ vers la cible d'un épimorphisme se relève à travers celui-ci. Dans $\widehat C$, les représentables $\Hom_C(-,c)$ sont projectifs et engendrent le topos. Pour un espace $X$, les ouverts forment un treillis complet, et l'on peut parler de faisceaux sur un tel treillis sans passer par les points ; c'est le point de vue « localique » de la section~\ref{sec:topos}.
+
+\subsection{Catégories accessibles}
+
+Pour un cardinal régulier $\lambda$, une colimite est \emph{$\lambda$-filtrante} si sa forme est assez dirigée (toute famille de moins de $\lambda$ objets ou flèches y a un majorant commun) ; pour $\lambda=\aleph_0$, ce sont les colimites filtrantes, comme la réunion d'une suite croissante. Un objet $X$ est \emph{$\lambda$-présentable} si $\Hom(X,-)$ commute aux colimites $\lambda$-filtrantes : un groupe de présentation finie est $\aleph_0$-présentable. Une catégorie est \emph{accessible} si elle a les colimites $\lambda$-filtrantes et si tout objet en est une colimite $\lambda$-filtrante d'objets $\lambda$-présentables pris dans un ensemble fixé ; elle est \emph{localement présentable} si de plus elle a toutes les petites colimites. Les groupes, les anneaux, les faisceaux sur un espace forment des catégories localement présentables.
+
+Un \emph{idempotent} est une flèche $e\colon X\to X$ avec $e\circ e=e$. Il est \emph{scindé} s'il s'écrit $e=s\circ r$ avec $r\circ s$ égal à l'identité d'un objet ; une catégorie où tous les idempotents sont scindés est \emph{idempotente-complète}. L'article utilise deux faits : les catégories accessibles scindent leurs idempotents, et une petite catégorie idempotente-complète est accessible.
+
+Le \emph{principe de Vop\v{e}nka} est un axiome de théorie des ensembles qui va au-delà de ZFC, le cadre usuel des mathématiques ; l'article en cite aussi une forme faible.
+
+\subsection{Schémas}
+
+Un anneau commutatif $A$ a un \emph{spectre} $\Spec A$, l'ensemble de ses idéaux premiers, muni d'une topologie et d'un faisceau d'anneaux ; un \emph{schéma} est un espace ainsi muni qui ressemble localement à un spectre. Par exemple $\Spec\Z$ a pour points les nombres premiers $p$, qui sont fermés, et un point générique. Un morphisme $\Spec B\to\Spec A$ est \emph{plat} si $B\otimes_A-$ préserve les suites exactes de modules, et un morphisme de schémas l'est s'il l'est localement ; il est \emph{fidèlement plat} s'il est de plus surjectif, \emph{quasi-compact} si l'image inverse de tout ouvert quasi-compact est quasi-compacte. Un morphisme $X\to Y$ est une \emph{immersion} s'il identifie $X$ à un sous-schéma localement fermé de $Y$, ouvert d'un fermé. Une partie est \emph{rétrocompacte} si son intersection avec tout ouvert quasi-compact est quasi-compacte.
+
+La \emph{descente} demande, pour un morphisme $X\to Y$, quand un objet sur $X$ (un sous-schéma, un module) muni d'une règle de raccord sur $X\times_YX$ vient d'un objet sur $Y$. Elle marche le long des morphismes fidèlement plats quasi-compacts, les recouvrements de la topologie dite fpqc, et pour certains objets le long des recouvrements fppf (plats et de présentation finie). Un \emph{épimorphisme effectif universel} est un morphisme $X\to Y$ tel que $Y$ soit le quotient de $X$ par la relation « même image », et le reste après tout changement de base ; ce sont les recouvrements de la topologie canonique.
+
+Un \emph{schéma en groupes} est un schéma muni d'une loi de groupe donnée par des morphismes ; il est \emph{de type fini} sur un corps s'il est décrit par un nombre fini d'équations en un nombre fini de variables, et \emph{affine} s'il est le spectre d'un anneau.
+
+\section{Les topos}\label{sec:topos}
+
+Les quatre premiers problèmes viennent du cours sur les topos ; sauf mention contraire, ils sont posés dans la vidéo~2 de ce cours, \texttt{PqCQM3Pcl6Q}.
+
+\begin{probleme}[\ts{PqCQM3Pcl6Q}{1h26m22s}{1:26:22} et \ts{PqCQM3Pcl6Q}{7h31m23s}{7:31:23}]\label{p:presheaf}
+Les topos de préfaisceaux $\widehat C$ sont-ils exactement les topos qui partagent toutes les propriétés d'exactitude de $\Set$, y compris celles qui font intervenir des limites infinies : sommes et produits quelconques distributifs, produits quelconques d'épimorphismes épimorphiques ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} Les deux propriétés sont, pour lui, les conditions elles-mêmes et non des exemples : ensemble, dit-il, elles caractérisent les topos $\widehat C$ et entraînent toutes les autres propriétés d'exactitude de $\Set$. Il dit le soupçonner (« I suspect ») et pense la démonstration pas trop difficile (vers \ts{PqCQM3Pcl6Q}{1h24m13s}{1:24:13}). Il y revient une fois, vers \ts{PqCQM3Pcl6Q}{7h31m49s}{7:31:49} : les topos qui ont ces deux propriétés sont ceux qu'il appelle « topos essentiels », un nom à lui, sans rapport avec les morphismes essentiels de l'usage actuel, et il conjecture que ce sont les topos de préfaisceaux, « au moins quand ils ont des générateurs », en se disant « pretty sure » sans avoir trouvé de démonstration. L'article précise que ce passage a été vérifié sur la transcription et non à l'oreille.
+
+\emph{Les deux conditions.} Notons (A) la condition « tout produit d'épimorphismes est un épimorphisme », et (B) la condition « les produits quelconques se distribuent sur les sommes quelconques », comme dans $\Set$, où un produit de réunions disjointes est la réunion disjointe des produits obtenus en choisissant un terme dans chaque facteur.
+
+\emph{Le devenir.} Lue comme (A) et (B), la conjecture est fausse \ed. Le contre-exemple est le topos des faisceaux sur $[0,1)$ muni de la topologie dont les ouverts sont les intervalles $[0,a)$. Ses ouverts forment une chaîne, isomorphe à $[0,1]$, et une chaîne complète est complètement distributive ; (A) et (B) sont donc vraies. Mais ce topos n'a aucun objet projectif non nul, alors qu'un topos de préfaisceaux est engendré par ses représentables, qui sont projectifs. L'article situe l'exemple ainsi :
+\begin{itemize}
+\item par la caractérisation de Bunge par des générateurs projectifs indécomposables, les topos de préfaisceaux sont exactement les topos qui vérifient (B) et ont assez de projectifs ;
+\item la condition (B) seule dit que le topos est \emph{localement connexe}, c'est-à-dire que le foncteur faisceau constant a un adjoint à gauche ; appliquée à des sommes de copies de l'objet final, (B) dit en effet que ce foncteur préserve les produits, donc toutes les limites, et le théorème du foncteur adjoint fournit l'adjoint ;
+\item les deux conditions sont indépendantes : les faisceaux sur l'ensemble de Cantor vérifient (A) et non (B), les faisceaux sur $\mathbf R$ vérifient (B) et non (A) ;
+\item dans le cas localique, $\mathrm{Sh}(L)$ vérifie (A) et (B) exactement quand le treillis $L$ est complètement distributif, et c'est un topos de préfaisceaux exactement quand $L$ est engendré, par bornes supérieures, par des éléments complètement premiers pour les bornes supérieures.
+\end{itemize}
+L'article ne dit pas quels topos les deux conditions caractérisent ensemble. Un théorème de Lucyshyn-Wright dit qu'un topos est totalement distributif au sens de Rosebrugh et Wood, avec un petit générateur dense, exactement quand c'est un sous-topos essentiel d'un topos de préfaisceaux ; mais que (A) et (B) reviennent à la distributivité totale n'est ni dans le cours ni démontré dans l'article. L'article ne prétend pas que les faits ci-dessus soient nouveaux, seulement qu'il ne les a pas trouvés énoncés.
+
+\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{PresheafToposConjecture} ; il n'est pas démontré, et il est faux.
+
+\begin{probleme}[\ts{PqCQM3Pcl6Q}{4h5m50s}{4:05:50}]\label{p:fshriek}
+Pour un morphisme de topos $f$, l'image directe $f_*$ peut-elle avoir un adjoint à droite $f^!$ sur les faisceaux d'ensembles sans que $f$ soit une équivalence ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} Il a « le sentiment » que non, et en conclut que la notation $f^!$ n'a pas lieu d'être pour les topos.
+
+\emph{Le devenir.} C'est faux, même pour une immersion ouverte dense, le cas qu'il examinait \ed. L'espace de Sierpi\'nski $S$ a deux points, dont un seul est ouvert. Un faisceau sur $S$ est la donnée d'une application $A\to B$ : $A$ est l'ensemble des sections sur $S$ tout entier, $B$ celui des sections sur le point ouvert. Pour l'inclusion $j$ du point ouvert, $j_*$ envoie un ensemble $A$ sur l'identité $A\to A$ ; c'est le foncteur faisceau constant de $S$, et son adjoint à droite est le foncteur $\Gamma$ des sections globales, qui envoie $A\to B$ sur $A$. Pourtant $j$ n'est pas une équivalence. Plus généralement, pour une petite catégorie $C$ qui a un objet final, le foncteur $\Gamma\colon\widehat C\to\Set$ a un adjoint à droite : $\widehat C$ est un topos local, et ces morphismes sont les morphismes locaux étudiés par Johnstone et Moerdijk.
+
+\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{Pushforward\hspace{0pt}With\hspace{0pt}Right\hspace{0pt}Adjoint\hspace{0pt}Is\hspace{0pt}Equivalence}.
+
+\begin{probleme}[\ts{PqCQM3Pcl6Q}{5h18m59s}{5:18:59}]\label{p:classifying}
+Tout type de structure algébrique, en un sens large, devrait avoir un topos classifiant muni d'un modèle universel ; l'ajout d'axiomes devrait correspondre aux sous-topos ; et le type d'homotopie du topos classifiant devrait être un espace classifiant de la structure.
+\end{probleme}
+
+\emph{Sur l'enregistrement.} Il le présente comme un programme, vérifié, dit-il, sur une douzaine ou deux d'exemples.
+
+\emph{Le devenir.} Le programme a été réalisé pour les \emph{théories géométriques}, celles dont les axiomes sont des implications entre formules bâties avec la conjonction finie, la disjonction quelconque et le quantificateur existentiel. Toute théorie géométrique a un topos classifiant muni d'un modèle générique (Joyal et Reyes ; Makkai et Reyes ; Hakim pour les anneaux et les anneaux locaux) ; les théories quotients correspondent aux sous-topos (Caramello) ; pour les groupes et les catégories, le topos classifiant a le type d'homotopie faible de l'espace classifiant (Moerdijk). La restriction tient à ce que « structure » veut dire ici théorie géométrique.
+
+\emph{En Lean.} Les deux premiers points sont démontrés pour les théories géométriques, à partir de la bibliothèque de topos classifiants de lean-pool, dans \lean{ClassifyingTopoi.lean}. Le troisième ne peut pas être énoncé, aucune bibliothèque ne définissant le type d'homotopie d'un topos ; le fichier \lean{ClassifyingSpaceNerve.lean} n'enregistre que le côté des espaces, la réalisation $|NC|$ du nerf, avec $C$ comme catégorie homotopique de $NC$.
+
+\begin{probleme}[\ts{PqCQM3Pcl6Q}{8h38m47s}{8:38:47}, \ts{PqCQM3Pcl6Q}{8h46m26s}{8:46:26}]\label{p:exactness}
+Toute propriété d'exactitude s'écrit-elle « tout $D$-foncteur $I\to C$ se factorise par un $D$-foncteur donné $I\to I'$ » ? La propriété « tout objet semi-groupe est un monoïde » est-elle une propriété d'exactitude ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} La question vient d'une discussion avec la salle après la séance, et l'on ne sait pas toujours qui parle.
+
+\emph{Le devenir.} Jacqmin et Janelidze ont formalisé ces conditions sous le nom de séquents d'exactitude d'esquisses. Ils couvrent les propriétés d'exactitude qu'ils appellent du premier ordre, parmi lesquelles des propriétés de structures internes, comme le fait qu'un monoïde interne soit un groupe ; ils ne couvrent pas celles d'ordre supérieur, comme le fait d'avoir assez de projectifs.
+
+La seconde question a une réponse simple \ed : « tout objet semi-groupe est un monoïde » n'est vrai que dans la catégorie triviale. Sur tout objet $X$ (d'une catégorie à produits finis), la multiplication $X\times X\to X$, $(x,y)\mapsto x$, est associative. Si elle a une unité $e\colon 1\to X$, alors $x=e\cdot x=e$ pour tout $x$, ce qui s'écrit $\mathrm{id}_X=e\circ{!}$, où $!$ est l'unique flèche $X\to1$ ; donc $X\cong1$. Comme tout objet porte cette multiplication, tous les objets sont finaux, et la catégorie est triviale.
+
+\emph{En Lean.} L'énoncé est posé sous le nom \lean{Exactness\hspace{0pt}Properties\hspace{0pt}Are\hspace{0pt}Factorisation\hspace{0pt}Conditions}. Lue pour toutes les propriétés à la fois, la question est réfutée, toute condition de factorisation étant vraie dans la catégorie triviale ; elle est donc énoncée propriété par propriété, et démontrée pour l'existence d'un objet final. Les conditions de factorisation au sens de Jacqmin et Janelidze sont définies dans \lean{ExactnessSequents.lean}. Le fait sur les semi-groupes est démontré dans \lean{SemigroupObjects.lean}, avec des unités d'un seul côté.
+
+\subsection*{Deux questions réglées sur le champ}
+
+Interrogé sur un critère qui caractérise les espaces sobres (\ts{PqCQM3Pcl6Q}{1h55m37s}{1:55:37}), il répond qu'il n'en connaît aucun qu'on puisse lire sur le topos, puisqu'un espace et son sobrifié ont les mêmes faisceaux ; les critères intrinsèques sont classiques (Johnstone, \emph{Stone Spaces}). Le problème universel des torseurs sous un groupe $G$ d'un topos $S$ (vidéo \texttt{ORG14LNb5gE}, \ts{ORG14LNb5gE}{3h15m58s}{3:15:58}), il le résout aussitôt par le topos des $G$-objets de $S$, comme chez Giraud.
+
+\section{Théories algébriques relatives à une classe de limites}
+
+Pour une classe $D$ de limites et de colimites, Grothendieck considère la 2-catégorie $\Cat_D$ des catégories qui ont les $D$-limites, avec les $D$-foncteurs, qui les préservent. Il appelle \emph{algébrique} une théorie obtenue à partir d'un ensemble $I$ d'objets de base par des règles successives : l'enveloppe libre par $D$-limites, l'adjonction de flèches, l'imposition d'axiomes. On peut penser au groupe libre sur un ensemble, auquel on impose des relations : l'enveloppe joue le rôle du groupe libre, les axiomes celui des relations. Ces problèmes ont fait l'objet d'un article compagnon sur le « problème trois », qui a sa propre note de lecture.
+
+\begin{probleme}[\ts{PqCQM3Pcl6Q}{8h34m57s}{8:34:57}]\label{p:representable}
+Les théories algébriques relatives à $D$ sont-elles exactement les théories $C\mapsto\Hom_D(R,C)$ 2-représentées par des objets $R$ de $\Cat_D$ ?
+\end{probleme}
+
+Il faut lire $\Hom_D(R,C)$ comme « les modèles de la théorie $R$ dans la catégorie $C$ ».
+
+\emph{Le devenir.} Réglé. Oui pour $R$ petite : c'est son propre argument, et c'est la présentation moderne des petites catégories à limites par générateurs et relations (esquisses, théories essentiellement algébriques, au chapitre~3 du livre d'Adámek et Rosický). Non en général. Pour $D$ formée des petites limites, $R=\Set$ est représentable, avec $\Set^{\mathrm{op}}$ pour catégorie de modèles dans $\Set$, et $\Set^{\mathrm{op}}$ n'est pas accessible, alors que les théories construites étape par étape ont des catégories de modèles localement présentables. Il donne lui-même cet exemple le 10 juillet. Pour $D$ formée de toutes les petites limites, les $R$ algébriques sont, à dualité près, les opposées des catégories localement présentables, la forme que donne la dualité de Gabriel et Ulmer.
+
+\emph{En Lean.} Posé sous le nom \lean{AlgebraicTheoriesAreRepresentable}.
+
+\begin{probleme}[\ts{PqCQM3Pcl6Q}{10h3m6s}{10:03:06}]\label{p:envelope}
+Pour quelles classes $D$ le problème de l'enveloppe (la complétion libre d'une catégorie par $D$-limites) et le problème de localisation dans $\Cat_D$ ont-ils une solution ? Il les connaît pour les limites finies et pour les topos, non pour les catégories additives, abéliennes ou karoubiennes.
+\end{probleme}
+
+\emph{Le devenir.} Réglé pour toute petite classe $D$, par les constructions transfinies de Kelly et la théorie des 2-monades (Blackwell, Kelly et Power), et pour les classes mixtes par la monadicité des limites et colimites choisies (Kelly et Lack) et les coproduits de 2-monades (Kelly et Lack ; Lack), comme le rassemble l'article compagnon. Les réponses sont explicites dans les cas qu'il citait : la complétion idempotente pour les catégories karoubiennes ; pour les catégories additives, la complétion par biproduits de la catégorie préadditive libre ; la catégorie abélienne libre de Freyd et d'Adelman ; la complétion exacte de Carboni et Celia Magno. Pour une grande classe, comme toutes les petites limites, les réponses dépendent de questions de taille, comme il le remarquait le 10 juillet : les localisations de grandes catégories peuvent ne pas être localement petites.
+
+\emph{En Lean.} Posé sous le nom \lean{EnvelopesAndLocalisationsExist}.
+
+\begin{probleme}[vidéo \texttt{4gynb9uTEE4}, \ts{4gynb9uTEE4}{2h3m54s}{2:03:54} et \ts{4gynb9uTEE4}{2h10m23s}{2:10:23}]\label{p:three}
+Le « problème trois » : $I\to R$ est-il basique si et seulement si toute sous-catégorie strictement pleine de $R$, stable par $D$-limites et contenant l'image de $I$, est $R$ tout entière ? Et, conjecturalement, peut-on agrandir $I$ de sorte qu'il ne reste plus de flèches à adjoindre, seulement des axiomes ?
+\end{probleme}
+
+Un foncteur $I\to R$ est \emph{basique} quand $R$ s'obtient à partir de $I$ par les constructions libres ci-dessus ; $R$ est \emph{algébrique} s'il est basique sur un certain $I$. Une sous-catégorie \emph{strictement pleine} contient, avec un objet, tous ceux qui lui sont isomorphes. Notons (G) la condition du problème : c'est l'analogue de « la partie $I$ engendre le groupe $R$ ». D'après l'article compagnon, la question date du 2 juillet.
+
+\emph{Le devenir.} Réglé \ed, sauf pour les grandes classes mixtes, où une réponse a été annoncée ; les démonstrations sont dans l'article compagnon.
+\begin{itemize}
+\item La condition (G) a lieu exactement quand la clôture transfinie de $I$ par $D$-limites et $D$-colimites épuise $R$, en $\rho$ étapes quand les formes de $D$ ont moins de $\rho$ flèches (Kelly, \S3.5 de son livre).
+\item Basique entraîne (G), pour toute classe $D$, sans hypothèse.
+\item En admettant, comme Grothendieck, que les enveloppes, localisations et autres constructions existent dans $\Cat_D$, $I\to R$ est basique si et seulement si (G) a lieu et $R$ est algébrique sur une certaine base.
+\item Pour une petite classe $D$, tout $R$ qui vérifie (G) est essentiellement petit, donc algébrique, et l'équivalence vaut avec la base fixée ; elle vaut aussi pour les topos de Grothendieck.
+\item Pour $D$ formée de toutes les petites limites, elle est fausse. Tout ensemble est un égaliseur de deux applications entre puissances de $2$ ; ainsi $\{2\}\to\Set$ vérifie (G) au bout de deux étapes. Mais $\Set$ n'est pas algébrique, car $2$ n'est pas présentable dans $\Set^{\mathrm{op}}$.
+\item Dans une catégorie algébrique, la saturation s'arrête au bout d'un petit nombre d'étapes. Un exemple d'Adámek et Rosický, une clôture par colimites qui demande une classe propre d'étapes, donne donc un second contre-exemple, pour toutes les petites colimites, et montre que le nombre d'étapes n'est pas borné en général.
+\end{itemize}
+La seconde question a une réponse positive dans le cas localement présentable, par Gabriel et Ulmer : en prenant pour $I$ l'opposée des objets $\lambda$-présentables, la catégorie des modèles est celle des foncteurs $\lambda$-continus sur $I$, et il ne reste que des axiomes à imposer.
+
+La réciproque pour les grandes classes mixtes, comme les limites finies jointes à toutes les colimites sans condition d'exactitude, l'article la laissait ouverte. Une prépublication d'Alderliefste, déposée sur Hexagon, annonce qu'elle est fausse. Alderliefste est un programme de recherche dont les textes sont produits par une IA et ne sont vérifiés par aucun humain, de son propre aveu. Selon cette prépublication, pour les limites finies et toutes les petites colimites, $\Set^{\mathrm{op}}$ est engendrée par $\{2\}$ en deux étapes et n'est pas algébrique, tandis que la catégorie libre sur un objet est algébrique sans qu'aucune petite famille ne l'engendre en un petit nombre d'étapes. L'article ne l'a pas vérifié.
+
+Deux énoncés voisins du cours sur les topos (\ts{ORG14LNb5gE}{1h51m23s}{1:51:23}, \ts{ORG14LNb5gE}{1h59m7s}{1:59:07}) sont faux tels qu'ils sont écrits : que tout objet d'une étape ultérieure est recouvert par des images d'objets des étapes antérieures, et que les produits finis d'un $I$ basique engendrent. Adjoindre à $\Set$ une flèche $1\to1\sqcup1$ donne $\Set\times\Set$, où $(1,0)$ n'est pas recouvert par la diagonale.
+
+\emph{En Lean.} Le fichier \texttt{Buffalo/\allowbreak CategoryTheory/\allowbreak ProblemThree.lean}, avec les seuls axiomes standard, démontre les énoncés sur les ensembles : tout ensemble est en bijection avec l'égaliseur ci-dessus ; la saturation de $\{2\}$ par limites contient tout ensemble à la deuxième étape et aucun ensemble à trois éléments à la première ; $2$ n'est $\kappa$-présentable dans $\Set^{\mathrm{op}}$ pour aucun cardinal régulier $\kappa$. Que $\Set$ ne soit pas algébrique, qui passe par les esquisses de Kelly, n'est pas formalisé. Côté énoncés : \lean{ProblemThree} suppose l'existence des constructions, qui n'est pas connue pour toutes les petites limites, et n'y est donc pas réfuté ; la question sans cette hypothèse est \lean{ProblemThreeUnconditional}, réfutée pour toutes les petites limites modulo l'énoncé \lean{SetIsNotAlgebraic}. Le sens « basique entraîne (G) » est démontré. Les notions de $\Cat_D$, de théorie algébrique, d'enveloppe et de localisation, de « basique » et d'« algébrique » relativement à $D$ sont définies dans \lean{RelativeLimits.lean}.
+
+\subsection*{Une question voisine : la fidélité}
+
+Autour du problème trois, il demande si la fidélité de $\Hom_D(R,C)\to C^I$ pour tout $C$ suffit à l'algébricité (\ts{PqCQM3Pcl6Q}{9h40m36s}{9:40:36}, \ts{PqCQM3Pcl6Q}{10h0m19s}{10:00:19}). Elle ne suffit pas, comme il le rapporte lui-même plus tard, en citant un exemple qu'il attribue à Isbell (le nom est incertain dans l'enregistrement ; \ts{4gynb9uTEE4}{2h3m54s}{2:03:54}). Dans la séance même, la salle et lui en arrivent aux treillis et à un grand ordinal ; $\Set$ avec $I=\{2\}$ est un autre contre-exemple, la fidélité venant de ce que tout ensemble est une limite de puissances de $2$ \ed. Son espoir d'une borne sur le nombre d'opérations de limite (\ts{PqCQM3Pcl6Q}{8h8m14s}{8:08:14}), il l'a retiré lui-même le 10 juillet.
+
+\section{Catégories accessibles}
+
+Les trois problèmes suivants sont posés dans la vidéo \texttt{4gynb9uTEE4} du cours sur les topos.
+
+\begin{probleme}[\ts{4gynb9uTEE4}{1h31m3s}{1:31:03}]\label{p:colim}
+Une petite 2-colimite dans $\Cat$ de catégories accessibles est-elle accessible ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} Il s'attendait à une réponse positive, tout en notant qu'une somme de deux catégories à colimites n'en a pas.
+
+\emph{Le devenir.} Non en général \ed. Soit $B$ la catégorie libre sur trois flèches $a\colon u\to v$, $b\colon v\to w$, $h\colon u\to w$. On l'envoie, d'une part, sur la chaîne $0<1<2$ ; d'autre part, sur le monoïde libre à un générateur $t$, vu comme catégorie à un objet, en envoyant $a$, $b$ et $h$ sur $t$. Dans la chaîne, il n'y a qu'une flèche de $0$ vers $2$, donc $h=ba$. La somme amalgamée, stricte ou à isomorphisme près, est la catégorie à un objet dont les endomorphismes sont $\{1,t\}$, avec $t=t^2$, puisque l'égalité $h=ba$ devient $t=t\cdot t$. L'idempotent $t$ n'est pas scindé : il n'y a qu'un objet, et aucun produit de deux éléments de $\{1,t\}$ ne donne $t$ dans un ordre et $1$ dans l'autre. Or les catégories accessibles scindent leurs idempotents. Les trois catégories de départ sont petites et idempotentes-complètes, donc accessibles, et les foncteurs sont accessibles.
+
+Dans un cas particulier, la réponse est positive : les colimites dirigées de catégories accessibles le long de plongements pleins accessibles sont accessibles (Paré et Rosický). Le côté des limites, qu'il rappelle d'après SGA~4, est juste sous sa forme moderne (Makkai et Paré, chapitre~5).
+
+\emph{En Lean.} Un cas particulier est posé sous le nom \lean{Colimit\hspace{0pt}Of\hspace{0pt}Small\hspace{0pt}Accessible\hspace{0pt}Is\hspace{0pt}Accessible}.
+
+\begin{probleme}[\ts{4gynb9uTEE4}{1h51m31s}{1:51:31}]\label{p:reflective}
+Une sous-catégorie pleine d'une catégorie accessible, stable par limites et dont l'inclusion a un adjoint à gauche, est-elle accessible ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} Il demande un contre-exemple, et propose d'ajouter une hypothèse : que l'inclusion soit elle-même accessible.
+
+\emph{Le devenir.} Oui sous une hypothèse supplémentaire ; dans ZFC seul, l'article ne l'a pas trouvé réglé.
+\begin{itemize}
+\item Quand l'inclusion est accessible, la condition qu'il proposait d'ajouter, et que la catégorie ambiante est localement présentable, la réponse est oui dans ZFC (Adámek et Rosický, 2.78).
+\item Sous le principe de Vop\v{e}nka, la réponse est oui pour une catégorie ambiante localement présentable (Adámek et Rosický, chapitre~6).
+\item Sous le principe de Vop\v{e}nka faible, toute sous-catégorie pleine stable par limites d'une catégorie localement présentable est réflexive, et cela tombe en défaut dans la catégorie des graphes quand le principe faible tombe en défaut (Adámek, Rosický et Trnková). Wilson a montré que le principe faible n'entraîne pas le principe complet.
+\end{itemize}
+Une sous-catégorie réflexive, stable par limites et non accessible, dans un modèle du principe faible où le principe complet est faux, montrerait que ZFC ne décide pas la question ; l'article n'en a pas trouvé dans la littérature.
+
+Une prépublication d'Alderliefste, produite par une IA et vérifiée par aucun humain, de son propre aveu, annonce que la question équivaut au principe de Vop\v{e}nka : toute sous-catégorie pleine réflexive d'une catégorie accessible est accessible si et seulement si le principe a lieu, et les groupes abéliens suffisent comme catégorie ambiante. Si c'est juste, ZFC seul ne démontre pas la réponse positive qu'il envisageait. L'article ne l'a pas vérifié.
+
+\emph{En Lean.} Posé sous le nom \lean{ReflectiveLimitClosedIsAccessible}.
+
+\begin{probleme}[\ts{4gynb9uTEE4}{4h48m17s}{4:48:17}]\label{p:dual}
+Si $E$ et $E^{\mathrm{op}}$ sont toutes deux accessibles, $E$ est-elle équivalente au point ?
+\end{probleme}
+
+\emph{Le devenir.} Non : la chaîne à deux éléments, comme son opposée, est petite et idempotente-complète, donc accessible. Si $E$ a de plus les petites colimites, comme il le suppose pour son théorème principal, alors $E$ et $E^{\mathrm{op}}$ sont localement présentables, et dans ce cas $E$ est un préordre, donc un treillis complet (Gabriel et Ulmer, Satz~7.13).
+
+\emph{En Lean.} Posé sous le nom \lean{AccessibleSelfDualIsPoint}.
+
+\section{Géométrie algébrique et schémas en groupes}
+
+\begin{probleme}[vidéo \texttt{vuys5SNs2eQ}, \ts{vuys5SNs2eQ}{3h31m11s}{3:31:11} ; voir aussi \ts{vuys5SNs2eQ}{2h59m31s}{2:59:31}]\label{p:immersion}
+Les immersions non quasi-compactes se descendent-elles le long d'un morphisme fidèlement plat quasi-compact ? Et, à 2:59:31 : la descente des sous-schémas est-elle exacte sans rétrocompacité ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} La seconde question vient en réponse à une demande de la salle (« you asked for an open problem »). Il croit à la première sans savoir la démontrer ; sa tentative par une réunion filtrante d'ouverts quasi-compacts échoue sur son propre exemple, les points fermés de la droite.
+
+\emph{Le devenir.} Les deux sont fausses. Côté positif, les immersions ouvertes, fermées et quasi-compactes se descendent le long des recouvrements fpqc, et les immersions quelconques le long des recouvrements fppf (Stacks Project, 02L3, 02L6, 02L8, 02YM) ; sur les ensembles sous-jacents, les parties localement fermées et rétrocompactes se descendent le long des morphismes fpqc, et les parties localement fermées le long des morphismes fppf (Rydh, théorèmes~4.1 et~4.2).
+
+Le contre-exemple est la réunion disjointe des $\Spec\F_p$, pour $p$ premier, envoyée dans $\Spec\Z$. Ce n'est pas une immersion. Mais elle le devient après le changement de base fidèlement plat $\Spec\prod_p\Z_{(p)}\to\Spec\Z$, où $\Z_{(p)}$ désigne les fractions dont le dénominateur est premier à $p$ ; le calcul repose sur $\prod_q\Z_{(q)}/p\cong\F_p$. Le même sous-schéma répond à la seconde question. C'est, après changement de base, le sous-schéma même qu'il utilisait en classe, les points fermés. L'exemple, changement de base compris, figure dans un commentaire d'août 2026 sur la page 02YL du Stacks Project ; l'article l'a vérifié, mais ce commentaire n'est pas relu par des pairs, et l'article n'a trouvé aucun contre-exemple publié antérieur.
+
+\emph{En Lean.} La première question est posée sous le nom \lean{ImmersionDescendsFpqc}.
+
+\begin{probleme}[vidéo \texttt{3ULFIl\_2Wis}, \ts{3ULFIl_2Wis}{5h4m48s}{5:04:48}]\label{p:perrin}
+« La conjecture principale » : un schéma en groupes connexe séparable sur un corps est une extension d'un groupe de type fini par un groupe affine, le morphisme quotient étant fidèlement plat et quasi-compact ; de façon équivalente, c'est une limite filtrante de groupes de type fini avec des morphismes de transition affines.
+\end{probleme}
+
+\emph{Le devenir.} Démontrée par Perrin, dans un résumé de son travail d'Orsay publié en 1976 au \emph{Bulletin de la SMF} : tout schéma en groupes quasi-compact sur un corps est limite filtrante de quotients algébriques à noyaux affines, avec des morphismes de transition affines à partir d'un certain rang. Perrin note que l'énoncé avait été conjecturé dans EGA~IV. Un schéma en groupes connexe sur un corps est quasi-compact, comme Grothendieck le rappelle juste après l'énoncé ; le théorème de Perrin s'applique donc. Perrin donne aussi un contre-exemple, fait de variétés abéliennes de dimensions croissantes ; c'est le phénomène que Grothendieck voulait exclure à \ts{3ULFIl_2Wis}{5h11m21s}{5:11:21}, les dimensions des quotients abéliens étant bornées.
+
+\emph{En Lean.} Posée sous les noms \lean{PerrinExtension} et \lean{PerrinApproximation} ; les extensions et approximations de schémas en groupes, par le morphisme quotient et son noyau, sont définies dans \lean{GroupSchemeApproximation.lean}.
+
+\subsection*{Des questions plus petites}
+
+Interrogé sur une caractérisation des schémas parmi les espaces algébriques (\ts{3ULFIl_2Wis}{6h39m12s}{6:39:12}, une séance du cours de géométrie algébrique enregistrée sur cette vidéo), il répond que ce serait résoudre le problème de représentabilité, et qu'il n'en a pas. Il existe des critères suffisants et des résultats partiels (Stacks Project, 03XX, 0ADD, 03JI, 0D2W).
+
+D'autres questions, plus petites, sont réglées. Dans le cours de géométrie algébrique :
+\begin{itemize}
+\item un spectre noethérien, c'est-à-dire la condition de chaîne ascendante sur les idéaux radiciels, revient-il à la condition de chaîne ascendante sur les idéaux premiers (vidéo \texttt{51wmmpHand0}, \ts{51wmmpHand0}{7h42m27s}{7:42:27}) ? Non \ed : un produit infini de corps n'a que des idéaux premiers maximaux, si bien que la condition sur les premiers est vraie, alors que son spectre, infini, n'est pas noethérien ; Ohm et Pendleton étudient les anneaux à spectre noethérien ;
+\item un schéma peut-il n'avoir aucun point fermé (vidéo \texttt{Oqhr-Gt66es}, \ts{Oqhr-Gt66es}{0h10m49s}{0:10:49}) ? Oui (Stacks Project, 01IY). Il affirme au même endroit que les schémas locaux sont ceux qui ont un unique point fermé. C'est vrai pour les schémas quasi-compacts, mais pas en général \ed : si $W$ est un schéma sans point fermé et $k$ un corps, $W\sqcup\Spec k$ a un unique point fermé et n'est pas local.
+\end{itemize}
+Dans le cours sur les schémas en groupes : un schéma en monoïdes dont la section unité est fermée est-il séparé (\ts{3ULFIl_2Wis}{3h56m26s}{3:56:26}) ? Non \ed : on part d'un schéma non séparé muni d'un point rationnel $c$, avec la multiplication constante $xy=c$, et l'on adjoint une unité, comme point rationnel supplémentaire.
+
+\begin{probleme}[\ts{3ULFIl_2Wis}{6h26m20s}{6:26:20}--\ts{3ULFIl_2Wis}{6h27m24s}{6:27:24}]\label{p:qcoh}
+Le long d'un morphisme de « 1-descente universelle », c'est-à-dire d'un épimorphisme effectif universel de schémas, les faisceaux quasi-cohérents se descendent-ils ? L'image inverse est-elle au moins pleinement fidèle ?
+\end{probleme}
+
+\emph{Sur l'enregistrement.} C'est une séance de géométrie algébrique, enregistrée sur la vidéo des schémas en groupes ; l'article compagnon la date du 11 juillet. Un auditeur demande pourquoi l'on ne définit pas la topologie par tous ces morphismes. Il répond qu'on obtiendrait la topologie la plus fine pour laquelle les foncteurs représentables sont des faisceaux, mais que ces morphismes sont difficiles à manier, et qu'on ne sait pas si les faisceaux quasi-cohérents se descendent le long d'eux, ni même si l'image inverse est fidèle. Il ajoute que cela pourrait se démontrer ; le doute qu'il exprime ensuite porte sur d'autres propriétés des morphismes fidèlement plats quasi-compacts, non sur celle-ci. Ce passage (6:27:40--6:28:15) a été vérifié à l'oreille sur l'enregistrement par Michel Hua le 13 décembre 2026.
+
+Un \emph{faisceau quasi-cohérent} sur $\Spec A$ est un $A$-module, et sur un schéma, des modules recollés. L'image inverse le long de $\Spec B\to\Spec A$ est l'extension des scalaires $M\mapsto B\otimes_AM$. Un morphisme d'anneaux $A\to B$ est \emph{pur} si l'extension des scalaires ne tue aucun élément d'aucun module.
+
+\emph{Le devenir.} Réglé pour l'essentiel \ed ; les démonstrations sont dans un article compagnon, qui a sa propre note de lecture.
+\begin{itemize}
+\item L'image inverse des faisceaux quasi-cohérents le long de tout épimorphisme effectif universel est pleinement fidèle, sans quasi-compacité. La démonstration teste le morphisme contre l'extension de carré nul $\mathcal O_Y\oplus F$ et contre la droite affine.
+\item Le long d'un épimorphisme effectif universel quasi-compact, la descente est effective. Ce résultat est dû à Mesablishvili ; l'article compagnon en donne une démonstration indépendante par un recouvrement affine fini, qui ramène au cas affine. Là, les épimorphismes effectifs universels sont les morphismes d'anneaux purs, et la descente a lieu exactement le long des morphismes purs (Stacks Project, 0EUA, 08XA ; Mesablishvili).
+\item Sans quasi-compacité, l'effectivité peut échouer. Supposons qu'un ultrafiltre non principal $U$ sur l'ensemble des nombres premiers soit engendré par $\aleph_1$ ensembles, ce qui a lieu par exemple sous l'hypothèse du continu. Pour $A\in U$, notons $\Z_A$ l'anneau $\Z$ où l'on inverse les premiers de $A$. La famille $\{\Spec\Z_A\to\Spec\Z\}_{A\in U}$ du Stacks Project (0EUG) est alors un épimorphisme effectif universel le long duquel une certaine donnée de descente, une extension de $\mathcal O$ par $\bigoplus_p\Z/p$, n'est pas effective. L'obstruction est un ouvert-fermé du reste de Stone--\v{C}ech $\beta\mathbf N\setminus\mathbf N$ privé du point $U$ qui ne se prolonge pas en $U$ ; un tel ouvert-fermé existe aux points de caractère $\aleph_1$, par le lemme du papillon de Fine et Gillman (lemme~3.1 de Pitz et Suabedissen).
+\item Dans le modèle de van Douwen, Kunen et van Mill, l'obstruction utilisée ici disparaît : les ultrafiltres ne règlent donc pas la question dans ZFC.
+\end{itemize}
+Une prépublication d'Alderliefste de décembre 2026, produite par une IA et vérifiée par aucun humain, de son propre aveu, annonce que remplacer l'ultrafiltre par un filtre règle la question dans ZFC : elle range les nombres premiers en une infinité de colonnes infinies. Elle annonce aussi qu'après l'ajout de $\aleph_2$ réels de Cohen, la descente est effective le long de tout ultrafiltre libre.
+
+\emph{En Lean.} Le fichier \lean{BuffaloQcoh.lean} pose l'énoncé \lean{Qcoh\hspace{0pt}Descent\hspace{0pt}Effective} et deux autres. Le noyau affine de la pleine fidélité est démontré, avec les seuls axiomes standard, dans \texttt{Buffalo/\allowbreak AlgebraicGeometry/\allowbreak QcohDescent.lean} : si $N\to B\otimes_AN\rightrightarrows B\otimes_AB\otimes_AN$ est un égaliseur, l'extension des scalaires \[\Hom_A(M,N)\to\Hom_{\mathrm{Des}}(B\otimes_AM,\,B\otimes_AN)\] est bijective pour tout $A$-module $M$ ; réciproquement, la bijectivité pour $M=A$ donne la condition d'égaliseur pour $N$, et cette condition pour tous les modules équivaut à la pureté de $A\to B$ (Stacks Project, 08WE). Pour le filtre en colonnes, il est démontré en Lean que la donnée de descente n'est pas effective et que tout $\Z$-module est l'égaliseur de ses localisés (fichiers \texttt{Alderliefste2612\_04455\allowbreak Descent.lean} et \texttt{Alderliefste2612\_04455\allowbreak Equalizer.lean}) ; le passage de là à un épimorphisme effectif universel de schémas n'est pas formalisé. Ne sont pas formalisés non plus le passage des épimorphismes effectifs universels à la condition d'égaliseur, l'effectivité, ni le cas non affine.
+
+\section{L'effectivité}\label{sec:eff}
+
+À la fin de la séance de géométrie algébrique du 11 juillet, enregistrée sur la seconde vidéo des schémas en groupes (\ts{3ULFIl_2Wis}{6h59m50s}{6:59:50}), la salle lui demande des problèmes ouverts. Il donne l'effectivité des relations d'équivalence finies sur un schéma fini sur un corps, question posée dans FGA en 1961, et dit soupçonner une réponse négative.
+
+Rappelons le sens des mots. Une relation d'équivalence $R$ sur un schéma fini $X$ est un sous-schéma de $X\times X$ qui se comporte comme une relation d'équivalence sur les points à valeurs dans toute algèbre. On en forme le quotient $Y$, dont les fonctions sont les fonctions sur $X$ qui prennent la même valeur en deux points équivalents. La relation est \emph{effective} si elle est exactement la relation « même image dans $Y$ ». Pour les ensembles, c'est toujours vrai ; pour les schémas finis, la question est de savoir si les fonctions invariantes suffisent à retrouver toute la relation.
+
+La réponse était déjà négative, sur tout corps, depuis 1971 : le corollaire~3.1 d'une note de Venken aux \emph{Comptes rendus} sur la descente des modules plats donne une relation d'équivalence non effective sur le spectre d'une algèbre locale artinienne de dimension~$33$. Un article compagnon vérifie cet exemple par machine et en donne un second, de longueur~$15$ ($16$ en caractéristique~$2$), en restreignant une relation de Raicu sur le plan ; il a sa propre note de lecture. Des exemples de longueur~$12$ ont été donnés par Alderliefste, dans une prépublication produite par une IA et vérifiée par aucun humain ; l'un d'eux, tiré de sa version de travail, est démontré non effectif en Lean.
+
+\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{FiniteEquivalenceRelationsEffective}.
+
+\section{Les énoncés en Lean}
+
+L'article range ses énoncés dans le fichier \texttt{OpenProblems/Buffalo.lean} du dépôt \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}, la descente des faisceaux quasi-cohérents étant dans \lean{BuffaloQcoh.lean}. Il faut lire ces énoncés avec deux conventions.
+\begin{itemize}
+\item Chaque question y est \emph{posée} comme une proposition, et aucune de ces propositions n'est démontrée ; ce sont des parties de plusieurs questions qui le sont.
+\item Quand la réponse est négative, la proposition est l'énoncé positif demandé, que Grothendieck attendait sauf pour l'effectivité, et elle est fausse.
+\end{itemize}
+Les notions dont les énoncés ont besoin et que les bibliothèques n'ont pas sont définies dans des fichiers compagnons : \lean{RelativeLimits.lean} pour les théories relatives à une classe de limites, \lean{GroupSchemeApproximation.lean} pour les schémas en groupes, \lean{ExactnessSequents.lean} pour les conditions de factorisation. Les parties démontrées sont, en résumé : les deux premiers points du programme des topos classifiants pour les théories géométriques ; la propriété d'exactitude « objet final » et le fait sur les semi-groupes ; les moitiés concrètes du contre-exemple $\{2\}\to\Set$ et le sens « basique entraîne (G) » du problème trois ; le noyau affine de la pleine fidélité pour les faisceaux quasi-cohérents.
+
+\section{Le bilan}
+
+Le tableau reprend celui de l'article. La colonne « Attente » donne la position de Grothendieck sur l'enregistrement ; « éd. » signale un argument de l'édition.
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.9cm}Y@{}}
+\toprule
+Problème & Attente & Statut \\
+\midrule
+\ref{p:presheaf} topos de préfaisceaux & soupçonne oui & lu comme (A)+(B), faux : faisceaux sur la chaîne $[0,1)$ (éd.) \\
+\ref{p:fshriek} $f^!$ & pense que non & faux ; morphismes locaux (Johnstone, Moerdijk) \\
+\ref{p:classifying} topos classifiants & programme & réalisé pour les théories géométriques \\
+\ref{p:exactness} propriétés d'exactitude & ouvert, en discussion & formalisé (Jacqmin, Janelidze) ; cas des semi-groupes trivial (éd.) \\
+\ref{p:representable} algébrique $=$ représentable & but & oui pour $R$ petite, non en général \\
+\ref{p:envelope} enveloppes, localisations & connu dans deux cas & oui pour $D$ petite (Kelly ; Blackwell, Kelly, Power) \\
+\ref{p:three} problème trois & aucun sens démontré & sens direct vrai ; équivalence pour $D$ petite ; faux pour toutes les limites (éd.) ; échec annoncé pour limites finies et colimites (Alderliefste) \\
+\ref{p:colim} colimites d'accessibles & attend oui & non (éd.) ; oui pour les colimites dirigées de plongements pleins (Paré, Rosický) \\
+\ref{p:reflective} sous-catégories réflexives & demande un contre-exemple & oui si l'inclusion est accessible et l'ambiante localement présentable, ou sous Vop\v{e}nka ; équivalence avec Vop\v{e}nka annoncée (Alderliefste) \\
+\ref{p:dual} $E$, $E^{\mathrm{op}}$ accessibles & devine le point & non : la chaîne à deux éléments \\
+\ref{p:immersion} descente des immersions & croit que oui & non (commentaire au Stacks Project, 2026) \\
+\ref{p:perrin} schémas en groupes & conjecture principale & Perrin, 1976 \\
+\ref{p:qcoh} descente quasi-cohérente & inconnu & pleinement fidèle ; effective si quasi-compact ; peut échouer sous l'hypothèse du continu (éd.) ; échec dans ZFC annoncé (Alderliefste) \\
+\S\ref{sec:eff} effectivité & soupçonne non & non, sur tout corps (Venken, 1971) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Restent à vérifier les réponses annoncées en décembre 2026 : la réciproque du problème trois pour les grandes classes mixtes (problème~\ref{p:three}), le statut dans ZFC seul du problème~\ref{p:reflective}, et la descente des faisceaux quasi-cohérents dans ZFC (problème~\ref{p:qcoh}). Cinq de ses attentes se sont révélées fausses : les problèmes~\ref{p:presheaf} (lu comme (A)+(B)), \ref{p:fshriek}, \ref{p:colim}, \ref{p:dual} et~\ref{p:immersion}. La question qu'il disait sans réponse au problème~\ref{p:qcoh} est pour l'essentiel réglée. Son programme des topos classifiants, sa conjecture principale et son doute sur l'effectivité ont été confirmés.
+
+\section{Le partage des contributions}
+
+L'article distingue d'abord les réponses publiées dans la littérature, qu'il cite par leurs auteurs, comme on l'a fait ci-dessus. Les arguments de l'édition, signalés ici par \ed, sont ceux que l'article n'a pas trouvés dans la littérature ; ils n'ont pas été relus par un spécialiste. Les plus longs sont développés dans les articles compagnons sur le problème trois, sur la descente des faisceaux quasi-cohérents et sur l'effectivité. Enfin, les réponses annoncées en décembre 2026 par les prépublications d'Alderliefste n'ont pas été vérifiées, sauf les parties formalisées en Lean que l'article indique.
+
+Sur l'usage des modèles de langage, l'article indique que les questions ont été repérées dans les transcriptions, et la littérature parcourue, avec des modèles de langage (Claude Opus~5.5, Anthropic), qui ont aussi écrit un premier jet du texte et les arguments propres à l'édition, sous la direction de l'auteur. Les transcriptions partent des sous-titres automatiques de YouTube et, pour la seule vidéo qui n'en a pas, d'une transcription par un modèle de reconnaissance de la parole (Whisper large-v3, OpenAI). Les références ont été ouvertes à leur source.
+
+\section{Petit lexique}
+
+{\small\begin{tabular}{@{}p{3.9cm}p{10.8cm}@{}}
+\toprule
+Terme & À retenir ici \\
+\midrule
+adjoint à droite & $G$ avec $\Hom(FX,Y)\cong\Hom(X,GY)$ ; la question~\ref{p:fshriek} \\
+topos & catégorie de faisceaux, proche de celle des ensembles \\
+$\widehat C$ & les préfaisceaux sur $C$, foncteurs $C^{\mathrm{op}}\to\Set$ \\
+(A), (B) & produits d'épimorphismes épimorphiques ; produits distributifs sur les sommes \\
+localement connexe & le faisceau constant a un adjoint à gauche ; équivaut à (B) \\
+topos local & $\Gamma$ a un adjoint à droite \\
+théorie géométrique & axiomes avec $\wedge$ fini, $\vee$ quelconque, $\exists$ \\
+$\Cat_D$ & catégories à $D$-limites et foncteurs qui les préservent \\
+(G) & toute sous-catégorie strictement pleine fermée contenant $I$ est $R$ \\
+basique, algébrique & construit librement depuis $I$ ; basique sur un certain $I$ \\
+$\lambda$-présentable & $\Hom(X,-)$ commute aux colimites $\lambda$-filtrantes \\
+accessible & engendrée par un ensemble d'objets $\lambda$-présentables \\
+idempotent scindé & $e=s\circ r$ avec $r\circ s=\mathrm{id}$ \\
+principe de Vop\v{e}nka & axiome de théorie des ensembles au-delà de ZFC \\
+fpqc, fppf & fidèlement plat quasi-compact ; plat de présentation finie \\
+rétrocompact & intersection quasi-compacte avec tout ouvert quasi-compact \\
+épimorphisme effectif universel & recouvrement de la topologie canonique \\
+pur & l'extension des scalaires ne tue aucun élément \\
+effective (relation) & égale à la relation « même image dans le quotient » \\
+\bottomrule
+\end{tabular}}
+
+\section*{Sur la rédaction de cette note}
+
+Note de travail écrite par Claude (Opus~5.5, Anthropic) sous la direction de l'auteur, à partir de \texttt{docs/buffalo-open/article.tex}. Elle ne contient aucun résultat nouveau ; en cas de désaccord, l'article fait foi.
+
+\end{document}

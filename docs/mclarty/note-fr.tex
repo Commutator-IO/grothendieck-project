@@ -1,0 +1,248 @@
+% Note de travail, en français, accompagnant docs/mclarty/article.tex :
+% les notions de l'article reprises depuis le début, sur un ton pédagogique,
+% pour un lecteur qui n'est pas spécialiste. Compilée par tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\emergencystretch=2em
+
+\newcommand{\Top}{\mathrm{Top}}
+\newcommand{\N}{\mathbb N}
+
+\title[Note de lecture : cinq questions historiques de Colin McLarty]{Cinq questions historiques de Colin McLarty\\ et les documents du fonds Grothendieck,\\ note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{21 décembre 2026}
+
+\begin{document}
+
+\begin{abstract}
+Cette note accompagne l'article \emph{Five historical questions of Colin McLarty and the documents of the Grothendieck fonds} (\url{https://grothendieck.commutator.io/article/grothendieck-mclarty.pdf}). Elle explique d'abord, sans supposer de connaissances particulières, les notions sur lesquelles l'article s'appuie : topos, schémas, univers, arithmétique d'ordre fini, ainsi que la nature des documents employés. Elle reprend ensuite les questions une à une : le texte de McLarty, les documents du fonds ou les enregistrements de Buffalo qui s'y rapportent, et la part de la réponse qu'ils apportent ou laissent ouverte. Rien n'y est démontré de neuf ; en cas de désaccord, l'article fait foi.
+\end{abstract}
+
+\maketitle
+
+\section{De quoi parle l'article}
+
+Colin McLarty a consacré plusieurs textes à Grothendieck. Il y pose des questions historiques, auxquelles il répond à partir des textes imprimés, de conversations et des enregistrements du cours que Grothendieck a donné à Buffalo en 1973. L'article confronte treize de ces questions à une édition du fonds Grothendieck de Montpellier, dont il fait partie.
+
+L'université de Montpellier a mis en ligne les fac-similés de 178 chemises de notes de travail de Grothendieck. Depuis août 2026, l'édition en a transcrit la plupart au moyen d'un modèle de langage, a indexé les enregistrements du cours de Buffalo et a catalogué les documents des archives Bourbaki (Archives Henri Poincaré) qui le nomment. En décembre 2026, une lecture systématique d'articles et de transparents de McLarty a dressé une liste de questions, numérotées Q1 à Q13. Cette numérotation est celle de l'édition, et l'article prévient que McLarty ne tiendrait peut-être pas les treize pour ouvertes.
+
+Les documents de l'édition touchent surtout six de ces questions. L'article leur consacre cinq sections, Q2 et Q3 portant toutes deux sur les univers. Une seule reçoit une réponse, étroite : le pluriel «~topoi~» (Q1). Quatre reçoivent une réponse partielle : les deux questions sur les univers (Q2 et Q3), l'idée géométrique du topos (Q7) et la relation avec les travaux de Lawvere et Tierney (Q8). Sur la sixième, l'estimation par Grothendieck de la quantité de théorie des ensembles employée (Q4), l'édition n'a qu'une remarque orale, qui ne tranche rien.
+
+L'article ne revendique aucune priorité et ne prétend pas que ses observations aient échappé à tous. McLarty a publié en 2025 un chapitre que l'auteur n'a pas pu se procurer (il n'en a lu qu'un résumé d'une page), et l'auteur n'a lu que les sous-titres automatiques d'un exposé donné par McLarty en 2018 à l'École normale supérieure sur le cours de Buffalo. L'un ou l'autre dit peut-être déjà ce qui suit.
+
+\section{Les documents et leur degré de certitude}
+
+L'article emploie trois sortes de documents, et aucune n'est sûre.
+
+\emph{Une transcription} est une première lecture des pages manuscrites faite par un modèle de langage. Sauf mention contraire dans la section concernée, l'auteur ne l'a pas vérifiée sur la page. Les transcriptions ne sont pas publiques, les fac-similés le sont, et chaque citation renvoie à la page dans la pagination des archives. Les citations du fonds sont limitées à quelques mots, le maximum autorisé par le détenteur des droits ; le reste est paraphrasé.
+
+\emph{Une datation} est celle de l'inventaire de Montpellier, sauf quand l'article précise qu'elle est \emph{proposée par l'édition}. Dans ce second cas, c'est une hypothèse de l'édition, fondée sur des indices qu'il expose.
+
+\emph{L'index des enregistrements} porte sur les quatre vidéos publiques du cours sur les topos, citées «~vidéo 1/4~» à «~vidéo 4/4~» avec l'heure dans la vidéo. Il donne des énoncés dans les mots de l'édition, à la minute près, tirés des sous-titres automatiques ou d'une transcription automatique du son. Personne n'a réécouté l'ensemble pour l'article ; quand un passage a été écouté par l'auteur, l'article le dit («~checked by ear~»), et cette note le signale aussi.
+
+Pour les archives Bourbaki, l'article n'utilise que les notices des archives, telles que l'édition les a cataloguées, et aucun des documents dactylographiés eux-mêmes.
+
+\section{Un peu de vocabulaire}
+
+\subsection{Faisceaux et espaces étalés}
+
+Une \emph{catégorie} est formée d'objets et de flèches entre ces objets, que l'on sait composer : les ensembles et les applications, les groupes et leurs morphismes, les espaces topologiques et les applications continues. Un \emph{foncteur} relie deux catégories en envoyant objets sur objets et flèches sur flèches.
+
+Sur un espace topologique $X$, un \emph{faisceau} d'ensembles attache à chaque ouvert $U$ un ensemble de «~sections~» sur $U$, de façon compatible avec la restriction à un ouvert plus petit, et de sorte que des sections qui s'accordent sur les intersections se recollent en une seule. Les fonctions continues à valeurs réelles en sont l'exemple type. Un faisceau peut aussi se voir comme un \emph{espace étalé} au-dessus de $X$ : un espace $E$ muni d'une projection $E\to X$ qui est localement un homéomorphisme, les sections étant alors les sections continues de cette projection. Les faisceaux sur $X$ forment une catégorie, que l'article note $\Top(X)$.
+
+\subsection{Topos}
+
+Un \emph{topos}, au sens de Grothendieck, est une catégorie qui ressemble à celle des faisceaux sur un espace, sans être nécessairement de cette forme : on y remplace les ouverts par les objets d'une catégorie munie d'une notion de recouvrement. Giraud a caractérisé ces catégories par des propriétés internes, que l'article appelle les axiomes de Giraud. Chaque espace $X$ donne un topos $\Top(X)$, et pour des espaces raisonnables on retrouve l'espace à partir de ce topos ; mais beaucoup de topos ne viennent d'aucun espace. L'article mentionne aussi les \emph{topos classifiants}, dont les «~points~» correspondent aux structures d'un type donné, et le \emph{topos induit} $E/X$ sur un objet $X$ d'un topos $E$, qui joue pour $X$ le rôle que joue un ouvert pour l'espace ambiant.
+
+En français, \emph{topos} est invariable au pluriel. En anglais, deux pluriels sont en usage, \emph{toposes} et \emph{topoi}, et c'est l'objet de la question Q1.
+
+\subsection{Topos élémentaires}
+
+Lawvere et Tierney ont donné, dans une collaboration de 1969--1971, une définition axiomatique plus générale : un \emph{topos élémentaire} est une catégorie qui a les limites finies (produits finis, égaliseurs), un Hom interne (pour deux objets, un objet qui représente les flèches de l'un vers l'autre) et un objet qui classifie les sous-objets (dans les ensembles, l'ensemble $\{\text{vrai},\text{faux}\}$, une partie étant décrite par sa fonction indicatrice). L'article rapporte, d'après l'index du 25 mai 1973, l'énoncé de Grothendieck : tout topos est un topos élémentaire, et un topos élémentaire qui a de petites sommes et un petit ensemble générateur est un topos.
+
+\subsection{Schémas, EGA et SGA}
+
+Un \emph{schéma} est l'objet géométrique que Grothendieck a pris pour fondement de la géométrie algébrique : un espace recollé à partir de morceaux définis chacun par un anneau commutatif. Les \emph{EGA} (Éléments de géométrie algébrique) exposent cette théorie ; les \emph{SGA} (Séminaire de géométrie algébrique du Bois-Marie) la prolongent. L'article cite SGA~1, dont l'exposé~VI porte sur les catégories fibrées, et SGA~4, où se trouve la théorie des topos et de la cohomologie étale. La \emph{cohomologie} est une famille d'invariants algébriques attachés à un espace ou à un faisceau ; la topologie étale est une notion de recouvrement propre aux schémas, qui donne un topos et une cohomologie.
+
+Un \emph{foncteur effaçable} est un outil d'algèbre homologique qui permet de construire une cohomologie sans passer d'abord par les \emph{résolutions injectives}, c'est-à-dire par le remplacement d'un objet par une suite d'objets injectifs. Les \emph{conjectures standard} sont des conjectures de Grothendieck sur les cycles algébriques, et les \emph{motifs} la théorie qu'il voulait construire à partir de ces cycles.
+
+\subsection{Univers et galaxies}
+
+Dans la théorie des ensembles usuelle, ZFC, certaines collections, comme celle de tous les ensembles ou de tous les groupes, sont trop grandes pour former un ensemble. Pour en parler comme d'objets, Grothendieck utilise des \emph{univers} : un univers $\mathcal U$ est un ensemble stable par les opérations usuelles (former l'ensemble des parties, une paire, une réunion indexée par un élément de $\mathcal U$). Ses éléments sont dits petits, et une $\mathcal U$-catégorie est une catégorie dont les ensembles de flèches sont petits. L'\emph{axiome des univers} demande que tout ensemble appartienne à un univers. C'est un axiome fort, qui ne se démontre pas dans ZFC ; il revient à supposer l'existence de cardinaux dits inaccessibles. Quant aux \emph{galaxies}, l'article ne les connaît que par le souvenir de Grothendieck à Buffalo, selon lequel Samuel avait songé à introduire des galaxies plus petites que les univers, et par le titre d'une notice d'archive.
+
+\subsection{Arithmétique d'ordre fini}
+
+Notons $P(E)$ l'ensemble des parties d'un ensemble $E$ et $P^n$ cette opération itérée $n$ fois : $P^1(\N)=P(\N)$, $P^2(\N)=P(P(\N))$, et ainsi de suite. L'arithmétique de Peano (PA) ne parle que des entiers ; l'arithmétique du second ordre parle aussi des parties de $\N$ ; l'\emph{arithmétique d'ordre fini} parle des $P^n(\N)$, un $n$ fixé à la fois. Le \emph{cardinal du continu} $c$ est celui de $P(\N)$, c'est-à-dire de la droite réelle. Si un ensemble a le cardinal $\kappa$, l'ensemble de ses parties a le cardinal $2^{\kappa}$. Dans ZFC, les axiomes de \emph{séparation} (former la partie d'un ensemble définie par une propriété) et de \emph{remplacement} (l'image d'un ensemble par une opération définissable est un ensemble) règlent la force des constructions permises ; l'article distingue cette force de la taille des ensembles employés.
+
+\section{Q1. Le pluriel «~topoi~»}\label{sec:topoi}
+
+\subsection*{Le texte de McLarty}
+
+En 1990, McLarty défend le pluriel anglais \emph{toposes}. Il fait valoir que Grothendieck, par écrit, forme toujours le pluriel selon la règle française des mots en «~s~», donc invariable. Il rapporte que Freyd dit avoir entendu Grothendieck parler de \emph{topoi} à Buffalo, et juge ce témoignage indirect, partial selon lui, incapable de l'emporter sur les textes imprimés.
+
+\subsection*{Les documents}
+
+La chemise 161-3 (\emph{Topos : notes manuscrites}, datée par l'inventaire [vers 1963--1973]) contient des notes de cours sur les topos écrites en anglais sur ses pages paires de 34 à 48, sauf les pages 42, 44 et 46, qui sont en français. Sur les pages anglaises, la transcription porte \emph{topoi} partout où un pluriel apparaît, et jamais \emph{toposes} : à la page~34, dans une liste sur les opérations sur les espaces ; à la page~36, sous le titre «~The notion of a topos~», à plusieurs reprises ; à la page~38, dans une note marginale en grande partie illisible ; à la page~48, dans un titre qui compare deux sortes de topos. La page française~42 de la même série a le pluriel invariable, «~Morphismes de topos~».
+
+Les tables des matières anglaises de \emph{Pursuing Stacks}, en tête de la chemise 134-2 (1983), ont aussi \emph{topoi}. Mais ce texte circule depuis 1983 et est imprimé, si bien que ce point n'apporte rien de nouveau.
+
+Les enregistrements donnent deux exemples oraux, tous deux écoutés par l'auteur. Le 25 mai 1973, comparant ses topos à ceux de Lawvere, Grothendieck appelle la notion de Lawvere «~pseudo-topoi~» (vidéo 1/4, 10:03:02) ; dans la séance intitulée «~Definitions of a topos~», le pluriel prononcé est \emph{topoi} (vidéo 1/4, 8:37:46).
+
+\subsection*{Degré de certitude}
+
+Les pages de 161-3 sont une première lecture automatique d'août 2026. L'auteur a vérifié sur le fac-similé que les pages 42, 44 et 46 sont en français, que le mot \emph{topoi} se trouve aux pages 34, 36, 38 et 48 comme transcrit, et que l'écriture est celle de Grothendieck. En revanche, que ces pages soient les notes du cours de Buffalo est une datation \emph{proposée par l'édition}. Elle repose sur deux indices : les pages 34 à 54 suivent l'ordre des séances, avec une correspondance à la minute établie en trois endroits d'après les sous-titres automatiques, et la page~34 cite \emph{Etale Homotopy} d'Artin et Mazur (1969).
+
+\subsection*{La réponse}
+
+Elle est étroite. Dans des notes de cours en anglais, écrites pour lui-même, Grothendieck formait le pluriel en \emph{-oi}, du moins dans la chemise que l'édition rattache à Buffalo. Le témoignage de Freyd en devient plausible. La remarque de McLarty sur la règle française et sur les textes imprimés reste valable.
+
+\section{Q2 et Q3. Les univers avant l'imprimé et hors de lui}\label{sec:univ}
+
+\subsection*{Le texte de McLarty}
+
+Dans le résumé de son chapitre intitulé «~Grothendieck did not believe in universes, he believed in topos and schemes~», McLarty présente les enregistrements de Buffalo comme les seuls commentaires conservés, à sa connaissance, de Grothendieck sur le rôle pratique et conceptuel des univers. Ses transparents de 2020 citent ces commentaires : les univers posent un petit problème parce qu'il faut ajouter à la théorie des ensembles un axiome très fort (vidéo 4/4, 5:14:30, écouté par l'auteur), et Samuel avait songé à des galaxies plus petites que les univers. McLarty écrit ailleurs que les univers apparaissent pour la première fois dans un texte imprimé dans l'exposé~VI de SGA~1. D'où deux questions. Q2 : existe-t-il un texte de Grothendieck sur les univers antérieur à cet imprimé ? Q3 : existe-t-il des commentaires sur leur rôle pratique, hors des textes imprimés et des enregistrements ?
+
+\subsection*{Les archives Bourbaki (Q2)}
+
+Le catalogue des notices établi par l'édition recense quatre documents dactylographiés dans les papiers Cartier :
+\begin{itemize}
+\item la rédaction n°~307, sur la formalisation des catégories et foncteurs, dont le titre nomme Grothendieck, datée de novembre 1958, 12 pages dactylographiées avec des notes manuscrites ; la notice y signale une section sur la notion d'univers, une autre sur l'axiome des univers, et deux autres axiomes portant chacun un nom ;
+\item le n°~307~bis, sur les univers, les ensembles artiniens et les cardinaux inaccessibles, 8 pages, sans date ni auteur ;
+\item le n°~433, «~Deux lettres sur les univers~», du 15 au 21 janvier 1965, 6 pages, de Samuel et Grothendieck, décrit comme un échange sur les univers et les galaxies ;
+\item le n°~453, de septembre 1965, 2 pages, dont la notice dit qu'il démontre que, sous l'axiome des univers de Grothendieck, tout ensemble est artinien.
+\end{itemize}
+Si les notices sont exactes, un texte sur les univers portant le nom de Grothendieck, daté de novembre 1958, précède l'imprimé que cite McLarty ; et les galaxies évoquées à Buffalo sont celles d'une correspondance conservée de janvier 1965, huit ans avant le cours. L'article ne rapporte rien du contenu de ces documents au-delà des notices.
+
+La première moitié de ce constat est connue. Krömer a reconstitué, à partir de ces archives, la discussion sur les fondements ensemblistes des catégories, dans un article de 2006 résumé dans son livre de 2007. Le n°~307 y est un document anonyme qu'il attribue à Grothendieck, écrit entre juillet 1958 et mars 1959 en réponse au rapport n°~301 de Lacombe ; Krömer y lit la première définition d'un univers, antérieure à celles de Sonner, de Gabriel et de SGA. Il cite aussi \emph{La Tribu}~44 (1958), où une limitation ad hoc des cardinaux par des inaccessibles avait été écartée. Le livre ne mentionne ni le n°~433, ni le n°~453, ni les galaxies. L'auteur n'a lu que les premières pages de l'article de 2006, et la question reste ouverte pour celui-ci.
+
+\subsection*{Les notes de travail (Q3)}
+
+Le fonds contient quelques remarques en passant. Les univers y apparaissent comme une contrainte rencontrée en travaillant ; l'axiome lui-même n'y est jamais discuté.
+\begin{itemize}
+\item Chemise 161-2 (algèbre universelle sur des catégories à limites prescrites, datée [vers 1963--1973]) : à la page~80, après une liste de cas qui se termine par les topos, Grothendieck s'attend à une difficulté de «~sortie de l'Univers~» ; à la page~84, il note qu'il n'est pas clair qu'une certaine catégorie soit une $\mathcal U$-catégorie.
+\item Chemise 113 (\emph{Abelianization}, [à partir de 1982]), page~9 : à côté d'un diagramme, selon une note du transcripteur, l'avertissement qu'il faut passer à «~un univers plus gros~».
+\item Chemise 37 (notes pour la réédition de SGA~4, 1967--1971), page~35 : une ligne barrée sur l'exposé~VI qui insiste sur le fait qu'un univers est non vide, le mot «~univers~» étant de lecture douteuse.
+\end{itemize}
+L'index des enregistrements contient l'équivalent oral de la première remarque : le 2 juillet 1973, Grothendieck observe que des problèmes universels pour d'autres conditions d'exactitude peuvent avoir des solutions naturelles trop grandes pour tenir dans l'univers (vidéo 3/4, 0:35:03, dans les mots de l'index).
+
+\subsection*{Degré de certitude}
+
+Pour les archives Bourbaki, tout provient des notices : dates, titres, auteurs et résumés. L'attribution du n°~307 repose sur le titre donné par les archives. Les pages des chemises 161-2, 113 et 37 sont des lectures automatiques que l'auteur n'a pas vérifiées à ces endroits.
+
+\section{Q4. L'estimation par Grothendieck de la théorie des ensembles employée}\label{sec:est}
+
+\subsection*{Le texte de McLarty}
+
+McLarty fonde les théorèmes des EGA et des SGA au niveau de l'arithmétique d'ordre fini, et note que les outils de grande taille restent en pratique proches de l'arithmétique. À propos de la démonstration du théorème de Fermat par Wiles, il écrit que personne de ceux qui l'ont examinée ne doute qu'on puisse la ramener à des ensembles de rang 7 ou 8 au-dessus des entiers. Q4 demande si Grothendieck a lui-même dit jusqu'où l'on monte.
+
+\subsection*{Le document}
+
+Le projet d'article de l'édition sur les notes de travail rapporte une remarque faite lors de la dernière séance sur les topos à Buffalo (vidéo 4/4, de 5:21:57 à 5:23:01). En paraphrase : en pratique, on ne monte que de deux ou trois crans ; les ensembles de cardinal $2^{2^{2^{c}}}$ laissent déjà beaucoup de place ; une suite dénombrable d'exponentiations devrait suffire pour tout ce qu'on écrit ; et les galaxies sont «~peut-être~» le bon cadre. L'auteur a écouté le passage et confirmé ces quatre points. McLarty ne donne pas cette estimation : dans son exposé de 2018, la citation qu'il lit sur un transparent s'arrête juste avant (vérifié à l'écoute et sur le transparent), et ses transparents de 2020 s'arrêtent au même endroit.
+
+\subsection*{La comparaison}
+
+Comme $c=|P(\N)|$, on a $2^{c}=|P^2(\N)|$, puis $2^{2^{c}}=|P^3(\N)|$ et $2^{2^{2^{c}}}=|P^4(\N)|$. Une suite dénombrable d'exponentiations correspond à la famille de tous les $P^n(\N)$. Les systèmes de McLarty démontrent l'existence de chaque $P^n(\N)$ pour un $n$ donné, mais pas pour tous les $n$ à la fois. Lue ainsi, la première moitié de la remarque reste dans l'arithmétique d'ordre fini, et la seconde nomme la limite où s'arrête le fondement de McLarty.
+
+L'article insiste : cette comparaison est la sienne et ne tranche rien du point de vue logique. Une remarque sur des cardinaux, à la fin d'un atelier, n'est pas un énoncé sur les axiomes dont une démonstration a besoin. La taille des ensembles et la force des axiomes de séparation ou de remplacement sont deux questions différentes, et les théorèmes de McLarty portent sur la seconde. La remarque montre seulement l'attente de Grothendieck en 1973, et on la connaît par un enregistrement de la salle.
+
+\section{Q7. L'idée géométrique du topos, par écrit}\label{sec:geom}
+
+\subsection*{Le texte de McLarty}
+
+McLarty lit dans le cours de Buffalo une idée du topos en deux volets, catégorique et géométrique, et souligne que Grothendieck dit ne pas pouvoir encore rendre précis le second. Il cite l'enregistrement : les objets d'un topos seraient à voir comme des sortes d'espaces étalés au-dessus de l'objet final, et le topos induit sur un objet comme cet objet lui-même, bien qu'en toute rigueur ce langage n'ait pas de sens (vidéo 1/4, 10:26:35, écouté par l'auteur). Q7 demande si Grothendieck a écrit quelque chose de cela.
+
+\subsection*{Les documents}
+
+La page~36 de la chemise 161-3 porte, sous le titre «~The notion of a topos~», une liste de sept raisons, notées a) à g), qui font du topos une généralisation naturelle de l'espace topologique. En paraphrase de la transcription : le topos est le cadre naturel de la plupart des structures, algébriques ou non (a) ; il fournit donc des topos classifiants pour ces structures, résumé sur la page par «~algebra $=$ topology!~» (b) ; il est stable par des opérations qui n'ont pas de sens pour les espaces, comme les quotients par des relations d'équivalence sauvages ou les recollements à la manière d'Artin (c) ; les topos apparaissent dans des questions de géométrie, un mot barré précédant le mot \emph{topoi} (d) ; ils sont le cadre commode pour passer systématiquement au quotient (e) et la forme achevée de la notion de localisation (f) ; enfin, ils servent d'outils pour les théories cohomologiques en géométrie algébrique (g). La page~34 porte une liste compagne, également de a) à g), des propriétés que conserve la catégorie des faisceaux sur un espace $X$, dont le fait qu'on retrouve à partir de $\Top(X)$ les espaces raisonnables et les applications continues.
+
+L'index de la séance du 30 mai 1973 (vidéo 2/4) contient la forme orale des points c) et f). À 1:40:43, un quotient pris dans les topos peut bien se comporter là où le quotient d'espaces est sauvage ; à 1:43:57, le topos induit $E/X'$ joue le rôle de l'espace $X'$ au-dessus de l'objet final, soit la seconde moitié de l'intuition citée par McLarty. Les deux entrées sont dans les mots de l'index.
+
+\subsection*{La réponse}
+
+La liste donne par écrit des raisons géométriques à la notion. Elle ne contient ni l'intuition des objets comme espaces étalés, ni l'aveu que l'idée géométrique résiste à une définition. La réponse est donc partielle : une motivation écrite existe, et la phrase que souligne McLarty n'est connue que par l'enregistrement. Le degré de certitude est celui de la section~\ref{sec:topoi}, avec la même datation proposée ; la vidéo 2/4 est indexée à partir d'une transcription automatique du son, plus bruitée que des sous-titres.
+
+\section{Q8. Lawvere et Tierney}\label{sec:lt}
+
+\subsection*{Le texte de McLarty}
+
+McLarty rapporte le souvenir de Barr d'une conférence de 1971 où Grothendieck aurait tenté, sans succès, de convaincre des logiciens que les topos ressemblent à la catégorie des ensembles ; Barr, dit-il, connaissait alors les travaux de Lawvere et Tierney, que Grothendieck ne connaissait pas encore. Leurs axiomes datent d'une collaboration de 1969--1971. Q8 demande quand Grothendieck a pris connaissance de ces travaux, et l'usage qu'il en a fait.
+
+\subsection*{Les documents}
+
+L'index de la séance du 25 mai 1973 (vidéo 1/4) a deux entrées. À 10:00:55, l'énoncé rappelé plus haut : tout topos est un topos élémentaire au sens de Lawvere et Tierney, et un topos élémentaire qui a de petites sommes et un petit générateur est un topos. À 10:03:02, une discussion : les topos élémentaires de Lawvere sont comparés à ceux que définissent les axiomes de Giraud, comme plus généraux et finitaires, bien que le Hom interne soit une opération très forte ; en ajoutant générateurs et limites, on retrouve les topos de faisceaux.
+
+Ainsi, en mai 1973, la comparaison faisait partie de l'exposé. Les notes écrites ne la montrent pas : à la page~38 de la chemise 161-3, sous le titre «~Topos. 1) Definition~», la transcription indique que de nombreux systèmes équivalents de propriétés sont possibles (le mot «~axiomes~» y est barré et remplacé par «~propriétés~»), et donne une définition par un foncteur pleinement fidèle vers une catégorie de préfaisceaux, admettant un adjoint à gauche exact à gauche ; elle ne nomme ni Lawvere ni Tierney.
+
+\subsection*{Degré de certitude}
+
+L'auteur a écouté la première : Grothendieck y énonce lui-même le résultat et nomme Lawvere et Tierney, sans dire quand il a appris leurs axiomes. On ne peut savoir à l'oreille si Lawvere prend la parole, ni à qui revient la remarque sur le Hom interne, sans connaître les voix présentes dans la salle. La réponse est donc partielle : la date à laquelle Grothendieck a connu ces travaux reste ouverte, et l'on sait seulement qu'il les exposait en mai 1973.
+
+\section{Les sept autres questions}\label{sec:not}
+
+Sur quatre d'entre elles, l'édition n'a rien ; sur trois, elle a un document qui touche la question sans la trancher.
+
+\emph{Q5, la force logique réellement nécessaire (rien).} McLarty écrit qu'on ne sait pas encore quelles hypothèses sont employées «~en principe~» dans la démonstration du théorème de Fermat, probablement rien au-delà de PA, et il interprète la cohomologie des faisceaux cohérents sur les schémas noethériens dans l'arithmétique du second ordre, par un théorème de finitude qui, dit-il, tombe en défaut pour la topologie étale. L'édition n'a rien sur ce point. Ses fiches Lean sur le cours de Buffalo sont écrites dans une théorie des types où les univers sont incorporés, et la fiche sur l'axiome des univers indique que les univers de Grothendieck et l'indépendance vis-à-vis de ZFC ne sont pas formalisés.
+
+\emph{Q6, le 21 avril 1958 (seulement un contexte).} Pendant un exposé de Serre ce jour-là, Grothendieck se serait convaincu que la construction marcherait en toute dimension, et McLarty demande les raisons de cette conviction ; Serre se souvenait que Grothendieck était alors toujours optimiste. L'édition n'a aucune feuille de 1958 sur ce sujet. Un document donne un contexte : un curriculum vitae dactylographié de la chemise 119, page~304, écrit après septembre 1970, date de 1958 une première vue d'ensemble de son programme de géométrie algébrique.
+
+\emph{Q9, l'apparition du mot «~topos~».} McLarty situe la conception des topos à la rencontre des schémas et des revêtements isotriviaux de Serre ; la formation de la notion entre 1958 et SGA~4 reste ouverte. Le registre des trouvailles de l'édition signale une feuille de la chemise 2, inventoriée comme antérieure à 1958, qui porte «~Topos annelé~» à la page~15. Mais l'édition date cette feuille d'après 1963 \emph{à partir de la date de publication du mot} : l'argument tourne en rond, et la feuille n'est pas un indice indépendant. La chemise 161-1, page~15, établit un critère de reconnaissance des topos (la condition est connue quand $E$ est un topos, et la page pose la question de la réciproque) ; elle n'est pas datée.
+
+\emph{Q10, les «~schémas~» avant Grothendieck (rien).} Selon McLarty, il n'y avait alors à Paris qu'une idée derrière le mot, sans définition admise ; d'après ses recherches dans les Mathematical Reviews, Chevalley et Nagata n'ont jamais publié en employant le terme, et les quatre séances de Grothendieck au séminaire Chevalley de 1956--1957 ne le mentionnent pas.
+
+\emph{Q11, d'abord les foncteurs effaçables (rien).} McLarty pense que Grothendieck s'est apparemment concentré sur l'idée de foncteur effaçable avant de chercher des résolutions injectives en topologie. L'édition n'a rien sur l'ordre de ces découvertes.
+
+\emph{Q12, l'accueil de la démonstration de Deligne.} McLarty note que la démonstration n'a pas suivi aussi simplement que Grothendieck l'espérait la voie qu'il envisageait, et cite sa première réaction à Buffalo. L'index des enregistrements contient la nouvelle (vidéo 4/4, 5:15:36, écouté par l'auteur) et, à 5:32:49 et 5:33:55, les remarques de Grothendieck selon lesquelles les conjectures standard parlent de cycles sans cohomologie particulière et donneraient les motifs à partir des seuls cycles. Le projet d'article de l'édition ajoute, pour le passage de 5:32:15 à 5:34:42, que Grothendieck doute qu'une démonstration plus compréhensible ait été disponible et place la positivité de certaines traces au cœur des conjectures. Dans la chemise 12, page~96, une introduction dactylographiée à un article sur les poids dit que l'idée des arguments de poids «~remonte à 1964~» ; la feuille n'est pas datée. Rien de cela n'est un jugement sur la méthode de Deligne, que Grothendieck ne connaissait pas encore.
+
+\emph{Q13, pourquoi tant de pages sur les schémas (rien).} McLarty se demande pourquoi Grothendieck a choisi, avec la définition des schémas, de transformer un article de Serre de quatre-vingts pages en quelque mille pages. L'édition n'a rien, daté de 1956--1958, qui y réponde.
+
+Les transparents de McLarty contiennent d'autres remarques sur lesquelles l'édition n'a rien : qui, de Cartier ou de Bénabou, a prononcé la phrase qui donne son titre au chapitre ; une préférence pour l'homotopie sur la cohomologie dès le départ ; et le décompte de trente-trois heures d'enregistrement retrouvées. L'édition indexe les vidéos publiques et ne possède aucun autre enregistrement.
+
+\subsection*{Deux dates pour la dernière séance}
+
+L'index et le projet d'article de l'édition disent que McLarty date la dernière séance, celle de la nouvelle de la démonstration de Deligne, du 13 juillet 1973, alors que les descriptions des vidéos indiquent le 12 juillet. Or ses transparents de 2020 disent 12 juillet, dernier jour de l'atelier, et dans son exposé de 2018, à l'écoute, il dit 13 juillet en introduisant la lettre sur la démonstration de Deligne. L'édition l'avait donc cité correctement : les deux dates sont de lui. Le résumé de son chapitre place les trente-trois heures en juin et juillet 1973, alors que l'index date la première séance du 4 avril.
+
+\section{Les vérifications à faire d'abord}\label{sec:open}
+
+Avant de s'appuyer sur ce qui précède, d'après l'article :
+
+\begin{itemize}
+\item \emph{Pluriel} : si les textes ultérieurs de McLarty, ou \emph{Pursuing Stacks} imprimé, font déjà la remarque.
+\item \emph{Univers} : sur les numérisations des archives, l'auteur et la date du n°~307 et la lettre du 21 janvier 1965 du n°~433 ; dans l'article de Krömer de 2006 au-delà de ses premières pages et dans le chapitre de McLarty de 2025, leur propos sur le n°~433 et des galaxies ; sur les fac-similés, les pages 80 et 84 de 161-2, 9 de 113 et 35 de 37 (le mot douteux).
+\item \emph{Estimation} : si le chapitre de McLarty de 2025 discute l'estimation que laissent de côté son exposé de 2018 et ses transparents de 2020.
+\item \emph{Idée géométrique} : la liste de la page~36 sur le fac-similé, point par point, avec les mots barrés de d) ; la vidéo 2/4, de 1:40:43 à 1:47:01, à l'écoute ; les pages 38 à 54 de 161-3, où beaucoup de mots n'ont pas été lus, pour voir si l'image des espaces étalés s'y trouve.
+\item \emph{Lawvere et Tierney} : dans la vidéo 1/4, de 9:55:24 à 10:05:07, qui parle à côté de Grothendieck ; la page~38 de 161-3, où plusieurs mots du paragraphe sur la définition originale n'ont pas été lus ; le récit que fait McLarty de la même séance, les sous-titres de son exposé de 2018 ne nommant jamais Lawvere ni Tierney.
+\item \emph{Autres questions} : les étiquettes des bandes dans les descriptions des quatre vidéos, pour les dates de la première et de la dernière séance ; sur les fac-similés, la page~15 de la chemise 2 et la page~96 de la chemise 12.
+\end{itemize}
+
+\section{Petit lexique}
+
+{\small\begin{tabular}{@{}p{4.1cm}p{10.5cm}@{}}
+\toprule
+Terme & À retenir ici \\
+\midrule
+transcription & première lecture automatique d'une page, non vérifiée sauf mention \\
+index des enregistrements & énoncés dans les mots de l'édition, à la minute \\
+faisceau & sections sur les ouverts, compatibles et recollables \\
+topos & catégorie qui ressemble aux faisceaux sur un espace \\
+topos élémentaire & axiomes finitaires de Lawvere et Tierney \\
+schéma & espace recollé à partir d'anneaux commutatifs \\
+EGA, SGA & les traités et le séminaire où Grothendieck expose sa géométrie \\
+univers & ensemble stable par les opérations usuelles ; ses éléments sont petits \\
+galaxie & notion de Samuel, plus petite que l'univers \\
+arithmétique d'ordre fini & les $P^n(\N)$, un $n$ fixé à la fois \\
+\bottomrule
+\end{tabular}}
+
+\section*{Sur la rédaction de cette note}
+
+Note de travail écrite par Claude (Opus~5.5, Anthropic) sous la direction de l'auteur, à partir de \texttt{docs/mclarty/article.tex}. Elle ne contient aucun résultat nouveau ; en cas de désaccord, l'article fait foi.
+
+\end{document}
