@@ -78,8 +78,10 @@ pages are absent (scans 20, 103, 110, 124).
 | 12, 1 (§ 3) | `𝓜^+(X)` (doubtful) | `𝓜^{+0}(k)` | No effect on 12.1. |
 | 12, 8 (box `(*)`) | « se factorise donc en un isomorphisme canonique » | « en un épimorphisme canonique », then « on peut voir … que `(*)` est un isomorphisme » | Book II's: the argument that follows proves the isomorphism under Tate (12.14), as the modern reading has it. |
 | 12, 29 (box) | `Tr T_ℓ(u) = Tr T_{ℓ'}(u)` | `Tr T_ℓ(u) = Tr T_ℓ(u')` | Ours: the line before introduces `T_{ℓ'}(u)` (12.31). |
-| 12, 36 (point 10) | « les `Ext^i` (`i > 0`) \uncertain{sont nuls} » | « sont nuls » | Same reading; 12.35 suspect either way. |
-| 12, 132 (label) | « Proposition 1 » | « Proposition 4 » | Ours kept for the numbering; both read `d + d' - 1` (Book II: `-2` struck, `-1` written), 12.103. |
+| 12, 33 | « tous \uncertain{équiv. can.} à `𝓖_0(X)` » | « tous équiv. can. à `𝓖_0(X)` » | Same reading; by twisting it holds for even `i` only (12.33, not called false). |
+| 12, 36 (point 10) | « les `Ext^i` (`i > 0`) \uncertain{sont nuls} » | « sont nuls » | Same reading; 12.35 settled negatively either way (Kummer extensions). |
+| 12, 124 (definition) | `gr^i` isomorphic to « \uncertain{sommes directes} d'un » sheaf `R^n g_*(ℚ_ℓ)` (margin) | « quotient ess. const. … d'un sous-quotient ess. const. » of such a sheaf | Open; with Book II's sub-quotients Lemme 1 is the modern reading's (12.100, *reading to check*). |
+| 12, 132 (label) | « Proposition 1 » | « Proposition 4 » | Ours kept for the numbering; both read `d + d' - 1` with doubt (Book II: `-2` struck, `-1` written, or `d + d' 1`), 12.103, *reading to check*. |
 
 The slips of 12.5 (p. 2), 12.33 (p. 33), 12.37 (p. 38), 12.65 (p. 72), 12.75 (p. 90) and 12.88
 (p. 111) are read the same way by both.

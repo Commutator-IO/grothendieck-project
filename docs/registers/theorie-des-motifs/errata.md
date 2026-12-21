@@ -58,25 +58,25 @@ the convolution unit $\eta\varepsilon$) were removed: neither is false on the pa
 | No. | Page | What fails | Lean | Corrected form |
 |---|---|---|---|---|
 | [12.95](chapter-3-category-of-motives.md) | 12, 115 | The summary line « niveau `≤ Inf(i, 2n - 2 - i)` » does not follow from the page's bounds on `E_2` (`E_2^{1,1}`, `n = 2`). | `Grothendieck.Folder12.not_summary_bound` | `≤ inf(i, 2n - 1 - i)`, hence `≤ inf(i, n - 1)` as boxed on p. 119 (`Grothendieck.Folder12.level_le_sharp`, `level_le`). |
-| [12.5](chapter-3-category-of-motives.md) | 12, 2 | `M = ∐ M'_i((n - i)/2)` with `ℚ(-1)` of weight `2`. | — | `M'_i((i - n)/2)`. |
+| [12.5](chapter-3-category-of-motives.md) | 12, 2 | `M = ∐ M'_i((n - i)/2)` with `ℚ(-1)` of weight `2`: the piece has weight `2i - n` (`M = ℚ(-1)`: weight `-2`). | `Grothendieck.Folder12.page_two_twist_ne` | `M'_i((i - n)/2)` (`twistWeight_corrected`). |
 | [12.7](chapter-3-category-of-motives.md) | 12, 3 | Graded pieces « purs de poids `i - 2j` ». | — | Of pure level `i - 2j`. |
-| [12.21](chapter-3-category-of-motives.md) | 12, 15 | `\overline{i_1(λ)} = i_2(λ)`. | — | `\overline{i_1(λ)} = i_2(λ̄)`. |
+| [12.21](chapter-3-category-of-motives.md) | 12, 15 | `\overline{i_1(λ)} = i_2(λ)` fails at `λ = i` (`h^1` of an elliptic curve). | `Grothendieck.Folder12.page_fifteen_conj_ne` | `\overline{i_1(λ)} = i_2(λ̄)` (`barOp_i₁`), as his gloss says. |
 | [12.27](chapter-3-category-of-motives.md) | 12, 26–27 | `R^{2d} f_*(1_X) ≃ ℤ_S(-d)`; purity without shift. | — | `ℚ_S(-d)`; `Ri^!(1_X) ≃ ℚ_Y(-d)[-2d]`. |
-| [12.33](chapter-3-category-of-motives.md) | 12, 33 | All `𝓖_i` equivalent to `𝓖_0`. | — | For `i` even; `𝓖_i ≃ 𝓖_1` for `i` odd. |
-| [12.35](chapter-3-category-of-motives.md) | 12, 36 | `Ext^i = 0` (`i > 0`) on twisted-constant motives (Kummer extensions). | — | — |
-| [12.37](chapter-3-category-of-motives.md), [12.38](chapter-3-category-of-motives.md) | 12, 37–39 | `ξ` of degree `1`, against `ℚ(-1)` of weight `2` (p. 31); the table of `D_i ∩ Σ^+_j` built on it. | — | `ξ` of degree `2`; `M^{pair} = M_0[ξ, ξ^{-1}]`; table recomputed in the modern reading. |
+| [12.33](chapter-3-category-of-motives.md) | 12, 33 | All `𝓖_i` « équiv. can. » to `𝓖_0`: by twisting only for `i` even. | — | `𝓖_i ≃ 𝓖_1` by twisting for `i` odd; not called false (another equivalence is not excluded). |
+| [12.35](chapter-3-category-of-motives.md) | 12, 36 | `Ext^i = 0` (`i > 0`) on twisted-constant motives: settled negatively (Kummer extensions, `Ext^1(ℚ(-1), ℚ(0)) = K^* ⊗ ℚ`). | — | — |
+| [12.37](chapter-3-category-of-motives.md), [12.38](chapter-3-category-of-motives.md) | 12, 37–39 | `ξ` of degree `1`, against `ℚ(-1)` of weight `2` (p. 31); the table of `D_i ∩ Σ^+_j` built on it; `D_i/D_{i-1} ≃ ℤ^{σ_i + ξσ_{i-2} + ⋯}`. | `Grothendieck.Folder12.SimpleClasses.xi_weight`, `page_thirtynine_table_ne`, `page_thirtynine_quotient_ne` | `ξ` of degree `2`; the table `mem_D_weight_iff`; `D_i/D_{i-1}` with basis `∐_a ξ^a σ_i` (`level_eq_iff`). |
 | [12.41](chapter-3-category-of-motives.md) | 12, 41 | « type dimensionnel `n - p` » for the piece `≥ p` of `H^n`. | — | `n - 2p`, as the page's own bound. |
-| [12.47](chapter-3-category-of-motives.md), [12.48](chapter-3-category-of-motives.md) | 12, 47–49 | Questions with negative answers, also in characteristic `0`: isogenous jacobians do not give dominant maps; all cohomology algebraic does not give unirational or ruled (Enriques surfaces). | — | — |
-| [12.57](chapter-3-category-of-motives.md) | 12, 58 | The algebraic part of the fundamental pro-motive « nul » off finite fields. | — | Contains at least the central weight cocharacter. |
-| [12.61](chapter-3-category-of-motives.md) | 12, 63–64, 70 | `H^{2j+1}(X, ℚ(j)) ≠ 0` over `F̄_p`, against the vanishing of p. 63 with Leray. | — | Left open. |
-| [12.65](chapter-3-category-of-motives.md) | 12, 72 | For `i = 1`, `-2 ≤ ρ ≤ 1`. | — | `-2 ≤ ρ ≤ 0`. |
+| [12.47](chapter-3-category-of-motives.md), [12.48](chapter-3-category-of-motives.md) | 12, 47–49 | Questions (« ?? »), not assertions, with negative answers also in characteristic `0`: isogenous jacobians do not give dominant maps; all cohomology algebraic does not give unirational or ruled (Enriques surfaces). | — | — |
+| [12.57](chapter-3-category-of-motives.md) | 12, 58 | « je pense » the algebraic part of the fundamental pro-motive is « nul » off finite fields: settled negatively (homotheties; Bogomolov 1980 for abelian varieties). | — | Contains the central weight cocharacter. |
+| [12.61](chapter-3-category-of-motives.md) | 12, 63–64, 70 | `H^{2j+1}(X, ℚ(j)) ≠ 0` over `F̄_p`, against the vanishing of p. 63 with Leray; the table is a limit over the `F_{p^n}`. | — | An inconsistency of the framework, left open. |
+| [12.65](chapter-3-category-of-motives.md) | 12, 72 | For `i = 1`, the « i.e. » `-2 ≤ ρ ≤ 1` (`ρ = 1` is in neither window). | `Grothendieck.Folder12.page_seventytwo_ne` | `-2i ≤ ρ ≤ 1 - i` for all `i ≥ 1` (`window_iff`); the stated vanishing is weaker and holds. |
 | [12.66](chapter-3-category-of-motives.md) | 12, 73 | `T_{mot}(A)` of weight `1`. | — | Weight `-1`. |
-| [12.70](chapter-3-category-of-motives.md) | 12, 81 | `H^i(C, A) = 0` for `i ≥ 2`, `H^1(C, A) = 0`; `H^1(K_x, A)` finite. | — | `H^2 ≠ 0` in general (p. 77); `H^1(C, A)` finite (conjecturally); finiteness of the prime-to-`p` part. |
-| [12.75](chapter-3-category-of-motives.md) | 12, 90 | `L : R(ℕ, k) → 1 + t k[[t]]` « injectif » for `k` a field; `Λ` likewise. | — | Injective on the classes with `f` invertible; nilpotent classes have `L = 1`. |
-| [12.85](chapter-3-category-of-motives.md) | 12, 108 | Bounds for coefficients of weight `j` without `j`. | — | Weight `≤ 2 inf(i, n) + 2j`, level `≤ inf(i, n) + j` (modern reading). |
+| [12.70](chapter-3-category-of-motives.md) | 12, 81 | `H^i(C, A) = 0` for `i ≥ 2`, against his p. 77; `H^1(C, A) = 0` « sans doute »; `H^1(K_x, A)` finite. | — | `H^1(C, A)` finite (conjecturally); finiteness of the prime-to-`p` part. |
+| [12.75](chapter-3-category-of-motives.md) | 12, 90 | `L : R(ℕ, k) → 1 + t k[[t]]` « injectif » for `k` a field; `Λ` likewise. | `Grothendieck.Folder12.page_ninety_not_injective`, `not_injective_comp` | Injective on the classes with `f` invertible (by hand); the class of `(k, 0)` has `L = 1` (`L_single_X`). |
+| [12.85](chapter-3-category-of-motives.md) | 12, 108 | Bounds for coefficients of weight `j` without `j`, marked « ? » by him. | — | Weight `≤ 2 inf(i, n) + 2j`, level `≤ inf(i, n) + j` (modern reading), the question of p. 119. |
 | [12.88](chapter-3-category-of-motives.md) | 12, 111 | `2n - P = {n - i}`. | — | `{2n - i}`, twist `(-n)`. |
-| [12.100](chapter-3-category-of-motives.md) | 12, 124 | Lemme 1 with « sommes directes » in the definition. | — | Sub-quotients of sums, on strata. |
-| [12.103](chapter-3-category-of-motives.md) | 12, 132 | `(d + d' - 1)`-admissible fails for `F = ℚ_ℓ`; the proof stops (« à traiter…!! »). | — | `d + d'`, not established. |
+| [12.100](chapter-3-category-of-motives.md) | 12, 124 | Lemme 1, if the definition has « sommes directes » (ours, doubtful); the second transcription reads sub-quotients. | — | Sub-quotients (reading to check). |
+| [12.103](chapter-3-category-of-motives.md) | 12, 132 | `(d + d' - 1)`-admissible (index overwritten) fails for `F = ℚ_ℓ` over a finite field; the proof stops (« à traiter…!! »). | — | `d + d'`, not established (reading to check). |
 | [12.107](chapter-3-category-of-motives.md) | 12, 147 | (ii) stated for monomorphisms with a map that is not one. | — | Normal form `A ⊕ B → B ⊕ C` of any morphism. |
 | — | 12, 113 | « quotient d'un sous-faisceau ». | — | A direct summand (Deligne's decomposition, 1968). |
 | — | 12, 154, 160, 162 | `K_{i,k}`; `u^{(i)} : h^i(Y) → h^i(Y)`; `φ_i` on `h^{2i}`. | — | `K_{i+j,k}`; `h^i(Y) → h^i(X)`; `φ_{2i}`. |

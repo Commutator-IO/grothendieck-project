@@ -2,8 +2,9 @@
 
 Handwritten notes, a typescript of his and some typed leaves, undated (the versos of pp. 116 and
 118 carry dates of March 1968, which date the paper, not the folder), folder 12 (167 pages).
-Lean: `Grothendieck/AlgebraicGeometry/Folder12ImmersionLevel.lean` (pp. 115, 117, 119).
-Issue #235, steps 0 and 1.
+Lean: `Grothendieck/AlgebraicGeometry/Folder12ImmersionLevel.lean` (pp. 115, 117, 119),
+`Folder12Weights.lean` (pp. 2, 14–16, 36–39, 50, 72, 89–90) and `Folder12Forms.lean` (pp. 6, 55, 68,
+143–164). Issue #235, steps 0, 1 and 9 (GAP #303).
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -25,7 +26,8 @@ grading, Tate object, level, duals, involutions, positive forms (pp. 142–166).
 
 Almost everything in (I) and (II) is written « on veut que »: a list of requirements on a theory
 that did not exist. Each such statement is a *conjecture* here, named. What is a theorem today is
-said, with the reference; what is a formal consequence in an abstract model is *ready*. Part
+said, with the reference; where a statement reduces to linear algebra or to the bookkeeping of
+weights and levels, that core is proved in Lean (step 9) and the row says what is left. Part
 (III) is mostly about `ℓ`-adic sheaves: the statements are theorems now (Deligne, Weil II and
 Hodge III) and are *not formalised*, Mathlib having no étale cohomology. The abstract
 construction of pp. 143–166 is category theory and linear algebra, within reach now.
@@ -101,8 +103,11 @@ as source of Weil cohomologies).
 **12.5 — Level and its decomposition (p. 2, § 6).** Level `≤ i`, pure level; unique
 decomposition `M = ∐ M_i`; for `M` of weight `n` the `i` have the parity of `n` and
 `M = ∐ M'_i((n-i)/2)`.
-**Lean:** none. Status: *suspect*. With `ℚ(-1)` of weight `2` the twist is `(i-n)/2`; both
-transcriptions read `(n-i)/2`. Weight bookkeeping, within reach once the convention is fixed.
+**Lean:** `Grothendieck.Folder12.twistWeight`, `twistWeight_page_two`, `page_two_twist_ne`, `twistWeight_corrected`. Status: *corrected*.
+With `ℚ(-1) = h²(ℙ¹)` of weight `2` (p. 1) and `M(m) = M ⊗ ℚ(m)`, the piece `M'_i((n-i)/2)` has
+weight `2i - n`: for `M = ℚ(-1)` (`n = 2`, level `0`) it has weight `-2`. The twist is `(i-n)/2`.
+Both transcriptions read `(n-i)/2`, and so does the facsimile as far as it can be read. The unique
+decomposition and the parity are bookkeeping in the conjectural category, not formalised.
 
 **12.6 — Level and dimension (p. 2).** Motives of level `≤ i` come, up to twist, from varieties of
 dimension `≤ i`: `h(X)` has level `≤ dim X`; `h^i(X) ↪ h^i(Y)` for a linear section of dimension
@@ -133,7 +138,9 @@ tannakiennes », 1990, for existence in characteristic `0`).
 
 **12.10 — Motives over a regular base (p. 5, § 8).** `𝓜(S)` through the generic fibre,
 `𝓜(S) → 𝓜(η)` fully faithful, `f^*` for regular `S`.
-**Lean:** none. Status: *gap* (« à expliciter »).
+**Lean:** none. Status: *not formalised*.
+A construction he leaves « à expliciter »: `f^*` on motives over regular bases through the generic
+fibre needs the specialisation of cycles over a regular base; Mathlib has no algebraic cycles.
 
 **12.11 — Betti fibre functor, motivic Galois group (pp. 5–6).** A complex point gives a
 pro-reductive `G` over `ℚ`; for different points the groups differ by a twist.
@@ -141,10 +148,13 @@ pro-reductive `G` over `ℚ`; for different points the groups differ by a twist.
 
 **12.12 — No fibre functor over `ℚ` in characteristic `p` (p. 6).** « Contre-exemple de Serre »,
 supersingular elliptic curves.
-**Lean:** none. Status: *ready*. The algebraic core: the endomorphism algebra of a supersingular
-curve is a definite quaternion algebra over `ℚ`, which has no representation on `ℚ²`; for `p = 2`
-it is Hamilton's `ℍ[ℚ]`, a division ring in Mathlib, and a ring map `ℍ[ℚ] → M_2(ℚ)` would be an
-isomorphism onto a ring with zero divisors.
+**Lean:** `Grothendieck.Folder12.no_ringHom_quaternion`. Status: *partial*.
+The algebraic core is proved: there is no ring map `ℍ[ℚ] → M_2(ℚ)` (an injective `ℚ`-linear map
+between spaces of dimension `4` is onto, and a preimage of a nonzero nilpotent matrix would be a
+nonzero nilpotent quaternion). That `End^0` of a supersingular elliptic curve over `F̄_2` is `ℍ[ℚ]`
+(Deuring), and that a fibre functor over `ℚ` would make it act on `ℚ^2`, are not formalised. For
+other `p` the algebra is the quaternion algebra over `ℚ` ramified at `p` and `∞`, also a division
+algebra, and the same argument applies.
 
 **12.13 — `ℓ`-adic fibre functors (p. 6).** A fibre functor over `ℚ_ℓ` at every geometric point of
 characteristic `≠ ℓ`, hence over a finite extension `K/ℚ` on a subcategory of finite type, and a
@@ -191,17 +201,26 @@ functor is a homomorphism `D_K(M) → G`; it comes from a grading of the categor
 
 **12.21 — Weight and Hodge cocharacters (pp. 14–15).** `y : 𝔾_m → G`; `i_1`, `i_2` with
 `i_1(λ) i_2(λ) = y(λ)`; over `ℂ`, `\overline{i_1(λ)} = i_2(λ)`.
-**Lean:** none. Status: *suspect*. On `V^{p,q}`, `\overline{i_1(λ)}` acts by `λ̄^p` and `i_2(λ)` by
-`λ^p`; the right relation is `\overline{i_1(λ)} = i_2(λ̄)`. Both transcriptions read the page's
-form. Within reach (a computation on diagonal tori).
+**Lean:** `Grothendieck.Folder12.i₁_mul_i₂`, `barOp_i₁`, `page_fifteen_conj_ne`. Status: *corrected*.
+On `h^1` of an elliptic curve (`V_ℂ = V^{1,0} ⊕ V^{0,1}`, `i_1(λ)` acting by `λ^p` and `i_2(λ)` by
+`λ^q` on `V^{p,q}`), `i_1(λ) i_2(λ) = y(λ)` holds and the conjugate of `i_1(λ)` is `i_2(λ̄)`; the
+page's `\overline{i_1(λ)} = i_2(λ)` fails at `λ = i`. His gloss (« les deux graduations … sont
+conjuguées complexes l'une de l'autre ») is the corrected statement. Both transcriptions read the
+page's form; it recurs in the last line of p. 16 (ours).
 
 **12.22 — `ε(y(λ)) = λ²` (p. 15, boxed).** The Tate character on the weight cocharacter.
-**Lean:** none. Status: *ready*. Formal once `ℚ(-1)` has weight `2`.
+**Lean:** `Grothendieck.Folder12.det_tate`. Status: *proved*.
+`y(λ)` acts on the line `F(ℚ(-1))`, of weight `2`, by `λ²`, so `ε(y(λ)) = λ²`; the weight of `ℚ(-1)`
+is the page's own premise (« Comme `ℚ(-1)` est de poids 2 »).
 
 **12.23 — Filtrations and unipotent torsors (pp. 15–16, c)).** If `F ≃ Gr F` over `K'` compatibly
 with the filtrations, `P` has a canonical subtorsor under the unipotent `H`; `F` is obtained from
 the graded `F'` by a torsor under `H(α)`.
-**Lean:** none. Status: *gap* (« expliciter la construction de `H(α)` »).
+**Lean:** `Grothendieck.Folder12.sub_one_pow_eq_zero`. Status: *partial*.
+« `H`, `H'` sont unipotents » is proved: an endomorphism that preserves a finite filtration and
+induces the identity on the graded pieces has `(g - 1)^n = 0`. The subtorsor `Q` and the group
+`H(α)`, which he leaves to make explicit, are not formalised (affine group schemes and torsors are
+not in Mathlib).
 
 **12.24 — The Mumford–Tate group (pp. 16–18, § 13).** Polarisable Hodge structures form a
 semisimple `⊗`-category; the smallest `ℚ`-subgroup `G` of `GL(V_0)` whose complexification
@@ -246,9 +265,14 @@ with the same ranks.
 **12.31 — Traces are rational (pp. 29–30, boxed).** For `u ∈ End(M)` over a field,
 `Tr T_ℓ(u) = Tr T_{ℓ'}(u) ∈ ℚ`, hence equal characteristic polynomials, because `Tr T_ℓ(u)` is the
 image of the contraction `c(u) ∈ Hom(1_X, 1_X)` and `Hom(1_X, 1_X) = ℚ` for `X` connected.
-**Lean:** none. Status: *ready*. Formal in a rigid `⊗`-category with `End(1) = ℚ` and a
-`⊗`-functor to vector spaces; duals exist in `𝓜(X)`, not in `𝓜^+(X)` (the modern reading). The
-second transcription writes `Tr T_ℓ(u')` in the box, a slip.
+**Lean:** none. Status: *conjecture*.
+Standard conjecture C for `h^i(X)`; for algebraic correspondences over a finite field the
+characteristic polynomials on each `H^i` are rational and independent of `ℓ` (Katz–Messing, Invent.
+Math. 23, 1974). The argument (`Tr T_ℓ(u) = T_ℓ(c(u))`, `c(u) ∈ End(1_X) = ℚ`) is formal in a rigid
+`⊗`-category with `End(1) = ℚ` and a `⊗`-functor to vector spaces; it is not formalised (Mathlib has
+rigid categories but no categorical trace, and nothing giving the characteristic polynomial through
+the traces of the `∧^i u`). Duals exist in `𝓜(X)`, not in `𝓜^+(X)` (the modern reading). The second
+transcription writes `Tr T_ℓ(u')` in the box, a slip.
 
 **12.32 — The weight filtration (pp. 30–33, point 9, 1°).** `𝓜^{+0} ⊂ 𝓜^{+1} ⊂ ⋯` exhaustive,
 checked fibrewise or at closed points (by Frobenius), local; `R^j f_!` raises weights by `j`;
@@ -259,9 +283,12 @@ thickness.
 
 **12.33 — The graded pieces (p. 33).** `𝓖_i(X) ≃ 𝓖_{i+2j}(X)` by twisting, « en particulier tous
 équivalents à `𝓖_0(X)` »; `𝓖_i^+` a thick full subcategory.
-**Lean:** none. Status: *suspect*.
-Twisting moves weights by even numbers: `𝓖_i ≃ 𝓖_0` for `i`
-even, `𝓖_i ≃ 𝓖_1` for `i` odd. Both transcriptions agree.
+**Lean:** none. Status: *conjecture*.
+Weight filtration of mixed motives (12.32). Twisting by `ℚ(-j)` gives `𝓖_i ≃ 𝓖_{i+2j}`, so by
+twisting every `𝓖_i` is equivalent to `𝓖_0` for `i` even and to `𝓖_1` for `i` odd; « en particulier
+tous équiv. can. à `𝓖_0` » holds for even `i` only, if « can. » means by twisting. The page gives no
+other equivalence `𝓖_1 ≃ 𝓖_0` and the folder's assumptions do not exclude one, so the line is not
+called false. « équiv. can. » is doubtful in ours, plain in the second transcription.
 
 **12.34 — The filtration by level `D_i` (pp. 34–35, b)).** The smallest thick filtration above
 the weight filtration stable under `⊗ℚ(-1)`; stable under `f^*`; `R^j f_!` raises it by `j`,
@@ -271,32 +298,51 @@ the weight filtration stable under `⊗ℚ(-1)`; stable under `f^*`; `R^j f_!` r
 
 **12.35 — Twisted-constant motives (pp. 35–36, point 10).** `𝓜^+(X)_{spéc}` is abelian, stable
 under extensions, of finite length, stable under `⊗` and `Hom`, with `Ext^i = 0` for `i > 0`.
-**Lean:** none. Status: *suspect*. `Ext^i = 0` cannot hold for mixed motives (Kummer extensions of
-`ℚ(0)` by `ℚ(1)`); ours marks « sont nuls » doubtful, the second reads it plainly.
+**Lean:** none. Status: *conjecture*.
+Abelian category of mixed motives (12.26), settled negatively for `Ext^1`: over a field `K` every
+motive is twisted-constant, and `Ext^1(ℚ(-1), ℚ(0)) ≃ K^* ⊗ ℚ` (Kummer extensions, the 1-motives
+`[ℤ → 𝔾_m]`; in Voevodsky's `DM`, `Hom(ℚ, ℚ(1)[1]) = K^* ⊗ ℚ`) is nonzero unless `K` is algebraic
+over a finite field. The rest (abelian, stable under extensions, finite length, `⊗`, `Hom`) is the
+framework. Ours marks « sont nuls » doubtful; the second transcription reads it plainly. Not
+formalised: Mathlib has no mixed motives.
 
 **12.36 — `ξ` is not a zero divisor (p. 36).** `M^+(X)` has the classes of simple objects as a
 `ℤ`-basis, `x ↦ ξx` is induced by an injective map on them, so `ξ` is a non-zero-divisor and
 `M(X) = M^+(X)[1/ξ]`; simplicity is preserved by twisting.
-**Lean:** none. Status: *ready*. Combinatorics of a free `ℤ`-module with an injective map on its
-basis.
+**Lean:** `Grothendieck.Folder12.mapDomain_injective_xi`. Status: *proved*.
+Multiplication by `ξ` on `ℤ^{(Σ^+)}`, induced by an injective map of the basis, is injective. The
+injectivity on simple classes is the page's own N.B. (twisting is an autoequivalence and `𝓜^+(X)` is
+thick in `𝓜(X)`, from 12.28).
 
 **12.37 — The grading of `M^+(X)` (pp. 37–38).** `Σ^+_i · Σ^+_j ⊂ ℤ^{(Σ^+_{i+j})}`, so `M^+(X)` is
 graded with `ξ` of degree `1`; `M^{pair} = M_0(X)[ξ]`, `M^{impair}`, the multiplication
 `M_1 ⊗ M_1 → M_0`, `u, v ↦ ξ^{-1} uv`.
-**Lean:** none. Status: *suspect*. `ℚ(-1)` has weight `2` (p. 31), so `ξ` has degree `2`, and
-`M^{pair} = M_0[ξ, ξ^{-1}]`; `ξ^{-1}uv` for `u, v` of degree `1` needs degree `2`. Both
-transcriptions read « degré 1 ».
+**Lean:** `Grothendieck.Folder12.SimpleClasses`, `SimpleClasses.xi_weight`. Status: *corrected*.
+The grading is by weight (`Σ^+_i` the simple classes of weight `i`,
+`Σ^+_i · Σ^+_j ⊂ ℤ^{(Σ^+_{i+j})}`) and `ξ = cl ℚ(-1)` has weight `2` (p. 31), so degree `2`, not `1`
+as p. 38 writes three times (both transcriptions). With degree `2` the rest of p. 38 is consistent:
+`M^{pair} = M_0(X)[ξ]` (`ξ` invertible in `M(X)`) and `u, v ↦ ξ^{-1}uv` on `M_1`.
 
 **12.38 — Primitive classes and the filtration `D_i` on the ring (pp. 38–39).** `σ_i(X)`, the
 partition `Σ_i = σ_i ∪ ξσ_{i-2} ∪ ⋯`, the table of `D_i(Σ^+) ∩ Σ^+_j`, and
 `D_i/D_{i-1} ≃ ℤ^{σ_i + ξσ_{i-2} + ⋯}`.
-**Lean:** none. Status: *suspect*. The modern reading recomputes the table with `ξ` of degree `2`.
-Combinatorial, within reach.
+**Lean:** `Grothendieck.Folder12.SimpleClasses.weight_iff`, `page_thirtynine_table_ne`, `mem_D_weight_iff`, `level_eq_iff`, `page_thirtynine_quotient_ne`. Status: *corrected*.
+In a model with exactly the page's data (simple classes, weights, `ξ ·` injective and raising the
+weight by `2`, `ℚ(0)` of weight `0`): the partition `Σ_i = σ_i ∪ ξσ_{i-2} ∪ ⋯`, written with degree
+`2`, holds; the table `D_i(Σ^+) ∩ Σ^+_j = ξ^{j-i}σ_i ∪ ⋯ ∪ ξ^jσ_0` (`j > i`), written with degree
+`1`, fails at `i = 0`, `j = 1` (`ξ ∈ ξσ_0` has weight `2`); a class of weight `j` has level `≤ i`
+iff it is `ξ^a p` with `p ∈ σ_k`, `k ≤ i`, `k + 2a = j`; and `D_i/D_{i-1}` has basis `∐_a ξ^a σ_i`,
+not `σ_i + ξσ_{i-2} + ⋯` (which is `Σ_i`): `ξ` has level `0` and is not in `σ_0`. Both
+transcriptions agree.
 
 **12.39 — Determination of the ring (pp. 39–40).** The family `(σ_i)` determines the additive
 structure, both filtrations and `ξ ·`; the multiplication needs maps
 `σ_i × σ_j → ℤ^{(…)}`; `σ^0`, `σ^1` to be made explicit « plus bas ».
-**Lean:** none. Status: *gap* (announced, never done).
+**Lean:** `Grothendieck.Folder12.SimpleClasses.exists_prim_decomposition`, `prim_decomposition_unique`, `level_eq_iff`. Status: *partial*.
+The first sentence of the N.B. is proved: every simple class is `ξ^a p` with `p` primitive,
+uniquely, of weight `wt p + 2a` and level `wt p`, so the `σ_i` determine `Σ^+`, both filtrations and
+`ξ ·`. The multiplication maps `σ_i × σ_j → ℤ^{(…)}` and the `σ^0`, `σ^1` announced « plus bas » are
+never written.
 
 **12.40 — Duality and `λ`-operations on the ring (p. 40).** `x ↦ x̌ ξ^i` is an involution of
 `σ_i`; « il résultera de la théorie projective » that it is the identity, i.e. `∨` on `M_i` is
@@ -324,7 +370,9 @@ motives (Gillet–Soulé, J. reine angew. Math. 478, 1996; Guillén–Navarro Az
 **12.44 — Questions on `L(K)` (pp. 43, 51).** Is `L_i(K) → D_i(M^+(K))` surjective, bijective
 modulo torsion (« rien n'est connu » for `i = 1`)? Is `L_i/L_{i-1} → ℤ^{σ_i(K)}` injective,
 surjective (p. 51, cancelled)? The class in `L(K)` of a surface knows its Albanese up to isogeny.
-**Lean:** none. Status: *gap* (questions).
+**Lean:** none. Status: *not formalised*.
+Questions (« rien n'est connu » for `i = 1`; p. 51 cancelled) on the Grothendieck ring of varieties,
+which Mathlib does not have; not settled here.
 
 **12.45 — The invariants `γ_j(X)` (pp. 44–46).** `γ_n(X) + ξγ_{n-1}(X) + ⋯` from Serre's
 `β_k(X)`, `n`-birational; for `X` smooth projective, `γ_j(X)` is the bipure component of `H^j(X)`;
@@ -340,20 +388,30 @@ for `X` smooth, `i ≤ n`, `H^i(X) → H^i(U)` is injective mod `D_{i-2}`, bijec
 `\underline{γ}_i(R) → \underline{γ}_i(R')` come from `R ↪ R'(δ_1, …, δ_N)`? 1) If two curves have
 jacobians related by a map with finite kernel, is there a dominant `C' × 𝔸^N ⇢ C`? 2) If
 `\underline{γ}_i = 0` for `i > 0` (all cohomology algebraic), is the variety unirational?
-**Lean:** none. Status: *suspect*. Both have negative answers, also in characteristic `0`: two
-non-isomorphic curves of the same genus `≥ 2` with isogenous jacobians (Riemann–Hurwitz); an
-Enriques surface (not simply connected, hence not unirational in characteristic `0`).
+**Lean:** none. Status: *not formalised*.
+Two questions with « ?? », not assertions. Both have negative answers, also in characteristic `0`
+(by hand): for two non-isomorphic curves of the same genus `≥ 2` with isogenous jacobians there is
+no dominant `C' × 𝔸^N ⇢ C` (it is constant along `𝔸^N`, and a dominant `C' → C` between curves of
+the same genus `≥ 2` is an isomorphism by Riemann–Hurwitz); an Enriques surface has all its
+cohomology algebraic and is not unirational (in characteristic `0` a unirational surface is
+rational, by Castelnuovo). Curves, jacobians and surfaces are not in Mathlib.
 
 **12.48 — Remarque: ruled varieties (p. 49).** Modulo ruled varieties, `gr_n L(K) ≃ ℤ^{σ_n(K)}`?
 If `\underline{γ}_n(X) = 0`, is `X` ruled? (Margin: « Non en car. `p > 0` », `E × E`, `E`
 supersingular.)
-**Lean:** none. Status: *suspect*. Negative in characteristic `0` too (an Enriques surface).
+**Lean:** none. Status: *not formalised*.
+A question (« ?? »), answered no by his margin in characteristic `p > 0` (`E × E`, `E`
+supersingular); an Enriques surface answers it no in characteristic `0` too (by hand). Not in
+Mathlib.
 
 **12.49 — The ranges for `X` smooth (p. 50).** `H^i_c(X)` and `H^i(X)` in the stated pieces of the
 weight and level filtrations; the weights of `H^i(X, M)`, `M` pure of weight `ρ`, lie in
 `[ρ + i, ρ + inf(2i, 2n)]`.
-**Lean:** none. Status: *ready* (the count, with the geometric inputs as hypotheses as in
-`Folder12ImmersionLevel.lean`; the inputs are theorems of Deligne).
+**Lean:** `Grothendieck.Folder12.page_fifty_weight_le`. Status: *partial*.
+The upper bound `ρ + 2 inf(i, n)` on the weights of `H^i(X, M)` is a count from the page's « mieux »
+lines (weights of the pieces as hypotheses, `H^i = 0` for `i > 2n`). The lower bound `ρ + i` is not
+a count: it is Deligne's theorem on the weights of the cohomology of a smooth variety. The page
+writes the index of `Gr` as `i`, not `α`.
 
 **12.50 — `M^+(X) → M^+_ℓ(X)` is bijective (p. 52, point 13).** For `X` of finite type over `ℤ`.
 **Lean:** none. Status: *conjecture* (Tate conjecture with semisimplicity).
@@ -378,8 +436,12 @@ commutant of `Π` and the enveloping algebra of `Π` the commutant of `𝒰^i`; 
 **Lean:** none. Status: *conjecture* (Tate conjecture, semisimplicity; Hodge standard conjecture
 for the semisimplicity of `𝒰^i`).
 
-**12.54 — « Le deuxième énoncé + injectivité … entraîne tout » (p. 55).** **Lean:** none.
-Status: *ready*. The double centraliser theorem for a semisimple subalgebra of `End(V)`.
+**12.54 — « Le deuxième énoncé + injectivité … entraîne tout » (p. 55).** **Lean:** `Grothendieck.Folder12.commutant_commutant`. Status: *partial*.
+With `𝒰^i ⊗ ℚ_ℓ` acting semisimply on `H^i` (« via Hodge »), the second statement (the enveloping
+algebra of `Π` is the commutant of `𝒰^i`) gives the first: a map commuting with the commutant of
+`𝒰^i ⊗ ℚ_ℓ` is the action of one of its elements (double commutant, through Mathlib's Jacobson
+density theorem), and injectivity identifies `𝒰^i ⊗ ℚ_ℓ` with the commutant of `Π`. That `Π` then
+acts semisimply is not formalised.
 
 **12.55 — Passage to `𝔤_ℓ`, and a question (p. 56).** Invariants under the Lie algebra of the
 `ℓ`-adic image are `𝒜^i(X̄) ⊗ ℚ_ℓ`; how to characterise the image of `𝔤_ℓ` in `End(H^i)`?
@@ -393,8 +455,12 @@ over number fields, Faltings 1983).
 
 **12.57 — Its algebraic part (p. 58).** Over a finite field it is all of it (`ℤ(0)`); in every
 other case « je pense qu'il est nul ».
-**Lean:** none. Status: *suspect*. Too strong: the weight cocharacter is central and its Lie
-algebra (the homotheties) is algebraic.
+**Lean:** none. Status: *conjecture*.
+His « je pense ». If « partie algébrique » means the part spanned by algebraic classes, it is
+settled negatively in the expected framework: the Lie algebra contains the homotheties, image of the
+central weight cocharacter, which are invariant; for abelian varieties over number fields the
+`ℓ`-adic Lie algebra contains them (Bogomolov, C. R. Acad. Sci. Paris 290, 1980). Not formalised (no
+motivic Galois group).
 
 **12.58 — Absolute cohomology: requirements (pp. 59–62, point 15).** `RΓ_X : D^b(𝓜^+(X)) → D^b(Ab)`
 commuting with limits, transitivity `RΓ_X = RΓ_Y Rf_*` and Leray; `H^i = 0` for `i < 0`,
@@ -415,9 +481,13 @@ weights.
 
 **12.61 — The table over `F̄_p` (pp. 64, 70).** `H^i(X, ℚ(j)) = 0` except for `i = 2j`
 (`a^j(X) ⊗ ℚ`, canonically) and `i = 2j + 1` (`a^j(X) ⊗ ℚ`, not canonically).
-**Lean:** none. Status: *suspect*. With the vanishing of p. 63 over an algebraically closed field,
-Leray gives `H^{2j+1}(X, ℚ(j)) = 0`; the table is the limit over finite fields of p. 70, not the
-cohomology over `F̄_p`. The modern reading leaves the conflict open.
+**Lean:** none. Status: *conjecture*.
+Tate conjecture and his absolute cohomology. The table conflicts with p. 63 (`H^i(k, M) = 0` for
+`i > 0` over an algebraically closed field), which with Leray gives `H^{2j+1}(X, ℚ(j)) = 0` over
+`F̄_p`; p. 70 obtains the table as the limit of the `H^i(X_{k_n}, ℚ(j))` and writes « sous la
+limite, `= H^i(X̄, ℚ(j))` », a continuity the framework of p. 63 does not give (his N.B. of p. 70
+rescales the isomorphism by `1/n`). An inconsistency between pages of a conjectural framework, not a
+refutation; the modern reading leaves it open.
 
 **12.62 — Absolute duality (pp. 66–68).** For `X` regular of dimension `n` of finite type over `ℤ`,
 dualising complex `ℚ(n)[2n+1]`; `H^i(X, M)` dual to `Ext_c^{2n+1-i}(X; M, ℚ(n))`, and
@@ -427,9 +497,10 @@ theorem).
 
 **12.63 — The check over `F_p` (p. 68).** `H^i(Ẑ, V)` and `H^{1-i}(Ẑ, V^*)` are dual, as the
 invariants and coinvariants of one endomorphism (`H^1(F_p, ℚ(0)) ≃ ℚ`).
-**Lean:** none. Status: *ready*.
-Linear algebra: `ker(F - 1)` on `V` is dual to `coker(F^* - 1)`
-on `V^*`.
+**Lean:** `Grothendieck.Folder12.finrank_ker_eq_finrank_coker_dual`, `finrank_coker_eq_finrank_ker_dual`, `dualMap_sub_one`. Status: *partial*.
+With `H^0(Ẑ, V) = Ker(F - 1)` and `H^1(Ẑ, V) = Coker(F - 1)` (the invariants and coinvariants of the
+page), the crossed pairs have equal dimensions, and `(F - 1)^* = F^* - 1`. The cup-product pairing
+itself is not stated.
 
 **12.64 — Hochschild–Serre over a finite field (p. 70).** For `X` projective smooth geometrically
 connected over `F_q`, `H^i(X, ℚ_ℓ(j)) = 0` except `i = 2j, 2j+1`, both `a^j(X) ⊗ ℚ_ℓ` by Tate (and
@@ -440,9 +511,12 @@ theorem).
 **12.65 — The weight count over `F_p` (p. 72).** For `M` pure of weight `ρ` on `S` smooth of
 finite type over `F_p`: `H^i(S, M_ℓ) = 0` unless `-2i ≤ ρ ≤ -i + 1` (`i ≥ 2`), `-2 ≤ ρ ≤ 1`
 (`i = 1`), `ρ = 0` (`i = 0`).
-**Lean:** none. Status: *suspect*. For `i = 1` the two intervals the page writes,
-`[2 - 2i, 1 - i]` and `[-2i, -i]`, give `[-2, 0]`, not `[-2, 1]`. Both transcriptions read `1`. A
-count over `ℤ`, ready to refute and correct in Lean as in `Folder12ImmersionLevel.lean`.
+**Lean:** `Grothendieck.Folder12.window`, `window_iff`, `page_seventytwo_ne`, `page_seventytwo_weaker`. Status: *corrected*.
+The union of the two windows is `-2i ≤ ρ ≤ 1 - i` for every `i ≥ 1` (the page's line for `i ≥ 2`
+holds for `i = 1`); for `i = 1` the page's « i.e. » `-2 ≤ ρ ≤ 1` is not equivalent to it (`ρ = 1`),
+the sharp range being `-2 ≤ ρ ≤ 0`. The vanishing the page states (outside `[-2, 1]`) is weaker and
+still holds. Both transcriptions and the facsimile read `1`, unstruck. The weights of the two outer
+terms are hypotheses (Deligne).
 
 **12.66 — Rational points of abelian varieties (pp. 73–74, point 16).**
 `A(S) ⊗ ℚ ≃ H^1(S, T_{mot}(A))`, `H^0 = 0` by weights; the Kummer sequence; boxed:
@@ -467,8 +541,11 @@ Bourbaki talk 306, 1966).
 
 **12.70 — A curve over a finite field (p. 81).** For `A` over `C/F_q`: `H^i(C, A) = 0` for
 `i ≥ 2`, `H^1(C, A) = 0` « sans doute »; `H^1(U, A) = H^1(K_x, A)` dual to `H^0(K_x, A^*)`, finite.
-**Lean:** none. Status: *suspect*. `H^2(C, A) ≠ 0` in general (p. 77); `H^1(C, A)` is expected
-finite, not zero; `H^1(K_x, A)` is finite in its prime-to-`p` part only.
+**Lean:** none. Status: *not formalised*.
+Étale cohomology of abelian schemes is not in Mathlib. The vanishing of `H^2(C, A)` contradicts his
+own p. 77 (12.68: `H^2(S, T_ℓ(A)) ≠ 0` for `A = J × S`); « sans doute » `H^1(C, A) = 0` is a guess,
+the expected statement being finiteness (a Tate–Šafarevič group); `H^1(K_x, A)` is finite in its
+prime-to-`p` part only.
 
 **12.71 — Calculations on `ℚ_ℓ(1)` (p. 83).** `H^i(X, ℚ_ℓ(1))` for `i ≤ 3` in terms of units,
 `Pic` and `T_ℓ` of the Brauer group; is it `0` for `i ≥ 4`?
@@ -487,17 +564,22 @@ type). The axioms hold for polarisations of Hodge structures.
 
 **12.74 — Positive forms: consequences (pp. 87–88).** `𝓛^s(M) ≃ 𝓛^s(M(n))` respects the cones; for
 `ρ = 0` an ample form is definite positive on `Γ_k M`; reduction to isotypic pieces `I ⊗_A V`.
-**Lean:** none. Status: *ready*. Formal from the axioms; the modern reading uses (iv) and (vii),
-not (vi), and needs the `M_α` self-dual up to twist for orthogonality.
+**Lean:** none. Status: *conjecture*.
+Axioms (i)–(viii) of 12.73. The consequences are formal from the axioms, checked by hand: (vi) and
+(viii) give the compatibility of `𝓛^s(M) ≃ 𝓛^s(M(n))` with the ample cones; the definiteness on
+`Γ_k M` for `ρ = 0` uses (iv) and (vii) (the page cites (iv) and, doubtfully, (vi)); orthogonality
+of the isotypic pieces needs them self-dual up to twist (the modern reading).
 
 **12.75 — `L`-functions: the algebraic dictionary (pp. 89–90, point 18).** `L : R(ℕ, k) →
 1 + t k[[t]]`, `(V, f) ↦ 1/det(1 - tf)`, a `λ`-ring map after `φ(t) ↦ 1/φ(-t)`; « lorsque `k` est
 corps, l'hom. précédent est injectif »; `Λ = L'/L = Σ Tr(f^n) t^{n-1}`, invertible by `exp ∫` in
 characteristic `0`, « alors injectif ».
-**Lean:** none. Status: *suspect*.
-Nilpotent `f` gives `L = 1`, so the class of `(k, 0) ≠ 0` is in
-the kernel; injective on the classes with `f` invertible, the only case used. Both transcriptions
-agree. Ready to refute in Lean (polynomials and power series only).
+**Lean:** `Grothendieck.Folder12.MonicIrr`, `lFun`, `charpolyRev_zero`, `L_single_X`, `page_ninety_not_injective`, `not_injective_comp`. Status: *refuted*.
+On the basis of `R(ℕ, k)` given by the monic irreducible `P` (p. 89), `L` sends `P` to `1/Q`,
+`Q(t) = t^d P(1/t) = det(1 - tf)`; for `P = t`, the module `(k, 0)`, `Q = 1`, so `L` kills a basis
+element and is not injective; nor is `Λ = L'/L`, which factors through it. His proof recovers `P`
+from `Q`, which loses the factors `t`. Injective on the classes with `f` invertible, the only case
+used later (by hand). Both transcriptions and the facsimile read « injectif », unstruck.
 
 **12.76 — Lefschetz–Weil–Grothendieck (pp. 91–92).** `L(X, F)` is equivalent to
 `χ(F) ∈ R(ℕ, ℚ_ℓ)`; under Weil it decomposes into the `h^i(F)` of weight `i`; for `X` complete
@@ -515,7 +597,8 @@ Albanese.
 **12.78 — A programme (p. 94).** For `f : X → Y` smooth proper and `F` twisted-constant, does
 `L(X, F)` modulo the `L(f^{-1}(Y'), F)` recover the fundamental birational invariants of the generic
 fibre?
-**Lean:** none. Status: *gap* (programme).
+**Lean:** none. Status: *not formalised*.
+A programme, with his « ?? »; `ℓ`-adic `L`-functions are not in Mathlib.
 
 ### III. Weights and levels; abstract constructions (pp. 95–166)
 
@@ -550,9 +633,10 @@ the weights are `≥ j` since `≥ i + j`.
 
 **12.85 — C) Effective coefficients of weight and level `j` (p. 108).** `H^i(X, F)` of weight
 `≤ inf(2i, 2n)`, level `≤ inf(i, n)`.
-**Lean:** none. Status: *suspect*.
-The bounds lack `j` (already `H^0(X, F)` has weight `j`); the
-modern reading supplies `+ 2j`, `+ j`.
+**Lean:** none. Status: *not formalised*.
+He marks the claim « ? » in the margin and breaks off. As written the bounds lack `j`: for `X` a
+point, `H^0(X, F) = F` has weight `j` (by hand); the modern reading's `+ 2j`, `+ j` are the forms p.
+119 asks about with « ? » (12.98). `ℓ`-adic sheaves are not in Mathlib.
 
 **12.86 — Lemme 2.2 (p. 110).** « Spécial de poids `i` » is stable under sums, tensor products
 (weights add), pull-backs, `F ↦ F̌(-i)`; `ℚ_ℓ(-i)` is special of weight `2i`.
@@ -621,7 +705,9 @@ spectral sequence and Hodge III 8.2.4).
 
 **12.98 — Extensions with « ? » (p. 119).** For `F` special of weight `j`, « poids
 `≤ 2 Inf(i, n) + j ?` », level `+ j`; the relative case, « peut-on le remplacer par `n - 1` … ? ».
-**Lean:** none. Status: *gap* (questions).
+**Lean:** none. Status: *not formalised*.
+Two questions with « ? » (the bounds with `+ j` for `F` strictly special of weight `j`; the relative
+case, and whether `n` can become `n - 1`), not decided here. The count of p. 119 itself is 12.97.
 
 **12.99 — Point 2) (p. 121).** For `F = R^d φ_* ℚ_ℓ` from a square over `X → Y`, `R^i f_* F` is a
 piece of `R^{i+j}(fφ)_* ℚ_ℓ` « par Deligne »; bounds on weight and level.
@@ -630,8 +716,12 @@ piece of `R^{i+j}(fφ)_* ℚ_ℓ` « par Deligne »; bounds on weight and level.
 **12.100 — Admissible sheaves of type `≤ d`; Lemme 1 (p. 124).** Locally a finite filtration with
 pieces sums of `R^n g_* ℚ_ℓ`, `g` projective smooth with fibres of dimension `≤ d`; Lemme 1: a thick
 abelian subcategory.
-**Lean:** none. Status: *suspect*. With the page's definition (direct sums, not subquotients) the
-Lemme fails; the modern reading adds subquotients and strata.
+**Lean:** none. Status: *reading to check*.
+The pieces of the definition: ours reads `gr^i` isomorphic to « sommes directes » of sheaves
+`R^n g_*(ℚ_ℓ)` (doubtful, a margin insertion), the second transcription to a « quotient ess. const.
+… d'un sous-quotient » of such a sheaf. With direct sums the stability under subobjects is not
+justified; with sub-quotients the definition is the modern reading's and Lemme 1 follows by its
+sketched proof. `ℓ`-adic sheaves are not in Mathlib.
 
 **12.101 — Lemme 2 (p. 124).** Stable under inverse images, « trivial ».
 **Lean:** none. Status: *not formalised*.
@@ -643,9 +733,12 @@ Lemme fails; the modern reading adds subquotients and strata.
 **12.103 — Proposition 1 (pp. 132–136).** `i : U → X` open, `X` excellent of dimension `≤ d`, `F`
 `d'`-admissible: `R^n i_* F` is `(d + d' - 1)`-admissible. The proof reduces to `R^n j_* ℚ_ℓ`,
 « qui reste à traiter…!! ».
-**Lean:** none. Status: *suspect*. With `- 1` it fails for `F = ℚ_ℓ` (a point where `d` components
-of the boundary meet carries `ℚ_ℓ(-d)`); `d + d'` is what the proof can give, and the proof is
-incomplete. The second transcription labels it « Proposition 4 »; both read `d + d' - 1`.
+**Lean:** none. Status: *reading to check*.
+The index is overwritten: ours « `d + d' - 1` », doubtful; the second transcription `d + d' - 1`
+corrected from `- 2` (or `d + d' 1`), and it labels the statement « Proposition 4 ». With `- 1` it
+fails over a finite field for `F = ℚ_ℓ` (by hand: a curve minus a point, where
+`R^1 i_* ℚ_ℓ = ℚ_ℓ(-1)` has type `1`, not `0`); `d + d'` is what purity gives. The proof stops at «
+qui reste à traiter…!! ». `ℓ`-adic sheaves and purity are not in Mathlib.
 
 **12.104 — Smooth isomotifs and smooth motives (pp. 139–140).** Definitions; motives over `S` →
 motives over `K` fully faithful, `Hom` finitely generated, abelian; the functor to smooth isomotifs
@@ -659,32 +752,46 @@ commutative group schemes to smooth motives is fully faithful; its essential ima
 `T_ℓ(A)` unramified for all `ℓ` forces good reduction: yes in dimension `1` and in characteristic
 `0`, perhaps not for `S` regular local of dimension `2` of mixed characteristic; « Pb » on
 pull-backs of smooth motives.
-**Lean:** none. Status: *gap*. Dimension `1`: the Néron–Ogg–Šafarevič criterion (Serre–Tate,
-Ann. of Math. 88, 1968).
+**Lean:** none. Status: *not formalised*.
+A question on good reduction: yes for `S` of dimension `1` (the Néron–Ogg–Šafarevič criterion,
+Serre–Tate, Ann. of Math. 88, 1968), and he expects it in characteristic `0`; « peut-être pas » for
+`S` regular local of dimension `2` of mixed characteristic, not decided here. The « Pb » on
+pull-backs of smooth motives stays open on the page. Abelian schemes are not in Mathlib.
 
 **12.106 — The pseudo-abelian envelope (pp. 143–145).** `𝓜^#` of pairs `(X, π)`, `π² = π`;
 `X ↦ (X, id)` fully faithful; for `𝓒` with images of projectors,
 `Fonc_add(𝓜^#, 𝓒) ≃ Fonc_add(𝒱, 𝓒)`, quasi-inverse `ψ(H)(X, π) = Im H(π)`.
-**Lean:** none. Status: *ready*.
-Mathlib has `CategoryTheory.Idempotents.Karoubi`, `toKaroubi`
-fully faithful, and the extension of functors to idempotent complete targets.
+**Lean:** `Grothendieck.Folder12.toKaroubi_full_faithful`, `restriction_isEquivalence`. Status: *partial*.
+Mathlib's Karoubi envelope is `𝓜^#` (a morphism `(X, π) → (X', π')` is an `f` with `π' f = f = f π`,
+equivalent to the page's quotient); `X ↦ (X, id)` is fully faithful and, for a target with images of
+projectors, restriction along it is an equivalence, with quasi-inverse `Im H(π)`. Stated for all
+functors; the restriction to additive functors on both sides is not formalised.
 
 **12.107 — Semisimplicity (pp. 145–147).** If the `Fl(X, X)` are finite-dimensional semisimple,
 `𝓜` is abelian semisimple: (i) chain conditions; (ii) every morphism is `A ⊕ B → B ⊕ C`,
 `(a, b) ↦ (b, 0)`; p. 146: for `u` in a semisimple ring there is `v` with `vu = π`, `uv = ϖ`
 idempotents.
-**Lean:** none. Status: *ready*. This is Jannsen's lemma (Invent. Math. 107, 1992). The page states
-(ii) for monomorphisms with a formula that is not a monomorphism; it is the normal form of any
-morphism.
+**Lean:** `Grothendieck.Folder12.exists_regular`, `page_one_forty_six`. Status: *partial*.
+The ring lemma of p. 146 is proved as written: in a semisimple ring every `u` has `v` with `vu = π`,
+`uv = ϖ` idempotents, `πv = v`, `uπ = u`, `ϖu = u`, `vϖ = v`, `uπ' = 0`, `ϖ'u = 0` (from `uvu = u`,
+through a complement of the left ideal `Ru`). That `𝓜^#` is then abelian semisimple (Jannsen's
+lemma, Invent. Math. 107, 1992) is not formalised. The page states (ii) for monomorphisms with a
+formula that is not a monomorphism; it is the normal form of any morphism.
 
 **12.108 — Tensor structures (p. 148).** Biadditive functors extend to the envelopes; a symmetric
 associative unital `⊠` gives `⊗`; in characteristic `0`, `⊗^n`, `∧^n`, `S^n` as images of
 idempotents of `ℚ[𝔖_n]`.
-**Lean:** none. Status: *ready*.
+**Lean:** `Grothendieck.Folder12.isIdempotentElem_symmetriser`. Status: *partial*.
+In characteristic `0` the symmetriser of `ℚ[𝔖_n]` is idempotent, so `S^n(M)` is the image of a
+projector; the extension of biadditive functors to the envelopes and the other Schur functors are
+not formalised.
 
 **12.109 — Faithfulness (p. 149).** For `T` exact: faithful ⟺ `T(M) = 0 ⇒ M = 0` ⟺ conservative
 ⟺ injective on the `End(M)`.
-**Lean:** none. Status: *ready* (on a semisimple abelian category).
+**Lean:** none. Status: *not formalised*.
+True for an exact functor between abelian categories (faithful ⟺ kills no nonzero object ⟺
+conservative; injectivity on every `End(M)` gives it on `Hom(M, N)` inside `End(M ⊕ N)`), by hand;
+not formalised. The sentence after the brace breaks off.
 
 **12.110 — The example of varieties (pp. 149–151).** Correspondences of degree `0` modulo
 `ℓ`-adic homological equivalence; if hom = num and the Hodge inequality hold, the `End` are
@@ -697,23 +804,36 @@ conjecture C). Semisimplicity holds for numerical motives without conjecture (Ja
 **12.111 — Grading and the Tate object (pp. 151–153).** Central projectors `π_i` give
 `𝓜 = ∏ 𝓜^i`, a graded `λ`-ring; `Λ(-1)` of degree `p` with `M ↦ M(-1)` fully faithful; `𝓜̃` the
 pseudo-colimit, periodic of period `p`.
-**Lean:** none. Status: *ready* (abstract). In geometry the `π_i` are the Künneth projectors
-(standard conjecture C).
+**Lean:** none. Status: *not formalised*.
+The abstract construction (central projectors `π_i`, the graded `λ`-ring, the Tate object of degree
+`p`, the pseudo-colimit `𝓜̃`) is formal but not formalised (gradings and pseudo-colimits of Karoubi
+envelopes are not in Mathlib). In geometry the `π_i` are the Künneth projectors (standard conjecture
+C).
 
 **12.112 — Level, third version (p. 154).** Level `≤ i - kp` is a thick subcategory;
 `𝓜^i ≃ 𝓟^i × 𝓟^{i-p}(-1) × 𝓟^{i-2p}(-2) × ⋯`, `𝓟^j` the primitive motives; the products through
 the projections.
-**Lean:** none. Status: *ready*. The page writes `K_{i,k}` for `K_{i+j,k}`.
+**Lean:** none. Status: *not formalised*.
+The decomposition by primitive motives follows from thickness and the full faithfulness of the twist
+in a semisimple category; not formalised. The page writes `K_{i,k}` for `K_{i+j,k}`. Its shadow on
+classes (`ξ^a p`, `p` primitive) is 12.38–12.39.
 
 **12.113 — Duals and bilinear forms (pp. 155–156).** `M^* = Hom(M, Λ(-i))` of degree `i`;
 `Hom(M, N(-i)) ≃ M^* ⊗ N`; `M̌ = Hom(M, Λ(0))`; `B(M, N) ≃ Hom(M, N^*) ≃ Hom(N, M^*)`;
 `M → N^*` mono ⟺ `N → M^*` epi, the same for `M = N` (« ? » on the page).
-**Lean:** none. Status: *ready*. The « ? » is answered yes (lengths).
+**Lean:** `Grothendieck.Folder12.injective_iff_surjective_flip`, `injective_iff_surjective_self`. Status: *partial*.
+For finite-dimensional vector spaces (a realisation), `M → N^*` is injective iff `N → M^*` is
+surjective, and for `M = N` injective iff surjective: the « ? » is answered yes. The statement in
+`𝓜` (lengths in a semisimple category with duals) is not formalised.
 
 **12.114 — Involutions (p. 157).** `u' = α̃^{-1} ∘ ^t u ∘ β̃`; `(u ± v)' = u' ± v'`,
 `(uv)' = v'u'`, `1' = 1`, `u'' = u` for forms of the same type; `End(M)` an involutive
 `ℚ`-algebra; changing forms, `u'' = A^{-1} u' B`.
-**Lean:** none. Status: *ready* (linear algebra; Mathlib has adjoint pairs of bilinear forms).
+**Lean:** `Grothendieck.Folder12.adj`, `adj_add`, `adj_mul`, `adj_one`, `adj_adj`, `adj_change`. Status: *partial*.
+For Gram matrices `α`, `β` of nondegenerate forms, `u' = α^{-1} ᵗu β` satisfies
+`(u + v)' = u' + v'`, `(uv)' = v'u'`, `1' = 1`, and `u'' = u` when both forms are symmetric or both
+alternating (`ᵗα = εα`, `ᵗβ = εβ`, `ε² = 1`; for mixed types `u'' = -u`, by hand); the change of
+forms gives `A^{-1} u' B`. The transpose through `M^* = Hom(M, Λ(-i))` in `𝓜` is not formalised.
 
 **12.115 — Axioms on the fundamental forms (p. 160).** Sets `Φ_X` of forms `φ_i` on
 `\underline{h}^i(X)`: (i) sums, (ii) tensor products, (iii₀) positive on `h^0`, (iii)
@@ -725,23 +845,35 @@ type; a theorem in characteristic `0`). The page writes `u^{(i)} : h^i(Y) → h^
 **12.116 — Riemann algebras and the sign (p. 158).** The `End(h^i(X))` are algebras with positive
 involution, hence semisimple; `φ_i ↦ ε_i φ_i` keeps (i), (iii); (iii₀) and (ii) force
 `ε_i = ε^i`; the sign is fixed by the polarisations of abelian varieties.
-**Lean:** none. Status: *ready*. A finite-dimensional algebra with an involution such that
-`Tr(u'u) > 0` for `u ≠ 0` is semisimple: within reach.
+**Lean:** `Grothendieck.Folder12.sign_eq_pow`, `isSemisimpleRing_of_trace_pos`. Status: *partial*.
+A finite-dimensional `ℚ`-algebra with `Tr(u'u) > 0` for `u ≠ 0` is semisimple (for `x` in the
+radical, `x'x` is nilpotent, of trace `0`), and signs with `ε_iε_j = ε_{i+j}` are `ε_i = ε_1^i`.
+That the `End(h^i(X))` are Riemann algebras is axiom (iii) of p. 160 (12.115, conjecture); fixing
+the sign by the polarisations of abelian varieties is not formalised.
 
 **12.117 — (iii bis) and equivalent forms (p. 162).** (iii) ⟺ the form induced by `φ_{2i}` on
 `Hom(Λ(-i), h^{2i}(X))` is definite positive (given (ii), (iii₀), duality); for `φ, ψ ∈ Φ_X` with
 `ψ̃ = φ̃ A`, `Tr(u u' A) ≥ 0`, so `A` is in the positive cone: the same Riemannian structure.
-**Lean:** none. Status: *ready*. The page writes `φ_i` for `φ_{2i}`.
+**Lean:** `Grothendieck.Folder12.nonneg_quadratic_of_trace`. Status: *partial*.
+Over `ℝ`, with the transpose as involution, `Tr(u u' A) ≥ 0` for every `u` and `A` self-adjoint
+force `ᵗv A v ≥ 0` for every `v`: `A` is in the closed positive cone. The equivalence (iii) ⟺ (iii
+bis) and a general Riemann algebra are not formalised. The page writes `φ_i` for `φ_{2i}`.
 
 **12.118 — Forms on an effective motive (p. 164).** For `M` embedded by `λ`, `μ` in `h^i(X)`,
 `h^i(Y)`, the induced forms are definite and equivalent:
 `Tr (μuλ')'(μuλ') = Tr u'u`; hence a class `Ψ_M`.
-**Lean:** none. Status: *ready* (linear algebra).
+**Lean:** `Grothendieck.Folder12.trace_adj_comp`. Status: *partial*.
+The page's computation `Tr (μuλ')'(μuλ') = Tr u'u` is proved for matrices (`λ'λ = id`, `μ'μ = id`
+for the induced forms, cyclicity of the trace). Definiteness of `φ_0`, `ψ_0` and their equivalence
+rest on axiom (iii) (12.115, conjecture).
 
 **12.119 — Twists and non-effective motives (p. 166).** `B(M(-1), M(-1)) ≃ B(M, M)`; that
 `Ψ_{M(-1)}` corresponds to `Ψ_M` « doit pouvoir se faire », reduced by (ii) to
 `1 ∈ Ψ_{Λ(-1)}`; hence positive forms on all motives. The folder ends here.
-**Lean:** none. Status: *gap* (the verification is announced, not written).
+**Lean:** none. Status: *conjecture*.
+Axioms of p. 160 (12.115). The reduction by (ii) to `1 ∈ Ψ_{Λ(-1)}` is formal, and « la vérification
+dans le cas classique est triviale »; the general verification is announced (« doit pouvoir se faire
+»), not written.
 
 ## 4. Status table
 
@@ -751,14 +883,14 @@ involution, hence semisimple; `φ_i ↦ ε_i φ_i` keeps (i), (iii); (iii₀) an
 | 12.2 | 1 | § 4 | | — | reading to check | Variance; exponent `°`. |
 | 12.3 | 1 | § 4 | | — | conjecture | Standard conjectures. |
 | 12.4 | 1 | § 5 | | — | conjecture | Universal property of pure motives. |
-| 12.5 | 2 | § 6 | | — | suspect | Twist `(i-n)/2`, not `(n-i)/2`. |
+| 12.5 | 2 | § 6 | | `Grothendieck.Folder12.page_two_twist_ne`, `twistWeight_corrected` | corrected | Twist `(i-n)/2`, not `(n-i)/2`. |
 | 12.6 | 2 | § 6 | Lefschetz | — | conjecture | Lefschetz standard conjecture. |
 | 12.7 | 2–3 | § 6 | resolution, standard conj. | — | conjecture | Generalised Hodge conjecture (coniveau). |
 | 12.8 | 3–4 | § 7 | | — | not formalised | Saavedra; Deligne–Milne. |
 | 12.9 | 4–5 | § 7, Cor. | | — | not formalised | Deligne 1990. |
-| 12.10 | 5 | § 8 | | — | gap | « à expliciter ». |
+| 12.10 | 5 | § 8 | | — | not formalised | « à expliciter »; no cycles in Mathlib. |
 | 12.11 | 5–6 | § 8 | | — | conjecture | Standard conjectures. |
-| 12.12 | 6 | § 8 | | — | ready | Quaternion algebra, no rep. on `ℚ²`. |
+| 12.12 | 6 | § 8 | | `Grothendieck.Folder12.no_ringHom_quaternion` | partial | No ring map `ℍ[ℚ] → M_2(ℚ)`; Deuring not formalised. |
 | 12.13 | 6 | § 8 | | — | conjecture | Standard conjectures. |
 | 12.14 | 6–8 | § 9, `(*)` | Tate, Hodge | — | conjecture | `(*)` epi, iso under Tate. |
 | 12.15 | 8–9 | § 9, NB | | — | conjecture | |
@@ -767,9 +899,9 @@ involution, hence semisimple; `φ_i ↦ ε_i φ_i` keeps (i), (iii); (iii₀) an
 | 12.18 | 11–12 | § 10 | | — | conjecture | Tate over finite fields. |
 | 12.19 | 12–13 | § 10 | | — | conjecture | |
 | 12.20 | 14 | § 12 a) | | — | not formalised | Tannakian theorem. |
-| 12.21 | 14–15 | § 12 | | — | suspect | `\overline{i_1(λ)} = i_2(λ̄)`. |
-| 12.22 | 15 | § 12 b), box | | — | ready | |
-| 12.23 | 15–16 | § 12 c) | | — | gap | `H(α)` not explicit. |
+| 12.21 | 14–15 | § 12 | | `Grothendieck.Folder12.barOp_i₁`, `page_fifteen_conj_ne` | corrected | `\overline{i_1(λ)} = i_2(λ̄)`. |
+| 12.22 | 15 | § 12 b), box | | `Grothendieck.Folder12.det_tate` | proved | |
+| 12.23 | 15–16 | § 12 c) | | `Grothendieck.Folder12.sub_one_pow_eq_zero` | partial | `H` unipotent; `H(α)` not built. |
 | 12.24 | 16–18 | § 13 | | — | not formalised | Mumford; Deligne. |
 | 12.25 | 18 | § 13 | | — | conjecture | Hodge conjecture. |
 | 12.26 | 22–25 | 1)–4) | | — | conjecture | Mixed motives. |
@@ -777,61 +909,61 @@ involution, hence semisimple; `φ_i ↦ ε_i φ_i` keeps (i), (iii); (iii₀) an
 | 12.28 | 27–28 | 6) | | — | conjecture | Cancellation. |
 | 12.29 | 28 | 7) | | — | conjecture | |
 | 12.30 | 29 | 8) | | — | conjecture | Independence of `ℓ`. |
-| 12.31 | 29–30 | 8), boxes | `End(1) = ℚ` | — | ready | Formal trace argument. |
+| 12.31 | 29–30 | 8), boxes | `End(1) = ℚ` | — | conjecture | Conjecture C; Katz–Messing over finite fields. |
 | 12.32 | 30–33 | 9) 1° | | — | conjecture | Weight filtration. |
-| 12.33 | 33 | 9) | | — | suspect | Only even `i`. |
+| 12.33 | 33 | 9) | | — | conjecture | By twisting only even `i`; not called false. |
 | 12.34 | 34–35 | 9) b) | | — | conjecture | |
-| 12.35 | 35–36 | 10) | | — | suspect | `Ext^i = 0` fails (Kummer). |
-| 12.36 | 36 | 10) | | — | ready | |
-| 12.37 | 37–38 | 10) | | — | suspect | `ξ` of degree `2`. |
-| 12.38 | 38–39 | 10) | | — | suspect | Table recomputed. |
-| 12.39 | 39–40 | 10), N.B. | | — | gap | Announced. |
+| 12.35 | 35–36 | 10) | | — | conjecture | Settled negatively (Kummer, `DM`). |
+| 12.36 | 36 | 10) | | `Grothendieck.Folder12.mapDomain_injective_xi` | proved | |
+| 12.37 | 37–38 | 10) | | `Grothendieck.Folder12.SimpleClasses.xi_weight` | corrected | `ξ` of degree `2`. |
+| 12.38 | 38–39 | 10) | | `Grothendieck.Folder12.SimpleClasses.page_thirtynine_table_ne`, `mem_D_weight_iff`, `level_eq_iff` | corrected | Table and quotient recomputed. |
+| 12.39 | 39–40 | 10), N.B. | | `Grothendieck.Folder12.SimpleClasses.prim_decomposition_unique` | partial | Additive part only. |
 | 12.40 | 40 | 10) | | — | conjecture | Hodge standard conjecture. |
 | 12.41 | 41–42, 57 | 11) | `X` smooth | — | conjecture | Generalised Hodge conjecture; `n - p` for `n - 2p`. |
 | 12.42 | 42 | 11), box | | — | conjecture | |
 | 12.43 | 42–43 | 12) | | — | conjecture | Settled in char. 0 (Gillet–Soulé; Guillén–Navarro Aznar). |
-| 12.44 | 43, 51 | 12), questions | | — | gap | |
+| 12.44 | 43, 51 | 12), questions | | — | not formalised | Questions. |
 | 12.45 | 44–46 | 12) | | — | conjecture | |
 | 12.46 | 47 | 12) | | — | conjecture | |
-| 12.47 | 47–48 | Question, Ex. | | — | suspect | Negative answers. |
-| 12.48 | 49 | Remarque | | — | suspect | Enriques surface. |
-| 12.49 | 50 | | `X` smooth | — | ready | A count. |
+| 12.47 | 47–48 | Question, Ex. | | — | not formalised | Questions; negative answers by hand. |
+| 12.48 | 49 | Remarque | | — | not formalised | Question; Enriques surface. |
+| 12.49 | 50 | | `X` smooth | `Grothendieck.Folder12.page_fifty_weight_le` | partial | Upper bound only. |
 | 12.50 | 52 | 13) | | — | conjecture | Tate conjecture. |
 | 12.51 | 52–53 | 13) | | — | conjecture | Weil (Deligne); Tate. |
 | 12.52 | 53–54 | 13), box | | — | conjecture | Kronecker step in Mathlib. |
 | 12.53 | 55–56 | 14) | | — | conjecture | Tate conjecture. |
-| 12.54 | 55 | 14) | | — | ready | Double centraliser. |
+| 12.54 | 55 | 14) | | `Grothendieck.Folder12.commutant_commutant` | partial | Double commutant. |
 | 12.55 | 56 | 14), Question | | — | conjecture | Tate; Faltings for abelian varieties. |
 | 12.56 | 58 | | | — | conjecture | Motivic Lie algebra. |
-| 12.57 | 58 | | | — | suspect | Weight cocharacter. |
+| 12.57 | 58 | | | — | conjecture | Settled negatively (homotheties; Bogomolov). |
 | 12.58 | 59–62 | 15) | | — | conjecture | Motivic cohomology. |
 | 12.59 | 62–63 | 15) 4° | | — | conjecture | Tate–Beilinson. |
 | 12.60 | 63–64 | box | | — | conjecture | Tate conjecture. |
-| 12.61 | 64, 70 | table | | — | suspect | Conflicts with p. 63. |
+| 12.61 | 64, 70 | table | | — | conjecture | Inconsistent with p. 63; not refuted. |
 | 12.62 | 66–68 | dualité absolue | | — | conjecture | Motivic Artin–Verdier. |
-| 12.63 | 68 | | | — | ready | Linear algebra. |
+| 12.63 | 68 | | | `Grothendieck.Folder12.finrank_ker_eq_finrank_coker_dual` | partial | Dimensions. |
 | 12.64 | 70 | | | — | conjecture | Tate; Deligne for vanishing. |
-| 12.65 | 72 | | | — | suspect | `i = 1`: `ρ ≤ 0`, not `≤ 1`. |
+| 12.65 | 72 | | | `Grothendieck.Folder12.window_iff`, `page_seventytwo_ne` | corrected | `i = 1`: `ρ ≤ 0`, not `≤ 1`. |
 | 12.66 | 73–74 | 16), box | | — | conjecture | Finiteness of Ш(ℓ). |
 | 12.67 | 75–78 | (D), box | | — | conjecture | Brauer form. |
 | 12.68 | 77 | NB | | — | not formalised | `H^2 ≠ 0`. |
 | 12.69 | 79 | | | — | conjecture | Birch–Swinnerton-Dyer. |
-| 12.70 | 81 | | | — | suspect | Contradicts p. 77. |
+| 12.70 | 81 | | | — | not formalised | Contradicts p. 77. |
 | 12.71 | 83 | | | — | not formalised | Kummer theory. |
 | 12.72 | 83 | | | — | conjecture | Artin's conjecture (Brauer). |
 | 12.73 | 85–87 | 17), axioms | | — | conjecture | Hodge standard conjecture. |
-| 12.74 | 87–88 | 17) | axioms | — | ready | Formal. |
-| 12.75 | 89–90 | 18) | | — | suspect | Nilpotent `f`: `L = 1`. |
+| 12.74 | 87–88 | 17) | axioms | — | conjecture | Formal from 12.73. |
+| 12.75 | 89–90 | 18) | | `Grothendieck.Folder12.page_ninety_not_injective`, `not_injective_comp` | refuted | `L(k, 0) = 1`. |
 | 12.76 | 91–92 | 18) | Weil | — | not formalised | Trace formula. |
 | 12.77 | 92–93 | 18) | | — | conjecture | Tate. |
-| 12.78 | 94 | 18) | | — | gap | Programme. |
+| 12.78 | 94 | 18) | | — | not formalised | Programme. |
 | 12.79 | 100 | « inj ? » | | — | not formalised | Answer no. |
 | 12.80 | 103 | | | — | not formalised | Deligne. |
 | 12.81 | 104 | Proposition 1 | resolution, Weil | — | not formalised | Hodge III, Weil II. |
 | 12.82 | 105 | Corollaire 1 | | — | not formalised | |
 | 12.83 | 105–107 | A) (2)–(4) | | — | not formalised | Hodge III 8.2.4. |
 | 12.84 | 106–107 | B) | | — | not formalised | Deligne 1968. |
-| 12.85 | 108 | C) | | — | suspect | Bounds lack `j`. |
+| 12.85 | 108 | C) | | — | not formalised | His « ? »; bounds lack `j`. |
 | 12.86 | 110 | Lemme 2.2 | | — | not formalised | Relative hard Lefschetz. |
 | 12.87 | 110 | Corollaire 2.3 | | — | not formalised | |
 | 12.88 | 111 | Proposition 3.3 | | — | not formalised | `2n - P` slip. |
@@ -844,48 +976,62 @@ involution, hence semisimple; `φ_i ↦ ε_i φ_i` keeps (i), (iii); (iii₀) an
 | 12.95 | 115 | summary line | | `Grothendieck.Folder12.not_summary_bound`, `level_zero_general` | refuted | `E_2^{1,1}`, `n = 2`. |
 | 12.96 | 117 | tables | | `Grothendieck.Folder12.exists_weight_eq`, `exists_level_eq`, `weight_eq_two_mul`, `level_add_one_eq` | partial | Maxima only. |
 | 12.97 | 119 | box | `PageBounds`, abutment | `Grothendieck.Folder12.weight_le`, `level_le_sharp`, `level_le`, `boxed` | partial | Count proved; geometry assumed. |
-| 12.98 | 119 | « ? » | | — | gap | |
+| 12.98 | 119 | « ? » | | — | not formalised | Questions. |
 | 12.99 | 121 | 2) | | — | not formalised | |
-| 12.100 | 124 | Lemme 1 | | — | suspect | Needs subquotients. |
+| 12.100 | 124 | Lemme 1 | | — | reading to check | « sommes directes » / « sous-quotient ». |
 | 12.101 | 124 | Lemme 2 | | — | not formalised | |
 | 12.102 | 126–132 | Lemme 3 | resolution | — | not formalised | |
-| 12.103 | 132–136 | Proposition 1 | | — | suspect | `- 1` fails; proof incomplete. |
+| 12.103 | 132–136 | Proposition 1 | | — | reading to check | Index overwritten; `- 1` fails by hand. |
 | 12.104 | 139–140 | motifs lisses | | — | conjecture | |
-| 12.105 | 140–141 | | | — | gap | Néron–Ogg–Šafarevič in dim. 1. |
-| 12.106 | 143–145 | enveloppe | | — | ready | Mathlib `Karoubi`. |
-| 12.107 | 145–147 | | semisimple `End` | — | ready | Jannsen's lemma. |
-| 12.108 | 148 | | char. 0 | — | ready | |
-| 12.109 | 149 | | | — | ready | |
+| 12.105 | 140–141 | | | — | not formalised | Question; Néron–Ogg–Šafarevič in dim. 1. |
+| 12.106 | 143–145 | enveloppe | | `Grothendieck.Folder12.toKaroubi_full_faithful`, `restriction_isEquivalence` | partial | Mathlib `Karoubi`; all functors. |
+| 12.107 | 145–147 | | semisimple `End` | `Grothendieck.Folder12.page_one_forty_six` | partial | p. 146 lemma; Jannsen not formalised. |
+| 12.108 | 148 | | char. 0 | `Grothendieck.Folder12.isIdempotentElem_symmetriser` | partial | `S^n` only. |
+| 12.109 | 149 | | | — | not formalised | True; by hand. |
 | 12.110 | 149–151 | Exemple | hom = num, Hodge | — | conjecture | Standard conjectures C, D, Hodge. |
-| 12.111 | 151–153 | | | — | ready | |
-| 12.112 | 154 | Niveau | | — | ready | `K_{i+j,k}`. |
-| 12.113 | 155–156 | Duals | | — | ready | |
-| 12.114 | 157 | Involutions | | — | ready | |
+| 12.111 | 151–153 | | | — | not formalised | Abstract; conjecture C in geometry. |
+| 12.112 | 154 | Niveau | | — | not formalised | `K_{i+j,k}`. |
+| 12.113 | 155–156 | Duals | | `Grothendieck.Folder12.injective_iff_surjective_flip`, `injective_iff_surjective_self` | partial | Vector spaces; « ? » yes. |
+| 12.114 | 157 | Involutions | | `Grothendieck.Folder12.adj_mul`, `adj_adj`, `adj_change` | partial | Matrices. |
 | 12.115 | 160 | axioms | | — | conjecture | Hodge standard conjecture. |
-| 12.116 | 158 | | | — | ready | Positive involution ⇒ semisimple. |
-| 12.117 | 162 | (iii bis) | | — | ready | |
-| 12.118 | 164 | | | — | ready | |
-| 12.119 | 166 | | | — | gap | « doit pouvoir se faire ». |
+| 12.116 | 158 | | | `Grothendieck.Folder12.isSemisimpleRing_of_trace_pos`, `sign_eq_pow` | partial | Riemann ⇒ semisimple. |
+| 12.117 | 162 | (iii bis) | | `Grothendieck.Folder12.nonneg_quadratic_of_trace` | partial | Over `ℝ`. |
+| 12.118 | 164 | | | `Grothendieck.Folder12.trace_adj_comp` | partial | The trace identity. |
+| 12.119 | 166 | | | — | conjecture | Axioms of p. 160. |
 
-Totals: refuted 1, partial 2, not formalised 24, ready 19, gap 8, suspect 16, conjecture 48,
-reading to check 1; 119 statements.
+Totals: proved 2, corrected 5, refuted 2, partial 16, not formalised 36, conjecture 55, reading to
+check 3; 119 statements.
 
 ## 5. Divergences and doubts
 
-1. **Refuted** (12.95, p. 115). The summary line `Inf(i, 2n - 2 - i)` does not follow from the
-   page's own bounds (`not_summary_bound`). The box of p. 119 does (`level_le`), as a count.
-2. **Hypotheses Lean adds** (12.94–12.97). `PageBounds` records the bounds of p. 115 as
+1. **False on the page, in Lean** (step 9 and before). 12.95 (p. 115, the summary line,
+   `not_summary_bound`); 12.75 (p. 90, `L` « injectif »: the class of `(k, 0)` has `L = 1`,
+   `page_ninety_not_injective`). Corrected, with the original refuted and the correction proved:
+   12.5 (p. 2, the twist `(n-i)/2`), 12.21 (p. 15, `\overline{i_1(λ)} = i_2(λ)`), 12.37–12.38
+   (pp. 38–39, `ξ` of degree `1` and the table built on it), 12.65 (p. 72, the « i.e. » at
+   `i = 1`). For 12.65, 12.75 and 12.5 the facsimile was read (no crop committed): the formulas are
+   written as transcribed and not struck.
+2. **Hypotheses Lean adds.** `PageBounds` (12.94–12.97) records the bounds of p. 115 as
    hypotheses; `boxed` assumes that a constituent of `R^i f_*` comes from some `E_2^{p,q}` with
    `p + q = i`, which is not on the sheets; subtraction on `ℕ` is truncated (it only weakens the
-   hypotheses).
-3. **Suspect and within reach of Lean now** (step 9 brought forward): 12.65 (`i = 1` of p. 72, a
-   count), 12.75 (`L` not injective, nilpotent classes), 12.33 and 12.37–12.38 (parity and the
-   degree of `ξ`), 12.21 (the conjugation of the Hodge cocharacters), 12.5 (the twist). Each is a
-   statement over `ℤ`, polynomials or diagonal tori.
-4. **Ready, in Mathlib's reach**: 12.12 (Serre's quaternion obstruction), 12.31 (traces in a rigid
-   category), 12.36, 12.54 (double centraliser), 12.63, 12.74, and the abstract construction
-   12.106–12.118 (Karoubi envelope, Jannsen's lemma, involutions, positive involutions and
-   semisimplicity, the trace identities of pp. 162–164).
+   hypotheses). In step 9 every geometric input is a hypothesis or a model: the weights of the
+   pieces of `H^i` (12.49, 12.65), the endomorphism algebra of a supersingular curve (12.12), the
+   semisimple action of `𝒰^i ⊗ ℚ_ℓ` (12.54), `h^1` of an elliptic curve as the Hodge structure of
+   12.21, the classes of simple motives with weight and twist (`SimpleClasses`, 12.36–12.39), the
+   realisation by vector spaces or matrices for the forms of pp. 156–164 (12.113–12.118).
+3. **Not called false, although suspected at step 0.** 12.33 (`𝓖_i ≃ 𝓖_0` for odd `i`: no twist
+   gives it, no other equivalence is excluded); 12.47, 12.48 (questions with « ?? », answered no by
+   hand); 12.61 (an inconsistency between pages of a conjectural framework); 12.85 (his own « ? »);
+   12.100 and 12.103 (the readings differ or are overwritten: *reading to check*). Two of his
+   conjectures are settled negatively by known theorems, not in Lean: 12.35 (`Ext^1 ≠ 0`, Kummer
+   extensions) and 12.57 (the homotheties, Bogomolov).
+4. **What Mathlib lacked.** No algebraic cycles, Weil or étale cohomology, `ℓ`-adic sheaves,
+   motives or mixed motives, affine group schemes and Tannakian categories in characteristic `0`,
+   abelian schemes, the Grothendieck ring of varieties; no categorical trace in rigid categories;
+   no extension of additive functors to the Karoubi envelope restricted to additive functors. Used
+   from Mathlib: the Karoubi envelope (`toKaroubi`, `karoubiUniversal`), Jacobson's density theorem
+   (double commutant), Artinian rings and their nilpotent radical, quaternions, `charpolyRev`, dual
+   maps, `GroupAlgebra.average`.
 5. **Conjectures named**: standard conjectures (Lefschetz B, Künneth C, D, Hodge type), Tate
    conjecture with semisimplicity, Hodge conjecture, generalised Hodge conjecture (coniveau), the
    formalism of mixed motives (abelian category, weight filtration, independence of `ℓ`,
@@ -895,12 +1041,15 @@ reading to check 1; 119 statements.
    characteristic in characteristic `0` (12.43); Weil (Deligne), used in 12.51, 12.64, 12.76;
    everything in 12.80–12.93 except 12.91.
 6. **Inconsistencies inside the folder**: p. 63 against pp. 64 and 70 (12.61); p. 77 against p. 81
-   (12.68, 12.70); p. 31 (`ℚ(-1)` of weight `2`) against p. 38 (`ξ` of degree `1`).
+   (12.68, 12.70); p. 31 (`ℚ(-1)` of weight `2`) against p. 38 (`ξ` of degree `1`, settled in
+   Lean: 12.37); p. 39, the partition (degree `2`) against the table (degree `1`) on the same page
+   (12.38).
 7. **Transcriptions.** The two agree on every slip listed above. They differ on p. 8 (the boxed
    `(*)`: « isomorphisme » in ours, « épimorphisme » in the second, which the argument supports),
-   on p. 132 (« Proposition 1 » / « Proposition 4 »), and on p. 36 (« sont nuls » doubtful in
-   ours); see `review/transcriptions.md`.
+   on p. 132 (« Proposition 1 » / « Proposition 4 », and the overwritten index), on p. 36 (« sont
+   nuls » doubtful in ours), on p. 124 (« sommes directes » in ours, « sous-quotient » in the
+   second, 12.100) and on p. 33 (« équiv. can. » doubtful in ours); see `review/transcriptions.md`.
 8. **Not compared line by line.** The second transcription was read on pp. 1, 2, 8, 11, 15, 29,
-   30, 33, 36, 38, 39, 72, 89, 90, 132, 146, 154, 157, and searched for the key formulas on
+   30, 33, 36, 38, 39, 72, 89, 90, 124, 132, 146, 154, 157, and searched for the key formulas on
    pp. 111, 115, 119, 124, 126; on the other pages only the scan alignment (scan = page + 1,
    checked on pp. 1, 2, 29, 33, 115, 154) was checked. A reviewer should compare the rest.
