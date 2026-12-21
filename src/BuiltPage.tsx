@@ -72,7 +72,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-effective.pdf',
     src: 'docs/effective/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01019v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01019v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-effective-note-fr.pdf' },
     ],
@@ -111,7 +111,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-buffalo-open.pdf',
     src: 'docs/buffalo-open/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean' },
     ],
   },
@@ -123,7 +123,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-qcoh-descent.pdf',
     src: 'docs/qcoh-descent/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00854v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00854v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-qcoh-descent-note-fr.pdf' },
     ],
