@@ -1,0 +1,88 @@
+% Note de lecture, en français, accompagnant docs/motives-conjectures/article.tex : les conjectures
+% sur les motifs dans les cotes 10 à 18, reprises sur un ton pédagogique. pdfLaTeX (ou tectonic).
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+\newtheorem{exemple}{Exemple}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\leanrepo}{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck}
+\newcommand{\lean}[2]{\href{\leanrepo/#1.lean}{\nolinkurl{#2}}}
+
+\title[Note de lecture : les conjectures sur les motifs (cotes 10--18)]{Les conjectures sur les motifs dans les notes de Montpellier\\ (cotes 10--18), note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{21 décembre 2026 (brouillon)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cette note accompagne le brouillon en anglais \emph{The conjectures on motives in Grothendieck's Montpellier notes (folders 10--18): a map, with Lean checks} (\nolinkurl{docs/motives-conjectures/article.tex}). Elle explique, avec le moins de prérequis possible, ce que sont les conjectures en jeu, ce que la cote~16 tente pour la conjecture standard de type Lefschetz, ce que Lean vérifie et sous quelles hypothèses, et quels énoncés des pages sont faux tels qu'ils sont écrits. Rien n'y est démontré de neuf, et aucune conjecture n'y est démontrée ni réfutée. En cas de désaccord, le texte anglais fait foi. Aucun spécialiste n'a relu ni l'un ni l'autre.
+\end{abstract}
+
+\section{Le fonds et le registre}
+
+Le groupe \og Théorie des motifs\fg{} de l'inventaire de Montpellier comprend les cotes 10 à 18 des notes mathématiques de Grothendieck ; la cote~17 ne fait pas partie du corpus lu par l'édition, et les huit autres comptent 946 feuillets, que l'archive date de 1958 à 1977 environ. On y trouve un traité inachevé sur les catégories tensorielles (cote~10, dont le plan en neuf chapitres est p.~114), un formalisme des correspondances (11), la catégorie des motifs et une liste de dix-neuf points intitulée \og Motifs\fg{} (12, p.~20), le groupe de Galois motivique et les périodes (13), les cycles algébriques avec la copie d'une lettre à Serre de 1965 (14), la théorie arithmétique (15), le théorème de Lefschetz difficile et les conjectures standard (16, 1966--1967) et les liens avec la théorie de Hodge (18).
+
+Le registre de l'édition découpe ces feuillets en 737 énoncés numérotés, chacun avec un statut : démontré en Lean, corrigé, réfuté, partiel, non formalisé, \emph{conjecture}, lecture à vérifier. Il y a 156 énoncés de statut \emph{conjecture}. Chaque énoncé repose sur deux transcriptions faites par machine (celle de l'édition et celle d'une édition indépendante), qu'aucune personne n'a relues en entier, et, quand la ligne le dit, sur le fac-similé. Les preuves Lean sont dans le dépôt GrothendieckArchivesProofs. Le brouillon anglais regroupe les 156 conjectures sous dix-sept rubriques (son annexe~A) et ne cite comme connu que ce que disent quatre textes lus pour cela : Kleiman (1968), Grothendieck (1969), Jannsen (1992) et André (2004), plus Deligne (1979) pour une ligne.
+
+\section{Les conjectures standard, en bref}
+
+Soit $X$ une variété projective lisse de dimension $n$. Sa cohomologie $H^0(X), \dots, H^{2n}(X)$ est une suite d'espaces vectoriels, et le produit par la classe $L$ d'une section hyperplane monte de deux degrés. Le \emph{théorème de Lefschetz difficile} dit que $L^{n-i} : H^i(X) \to H^{2n-i}(X)$ est un isomorphisme : la cohomologie est symétrique autour du degré du milieu. C'est un théorème, en toute caractéristique.
+
+La question de Grothendieck est d'un autre ordre. Parmi les opérateurs sur la cohomologie, certains sont \emph{algébriques} : ils viennent de sous-variétés de $X \times X$ (des correspondances algébriques). $L$ en est un. La \emph{conjecture standard de type Lefschetz}, notée $B(X)$ chez Kleiman et $C(X)$ dans la cote~16, demande que les inverses des $L^{n-i}$ soient eux aussi algébriques. Elle est ouverte en général ; on la sait pour les courbes, les surfaces, les variétés abéliennes, les variétés cellulaires, les intersections complètes et les grassmanniennes. Ses sœurs sont la conjecture de type Künneth (les projecteurs sur chaque $H^i$ sont algébriques), la conjecture de type Hodge (un signe pour la forme d'intersection) et l'égalité des équivalences homologique et numérique. Le tableau~2 du brouillon anglais donne les noms qu'elles portent selon les cotes.
+
+\begin{exemple}
+Pour une courbe ($n = 1$), il n'y a que $L : H^0 \to H^2$, et la conjecture est connue. La difficulté commence avec les degrés intermédiaires d'une variété de dimension au moins~$3$.
+\end{exemple}
+
+\section{La récurrence de la cote 16}
+
+L'idée de la cote~16 est de descendre de $X$ à une section hyperplane lisse $Y$, de dimension $n-1$, puis à une section de $Y$, et ainsi de suite. Les pages 32 à 48 et deux lettres à Coates montrent que $B(X)$ entraîne $B(Y)$ (p.~39, par la formule encadrée $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$), que $B(X)$ équivaut à $B(Y)$ plus une condition sur $X \times Y$ (p.~41), et qu'un isomorphisme algébrique quelconque suffit quand les polynômes caractéristiques sont rationnels (p.~47, par Cayley--Hamilton). Aux endroits lus, ces réductions sont toutes dans l'exposé de Kleiman de 1968 (2.4, 2.9, 2.11 à 2.13). Lean en démontre le squelette algébrique, la géométrie (le théorème de Lefschetz faible, la décomposition de $H^*(Y)$) étant posée en hypothèse : par exemple \lean{AlgebraicGeometry/Folder16Formulaire}{C_X_implique_C_Y} pour la p.~39 et \lean{AlgebraicGeometry/Folder16}{inverse_Lefschetz_algebrique} pour la p.~47.
+
+La page~49 va plus loin. Elle introduit deux conditions plus faibles en apparence. $A'$ : une classe de $X$ dont la restriction à $Y$ est algébrique est algébrique. $A''$ : une classe algébrique de $X$ est l'image par $\varphi_*$ d'une classe algébrique de $Y$. Puis elle affirme que $B(X)$ équivaut à $B(Y)$ plus ces deux conditions, au degré critique, sur $X \times X$. Si $A'$ et $A''$ étaient plus faciles que $B$, la récurrence démontrerait $B$. Nous n'avons trouvé ni ces conditions ni cette équivalence aux endroits lus de Kleiman (1968) et d'André (2004) ; nous ne l'avons pas cherchée dans Grothendieck (1969). Ce n'est pas une revendication de priorité.
+
+Trois constats sur cette page.
+\begin{enumerate}
+\item L'implication de $B(Y)$ vers $A''$, que la page dit triviale, a une lacune : avec la formule~(5) de la p.~32, le choix $y = \Lambda_Y\varphi^*(x)$ perd, au degré critique, la composante de $x$ que $\varphi^*$ annule. Le choix qui marche utilise $B(X)$, qu'on cherche à atteindre. Ce n'est pas un contre-exemple : seulement une preuve à refaire.
+\item Dans une cohomologie de Weil donnée par axiomes, avec Lefschetz faible, Lefschetz difficile et la formule de projection en hypothèses, Lean démontre que $A'$, $A''$ et la même propriété pour $Y$ donnent la propriété critique pour $X$ (\lean{AlgebraicGeometry/Folder16Problem5}{aZero_of}). En dimension paire il faut $A''$ au degré suivant ; en dimension impaire il faut une hypothèse de scindage des classes algébriques de $Y$.
+\item Ce scindage ne vient pas de l'algèbre linéaire seule : un modèle de trois espaces de dimension $1$, $2$, $1$ sur $\Q$ vérifie tout le reste et pas la conclusion (\lean{AlgebraicGeometry/Folder16Problem5}{odd_step_fails_without_splitting}). C'est un modèle, pas une variété : il ne réfute rien de géométrique.
+\end{enumerate}
+La question de fond reste ouverte : $A'$ et $A''$ sont-elles vraiment plus faibles que $B(X)$ ? Si non, la récurrence déplace le problème sans le réduire. L'issue~\#305 de GrothendieckArchivesProofs rassemble ce qu'il faudrait faire.
+
+\section{Hodge, Tate, périodes, corps finis}
+
+Les cotes 10, 12 et 13 affirment que la conjecture de Hodge équivaut à la pleine fidélité de la réalisation de Hodge, et à l'égalité du groupe de Galois motivique avec le groupe de Mumford--Tate ; André (2004, 7.2.1.3 et 7.2.2.1) le démontre, pour toutes les puissances de $X$ et avec la conjecture $B$. La cote~12 affirme l'énoncé analogue pour Tate (André, 7.3.2.1). La cote~16 (p.~48) attend que l'anneau des correspondances soit semi-simple ; c'est un théorème sous les conjectures $B$ et de type Hodge (Kleiman 1968, 3.11 à 3.13), et Jannsen (1992) a montré que les motifs numériques sont semi-simples sans conjecture. Lean n'a ici qu'un lemme d'anneaux : une $\Q$-algèbre de dimension finie à trace positive est semi-simple (\lean{AlgebraicGeometry/Folder12Forms}{isSemisimpleRing_of_trace_pos}).
+
+La p.~10 de la cote~18 porte, encadrée et non barrée, une \og Conj. de transcendance forte\fg{} : le degré de transcendance des périodes d'un motif sur un corps de nombres est fixé par les dimensions de son groupe de Galois motivique et de certains sous-groupes. Sa première conséquence est la conjecture des périodes telle qu'on l'énonce aujourd'hui ; elle n'est connue que pour le motif de Tate (c'est la transcendance de $\pi$) et pour les courbes elliptiques à multiplication complexe (André, 7.5.2.3). Le décompte qui fait intervenir un point de Levi, nous ne l'avons pas trouvé dans André. Lean énonce, sans la démontrer, la conjecture pour une courbe elliptique sans multiplication complexe (\lean{AlgebraicGeometry/Folder18}{EllipticPeriodConjecture}).
+
+La cote~15 décrit ce que devrait être le groupe motivique d'un corps fini : un tore dont les caractères sont les nombres de Weil, sous une \og Conjecture fondamentale\fg{} (p.~99) qui dirait quels nombres de Weil apparaissent. Lean démontre l'arithmétique sous-jacente, la caractérisation des nombres de Weil (\lean{NumberTheory/Folder15WeilNumbers}{weil_tfae}, pp.~130--131), pas la conjecture. Les pages 181 à 226 esquissent des motifs à coefficients entiers ; ce sont des attentes (\og sans doute\fg, \og je pense\fg), et aucun des textes lus ne construit de tels motifs.
+
+\section{Ce qui est faux sur les pages}
+
+Vingt-neuf énoncés des 737 sont faux tels qu'ils sont écrits ; vingt-huit ont un contre-exemple en Lean, un est vérifié à la main. Beaucoup sont des lapsus ou des questions. Quelques exemples.
+\begin{itemize}
+\item Cote 13, p.~24 : \og on se convainc facilement\fg{} qu'un certain sous-espace est une algèbre de Lie. C'est faux, déjà pour $\mathrm{GL}_2$ sur $\Q(t)$ (\lean{AlgebraicGeometry/Folder13Connections}{not_lie_subalgebra}). Sa propre remarque, prendre l'algèbre de Lie engendrée, est la forme correcte.
+\item Cote 18, p.~35 : une chaîne d'équivalences encadrée, \og moyennant conj. de Hodge\fg, sur le Frobenius à l'infini. Elle est fausse sans aucune conjecture, dans les motifs d'Artin--Tate sur $\mathbb R$ : $\Q(-1)$ tordu par le caractère signe donne le contre-exemple (\lean{AlgebraicGeometry/Folder18RealFrobenius}{frob_counterexample}).
+\item Cote 15, p.~45 : une définition tentative de $\F_{p^n}$ comme $\F_p[T]/\Phi_{p^n-1}(T)$. Cet anneau n'est en général pas un corps : sur $\F_3$, $\Phi_8$ se factorise (\lean{NumberTheory/Folder15Arithmetic}{not_isField_adjoinRoot_cyclotomic}).
+\item Cote 12, p.~90 : une application vers les séries formelles dite injective. Elle ne l'est pas si l'on lit $\mathbb N$, et elle l'est si l'on lit $\mathbb Z$. Les deux lettres sont superposées sur les pp.~89--90 ; l'édition lit $\mathbb N$, pour des raisons que donne le registre (\lean{AlgebraicGeometry/Folder12Weights}{page_ninety_not_injective}).
+\item Cote 10, pp.~143 à 149 : plusieurs formules sur l'induction et la restriction de représentations oublient la formule de Mackey ; le groupe symétrique $\mathfrak S_3$ suffit à les mettre en défaut (\lean{RepresentationTheory/Folder10RepresentationRings}{res_ind_sgn_ne}).
+\end{itemize}
+Le tableau~3 du brouillon anglais donne les vingt-neuf, avec ce que dit chaque ligne du registre sur les deux transcriptions et le fac-similé.
+
+\section{Ce qui est vérifié, et ce qui ne l'est pas}
+
+Lean vérifie les énoncés qu'il démontre sous les hypothèses écrites, dans des cadres abstraits : un anneau gradué, une cohomologie de Weil donnée par axiomes (tirée d'une bibliothèque Lean écrite par des agents et pas encore relue par ses mainteneurs), une catégorie de représentations. Il ne garantit pas que l'énoncé rend fidèlement la page. Les transcriptions sont faites par machine ; le fac-similé n'a été consulté que là où les lignes du registre le disent. Les transcriptions, le registre, les preuves Lean, leurs relectures et un premier jet de ce texte ont été produits avec des modèles de langage d'Anthropic (Claude, dont Opus~5.5), sous la direction de l'auteur. Le registre et ses notes sont des brouillons de travail, à vérifier sur le code Lean et sur le fac-similé.
+
+\end{document}

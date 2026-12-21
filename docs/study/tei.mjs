@@ -874,6 +874,9 @@ copyFileSync(resolve(root, 'docs/lemma9/note-fr.pdf'), resolve(served, 'grothend
 // The symmetry invariant of a Picard stack, Grothendieck's letter to Deligne of 1974 (docs/picard/), a draft.
 copyFileSync(resolve(root, 'docs/picard/article.pdf'), resolve(served, 'grothendieck-picard.pdf'));
 copyFileSync(resolve(root, 'docs/picard/note-fr.pdf'), resolve(served, 'grothendieck-picard-note-fr.pdf'));
+// The conjectures on motives in folders 10-18, a map with Lean checks (docs/motives-conjectures/), a draft.
+copyFileSync(resolve(root, 'docs/motives-conjectures/article.pdf'), resolve(served, 'grothendieck-motives-conjectures.pdf'));
+copyFileSync(resolve(root, 'docs/motives-conjectures/note-fr.pdf'), resolve(served, 'grothendieck-motives-conjectures-note-fr.pdf'));
 // Polarised abelian surfaces with even Euler characteristic, folder 59 (docs/surf/), a draft.
 copyFileSync(resolve(root, 'docs/surf/article.pdf'), resolve(served, 'grothendieck-surf.pdf'));
 copyFileSync(resolve(root, 'docs/surf/note-fr.pdf'), resolve(served, 'grothendieck-surf-note-fr.pdf'));

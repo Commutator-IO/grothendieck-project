@@ -1,0 +1,445 @@
+% The conjectures on motives in Grothendieck's Montpellier notes, folders 10-18: a map, with Lean
+% checks. Draft article built from the register docs/registers/theorie-des-motifs/ (conjectures.md,
+% the eight chapter registers, their reviews, errata.md) and GAP issue #305.
+% DRAFT, 21 December 2026: not checked by a specialist; the adversarial pass of
+% docs/review-checklist.md (point 5) has not been run.
+% pdfLaTeX. Build: cd docs/motives-conjectures && pdflatex article.tex (twice).
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{statement}[proposition]{Statement}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{fact}[proposition]{Fact}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gmot}{G_{\mathrm{mot}}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\fac}[1]{\href{https://grothendieck.umontpellier.fr/#1.pdf}{folder~#1}}
+\newcommand{\leanrepo}{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck}
+% lean macro, arguments Area/File and name: a declaration of GrothendieckArchivesProofs, linked to its file.
+\newcommand{\lean}[2]{\href{\leanrepo/#1.lean}{\nolinkurl{#2}}}
+\newcommand{\row}[1]{\textup{(#1)}}
+
+\title[The conjectures on motives in Grothendieck's Montpellier notes]{The conjectures on motives in Grothendieck's Montpellier notes\\ (folders 10--18): a map, with Lean checks}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\email{michel@commutator.io}
+\thanks{ORCID 0009-0002-8304-0683. Draft of 21 December 2026.}
+\date{21 December 2026 (draft)}
+\subjclass[2020]{14C15; 14C25, 14F20, 11G25, 01A60, 03B35}
+\keywords{motives, standard conjectures, Lefschetz, Hodge conjecture, Tate conjecture, periods, Lean, Grothendieck}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Folders 10 to 18 of Grothendieck's mathematical notes at Montpellier (folder~17 is not in the corpus the edition read; the archive dates the eight others from 1958 to about 1977) state, use or question most of the conjectures on motives. A register of the edition reads them into 737 numbered statements, 156 of which have the status \emph{conjecture}. This article groups those 156 statements under seventeen headings (Appendix~\ref{app:table}) and gives, for each, where it is stated, the implications between conjectures that the pages claim, which of these are proved in Lean and under which hypotheses, and what is known today according to the four texts we read for it: Kleiman (1968), Grothendieck (1969), Jannsen (1992) and André (2004). In folder~16 (1966--67) the reductions of the standard conjecture of Lefschetz type to a smooth hyperplane section are, at the places read, statements of Kleiman's 1968 exposé (Statements~\ref{st:hyperplane}--\ref{st:BC}). One step is not: the passage through two weaker conditions $A'$ and $A''$ on p.~49 (Statements~\ref{st:remark49} and~\ref{st:prop49}), which we did not find at the places of Kleiman (1968) and André (2004) that we read. Inside a Weil cohomology, with hard and weak Lefschetz and the projection formula as hypotheses, Lean proves the remark of p.~49 in even dimension in a modified form, and in odd dimension under a splitting hypothesis that linear algebra alone does not supply (Propositions~\ref{prop:aZero} and~\ref{prop:split}); the page's proof of one implication it calls trivial has a gap (Remark~\ref{rem:gap}). Of the 737 statements, 29 are marked refuted or corrected: in the form in which they stand on the page, they are false. Twenty-eight have a counterexample in Lean and one is checked by hand (Table~\ref{tab:false}). No conjecture is proved or refuted here. The transcriptions are machine readings, checked against the facsimile only where we say so.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The folders}
+The group \q{Théorie des motifs} of the Montpellier inventory holds folders 10 to 18 of Grothendieck's mathematical notes: handwritten notes, typescripts and carbon copies of letters, which the archive dates between 1958 and about 1977 \cite{fonds}. Folder~17 is not in the corpus the edition read; the other eight hold 946 leaves. Their contents, by folder: 10, a treatise on tensor categories and Tannaka duality; 11, a formalism of correspondences and Poincaré algebras; 12, the category of motives, weights and levels; 13, the motivic Galois group, the Hodge group and periods, with a letter of 1~November 1965; 14, algebraic cycles, with the carbon copy of a letter to Serre of 27~August 1965; 15, the arithmetic theory; 16, hard Lefschetz and the standard conjectures (1966--67), with two letters to Coates; 18, motives and Hodge theory.
+
+He left two plans in these folders. On \fac{10}, p.~114, a treatise on $\otimes$-categories in nine chapters, from generalities on $\otimes$-operations to Hodge structures, Mumford--Tate groups and questions of effectivity. On \fac{12}, p.~20, a list headed \q{Motifs} in nineteen points, from the categories $\mathcal M^+(X)$ and their variances to positive forms, $L$-functions and Hodge cohomology. The folders hold work that neither plan names, such as folder~16, and the register follows the folders, not the plans.
+
+\subsection{The register}
+The edition's register of these folders \cite{register} has one chapter per folder (ours, numbered 1 to 8 for folders 10 to 16 and 18), in which every labelled statement of the pages is numbered \row{$N.k$} for folder~$N$ and given one status: \emph{proved}, \emph{corrected} (the original form is refuted in Lean and a corrected form proved), \emph{refuted}, \emph{partial}, \emph{not formalised}, \emph{conjecture} (he states it as a conjecture, or it depends on one), \emph{reading to check}, and three provisional statuses for statements nobody has started. At the time of writing the 737 rows are distributed as in Table~\ref{tab:totals}. We cite a statement by its register number and by folder and page; quotations from the manuscript are kept to a few words.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Folder & proved & corrected & refuted & partial & not form. & conjecture & to check & ready & Total\\
+\midrule
+10 & 9 & 1 & 9 & 35 & 99 & 24 & 13 & 0 & 190\\
+11 & 13 & 2 & 0 & 15 & 2 & 0 & 0 & 1 & 33\\
+12 & 2 & 5 & 2 & 16 & 37 & 55 & 3 & 0 & 120\\
+13 & 3 & 1 & 0 & 6 & 17 & 18 & 0 & 0 & 45\\
+14 & 3 & 0 & 0 & 10 & 50 & 21 & 2 & 0 & 86\\
+15 & 8 & 0 & 1 & 22 & 108 & 26 & 1 & 0 & 166\\
+16 & 22 & 3 & 2 & 13 & 10 & 1 & 1 & 0 & 52\\
+18 & 2 & 0 & 3 & 12 & 12 & 11 & 5 & 0 & 45\\
+\midrule
+Total & 62 & 12 & 17 & 129 & 335 & 156 & 25 & 1 & 737\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Statuses of the 737 numbered statements of the register \cite{register}, from its eight status tables. No row has the statuses \emph{gap} or \emph{suspect}.}\label{tab:totals}
+\end{table}
+
+Each row rests on three sources. The first two are transcriptions of the page: ours, made by language models under written editorial rules, and the French transcription of Book~II of an independent edition, also machine-produced. Neither has been checked throughout by a person. The third is the facsimile published by the University of Montpellier \cite{fonds}, read where a row says so. The page decides what a statement is. Where the two transcriptions differ, the row says which reading it keeps. The Lean files are in the repository GrothendieckArchivesProofs \cite{gap}, under \nolinkurl{Grothendieck/*/Folder1*.lean}; a conjecture is never an axiom there, only a hypothesis or a proposition left unproved. Each chapter was read by a fresh reader who wrote none of its Lean, and each review has written answers; the corrections are in the register.
+
+\subsection{What this article does, and does not, claim}
+It is a map. Section~\ref{sec:notation} gives the notation. Section~\ref{sec:standard} treats the standard conjectures and the induction on hyperplane sections of folder~16, the one place where the pages go further than a statement of the conjecture. Sections~\ref{sec:hodge}--\ref{sec:arith} treat the Hodge and Tate conjectures, semisimplicity and the motivic Galois group, the period conjecture, and the arithmetic expectations of folder~15. Section~\ref{sec:false} lists the statements that are false on the page as finally written. Appendix~\ref{app:table} is the full table.
+
+It does not prove or refute any conjecture. A Lean proof here proves a statement in an abstract setting (a graded ring, a Weil cohomology given by axioms, a category of representations), with the geometry the page uses written as hypotheses; each proposition says which. It makes no claim of priority: the archive's dates are often inferred, and a statement absent from the texts we read may be elsewhere. \q{Known today} is restricted to what the four texts read for the map say, at the places listed in the bibliography, and to one statement of Deligne (1979) checked for a register row; other references cited by the register rows were not read for this article and are not used. Machine-produced expositions of the same folders exist; they are AI-produced, checked by no person, and are not used here as evidence of what is known or of what Grothendieck wrote.
+
+\section{Notation}\label{sec:notation}
+
+Let $X$ be a smooth projective variety of dimension $n$ over a field $k$, $H^*$ a Weil cohomology with coefficients in a field of characteristic~$0$, $L$ the cup product with the class of a hyperplane section, so that hard Lefschetz gives isomorphisms $L^{n-i} : H^i(X) \to H^{2n-i}(X)$, and $\Lambda$ the operator of degree $-2$ built from their inverses. A class or an operator is \emph{algebraic} when it is the class of an algebraic cycle, or is induced by an algebraic correspondence, with rational coefficients. The letters change from folder to folder; we use Kleiman's \cite{kleiman}, and Table~\ref{tab:letters} gives the others.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Kleiman 1968 & Content & Folder 16 (1966--67) & Grothendieck 1969 & Letter to Serre, 1965 (folder 14)\\
+\midrule
+$B(X)$ & Lefschetz type: $\Lambda$ (equivalently the inverses of the $L^{n-i}$) algebraic & $C(X)$, $C_\chi(X)$ & $B(X)$ & ---\\
+$A(X,L)$ & $L^{n-2p}$ bijective on algebraic classes modulo homological equivalence & $A(X)$; $A^0$ in the middle & $A(X)$ & \q{A}, for algebraic equivalence\\
+$C(X)$ & Künneth type: the Künneth projectors algebraic & $D_\chi(X)$ \row{16.43} & $C(X)$ & ---\\
+$I(X,L)$ & Hodge type: sign of the intersection form on primitive algebraic classes & $I(X)$ \row{16.46} & $Hdg(X)$ & \q{B}, for algebraic equivalence\\
+$D(X)$ & homological = numerical equivalence & $B(X)$ (pp.~43--44) & Remarks (3), (4) & \q{$\tau$ = num}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The letters of the standard conjectures. In folder~16, $D(X)$ is the Künneth conjecture and $B(X)$ homological = numerical equivalence; two pages fix this reading (pp.~45 and 47; register, chapter~7, \S1).}\label{tab:letters}
+\end{table}
+
+For a smooth hyperplane section $\varphi : Y \hookrightarrow X$ we write $\varphi^*$ for restriction, $\varphi_*$ for the Gysin map, $L_X = \varphi_*\varphi^*$, and $P^i(X)$ for the primitive part of $H^i(X)$. The conditions $A'$, $A''$ of p.~49 of folder~16 are defined in~\S\ref{sec:p49}.
+
+\section{The standard conjectures and the induction of folder 16}\label{sec:standard}
+
+Folder~16, \emph{Formalisme algébrique des correspondances et algèbres de Poincaré-Hodge (cf conjectures standard)}, dated by the archive 1966--67, asks one question three times: when is the inverse of $L^{n-i}$ inside a given ring of operators? Pages 2--17 answer it for an abstract graded ring; pages 32--41 (an annotated typescript, then manuscript) compare $X$ with a smooth hyperplane section $Y$; two letters to Coates (pp.~43--49, dated \q{4.1.67} and \q{6.1.1966}) state the reductions as propositions; pages 50--54 prove a lemma on a ring of endomorphisms. The conjecture $B(X)$ itself is open in general (\S\ref{sec:open}).
+
+\subsection{The reductions that are in Kleiman 1968}
+
+\begin{statement}[16, p.~39, \row{16.38}]\label{st:hyperplane}
+$B(X)$ implies $B(Y)$. \textup{(\q{équivaut à} is struck and \q{implique} written.)} The proof is the boxed formula $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$.
+\end{statement}
+
+This is Kleiman's 2.12, with the same formula $\Lambda_Y = f^*\Lambda_X^2 f_*$ \cite[2.12]{kleiman}; Grothendieck states the stability under hyperplane sections in \cite[\S3]{grothendieck69}.
+
+\begin{proposition}[Lean: \lean{AlgebraicGeometry/Folder16Formulaire}{formule_encadree}, \lean{AlgebraicGeometry/Folder16Formulaire}{C_X_implique_C_Y}]\label{prop:boxed}
+Let $H_X$ be graded by orthogonal idempotents in degrees $[0, 2n]$, with an element $L_X$ of degree $2$, its primitive decomposition, and a pseudo-inverse $\Lambda_X$ of degree $-2$ satisfying the relations \textup{(6.7)} of p.~9. Let $\varphi^* : H_X \to H_Y$, $\varphi_* : H_Y \to H_X$ be linear, and $\Lambda_Y$, $p_E$ endomorphisms of $H_Y$ with \textup{(a)} the formula of p.~37, $\Lambda_Y\varphi^* = \varphi^*\Lambda_X(1 - \sum_{j<n} p_{j,n-j})$; \textup{(b)} $\varphi^*\Lambda_X\varphi_* = 1 - p_E$; \textup{(c)} $\Lambda_Y p_E = 0$. Then $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$. If moreover \q{algebraic} is a class of maps stable under composition that contains $\varphi^*$, $\varphi_*$ and $\Lambda_X$, then $\Lambda_Y$ is algebraic.
+\end{proposition}
+
+Hypotheses (a)--(c) rest on weak Lefschetz and the decomposition of $H^*(Y)$ (pp.~33--37, \row{16.34}, \row{16.36}), which are not formalised.
+
+\begin{statement}[16, p.~41, \row{16.40}; letter of 4.1.67, p.~44, \row{16.41}]\label{st:reduction}
+Assume $B(Y)$. Then $B(X)$ holds if and only if $\Lambda_X\varphi_*$ is algebraic, if and only if $A^0(X \times Y)$ holds; along a chain of smooth hyperplane sections $X \supset Y \supset Z \supset \cdots$, $B(X)$ is equivalent to $A^0(X \times Y)$, $A^0(Y \times Z)$, \dots\ The letter adds the forms with $A(X \times X)$, $A^0(X \times X)$, $A(X \times Y)$.
+\end{statement}
+
+These are Kleiman's 2.12 and 2.13 (iii$'$), (v), under both Lefschetz theorems \cite[2.12, 2.13]{kleiman}. Lean has the identity on which the page bases the equivalence,
+\[
+(\Lambda_X\varphi_*)L_Y + L_X(\Lambda_X\varphi_*) = (\varphi_*\Lambda_Y\varphi^* + \id_X)\varphi_*,
+\]
+from (6.7), $L_X\varphi_* = \varphi_*L_Y$ and $p^X_n\varphi_* = 0$ as hypotheses (\lean{AlgebraicGeometry/Folder16Formulaire}{formule_page_41}), and its transpose in the margin of p.~45 (\lean{AlgebraicGeometry/Folder16Formulaire}{formule_marge_page_45}). The equivalences themselves need algebraic cycles on $X \times Y$ and are not formalised.
+
+\begin{statement}[16, p.~32, \row{16.32}]\label{st:corollary32}
+$A(X \times X)$ and $B(Y)$ imply $B(X)$; in the margin, $A^0(X \times X)$ suffices.
+\end{statement}
+
+Not formalised. It is Kleiman's 2.13, (ii$'$) $\Rightarrow$ (i), with the margin's $A^0$ \cite[2.13]{kleiman}; Grothendieck 1969 has $A(X \times X) \Rightarrow B(X)$ \cite[\S3]{grothendieck69}.
+
+\begin{statement}[letter dated 6.1.1966, 16, p.~47, \row{16.43}; p.~48, \row{16.44}, \row{16.45}]\label{st:charpoly}
+$B(X)$ holds if and only if \textup{(a)} $C(X)$ holds and for each $i < n$ there is an algebraic isomorphism $H^{2n-i}(X) \to H^i(X)$, if and only if \textup{(b)} the characteristic polynomials of algebraic endomorphisms of $H^i(X)$ have rational coefficients and such isomorphisms exist. In characteristic $0$, $B(X)$ holds if and only if such isomorphisms exist. If $X$, $X'$ satisfy $B$, the inverse of an algebraic isomorphism $H^i(X) \to H^{i+2j}(X')$ is algebraic.
+\end{statement}
+
+This is Kleiman's 2.9 (the equivalence), his introduction (characteristic~$0$) and his 2.11 \cite{kleiman}; also André, 5.2.4.2 \cite{andre}. The implication (a) $\Rightarrow$ (b) is \q{sketched already} in the letter and is not on these leaves.
+
+\begin{proposition}[Lean: \lean{AlgebraicGeometry/Folder16}{inverse_mem_of_charpoly}, \lean{AlgebraicGeometry/Folder16}{inverse_Lefschetz_algebrique}]\label{prop:charpoly}
+Let $V$, $W$ be vector spaces over a field $K$, $V$ finite-dimensional, $F \subseteq K$ a subfield, and $\mathcal A_V$ a subring of $\operatorname{End}_K(V)$, stable under multiplication by $F$, whose elements have characteristic polynomials with coefficients in $F$. Then every invertible element of $\mathcal A_V$ has its inverse in $\mathcal A_V$. If $\mathcal A_{WV}$, $\mathcal A_{VW}$ are sets of linear maps with $\mathcal A_V\mathcal A_{WV} \subseteq \mathcal A_{WV}$ and $\mathcal A_{WV}\mathcal A_{VW} \subseteq \mathcal A_V$, and $u \in \mathcal A_{WV}$, $v \in \mathcal A_{VW}$ are bijective, then $v^{-1} \in \mathcal A_{WV}$.
+\end{proposition}
+
+With $v = L^{n-i}$ this is (b) $\Rightarrow$ $B(X)$, by the letter's Cayley--Hamilton argument. The hypothesis on characteristic polynomials is the first clause of (b), not $D(X)$ or $C(X)$. The characteristic-$0$ form of \row{16.44} is proved the same way with the comparison to rational cohomology as a hypothesis (\lean{AlgebraicGeometry/Folder16Formulaire}{rationalite_car_zero}, \lean{AlgebraicGeometry/Folder16Formulaire}{inverse_algebrique_car_zero}), and the consequence for classes in \row{16.45} is \lean{AlgebraicGeometry/Folder16Formulaire}{classe_algebrique_of_image}.
+
+\begin{statement}[16, pp.~50--54, Lemme \row{16.50} and Corollaire \row{16.51}]\label{st:BC}
+Let $A$ be a ring of endomorphisms of $H^*(X)$, stable under taking homogeneous components and under transposition, containing $L$ and, for $0 \le i < n$, a left inverse of $L^{n-i}$ on $H^i$. Then $A$ contains $\Lambda$ and the projections on the elementary factors $L^jP^i$. Consequently, $\Lambda$ is algebraic if and only if the inverses of the $L^{n-i}$ are, and then the projections on the $H^i(X)$ are algebraic: $B(X)$ implies $C(X)$.
+\end{statement}
+
+The page writes the operator as \q{$L$}; $\Lambda$ is meant. $B \Rightarrow C$ is Kleiman's 2.4 \cite{kleiman}, and is in \cite[p.~197]{grothendieck69} and \cite[5.4.2.1]{andre}.
+
+\begin{proposition}[Lean: \lean{AlgebraicGeometry/Folder16Graduation}{lemme_page_50}, \lean{AlgebraicGeometry/Folder16Graduation}{corollaire_page_50}]\label{prop:BC}
+Let $E$ be a ring graded by orthogonal idempotents $\pi_0, \dots, \pi_{2n}$ of sum~$1$, with a ring anti-automorphism $\tau$ such that $\tau(\pi_a) = \pi_{2n-a}$, and $\zeta \in E$ homogeneous of degree~$2$ with $\tau(\zeta) = \zeta$. Let $A \subseteq E$ be a subring stable under homogeneous components, with $\zeta \in A$ and, for each $i < n$, some $u_i \in A$ with $u_i\zeta^{n-i}\pi_i = \pi_i$. Then $\zeta$ has a primitive decomposition, $A$ contains every $\pi_a$ and every primitive projector, and $A$ contains a pseudo-inverse of $\zeta$ of degree~$-2$ satisfying \textup{(6.7)}. Conversely, such a pseudo-inverse in $A$ gives the $u_i$.
+\end{proposition}
+
+The statement is the page's; its proof is not. The page's step \q{$\zeta^{n-k}T_k$ est nul sur $H^j$, $j \neq k$} does not follow from the definition of $T_k$, which keeps the band $[k, 2n-k]$; the Lean proof goes through the uniqueness of inverses on the top degree, by the route of the page's no.~5 \row{16.50}.
+
+\subsection{The step of page 49}\label{sec:p49}
+
+\begin{definition}[16, p.~49, \row{16.47}]\label{def:AA}
+Let $\varphi : Y \to X$ be a smooth hyperplane section and $n = \dim X$.
+\begin{itemize}
+\item $A'(X)$: for $2i \le n-1$, a class of $H^i(X)$ whose restriction to $Y$ is algebraic is algebraic.
+\item $A''(X)$: for $2i \ge n-1$, every algebraic class of $H^{i+2}(X)$ is $\varphi_*$ of an algebraic class of $H^i(Y)$.
+\item $A'^0(X)$, $A''^0(X)$: the same in the critical dimension.
+\end{itemize}
+\end{definition}
+
+The Lean file indexes by codimension (classes in $H^{2r}$) where the page writes $H^i$: \lean{AlgebraicGeometry/Folder16Problem5}{APrime}, \lean{AlgebraicGeometry/Folder16Problem5}{ADoublePrime}, \lean{AlgebraicGeometry/Folder16Problem5}{APrimeZero}, \lean{AlgebraicGeometry/Folder16Problem5}{ADoublePrimeZero}, and \lean{AlgebraicGeometry/Folder16Problem5}{AZero} for $A^0(X)$: every algebraic class of $H^{2r+2}(X)$ is $L$ of an algebraic class of $H^{2r}(X)$ when $n = 2r+1$, and of $H^{2r+4}(X)$ is $L^2$ of one when $n = 2r+2$. The critical dimension is $2r = n-1$ or $2r = n-2$; for $n$ even the page's $A''^0$ (at $2r = n-2$) lies one step outside the range $2r \ge n-1$ of $A''$.
+
+\begin{statement}[16, p.~49, \row{16.47}]\label{st:trivial}
+$A'^0(X)$ is trivially implied by $A(X)$, and $A''(X)$ by $B(Y)$; for the second the page takes $y = \Lambda_Y\varphi^*(x)$.
+\end{statement}
+
+\begin{statement}[16, p.~49, \row{16.48}]\label{st:remark49}
+$A^0(T)$ follows from $A'^0(T)$ and $A''^0(T)$, by factoring the operator of the critical dimension through $\varphi^*$ and $\varphi_*$.
+\end{statement}
+
+\begin{statement}[16, p.~49, \row{16.49}]\label{st:prop49}
+$B(X)$ holds if and only if $B(Y)$, $A'^0(X \times X)$ and $A''^0(X \times X)$ hold; hence, by induction, $B(X)$ is equivalent to the conjunction of $A'^0$ and $A''^0$ for $X \times X$, $Y \times Y$, \dots, and likewise with $X \times Y$, $Y \times Z$, \dots
+\end{statement}
+
+If $A'^0$ and $A''^0$ were easier than $B$, Statement~\ref{st:prop49} would prove $B$ by induction on the dimension. The page does not say whether they are.
+
+\begin{remark}[a gap in Statement~\ref{st:trivial}]\label{rem:gap}
+By the page's own formula (5) of p.~32, $\varphi_*\Lambda_Y\varphi^*x = x - \sum_i p^X_ix$. For $n$ odd and $x$ in the critical degree $n+1$, this misses the component of $x$ on $L_XP^{n-1}(X)$, which $\varphi^*$ kills; so $y = \Lambda_Y\varphi^*x$ does not give $x = \varphi_*y$ in general. The choice $y = \varphi^*\Lambda_Xx$ works, but uses $B(X)$, which is what the induction is meant to reach \row{16.47}. This is checked by hand from the page's formulas. It is a gap in the proof, not a counterexample to $B(Y) \Rightarrow A''(X)$; what Lean proves in this direction is $A^0(X) \Rightarrow A''^0(X)$ for $n$ odd (\lean{AlgebraicGeometry/Folder16Problem5}{aDoublePrimeZero_odd_of_aZero}) and $A^0(X) \Rightarrow A'^0(X)$ under hard Lefschetz (\lean{AlgebraicGeometry/Folder16Problem5}{aPrimeZero_of_aZero}).
+\end{remark}
+
+\begin{proposition}[16, p.~49; Lean]\label{prop:aZero}
+Let $T$ be a classical Weil cohomology theory in the sense of Stacks, tag 0FGV \cite{stacks}, with algebraic classes the span of the image of the cycle class map; let $\varphi : Y \to X$ be a morphism of smooth projective varieties with $\dim X = \dim Y + 1 = n$, and $L_X$, $L_Y$ cup products with classes of $\mathrm{CH}^1$. Assume
+\begin{enumerate}
+\item[(i)] $L_X = \varphi_*\varphi^*$ and $L_X\varphi_* = \varphi_*L_Y$;
+\item[(ii)] for $n = 2r+2$, $\varphi^*$ is onto in degree $2r$ \textup{(weak Lefschetz)};
+\item[(iii)] for $n = 2r+1$, the algebraic classes $Z^r(Y)$ of $H^{2r}(Y)$ lie in $(Z^r(Y) \cap \operatorname{Im}\varphi^*) + (Z^r(Y) \cap \operatorname{Ker}\varphi_*)$.
+\end{enumerate}
+Then $A'^0(X)$, $A''(X)$ and $A^0(Y)$ imply $A^0(X)$. For $n = 2r+1$, if moreover $L_X$ is injective on $H^{2r}(X)$, then $A^0(X)$ in degree $r$ is equivalent to $A'^0(X)$ and $A''^0(X)$ in degree $r$. For $n = 2r+2$, $A'^0(X)$, $A''^0(X)$ and \textup{(i)}, \textup{(ii)} give only that every algebraic class of $H^{2r+2}(X)$ is $L_X$ of an algebraic class.
+\end{proposition}
+
+In Lean: \lean{AlgebraicGeometry/Folder16Problem5}{aZero_of} (the first assertion), \lean{AlgebraicGeometry/Folder16Problem5}{aZero_odd_iff} (the second), \lean{AlgebraicGeometry/Folder16Problem5}{lefschetz_surj_of_aPrimeZero_even} (the third), and \lean{AlgebraicGeometry/Folder16Problem5}{aZero_even_of} for the even case of the first. Two differences with the page should be read off this statement. For $n$ even, Lean does not prove Statement~\ref{st:remark49} as written: it needs $A''$ in the next degree and $A^0(Y)$, through $L_X^2 = L_X\varphi_*\varphi^* = \varphi_*L_Y\varphi^*$. For $n$ odd, it needs hypothesis~(iii), and the next proposition shows that the factorisation alone does not supply it.
+
+\begin{proposition}[Lean: \lean{AlgebraicGeometry/Folder16Problem5}{odd_step_fails_without_splitting}]\label{prop:split}
+Let $V = U = \Q$, $W = \Q^2$, $p = (1, 0) : V \to W$, $q = \mathrm{pr}_1 : W \to U$, with subspaces of \q{algebraic classes} $Z_V = 0$, $Z_W = \Q\cdot(1,1)$, $Z_U = \Q$. Then $q \circ p$ is bijective, $p$ is injective, $q$ is onto, $p$ and $q$ carry algebraic classes to algebraic classes, the analogues of $A'^0$ \textup{(}$p(x) \in Z_W \Rightarrow x \in Z_V$\textup{)} and $A''^0$ \textup{(}$q(Z_W) \supseteq Z_U$\textup{)} hold, and the analogue of $A^0$ \textup{(}$q p(Z_V) \supseteq Z_U$\textup{)} fails.
+\end{proposition}
+
+This is linear algebra, not a variety: it shows that the argument of the page needs more than the factorisation $L = \varphi_*\varphi^*$, and refutes neither Statement~\ref{st:remark49} nor $B$. The Weil cohomology of Proposition~\ref{prop:aZero} is taken from the Lean library StacksFrontier, an agent-written formalisation of parts of the Stacks project that its maintainers have not yet reviewed; hyperplane sections, weak and hard Lefschetz and the projection formula are hypotheses there, not theorems.
+
+\subsection{What is his own, and what is open}\label{sec:open}
+At the places of Kleiman 1968 read for the map (introduction, 2.1--2.14, 2A11, 3.1--3.16) and of André 2004 (listed in the bibliography), we found Statements~\ref{st:hyperplane}--\ref{st:BC}, and not the conditions $A'$, $A''$ of Definition~\ref{def:AA} nor Statements~\ref{st:remark49} and~\ref{st:prop49}. We did not check Grothendieck 1969 for them. The step of p.~49 is therefore the part of folder~16 that we cannot match with these texts, together with the gap of Remark~\ref{rem:gap}. This is a statement about what we read, not about the literature.
+
+The conjecture $B(X)$ is open in general. It is known for curves, surfaces, abelian varieties and varieties with a cellular decomposition \cite[introduction, 2A11]{kleiman}, \cite[5.2.4.5]{andre}, and for complete intersections and Grassmannians \cite[p.~197]{grothendieck69}; it is stable under products and hyperplane sections \cite[2.5, 2.12]{kleiman}. André records \q{quasiment aucun progrès} since \cite[5.2.4.5]{andre}. What would make the induction of p.~49 an attack on $B$ is collected in GAP issue~\#305 \cite{issue305}:
+\begin{enumerate}
+\item a correct proof of $B(Y) \Rightarrow A''(X)$, or a counterexample in an abstract model (Remark~\ref{rem:gap});
+\item for $n$ odd, whether hypothesis (iii) of Proposition~\ref{prop:aZero} holds in an actual Weil cohomology;
+\item a formal statement of Statement~\ref{st:prop49}, which needs algebraic cycles on products;
+\item above all, whether $A'^0$ and $A''^0$ are genuinely weaker than $B(X)$; if not, the induction moves the problem without reducing it.
+\end{enumerate}
+
+\section{Hodge, Tate, semisimplicity and the motivic Galois group}\label{sec:hodge}
+
+The implications in this section are claimed on the pages; the facts are quoted from the texts read, at the places given.
+
+\begin{statement}[10, p.~106, \row{10.94}; 12, p.~18, \row{12.25}; 13, pp.~29--39, \row{13.21}, \row{13.30}]\label{st:hodge}
+The Hodge conjecture is equivalent to the full faithfulness of the Betti--Hodge realisation, and to the equality of the motivic Galois group with the Mumford--Tate group.
+\end{statement}
+
+\begin{fact}[{\cite[7.2.1.3, 7.2.2.1]{andre}}]
+The Hodge conjecture is equivalent to the fullness of the Hodge realisation, and implies the standard conjectures. For all powers of $X$, the Hodge conjecture holds if and only if $B(X)$ holds and $\Gmot(X) = MT(H_B(X))$.
+\end{fact}
+
+Hodge implies $B$ in characteristic $0$ also in \cite[3.3]{kleiman}. The Hodge conjecture is open; it holds in degree~$2$ (Lefschetz's $(1,1)$ theorem, \cite[3.4]{kleiman}, \cite[7.2.1.4]{andre}). Lean has nothing on it. In folder~18 a boxed chain made \q{moyennant conj. de Hodge} (18, p.~35, \row{18.25}) is false without any conjecture, in a category of Artin--Tate motives (Section~\ref{sec:false}). The generalised Hodge conjecture appears as a motivic coniveau filtration \row{12.7}, \row{12.41}, \row{14.6}, and on \fac{15}, p.~204 \row{15.153}, in Hodge's form $\xi_\Q \cap F^\rho \cap f_\infty F^\rho$; the register records that form as false, citing a note of Grothendieck (1969) that we have not read.
+
+\begin{statement}[12, p.~11, \row{12.17}; pp.~11--12, \row{12.18}]\label{st:tate}
+With semisimplicity, the Tate conjecture is equivalent to the motivic Galois group being the Zariski closure of the image of Galois; in the margin, Tate and the standard conjectures give semisimplicity. Over a finite field the group is commutative.
+\end{statement}
+
+\begin{fact}[{\cite[7.3.1.3, 7.3.2.1, 7.3.3.1]{andre}}]
+Tate implies $B$. The Tate conjecture for all powers of $X$ together with semisimplicity is equivalent to the standard conjectures together with $\Gmot \otimes \Q_\ell$ being the Zariski closure of the image of Galois. Over $\F_q$, Tate with semisimplicity is equivalent to the orders of the poles of $\zeta$ being the ranks of the groups of numerical cycles, and implies homological = numerical equivalence.
+\end{fact}
+
+The Tate conjecture is open; for $H^1$ of abelian varieties with semisimplicity it is a theorem (Tate--Zarhin, Faltings, as cited in \cite[7.3.1.4]{andre}), and even the analogue of Lefschetz $(1,1)$ in degree~$2$ is not known in general \cite[7.3.1.4]{andre}.
+
+\begin{statement}[16, p.~48, \row{16.46}; 12, pp.~149--151, \row{12.110}]\label{st:semisimple}
+The category of motives should be semisimple; \q{down on earth}, $B(X)$ with the index condition $I(X \times X)$ should make the ring of algebraic correspondences on $X$ semisimple. Homological = numerical equivalence, with the index, makes the category semisimple and $T_\ell$ exact, faithful and conservative.
+\end{statement}
+
+\begin{fact}
+$B(X)$, $B(Y)$ and $I(X \times Y)$ give $\operatorname{Tr}(u'u) > 0$ for $u \neq 0$, hence semisimplicity \cite[3.11--3.13]{kleiman}, \cite[5.4.2.3]{andre}. $B$ and $I$ give $D$ \cite[3.9, 3.16]{kleiman}. Numerical motives over any field form a semisimple abelian category, and a category of motives for an adequate equivalence relation is semisimple abelian if and only if the relation is numerical equivalence \cite[Th.~1]{jannsen}; if the Künneth components are algebraic, numerical motives form a semisimple Tannakian category \cite[Cor.~2]{jannsen}.
+\end{fact}
+
+So semisimplicity of homological motives is equivalent to $D$, which is open \cite[5.4.1.1]{andre}. The Hodge-type conjecture $I$ is known in characteristic~$0$ \cite[Remark~(1)]{grothendieck69}, \cite[5.3.2.3]{andre}, and in every characteristic for codimension $0, 1, d-1, d$ \cite[5.3.2.3]{andre}.
+
+\begin{proposition}[Lean: \lean{AlgebraicGeometry/Folder12Forms}{isSemisimpleRing_of_trace_pos}; 12, p.~158]\label{prop:trace}
+A finite-dimensional $\Q$-algebra $A$ with a map $\sigma : A \to A$ such that the trace of left multiplication by $\sigma(u)u$ is positive for every $u \neq 0$ is semisimple.
+\end{proposition}
+
+This is the ring lemma behind Kleiman's 3.13, in the form of 12, p.~158 (\q{algèbres de Riemann}); $\sigma$ is any map, and the trace is that of the regular representation, not of $h^i$. The implication of Statement~\ref{st:semisimple} itself is not formalised.
+
+\begin{remark}[the letter of 1965]
+The carbon copy of the letter to Serre of 27~August 1965 (14, pp.~43--46, \row{14.28}--\row{14.32}) states Lefschetz- and Hodge-type conjectures \q{A}, \q{A$'$}, \q{A$''$}, \q{B} for cycles modulo algebraic equivalence, and derives from them a Künneth formula for cycles, integrality statements, the Weil conjectures except the absolute values, $\tau$-equivalence = numerical equivalence, and semisimplicity. For algebraic equivalence at least one of these consequences fails: Kleiman records Griffiths' announced counterexample to the equality of $\tau$-, homological and numerical equivalence \cite[p.~360, footnote]{kleiman}. The register cites counterexamples to A and A$'$ themselves from papers we have not read. Their homological forms are $A$, $B$, $I$, $D$. The letters $A'$, $A''$ of the letter are not those of Definition~\ref{def:AA}, and we do not compare them. Lean has only the inclusions between the equivalence relations of the table of p.~91 (\lean{AlgebraicGeometry/Folder14Cycles}{Folder14.CycleTable}).
+\end{remark}
+
+\section{Periods and the strong transcendence conjecture}\label{sec:periods}
+
+\begin{statement}[18, p.~10, boxed, \row{18.45}]\label{st:strong}
+Let $M$ be a motive over $k \subset \overline{\Q}$, $G$ its motivic Galois group, $g = \dim G$, and $b$, $u$, $\ell$ the dimensions of a subgroup $B'$ of $G$ \textup{(}a Borel subgroup in the example of p.~44\textup{)}, of its unipotent radical $U'$ and of a Levi subgroup $L'$ of it \textup{(}$u + \ell = b$\textup{)}. With the period points $\alpha$, $\beta$, $\gamma$ of the page and $K = k(\alpha,\beta)$: $\deg\mathrm{tr}\,K/k = g + u$. The page draws seven consequences, among them $\deg\mathrm{tr}\,k(\alpha)/k = g$ and $\deg\mathrm{tr}\,k(\beta)/k = u$.
+\end{statement}
+
+The box is headed \q{Conj. de transcendance forte}; it is not struck (facsimile; Book~II likewise). A \q{?} after \q{alors} is doubtful. The facing leaf (p.~11, \row{18.5}) states $\deg\mathrm{tr}\,k(g_0) = \dim G - 1$, with the remark that this contains Schneider's theorem for elliptic curves without complex multiplication; that leaf is crossed by two diagonals, and Book~II reads it as struck throughout. How the two normalisations relate is not said on the leaves.
+
+The first consequence, $\deg\mathrm{tr}\,k(\alpha)/k = \dim G$, is the period conjecture in its current form. Under $B$, the conjecture is equivalent to the equality of the transcendence degree of the periods with $\dim\Gmot$ together with the connectedness of the torsor of periods, and it implies the full faithfulness and semisimplicity of the de Rham--Betti realisation \cite[7.5.2.2]{andre}. It is open: beyond $\mathbb 1(-1)$, where it is the transcendence of $\pi$ \cite[7.5.1.3]{andre}, the only case known is that of elliptic curves with complex multiplication (Chudnovsky, as cited in \cite[7.5.2.3]{andre}); for an elliptic curve without complex multiplication it is open \cite[7.5.2.3]{andre}. The count with the Levi point~$\beta$ (the extra $u$) we did not find in \cite[7.5]{andre}.
+
+Lean states the elliptic case for curves without complex multiplication (18, p.~12, \row{18.7}) as a proposition, not proved: for a lattice with algebraic invariants $g_2$, $g_3$ and no complex multiplication, the periods $\omega_1$, $\omega_2$ and quasi-periods $\eta_1$, $\eta_2$ are algebraically independent over $\Q$ (\lean{AlgebraicGeometry/Folder18}{EllipticPeriodConjecture}).
+
+\begin{remark}[18, p.~44, \row{18.33}]
+For two non-isogenous elliptic curves $C$, $C'$ without complex multiplication the page bounds the transcendence degree of $K$ by $5$. With $K$ as defined on p.~10, Statement~\ref{st:strong} predicts $g + u = 7 + 2 = 9$, and p.~11 predicts $\dim G - 1 = 6$. On the facsimile he records the shortfall himself (\q{alors qu'on s'att.\ à \dots\ 6}). Which step gives $5$ is not on the leaf; the conjecture is open, so the gap refutes nothing. The row stays \emph{reading to check}.
+\end{remark}
+
+\begin{statement}[13, p.~47, \row{13.36}; p.~49, \row{13.41}]\label{st:double}
+The period conjecture implies that the de Rham--Betti \q{double lattice} determines the motive, and is equivalent to $V^G = V \cap g(\overline V)$; with the Tate or Hodge conjecture, over an algebraically closed field, the same holds.
+\end{statement}
+
+Lean proves only the inclusion $V^G \subseteq V \cap g(\overline V)$, in the form: in a set with a group action, an element of $B \subseteq \Lambda$ fixed by the group lies in $B \cap g\Lambda$ for every $g$ (\lean{AlgebraicGeometry/Folder13}{invariants_subset_inter_smul}); the equality, by Galois descent, is partial (\lean{AlgebraicGeometry/Folder13DoubleLattices}{fixed_inter_eq_invariants}). The full-faithfulness statement holds for $h^1$ \cite[7.1.7.5]{andre}.
+
+\section{The arithmetic expectations of folder 15 and integral motives}\label{sec:arith}
+
+Folder~15, \emph{Théorie arithmétique. Théorie de Galois des motifs (1965)}, dated by the archive 1965 to about 1977, works out what the category of motives over an arithmetic base should look like when its motivic Galois group is commutative, or nearly so.
+
+\begin{statement}[15, pp.~2--4, \row{15.3}; p.~99, \row{15.81}; p.~105, \row{15.84}, \row{15.85}]\label{st:fq}
+By the conjectures of Tate and Tate--Honda, the motivic Galois group of $\F_q$ is of multiplicative type with character group the Weil numbers. The \q{Conjecture fondamentale} \textup{(p.~99)} asserts that his necessary conditions on a Weil number are sufficient for it to occur, which would determine that group \textup{(}margin: \q{Th.\ d'existence de motifs sur $\F_q$}\textup{)}; its geometric form gives the motivic Galois group of $\overline{\F}_p$ \textup{(p.~105)}. A \q{Conjecture affaiblie} \textup{(p.~105)} asks only that some power of such a number be a Frobenius eigenvalue on a semisimple motive; his margin says it would follow from complex multiplication.
+\end{statement}
+
+As written on p.~4 the set defined is a monoid (effective motives); the group is the one it generates \row{15.3}. Over $\F_q$, Tate with semisimplicity is equivalent to the statement on poles of $\zeta$ above \cite[7.3.3.1]{andre}. The register cites, for weight~$1$ and for the description of the group under the Tate conjecture, papers we have not read; we do not use them.
+
+\begin{proposition}[Lean: \lean{NumberTheory/Folder15WeilNumbers}{weil_tfae}; 15, pp.~130--131, \row{15.106}]\label{prop:weil}
+For $Q \in \Q^*$ and $\lambda$ algebraic, the following are equivalent: \textup{(a)} $|\lambda_\alpha|^2 = Q$ for every conjugate $\lambda_\alpha$; \textup{(b)} $\lambda$ lies in a totally real field or in a CM extension of one, with $|\lambda|^2 = Q$; \textup{(b$'$)} the same with the field $\Q(\lambda + Q/\lambda)$; \textup{(b$''$)} $\lambda^2 - a\lambda + Q = 0$ with $a$ totally real and $4Q - a^2$ zero or totally positive; \textup{(c)} $\lambda$ lies in the maximal CM field $\mathbb L$, with $|\lambda|^2 = Q$.
+\end{proposition}
+
+His proof, as on the page. This is the arithmetic of Weil numbers that the conjectures of Statement~\ref{st:fq} rest on; it is not one of them.
+
+Pages 181--226 sketch motives with integral coefficients: canonical points $\xi_\ell$, $\xi_p$, $\xi_\infty$, $\xi_\Z$ of the motivic fundamental pro-torsor, a discrete motivic fundamental group $G_\xi(\Z)$, comparison and rigidity statements \row{15.146}--\row{15.164}. These are mostly his expectations, marked \q{sans doute}, \q{je pense}, \q{à vérifier}, not named conjectures; none of the texts we read constructs motives with integral coefficients. Two of them can be checked against the realisations of a variety over $\R$: on p.~202 \row{15.152}, both \q{à vérifier} hold there, the comparison between Betti and $\ell$-adic cohomology carrying $F_\infty$ to complex conjugation, and de Rham cohomology being the part of $H_B \otimes \C$ fixed by $F_\infty \otimes c$ \cite[0.2--0.3, Prop.~1.4]{deligne79}. On p.~214 \row{15.158}, full faithfulness of the realisation with integral data is derived from the Hodge and Tate conjectures. On p.~206 \row{15.154}, his own margin marks the claim that distinct places give non-isomorphic integral fibre functors as \q{faux}.
+
+\section{What is false on the pages as finally written}\label{sec:false}
+
+The register gives 17 rows the status \emph{refuted} and 12 the status \emph{corrected} (Table~\ref{tab:totals}). Table~\ref{tab:false} lists all 29, in the form in which the register reads them on the page. The evidence column records what each row says: \emph{T2} when the row records that both transcriptions read the statement as given, \emph{U} when the row records that it is not struck, \emph{F} when the facsimile was read for it. A dash means that the row says nothing on the point; it does not mean that the transcriptions disagree or that the passage is struck.
+
+Twenty-eight of the rows have a counterexample in Lean, in the model the row describes: a ring, a category of representations, a model of the page's own bounds. Where the model is not the geometric object of the page, the caveat column says so. One row, \row{10.97}, is checked by hand only. Several statements are questions or tentative definitions, and several are probably slips; the caveat column says which, and gives the reading under which the statement holds where the row gives one.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.05cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{The 29 statements refuted or corrected in the register. Folder and page; what fails; the Lean counterexample (and corrected form); evidence; caveat.}\label{tab:false}\\
+\toprule
+No. & Page & What fails & Lean & Ev. & Caveat\\
+\midrule
+\endfirsthead
+\toprule
+No. & Page & What fails & Lean & Ev. & Caveat\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{6}{@{}l}{\emph{Folder 10: tensor categories and representation rings}}\\
+10.97 & 10, 107 & Pre-Hodge structures form a semisimple category. & none (by hand: a weight-$0$ structure on $\Q^3$ with a subobject without complement) & --- & Probably polarisable Hodge structures are meant, for which it holds. \emph{Hand-checked only.}\\
+10.122 & 10, 128 & Question: is $B$ commutative when $A$ is? & \lean{RepresentationTheory/Folder10TensorCategories}{twisted_group_algebra_not_comm}, \lean{RepresentationTheory/Folder10TensorCategories}{pauli_not_coboundary} & --- & A question; answered no by his own p.~130. Characteristic $\neq 2$.\\
+10.141 & 10, 143 & (5) $A^uI^u(M) = M^{[G':G]}$. & \lean{RepresentationTheory/Folder10RepresentationRings}{res_ind_sgn_ne} & --- & Mackey's formula; $\langle(12)\rangle \subset \mathfrak S_3$, $M$ the sign.\\
+10.146 & 10, 146 & (26) $A(u)I(u) = I(u)A(u) = [G':G]$. & \lean{RepresentationTheory/Folder10RepresentationRings}{ind_res_one_ne} & T2 & Projection formula and Mackey's formula.\\
+10.148 & 10, 147 & (29) $A(u_{p,q})(\alpha*\beta) = \binom{p+q}{p}\alpha\boxdot\beta$; (30). & \lean{RepresentationTheory/Folder10RepresentationRings}{res_ind_sgn_ne} & --- & Mackey; $p = 2$, $q = 1$, $\alpha = \mathrm{sgn}$.\\
+10.150 & 10, 149 & (iii) $\frac{(2p)!}{(p!)^2}\alpha\beta = A(u_p)(\alpha*\beta)$. & \lean{RepresentationTheory/Folder10RepresentationRings}{res_ind_diag_ne} & --- & Mackey; $p = 2$, $\alpha = \beta = 1$.\\
+10.152 & 10, 151 & Lemme: forms with $\sigma^1 = \dots = \sigma^{n-1} = 0$, $\sigma^n$ given. & \lean{RepresentationTheory/Folder10RepresentationRings}{lemme_151_false}, \lean{RepresentationTheory/Folder10RepresentationRings}{lemme_151_false_of_three_le} & --- & False for genuine families, every $n \ge 2$; true for virtual ones, which is what the page needs.\\
+10.170 & 10, 181 & $i * \check\imath$ always has a component along $e$. & \lean{RepresentationTheory/Folder10RepresentationRings}{no_trivial_summand} & --- & Characteristic~$2$, $k[\Z/2]$. Transcriptions differ (\q{une unité} / \q{non nulle}); false for both.\\
+10.172 & 10, 183 & Rational representations of $k$ classified by nilpotent operators. & \lean{RepresentationTheory/Folder10RepresentationRings}{frobRep_not_exp} & --- & Characteristic $p$; his margin asks \q{Caractéristique 0 ?}.\\
+10.178 & 10, 188 & Table: $E_5 = \xi^4 - 3\xi^2 + 5$. & \lean{RepresentationTheory/Folder10RepresentationRings}{table_188} (corrected: $+1$) & T2 & A slip in a table.\\
+\multicolumn{6}{@{}l}{\emph{Folder 11: correspondences}}\\
+11.12 & 11, 24 & The smallest stable sub-functor is $A'(X) \cup \{1\} \cup \{\varphi(x_1,\dots,x_n)\}$. & \lean{AlgebraicGeometry/Folder11Correspondences}{pageSet_counterexample}; corrected \lean{AlgebraicGeometry/Folder11Correspondences}{Sub.gen_spec} & --- & Book~II's reading (\q{1 ou}); with finite sums, commutative case.\\
+11.22 & 11, 37 & Evaluation at a point is an equivalence onto Poincaré algebras. & \lean{AlgebraicGeometry/Folder11}{constFun_not_full}; corrected \lean{AlgebraicGeometry/Folder11}{evaluation_equivalence} & --- & True on \q{special} objects; commutative case.\\
+\multicolumn{6}{@{}l}{\emph{Folder 12: the category of motives}}\\
+12.5 & 12, 2 & $M = \coprod M'_i((n-i)/2)$. & \lean{AlgebraicGeometry/Folder12Weights}{page_two_twist_ne}; corrected \lean{AlgebraicGeometry/Folder12Weights}{twistWeight_corrected} & T2, F & Twist $(i-n)/2$.\\
+12.21 & 12, 15 & $\overline{i_1(\lambda)} = i_2(\lambda)$. & \lean{AlgebraicGeometry/Folder12Weights}{page_fifteen_conj_ne} & T2 & Notational: true as an identity of conjugate cocharacters, as his gloss says.\\
+12.37 & 12, 37--38 & $\xi$ of degree $1$. & \lean{AlgebraicGeometry/Folder12Weights}{SimpleClasses.xi_weight} & T2 & Inconsistent with $\Q(-1)$ of weight $2$ (p.~31); degree $2$.\\
+12.38 & 12, 38--39 & Table of $D_i \cap \Sigma^+_j$; $D_i/D_{i-1}$. & \lean{AlgebraicGeometry/Folder12Weights}{page_thirtynine_table_ne}, \lean{AlgebraicGeometry/Folder12Weights}{page_thirtynine_quotient_ne} & T2 & Recomputed with degree~$2$.\\
+12.65 & 12, 72 & For $i = 1$, \q{i.e.} $-2 \le \rho \le 1$. & \lean{AlgebraicGeometry/Folder12Weights}{page_seventytwo_ne}; corrected \lean{AlgebraicGeometry/Folder12Weights}{window_iff} & T2, U, F & The vanishing stated is weaker and holds.\\
+12.75 & 12, 90 & $L : R(\mathbb N, k) \to 1 + tk[[t]]$ injective. & \lean{AlgebraicGeometry/Folder12Weights}{page_ninety_not_injective} & T2, U, F & $\mathbb N$ and $\Z$ are overwritten on pp.~89--90; $\mathbb N$ is read. With $\Z$ ($f$ invertible) it is injective.\\
+12.95 & 12, 115 & Summary line: level $\le \inf(i, 2n-2-i)$. & \lean{AlgebraicGeometry/Folder12ImmersionLevel}{not_summary_bound} & --- & Lean: in a model of the page's bounds. Geometric case by hand (punctured cone over a plane cubic). P.~119 has the right bound (\lean{AlgebraicGeometry/Folder12ImmersionLevel}{level_le_sharp}).\\
+\multicolumn{6}{@{}l}{\emph{Folder 13: the motivic Galois group}}\\
+13.18 & 13, 24 & \q{on se convainc facilement} that $\mathfrak u$ is a Lie algebra. & \lean{AlgebraicGeometry/Folder13Connections}{not_lie_subalgebra}; corrected \lean{AlgebraicGeometry/Folder13Connections}{lieSpan_le_commutant} & U, F & Readings differ ($\mathfrak u$, $\mathfrak n$); neither struck. $\mathrm{GL}_2$ over $\Q(t)$. His own N.B.\ (the Lie algebra generated) is the corrected form.\\
+\multicolumn{6}{@{}l}{\emph{Folder 15: arithmetic theory}}\\
+15.46 & 15, 45 & $\F_{p^n} = \F_p[T]/\Phi_{p^n-1}(T)$, canonically. & \lean{NumberTheory/Folder15Arithmetic}{not_isField_adjoinRoot_cyclotomic}, \lean{NumberTheory/Folder15Arithmetic}{cyclotomic_eight_zmod_three} & T2, U, F & A tentative definition (\q{On veut s'en tirer}); $\F_3[T]/\Phi_8$ is not a field.\\
+\multicolumn{6}{@{}l}{\emph{Folder 16: hard Lefschetz}}\\
+16.5 & 16, 8 & \q{Donc l'unicité des $\pi_i$} from the graded ring. & \lean{AlgebraicGeometry/Folder16Graduation}{seule_famille_fausse}; corrected \lean{AlgebraicGeometry/Folder16Graduation}{unicite_lefschetz} & --- & Unique among gradings for which $L$ is Lefschetz.\\
+16.8 & 16, 9 & Théorème (v): the $\pi_i$ are the only family satisfying (1.1), (1.3). & \lean{AlgebraicGeometry/Folder16Graduation}{seule_famille_fausse}; corrected \lean{AlgebraicGeometry/Folder16Graduation}{unicite_lefschetz} & --- & $\Phi_0$ for $n = 1$.\\
+16.10 & 16, 12 & Margin: (iv) implies (ii). & \lean{AlgebraicGeometry/Folder16}{reciproque_trois_un_fausse} & --- & His own \q{Démonstration à fournir}. Lower-triangular $2 \times 2$ matrices.\\
+16.13 & 16, 13 & The exterior model satisfies (6.1), with $\Lambda_0$ the associated operator. & \lean{AlgebraicGeometry/Folder16}{lambda0_L0_un_ne_un} & --- & Over $\Z$, for $n \ge 2$; holds for $n = 1$. The form over $\Q$ is not formalised.\\
+16.16 & 16, 16 & Cor.: the $\pi_i$ determined by (1.1), (1.3); criterion $(w_iL^{n-i} - 1)\pi_{2n-i} = 0$. & \lean{AlgebraicGeometry/Folder16Graduation}{cor_page_16_tel_quel}, \lean{AlgebraicGeometry/Folder16Graduation}{seule_famille_fausse} & T2 & The criterion is probably a slip for the two conditions of $(6.3)_i$.\\
+\multicolumn{6}{@{}l}{\emph{Folder 18: motives and Hodge theory}}\\
+18.22 & 18, 34 & $H^*(X(\R), \Q) = V^f$. & \lean{AlgebraicGeometry/Folder18RealFrobenius}{real_points_ne_invariants} & T2, U & A conic with no real point. True for $X(\C)/\mathrm{conj}$, as in his margin of p.~39; $V \cap W = V^f$ holds (\lean{AlgebraicGeometry/Folder18RealFrobenius}{inter_twisted_eq}).\\
+18.25 & 18, 35 & Boxed: $f_\infty = 1 \iff M$ generated by the $\Q(-2n) \iff G \in \{\Gm, e\}$, \q{moyennant conj.\ de Hodge}. & \lean{AlgebraicGeometry/Folder18RealFrobenius}{frob_counterexample}, \lean{AlgebraicGeometry/Folder18RealFrobenius}{frob_counterexample_converse} & U & $\Q(-1) \otimes \varepsilon$; converse $\Q(-2) \otimes \varepsilon$. In Artin--Tate motives, no conjecture used.\\
+18.28 & 18, 37 & $f_{\infty M} = \id$ only if $M$ is a sum of powers of $\Q(2)$. & \lean{AlgebraicGeometry/Folder18RealFrobenius}{frob_counterexample} & U & Same counterexample.\\
+\end{longtable}
+}
+
+\begin{remark}[false clauses of partial rows]
+Some rows of status \emph{partial} contain a false clause and are not in Table~\ref{tab:false}. On 14, p.~107 \row{14.72}, the conclusion \q{bij.}\ for $\mathcal A^1(X) \to \mathcal A^1(Y)$ does not follow from the page's premises (Lean: \lean{AlgebraicGeometry/Folder14Cycles}{bijective_not_forced}; injectivity does, \lean{AlgebraicGeometry/Folder14Cycles}{injective_of_four}), and is false by a hand example at a three-dimensional node whose references the register has not checked. On 10, p.~121 \row{10.113} the absence of a fibre functor fails in characteristic~$2$. Statement~\ref{st:trivial} and the Lemme of p.~50 have gaps in their proofs (Remark~\ref{rem:gap}, Proposition~\ref{prop:BC}); the statements are not refuted. The errata of the register \cite{register} list the misprints that change a statement.
+\end{remark}
+
+\section{Status of this draft}
+
+Proved in Lean, under the hypotheses stated: Propositions~\ref{prop:boxed}, \ref{prop:charpoly}, \ref{prop:BC}, \ref{prop:aZero}, \ref{prop:split}, \ref{prop:trace}, \ref{prop:weil}, the inclusion after Statement~\ref{st:double}, and the 28 counterexamples of Table~\ref{tab:false}. Stated in Lean and not proved: the elliptic period conjecture. Not formalised: every Statement of this article, Remark~\ref{rem:gap} (by hand), and row \row{10.97} (by hand). Taken from the literature, at the places given: every Fact. No specialist has read this draft. The adversarial pass of the edition's review checklist has not been run on it.
+
+\subsection*{Use of language models}
+The transcriptions of the folders, the register, its Lean proofs, its reviews and their answers, the map of the conjectures and a first draft of this text were produced with language models of Anthropic's Claude family (Opus~5.5 among them), through Claude Code, under the author's direction. The register and its notes are working drafts: their verdicts are to be checked against the Lean code, which Lean checks mechanically, and against the facsimile. The references marked as read were read for the map at the places listed; the author takes responsibility for the text.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{andre} Y.~André, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, périodes)}, Panoramas et Synthèses~17, Société Mathématique de France, 2004. Read: table of contents; 5.1.1--5.1.1.4, 5.1.3, 5.2.1, 5.2.4--5.2.4.5, 5.3.2.2--5.3.2.3, 5.4.1--5.4.2.3 and the synoptic table (p.~59); 7.1.7.4--7.1.7.5; 7.2.1--7.2.2.1; 7.3.1--7.3.3.1; 7.5.1--7.5.3.
+\bibitem{deligne79} P.~Deligne, Valeurs de fonctions $L$ et périodes d'intégrales, in \emph{Automorphic forms, representations and $L$-functions}, Proc.\ Sympos.\ Pure Math.~33, part~2, Amer.\ Math.\ Soc., 1979, 313--346. Read: 0.2--0.3, Prop.~1.4.
+\bibitem{fonds} A.~Grothendieck, Fonds Grothendieck, Université de Montpellier, cotes 10--16 and 18, facsimiles at \url{https://grothendieck.umontpellier.fr/}.
+\bibitem{grothendieck69} A.~Grothendieck, Standard conjectures on algebraic cycles, in \emph{Algebraic Geometry (Internat.\ Colloq., Tata Inst.\ Fund.\ Res., Bombay, 1968)}, Oxford Univ.\ Press, 1969, 193--199. Read: \S\S2--4, Remarks (1)--(4).
+\bibitem{gap} M.~Hua, GrothendieckArchivesProofs, Lean~4 proofs of statements of the Montpellier notes, \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}, files \nolinkurl{Grothendieck/*/Folder1*.lean}, branch \texttt{main} of 21 December 2026.
+\bibitem{issue305} GrothendieckArchivesProofs, issue~\#305, \emph{The standard conjecture of Lefschetz type: Grothendieck's induction on hyperplane sections (folder 16)}, \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/305}.
+\bibitem{register} M.~Hua (ed.), \emph{Théorie des motifs}, register of folders 10--18, with the map of the conjectures, the errata and the reviews, \url{https://github.com/Commutator-IO/grothendieck-project/tree/main/docs/registers/theorie-des-motifs}.
+\bibitem{jannsen} U.~Jannsen, Motives, numerical equivalence, and semi-simplicity, \emph{Invent.\ Math.}\ 107 (1992), 447--452. Read: Th.~1, Cor.~1, Cor.~2, Remarks 1--2.
+\bibitem{kleiman} S.~L.~Kleiman, Algebraic cycles and the Weil conjectures, in \emph{Dix exposés sur la cohomologie des schémas}, North-Holland, 1968, pp.~359 ff. Read: introduction; 2.1--2.14; 2A11; 3.1--3.16.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \url{https://stacks.math.columbia.edu}, tag 0FGV.
+\end{thebibliography}
+\endgroup
+
+\appendix
+\section{The conjectures of folders 10--18}\label{app:table}
+
+One row per heading of the map \cite{register}, which lists every one of the 156 rows of status \emph{conjecture} under exactly one heading, and 21 rows of other statuses that state an implication between conjectures. \q{Stated} gives folder and pages (with the number of register rows when there are many); \q{Lean} names what is proved or stated; \q{Known} cites only the four texts read and Deligne 1979, at the places given. \q{Unchecked} means that the register row cites a reference we have not read.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+Conjecture & Stated & Implications he claims & Lean & Known (texts read)\\
+\midrule
+\endfirsthead
+\toprule
+Conjecture & Stated & Implications he claims & Lean & Known (texts read)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M. Category of pure motives (semisimple, Tannakian, realisations) & 10, pp.~68--139; 12, pp.~1--9; 13, pp.~26--28; 14, p.~2; 15, pp.~2, 83--87, 158--184; 18, pp.~4, 42 (27 rows) & The standard conjectures give it (12.1); motives describable by their realisations (18.1) & None (no motives in Lean) & Numerical motives: semisimple abelian; Tannakian if $C$ holds \cite{jannsen}. Homological motives with these properties: open (equivalent to $D$).\\
+S1. Lefschetz type $B$ (his $C(X)$ in 16) & 12, p.~2; 14, pp.~64--67; 16, pp.~32--54 (13 rows) & $B \Rightarrow C$; reductions to hyperplane sections; $B(X) \iff B(Y) + A'^0 + A''^0$ (\S\ref{sec:standard}) & Partial, in abstract settings: Propositions~\ref{prop:boxed}--\ref{prop:split} & Open. Curves, surfaces, abelian varieties, cellular varieties \cite{kleiman}, \cite[5.2.4.5]{andre}; complete intersections, Grassmannians \cite{grothendieck69}. Follows from Hodge (char.~$0$) and from Tate \cite{andre}.\\
+S2. Künneth type $C$ & 10, p.~123; 12, pp.~29--30, 151; 16, p.~47 & $C \Rightarrow$ rational traces independent of $\ell$ (12.31); gradings from the category (10.117) & $B \Rightarrow C$ in ring form (Proposition~\ref{prop:BC}) & Open in general; over finite fields (Katz--Messing, as cited in \cite[5.1.1.4]{andre}, \cite[Rem.~1]{jannsen}) and for abelian varieties \cite[2A11]{kleiman}. $B \Rightarrow C$ \cite[2.4]{kleiman}.\\
+S3. Hodge type $I$ & 12, pp.~40, 85--88, 160--166 & Axioms of positive forms $\Rightarrow$ their consequences (12.74, 12.119) & Ring lemma only (Proposition~\ref{prop:trace}) & Known in char.~$0$ \cite[Rem.~(1)]{grothendieck69}, \cite[5.3.2.3]{andre}; codim.\ $0, 1, d-1, d$ in every char.\ \cite[5.3.2.3]{andre}; open in char.~$p$.\\
+S4. $D$: homological = numerical & 12, pp.~1, 149--151; 14, p.~91 & $D$ + index $\Rightarrow$ semisimple, $T_\ell$ faithful (12.110) & Inclusions of the table of 14, p.~91 & Open \cite[5.4.1.1]{andre}. $B + I \Rightarrow D$ \cite[3.9]{kleiman}; char.~$0$: $A(X) \iff D(X)$ \cite[Rem.~(3)]{grothendieck69}.\\
+S5. Semisimplicity of motives & 12, pp.~145--158; 16, p.~48 & $B + I(X \times X) \Rightarrow$ correspondences semisimple (16.46) & Ring lemma only (Proposition~\ref{prop:trace}) & The implication: \cite[3.11--3.13]{kleiman}, \cite[5.4.2.3]{andre}. Homological motives semisimple iff $D$ \cite[Th.~1]{jannsen}.\\
+L. Lefschetz conjectures for cycles modulo algebraic equivalence (letter of 1965) & 14, pp.~43--46, 91, 105--127 (17 rows) & A$'$ $\Rightarrow$ A; A, B $\Rightarrow$ Künneth for cycles, $\tau$ = num, semisimplicity & Inclusions only (\lean{AlgebraicGeometry/Folder14Cycles}{Folder14.CycleTable}) & The consequence $\tau$ = num fails: \cite[p.~360, footnote]{kleiman} records Griffiths' announced counterexample. Counterexamples to A, A$'$: unchecked.\\
+H1. Hodge conjecture & 10, p.~106; 12, p.~18; 13, pp.~28--46; 15, p.~214; 18, p.~33 (12 rows) & Hodge $\iff$ realisation fully faithful $\iff$ $\Gmot = MT$ & None; 18.25 refuted without Hodge (Table~\ref{tab:false}) & Open; degree~$2$ known \cite[3.4]{kleiman}. Hodge $\Rightarrow$ standard conjectures; for all powers, Hodge $\iff B + \Gmot = MT$ \cite[7.2.1.3, 7.2.2.1]{andre}.\\
+H2. Generalised Hodge conjecture & 12, pp.~2--3, 41--42; 14, pp.~8--10; 15, p.~204 & The coniveau filtration is motivic (12.7, 12.41) & None & The form of 15, p.~204 is recorded as false by the register (unchecked). The corrected form is not treated in the places read.\\
+T1. Tate conjecture & 12, pp.~6--113 (14 rows); 13, pp.~13, 36, 46; 15, pp.~12, 184 & With semisimplicity, Tate $\iff$ $\Gmot$ = Zariski closure of Galois (12.17); over $\F_q$, $G$ commutative (12.18) & None & Open. $H^1$ of abelian varieties (as cited in \cite[7.3.1.4]{andre}). Tate $\Rightarrow B$; 12.17 is \cite[7.3.2.1]{andre}.\\
+T2. Motives over finite fields & 10, pp.~72--80; 15, pp.~2--4, 99--105 & \q{Conjecture fondamentale} determines the motivic group of $\F_q$ (15.81, 15.84) & Arithmetic of Weil numbers (Proposition~\ref{prop:weil}) & Open in all weights. Tate + semisimplicity over $\F_q$ \cite[7.3.3.1]{andre}. Weight~$1$: unchecked.\\
+G. Motivic Galois groups, open image & 12, p.~58; 13, pp.~40--43; 18, p.~48 & The Lie motive; its algebraic part zero (12.57) & None & Open-image form equivalent to Tate + semisimplicity + standard conjectures \cite[7.3.2.1]{andre}. Verdict on 12.57: unchecked.\\
+P. Period conjecture & 13, pp.~45--51; 18, pp.~10--12, 44, 58 (10 rows) & 18.5 $\Rightarrow$ 18.6; 18.45 $\Rightarrow$ seven degree counts; double lattice (13.36) & Stated: elliptic case; proved: an inclusion (\S\ref{sec:periods}) & Open; known for $\mathbb 1(-1)$ and CM elliptic curves \cite[7.5.1.3, 7.5.2.3]{andre}. Under $B$: \cite[7.5.2.2]{andre}.\\
+X. Mixed motives over a base & 12, pp.~22--47, 139--140 (14 rows) & Weights, levels, birational invariants from the six operations & None & Not settled in the places read.\\
+A. Absolute cohomology and arithmetic & 12, pp.~59--83 (7 rows) & Finiteness of $\Sha(\ell)$ $\iff$ Brauer form (12.66--12.67), close to BSD (12.69) & None & Not settled in the places read.\\
+Z. Integral motives, motivic $\pi_1$ & 15, pp.~190--222 (10 rows) & Hodge + Tate $\Rightarrow$ full faithfulness (15.158) & None & His expectations. For realisations over $\R$, 15.152 holds \cite[0.2--0.3, 1.4]{deligne79}.\\
+Q. Questions on tensor categories & 10, pp.~12--154 (13 rows) & --- & None & Not about motives; verdicts of the register rest on unchecked references.\\
+V. Modular varieties & 13, pp.~16--19 & Tate + Hodge $\Rightarrow$ a necessary condition (13.15) & None & Verdict of the register rests on unchecked references.\\
+\end{longtable}
+}
+
+\end{document}
