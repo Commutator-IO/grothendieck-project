@@ -4,8 +4,8 @@ A. Grothendieck, folder 133 of the Montpellier archive, « [Groupes de Witt et f
 groupes formels] : notes manuscrites (s.d.), tirés à part (1974) » (the title is the archivists',
 in brackets; the archive dates the folder « 1974-[à partir de 1975] »). 53 leaves, 38 pages in his
 hand transcribed. One chapter: every labelled statement of the folder with a verdict. The work is
-tracked in [issue #304](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/304)
-and in the folder's own GAP issue (linked from #304); the method is that of
+tracked in [issue #319](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/319)
+(folder 133 of the list of [#304](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/304)); the method is that of
 [#203](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/203) and
 [#235](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/235). The Lean files
 are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs)
