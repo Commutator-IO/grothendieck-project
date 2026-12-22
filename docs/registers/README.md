@@ -13,6 +13,7 @@ false statements found and the fresh-reader reviews.
 | [*Théorie des motifs*](theorie-des-motifs/README.md) | 10 to 18, without 17 | GAP issue [#235](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/235) |
 | [*Théorème de Jordan*](theoreme-de-jordan/README.md) | 71 | GAP issue [#316](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/316) |
 | [*Groupes de Witt et formes quadratiques, groupes formels*](groupes-de-witt/README.md) | 133 | GAP issue [#319](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/319) |
+| [*Polygones réguliers et polynômes cyclotomiques*](polygones-cyclotomie/README.md) | 78 | GAP issue #304 (folder 78) |
 
 The registers were kept in
 [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) (GAP)

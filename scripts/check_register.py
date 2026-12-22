@@ -88,6 +88,19 @@ def registers(gap):
             "chapters": 1,
             "partial_totals": False,
         },
+        {
+            "name": "polygones-cyclotomie",
+            "docs": DOCS / "polygones-cyclotomie",
+            "lean": sorted([p for p in (gap / "Grothendieck").glob("*/Folder78*.lean")
+                            if re.match(r"Folder78(?![0-9_])", p.name)]
+                           + [gap / "Grothendieck" / "Geometry" / "Folder85Factorisation.lean"]
+                           + list((gap / "Literature" / "Geometry")
+                                  .glob("Alderliefste2612_00011*.lean"))),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "78",
+            "chapters": 1,
+            "partial_totals": False,
+        },
     ]
 
 
