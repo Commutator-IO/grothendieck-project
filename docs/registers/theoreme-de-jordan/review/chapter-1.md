@@ -147,3 +147,35 @@ proves relative closedness, not that `U` is a component.
 *Action:* one clause each in the chapter.
 
 `python3 scripts/check_register.py --gap <detached worktree of GAP origin/main 8f1f0d7>`: OK.
+
+## Answers
+
+22 December 2026, GAP [#326](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/326)
+(squash-merged as `b6e786c`) and the edition commit that adds this section. Each claim was checked
+on the facsimile (pp. 5, 10, 11, 16, 29, 35, viewed only), in both transcriptions and in the Lean.
+Transcription corrections are recorded in `review/transcriptions.md` (« relu sur le fac-similé »)
+for the next revision of `transcripts/71/`, which goes through the transcription review queue and
+is not edited from the register.
+
+| Item | Answer |
+|---|---|
+| 71.5, M2 | Accepted. The facsimile reads « 6) Énoncé d'invariance de `𝒳` par rapport au remplacement de `K` par `K* ⊂ K` … pourvu que »; label, summary and § 1 of the chapter now say « invariance statement », with his margin « vérifier l'énoncé précis… ». *Not formalised* kept (the space `𝒳` is not set up). The README never said « immersion lemma »; § 1 of the chapter did, and is corrected. |
+| 71.3, M2 | Accepted: « imm[ersion] fermée » is legible; the joining word (« i.e. » / « c'est ») stays undecided, so *reading to check* stays. |
+| 71.2 | The second transcription's firm opening is cited. |
+| 71.15, M1 | Accepted. The superscript of the heading and of the three computed lines is the glyph of the index of `λ₂` and of the clear `t²` of the pencil lines; and the line `tᵏ(λ₂) = t(λ₁)` only fits `k = 2`. Four places in ours (heading, `t(λ₀)`, `t(λ₁)`, `t(λ₂)` lines), not five. *Partial* → *proved*: `t_t` is exactly the page's computation `t² = int(λ₁λ₂) = int(λ₀⁻¹)`. The heading's `int(λ₀)` against the computed `int(λ₀⁻¹)` (his convention `int(g)x = gxg⁻¹`) is said, and not called false. `t_cube_not_inner` lost its page attribute and its docstring now says it answered the earlier reading (#326); it is out of the row. Errata row, #316 and the Lean docstrings corrected. |
+| 71.18, M3 | Accepted. « Il revient au même de se donner » (facsimile, second transcription). New `eleven_same_data_false` (`@[montpellier "71, 11"]`, #326): `K = {0}`, `U_K = K`, `U'_K = ∅` satisfy the page's system, and the triple of 3) fails a) (`Ẇ = {0} ⊄ closure(U ∪ U') = ∅`). *Not formalised* → *corrected*, the correction being `three_pseudoPartition` (with `B ⊆ Ū`, `B' ⊆ Ū'`) and then `four_iff`; the converse direction is not formalised. The errata row says it is the gap of 3), not a second error. |
+| 71.33 | Accepted in part. The facsimile does not settle `T̊` / `T` in `Φ` (no ring visible over the `T`, a parenthesis plausible, the line crossed by the strokes of the struck passage). The errata row now holds only under our reading `T̊`; under the closed `T` the « missing » case is in `Φ`, since an edge meeting `]s', s''[` cannot cross `[s, s']` or `[s, s'']` and so has an endpoint in `T`. Disagreement: the review says « `t ≠ s` allowing a neighbour of `s` stands in both readings »; it is no defect, since `]s, t[ ⊆ Int Γ` already excludes the neighbours (`]s, s'[` is an edge). That clause is removed from the errata and the chapter. |
+| 71.32 | The reading divergence is in the row and in `review/transcriptions.md`; true in both readings (with the closed `T`, when every vertex of `Φ` lies on `]s', s''[` no edge enters `T̊`). |
+| 71.34 | The second transcription's struck ring in (i) is recorded as support for `Γ ∩ T`. |
+| 71.7, 71.9, 71.16, 71.25, M7 | One clause each: the dropped hypothesis `C_i ⊆ (K − Ū_i)⁻` (also in § 5); « immersion ouverte » proved as the inclusion; the last line of p. 11 derivable, not stated; `sixteen_b_isClopen` relative closedness, « `U` component » not proved. |
+| 71.10, 71.13 | The second transcription's last line of p. 7 and its underbraces on p. 9 are cited (the latter true by `three_V_eq`, `three_U_eq_compl_closure`). |
+| 71.14 | `review/transcriptions.md` no longer says « the Lean proves every link »; « closed in `B ∪ C` » and « sommand » are named as not stated. |
+| 71.24 | « ens : trois él. » is probable on the facsimile too; the caveat on more than three arcs is dropped. |
+| 71.39, 71.41 | Recorded: VII / VIII (ours kept); `>` / `≥` undecided (the sign is blackened on the facsimile). |
+| M4 | All the listed divergences now have a row in `review/transcriptions.md`. |
+| M5 | Reasons filled for 71.29, 71.35, 71.36, 71.38, 71.40, 71.43, 71.44 (and 71.24). 71.38 is noted as within reach of lean-pool's `exteriorRegion`; not done here. |
+| M6 | New row 71.31a (*not formalised*): the NB of p. 28 on Lemme V, true when `C` has interior; for `C` a segment « de part et d'autre » fails, not called false (two words illegible, and the mémoire uses the lemma for polygons with interior). Numbered with a suffix so that 71.32–71.44 keep their numbers. The marks of pp. 22, 30 and the pencil repair of p. 36 are named in the preamble of § 3 as corrections of the mémoire's definitions or notation, outside the count. |
+
+New totals for folder 71: proved 7, corrected 3, partial 5, not formalised 26, reading to check 4;
+45 rows (44 + 71.31a). `python3 scripts/check_register.py --gap` on a detached worktree of GAP
+`origin/main` (`63ef24c`, which contains #326): OK for this register.

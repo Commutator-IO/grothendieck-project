@@ -21,7 +21,8 @@ a path `Grothendieck/…`, an issue or a pull request number is one of GAP.
    number = our page + 1, checked on pp. 7, 9, 13; it also transcribes the mémoire).
 3. Our modernised reading, `transcripts/71/71.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile `archives/batches/71/`, consulted for the disputed places (pp. 7, 9).
+4. The facsimile `archives/batches/71/`, consulted for the disputed places (pp. 5, 7, 9, 10, 11,
+   16, 29, 35).
 
 The page decides. Sources 1 and 2 are two machine readings of it, neither checked throughout by a
 person. The statements are summarised in our words; the exact wording is on the page. The
@@ -55,8 +56,8 @@ checks the row against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 71 | 6 | 2 | · | 6 | 26 | · | 4 | · | · | · | 44 |
-| **Total** | **6** | **2** | **·** | **6** | **26** | **·** | **4** | **·** | **·** | **·** | **44** |
+| 71 | 7 | 3 | · | 5 | 26 | · | 4 | · | · | · | 45 |
+| **Total** | **7** | **3** | **·** | **5** | **26** | **·** | **4** | **·** | **·** | **·** | **45** |
 
 ## Errata and review
 
@@ -64,7 +65,8 @@ checks the row against the chapter.
   a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription, the second one
   and the facsimile differ, and which reading was kept.
-- `review/chapter-1.md`: the fresh-reader review, not yet done (the next step of the issue).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review (22 December 2026) and its
+  answers (GAP [#326](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/326)).
 
 ## Checking
 
