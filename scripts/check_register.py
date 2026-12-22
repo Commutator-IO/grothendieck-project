@@ -68,6 +68,16 @@ def registers(gap):
             "chapters": len(MOTIF_FOLDERS),
             "partial_totals": True,
         },
+        {
+            "name": "theoreme-de-jordan",
+            "docs": DOCS / "theoreme-de-jordan",
+            "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder71*.lean")
+                           if re.match(r"Folder71(?![0-9_])", p.name)),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "71",
+            "chapters": 1,
+            "partial_totals": False,
+        },
     ]
 
 
