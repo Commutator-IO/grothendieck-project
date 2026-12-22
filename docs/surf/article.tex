@@ -39,7 +39,7 @@
 
 \begin{document}
 \begin{abstract}
-Let $A/S$ be an abelian scheme of relative dimension~$2$ with dual $B$, and $\delta$ a section of $\NS_{A/S}$. The line bundles of class $\delta$ form a $B$-torsor $\Pic^\delta_{A/S}$; over a field $k$ its class is the class $c_\delta \in H^1(k, B)$ of Poonen and Stoll, who prove $2c_\delta = 0$. In undated notes on the construction of invertible sheaves on Picard schemes (Montpellier, folder~59), Grothendieck states that this torsor is trivial when the Euler characteristic $\chi(\delta)$ is even. We check his reading of the page on the facsimile, verify the arithmetic of his argument in Lean, and show that the method of the page cannot go beyond $2c_\delta = 0$ when $\chi(\delta)$ is odd. We then give an argument, independent of the compatibilities the page leaves open, that $c_\delta = 0$ when $\chi(\delta)$ is even, through the determinant of the Fourier--Mukai transform; its dimension count closes only in relative dimension~$2$. A consequence is that, for a genus-$2$ curve whose Jacobian has real multiplication by the maximal order of $\Q(\sqrt D)$ with $D \equiv 1 \bmod 8$, defined over the base field, the torsor $\Pic^1_C$ is trivial; we explain why the discriminants $D \not\equiv 1 \bmod 8$ escape the statement, and propose a test on curves of discriminant~$17$. This is a draft: the argument has not been checked by a specialist, and the test has not been run.
+Let $A/S$ be an abelian scheme of relative dimension~$2$ with dual $B$, and $\delta$ a section of $\NS_{A/S}$. The line bundles of class $\delta$ form a $B$-torsor $\Pic^\delta_{A/S}$; over a field $k$ its class is the class $c_\delta \in H^1(k, B)$ of Poonen and Stoll, who prove $2c_\delta = 0$. In undated notes on the construction of invertible sheaves on Picard schemes (Montpellier, folder~59), Grothendieck states that this torsor is trivial when the Euler characteristic $\chi(\delta)$ is even. We check his reading of the page on the facsimile, verify the arithmetic of his argument in Lean, and show that the method of the page cannot go beyond $2c_\delta = 0$ when $\chi(\delta)$ is odd. We then give an argument, independent of the compatibilities the page leaves open, that $c_\delta = 0$ when $\delta$ is a polarisation with $\chi(\delta)$ even, through the determinant of the Fourier--Mukai transform; its dimension count closes only in relative dimension~$2$. If that argument holds, it follows that, for a genus-$2$ curve whose Jacobian has real multiplication by the maximal order of $\Q(\sqrt D)$ with $D \equiv 1 \bmod 8$, defined over the base field, the torsor $\Pic^1_C$ is trivial; we explain why the discriminants $D \not\equiv 1 \bmod 8$ escape the statement, and propose a test on curves of discriminant~$17$. This is a draft: the argument has not been checked by a specialist, and the test has not been run.
 \end{abstract}
 
 \maketitle
@@ -58,7 +58,7 @@ That line is written on two heights at the bottom edge of the leaf, and an earli
 
 \subsection{The question}
 \begin{conjecture}[Problem~6 of \cite{problems}]\label{conj:main}
-Let $A/S$ be an abelian scheme of relative dimension~$2$ and $\delta$ a section of $\NS_{A/S}$ with $\chi(\delta)$ even. Then the $B$-torsor $\Pic^\delta_{A/S}$ is trivial.
+Let $A/S$ be an abelian scheme of relative dimension~$2$ and $\delta$ a polarisation, a section of $\NS_{A/S}$ that is relatively ample, with $\chi(\delta)$ even. Then the $B$-torsor $\Pic^\delta_{A/S}$ is trivial.
 \end{conjecture}
 
 The page's own proof depends on the compatibility of the isomorphism of page~11 with its analogue, which the margins of the folder ask to verify and which the folder does not establish. Section~4 gives an argument that does not need it.
@@ -151,7 +151,7 @@ Assume Conjecture~\ref{conj:main} over $k$. If $D \equiv 1 \bmod 8$, then $c_\th
 \end{corollary}
 
 \begin{proof}
-Write $1 = a + b$ as in Lemma~\ref{lem:split}. The classes $\delta_a$, $\delta_b$ are defined over $k$ with even Euler characteristic, so $c_{\delta_a} = c_{\delta_b} = 0$, and $c_\theta = 0$ by Lemma~\ref{lem:additive}. The last assertion is \S2.
+Write $1 = a + b$ as in Lemma~\ref{lem:split}. Replacing $a$ by $a - 2m$ and $b$ by $b + 2m$ for a large integer $m$ keeps both norms even, since $2\OD = \mathfrak p\mathfrak p'$, and makes $a$ totally negative and $b$ totally positive. Then $-\delta_a$ and $\delta_b$ are polarisations, defined over $k$, with even Euler characteristic, so $c_{-\delta_a} = c_{\delta_b} = 0$; and $c_\theta = c_{\delta_b} - c_{-\delta_a} = 0$ by Lemma~\ref{lem:additive}. The last assertion is \S2.
 \end{proof}
 
 For $D \not\equiv 1 \bmod 8$, Lemma~\ref{lem:split} shows that $\theta$ is not a sum of two classes of even Euler characteristic, and the statement predicts nothing about $c_\theta$.
@@ -169,10 +169,14 @@ Take a curve $y^2 = f(x)$ over $\Q$ with real multiplication by $\mathcal O_{17}
 \section{Status of this draft}
 Proved: Lemmas~\ref{lem:additive}, \ref{lem:two} and~\ref{lem:split}, and Propositions~\ref{prop:page} and~\ref{prop:gcd} (the two propositions also in Lean). Not checked by a specialist: the argument of Section~4, hence Conjecture~\ref{conj:main} and Corollary~\ref{cor:rm}. Not run: the test of Section~6. Nothing here claims that the statement was unknown, or was first stated in folder~59: the folder is undated, and the search for a criterion in terms of $\chi(\delta)$ beyond \cite{poonenstoll} found none.
 
+\emph{Note added, 20 December 2026.} The edition's findings record a route over a field that this draft does not use. Poonen and Rains show that for a self-dual homomorphism $\lambda\colon A \to \hat A$ over a field, if $\lambda(A[2])$ is étale of rank at most~$4$, then $c_\lambda = 0$ in $H^1(k, \hat A[2])$ \cite[Prop.~3.6(f)]{poonenrains}; on an abelian surface, $\chi(\lambda)$ even forces $\lambda(A[2])$ to have rank at most~$4$, a short step of a machine pass that no person has checked; Laga states the polarised case \cite[\S4.4]{laga}. If this holds, Conjecture~\ref{conj:main} is true over every field of characteristic $\ne 2$, for every class $\delta$ with $\chi(\delta)$ even, Corollary~\ref{cor:rm} holds over such fields without it, and the test of Section~6 cannot fail over $\Q$. What would remain open is the statement over a base and in characteristic~$2$. The draft has not yet been revised in this light.
+
 \begin{thebibliography}{9}
 \bibitem{elkieskumar} N.~D.~Elkies, A.~Kumar, K3 surfaces and equations for Hilbert modular surfaces, \emph{Algebra Number Theory} 8 (2014), no.~10, 2297--2411, \href{https://arxiv.org/abs/1209.3527}{arXiv:1209.3527}.
 \bibitem{lmfdb} The LMFDB Collaboration, The L-functions and modular forms database, genus~2 curves over~$\Q$, \url{https://www.lmfdb.org/Genus2Curve/Q/}, consulted 15 December 2026.
 \bibitem{mukai} S.~Mukai, Duality between $D(X)$ and $D(\hat X)$ with its application to Picard sheaves, \emph{Nagoya Math.\ J.} 81 (1981), 153--175.
+\bibitem{laga} J.~Laga, Polarizations, torsors and theta groups, \href{https://arxiv.org/abs/2510.24678}{arXiv:2510.24678v2}, 2025, \S4.4 and the proof of Prop.~4.13.
+\bibitem{poonenrains} B.~Poonen, E.~Rains, Self cup products and the theta characteristic torsor, \emph{Math.\ Res.\ Lett.} 18 (2011); \href{https://arxiv.org/abs/1104.2105}{arXiv:1104.2105v1}, Prop.~3.6(f) (Prop.~3.12 of the published version, as Laga numbers it).
 \bibitem{poonenstoll} B.~Poonen, M.~Stoll, The Cassels--Tate pairing on polarized abelian varieties, \emph{Ann.\ of Math.} (2) 150 (1999), 1109--1149.
 \bibitem{problems} M.~Hua, Open questions from Grothendieck's Montpellier notes: thirteen statements a formalisation could not reach, Hexagon \href{https://hexagonmath.org/2611.00125v4}{2611.00125v4}, Problem~6, p.~536.
 \end{thebibliography}
