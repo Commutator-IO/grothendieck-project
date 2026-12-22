@@ -275,3 +275,28 @@ ours (see the 62.25 line), and `review/transcriptions.md` has no p. 18 entry. Ev
 The leaves declared not his or without a statement (covers, blank pages, the Bourbaki n° 276 and
 n° 272 versos, the jottings of p. 46, the cancelled corollaries of p. 7, the cancelled p. 76) are
 correctly excluded; for the pencil words on the versos see M6.
+
+## Answers
+
+22 December 2026, GAP [#323](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/323)
+(squash-merged as `fdaf30e`) and the edition commit that adds this section.
+
+| Item | Answer |
+|---|---|
+| 62.34 (to correct), M2 | *Partial*: the note says only the fixed points (`p29_fixed`) and the table are in Lean, not that the six maps exhaust the automorphisms. |
+| 62.51 (to correct), M2 | *Partial*, not split: the formulas (10), (11) proved exactly (`p37_f`, `p39_f_sq`), the cover only fibre by fibre; `stabilizer_trivial_iff` (free exactly where `j ≠ 0, 1`) now cited. 62.54, 62.56 (*partial*, fibre by fibre) are consistent; 62.58 now cites `stabilizer_trivial_iff` too. |
+| 62.25, M10 | Variant of `62_scan019` in the note and in `review/transcriptions.md`. |
+| 62.27, M1 | One error, not three: the note and the errata row say the boxes follow exactly from the first line, which rests on p. 20. |
+| 62.29, M1 | The second slip is recorded: `Δ = ∏f′(xᵢ) = −disc`; consistent correction `Δ = −(4b³ + 27c²)`, as `jc` uses (row, errata, Divergence 1, and the docstring of `p20_prod` in #323). |
+| 62.39 | Note: the count is in the abstract `Perm (Fin 3)`; invariance and the semidirect product not stated. *Proved* kept. |
+| 62.64, 62.113, M7 | Errata rows renumbered (62.63 → 62.64, 62.115 → 62.113); 62.113's note punctuated. |
+| 62.74, M5 | Note: the page's Laurent coefficients `c₁`, `c₂` are replaced in Lean by their values `3G₄`, `5G₆` (62.80, 62.109 not formalised). |
+| 62.138 | The `J(i) = 0` half is not refuted in Lean (it needs `Δ ≠ 0`, absent from Mathlib; not short): said in the row, the errata and the docstring of `p92_g₃_square`; by hand it fails since `g₃(i) = 0` and `Δ ≠ 0` give `g₂(i)³ = Δ ≠ 0`. *Refuted* rests on the `ρ` half. |
+| M6 | His pencil notes on the Bourbaki versos are now rows, as the README's rule says: 62.29a (p. 21, the mathematical remark « … métrisables ! », *reading to check*), 62.31a (p. 23, the instruction « Dire que … », *not formalised*), 62.53a (p. 42, « topol. », *not formalised*). The README states the counting rule. |
+| M8 | (a) `j_eq_one_sub_jcl` lost its page attribute; (b) `kappa` now « 62, 27 »; (c) pure corrections carry no page (`p18_corrected`, `p20_prod` lost theirs; `p18_cubic_corrected`, `p69_rho_corrected`, `p93_dn_corrected` had none), counterexamples keep theirs. `p90_g` keeps « 62, 90 »: it also states `Σeᵢ = 0` and `g₃ = 4e₁e₂e₃`, which are on the page. All in #323; Divergence 10 updated. |
+| M9 | 62.76 and 62.129 now say « within reach of Mathlib »; 62.7 reworded (not formalised in its intended sense). |
+| M3, M4 | No action needed. |
+
+New totals for folder 62: proved 25, corrected 5, refuted 1, partial 26, not formalised 78,
+reading to check 6, suspect 9; 150 rows (147 + 62.29a, 62.31a, 62.53a). Register total: 194.
+`python3 scripts/check_register.py --gap` on GAP `origin/main` (`fdaf30e`): OK for this register.

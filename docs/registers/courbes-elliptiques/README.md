@@ -16,18 +16,23 @@ in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArc
 1. Our transcription, what is on the page: `transcripts/62/batch-0{1,…,5}.fr.tex`,
    `transcripts/63/batch-0{1,…,5}.fr.tex` in [this repository](../../../transcripts/).
 2. The second transcription, Book I of an independent edition, page by page in French (scan
-   number = our page + 1, checked on 63 pp. 65, 70, 74, 76, 79, 99 and 62 pp. 3, 18, 22, 92, 93).
+   number = our page + 1, checked on 63 pp. 65, 70, 74, 76, 79, 95, 97, 99 and 62 pp. 3, 18, 20,
+   22, 92, 93). It has no scan of 63 pp. 15–34: the pencil notes on Deligne's typescript
+   (63.1–63.9) rest on our reading alone.
 3. Our modernised readings, `transcripts/62/62.modern.tex` and `transcripts/63/63.modern.tex`:
    they explain and correct, and never replace the statement. Most slips of the classical part
    of 62 were found and checked there.
-4. The facsimile `archives/batches/6N/`, consulted for the disputed places (63 pp. 70, 74, 76;
-   view only).
+4. The facsimile `archives/batches/6N/`, consulted for the disputed places (63 pp. 70, 74, 76,
+   99; 62 p. 20; view only).
 
 The page decides. Sources 1 and 2 are two machine readings of it, neither checked throughout by a
 person. The statements are summarised in our words; the exact wording is on the page. Other
 authors' texts (Tate, Deligne, Atkin, a translator, Bourbaki drafts) are listed in the chapters,
-outside the count; his marks on them are counted, with the transcription's caution on the
-attribution of the pencil notes.
+outside the count; his notes on them are counted, with the transcription's caution on the
+attribution of the pencil notes: the pencil notes on Deligne's typescript and on the CM list
+(folder 63) and on the Bourbaki versos of folder 62 (62.29a, 62.31a, 62.53a). Marks without
+words (a bare « ? », a factorisation) and his copy-editing of a typed text (63, p. 75) are not
+counted.
 
 ## Chapters
 
@@ -53,14 +58,15 @@ think it false as written; a counterexample by hand stays *suspect* until it is 
 
 ### Totals
 
-Counted from the two status tables after the first pass (GAP #317, #321);
+Counted from the two status tables after the first pass (GAP #317, #321) and the answers to the
+fresh-reader review (GAP #323);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 63 | 9 | 4 | · | 13 | 13 | · | 1 | · | · | 1 | 41 |
-| 62 | 27 | 5 | 1 | 24 | 76 | · | 5 | · | · | 9 | 147 |
-| **Total** | **36** | **9** | **1** | **37** | **89** | **·** | **6** | **·** | **·** | **10** | **188** |
+| 63 | 10 | 4 | · | 13 | 15 | · | 1 | · | · | 1 | 44 |
+| 62 | 25 | 5 | 1 | 26 | 78 | · | 6 | · | · | 9 | 150 |
+| **Total** | **35** | **9** | **1** | **39** | **93** | **·** | **7** | **·** | **·** | **10** | **194** |
 
 Most *not formalised* rows of folder 62 are the classical theory of `ζ`, `σ`, `sn`, `cn`, `dn`
 and residues (pp. 60–96) and the scheme-theoretic draft (pp. 3–16, 29–53), for which Mathlib has
@@ -72,7 +78,8 @@ no theory; most *partial* rows have their algebraic core in Lean.
   the misprints that change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription, the second one
   and the facsimile differ, and which reading was kept.
-- `review/chapter-N.md`: the fresh-reader reviews, not yet done (step R of #315).
+- [review/chapter-1.md](review/chapter-1.md), [review/chapter-2.md](review/chapter-2.md): the
+  fresh-reader reviews (step R of #315), each closed by an « Answers » section.
 
 ## Checking
 

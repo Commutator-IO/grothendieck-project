@@ -161,3 +161,31 @@ his (Tate, Deligne, Atkin, the CM list, the Tate translation, the Bourbaki and S
 correctly excluded. His pencil marks on Deligne's typescript and on the CM list are counted; the
 SGA 4 corrections of p. 75 are editorial and rightly uncounted. The hand corrections on p. 91 of
 the Tate translation are attributed to no one by the transcription and rightly uncounted.
+
+## Answers
+
+22 December 2026, GAP [#323](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/323)
+(squash-merged as `fdaf30e`) and the edition commit that adds this section. The review had no
+« to correct »; every remark and main comment is answered below.
+
+| Item | Answer |
+|---|---|
+| 63.7 | Note now says what is in Lean (the non-reduced fibres over 2 and 3 only) and that « site modulaire » is the compactified one. *Partial* kept. |
+| 63.12 | Note records the missing prime on the second sum, a slip of the pen. |
+| 63.18, M4 | Note: facsimile at 400 dpi, reading certain, series absolutely convergent. The « sans certitude » of `batch-04.fr.tex` is lifted in `review/transcriptions.md` and left for the transcription's next revision (transcriptions are revised through their own review queue, not from the register). |
+| 63.22, M1 | Note gives the exact form `4ρσ = c̄c(αᾱ − 1)`, `c = ∫ω∧η`, and says the page's error is one global sign, which would vanish with `σ = +(1/2i)∫η₀η̄₀`; Divergence 1 and the errata row say so too. `p74_four_rho_sigma`, a pure correction, lost its page attribute (#323). |
+| 63.23, M1 | New `p76_page_false` (#323): « 0 ≤ αᾱ ≤ 1 » refuted inside the setting of p. 72, under every condition of pp. 72–74 (`ω̄ = αω + βη` on both periods, `β = −2i` purely imaginary, `ρ = 1`, `c = 1`, `4ρσ = 4`, `αᾱ = 5`). Cited in the row and the errata; `p76_bound_false` stays as the bare inequality. The note gives the by-hand growth of `αᾱ` for the curve. |
+| 63.25, M8 | *Proved*, with « d = 1 aside, a unit » in the note: the page says no `d` of the list is composite, which is true. Errata row removed. |
+| 63.30 | No change (the second transcription's « en chaque point » is the same statement). |
+| 63.33, M6 (b) | New row 63.33a (*reading to check*, second transcription only): `SL(2, ℤ/3)` and the two orbits of bases of `₃E`, true by count; variant added to `review/transcriptions.md`. |
+| M6 (c) | New row 63.33b (*not formalised*): the good-reduction sentence, with his own « (ni 3 ?) »; at 2, `y² + y = x³` (`Δ = −27`) by hand. |
+| M6 (a) | New row 63.28a (*not formalised*): the automorphism orders 24, 12, 4, 6 on the drawing of p. 95, true (Deligne's 6.9 (IV), (V), p. 29). |
+| 63.34, M2 | Note and Divergence 4 name the failing step, « B′ laisse chaque composante irréductible invariante »: the components form `G′/B′` and `N_{G′}(B′) = B′`, so B′ fixes one of the four. |
+| 63.39 | *Suspect* kept; the note adds that the page's argument breaks independently at that step. |
+| 63.40, M3 | Facsimile reading « d'indice » accepted: his slip, corrected by his own next line. Status *reading to check* → *corrected*; « 2-sous-groupe invariant » preferred to our « 2-Sylow » in `review/transcriptions.md`; Divergence 3 and errata updated. |
+| M5 | Said in the « Not his text » table, in §3's introduction, in the README (Sources) and in `review/transcriptions.md`: 63.1–63.9 rest on our reading alone; bare « ? » marks and the factorisations of p. 19 are not counted. |
+| M7 | `p74_four_rho_sigma` lost its attribute, so corrected forms of folder 63 now carry none (`p70_tau_middle`, `p70_tau_summand` already had none). The Hesse lemmas keep « 63, 97–99 »: `tangents_distinct` and `involution_transvection` are the model's counterexample to « égales », `factor` its evidence for the count of 63.33; Divergence 7 says so. |
+
+New totals for folder 63: proved 10, corrected 4, partial 13, not formalised 15, reading to check
+1, suspect 1; 44 rows (41 + 63.28a, 63.33a, 63.33b). `python3 scripts/check_register.py --gap`
+on GAP `origin/main` (`fdaf30e`): OK for this register.
