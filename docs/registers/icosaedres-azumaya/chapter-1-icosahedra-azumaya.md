@@ -43,14 +43,14 @@ arbitrary base. Thirteen stations, in the order of the pages:
 12. **(I bis)** (pp. 182–200): `Tr(xyz)`, `Tr(zyx)` as the roots of `τ² − Στ + Π`.
 13. **The cube** (pp. 202–220): linear relations between traces of products of four matrices.
 
-What Lean found, in short (section 5 has the detail). Fourteen statements are false as written,
-both transcriptions agreeing (one of them doubted on the page): the polarisation used on
+What Lean found, in short (section 5 has the detail). Thirteen statements are false as written,
+both transcriptions agreeing: the polarisation used on
 pp. 2–11, the product formulas of p. 27, `ρ(β) = u(β)ρ'` (p. 34), `Tr ρ = 1`, the value of `τ` and
-the boxed relation of pp. 69–70, two claims of polynomiality on p. 77 and the relation the page
-itself doubts, the corner of the trace matrix
-(p. 92), the gloss of p. 96, the equality of the two discriminants in every rank (pp. 101–102),
+the boxed relation of pp. 69–70, two claims of polynomiality on p. 77, the corner of the trace
+matrix (p. 92), the gloss of p. 96, the equality of the two discriminants in every rank (pp. 101–102),
 `Π` (p. 188) and the determinant of p. 218. In each case the corrected form is proved, and the
-conclusions the page draws from them survive. The doubt of p. 106 (does (iii) ⟹ (i) hold off a
+conclusions the page draws from them survive. The relation of p. 77 that his margin doubts holds
+in the case the margin restricts it to (commuting `x, y`) and is not counted. The doubt of p. 106 (does (iii) ⟹ (i) hold off a
 field or a reduced ring?) is settled for (iii) ⟹ (ii): over any commutative ring, for
 `B = k1 + ku + kv` a direct summand of `M₂(k)`, `uv ∈ B` iff `Q = 0`, because
 `det(1, u, v, uv) = −Q` in the elementary basis. The Theorem of p. 98, whose sufficiency the page
@@ -159,10 +159,12 @@ The identities of pp. 64–73 (`φ` nilpotent, the boxed formula of p. 67 up to 
 
 ### VIII. The function `δ` (pp. 75–77): 83.73–83.79
 
-The elementary properties of `δ` hold (83.74). The relation marked « À vérifier ! » (83.75) needs
-the term `2(κ − 2)`, `κ = Tr(xyx⁻¹y⁻¹)`; the polynomial `P` for the commutator « bien déterminé »
+The elementary properties of `δ` hold (83.74). The relation marked « si `x, y` commutent
+seulement ??? À vérifier ! » (83.75) holds for commuting `x, y`; in general it needs the term
+`2(κ − 2)`, `κ = Tr(xyx⁻¹y⁻¹)`, and it also holds for some pairs that do not commute; the polynomial `P` for the commutator « bien déterminé »
 (83.76) and the polynomials `P_{n,m}` (83.78) do not exist: two pairs with the same values of `δ`
-give different values. The questions of p. 75 and the boxed `δ(xyz) =? Q(…)` are outside the
+give different values. The relation between the ten `δ`'s of four elements (83.79) exists, by his
+own count of nine parameters. The questions of p. 75 and the boxed `δ(xyz) =? Q(…)` are outside the
 count.
 
 ### IX. Azumaya rank 4 (I) (pp. 80–99): 83.80–83.99
@@ -242,7 +244,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.17 | 18 | b) `ρᵢ`, `ρᵢ'` in terms of `σ`, `εᵢ` | braid relation | `Grothendieck.Folder83Braids.relations_b` | proved |  |
 | 83.18 | 18 | c)–e): `ρ₀³ = ρ₁³ = σ⁻² = ω`, `ω² = 1`, `ρ₀⁶ = 1`, `ρ₀'³ = 1`, `ρ₀' = ωρ₀`; margin « valables dans `SL(2, ℤ)` mais non dans … » | braid relation | `Grothendieck.Folder83Braids.relations_c`, `Grothendieck.Folder83Braids.relations_e`, `Grothendieck.Folder83Braids.sigma_pow_four_ne_one`, `Grothendieck.Folder83Braids.sl2z_relations` | proved | `ρ₀³ = σ⁻²` in `B₃`; `ω² = σ⁴ ≠ 1` in `B₃`; the rest in `SL₂(ℤ)`, as the margin says (second transcription: « non ds `S̃L(2, ℤ)` »). |
 | 83.19 | 18–19 | f)–m): each of the seven elements in terms of a pair | braid relation | `Grothendieck.Folder83Braids.pairs_generate` | partial | The expressions that the generation of 83.20 uses are checked; the lists are not checked entry by entry. |
-| 83.20 | 19 | N.B. (19.6.83): the 15 pairs not made of two `ρ` generate `H`; the four `ρ` do not generate `B₃` |  | `Grothendieck.Folder83Braids.pairs_generate`, `Grothendieck.Folder83Braids.B3_pairs_generate`, `Grothendieck.Folder83Braids.rhos_not_generate` | proved | « une » added by hand, confirmed on the facsimile (#155). |
+| 83.20 | 19 | N.B. (19.6.83): the 15 pairs not made of two `ρ` generate `H`; the four `ρ` do not generate `B₃` | braid relation | `Grothendieck.Folder83Braids.pairs_generate`, `Grothendieck.Folder83Braids.B3_pairs_generate`, `Grothendieck.Folder83Braids.rhos_not_generate` | proved | « une » added by hand, confirmed on the facsimile (#155). |
 | 83.21 | 19 | `B₃ ≃ ⟨ρ, σ ∣ ρ⁻³ = σ²⟩ ≃ ⟨ρ, ε₀ ∣ ρε₀ρ⁻¹ε₀ρ = 1⟩` |  | `Grothendieck.Folder83Braids.presentation_relations` | partial | The relations hold; the isomorphisms are not formalised. The name of the group is read `S𝒯⁺_{1,1}`, uncertain. |
 | 83.22 | 19 | `GL₂(ℤ)` as an extension of `ℤ/2` by `SL₂(ℤ)` « par division par la relation `ω = 1` » |  | — | not formalised | « Il faudrait expliciter »; dividing `B₃` by `ω = σ²` gives `PSL₂(ℤ)`, by `ω²` gives `SL₂(ℤ)` (the reading). |
 | 83.23 | 20 | `σ(ε₀) = ε₁`, `σ(ε₁) = ε₀`, `ρ₀⁻² = ρ₀'` each ⟺ braid relation; `ρ₁⁻² = ρ₁'` always | any group | `Grothendieck.Folder83Braids.conj_sigma_iff`, `Grothendieck.Folder83Braids.conj_sigma_iff'`, `Grothendieck.Folder83Braids.rho0_sq_iff`, `Grothendieck.Folder83Braids.rho1_sq` | proved | The page writes `ρᵢ²` for `ρᵢ⁻² = (ε₁ε₀)²`, `(ε₀ε₁)²`. |
@@ -257,7 +259,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.32 | 33 | (25) « formule fondamentale » (boxed) and its margin; (26) |  | `Grothendieck.Folder83SL2.fundamental` | partial | Over a field. |
 | 83.33 | 33–34 | (27)–(30): `ge₀(β)g⁻¹`, transporters, margin (one `β` suffices), (28') strict |  | `Grothendieck.Folder83SL2.conj_e0`, `Grothendieck.Folder83SL2.transporter_iff` | partial | Over a field; (30) by symmetry, not separately. |
 | 83.34 | 34 | (31)–(33): `e₁(γ)e₀(β)e₁(γ) = σ₀(β)` for `βγ = −1`; `ρ(β)³ = 1` |  | `Grothendieck.Folder83SL2.braid_equiv`, `Grothendieck.Folder83SL2.rho_cube` | partial | Over a field. |
-| 83.35 | 34 | (34): `ρ(β) = [[0, β], [−β⁻¹, −1]] = u(β)ρ'`, `ρ' = ρ(1)` |  | `Grothendieck.Folder83SL2.rho_cube`, `Grothendieck.Folder83SL2.rho_page_false` | refuted | The first equality holds; the second fails for `β = 2` over `ℚ`, read as a product (ours) or as the conjugate `u(β)(ρ')` (second transcription). |
+| 83.35 | 34 | (34): `ρ(β) = [[0, β], [−β⁻¹, −1]] = u(β)ρ'`, `ρ' = ρ(1)` |  | `Grothendieck.Folder83SL2.rho_cube`, `Grothendieck.Folder83SL2.rho_page_false` | refuted | The first equality holds; the second fails for `β = 2` over `ℚ`, read as a product (ours) or as the conjugate `u(β)(ρ')` (second transcription). Under the conjugate reading the slip is the exponent his margin of p. 31 warns about: `u(λ)(ρ') = ρ(λ²)` (by hand, not in Lean). |
 | 83.36 | 34 | (35), (37): the five conditions a)–e) are equivalent | `β` invertible | `Grothendieck.Folder83SL2.braid_matrix`, `Grothendieck.Folder83SL2.braid_equiv` | partial | Over a field. |
 | 83.37 | 35 | a)–c), (38), (39): the pairing `L₀ ⊗ L₁ ≃ Λ` read off the braid relation | `β` invertible | `Grothendieck.Folder83SL2.braid_iff` | partial | Over a field; needs `β` invertible (the difference has entries `±β(1 + βγ)`, `±γ(1 + βγ)`). |
 | 83.38 | 35–36 | (40) `(u₀^λ)^∨ = (u₀^∨)^{λ⁻¹}`; contrast with the linear transporter |  | `Grothendieck.Folder83SL2.dual_scale` | partial | Over a field. |
@@ -265,7 +267,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.40 | 38–40 | (b) non-commutative variant with bitorsors; Remarque p. 40 on the automorphisms |  | — | not formalised | Prose of p. 40 uncertain. |
 | 83.41 | 40–41 | four arrows: `u_{(i₁,i₂)(i₃,i₄)}`, relations (2), (3) |  | — | reading to check | The first factor of (3) is struck and its indices doubtful. |
 | 83.42 | 42 | (4)–(6): `ρ_{ijkl} = u_{ijlk}⁻¹u_{ijkl}`, `ρ_{ijlk} = ρ⁻¹`, invariance under double permutation |  | `Grothendieck.Folder83Rank4.cr_relations` | partial | In the model of four points of the line; the general case is not formalised. |
-| 83.43 | 43–44 | (7) `ρ_{ikjl} = 1 − ρ_{ijkl}` (« Faire vérification »); Prop.: a system of `u` comes from a quadralité iff the 24 relations (7) |  | `Grothendieck.Folder83Rank4.cr_relations` | partial | (7) holds for the classical cross-ratio; the Proposition is not proved on the page and not formalised. |
+| 83.43 | 43–44 | (7) `ρ_{ikjl} = 1 − ρ_{ijkl}` (« Faire vérification »); Prop.: a system of `u` comes from a quadralité iff the 24 relations (7) |  | `Grothendieck.Folder83Rank4.cr_relations` | partial | (7) holds for the classical cross-ratio of four points of a line; that his `ρ_{ijkl} = u_{ijlk}⁻¹u_{ijkl}` is that cross-ratio in the commutative case is the reading's identification. The Proposition is not proved on the page and not formalised. |
 | 83.44 | 44–45 | (8): `𝔖₄` acts through `𝔖₃` on `U(k)`; (9) `ρ` depends only on a « coin » | `End(Vᵢ)` commutative | `Grothendieck.Folder83Rank4.cr_relations` | partial | Model of four points of the line. `U(k)` read without certainty. |
 | 83.45 | 47 | `n`-alités in `Ens`: `n` pairwise orthogonal partitions |  | — | not formalised | For `n = 3` a Latin square, in general a net (the reading). |
 | 83.46 | 48–50 | incidence axioms (i)–(iv) |  | — | not formalised | A transversal design (the reading). |
@@ -278,12 +280,12 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.53 | 58 | `1 → SL₂(𝔽₅)/±1 → GL₂(𝔽₅)/±1 → 𝔽₅^* ≃ ℤ/4 → 1` |  | `Grothendieck.Folder83Icosahedron.gl_counts` | partial | Orders `480`, `120` and the cyclic `𝔽₅^*`; exactness is standard and not formalised. |
 | 83.54 | 58 | embedding into « `PGl(2, 𝔽₅) × 𝔽₅^*` (`≃ 𝔖₅`, ordre 120) », `G = Aut(I) × 𝔽₅^*` |  | — | reading to check | « PGl » is uncertain in ours, and as read the product has order 480; the second transcription attaches « ≃ 𝔖₅, ordre 120 » to the first factor only (`PGL₂(𝔽₅) ≃ 𝔖₅`), which is true. |
 | 83.55 | 58–59 | the quotient of order 8 acts on the four orientations as the group of a square; the two extensions as inverse images |  | — | not formalised |  |
-| 83.56 | 59–60 | congruence maps realised by `a ↦ a ⊗ a` in the nilpotent cone, compatible with `SL(E)/±1` not `GL(E)`; for `n = p` one class modulo `𝔽_p^*/𝔽_p^{*2}` |  | `Grothendieck.Folder83Rank4.phi_basic`, `Grothendieck.Folder83Rank4.phi_conj`, `Grothendieck.Folder83Icosahedron.nilpotent_classes` | partial | Identities over any commutative ring; the class statement for `p = 5` only. |
+| 83.56 | 59–60 | congruence maps realised by `a ↦ a ⊗ a` in the nilpotent cone, compatible with `SL(E)/±1` not `GL(E)`; for `n = p` one class modulo `𝔽_p^*/𝔽_p^{*2}` |  | `Grothendieck.Folder83Rank4.phi_basic`, `Grothendieck.Folder83Rank4.phi_conj`, `Grothendieck.Folder83Icosahedron.nilpotent_classes` | partial | Identities over any commutative ring; the class statement for `p = 5` only. Two declarations of a Literature file of GAP, the check of an AI-produced paper (`Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean`: M_matrix_sq, M_smul), also carry the tag « 83, 59–60 »; they repeat `phi_basic` in another normalisation, are not evidence for the page, and are outside this register's files. |
 | 83.57 | 61 | over `𝔽_p`, `p` odd: `C^*` splits into two classes, `λC_i^* = C_i^*` iff `λ ∈ k^{*2}`; canonical map structures; `A^*/k^*` acts |  | `Grothendieck.Folder83Icosahedron.nilpotent_classes`, `Grothendieck.Folder83Icosahedron.nilpotent_homothety` | partial | `p = 5` only. The page is heavily struck; margin « bien mystérieux » mostly illegible. |
 | 83.58 | 62 | for `p = 5` the structure is the bi-icosahedron |  | `Grothendieck.Folder83Icosahedron.nilpotent_graphs`, `Grothendieck.Folder83Icosahedron.nilpotent_edges` | partial | Local structure of both icosahedra on `C^*(e)`. |
 | 83.59 | 62–63 | universal map: `σ` (trace 0, det 1, order 4), `ρ_f` (trace −1, det 1, order 3), `σρ_f = ρ_s⁻¹` unipotent; faithful on `SL₂(ℤ)/±1`; reduction mod `n` |  | `Grothendieck.Folder83Braids.sl2z_relations` | partial | Orders in `SL₂(ℤ)`; faithfulness not formalised. « d'ordre 6 » is also written (the order of `−ρ_f`). |
-| 83.60 | 63 | margin: vertices the unipotents, edges the pairs with `Tr(uu') = −1` |  | — | reading to check | Margin oblique; as read, `Tr(ρ_s · σρ_sσ⁻¹) = 1`, and the added « `−σρ_sσ` » is not unipotent. |
-| 83.61 | 64–66 | `D = ku ≃ L^{⊗2} ⊗ ω⁻¹`; `φ^{λe} = λφ^e`; `D^*(λe) = λD^*(e)`; `C^* = ⊔ C^*(e)`; `φ^e` onto, `φ^e(λx) = λ²φ^e(x)` | `₂Pic(k) = 0` | `Grothendieck.Folder83Rank4.phi_basic`, `Grothendieck.Folder83Icosahedron.nilpotent_classes` | partial | Identities in `M₂(k)`; the partition for `p = 5`. |
+| 83.60 | 63 | margin: vertices the unipotents, edges the pairs with `Tr(uu') = −1` |  | — | reading to check | Margin oblique, re-read on the facsimile: the edges are the pairs `(ρ_s, σρ_sσ⁻¹)`, with « `−σρ_sσ` » written under it, as the same element (an equality in the second transcription; `σ² = −1`, so `−σρ_sσ = σρ_sσ⁻¹`, unipotent). What is doubtful is « `Tr uu' = −1` »: for `u = 1 + N`, `u' = 1 + N'`, `Tr(uu') = 2 + Tr(NN')`, which is `1` on the pair `ρ_s = [[1, 1], [0, 1]]`, `σ = [[0, −1], [1, 0]]` (by hand); `−1` is the value for the nilpotent parts (`trace_phi_mul`, the graph of p. 73), or for `ρ_s · σρ_sσ`. |
+| 83.61 | 64–66 | `D = ku ≃ L^{⊗2} ⊗ ω⁻¹`; `φ^{λe} = λφ^e`; `D^*(λe) = λD^*(e)`; `C^* = ⊔ C^*(e)`; `φ^e` onto, `φ^e(λx) = λ²φ^e(x)` | `₂Pic(k) = 0` | `Grothendieck.Folder83Rank4.phi_basic`, `Grothendieck.Folder83Icosahedron.nilpotent_classes` | partial | Identities in `M₂(k)`; the partition for `p = 5`. The convention `φ^{λe} = λφ^e` is the page's; in the explicit model `(x ∧ z)/e` of pp. 69, 73 (and by p. 64's own « `e⁻¹` est remplacé par `λ⁻¹e⁻¹` ») it is `φ^{λe} = λ⁻¹φ^e`; the class statements modulo squares do not see the difference (83.62 depends on it). |
 | 83.62 | 67 | boxed: `Θ(φ^e(x)) = det Θ · φ^e(Θx)`; compatible only on `SL(E)` |  | `Grothendieck.Folder83Rank4.phi_conj` | partial | In the explicit model `z ↦ (x ∧ z)x` the factor is `(det Θ)⁻¹`; the box agrees with the page's own convention `φ^{λe} = λφ^e` (p. 64). The point, compatibility exactly on `SL(E)`, holds either way. |
 | 83.63 | 67 | each class carries a canonical oriented triangular structure; a `λ`-orientation « qu'il faudrait expliciter » |  | — | not formalised |  |
 | 83.64 | 68 | Remarques 1°) `C^* ≠ ∅` only if `M ≃ End(k ⊕ L)`; 2°) an edge exists iff `M ≃ M₂(k)` |  | — | not formalised |  |
@@ -297,15 +299,15 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.72 | 73 | `φ(x)φ(y) = ((x∧y)/e) y ⊗ x`; `Tr(uv) = −((x∧y)/e)²`; `x ∧ y = ±e ⟺ Tr uv = −1` (boxed); triangles |  | `Grothendieck.Folder83Rank4.trace_phi_mul`, `Grothendieck.Folder83Rank4.trace_phi_mul_eq_neg_one_iff` | proved | The equivalence over a domain. |
 | 83.73 | 75 | three bracketings of `δ(xyzt)` give two relations between ten quantities |  | — | not formalised | Rests on the polynomial `Q` of p. 77, asked with « ? ». |
 | 83.74 | 77 | `δ` well defined on `A^*/k^*`, central, even, `δ(1) = 0`, `δ(x²) = δ(x)² + 4δ(x)` | field | `Grothendieck.Folder83Rank4.delta_smul`, `Grothendieck.Folder83Rank4.delta_mul_comm`, `Grothendieck.Folder83Rank4.delta_inv`, `Grothendieck.Folder83Rank4.delta_one`, `Grothendieck.Folder83Rank4.delta_sq` | proved |  |
-| 83.75 | 77 | `δ(xy) + δ(xy⁻¹) = δ(x)δ(y) + 2(δ(x) + δ(y))`, « si `x, y` commutent seulement ??? — À vérifier ! » |  | `Grothendieck.Folder83Rank4.page77_relation_false`, `Grothendieck.Folder83Rank4.fricke_corrected` | corrected | The page doubts it. Exact form: `+ 2(κ − 2)`, `κ = Tr(xyx⁻¹y⁻¹)`; fails for two transvections. |
+| 83.75 | 77 | `δ(xy) + δ(xy⁻¹) = δ(x)δ(y) + 2(δ(x) + δ(y))`, « si `x, y` commutent seulement ??? — À vérifier ! » |  | `Grothendieck.Folder83Rank4.page77_relation_of_commute`, `Grothendieck.Folder83Rank4.page77_relation_noncomm`, `Grothendieck.Folder83Rank4.delta_relation_defect`, `Grothendieck.Folder83Rank4.fricke_corrected`, `Grothendieck.Folder83Rank4.page77_relation_false` | proved | The margin, linked to the relation by a stroke (both transcriptions; facsimile), restricts it to commuting `x, y` with « ??? » and « À vérifier ! », so the page does not assert it in general: not counted as false. It holds for commuting `x, y`. Exactly, `δ(xy) + δ(xy⁻¹) = δxδy + 2(δx + δy) + 2(κ − 2)`, `κ = Tr(xyx⁻¹y⁻¹)`: it fails in general (two transvections) and also holds for some pairs that do not commute (`[[1, 1], [0, 1]]`, `diag(2, 1)`), so the « seulement » he queries is too strong. |
 | 83.76 | 77 | `(x*y)² − P(δx, δy, δ(xy)) x*y + 1 = 0`, `P ∈ ℤ[X, Y, Z]` « bien déterminé » |  | `Grothendieck.Folder83Rank4.no_commutator_polynomial` | refuted | Two pairs with the same `δ`'s force `P = 3` and `P = 27`. |
 | 83.77 | 77 | `δ(xⁿ) = P_n(δ(x))`, `P_n = P_{−n}` | field | `Grothendieck.Folder83Rank4.delta_sq`, `Grothendieck.Folder83Rank4.delta_inv` | partial | `n = 2` and `n = −1`. |
 | 83.78 | 77 | `δ(xⁿyᵐ) = P_{n,m}(δx, δy, δ(xy))`, and for any monomial |  | `Grothendieck.Folder83Rank4.no_delta_inv_polynomial` | refuted | Fails for `(n, m) = (1, −1)`: same `δ`'s, `δ(xy⁻¹) = −3` and `45`. |
-| 83.79 | 77 | four elements: a relation with integer coefficients between the ten `δ(xᵢ)`, `δ(xᵢxⱼ)` |  | — | not formalised | « il doit y avoir »; the reading thinks it cannot exist in this form. |
+| 83.79 | 77 | four elements: a relation with integer coefficients between the ten `δ(xᵢ)`, `δ(xᵢxⱼ)` |  | — | not formalised | « il doit y avoir »: right. Four elements of `G = PGL₂` modulo conjugation depend on `4·3 − 3 = 9` parameters (his « neuf paramètres »), so ten invariant functions are algebraically dependent over `ℚ`, and clearing denominators gives integer coefficients (by hand; the same count as « 14 fonctions … dimension 13 » on p. 192). What cannot exist is the polynomial `Q` of the boxed `δ(xyz) =? Q(…)` (`τ` is a root of a quadratic, pp. 188–191); the footnote of the modern reading that says otherwise for the ten-term relation is to be corrected there. |
 | 83.80 | 80 | (1)–(3) for Azumaya of rank 4: `Tr` linear, `det` multiplicative, Hamilton–Cayley, polarisation |  | `Grothendieck.Folder83Rank4.det_add_fin_two`, `Grothendieck.Folder83Rank4.sq_eq` | partial | In `M₂(k)`; (2) has « `= 1` » for `= 0` (both transcriptions). |
 | 83.81 | 80 | Remarque: (1), (2) ⟹ (3) if `2` invertible, via (4) |  | `Grothendieck.Folder83Rank4.trace_sq_of_hc`, `Grothendieck.Folder83Rank4.det_add_of_sq_trace` | partial | (4) holds; the argument uses the symmetry `Tr(uv) = Tr(vu)`, which is a hypothesis in Lean. |
 | 83.82 | 81 | (5), (6), (6'); « `vu ≡ uv` mod `k + ku + kv` » | (1)–(3) | `Grothendieck.Folder83Rank4.polarise` | proved | (6') gives `vu ≡ −uv`: misprint, both transcriptions. |
-| 83.83 | 81–82 | Prop.: the submodule spanned by `1, u, v, uv` is a subalgebra | (1)–(3) | `Grothendieck.Folder83.realise_mulM` | proved |  |
+| 83.83 | 81–82 | Prop.: the submodule spanned by `1, u, v, uv` is a subalgebra | Hamilton–Cayley, `Tr` linear | `Grothendieck.Folder83.realise_mulM` | proved | The page assumes (1)–(3); the Lean needs neither (3) nor `Tr 1 = 2`. |
 | 83.84 | 83–84 | `M(b, c; b', c'; t)`: table, associativity, `det` multiplicative, (2), (3) |  | `Grothendieck.Folder83.mulM_assoc`, `Grothendieck.Folder83.hamilton_cayley`, `Grothendieck.Folder83.nrdM_mulM`, `Grothendieck.Folder83.v_mul_u` | proved |  |
 | 83.85 | 85 | Lemme: `Θ ↦ Tr(uΘ(v))` is dominant | `k[u]`, `k[v]` étale | — | not formalised |  |
 | 83.86 | 85–87 | `ρ = λ + λ⁻¹`; formula (11), (**), (11'), the characteristic-2 form, `b = b' = 0` |  | `Grothendieck.Folder83Rank4.rho_identity`, `Grothendieck.Folder83Rank4.rho_line_two`, `Grothendieck.Folder83Rank4.rho_sub_two`, `Grothendieck.Folder83Rank4.rho_char_two` | partial | The algebraic identities; the cross-ratio of the fixed points is not formalised. P. 86 writes « `P − 2Q` partout `≠ 2` » (the reading: `δδ'` invertible). |
@@ -317,7 +319,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.92 | 94 | discriminant of `Tr(xy)` on `1, u, v` is `−2Q`; reduced discriminant of `det` is `−Q` (« Vérifier si c'est ça ? — Oui ») |  | `Grothendieck.Folder83.deltaPB_eq`, `Grothendieck.Folder83Rank4.disc_trace_B` | proved |  |
 | 83.93 | 94 | `Q` not invertible ⟹ an isotropic `Θ ⊥ 1, u, v`, so `u, v` in a common Borel |  | `Grothendieck.Folder83Rank4.mem_span_iff_Q_eq_zero` | partial | In `M₂(k)`: `Q = 0` gives `uv ∈ k + ku + kv`; Borels as isotropic lines not formalised. |
 | 83.94 | 95 | if `2` is invertible and `b² = 0`, `α`, `β` exist; not in characteristic 2 (« ça coince ») |  | `Grothendieck.Folder83Rank4.exists_of_two_unit`, `Grothendieck.Folder83Rank4.two_eq_zero_obstruction`, `Grothendieck.Folder83Rank4.two_eq_zero_example` | proved |  |
-| 83.95 | 96 | `Tr(ux) = 0 ⟺ x` normalises `B_u` « [i.e. `[x, u] = 0`] » | `u` nilpotent | `Grothendieck.Folder83Rank4.trace_E12_mul_eq_zero_iff`, `Grothendieck.Folder83Rank4.not_commute_of_trace_eq_zero` | corrected | The main equivalence holds (for `u = E₁₂`); the gloss is false (both transcriptions). « `k ⊕ ku ⊕ kuv` » for `k ⊕ ku ⊕ kv` follows. |
+| 83.95 | 96 | `Tr(ux) = 0 ⟺ x` normalises `B_u` « [i.e. `[x, u] = 0`] » | `u` nilpotent | `Grothendieck.Folder83Rank4.trace_E12_mul_eq_zero_iff`, `Grothendieck.Folder83Rank4.not_commute_of_trace_eq_zero` | corrected | The main equivalence holds (for `u = E₁₂`); the gloss is false (both transcriptions). The next line, « `u, v` engendrent une sous-alg. de Borel `k ⊕ ku ⊕ kuv` » (`kuv` on the facsimile), is loose but not a misprint: in `M₂` over a field, `u, v` nilpotent with `Tr(uv) = 0` lie on one line and `uv = 0`, while in the abstract `M(0, 0, 0, 0; 0)` it is `k ⊕ ku ⊕ kuv` that is a subalgebra; reading `kv` would repair nothing. His conclusion (`M(0, 0, 0, 0; 0)` is not Azumaya) is unaffected. |
 | 83.96 | 97 | Prop.: `M(0, 0, 0, 0; t)` Azumaya iff `t ∈ k^*` |  | `Grothendieck.Folder83.MAlg.isAzumaya_nilpotent_iff` | proved |  |
 | 83.97 | 97 | case `δ ≠ 0`, `δ' = 0`: reduce to `b' = c' = 0` « [un peu court !!] », `Q = t²` |  | `Grothendieck.Folder83.MAlg.isAzumaya_iff`, `Grothendieck.Folder83Rank4.Q_of_nilpotent` | proved |  |
 | 83.98 | 98 | Th.: `M` Azumaya iff `Q` invertible |  | `Grothendieck.Folder83.MAlg.isAzumaya_iff`, `Grothendieck.Folder83.MAlg.isAzumaya_iff_deltaPB`, `Grothendieck.Folder83.MAlg.isAzumaya_iff_ne_zero` | proved | Sufficiency is not written on p. 99; Lean proves it on any commutative ring, characteristic 2 included. |
@@ -354,7 +356,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.129 | 137 | `S̃ = δ⁻¹(0)` a quadratic covering; `X ×_S X' → S̃`; `X ∧ X'` when étale |  | `Grothendieck.Folder83.Stilde_rank`, `Grothendieck.Folder83.productMap_star` | partial |  |
 | 83.130 | 137–139 | `t_{φ,φ'}` is a twist and a root of `Q`, the other root `bb' − t` |  | `Grothendieck.Folder83.twist_root`, `Grothendieck.Folder83.twist_conj`, `Grothendieck.Folder83.twist_one_left`, `Grothendieck.Folder83.twist_one_right` | proved | The constant term of `Q` is miswritten `b²b' + b'²b − 4cc'` on p. 138. |
 | 83.131 | 140–141 | involution `T ↦ T'`, `Tr(u'v) = Tr(uv')`, `t ↦ bb' − t`, the involution of `S̃` |  | `Grothendieck.Folder83.Q_invol`, `Grothendieck.Folder83.twist_conj`, `Grothendieck.Folder83Rank4.trace_conj_mul` | proved |  |
-| 83.132 | 141–142 | Prop.: if `(2, δ, δ') = 1`, `X × X' → X ∧ X'` finite locally free of rank 2, the quotient by `σ × σ'`; étale criteria |  | — | partial | The algebraic core is in folder 84's Lean file (`Grothendieck.Folder84.invariants_of_span_eq_top`); the geometry is not formalised. |
+| 83.132 | 141–142 | Prop.: if `(2, δ, δ') = 1`, `X × X' → X ∧ X'` finite locally free of rank 2, the quotient by `σ × σ'`; étale criteria |  | — | partial | The algebraic core is in folder 84's Lean file (`Grothendieck.Folder84.invariants_of_span_eq_top`); the geometry is not formalised. The Lean column is empty because that declaration is outside this register's files. |
 | 83.133 | 142–143 | `H ∧ H'` with basis `1, u * v`: `Tr = bb'`, `det`, `disc = δδ'`, `t_{φ,φ'} = (φ ⊗ φ')(u * v)`, `(u * v)' = u' * v = u * v'` |  | `Grothendieck.Folder83.star_root`, `Grothendieck.Folder83.conjL_star`, `Grothendieck.Folder83.conjR_star`, `Grothendieck.Folder83.productMap_star`, `Grothendieck.Folder83.twist_eq_productMap` | proved | `det(u * v)` is read `b²c + b'²c' − 4cc'` with doubtful accents; the value is `b²c' + b'²c − 4cc'`. |
 | 83.134 | 143 | `L_P` the enveloping affine space of `S̃`, `δ` its discriminant |  | — | not formalised |  |
 | 83.135 | 144–146 | unipotent case: `H ∧ H' ≃ k ⊕ (L ⊗ L')`, `u * v = −2uv`; `X_L ∧ X_{L'} ≃ X_{L⊗L'}`; `X ∧ X` not trivial |  | — | not formalised |  |
@@ -371,24 +373,24 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.146 | 163–165 | compatible forms a torsor under `L^{⊗2}`, `ξ + q_ξ(x) = x * x`; universal `Q(A, σ)` |  | — | not formalised |  |
 | 83.147 | 168–170 | `q_{c₁} ⊗ q_{c₂} = q_c`, `c = b₂²c₁ + b₁²c₂ − 4c₁c₂`; `(q₁ + α) ⊗ q₂ = q₁ ⊗ q₂ + αδ(q₂)`; `δ` multiplicative |  | `Grothendieck.Folder83.star_root`, `Grothendieck.Folder83Rank4.quadratic_product` | proved |  |
 | 83.148 | 170 | « il faudrait » `Q(A₁ * A₂) ≃ Q(A₁) * Q(A₂)` |  | — | not formalised | The page says the formalisation should be taken up again. |
-| 83.149 | 171–174 | `λ`-sections ↔ `λ`-retractions; `u(x) = 2x − t = −(σx − x)` |  | `Grothendieck.Folder83Rank4.lambda_retraction` | proved |  |
-| 83.150 | 175–177 | `λ`-pairings, `f(α₁, …, αₙ) = λ^{n−1} f°`; universal `*_λ`, exact sequence, injective for flat `Fᵢ`; canonical `λ`-retraction |  | `Grothendieck.Folder83Rank4.lambda_pairing` | partial | `n = 2` only. |
+| 83.149 | 171–174 | `λ`-sections ↔ `λ`-retractions; `u(x) = 2x − t = −(σx − x)` |  | `Grothendieck.Folder83Rank4.lambda_retraction`, `Grothendieck.Folder83Rank4.lambda_section_of_retraction` | proved | Both directions: `u^π(x) = λx − πε(x)` is a `λ`-retraction, and for `ε` onto every `λ`-retraction comes from a unique `λ`-section (« On récupère `π` par `u` »). |
+| 83.150 | 175–177 | `λ`-pairings, `f(α₁, …, αₙ) = λ^{n−1} f°`; universal `*_λ`, exact sequence, injective for flat `Fᵢ`; canonical `λ`-retraction |  | `Grothendieck.Folder83Rank4.lambda_pairing` | partial | `n = 2` only, with the page's hypothesis: the defining identity for `α₁ ∈ E₁° = ker ε₁` (until #328 it was required for every `α₁ ∈ E₁`, which forced the special pairing). `f°` is given on `E₁ × E₂` and used on `E₁° × E₂`. |
 | 83.151 | 177–178 | an internal operation on `λ`-split extensions, associative and commutative « à vérifier » |  | — | not formalised |  |
 | 83.152 | 179–180 | `E_β *_λ E₂ ≃ {}^βE₂`, an equivalence iff `β` invertible; three conditions for invertibility |  | — | not formalised |  |
 | 83.153 | 183 | `τ + τ' = Σ` |  | `Grothendieck.Folder83Rank4.tau_add` | proved |  |
 | 83.154 | 184–185 | `τ − τ' = Tr([x, y]z) = ε₀Δ`, `Δ = (1 ∧ x ∧ y ∧ z) ⊗ e⁻¹` |  | `Grothendieck.Folder83Rank4.tau_sub` | proved | `τ − τ' = −det(1, x, y, z)` in the elementary basis. P. 184 first writes `2(τ − τ')`, overwritten; p. 188 has `τ − τ'`. |
 | 83.155 | 187 | `Δ²` is the Gram determinant of `ψ` on `1, x, y, z` |  | `Grothendieck.Folder83Rank4.delta_sq_gram` | proved |  |
 | 83.156 | 188 | boxed `Π`; `ττ' = Π` |  | `Grothendieck.Folder83Rank4.tau_mul`, `Grothendieck.Folder83Rank4.tau_mul_page_false` | corrected | `−4cc'c''` is missing (both transcriptions); `x = y = z = 1` gives `4` against `8`. |
-| 83.157 | 189–191 | the invariant ring of three matrices is free of rank 2 over `k[b, …, t'']`, generated by `τ` with `τ² − Στ + Π = 0`; the `𝔖₃` action |  | — | conjecture | « À vérifier » (with the corrected `Π`). Over a field of characteristic 0 this is the classical description of the invariants of three `2 × 2` matrices (Sibirskii, Procesi, Formanek; unchecked here); over `ℤ` not checked. |
+| 83.157 | 189–191 | the invariant ring of three matrices is free of rank 2 over `k[b, …, t'']`, generated by `τ` with `τ² − Στ + Π = 0`; the `𝔖₃` action |  | — | conjecture | « À vérifier » (with the corrected `Π`). Over a field of characteristic 0 this is the classical description of the invariants of three `2 × 2` matrices: the nine `b, c, t` are algebraically independent and the ring is free with basis `1, τ` over them (K. S. Sibirskii, Sibirsk. Mat. Zh. 9 (1968); C. Procesi, J. Algebra 87 (1984); E. Formanek, CBMS Regional Conf. Ser. 78, AMS 1991; the references not re-read here). Over `ℤ` or an arbitrary base, the part he leaves « à vérifier », not checked here: *conjecture* kept for that part. |
 | 83.158 | 191 | `2` invertible: `Δ` generates, `Δ² = Σ² − 4Π`; in characteristic 2 `Δ ≡ Σ` does not |  | `Grothendieck.Folder83Rank4.tau_add`, `Grothendieck.Folder83Rank4.tau_mul` | partial | The identity; the generation statement rests on the « à vérifier » of pp. 189–191. |
 | 83.159 | 192 | four variables: 14 functions on a quotient of dimension 13, so a relation; `t_{ijk}` in pairs with sum `Σ` and product `Π` |  | `Grothendieck.Folder83Rank4.tau_add`, `Grothendieck.Folder83Rank4.tau_mul` | partial | The pairs; the dimension count is not formalised. |
 | 83.160 | 193 | the invariants finite and free over the ring of the `b, c, t`; the key relation through `Tr(x₁x₂x₃x₄)` |  | — | not formalised | Presumed by the page. |
 | 83.161 | 196–198 | `Tr(uⁿ) = P_n(Tr u, det u)`; `Tr(x₁x₂x₃x₄)` integral of degree at most 8 |  | `Grothendieck.Folder83Rank4.trace_pow_succ_succ` | partial | The recursion; the degree bound not formalised. |
 | 83.162 | 198 | the cube: rotations by `𝔖₄`, quantities on diagonals, edges, oriented vertices, oriented faces |  | — | not formalised |  |
 | 83.163 | 200 | `τ_f + τ_{f'} = Σ_a`; `Σ_a + Σ_{ā'} = Σ_{a'} + Σ_ā`; « `Σ_a` ne dépend que de la direction de `a` » |  | — | reading to check | Labels of the figure uncertain; p. 202 treats twelve distinct `Σ_a` and does not keep the claim. |
-| 83.164 | 202 | twelve linear relations between the `Σ_a`, each of the last six from five others; `σ_a + σ_b + σ_c = σ` on half-hexagons |  | — | not formalised | Six independent relations (the reading). |
+| 83.164 | 202 | twelve linear relations between the `Σ_a`, each of the last six from five others; `σ_a + σ_b + σ_c = σ` on half-hexagons; « Trop lourd » (circled) |  | — | not formalised | Six independent relations (the reading). « Trop lourd » is on this page (facsimile), not on p. 206. |
 | 83.165 | 204 | variables and relations `(R_s)`, `(R_a)`; `σ_a` from (6') |  | `Grothendieck.Folder83Rank4.sigma_edge` | partial | `σ_a` proved; `π_s` repeats the `Π` of p. 188 and its missing term. |
-| 83.166 | 206 | 28 variables, 32 relations; « Trop lourd » |  | — | not formalised |  |
+| 83.166 | 206 | 28 variables, 32 relations |  | — | not formalised |  |
 | 83.167 | 208–216 | parametrisation of the solutions, `δ, δ', δ''`, half-sums |  | — | not formalised |  |
 | 83.168 | 218 | `det [[M, 1], [1, M]] = det [[27, 1], [1, 27]] = 728`, non-zero and prime to 3; `det M = 27` |  | `Grothendieck.Folder83Rank4.cube_det`, `Grothendieck.Folder83Rank4.cubeBlock_det` | corrected | The determinant is `det(M² − 1) = 512`; `det M = 27` and the conclusion (non-zero, prime to 3) hold. Both transcriptions. |
 
@@ -398,7 +400,8 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
    checked on pp. 18, 27, 34, 69–70, 92, 98, 101–102, 188, 218). The disagreements that bear on a
    statement are in [review/transcriptions.md](review/transcriptions.md); the only one that
    changes a verdict is p. 18 (83.13), where the second transcription is kept. Every statement
-   called false here reads the same in both. The facsimile was not consulted for this pass.
+   called false here reads the same in both. The facsimile was consulted only for the answers to
+   the review, on pp. 63, 77, 96 and 202 (see [review/transcriptions.md](review/transcriptions.md)).
 2. **Over a field.** The `SL₂` formulas of pp. 23–36 are checked over a field; the page's ring
    `Λ` with invertible parameters is not. The identities are Laurent-polynomial, so a proof over
    any commutative ring is a matter of writing it with units.
@@ -410,8 +413,9 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
    places. They are not called false.
 5. **Statements he doubted.** The relation of p. 77 (« À vérifier ! »), (7) of p. 43 (« Faire
    vérification »), the structure of the invariant ring (« à vérifier », pp. 189–191) and the
-   quotient « sauf erreur » of p. 56 are marked as he marked them; the first is false, the last
-   true, the other two unsettled here.
+   quotient « sauf erreur » of p. 56 are marked as he marked them; the first holds in the case his
+   margin restricts it to (commuting `x, y`) and fails in general, the last is true, the other two
+   are unsettled here (the invariant ring is classical in characteristic 0, 83.157).
 6. **What is ours.** The fibrewise step of 83.105, the answer `Tr(uv) = +1` gives the
    complementary icosahedron (83.58), and the names « great icosahedron », « braid group »,
    « Fricke », « product of quadratic algebras » are the edition's.

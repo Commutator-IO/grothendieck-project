@@ -25,8 +25,9 @@ a path `Grothendieck/…`, an issue or a pull request number is one of GAP.
    line of twists and its degenerate locus; two codicological findings).
 
 The page decides. Sources 1 and 2 are two machine readings of it, neither checked throughout by a
-person; the facsimile `archives/batches/83/` was not consulted for this pass (no disputed place
-changes a verdict, see [review/transcriptions.md](review/transcriptions.md)). The statements are
+person; the facsimile `archives/batches/83/` was consulted only on pp. 63, 77, 96 and 202, for
+the answers to the review (no disputed place changes a verdict, see
+[review/transcriptions.md](review/transcriptions.md)). The statements are
 summarised in our words; the exact wording is on the page.
 
 ## Chapters
@@ -57,8 +58,8 @@ checks the row against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 83 | 46 | 10 | 4 | 57 | 43 | 2 | 6 | · | · | · | 168 |
-| **Total** | **46** | **10** | **4** | **57** | **43** | **2** | **6** | **·** | **·** | **·** | **168** |
+| 83 | 47 | 9 | 4 | 57 | 43 | 2 | 6 | · | · | · | 168 |
+| **Total** | **47** | **9** | **4** | **57** | **43** | **2** | **6** | **·** | **·** | **·** | **168** |
 
 ## Errata and review
 
@@ -66,7 +67,7 @@ checks the row against the chapter.
   a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and the second one
   differ on a statement, and which reading was kept.
-- `review/chapter-1.md`: the fresh-reader review, not yet done (the next step of the issue).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1, and its « Answers ».
 
 ## Checking
 

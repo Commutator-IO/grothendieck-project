@@ -298,3 +298,32 @@ A careful register. The fourteen « false as written » become thirteen once the
 taken into account; every other refutation stands under both transcriptions with a counterexample
 that meets all hypotheses of the page. The corrections asked are local: two notes (83.60, 83.79),
 one misprint row, two statuses in § XI, one misplaced quotation.
+
+## Answers
+
+22 December 2026, GAP [#328](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/328)
+(squash-merged as `103ed10`) and the edition commit that adds this section. Every claim was
+checked against the facsimile where it turns on a reading (pp. 63, 77, 96, 202; crops not kept),
+both transcriptions and the Lean.
+
+| Item | Answer |
+|---|---|
+| 83.75, M1 | Agreed on the verdict, not on the evidence: our transcription has the margin (« si `x, y` commutent seulement ??? », « À vérifier ! », in a note of p. 77), as Book IV and the facsimile do; the stroke joins it to the third relation. The page restricts and doubts the relation, so it is not false as written. New in #328: `page77_relation_of_commute` (the relation for commuting `x, y`), `delta_relation_defect` (the exact form with `2(κ − 2)` in terms of `δ`), `page77_relation_noncomm` (a non-commuting pair satisfies it: the « seulement » is too strong). Status *corrected* → *proved*; `fricke_corrected`, a pure correction, lost its page attribute; `page77_relation_false` keeps it as the counterexample to the general form, which confirms his doubt. « Fourteen » → thirteen in § 1; errata row moved to a « doubted on the page » line; § 3 VIII and § 5.5 rewritten. |
+| 83.60, M2 | Agreed. `−σρ_sσ = σρ_sσ⁻¹` (`σ² = −1`), unipotent; on the facsimile it is written under `σρ_sσ⁻¹`. The note now says the doubt is « `Tr uu' = −1` »: `Tr(uu') = 2 + Tr(NN')` is `1` on the basic pair (by hand), `−1` being the value for the nilpotent parts (or for `ρ_s · σρ_sσ`). *Reading to check* kept for that value; `review/transcriptions.md` updated. |
+| 83.79, M3 | Agreed: ten invariant functions on a 9-dimensional quotient are algebraically dependent, so the relation exists (his « neuf paramètres »). Note rewritten; *not formalised* kept. The footnote of the modern reading (`transcripts/83/83.modern.tex`, § VIII) conflates it with the boxed `Q`; the reading is not edited from the register, the correction is left to its own revision. |
+| 83.95, M4 | Agreed. The facsimile reads `kuv`; in `M₂` over a field `u, v` nilpotent with `Tr(uv) = 0` lie on one line, and in `M(0, 0, 0, 0; 0)` `k ⊕ ku ⊕ kuv` is a subalgebra, so `kv` repairs nothing. Misprint row removed from `errata.md`, clause removed from the note; the gloss stays *corrected*. |
+| 83.149, M5 | New `lambda_section_of_retraction` (#328): for `ε` onto, every `λ`-retraction comes from a unique `λ`-section, `πε(x) = λx − u(x)`, as p. 174 says. Both directions in Lean, *proved* kept. |
+| 83.150, M5 | `lambda_pairing` now assumes the identity only for `α₁ ∈ ker ε₁`, as on p. 175, and concludes on `ker ε₁ × E₂°` (#328; the theorem keeps its name). The note says so and that `f°` is given on `E₁ × E₂`. *Partial* (`n = 2`) kept. |
+| 83.166 | Agreed, confirmed on the facsimile: « Trop lourd » is circled at the top of p. 202. The quotation moved to 83.164. |
+| M6, 83.157 | References given in the note (Sibirskii 1968; Procesi 1984; Formanek, CBMS 78, 1991; not re-read here). *Conjecture* kept for the part he leaves « à vérifier », the structure over an arbitrary base; the note says the characteristic-0 statement is classical. |
+| M7, 83.56 | One sentence in the note: the two declarations of the Literature file carry « 83, 59–60 », repeat `phi_basic`, check an AI-produced paper and are not evidence for the page. No Lean change (Literature files are checks only). |
+| 83.20 | Assumes column: « braid relation ». |
+| 83.35 | Note: under the conjugate reading the slip is the exponent, `u(λ)(ρ') = ρ(λ²)` (by hand, not in Lean, so *refuted* stays). |
+| 83.43 | Note: the identification of his `ρ_{ijkl}` with the classical cross-ratio is the reading's. |
+| 83.61 | Note: the page's convention `φ^{λe} = λφ^e` against `λ⁻¹` in the explicit model. |
+| 83.83 | Assumes: Hamilton–Cayley with `Tr` linear; the note says the page assumes (1)–(3). |
+| 83.132 | Note explains the empty Lean column. |
+
+New totals for folder 83: proved 47, corrected 9, refuted 4, partial 57, not formalised 43,
+conjecture 2, reading to check 6; 168 rows; thirteen statements false as written.
+`python3 scripts/check_register.py --gap` on GAP `origin/main` (`103ed10`): OK for this register.
