@@ -4,10 +4,9 @@
 (47 pages, 35 of them transcribed). His working leaves (pp. 2, 5–7, 9–13, 16, 18, 21, 23, 27, 29,
 31) and a mémoire in another hand, signed and dated « 15 juillet 1976, Montpellier », paginated
 I–XIX (pp. 20–47), which he read pen in hand.
-Lean: none on GAP main yet. GAP PR #313 (open) adds `Grothendieck/Topology/Folder71.lean`
-(pp. 5, 7, 9, 11, 13, 16), `Grothendieck/Topology/Folder71Polygons.lean` (pp. 16, 18, 35) and
-`Grothendieck/GroupTheory/Folder71Hurwitz.lean` (p. 10); the rows it settles are *ready* or
-*suspect* until it is merged.
+Lean: `Grothendieck/Topology/Folder71.lean` (pp. 5, 7, 9, 11, 13, 16),
+`Grothendieck/Topology/Folder71Polygons.lean` (pp. 16, 18, 35),
+`Grothendieck/GroupTheory/Folder71Hurwitz.lean` (p. 10).
 Issue #304 (recommended list), tracked in its own issue (see the README).
 [Back to the register](README.md).
 
@@ -42,7 +41,7 @@ has no Jordan curve theorem, no polygons, no arcs with their two local sides, no
 theorem, no convex hull of a polygon as a polygon. The **polygonal** Jordan theorem is proved in
 lean-pool (`ClassificationOfSurfaces.Moise.PolygonalJordan`, after Moise, *Geometric Topology in
 Dimensions 2 and 3*, ch. 2; the reference as cited there, not checked here), a dependency of
-GAP; page 18 and the margin of page 35 are proved from it in GAP PR #313 (open). A topological Jordan curve theorem is
+GAP; page 18 and the margin of page 35 are proved from it. A topological Jordan curve theorem is
 also in Tau Ceti (`TauCeti.Analysis.Complex.PlaneSeparation`), not built in GAP and not used here.
 
 ## 2. Setting and notation
@@ -53,11 +52,11 @@ also in Tau Ceti (`TauCeti.Analysis.Complex.PlaneSeparation`), not built in GAP 
 | `K̇` for a closed `K` | frontier `K \ int K` | `K \ interior K` |
 | `∁` | complement | `ᶜ` |
 | `U, V` with `U = ∁V̄`, `V = ∁Ū` (p. 9) | regular open set and its pseudo-complement | — |
-| « pseudo-partition » (p. 11, undefined) | three open sets and three walls, no triple point | (GAP PR #313) |
+| « pseudo-partition » (p. 11, undefined) | three open sets and three walls, no triple point | `Grothendieck.Folder71.IsPseudoPartition` (our definition) |
 | `X_i = X \ U'_i` (p. 7) | `X` minus the other pieces | `(⋃ j ∈ {i}ᶜ, U j)ᶜ` |
 | « courbe de Jordan » (p. 13) | simple closed curve satisfying the Jordan conclusion (« J-courbe » in the reading) | — |
 | J-polygone (mémoire, déf. 1) | polygon with interior, exterior and two local sides | `PolygonalCircle` with `interiorRegion`, `exteriorRegion` (lean-pool) |
-| `Int Γ`, `Ext Γ` | bounded and unbounded components | (GAP PR #313) |
+| `Int Γ`, `Ext Γ` | bounded and unbounded components | `Grothendieck.Folder71.JordanSplit` |
 | bon sommet | ear (triangle inside) or mouth (triangle outside) | — |
 
 ## 3. Results, in the order of the pages
@@ -91,7 +90,7 @@ uncertain one; the « i.e. » does not join equivalent statements. **Lean:** non
 **71.4 — The check of page 5.** « vérifier si … il n'y avait pas lieu d'exiger `⋃C_i ⊆ int K`
 i.e. `C_i ∩ K̇ = ∅` »: the condition is not an extra hypothesis, it follows from `K̇ ⊆ ⋃U_i` and
 the disjointness of the relatively open pieces; and the « i.e. » is right.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.five_check`, `Grothendieck.Folder71.five_check_iff`.
 
 **71.5 — 6) Lemme d'immersion de `𝒳` (p. 5).** Announced; `K` is replaced near its border by a
 smaller `K*` with conditions, several struck; no statement is written. **Lean:** none.
@@ -108,7 +107,7 @@ read as `⋃_{j≠i} U_j` (the other pieces), the closure formula of the page is
 reading `X \ U_i` it would not be: the modern reading corrects it to `X_i ∪ B_i`). True for
 locally closed and the closure; `= X_i \ C_i` holds with `C'_i = Ū'_i \ U'_i`, which is `C_i` in
 the two-piece case of 3).
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.five_closure`, `Grothendieck.Folder71.five_isLocallyClosed`.
 
 **71.8 — The pair `Int X_i`, `U_i \ C_i` (p. 7).** « `Int X_i` et `U_i \ C_i` sont ouverts de `X`
 dont chacun est le complémentaire de l'adhérence de l'autre ». As read in ours `U_i \ C_i = U_i`,
@@ -118,7 +117,7 @@ overwritten throughout the page. **Lean:** none.
 **71.9 — The exterior `W = X \ K` (p. 7).** `Ẇ = W̄ ∩ K = K̇ = ∐B_i`; `W ⊆ X_i` is an open
 immersion; `Ẇ ∩ X_i = K̇ ∩ X_i = B_i`; the closure of `W` in `X_i` is `W ∪ B_i`. True (with
 `X_i = X \ U'_i`).
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.five_W`.
 
 **71.10 — `X_i` as an amalgamated sum (p. 7).** `X_i = (W̄ ∩ X_i = W ∪ B_i) ⊔_{B_i} Ū_i`. As sets
 this needs `K = Ū_i ∪ U'_i`, true in the two-piece case; the last line of the page is read only in
@@ -131,11 +130,13 @@ and a) ⟹ d) hold, with equality in b). d) ⟹ a) fails: in a point, `U = V = �
 `U ∪ V` dense. **Not called false:** after `V̇` in d) the facsimile has a small mark in a bluer
 ink, absent from ours, read « ⇐ » or « ? » by the second transcription; it may restrict d) to
 one direction.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.pair_a_iff_b`, `Grothendieck.Folder71.pair_b_eq`,
+`Grothendieck.Folder71.pair_a_iff_c`, `Grothendieck.Folder71.pair_a_imp_d`,
+`Grothendieck.Folder71.pair_d_not_imp_a`, `Grothendieck.Folder71.pair_d_dense_imp_a`.
 
 **71.12 — 1) The partner (p. 9).** `U` and `V` determine each other; for `U` given a partner
 exists iff `∁Ū` is dense in `∁U` (i.e. `U` is a regular open set). True.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.exists_pair_iff`.
 
 **71.13 — 3) A closed set in two pieces (p. 9).** `K` closed, `U_K, U'_K` relatively open with
 `Ū_K = K \ U'_K`, `Ū'_K = K \ U_K`, `C = Ū_K ∩ Ū'_K`, `B = U_K ∩ K̇` (« puisque » / « si »
@@ -148,12 +149,15 @@ formulas are true, `U = ∁V̄` without further hypothesis. Corrected: all hold 
 `B` is adherent to `U` (e.g. `K` the closure of its interior). His « `B` … donc rel. fermé dans
 `X` » (« relativement » uncertain) is true as « locally closed », not as « closed » (the Cor.
 then asks when `B` is closed).
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.three_U_eq`, `Grothendieck.Folder71.three_V_eq`,
+`Grothendieck.Folder71.three_U_eq_compl_closure`, `Grothendieck.Folder71.three_V_subset`,
+`Grothendieck.Folder71.three_false`, `Grothendieck.Folder71.three_corrected`.
 
 **71.14 — Cor. (p. 9).** `X_1 = ∁U_K` is locally closed iff `B` is closed in `X`, iff `B` is closed
 in `B ∪ C`, iff `B̄ ∩ C = ∅`; « il suffit » that `K̇ ∩ C = ∅`. True (the end of the page is heavily
 struck; the second transcription reads the chain of « ou encore » in full).
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.three_cor`, `Grothendieck.Folder71.three_cor_closed_iff`,
+`Grothendieck.Folder71.three_cor_of_disjoint`.
 
 **71.15 — An endomorphism `t` (p. 10, unrelated to the rest).** `t(λ₀) = λ₀`,
 `t(λ₁) = λ₁λ₂λ₁⁻¹ = λ₀⁻¹λ₂λ₀`, `t(λ₂) = λ₁`; heading « `t³ = int(λ₀)` »; the computation under
@@ -163,7 +167,9 @@ named; the two expressions for `t(λ₁)` agree when `λ₀λ₁λ₂ = 1` (infe
 shows that `t ∘ t` is what is computed — and `t³` is not inner, so not `int(λ₀)`. The heading is
 not called false (the group is not on the page). This is the Hurwitz action of a braid generator,
 whose square acts by conjugation.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.t_l0`, `Grothendieck.Folder71.t_l1`, `Grothendieck.Folder71.t_l2`,
+`Grothendieck.Folder71.l1_conj_eq`, `Grothendieck.Folder71.t_t`,
+`Grothendieck.Folder71.t_cube_not_inner`.
 
 **71.16 — 3) continued: six pieces (p. 11).** Under `K̇ ∩ C = ∅`, with `B' = U'_K ∩ K̇`,
 `U' = Int U'_K`, `V' = X \ Ū'_K`, `W = V ∩ V' = ∁K`: `U, U', W` open disjoint, `B, B', C` closed
@@ -171,7 +177,7 @@ disjoint, a pseudo-partition of `X`; `Ū ∩ Ū' = C`, `Ū ∩ W̄ = B`, `W̄ �
 `U̇' = B' ∪ C`, `Ẇ = B ∪ B'`, `K = closure(U ∪ U') = ∁W`, `Int K = U ∪ U' ∪ C`. **False as
 written** for the same reason as 71.13 (`K = {0}`: `Ū ∩ W̄ = ∅ ≠ B = {0}`); corrected with
 `B ⊆ Ū`, `B' ⊆ Ū'`. The first relation starts with `Ū*` (slip, both readings agree on the rest).
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.three_false`, `Grothendieck.Folder71.three_pseudoPartition`.
 
 **71.17 — 4) Pseudo-partitions (p. 11).** For three open `U, U', W`: a) pairwise disjoint, dense
 union, each frontier in the closure of the other two, `Ū ∩ Ū' ∩ W̄ = ∅` ⟺ b) with
@@ -179,7 +185,7 @@ union, each frontier in the closure of the other two, `Ū ∩ Ū' ∩ W̄ = ∅`
 defined on the page; the definition (a partition, `U, U', W` open, `Ū = U ∪ B ∪ C`,
 `Ū' = U' ∪ B' ∪ C`, `W̄ = W ∪ B ∪ B'`) is the reading's, from the relations the page lists.
 True under it.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.IsPseudoPartition`, `Grothendieck.Folder71.four_iff`.
 
 **71.18 — « Je reviens aux données » (p. 11).** From `U, U', W` satisfying a), b): `K`, `U_K`,
 `U'_K` with `Ū_K = K \ U'_K`, `Ū'_K = K \ U_K` and `C ∩ K̇ = ∅` « car »
@@ -203,7 +209,7 @@ arcs by transport of sides along the arcs (the reading's argument). **Lean:** no
 `Γ'_2`. True; the index of « `E − Γ_2` » in the first sentence is uncertain. Formalised: the « a
 fortiori » step (components of `E \ Γ` are finer than those of `E \ Γ_1`). The local
 two-sidedness of an arc is not.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.theta_a_fortiori`.
 
 **71.23 — a) ⟹ b) (p. 13).** « Prouvons que `Γ_3` (p. ex.) est courbe de Jordan », and the page
 stops. The reading supplies the argument from the formulas of pp. 2 and 16. True for polygonal
@@ -224,7 +230,8 @@ curve the local two-sidedness is the local Schoenflies theorem). Slips: « `U �
 « `V = U − Ū` » for `E − Ū`, `y` for `x''` in c), `X` for `E`; « `Ū ≠ E \ C` » in ours,
 « `U ≠ E \ C` » in the second transcription (the latter is meant). Formalised: b) ⟹ `E \ C`
 disconnected, `U` open and closed in `E \ C`; for polygons b) holds.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.sixteen_b_not_preconnected`,
+`Grothendieck.Folder71.sixteen_b_isClopen`, `Grothendieck.Folder71.sixteen_b_polygon`.
 
 **71.26 — Proposition: two J-polygons along an arc (p. 18).** `Γ ∩ Γ' = I` a polygonal arc not
 reduced to a point: either a) `Γ − I ⊆ Ext Γ'`, `Γ' − I ⊆ Ext Γ` (⟺ `Int Γ' ⊆ Ext Γ`,
@@ -234,7 +241,9 @@ polygons, from the polygonal Jordan theorem: the dichotomy, the exclusion and bo
 equivalences, under the hypothesis that `Γ \ Γ'` and `Γ' \ Γ` are nonempty and connected
 (which is what « `I` an arc not reduced to a point » gives; that implication is not formalised).
 `Γ ≠ Γ'` is needed (else `I` is not an arc), as the reading notes.
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.JordanSplit`, `Grothendieck.Folder71.eighteen_dichotomy`,
+`Grothendieck.Folder71.eighteen_exclusive`, `Grothendieck.Folder71.eighteen_a_iff`,
+`Grothendieck.Folder71.eighteen_b_iff`.
 
 **71.27 — The glued polygon `Γ''` (p. 18).** `Γ'' = (Γ ∪ Γ') − (I − ∂I)` is a J-polygon, with
 `Int Γ'' = Int Γ ∪ Int Γ' ∪ (I − ∂I)`, `Ext Γ'' = Ext Γ ∩ Ext Γ'` in case a),
@@ -306,7 +315,7 @@ vertices `s, s'` with `s'` visible from `s` through the interior). True: two dis
 a triangle are joined by an edge. The hand of the pencil marks of pp. 35–36 is not distinguished
 with certainty from his ink (he also inserts « à `n ≥ 3` côtés » in ink, and « OPS `Γ` non convexe
 (sinon c'est clair grâce à …) »).
-**Lean:** proposed in GAP PR #313 (open); the names go here once it is merged.
+**Lean:** `Grothendieck.Folder71.lemmeXI_false_three`.
 
 **71.42 — « faux » on `]s', s''[ ⊆ int Γ`; « il faut prendre `s` comme dans la dém. du lemme
 VIII » (p. 35).** In the mémoire's proof of Lemme XI, `s` taken as in the statement of Lemme VIII
@@ -326,49 +335,49 @@ XIII, replacing a disc argument. True: `ℝ² − E(Γ)` is connected, unbounded
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
 | 71.1 | 2 | theta inventory | arcs | — | not formalised | Theta-curve theorem not in the libraries; first line misprinted. |
-| 71.2 | 5 | `𝒳` amalgamated |  | — | not formalised | Gluing not set up. |
-| 71.3 | 5 | `𝒳 → X` étale |  | — | reading to check | Illegible word, « fermée » uncertain. |
-| 71.4 | 5 | check `C_i ∩ K̇ = ∅` |  | — (GAP PR #313) | ready | Follows from `K̇ ⊆ ⋃U_i`. Lean proposed in GAP PR #313 (open). |
-| 71.5 | 5 | 6) lemme d'immersion |  | — | not formalised | Announced, not stated. |
-| 71.6 | 6 | filtration, `Σ_d` |  | — | not formalised | Page struck; `Σ_d` undefined. |
-| 71.7 | 7 | 5) `X_i` loc. fermé |  | — (GAP PR #313) | ready | `X \ U'_i` (facsimile); `= X_i \ C_i` not formalised. Lean proposed in GAP PR #313 (open). |
-| 71.8 | 7 | pair `Int X_i`, `U_i \ C_i` |  | — | reading to check | Indices overwritten. |
-| 71.9 | 7 | `W`, `Ẇ ∩ X_i = B_i` |  | — (GAP PR #313) | ready | Lean proposed in GAP PR #313 (open). |
-| 71.10 | 7 | `X_i` amalgamated |  | — | not formalised | Gluing; last line partly read. |
-| 71.11 | 9 | 1) a)–d) | `U, V` open | — (GAP PR #313) | ready | d) ⟹ a) fails; added mark after d): not called false. Lean proposed in GAP PR #313 (open). |
-| 71.12 | 9 | 1) partner |  | — (GAP PR #313) | ready | Regular open sets. Lean proposed in GAP PR #313 (open). |
-| 71.13 | 9 | 3) `U`, `V` |  | — (GAP PR #313) | suspect | `V = ∁Ū`, `U̇ = B ∪ C` false (`K = {0}`); true with `B ⊆ Ū`. Lean proposed in GAP PR #313 (open). |
-| 71.14 | 9 | Cor. |  | — (GAP PR #313) | ready | Lean proposed in GAP PR #313 (open). |
-| 71.15 | 10 | `t`, `t³ = int(λ₀)` | `λ₀λ₁λ₂ = 1` (inferred) | — (GAP PR #313) | ready | `t ∘ t = int(λ₀⁻¹)`; heading not called false. Lean proposed in GAP PR #313 (open). |
-| 71.16 | 11 | 3) six pieces | `K̇ ∩ C = ∅` | — (GAP PR #313) | suspect | Needs `B ⊆ Ū`, `B' ⊆ Ū'`. Lean proposed in GAP PR #313 (open). |
-| 71.17 | 11 | 4) a) ⟺ b) |  | — (GAP PR #313) | ready | Definition of pseudo-partition ours. Lean proposed in GAP PR #313 (open). |
-| 71.18 | 11 | « Je reviens » |  | — | not formalised | Partly illegible; converse by the reading. |
-| 71.19 | 12 | `D(d) ≅ E(d)` |  | — | not formalised | Page struck. |
-| 71.20 | 12 | `Σ(K, L)` |  | — | not formalised | Definition and struck question. |
+| 71.2 | 5 | `𝒳` amalgamated | | — | not formalised | Gluing not set up. |
+| 71.3 | 5 | `𝒳 → X` étale | | — | reading to check | Illegible word, « fermée » uncertain. |
+| 71.4 | 5 | check `C_i ∩ K̇ = ∅` | | `Grothendieck.Folder71.five_check`, `Grothendieck.Folder71.five_check_iff` | proved | Follows from `K̇ ⊆ ⋃U_i`. |
+| 71.5 | 5 | 6) lemme d'immersion | | — | not formalised | Announced, not stated. |
+| 71.6 | 6 | filtration, `Σ_d` | | — | not formalised | Page struck; `Σ_d` undefined. |
+| 71.7 | 7 | 5) `X_i` loc. fermé | | `Grothendieck.Folder71.five_closure`, `Grothendieck.Folder71.five_isLocallyClosed` | partial | `X \ U'_i` (facsimile); `= X_i \ C_i` not formalised. |
+| 71.8 | 7 | pair `Int X_i`, `U_i \ C_i` | | — | reading to check | Indices overwritten. |
+| 71.9 | 7 | `W`, `Ẇ ∩ X_i = B_i` | | `Grothendieck.Folder71.five_W` | proved | |
+| 71.10 | 7 | `X_i` amalgamated | | — | not formalised | Gluing; last line partly read. |
+| 71.11 | 9 | 1) a)–d) | `U, V` open | `Grothendieck.Folder71.pair_a_iff_b`, `Grothendieck.Folder71.pair_b_eq`, `Grothendieck.Folder71.pair_a_iff_c`, `Grothendieck.Folder71.pair_a_imp_d`, `Grothendieck.Folder71.pair_d_not_imp_a`, `Grothendieck.Folder71.pair_d_dense_imp_a` | partial | d) ⟹ a) fails; added mark after d): not called false. |
+| 71.12 | 9 | 1) partner | | `Grothendieck.Folder71.exists_pair_iff` | proved | Regular open sets. |
+| 71.13 | 9 | 3) `U`, `V` | | `Grothendieck.Folder71.three_U_eq`, `Grothendieck.Folder71.three_V_eq`, `Grothendieck.Folder71.three_U_eq_compl_closure`, `Grothendieck.Folder71.three_V_subset`, `Grothendieck.Folder71.three_false`, `Grothendieck.Folder71.three_corrected` | corrected | `V = ∁Ū`, `U̇ = B ∪ C` false (`K = {0}`); true with `B ⊆ Ū`. |
+| 71.14 | 9 | Cor. | | `Grothendieck.Folder71.three_cor`, `Grothendieck.Folder71.three_cor_closed_iff`, `Grothendieck.Folder71.three_cor_of_disjoint` | proved | |
+| 71.15 | 10 | `t`, `t³ = int(λ₀)` | `λ₀λ₁λ₂ = 1` (inferred) | `Grothendieck.Folder71.t_l0`, `Grothendieck.Folder71.t_l1`, `Grothendieck.Folder71.t_l2`, `Grothendieck.Folder71.l1_conj_eq`, `Grothendieck.Folder71.t_t`, `Grothendieck.Folder71.t_cube_not_inner` | partial | `t ∘ t = int(λ₀⁻¹)`; heading not called false. |
+| 71.16 | 11 | 3) six pieces | `K̇ ∩ C = ∅` | `Grothendieck.Folder71.three_false`, `Grothendieck.Folder71.three_pseudoPartition` | corrected | Needs `B ⊆ Ū`, `B' ⊆ Ū'`. |
+| 71.17 | 11 | 4) a) ⟺ b) | | `Grothendieck.Folder71.IsPseudoPartition`, `Grothendieck.Folder71.four_iff` | proved | Definition of pseudo-partition ours. |
+| 71.18 | 11 | « Je reviens » | | — | not formalised | Partly illegible; converse by the reading. |
+| 71.19 | 12 | `D(d) ≅ E(d)` | | — | not formalised | Page struck. |
+| 71.20 | 12 | `Σ(K, L)` | | — | not formalised | Definition and struck question. |
 | 71.21 | 13 | a) ⟺ a') | tame arcs | — | not formalised | Sides of arcs not in the libraries. |
-| 71.22 | 13 | b) ⟹ c) ⟹ a) |  | — (GAP PR #313) | ready | The « a fortiori » step. Lean proposed in GAP PR #313 (open). |
-| 71.23 | 13 | a) ⟹ b) |  | — | not formalised | Begun on the page. |
-| 71.24 | 16 | index set `I` |  | — | not formalised | Slips `V_1 = U_1 ∩ U_2`, `U_j`/`V_j`. |
-| 71.25 | 16 | `C` separates | surface | — (GAP PR #313) | ready | b) ⟹ disconnected; b) for polygons. Lean proposed in GAP PR #313 (open). |
-| 71.26 | 18 | Proposition, a) or b) | J-polygons | — (GAP PR #313) | ready | `Γ \ I` connected assumed. Lean proposed in GAP PR #313 (open). |
-| 71.27 | 18 | `Γ''` |  | — | not formalised | Needs `Γ''` as a polygon. |
-| 71.28 | 20 | « faux » on Rem. 1 |  | — | reading to check | « faux » / « faut ». |
-| 71.29 | 21 | two arcs |  | — | not formalised |  |
-| 71.30 | 21 | NB pair |  | — | not formalised | Immediate. |
-| 71.31 | 22 | `π_0` bijective |  | — | not formalised | Local structure at a vertex. |
+| 71.22 | 13 | b) ⟹ c) ⟹ a) | | `Grothendieck.Folder71.theta_a_fortiori` | partial | The « a fortiori » step. |
+| 71.23 | 13 | a) ⟹ b) | | — | not formalised | Begun on the page. |
+| 71.24 | 16 | index set `I` | | — | not formalised | Slips `V_1 = U_1 ∩ U_2`, `U_j`/`V_j`. |
+| 71.25 | 16 | `C` separates | surface | `Grothendieck.Folder71.sixteen_b_not_preconnected`, `Grothendieck.Folder71.sixteen_b_isClopen`, `Grothendieck.Folder71.sixteen_b_polygon` | partial | b) ⟹ disconnected; b) for polygons. |
+| 71.26 | 18 | Proposition, a) or b) | J-polygons | `Grothendieck.Folder71.JordanSplit`, `Grothendieck.Folder71.eighteen_dichotomy`, `Grothendieck.Folder71.eighteen_exclusive`, `Grothendieck.Folder71.eighteen_a_iff`, `Grothendieck.Folder71.eighteen_b_iff` | partial | `Γ \ I` connected assumed. |
+| 71.27 | 18 | `Γ''` | | — | not formalised | Needs `Γ''` as a polygon. |
+| 71.28 | 20 | « faux » on Rem. 1 | | — | reading to check | « faux » / « faut ». |
+| 71.29 | 21 | two arcs | | — | not formalised | |
+| 71.30 | 21 | NB pair | | — | not formalised | Immediate. |
+| 71.31 | 22 | `π_0` bijective | | — | not formalised | Local structure at a vertex. |
 | 71.32 | 29 | farthest vertex | convex vertex | — | not formalised | Classical. |
 | 71.33 | 29 | Cor Main | `n ≥ 4` | — | not formalised | `t` non-adjacent; case `Φ = ∅`. |
-| 71.34 | 29 | Lemma (i), (ii) |  | — | reading to check | `T̊` over a blackened word. |
-| 71.35 | 31 | two polygons |  | — | not formalised |  |
-| 71.36 | 31 | `∂E(Γ)`, NB on `t` |  | — | not formalised |  |
-| 71.37 | 31 | Cor. exterior diagonal |  | — | not formalised | No J-hypothesis. |
-| 71.38 | 31 | NB `Ext Γ` |  | — | not formalised |  |
-| 71.39 | 32 | « (J-) », « inutile » |  | — | not formalised | = 71.37. |
-| 71.40 | 33 | `D_t ∩ ext Γ ≠ ∅` | Lemme VII | — | not formalised |  |
-| 71.41 | 35 | « faux pour n = 3 » |  | — (GAP PR #313) | ready | Pencil, hand uncertain. Lean proposed in GAP PR #313 (open). |
-| 71.42 | 35 | « faux », choice of `s` |  | — | not formalised | Verdict right. |
-| 71.43 | 36 | « pas un ens. convexe » |  | — | not formalised |  |
-| 71.44 | 37 | `Ext ∂E(Γ) ⊆ Ext Λ^i` |  | — | not formalised |  |
+| 71.34 | 29 | Lemma (i), (ii) | | — | reading to check | `T̊` over a blackened word. |
+| 71.35 | 31 | two polygons | | — | not formalised | |
+| 71.36 | 31 | `∂E(Γ)`, NB on `t` | | — | not formalised | |
+| 71.37 | 31 | Cor. exterior diagonal | | — | not formalised | No J-hypothesis. |
+| 71.38 | 31 | NB `Ext Γ` | | — | not formalised | |
+| 71.39 | 32 | « (J-) », « inutile » | | — | not formalised | = 71.37. |
+| 71.40 | 33 | `D_t ∩ ext Γ ≠ ∅` | Lemme VII | — | not formalised | |
+| 71.41 | 35 | « faux pour n = 3 » | | `Grothendieck.Folder71.lemmeXI_false_three` | proved | Pencil, hand uncertain. |
+| 71.42 | 35 | « faux », choice of `s` | | — | not formalised | Verdict right. |
+| 71.43 | 36 | « pas un ens. convexe » | | — | not formalised | |
+| 71.44 | 37 | `Ext ∂E(Γ) ⊆ Ext Λ^i` | | — | not formalised | |
 
 ## 5. Divergences and doubts
 
@@ -381,9 +390,9 @@ XIII, replacing a disc argument. True: `ℝ² − E(Γ)` is connected, unbounded
    `Γ' \ Γ` are connected and nonempty, which the page's « arc not reduced to a point » gives but
    which is not derived. Page 10 is proved in the free group on `λ₁, λ₂` with `λ₀ = (λ₁λ₂)⁻¹`, a
    model the page does not write.
-3. **False on the page** (*suspect* until the counterexample of GAP PR #313 is merged): 71.13 and 71.16 (`K = {0}` in `ℝ`; the missing hypothesis is
-   that every point of `B` be adherent to `U`). **Not called false although the literal form fails
-   (in PR #313):** 71.11 d) (a mark added after it), 71.15 (the group is not on the page).
+3. **False on the page, in Lean:** 71.13 and 71.16 (`K = {0}` in `ℝ`; the missing hypothesis is
+   that every point of `B` be adherent to `U`). **Not called false although Lean shows the literal
+   form fails:** 71.11 d) (a mark added after it), 71.15 (the group is not on the page).
 4. **Transcriptions and facsimile** (`review/transcriptions.md`): p. 7 `X \ U'_i` (facsimile and
    second transcription) against ours `X \ U_i`; p. 9 the mark after d); p. 16 `Ū ≠ E \ C` /
    `U ≠ E \ C`; p. 20 « faux » / « faut ».

@@ -32,7 +32,7 @@ names them and are not counted; his marks on it are counted. Its author is not n
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. The Jordan curve theorem | 71 | [chapter-1-jordan-curve.md](chapter-1-jordan-curve.md) | GAP PR #313 (open): `Grothendieck/Topology/Folder71.lean`, `Grothendieck/Topology/Folder71Polygons.lean`, `Grothendieck/GroupTheory/Folder71Hurwitz.lean` |
+| 1. The Jordan curve theorem | 71 | [chapter-1-jordan-curve.md](chapter-1-jordan-curve.md) | [`Grothendieck/Topology/Folder71.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Topology/Folder71.lean), [`Grothendieck/Topology/Folder71Polygons.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Topology/Folder71Polygons.lean), [`Grothendieck/GroupTheory/Folder71Hurwitz.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/GroupTheory/Folder71Hurwitz.lean) |
 
 The chapter has five sections, as in the other registers: what the chapter does (and what
 Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -51,13 +51,12 @@ settled in Lean on GAP main, **ready** (the page or the reading gives a proof), 
 ### Totals
 
 Counted from the status table; [`scripts/check_register.py`](../../../scripts/check_register.py)
-checks the row against the chapter. The *ready* and *suspect* rows are those that GAP PR #313
-settles (on its merge: 6 proved, 2 corrected, 6 partial).
+checks the row against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 71 | · | · | · | · | 26 | · | 4 | 12 | · | 2 | 44 |
-| **Total** | **·** | **·** | **·** | **·** | **26** | **·** | **4** | **12** | **·** | **2** | **44** |
+| 71 | 6 | 2 | · | 6 | 26 | · | 4 | · | · | · | 44 |
+| **Total** | **6** | **2** | **·** | **6** | **26** | **·** | **4** | **·** | **·** | **·** | **44** |
 
 ## Errata and review
 
