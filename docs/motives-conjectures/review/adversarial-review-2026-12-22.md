@@ -213,3 +213,57 @@ All quotations are a few words long, each with folder and page; two follow one t
 - Prop. `prop:trace` holds for any σ. I checked: σ(u)u lies in the radical whenever u does, so its trace is 0.
 - Remark 18.33's arithmetic checks: dim G = 7, Borel 5 = 2 + 3, g + u = 9, dim G − 1 = 6.
 - The errors found are B5, B6 and B7.
+
+---
+
+## Answers (22 December 2026)
+
+Answered on the same branch. Each finding is marked **fixed** (the text is changed) or **replied** (no change, with the reason).
+
+### A1, checked again before acting
+
+I viewed the facsimile of 16 p. 49 (`archives/batches/16/batch-03.pdf`, PDF p. 9, at 300 dpi) and read both transcriptions (ours, `transcripts/16/batch-03.fr.tex`, and Book II, scan 050). All three agree. One typed line, with no correction, gives « 2i = n− 1 if n odd, 2i = n−2 if n even ». That one index serves for A′⁰ and A″⁰ together. The diagram for dim X = 2m uses φ_* : H^{2m−2}(Y) → H^{2m}(X), which is A″ at the index n − 2.
+
+The Proposition is stated on products: « C_χ(X) is equivalent to the conjunction C_χ(Y) + A′_χ(X×X)⁰ + A″_χ(X×X)⁰ ». The Remark it rests on (16.48) is stated on X itself. The letter before « (X) » is overtyped, and C is the reading of both transcriptions.
+
+So the conditions apply to T = X × X, with a smooth hyperplane section Y_T of T. Take X = ℙ¹. Then T = ℙ¹×ℙ¹, n_T = 2, and the typed index is 2i = 0. Y_T is a connected curve of class ah₁ + bh₂ (a, b ≥ 1), so φ_*(H⁰(Y_T)) = ℚ(ah₁ + bh₂). A″⁰(T) asks that every algebraic class of H²(T) be φ_* of a class of Y_T. Here H²(T) is 2-dimensional and algebraic. The class h₁ is not a multiple of ah₁ + bh₂, since h₁² = 0 and h₁h₂ = 1. B(ℙ¹) holds, and B of the point Y holds trivially.
+
+**Verdict: A1 holds.** The ⇒ direction of the Proposition is false as typed. The A″⁰ clause of « trivially implied by C(Y) » is false at the even index, with Y_T as the curve. 2i = n is the edition's correction. The general X × X argument (weak and hard Lefschetz, V_n ⊗ V_n) was also recomputed by hand. None of this is in Lean. A Lean version would be a statement about ℚ² with the geometry as hypotheses: h₁, h₂ algebraic and independent, H⁰(Y_T) = ℚ, φ_*1 = [Y_T]. It would add nothing to the hand check and would inflate the « in Lean » count, so it was not written.
+
+### Findings
+
+| Finding | Outcome | Where |
+|---|---|---|
+| A1 | **fixed**. Changes: the facsimile reading stated, with Definition 3.9 and the paragraph after it; new Remark « the typed index refutes Statement 3.12 » (ℙ¹×ℙ¹ and the general X×X argument, by hand); 2i = n called the edition's correction; Statement 3.10 and Remark 3.14 say that the A″⁰ clause is false at the typed even index; the note under Proposition 3.15 says that the hypothesis of `lefschetz_surj_of_aPrimeZero_even` never holds for X×X; « modified form » changed to « corrected form » in the abstract; 16.49 added to Table 3 (hand-checked only, with row 10.97). Recount: 18 refuted, 12 corrected, 30 in Table 3; 28 in Lean, 2 by hand. Table 1 recounted for folder 16: 3 refuted, 9 not formalised. Register rows 16.47–16.49, errata, map and README totals are updated on edition main, and GAP issue #305 too. | article §3.2, §6, abstract, Appendix S1; note-fr §3 |
+| A2 | **fixed**. I re-read Kleiman 3.14 (OCR of pp. 381–382): under B(X), B(Y) and I, an injective correspondence has an algebraic left inverse and a surjective one an algebraic right inverse. I also re-read André 5.2.5.1 (4) (OCR of pp. 54–55): under C(X), B(X) implies that h^i(X) → h^i(Y) is a split monomorphism for i = d − 1. Finally I read Grothendieck 1969 in full (OCR): it has neither A′ nor A″. Changes: the abstract now says that A′, A″ as consequences are Kleiman 3.14 (and André 5.2.5.1 (4) for A′), and that p. 48 says as much. What is unmatched is the converse use, which is false at the typed index. §3.4 retitled « The converse use of A′ and A″, and what is open » and rewritten. The André « Read » list now includes 5.2.5–5.2.5.1, and Gr69 is « read in full ». | abstract, §3.4, bibliography, note-fr §3 |
+| A3 | **fixed**. The abstract, §6 (retitled « What the register refutes or corrects ») and note-fr §5 now say: 30 refuted or corrected; 26 are false assertions; the other four are a question (10.122), a tentative definition (15.46), a structure axiom (10.150) and a claim « Démonstration à fournir » (16.10). | abstract, §6, note-fr §5 |
+| B1 | **fixed**: « eighteen headings, one of which (S4) holds none of them » (abstract, Appendix A intro, note-fr). | |
+| B2 | **fixed**: Proposition 3.15 says « F-span, F the coefficient field », and calls the Lean conditions the F-linear analogues; §2 and note-fr say so too. The GAP docstrings already said F-span; the PR makes the A′ docstring say F. | |
+| B3 | **fixed**: formula (5) of p. 32 is listed among the hypotheses of `formule_page_41` and `formule_marge_page_45` (article and GAP docstrings). | |
+| B4 | **fixed**: « give only » changed to « give », with the remark that Lean proves no « nothing more », and that the hypothesis never holds for X×X (article and GAP docstrings). | |
+| B5 | **fixed**: Remark 3.14 defines the page's p^X_i (primitive part for i ≤ n, top piece L^{i−n}P^{2n−i} for i > n). | |
+| B6 | **fixed**: « is, together with the connectedness of the torsor of periods, André's form 7.5.2.2 (iii) » (checked on the OCR of p. 83); note-fr the same. | |
+| B7 | **fixed**: the Fact says « for k of characteristic 0 embedded in ℂ (André's §7.3.2) », checked on p. 78. The base of 12.17 is « localisé d'un schéma de type fini sur ℤ » (12 p. 11, our transcription), so the Appendix T1 row now says that 12.17 is 7.3.2.1 only over a field of characteristic 0 in ℂ, and that the page's base is wider. | |
+| B8 | **fixed**: the 14.72 remark keeps only what Lean proves. The hand example is recorded as resting on unchecked references, not used, and not counted as false. | |
+| B9 | **fixed**: Gr69 read in full; A′, A″ are not there. The article (§3.4, bibliography) and note-fr §3 now agree. | |
+| B10 | **fixed**: Table 3 and note-fr say which transcription each quotation follows. For 13 p. 24, Book II reads « on se convainc facilement » and ours « voit facilement », uncertain. For 15 p. 45, ours reads « On veut s'en tirer » and Book II « On peut ». Both were checked in the two files. | |
+| B11 | **fixed**: I viewed the facsimile of 18 p. 35. The chain is bracketed, with « moyennant conj. de Hodge » along the bracket, and the hypothesis « Si M ne contient pas le motif de Tate » comes before it. Table 3 row 18.25, the Hodge section and note-fr now say so, and say that the counterexample meets the hypothesis. The Lean docstring (« box of p. 35 », « boxed chain ») is corrected in the GAP PR. | |
+| C1 | **fixed**: I viewed the facsimile of 16 p. 12, and the line is interlinear between (6.13) and the Remarque. Row 16.10 of Table 3 is changed, and the register row too. | |
+| C2 | **fixed**: the caveat of 10.150 says « an axiom (iii) of the list (i)–(iv) of p. 149 ». | |
+| C3 | **fixed**: Statement 3.10 states all of A′, A″ as the page does. A sentence after it shows that A(X) ⇒ A′ holds under hard Lefschetz. | |
+| C4 | **fixed**: André 5.2.4.2 is now placed with Kleiman 2.11 (checked: « Lemme (sous B(X) + B(Y)) … son inverse »). | |
+| C5 | **fixed**: the introduction says « known and open mean as of these texts, the latest André (2004) ». « As of André (2004) » is added in §3.4 and §5, and « en 2004 » in note-fr. | |
+| C6 | **fixed**: the caveat of row 16.13 says « any ring of characteristic 0, ℚ included » and quotes p. 13. The Lean docstring no longer says « on no page » (GAP PR). | |
+| C7 | **fixed**: « most » changed to « many », and the abstract points to Appendix A. | |
+| C8 | **fixed**: §2 says hard Lefschetz is assumed (a theorem for ℓ-adic and Betti cohomology), and note-fr likewise. | |
+| C9 | **fixed**: the §1.3 phrase now reads « where the pages attempt reductions of a conjecture and not only its statement ». | |
+| C10 | **fixed** in the article: Propositions 3.2 and 3.8 cite (6.15) of p. 13, « (6.7) of p. 9, struck there » (facsimile of p. 9 viewed: (vi) and (6.7) are crossed by two diagonals; (i), (iii), (iv), (v) stand). **Replied** for the transcription: its note « barrés, semble-t-il, comme le reste de la liste » (`transcripts/16/batch-01.fr.tex`, around l. 393) is wrong. The fix belongs to a transcription revision, which this PR does not touch; it is reported to the user. Row 16.8 stands, as Table 3 has it. | |
+
+### What the review caught that earlier passes did not
+
+The index of p. 49 (A1) was recorded by the register as « one step outside the range » without being tested. Kleiman 3.14 had been read (3.1–3.16) but not matched with A′, A″. Both were caught only by this pass.
+
+### Left to the author
+
+- The problems article (Problem 5, `p:lef`) needs the change listed in the session report. It is not edited here, because articles change only by their own PR.
+- The transcription note on 16 p. 9 (C10).
