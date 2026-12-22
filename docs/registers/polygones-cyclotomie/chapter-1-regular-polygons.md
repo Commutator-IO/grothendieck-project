@@ -11,7 +11,7 @@ GAP #318), `Folder78Cyclotomic.lean` (pp. 117–127, GAP #312); `Grothendieck/Ge
 Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
-Issue #304 (folder 78), method of #203 and #235.
+Issues #304 (folder 78) and #320, method of #203 and #235.
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -409,7 +409,7 @@ Status: *proved*. Page 81 writes `s₂ = (0, 1)` for `s₋₁` (both transcripti
 Status: *partial*. The two ingredients are in Lean; the bijection with realisations is not stated.
 
 **78.82 — cas impropre (p. 84–85).** Unique up to isomorphism (char ≠ 2): `u(x, y) = (1 − y, −x)`, `u²` the translation by `(1, −1)`; char 0: infinite order, faithful; char `p > 0`: `u` of order `2p`, a faithful `2p`-gon.
-**Lean:** `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82`.
+**Lean:** `Grothendieck.Folder78.ui`, `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82`.
 Status: *proved*. Uniqueness: (v) forces `α = 0`, `β = −2`. « on vérifie aisément » done in Lean. The projective explanation is not in the folder.
 
 **78.83 — Scholie (p. 85).** A proper regular realisation of `Π_∞` is described by `α ∈ k`, arbitrary (« invariant numérique »).
@@ -445,7 +445,7 @@ Status: *not formalised*.
 Status: *partial*. `u_{ζ+ζ⁻¹}^N = id ⟺ ζ^N = 1` (Literature); the invariant form is row 78.94.
 
 **78.91 — cas II (p. 94–95).** `α = −2`, `p ≠ 2`: `uᵥ = −(id + v₀)`, `v₀² = 0`; centre `(1/4, 1/4)`; `s_{2n} = s₀ + na`, `s_{2n+1} = (−s₀ − a/2) − na`; char 0 an `∞`-polygon, char `p` order `2p`, a proper `2p`-gon.
-**Lean:** `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det`.
+**Lean:** `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_zpow_eq_one_iff`, `Grothendieck.Folder78.strip_F_eq_zero_iff`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det`.
 Status: *proved*. The signs of p. 95's last line are blots; Lean states the vertices in the original coordinates (two parallel lines).
 
 **78.92 — car. 2 (p. 95).** For `p = 2`, `α = −2 = 0 = 2` is the square, of order `4`, without centre.
@@ -493,7 +493,7 @@ Status: *partial*. Universal realisation.
 Status: *partial*. Vertices and order in Lean; quotients `Π_(n)` are not (« le plus grand » corrected to « le plus petit » on the page).
 
 **78.103 — `F_n` (p. 109).** `F_{2m} = (T^{2m} − 1)/(T² − 1) · T^{−(m−1)}`, `F_{2m+1} = (T^{2m+1} − 1)/(T − 1) · T^{−m}`, `F₀ = 0`, `F_{−n} = −F_n`, polynomials in `U = T + T⁻¹`; `(F_n, F_{n+2}) = (1)`.
-**Lean:** `Grothendieck.Folder78.F_even_closed`, `Grothendieck.Folder78.F_odd_closed`, `Grothendieck.Folder78.F_zero`, `Grothendieck.Folder78.F_neg`, `Grothendieck.Folder78.isCoprime_F`.
+**Lean:** `Grothendieck.Folder78.F`, `Grothendieck.Folder78.F_even_closed`, `Grothendieck.Folder78.F_odd_closed`, `Grothendieck.Folder78.F_zero`, `Grothendieck.Folder78.F_neg`, `Grothendieck.Folder78.isCoprime_F`.
 Status: *proved*. The sign of `F_{−n} = −F_n` is faint on the page.
 
 **78.104 — Prop. (p. 109).** `X_n − U X_{n−1} + X_{n−2} = 1`, `X_n = F_nF_{n+1}`, for all `n ∈ ℤ`.
@@ -526,7 +526,7 @@ Status: *proved*.
 Status: *partial*. Over an algebraically closed field (Literature check of hexagon:2612.00011).
 
 **78.111 — `k'_n` (p. 114–115).** For `n` neither prime nor twice a prime, the modular ring of faithful realisations of `Π_n` is `ℤ[1/n][U]/Ψ_n`.
-**Lean:** `Grothendieck.Alderliefste2612_00011.homEquiv`, `Grothendieck.Alderliefste2612_00011.mem_Pn_iff`.
+**Lean:** `Grothendieck.Alderliefste2612_00011.homEquiv`, `Grothendieck.Alderliefste2612_00011.homEquivPn`, `Grothendieck.Alderliefste2612_00011.mem_Pn_of`, `Grothendieck.Alderliefste2612_00011.mem_Pn_iff`.
 Status: *partial*. The representing-ring statement is proved in Literature with the paper's `N_n` (reduced rings); « anneau modulaire » is not defined on the page.
 
 **78.112 — `n = p` (p. 115).** Every regular realisation of `Π_p` over a field is faithful; `Ψ_p = F_p`; `k'_p = ℤ[U]/F_p`. *Assumes:* `p` odd prime.
@@ -705,7 +705,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.79 | 82–84 | Proposition (i)–(v) | (22) | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.four_vertices` | proved | (iii′) is written as (iii) on the page. |
 | 78.80 | 83 | (17)–(22) |  | `Grothendieck.Folder78Polygons.σ0_sq_iff` | proved | Page 81 writes `s₂ = (0, 1)` for `s₋₁` (both transcriptions). |
 | 78.81 | 83 | Proposition |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame` | partial | The two ingredients are in Lean; the bijection with realisations is not stated. |
-| 78.82 | 84–85 | cas impropre |  | `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82` | proved | Uniqueness: (v) forces `α = 0`, `β = −2`. |
+| 78.82 | 84–85 | cas impropre |  | `Grothendieck.Folder78.ui`, `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82` | proved | Uniqueness: (v) forces `α = 0`, `β = −2`. |
 | 78.83 | 85 | Scholie |  | `Grothendieck.Folder78Polygons.σ0_sq_iff` | proved | `β = 0` satisfies (22) for every `α`. |
 | 78.84 | 86 | (27) |  | `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.σ0_char_two`, `Grothendieck.Folder78Polygons.fixed_σ0_char_two` | proved |  |
 | 78.85 | 86 | (28) |  | `Grothendieck.Folder78Polygons.fixed_σ1_iff` | proved |  |
@@ -714,7 +714,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.88 | 87–88 | (30) |  | `Grothendieck.Folder78.linPart_det`, `Grothendieck.Folder78Polygons.linPart_trace` | proved | The characteristic polynomial of a 2 × 2 matrix is `X² − Tr X + det`. |
 | 78.89 | 89 | « seuls cas nouveaux » |  | — | not formalised |  |
 | 78.90 | 90–91 | cas I |  | `Grothendieck.Alderliefste2612_00011.pow_u_eq_one_iff` | partial | `u_{ζ+ζ⁻¹}^N = id ⟺ ζ^N = 1` (Literature); the invariant form is row 78.94. |
-| 78.91 | 94–95 | cas II |  | `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det` | proved | The signs of p. |
+| 78.91 | 94–95 | cas II |  | `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_zpow_eq_one_iff`, `Grothendieck.Folder78.strip_F_eq_zero_iff`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det` | proved | The signs of p. |
 | 78.92 | 95 | car. 2 |  | `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff` | proved |  |
 | 78.93 | 95 | cas III |  | `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78Polygons.u_two_zpow_eq_one_iff_charZero` | proved | Through `F_n(2)`; the nilpotent `w` is not in Lean. |
 | 78.94 | 96–97 | § 6 |  | `Grothendieck.Folder78.conic_invariant` | partial | Invariance and vanishing in Lean; that `1, f_α` span is not. |
@@ -726,7 +726,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.100 | 104–105 | Proposition (« ancienne ») |  | `Grothendieck.Folder78Faithful.order_facts` | partial | b) ⟺ d) in the universal coordinates (vertices distinct ⟺ order); a) needs the conic, not in Lean. |
 | 78.101 | 105 | Corollaire |  | `Grothendieck.Folder78.zpow_fix_iff`, `Grothendieck.Folder78.zpow_eq_one_iff` | partial | Universal realisation. |
 | 78.102 | 106 | Corollaire | `3 ≤ N ≤ ∞` | `Grothendieck.Folder78Faithful.order_facts` | partial | Vertices and order in Lean; quotients `Π_(n)` are not (« le plus grand » corrected to « le plus petit » on the page). |
-| 78.103 | 109 | `F_n` |  | `Grothendieck.Folder78.F_even_closed`, `Grothendieck.Folder78.F_odd_closed`, `Grothendieck.Folder78.F_zero`, `Grothendieck.Folder78.F_neg`, `Grothendieck.Folder78.isCoprime_F` | proved | The sign of `F_{−n} = −F_n` is faint on the page. |
+| 78.103 | 109 | `F_n` |  | `Grothendieck.Folder78.F`, `Grothendieck.Folder78.F_even_closed`, `Grothendieck.Folder78.F_odd_closed`, `Grothendieck.Folder78.F_zero`, `Grothendieck.Folder78.F_neg`, `Grothendieck.Folder78.isCoprime_F` | proved | The sign of `F_{−n} = −F_n` is faint on the page. |
 | 78.104 | 109 | Prop. |  | `Grothendieck.Folder78.F_identity` | proved | Via Cassini's identity for Chebyshev polynomials; his proof by `(T − 1)(T² − 1)T^{n−1}` and a second by roots (p. |
 | 78.105 | 111 | sommets |  | `Grothendieck.Folder78.vertex`, `Grothendieck.Folder78.u_zpow_apply` | proved |  |
 | 78.106 | 111 | matrix of `u^n` |  | `Grothendieck.Folder78.u_zpow_apply` | reading to check | Indices overwritten and doubtful; the struck first version `(F_nF_{n+1}, F_{n−1}F_n)` is the right one (Lean). |
@@ -734,7 +734,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.108 | 113 | Bézout |  | `Grothendieck.Folder78.page_A_four_fails`, `Grothendieck.Folder78.F_bezout` | corrected | Fails at `n = 4`; `A_n = F_{n−2} − UF_n`. |
 | 78.109 | 114 | `Φ_n` |  | Mathlib: `Polynomial.cyclotomic.monic`, `Polynomial.natDegree_cyclotomic`, `Polynomial.prod_cyclotomic_eq_X_pow_sub_one`, `Polynomial.isRoot_cyclotomic_iff` | proved |  |
 | 78.110 | 114 | `Ψ_n` | `p ∤ n`, `n ≥ 3` | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff` | partial | Over an algebraically closed field (Literature check of hexagon:2612.00011). |
-| 78.111 | 114–115 | `k'_n` |  | `Grothendieck.Alderliefste2612_00011.homEquiv`, `Grothendieck.Alderliefste2612_00011.mem_Pn_iff` | partial | The representing-ring statement is proved in Literature with the paper's `N_n` (reduced rings); « anneau modulaire » is not defined on the page. |
+| 78.111 | 114–115 | `k'_n` |  | `Grothendieck.Alderliefste2612_00011.homEquiv`, `Grothendieck.Alderliefste2612_00011.homEquivPn`, `Grothendieck.Alderliefste2612_00011.mem_Pn_of`, `Grothendieck.Alderliefste2612_00011.mem_Pn_iff` | partial | The representing-ring statement is proved in Literature with the paper's `N_n` (reduced rings); « anneau modulaire » is not defined on the page. |
 | 78.112 | 115 | `n = p` | `p` odd prime | `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`, `Grothendieck.Folder78Polygons.faithful_of_prime_or_four` | partial | Faithfulness and `Ψ_p = F_p` in Lean; the modular ring without inverting `p` is not. |
 | 78.113 | 116 | `n = 2p` | `p` odd prime | `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | partial | « 2p » (not « 2 ») read on the facsimile (#145) and in Book IV. |
 | 78.114 | 116 | `n = 4` |  | `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder78.zpow_eq_one_iff` | partial | `u_α⁴ = id ⟺ α = 0` over any ring follows from `F₄ = U`; realisations over rings are not defined in Lean. |

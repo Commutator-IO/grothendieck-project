@@ -7,7 +7,7 @@ or ring, classified by one invariant `α = ζ + ζ⁻¹`; the closure criterion 
 F_n(α) = 0`; the semi-cyclotomic polynomials `Ψ_n` modulo `p`; the rings `ℤ[ζ_p]` and
 `ℤ[ζ + ζ⁻¹]`. The work is tracked in
 [issue #304](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/304) (folder 78)
-and its own issue (see the chapter), with the method of
+and [issue #320](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/320), with the method of
 [#203](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/203) and
 [#235](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/235). The Lean files are
 in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs)
