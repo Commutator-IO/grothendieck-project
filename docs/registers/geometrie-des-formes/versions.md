@@ -10,10 +10,16 @@ Folders 156-4, 156-6, 156-7 and 156-8 are four successive drafts (« moutures »
 
 Each draft has its own Lean structure. This document compares them by theorems, which is step 8
 of [issue #203](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/203). The
-comparisons are in `Grothendieck/Order/Folder156_Versions.lean` (#247). No structure was changed,
-merged or renamed for them.
+comparisons are in `Grothendieck/Order/Folder156_Versions.lean` (#247). Three questions it had left
+open (V.7, V.11, V.12) are settled in `Literature/Order/GrothendieckMontpellierArchive2612Issue1Formes.lean`
+and `Literature/Order/Alderliefste2612_02941MagPrime.lean` (#329). Their models (`SixFig`,
+`NineFig`, `threeStrata`, `Vee`) and proofs are the edition's own, found by a brute-force search
+and checked in Lean. The same questions were also raised and answered, unchecked, in AI-produced
+notes outside the edition (a comment of 22 December 2026 on the second transcription's
+repository, and a preprint); those notes were used as hints only, and the Lean files are filed
+under `Literature/` as checks of them. No structure was changed, merged or renamed for any of this.
 
-The results V.1–V.10 are not in the count of 169 statements of the chapter registers. Where a
+The results V.1–V.12 are not in the count of 169 statements of the chapter registers. Where a
 cell gives no Lean name, it says « not decided ». « ✗ » marks a model that separates two
 drafts.
 [Back to the register](README.md).
@@ -41,10 +47,10 @@ Each cell says what the draft of the row gives in the draft of the column.
 
 | from \ to | 156-4 contrée (C) | 156-6 atelier (At) | 156-7 atelier / ML | 156-8 magasin (Mag) |
 |---|---|---|---|---|
-| **156-4 contrée** | — | (1.29) is an order containing $\le$: `contree_raff`. At 1–At 3 iff C 1–C 3 plus sup-primeness: `at123_of_c123`, `at2_iff`. At 4, one direction: `at4_mp_raff`. At 5 iff Prop. 78 b): `at5_raff_iff`. ✗ the eight-figure model (C 1–C 8, sup-prime, At 5 fails): `twoCells_no_second`. ✗ $M_3$ (C 1–C 4): `diamondM3_no_second` | ✗ `twoCells_no_third`, `diamondM3_no_third` | not decided: C has no $\mathbin{\vert\circ\vert}$ |
+| **156-4 contrée** | — | (1.29) is an order containing $\le$: `contree_raff`. At 1–At 3 iff C 1–C 3 plus sup-primeness: `at123_of_c123`, `at2_iff`. At 4, one direction: `at4_mp_raff`; ✗ the converse: `sixFig_not_at4_mpr`. At 5 iff Prop. 78 b): `at5_raff_iff`. At 6 holds: `at6_raff`. ✗ At 7: `nineFig_not_at7`; At 7 under Lemme 2 of p. 78: `at7_raff_of_lemma2`. ✗ the eight-figure model (C 1–C 8, sup-prime, At 5 fails): `twoCells_no_second`. ✗ $M_3$ (C 1–C 4): `diamondM3_no_second` | ✗ `twoCells_no_third`, `diamondM3_no_third` | not decided: C has no $\mathbin{\vert\circ\vert}$ |
 | **156-6 atelier** | C 1–C 3 plus sup-primeness: `second_c123`. ✗ C 4: `cliqueAtelier_not_c4` | — | Same structure: `toThird`, `atelierEquiv`. At 8 iff At L 1: `at8_iff_atL1`. At 10 iff At L 3: `at10_iff_atL3`. At 9 and At 11 give At L 2: `atL2_of_at9_at11`. At 8 and At 10 give ML 0–ML 5: `toML` | At 8 and At 10 give Mag 1–4 on the multistrates: `isMagasin_mult_second` |
-| **156-7 atelier / ML** | C 1–C 3 plus sup-primeness: `third_c123`. ✗ C 4: `cliqueAtelier_not_c4` | `toSecond`. At L 2 gives At 9: `at9_of_atL2`. At L 3 and At CL give At 12: `at12_of_atL3_atCL`. ML gives an atelier: `theoreme_scholie` | — | At L 1 and At L 3 give Mag 1–4 with (\*): `isMagasin_mult`. Magasin spécial iff Mag 1–4: `magSpec_iff` |
-| **156-8 magasin** | not decided | Through the figures and `toSecond`: At 1–At 7 of the figures | The figures satisfy At 0–At 7: `figAtelier`, `cellAtelier`. At L 1 of the figures iff Mag L 1 (= ML 2): `atL1_figAtelier_iff`. Mag 3″ (induced refinements): `induced_of_isMagasin`. ✗ At L 1, ML 2, At 8 (divisibility): `fin2_isMagasin_not_magL1`, `cellAtelier_fin2_not_atL1` | Mag gives Mag′: `isMagasin'_of_isMagasin`. Mag′ gives Mag: not decided |
+| **156-7 atelier / ML** | C 1–C 3 plus sup-primeness: `third_c123`. ✗ C 4: `cliqueAtelier_not_c4` | `toSecond`. At L 2 gives At 9: `at9_of_atL2`. At L 3 and At CL give At 12: `at12_of_atL3_atCL`. ML gives an atelier: `theoreme_scholie` | — | At L 1 and At L 3 give Mag 1–4 with (\*): `isMagasin_mult`. Magasin spécial iff Mag 1–4: `magSpec_iff`. ✗ Not every atelier is the atelier of figures of a magasin: `threeStrata_not_figAtelier` |
+| **156-8 magasin** | not decided | Through the figures and `toSecond`: At 1–At 7 of the figures | The figures satisfy At 0–At 7: `figAtelier`, `cellAtelier`. At L 1 of the figures iff Mag L 1 (= ML 2): `atL1_figAtelier_iff`. Mag 3″ (induced refinements): `induced_of_isMagasin`. ✗ At L 1, ML 2, At 8 (divisibility): `fin2_isMagasin_not_magL1`, `cellAtelier_fin2_not_atL1` | Mag gives Mag′: `isMagasin'_of_isMagasin`. Mag′ gives Mag with Mag 4′ read as Mag 4 (p. 29): `isMagasin_of_isMagasin'`. ✗ With Mag 4′ as written on p. 30: `vee_not_isMagasin` |
 
 ## 3. Axiom × axiom
 
@@ -54,10 +60,10 @@ Each cell says what the draft of the row gives in the draft of the column.
 | figure = sup of its strata | C 2 (irreducible strata) | At 2 (sup-prime strata) | At 2 | — | `at2_iff`; ✗ `diamondM3_not_at2` |
 | compatibility by strata | C 3 | At 3 | At 3 | Prop. 2 b), p. 11 | `at3_iff_c3`, `figAtelier` |
 | components compatible | C 4 | — | — | — | ✗ `cliqueAtelier_not_c4` |
-| $\ll$ by strata | (1.29), Prop. 78 a) | At 4 | At 4 | p. 8 | `at4_mp_raff` (one direction); the other: not decided |
+| $\ll$ by strata | (1.29), Prop. 78 a) | At 4 | At 4 | p. 8 | `at4_mp_raff` (one direction); for (1.29) the other fails: ✗ `sixFig_not_at4_mpr` |
 | least refined stratum | Prop. 78 b) (false, 4.16) | At 5 | At 6 | Mag 2 | `at5_raff_iff`, `twoCells_no_second`; `figAtelier` |
-| compatible, $X \ll Y \Rightarrow X \le Y$ | — | At 6 | At 5 | Cor. 3, p. 10 | `toThird`, `figAtelier`; for (1.29): not decided |
-| $\mathring{\ll}$ transitive | — | At 7 | At 7, Lemme 2 Cor. 4 (ML) | Prop. 3, p. 10 | `figAtelier`; for (1.29): not decided |
+| compatible, $X \ll Y \Rightarrow X \le Y$ | — | At 6 | At 5 | Cor. 3, p. 10 | `toThird`, `figAtelier`; for (1.29): `at6_raff` |
+| $\mathring{\ll}$ transitive | — | At 7 | At 7, Lemme 2 Cor. 4 (ML) | Prop. 3, p. 10 | `figAtelier`; for (1.29): ✗ `nineFig_not_at7`, and `at7_raff_of_lemma2` under Lemme 2 |
 | divisibility | p. 88 (false, 4.20) | At 8 | At L 1, ML 2 | Mag L 1 | `at8_iff_atL1`, `atL1_figAtelier_iff`; ✗ `fin2_isMagasin_not_magL1`, `cellAtelier_fin2_not_atL1` |
 | disjunction by lieux | — | At 9 | At L 2 | — | `at9_of_atL2`, `atL2_of_at9_at11`, `atL2_of_at9_atD`; ✗ At 9 alone does not give At L 2: `atelierN4_not_atL2` |
 | lieux of compatible strata | — | At 10 | At L 3, ML 5 | Mag 4 | `at10_iff_atL3`, `isMagasin_mult` (Mag 4 from At L 3) |
@@ -75,10 +81,12 @@ Each cell says what the draft of the row gives in the draft of the column.
 | V.4 | 156-6 pp. 45, 61, 64; 156-7 pp. 19–20 | `at8_iff_atL1`, `at10_iff_atL3`, `at9_of_atL2`, `atL2_of_at9_at11`, `atL2_of_at9_atD`, `toML` | proved | At L 2 is At 9 plus (1.58). |
 | V.5 | 156-7 p. 8 | `at12_of_atL3_atCL` | proved | The old At 12 follows from At L 3 and At CL (spéc), so it is no longer an axiom. |
 | V.6 | 156-7 pp. 101–110; 156-8 p. 7 | `eq_of_intLe_of_le`, `induced_of_isMagasin`, `toMagSpec`, `isMagasin_of_magSpec`, `magSpec_iff` | proved | The struck Mag 3 of p. 109 is a theorem of Mag 1–Mag 4. |
-| V.7 | 156-8 pp. 28–30 | `isMagasin'_of_isMagasin`, `le_intLe_iff_eq` | partial | Mag gives Mag′. Mag′ gives Mag, with $\ll$ defined by (\*) of p. 28: not formalised. |
+| V.7 | 156-8 pp. 28–30 | `isMagasin'_of_isMagasin`, `le_intLe_iff_eq`, `RefOf`, `intLe_refOf_iff`, `isMagasin_of_isMagasin'`, `vee_isMagasin'`, `vee_not_isMagasin`, `mag4'_neg_discrete` | proved | Mag gives Mag′. Mag′ gives Mag, with $\ll$ defined by (\*) of p. 28, when Mag 4′ is « comme Mag 4 » as p. 29 says; then the interior incidence is the given $\mathring{\ll}$ (b) of p. 29). With Mag 4′ as rewritten on p. 30 (comparable elements only) it does not: `Vee`, three elements. |
 | V.8 | 156-7 p. 105 | `disInt`, `intLe_mult_iff`, `isMagasin_mult`, `isMagasin_mult_second` | proved | His argument: Mag 4″ by At L 3, Mag 5″ by $\mathrm{omb}(X')^\circ \subset \mathrm{omb}(X)^\circ$; Mag 2 from At 6. |
 | V.9 | 156-8 pp. 8, 17–19 | `Fig`, `tildeF`, `isMult_iff_tildeF`, `figRef_tildeF`, `intLl_tildeF`, `figAtelier`, `cellAtelier` | proved | The page defines the atelier canonique. That it satisfies At 0–At 7 is ours. |
 | V.10 | 156-8 p. 14; 156-7 p. 34 | `isLieu_tildeF_iff`, `atL1_figAtelier_iff`, `fin2_isMagasin_not_magL1`, `cellAtelier_fin2_not_atL1` | proved | The lieux of the figure atelier are the $\tilde x$, for $x$ a lieu. At L 1 iff Mag L 1. Mag 1–4 do not give divisibility. |
+| V.11 | 156-6 p. 13; 156-4 pp. 73, 78, 80–82 | `at6_raff`, `at7_raff_of_lemma2`, `nineFig_not_at7`, `sixFig_not_at4_mpr`, `NineFig.contree`, `SixFig.contree` | proved | For (1.29) on an arbitrary contrée: At 6 holds; At 7 fails (`NineFig`, nine figures, C 1–C 8, sup-prime) and holds under Lemme 2 of p. 78; the converse of At 4 fails (`SixFig`, six figures, C 1–C 8, sup-prime). With V.2: of At 4–At 7 only At 4 (⇒) and At 6 hold in general. |
+| V.12 | 156-8 pp. 17–20 | `compat_of_intLl_figAtelier`, `threeStrata`, `threeStrata_not_figAtelier` | proved | Not every atelier of 156-7 (At 0–At 7) is, up to an isomorphism matching $\ll$, the atelier of figures of a magasin. A necessary condition, and an atelier of three multistrates that fails it. |
 
 **How each was proved, and whose proof**
 
@@ -86,9 +94,12 @@ Each cell says what the draft of the row gives in the draft of the column.
 - **V.2.** The order properties come from C 6 (a) and C 7₀ (`raff_trans`, `raff_antisymm`, which follow pp. 73 and 82–83). At 4 in one direction is his Prop. 78 a). At 5, restated with equal strata, is 4.16 b).
 - **V.3–V.5.** Checked field by field. (1.58) comes from At 11 (his route) or from At D, not from At 1–At 9 (`Atelier.cor62Second_false`), and At 12 from `prop1_8_mpr`.
 - **V.6.** Ours. Mag 2 gives $Y' \le Y$ with $Z \mathring{\ll} Y'$, then $X'' \le X$ with $Y' \mathring{\ll} X''$. Prop. 3 gives $Z \mathring{\ll} X''$. Two faces of $X$ in which $Z$ is interior coincide, so $X'' \le X'$.
+- **V.7** (#329). Ours. $\ll$ of (\*) is an order by Mag 2′ b) and a); its antisymmetry uses Mag 4′ in the form of p. 30. The interior incidence of (\*) is $\mathring{\ll}$ by Mag 2′ a), so Mag 3 is Mag 3′. Mag 4 is not a consequence: `Vee` is a point with two faces, $\mathring{\ll}$ the equality and $\mathbin{\vert\circ\vert}$ between comparable distinct elements. Read with the doubtful « non », Mag 4′ would leave no strict incidence beside Mag 4 (`mag4'_neg_discrete`).
 - **V.8.** His argument of p. 105.
 - **V.9.** The figures are closed under bounded unions, and the multistrates are the $\tilde X$. At 5, At 6 and At 7 are Cor. 3 p. 10, Mag 2 with Cor. 2 p. 9, and Prop. 3 p. 10.
 - **V.10.** Ours. A lieu of the figure atelier is some $\tilde x$. Divisibility fails on two points (`magL1_iff`).
+- **V.11** (#329). Ours. At 6: a multistrate $X$ under a common majorant $H$ of $X$, $Y$ is a stratum of $H$; refining $Y \le H$ it is a stratum of $Y$ (Corollaire pp. 80–82). At 7 under Lemme 2: for $X \mathring{\ll} Y \mathring{\ll} Z$ and $X \ll Z' \le Z$, Lemme 1 gives $X \ll \Phi'$ (the subdivision of $Z'$ induced by $Y \le \Phi \preccurlyeq Z$), Lemme 2 gives $X \ll Y \wedge \Phi'$, Prop. a) of p. 78 a stratum of it, which is $Y$, so $Y \ll Z'$ and $Z' = Z$. `NineFig` is `TwoCells` with a figure $Z = A \cup \{z\}$, $A \cup B \preccurlyeq Z$ and $X \preccurlyeq Z$: $X \mathring{\ll} B \mathring{\ll} Z$ while $X \ll A < Z$. In `SixFig` a multistrate $Y$ has two subdivisions $P$, $Q$, and $P \vee Q$ does not refine $Y$.
+- **V.12** (#329). Ours. In the atelier of figures of a magasin, $X \mathring{\ll} X_0$, $X_0 \between Y$, $X_0 \ne Y$ give $X_0 \mathbin{\vert\circ\vert} Y$ (Prop. 2 p. 9), then $X \mathbin{\vert\circ\vert} Y$ (Mag 3); if $X$, $Y$ are minimal, $\tilde X \cup \tilde Y$ is a figure. `threeStrata` has $a \between b$, $c \mathring{\ll} a$, and $c$, $b$ incompatible. The same argument applies to the strict $\mathcal{M}$-ateliers of p. 18 (antifiltres), checked by hand only.
 
 ## 5. What differs from the pages
 
@@ -97,9 +108,11 @@ Each cell says what the draft of the row gives in the draft of the column.
 
 ## 6. Not decided
 
-- At 4 (⇐), At 6 and At 7 for (1.29) in an arbitrary contrée.
-- Whether every atelier of 156-7 comes from a magasin (156-8 p. 19 asks for At Fil).
-- Mag′ ⇒ Mag.
+- Settled by #329: At 4 (⇐), At 6 and At 7 for (1.29) (V.11); whether every atelier of 156-7
+  comes from a magasin (V.12: no); Mag′ ⇒ Mag (V.7: yes with Mag 4′ as on p. 29, no as on p. 30).
+- Which ateliers come from a magasin: only a necessary condition is proved (V.12); a criterion,
+  and the role of At Fil (156-8 p. 19), are open. For the strict $\mathcal{M}$-ateliers of p. 18
+  the necessary condition is checked by hand only.
 - The fourth start of 156-4 against the fifth, beyond the shared model.
 - The margin of 156-8 p. 7 as a statement.
 
@@ -109,4 +122,5 @@ Each cell says what the draft of the row gives in the draft of the column.
 |---|---|---|---|
 | 156-6, 16 (references for C 1–C 3) | « §§ 5, 6, 8 », doubtful | « pages 53, 54, 58 » | Book V's: these are the pages of C 1, C 2, C 3 in the fifth start, which the comparison uses. |
 | 156-8, 7 (margin by Mag 4) | « assouplit légèrement l'ancien At 2 », doubtful | « absorbe élégamment l'ancien At L3 » | Book V's: in `isMagasin_mult`, Mag 4 is exactly At L 3. |
+| 156-8, 30 (Mag 4′) | « alors non $X \mathbin{\vert\circ\vert} Y$ », the « non » doubtful | a struck sign before $X \mathbin{\vert\circ\vert} Y$ | Without negation (`IsMagasin'`): with it, Mag 4′ would contradict Mag 4 at every strict incidence (`mag4'_neg_discrete`). Both read « Mag 3′, Mag 4′ comme Mag 3, Mag 4 » on p. 29. |
 | 156-7, 106 (divisibility axiom) | « Mag 5″ », doubtful; « (certain) » | « Mag 6″ »; « (sans condition supplémentaire) » | Label only. |

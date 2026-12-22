@@ -649,6 +649,20 @@ existing rows and placed at their page.
 21. **Gap** (8.20, p. 86). Infima and difference use the faithfulness of the support function
     (`IsFaithfulSupport`), which 8.19 does not; the margin of p. 85 derives it from full
     faithfulness, which cannot give it for all $X$, $Y$. Left open.
+22. **Misprint** (pp. 29–30, Mag 4′). P. 29 says « Mag 3′, Mag 4′ comme Mag 3, Mag 4 »; the
+    rewrite of p. 30 states Mag 4′ for comparable elements only (`IsMagasin'`), our
+    transcription with a doubtful « non » before the conclusion, Book V with a struck sign. With
+    Mag 4′ as Mag 4, Mag 1′–Mag 4′ give Mag 1–Mag 4 for $\ll$ defined by (\*) of p. 28, and the
+    interior incidence is the given one (`isMagasin_of_isMagasin'`, `intLe_refOf_iff`); with the
+    comparable form they do not (`vee_not_isMagasin`, three elements); with « non » they would
+    contradict Mag 4 (`mag4'_neg_discrete`). Models and proofs are the edition's own
+    (`versions.md`, V.7); the question was also answered, unchecked, in AI-produced notes outside
+    the edition.
+23. **Gap** (pp. 17–20). The atelier canonique of a magasin is an atelier (`figAtelier`), but not
+    every atelier of 156-7 arises so: `threeStrata_not_figAtelier` (three multistrates $a \between
+    b$, $c \mathring{\ll} a$, $c$ incompatible with $b$), by the necessary condition
+    `compat_of_intLl_figAtelier`. Which ateliers arise, and the part of At Fil (p. 19), is left
+    open (`versions.md`, V.12).
 
 ## References
 

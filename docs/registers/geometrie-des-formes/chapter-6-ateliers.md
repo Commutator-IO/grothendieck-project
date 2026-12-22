@@ -517,3 +517,11 @@ inventory left out); they are numbered after the existing rows and placed at the
     compatible families are majorised (`Atelier.at14_of_coherent`). A search over all finite
     ateliers with at most five multistrates satisfying At 1–At 13 found At 14 everywhere, as the
     proof predicts. Without the majorisation (infinite ateliers), not settled.
+12. **Gap** (p. 13). The page says the first mouture's refinement (1.29), $G \le F' \preccurlyeq
+    F$, made the order properties laborious, and starts from $\ll$ instead. On an arbitrary
+    contrée of 156-4, (1.29) satisfies At 4 (⇒) and At 6 (`at6_raff`, by the Corollaire of
+    156-4 pp. 80–82), not At 5 (`twoCells_no_second`), not At 7 (`nineFig_not_at7`, nine
+    figures; At 7 holds under Lemme 2 of 156-4 p. 78, `at7_raff_of_lemma2`), and not the
+    converse of At 4 (`sixFig_not_at4_mpr`, six figures). Models and proofs are the edition's
+    own (`versions.md`, V.2 and V.11); the question was also answered, unchecked, in an
+    AI-produced note outside the edition.
