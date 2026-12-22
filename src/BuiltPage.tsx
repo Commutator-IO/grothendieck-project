@@ -296,6 +296,14 @@ const DRAFTS: ArticleItem[] = [
     more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-motives-conjectures-note-fr.pdf' }],
   },
   {
+    id: 'article-homotopy-hypothesis',
+    title: "The homotopy hypothesis in Grothendieck's Montpellier notes, and what is checked in Lean",
+    lang: 'English',
+    what: "Draft, unchecked by a specialist. The hypothesis in the postscript of a letter to Breen of 5 February 1975 (folder 134-2): a Kan complex gives an n-groupoid of points, paths and homotopies with the same homotopy groups, and the correspondence is to guide the definition of non-strict n-categories; the letters of February and July 1975 take it further, and a letter to Deligne of 1974 (134-1) already looks to non-strict Picard n-stacks. Pursuing Stacks is printed and not transcribed; the draft describes what the fonds keeps around it (folders 104, 106, 109, 114, 119). In Lean: lemmas of folders 104, 106 and 114 that do not touch the hypothesis, and Henry's elementary-expansion step for the coherators of one convention, from lean-pool (OpenAI's files), restated in GrothendieckArchivesProofs pending its PR 331. Today: false for strict 3-groupoids (Simpson), proved for Grothendieck 3-groupoids (Henry–Lanari); an OpenAI preprint of 24 September 2026, AI-produced, checked by no person, announces the general case, and only its elementary-expansion step is machine-checked. No result is proved.",
+    pdf: '/article/grothendieck-homotopy-hypothesis.pdf',
+    src: 'docs/homotopy-hypothesis/article.tex',
+  },
+  {
     id: 'article-surf',
     title: 'Polarised abelian surfaces with even Euler characteristic: a statement of Grothendieck’s notes on Picard schemes',
     lang: 'English',

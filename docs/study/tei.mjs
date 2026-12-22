@@ -877,6 +877,8 @@ copyFileSync(resolve(root, 'docs/picard/note-fr.pdf'), resolve(served, 'grothend
 // The conjectures on motives in folders 10-18, a map with Lean checks (docs/motives-conjectures/), a draft.
 copyFileSync(resolve(root, 'docs/motives-conjectures/article.pdf'), resolve(served, 'grothendieck-motives-conjectures.pdf'));
 copyFileSync(resolve(root, 'docs/motives-conjectures/note-fr.pdf'), resolve(served, 'grothendieck-motives-conjectures-note-fr.pdf'));
+// The homotopy hypothesis in the Montpellier notes, and what is checked in Lean (docs/homotopy-hypothesis/), a draft.
+copyFileSync(resolve(root, 'docs/homotopy-hypothesis/article.pdf'), resolve(served, 'grothendieck-homotopy-hypothesis.pdf'));
 // Polarised abelian surfaces with even Euler characteristic, folder 59 (docs/surf/), a draft.
 copyFileSync(resolve(root, 'docs/surf/article.pdf'), resolve(served, 'grothendieck-surf.pdf'));
 copyFileSync(resolve(root, 'docs/surf/note-fr.pdf'), resolve(served, 'grothendieck-surf-note-fr.pdf'));
