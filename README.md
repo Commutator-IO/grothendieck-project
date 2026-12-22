@@ -426,7 +426,7 @@ Each statement, its proof written out in French and what the verification
 found are in the appendix [`docs/lean/article.tex`](docs/lean/article.tex),
 served as [/article/grothendieck-lean.pdf](https://grothendieck.commutator.io/article/grothendieck-lean.pdf)
 and linked from Findings and Method. It is on Hexagon as
-[2611.00125v3](https://hexagonmath.org/pdf/2611.00125v3), and its proofs are
+[2611.00125v4](https://hexagonmath.org/pdf/2611.00125v4), and its proofs are
 registered in the Palomar Registry as
 [PALOMAR-2026-11-07-000003](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-07-000003),
 from the repository
@@ -444,6 +444,9 @@ proposed upstream to mathlib as draft pull requests, through
 | [`docs/lean/`](docs/lean/article.tex) | The Lean appendix, in French | [/article/grothendieck-lean.pdf](https://grothendieck.commutator.io/article/grothendieck-lean.pdf) |
 | [`docs/cicm/`](docs/cicm/README.md) | *Formalising a Mathematician's Working Notes* — the statements formalised in Lean, for CICM (LNCS) | [/article/grothendieck-cicm.pdf](https://grothendieck.commutator.io/article/grothendieck-cicm.pdf) |
 | [`docs/conjectures/`](docs/conjectures/article.tex) | *Conjectures in Grothendieck's working notes* — dated first appearances, open questions, what can be formalised | not yet on the site |
+
+Before every Hexagon version an article goes through the
+[review checklist](docs/review-checklist.md) of issue #276.
 
 Each PDF is compiled locally and committed, excepted by name from `*.pdf` in
 `.gitignore`, since these are ours and not the fonds'. The deploy

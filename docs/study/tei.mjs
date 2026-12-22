@@ -850,12 +850,14 @@ copyFileSync(resolve(root, 'docs/qcoh-descent/article.pdf'), resolve(served, 'gr
 copyFileSync(resolve(root, 'docs/problem-three/article.pdf'), resolve(served, 'grothendieck-problem-three.pdf'));
 // Five historical questions of McLarty and the documents of the fonds (docs/mclarty/), a draft.
 copyFileSync(resolve(root, 'docs/mclarty/article.pdf'), resolve(served, 'grothendieck-mclarty.pdf'));
+copyFileSync(resolve(root, 'docs/mclarty/note-fr.pdf'), resolve(served, 'grothendieck-mclarty-note-fr.pdf'));
 // The sheet « SGA : Manuscripts à frapper » of folder 37 and Exposé XI of SGA 5 (docs/bucur/), a working note.
 copyFileSync(resolve(root, 'docs/bucur/article.pdf'), resolve(served, 'grothendieck-bucur.pdf'));
 copyFileSync(resolve(root, 'docs/kostant/article.pdf'), resolve(served, 'grothendieck-kostant.pdf'));
 copyFileSync(resolve(root, 'docs/kostant/note-fr.pdf'), resolve(served, 'grothendieck-kostant-note-fr.pdf'));
 copyFileSync(resolve(root, 'docs/loday-filtration/article.pdf'), resolve(served, 'grothendieck-loday-filtration.pdf'));
 copyFileSync(resolve(root, 'docs/buffalo-open/article.pdf'), resolve(served, 'grothendieck-buffalo-open.pdf'));
+copyFileSync(resolve(root, 'docs/buffalo-open/note-fr.pdf'), resolve(served, 'grothendieck-buffalo-open-note-fr.pdf'));
 copyFileSync(resolve(root, 'docs/polytopes/article.pdf'), resolve(served, 'grothendieck-polytopes.pdf'));
 copyFileSync(resolve(root, 'docs/moduli/article.pdf'), resolve(served, 'grothendieck-moduli.pdf'));
 // Topos-theoretic bridges as a theorem generator, at undergraduate level (docs/bridges/), a draft.

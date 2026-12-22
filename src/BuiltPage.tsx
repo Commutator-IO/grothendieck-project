@@ -27,7 +27,7 @@ const LEAN_ARTICLES: ArticleItem[] = [
     lang: 'French',
     what: 'For each folder proved in Lean: the leaf in context, the statement as the reading has it, a proof written out for a mathematician, and what is not proved. In the chronological order of the fonds’ themes.',
     pdf: '/article/grothendieck-lean.pdf',
-    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2611.00125v3' }],
+    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2611.00125v4' }],
     src: 'docs/lean/article.tex',
   },
   {
@@ -44,7 +44,7 @@ const LEAN_ARTICLES: ArticleItem[] = [
     lang: 'English',
     what: 'Statements from the folders that the formalisation could not settle, each with its page, the context, what the literature search found, the ideas of proof, and what would settle it. Answers have since been announced for seven of them in machine notes and Hexagon papers, AI-produced and checked by no person; the revision of 20 December 2026 records each with what the edition checked.',
     pdf: '/article/grothendieck-problems.pdf',
-    more: [{ label: 'Hexagon (part II)', href: 'https://hexagonmath.org/pdf/2611.00125v3' }],
+    more: [{ label: 'Hexagon (part II)', href: 'https://hexagonmath.org/pdf/2611.00125v4' }],
     src: 'docs/problems/article.tex',
   },
 ];
@@ -72,7 +72,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-effective.pdf',
     src: 'docs/effective/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01019v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2611.01019v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-effective-note-fr.pdf' },
     ],
@@ -111,8 +111,9 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-buffalo-open.pdf',
     src: 'docs/buffalo-open/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean' },
+      { label: 'Note de lecture (fr)', href: '/article/grothendieck-buffalo-open-note-fr.pdf' },
     ],
   },
   {
@@ -123,7 +124,7 @@ const PREPRINTS: ArticleItem[] = [
     pdf: '/article/grothendieck-qcoh-descent.pdf',
     src: 'docs/qcoh-descent/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00854v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.00854v3' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-qcoh-descent-note-fr.pdf' },
     ],
@@ -218,6 +219,7 @@ const DRAFTS: ArticleItem[] = [
     what: "Thirteen questions from McLarty's writings on Grothendieck, set beside the fonds, the Bourbaki notices and the Buffalo tapes. English course notes in folder 161-3 write « topoi »; a typescript on universes under his name dates from 1958, as Krömer showed, and a letter with Samuel on galaxies from 1965; a written list of reasons for the notion of topos; the 1973 lecture comparing his topoi with Lawvere and Tierney's; and his spoken estimate of how far up the power sets one goes, which McLarty's talk and slides do not quote. Each section says what is firm and what to check.",
     pdf: '/article/grothendieck-mclarty.pdf',
     src: 'docs/mclarty/article.tex',
+    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-mclarty-note-fr.pdf' }],
   },
   {
     id: 'article-bucur',

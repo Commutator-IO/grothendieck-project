@@ -76,6 +76,9 @@ npm run lint && npm run render && npm run pdf
 CI runs the same on your branch. Nothing deploys from a pull request; only
 `main` does.
 
+A pull request that changes an article of the Built page goes through the
+[review checklist](docs/review-checklist.md) first.
+
 ## Licence
 
 Two licences, because one cannot honestly cover both halves of this

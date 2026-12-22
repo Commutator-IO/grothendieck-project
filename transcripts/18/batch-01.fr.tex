@@ -57,7 +57,12 @@
 %       of ⊗-filtrations and ⊗-bigradings of T_B, with Big → Fil a torsor under
 %       a unipotent group; a parabolic B' ⊂ G' with unipotent radical U' and
 %       B'/U' ≃ L', the central G_m of Tate; an NB proposing the same with F, P
-%       in place of Fil, Big and no integrality condition.
+%       in place of Fil, Big and no integrality condition. Lower half (added in
+%       the revision of 2026-12-20): φ = q(α) ∈ Fil(C), ψ = r(γ) ∈ Big(C); the
+%       dimensions g, u, b, ℓ; a boxed diagram bounding the transcendence
+%       degrees of K = k(α,β) = k(β,γ) = k(γ,α) and of its subfields; the boxed
+%       « Conj. de transcendance forte »: for k ⊂ Q̄, deg tr K/k = g + u, with
+%       seven consequences.
 %  11   the conjecture deg tr k(g₀) = dim G'' (= dim G − 1) and a corollary; the
 %       remark that it contains Schneider's theorem for elliptic curves without
 %       complex multiplication, where the transcendence degree in question is 3.
@@ -117,6 +122,7 @@
 %
 
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings of the review queue re-read on the facsimile at 400 dpi (p. 12, two places); machine pass, not checked by a reader.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-20 — p. 10, lower half, read on the facsimile at 300 dpi and added: the fibration paragraph completed, the commutative square, φ = q(α), ψ = r(γ), the dimensions g, u, b, ℓ, the boxed diagram of transcendence bounds with K = k(α,β), and the boxed « Conj. de transcendance forte » with its seven consequences (review of chapter 8 of the motifs register, M1). Second transcription used as a cross-check only. The three framed notes of the right column are still to transcribe. Machine pass, not checked by a reader.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -383,8 +389,14 @@ pas de restituer.}
 \]
 
 $\mathrm{Big} \xrightarrow{\ p\ } \mathrm{Fil}$ fibration, faisant de
-$\mathrm{Big}$ un torseur sur $\mathrm{Fil}$, de gr.\ \ill{}
-$U_{\mathrm{Fil}}$, un gpe unipotent \ill{}
+$B$\note{Ainsi sur le feuillet ; c'est $\mathrm{Big}$ qui est un torseur sur
+$\mathrm{Fil}$.} un torseur sur $\mathrm{Fil}$, de gr\supplied{oupe}
+$U_{\mathrm{Fil}}$, un gr\supplied{ou}pe unipotent affine sur $F$, de dim\supplied{ension}
+relative égale à $\dim U'$. $\mathrm{Fil}$ est de dim\supplied{ension} égale à
+$\dim G'/B'$, $\mathrm{Big}$ est de dim\supplied{ension} égale à
+$\dim G'/B' + \dim U' = \dim G'/L'$, \uncertain{i.e.} $L' =
+\operatorname{Centr}(j'_{0})$, $j'_{0} : G_{m} \xrightarrow[k]{} H'$ relevant
+$j'$.
 
 $\alpha \in P(\mathbb{C})$, $\beta \in Q(\mathbb{C}) \subset P'(\mathbb{C})$,
 $\gamma \in P''(\mathbb{C})$ :
@@ -406,6 +418,90 @@ N.B. Soient $F \supset \mathrm{Fil}$, $P \supset \mathrm{Big}$ définis comme
 ci-contre, mais sans condition d'\uncertain{intégrance}. Alors \ill{} et des
 schémas \struck{\ill{}} $A = F/G$, $B = P/G$ \ill{} sur $\mathbb{Q}$. Alors
 $\varphi \in F(\mathbb{C})$, $\psi \in P(\mathbb{C})$ \ill{}
+
+\note{Révision du 20 décembre 2026 : la moitié inférieure du feuillet, omise
+jusqu'ici, est transcrite ci-dessous d'après le fac-similé. Les trois notes
+encadrées de la colonne de droite (un N.B. sur un caractère $\varepsilon : G'
+\to G_{m}$, une remarque commençant par « en fait, $\varphi$, $\psi$ sont dans
+$A(k)$, $B(k)$ », une « constr.\ explicite » par le groupe déployé et l'action de
+Weyl) restent à transcrire.}
+
+On a un diagramme commutatif
+
+\begin{tikzcd}
+P'' \arrow[d, "r"'] & P \arrow[d, "q"] \\
+\mathrm{Big}_{k} \arrow[r, "p_{k}"'] & \mathrm{Fil}_{k}
+\end{tikzcd}
+
+\note{La flèche de gauche porte d'abord un $q$, surchargé en $r$.}
+
+\[
+  \boxed{\begin{array}{l}
+    \varphi = q(\alpha) \in \mathrm{Fil}(\mathbb{C}) \\
+    \psi = r(\gamma) \in \mathrm{Big}(\mathbb{C})
+  \end{array}}
+  \qquad [\varphi = p(\psi)]
+\]
+
+\marginal{$\dim G = g$, $\dim U' = u$, $\dim B' = b$, $\dim L' = \ell$ $(u + \ell =
+b)$.}
+
+\note{Dans un cadre, un diagramme de degrés de transcendance : chaque trait
+joint deux corps, l'étiquette majore le degré de transcendance du plus grand
+sur le plus petit ; « comp » est écrit le long des deux traits qui descendent de
+$k(\psi)$ et $k(\varphi)$. Disposition reprise du feuillet.}
+
+\begin{tikzcd}[column sep=small, row sep=small, nodes={font=\scriptsize}]
+ & k(\alpha,\beta) = k(\beta,\gamma) = k(\gamma,\alpha) = K \arrow[dl, no head, "\le u"'] \arrow[d, no head, "\le u"] \arrow[dr, no head, "\le g"] & & \\
+k(\gamma) \arrow[d, no head, "\le \ell"'] & k(\alpha) \arrow[d, no head, "\le b"] & k(\beta) \arrow[d, no head, "\le u"] & \\
+k(\psi) \arrow[r, no head, "\le u"] \arrow[d, no head, "\mathrm{comp}"'] & k(\varphi) \arrow[r, no head, "\le g-b"] \arrow[d, no head, "\mathrm{comp}"] & k \arrow[dd, no head] \arrow[dr, no head] & \\
+\mathbb{Q}(\psi) \arrow[r, no head, "\le u"'] & \mathbb{Q}(\varphi) \arrow[dr, no head, "\le g-b"'] & & \mathbb{Q}(\varphi_{1}) \arrow[dl, no head, "\mathrm{alg}"] \\
+ & & \mathbb{Q} &
+\end{tikzcd}
+
+\note{Sous $\mathbb{Q}(\varphi_{1})$, un signe « $=$ » répété et un
+$\mathbb{Q}(\psi_{1})$ \uncertain{surchargé} ; à gauche de $\mathbb{Q}$, un mot
+biffé par hachures.}
+
+\[
+  \struck{\ill{}}\ K = \struck{\ill{}}\ \mathbb{Q}\bigl(k(\alpha),
+  \overline{k(\alpha)}\bigr)
+\]
+
+\note{Le signe après $K$ peut être aussi un $\subset$.}
+
+\[
+  (2i\pi)^{n} \in k(\alpha) \quad \text{si } \mathbb{Q}(-n) \in \operatorname{Ob} M
+\]
+
+\marginal{$\mathbb{Q}(\varphi_{1})$ est \emph{indépendant} du plongement de $k$
+dans $\mathbb{C}$, \ill{}}
+
+\emph{Conj.\ de transcendance forte}
+
+Si $k \subset \overline{\mathbb{Q}}$, alors \uncertain{?}
+\[
+  \operatorname{degr.\,tr.}\, \underbrace{k(\alpha,\beta)}_{K}/k = g + u
+\]
+
+\note{Le titre est souligné ; la ligne « Si \ldots{} $= g + u$ » est encadrée, et
+le cadre n'est pas barré. La conclusion est un système de sept lignes, ouvert
+par une double flèche et une accolade.}
+
+\[
+  \Longrightarrow
+  \begin{cases}
+    \operatorname{deg\,tr.} k(\alpha)/k = g \\
+    \operatorname{deg.\,tr.} k(\beta)/k = u \\
+    \operatorname{degr.} k(\gamma)/k = g \\
+    \operatorname{deg\,tr.} K/k(\beta) = g, \\
+    \operatorname{deg\,tr.} K/k(\alpha) = \operatorname{deg\,tr} K/k(\gamma) = u \\
+    \operatorname{deg\,tr} \mathbb{Q}(\varphi)/\mathbb{Q} = g - b \\
+    \operatorname{deg\,tr.} \mathbb{Q}(\psi)/\mathbb{Q} = g - b + u = g - \ell
+  \end{cases}
+\]
+
+\note{À la quatrième ligne, $\beta$ est écrit sur une autre lettre.}
 
 \page{11}
 
