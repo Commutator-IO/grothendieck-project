@@ -287,6 +287,15 @@ const DRAFTS: ArticleItem[] = [
     ],
   },
   {
+    id: 'article-motives-conjectures',
+    title: "The conjectures on motives in Grothendieck's Montpellier notes (folders 10–18): a map, with Lean checks",
+    lang: 'English',
+    what: "Draft, unchecked by a specialist. The 156 statements of status conjecture in the edition's register of folders 10–18, grouped under seventeen headings: where each is stated, the implications between conjectures the pages claim, what Lean proves of them and under which hypotheses, and what Kleiman (1968), Grothendieck (1969), Jannsen (1992) and André (2004) say is known. In folder 16 the reductions of the Lefschetz-type conjecture to a hyperplane section are, at the places read, in Kleiman (1968); the step through the conditions A′, A″ of p. 49 is not, and is proved in Lean only under extra hypotheses (a splitting in odd dimension, which linear algebra alone does not give); it is Problem 5 of the open-questions article, still open. The 29 statements refuted or corrected in the register, with their evidence. No conjecture is proved or refuted.",
+    pdf: '/article/grothendieck-motives-conjectures.pdf',
+    src: 'docs/motives-conjectures/article.tex',
+    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-motives-conjectures-note-fr.pdf' }],
+  },
+  {
     id: 'article-surf',
     title: 'Polarised abelian surfaces with even Euler characteristic: a statement of Grothendieck’s notes on Picard schemes',
     lang: 'English',
