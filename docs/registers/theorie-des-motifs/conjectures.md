@@ -98,8 +98,16 @@ reference after « known » is where the implication (not the conjecture) is a t
    $A''(X)$, $A^0(Y)$ ⇒ $A^0(X)$), `aZero_even_of`, `lefschetz_surj_of_aPrimeZero_even`; for $n$
    odd only with a splitting of the middle algebraic classes of $Y$ (`split_odd`), which cannot be
    dropped in linear algebra (`odd_step_fails_without_splitting`, a model, not a variety). 16.49
-   *not formalised*; his proof of $B(Y)$ ⇒ $A''$ (16.47) has a gap. The conditions $A'$, $A''$
-   are not in Kleiman 1968 or André 2004 as read here. Tracked in GAP
+   *not formalised*, and **false as typed**: the critical index is typed once, $2i = n - 2$
+   for $n$ even, for both conditions, and there $B(\mathbb{P}^1)$ holds while
+   $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ fails ($h_1 \notin \varphi_*H^0(Y_T) =
+   \mathbb{Q}(ah_1 + bh_2)$; by hand); under weak and hard Lefschetz no $X \times X$ of positive
+   dimension satisfies $A''^0$ at that index. The edition's correction takes $2i = n$ for $A''^0$;
+   then « ⇒ » holds and « ⇐ » is Problem 5 of the problems article, open. His proof of $B(Y)$ ⇒
+   $A''$ (16.47) has a gap in the range of $A''$, and the clause is false at the typed even index.
+   The conditions $A'$, $A''$ themselves, as consequences of $B$ and the index condition, are in
+   Kleiman 1968, 3.14 (and André 2004, 5.2.5.1 (4), for $A'$; checked); not in Grothendieck 1969
+   (read in full). What is not in the texts read is their converse use (16.48, 16.49). Tracked in GAP
    [#305](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/305).
 9. **$B + I(X \times X)$ ⇒ the ring of correspondences is semisimple ⇒ motives semisimple**
    (16.46, p. 48; also 12.110, 12.116). Lean *partial*: only the ring lemma, a finite-dimensional
@@ -156,7 +164,8 @@ Hodge (char 0) ──[K 3.3; A 7.2.1.3]──> B
 B + I ──[K 3.9]──> D (hom = num) ──[J Th. 1]──> hom. motives semisimple
 B + I(X×X) ──[K 3.12; 16.46]──> correspondences semisimple
 B(X) ⟸ B(Y) + A⁰(X×X)   [K 2.13; 16.32 margin]      B(X) ⇒ B(Y)   [K 2.12; 16.38, Lean partial]
-B(X) ⟸? B(Y) + A'⁰ + A''⁰   [16.49; Lean partial, odd n needs a splitting; GAP #305]
+B(X) ⟸? B(Y) + A'⁰ + A''⁰   [16.49, index corrected to 2i = n; Lean partial, odd n needs a splitting; GAP #305]
+B(X) ⇒ A''⁰(X×X) at the typed index 2i = dim(X×X) − 2: false (X = P¹, by hand)
 period conjecture ──[A 7.5.2.2; 13.36]──> de Rham–Betti fully faithful, semisimple
 Tate + semisimplicity ⟺ G_mot = Zariski closure of Galois   [A 7.3.2.1; 12.17]
 Hodge (all powers) ⟺ B + G_mot = Mumford–Tate   [A 7.2.2.1; 12.25, 13.30]
@@ -212,6 +221,10 @@ collects his induction on hyperplane sections and what an attack needs.
 ([ch. 5](chapter-5-algebraic-cycles.md)).
 
 **His implications.** Items 1–8 of [How he links the conjectures](#how-he-links-the-conjectures).
+The Proposition of p. 49 (16.49) is false with the index as typed ($2i = n - 2$ for $n$ even, one
+index for $A'^0$ and $A''^0$): $B(\mathbb{P}^1)$ holds and $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$
+fails, checked by hand (item 8). The edition's correction, $2i = n$ for $A''^0$, is the form of
+Problem 5 of the problems article.
 
 **Lean.** *partial* throughout, in an abstract graded algebra with Poincaré duality, $L$, $\Lambda$,
 $\varphi^*$, $\varphi_*$ and a set of « algebraic » maps: `C_X_implique_C_Y`, `formule_encadree`,
