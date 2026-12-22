@@ -219,3 +219,49 @@ Literature:
 - Pursuing Stacks: the SMF blurb places the Breen letters in vol. II (B4), and Prop. 4.3 restates a typescript proposition (B8).
 
 Framing: the OpenAI preprint is consistently described as AI-produced, not peer-reviewed and not used as evidence. It should not be described beyond what was read (B7). No priority claim is made. Nothing from Illusie, Quillen or Bourbaki transcriptions is quoted.
+
+---
+
+## Answers (22 December 2026)
+
+Answered on the same branch, in `article.tex` and, in step, `note-fr.tex`. Each finding was checked against its source before acting: the transcriptions named; the arXiv text (pdftotext) of Ara 1206.2941 (§§2.3–2.12, 4.17, 8.13–8.14, introduction, ref. 15), Henry 1609.04622 (§5.3, 5.3.1–5.3.4, 5.3.13; arXiv metadata), Henry–Lanari 1905.05625 (introduction, Thm 4.7), Lanari 1809.07923 (Def. 4.3, Thm 4.4, Thm 4.10), Maltsiniotis 1009.2331 (§§1.4, 2.6, 2.8) and Simpson math/9810059 (introduction, Def. 3.1, §7); lean-pool `Model.lean` and `ElementaryExpansion.lean` at `0bb22b9` (a `sorry`/`axiom` grep of the folder finds only the stub in `Challenge.lean`); the SMF catalogue page (smf.emath.fr/node/3602685) and the TAC abstract page (tac.mta.ca, vol. 39, no. 26), both opened on the publishers' sites; arXiv metadata for the B9 additions. **fixed** = text changed; **rejected** = no change, with the reason.
+
+| # | Answer |
+|---|---|
+| A1 | **fixed**: confirmed on the GAP branch at `e106166` (global `HenryReduction`, `henryReduction_iff`). The branch was then changed (`648b05c`): `HenryReduction := ∀ C hC, ElementaryExpansionFor C hC → ∀ R, HomotopyHypothesisFor C hC R`, `henryReduction_iff` gone, `homotopyHypothesis_of_henryReduction` added; read there before writing. §4.2 now describes `HenryReduction` as stated coherator by coherator, a proposition with the shape of Cor. 5.3.13 containing none of Henry's argument, and equivalent to `HomotopyHypothesis` because the elementary-expansion statement is proved; the file has one open statement. §5.4 and §6 list only `HomotopyHypothesis` as open and say Henry's deduction (Thm 5.1.2, Cor. 5.3.12–5.3.13) is formalised in no form. « Cor. 5.3.13 in the form stated » is gone. |
+| B1 | **fixed**: checked Ara 2.3, Rem. 2.8, 2.5, 2.10–2.11, 4.17 against `Model.lean` (`AdmissiblePair.height`, `CellularPresentation`, `IsCoherator`, `Model`, `WeakEquivalence`) and Henry §5.3 (« We fix a coherator C (see [3, 2.11]) », weak equivalences « in the sense of [3, 4.17 and 4.18] »). §4.2 gives the comparison definition by definition, calls it a reading and not a check by a specialist, and names what it leaves open: stage 0 = Θ₀, lean-pool's free extension and colimit = Ara's C[h_A] and lim, lean-pool's homotopy quotients = Ara's π_n. Maltsiniotis 1.4 (all parallel pairs) is kept apart. The convention is named « Ara's convention » throughout (Definition 4.4, §5.4, §6). |
+| B2 | **fixed**: §4.2 is now « Henry's Conjecture 5.3.3, the pushout lemma »; it says the Lean theorem proves the statement of that conjecture for every coherator of Ara's convention, to the extent the definitions render Ara's, and that we know of no check by a specialist that they do. No novelty or priority claim. |
+| B3 | **fixed**: arXiv metadata checked (one version, 15 Sep 2016, no journal reference). §4.2, §5.3, abstract and the bibliography say the preprint is, to our knowledge, unrefereed. |
+| B4 | **fixed**: SMF catalogue page opened on smf.emath.fr: vol. I = sections 1–91 and 95–98; a second volume will publish the last three chapters, the letters to Breen and correspondence. Footnote 1 says what was seen (the catalogue page, not the volume) and where; §3 and the abstract say vol. I prints the first four chapters; « pp. 78–80 … printed in [ps] » replaced by « we have not checked which edition prints them »; SMF half of §5.4 item 6 removed; `psarxiv` credits the Scrivener edition extended by M. Carmona with U. Buchholtz. |
+| B5 | **fixed**: TAC page opened: « On the homotopy hypothesis for 3-groupoids », TAC 39 (2023), no. 26, pp. 735–768, published 2023-08-25. Read Henry–Lanari Thm 4.7 and introduction (Prop. 1.12) and Lanari Def. 4.3, Thm 4.10 (« Grothendieck 3-groupoids of type C_W »). Abstract and §5.3 now say « of the type constructed by Lanari »; « abstracts only » removed; bibliography gives the TAC version and the arXiv preprint we read. |
+| B6 | **fixed**: §4.2 names both choices: the quantification over every realisation R (Maltsiniotis 2.8 also asks that different realisations induce isomorphic functors), and that no coherator and no `DiskRealization` is constructed in Lean, so the statement could be vacuous; Ara 2.12 and Maltsiniotis 2.6 construct them on paper. §5.4 item 2 adds their construction in Lean. |
+| B7 | **fixed**: the sentence asserting what the unread PDF does is removed; §5.4 now says only that nothing beyond the pushout lemma is formalised. The alphaXiv listing (page title checked) is mentioned as « listed on alphaXiv », and no arXiv version. |
+| B8 | **fixed**: §1.2 and §3 now state the one exception: the proposition of the leaf in folder 114 is restated, in the corrected form proved in Lean and not as the leaf words it, because the fonds holds the leaf; Proposition 4.3 is titled « the edition's corrected statements ». |
+| B9 | **fixed** (short): added Cisinski 2007 (Contemp. Math. 431, 171–186; arXiv metadata), Ara, Strict ∞-groupoids (JPAA 217 (2013) no. 12, 2298–2312; arXiv metadata), Bourke 2020 (Higher Structures 4(2), 183–210; arXiv metadata, abstract), Taylor 2604.09867 and 2607.28540 (arXiv, read in abstract only, said so), Maltsiniotis 2007 (cited from Ara's ref. 15, marked not seen), Henry–Lanari TAC (B5). Lanari's path-object paper not added: not verified in this pass, and the draft does not use it. |
+| C1 | **fixed**: « a simplicial set » (p. 42 reads « ensemble simplicial »). |
+| C2 | **fixed**: the π_{n+1} surjectivity is now what he thinks would be needed for the equivalence of localisations; the question is posed inside that remark. |
+| C3 | **fixed**: p. 48 names Artin–Mazur for the cohomological criterion; p. 170 names them for the pro-simplicial set; the text says so. |
+| C4 | **fixed**: « numbers that the edition's reading takes as section numbers »; modelizer 28, test category 27. |
+| C5 | **fixed**: « four handwritten pages, one of them on the back of a typed leaf ». |
+| C6 | **fixed**: p. 4 « labelled conditions for a map of globular systems to be an equivalence »; p. 10 « hémisphères ». |
+| C7 | **fixed**: folder 119 is introduced as outside the Pursuing Stacks group, related by topic only; removed from the abstract's list. |
+| C8 | **fixed**: the footnote is deleted; the problems article's source now gives p. 46, as the transcription does (point 1 below). |
+| C9 | **fixed**: §2.1 mentions the cancelled opening of p. 38 as an uncertain reading, without quoting, and draws nothing from it. |
+| C10 | **fixed**: Henry's Lemma 5.3.4 is cited; the finitely cellular and cellular statements are equivalent in Ara's convention by that (unformalised) lemma. |
+| C11 | **fixed**: Simpson's Def. 3.1 (natural isomorphisms on homotopy groups, vanishing above n), his remark that the failure was in principle known (Brown and coauthors, Berger, Grothendieck), and Conj. 1 for n-snugroupoids with n finite. |
+| C12 | **fixed**: Brown's translation « of an extract » (pp. 128–143), and his translation of the 17 February letter (pp. 122–126); Ara Conj. 8.14 cited for Ara's form; « There is no sorry in the proof », with the `Challenge.lean` stub explained. |
+
+### Points raised while translating
+
+1. Footnote on « Remords »: deleted (C8); the problems source (commit `a164126`) and the transcription both give p. 46.
+2. Footnote on the SMF volume: rewritten (B4), saying what was seen (the catalogue page, on the publisher's site) and where.
+3. Folder 106 p. 11: the transcription and `docs/review/revision-145/106.md` say only that the page has no « ne » and that the sense is unchanged; neither says why. The article now says that a lone « ne » (no « pas ») after « je doute » could only be expletive, and marks that as our grammatical reading.
+4. Abstract on dimension 3: fixed with B5.
+5. One name, « Ara's convention », for Definition 4.4 and everywhere else; what the sources settle is B1.
+6. Folder 103: added to the header comment and to the `fonds` entry, as used only through the finding `134-1-first-four-of-eight-pages`; §5.4 item 6 names it.
+
+### Left to the author
+
+- The Lean names cited from `OpenProblems/HomotopyHypothesis.lean` were read on branch `homotopy-hypothesis` at `648b05c`; the links point to `main` and work only once GAP PR 331 is merged with these names.
+- The comparison of B1 is a reading; a specialist should check the three points it leaves open.
+- Which edition prints the « NOTES to Chapter I and Appendix » (134-2, pp. 78–80).
