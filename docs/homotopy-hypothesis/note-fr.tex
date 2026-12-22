@@ -1,0 +1,158 @@
+% Note de lecture, en français, accompagnant docs/homotopy-hypothesis/article.tex : l'hypothèse
+% d'homotopie dans les notes de Montpellier, des lettres de 1974-75 à aujourd'hui, et ce que Lean
+% vérifie. Elle ne dit rien que l'article ne dise. pdfLaTeX ou tectonic.
+% Build: cd docs/homotopy-hypothesis && tectonic -X compile note-fr.tex.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+% Les noms Lean portent des chiffres en indice (W₀) : sous XeTeX, une police à chasse fixe qui les a.
+\ifXeTeX\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.82]}{}\fi
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+
+\newcommand{\fac}[1]{\href{https://grothendieck.umontpellier.fr/#1.pdf}{cote~#1}}
+% GrothendieckArchivesProofs (GAP), branche main ; OpenProblems/HomotopyHypothesis.lean y sera
+% après la fusion de la PR 331 de GAP (d'ici là, branche homotopy-hypothesis).
+\newcommand{\leanrepo}{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main}
+\newcommand{\lean}[2]{\href{\leanrepo/#1.lean}{\nolinkurl{#2}}}
+% lean-pool au commit de fusion de sa PR 1492.
+\newcommand{\poolrepo}{https://github.com/LeanPool/lean-pool/blob/0bb22b9cdfa7ad511dd30d1141a1417b033e74a0/LeanPool/GrothendieckElementaryExpansion}
+\newcommand{\pool}[2]{\href{\poolrepo/#1.lean}{\nolinkurl{#2}}}
+
+\title[Note de lecture : l'hypothèse d'homotopie dans les notes de Montpellier]{L'hypothèse d'homotopie dans les notes de Montpellier,\\ et ce que Lean vérifie, note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{22 décembre 2026 (brouillon)}
+
+\begin{document}
+\emergencystretch=2em
+\maketitle
+
+\begin{abstract}
+Cette note accompagne le brouillon en anglais \emph{The homotopy hypothesis in Grothendieck's Montpellier notes, and what is checked in Lean} (\nolinkurl{docs/homotopy-hypothesis/article.tex}). Elle dit en français, avec le moins de prérequis possible, ce que dit ce brouillon : où l'hypothèse apparaît dans le fonds, ce que le fonds garde autour de \emph{Pursuing Stacks}, ce que Lean démontre et sous quelles hypothèses, et où en est la question dans la littérature. Le brouillon ne démontre aucun résultat et ne réfute rien. Les transcriptions sont des lectures faites par machine. En cas de désaccord, le texte anglais fait foi. Aucun spécialiste n'a relu ni l'un ni l'autre.
+\end{abstract}
+
+\section{L'énoncé, les sources}
+
+Sous sa forme la plus simple, l'hypothèse d'homotopie dit que les $n$-groupoïdes, pris à $n$-équivalence près, sont la même chose que les $n$-types d'homotopie (les espaces dont les groupes $\pi_i$ sont nuls pour $i > n$ en tout point base), et les $\infty$-groupoïdes la même chose que les types d'homotopie. Ce n'est pas un énoncé mais une famille : chaque définition de $n$-groupoïde donne le sien, vrai pour certaines définitions, faux pour d'autres. Pour les $\infty$-groupoïdes globulaires de Grothendieck, dans la formulation de Maltsiniotis (2010), il est ouvert dans la littérature publiée et évaluée par des pairs que nous connaissons. L'article de l'édition sur les questions ouvertes des notes (Hexagon 2611.00125v4) le compte comme conjecture c:hh ; le brouillon le suit des pages de Montpellier jusqu'à aujourd'hui, avec plus de détail sur les pages et sur Lean.
+
+Les sources sont les fac-similés du fonds, les transcriptions et lectures modernisées de l'édition pour les cotes nommées, et les fichiers Lean de GrothendieckArchivesProofs (GAP) et de lean-pool, cités par leur nom. Transcriptions et lectures sont faites par des modèles de langage selon des règles éditoriales écrites ; aucune personne ne les a vérifiées d'un bout à l'autre. Un numéro de page est la position dans la cote, celle que comptent la transcription et le fac-similé (dans la cote 134-2, à partir de la position~115, le crayon des archivistes a un d'avance : la p.~145 porte 146). Les citations du manuscrit se limitent à quelques mots. \emph{Pursuing Stacks} est publié (Société mathématique de France, 2022, éd.\ Maltsiniotis) ; l'édition ne le transcrit ni ne le paraphrase, et le brouillon non plus. Les lettres de tiers conservées dans le fonds sont décrites, pas citées. Le brouillon ne démontre rien de neuf, ne réfute rien et ne revendique aucune priorité.
+
+\section{La naissance de l'hypothèse, 1974--75}
+
+\subsection*{La lettre à Deligne du 27 août 1974}
+La \fac{134-1} contient quatre pages (pp.~3--6) d'une lettre datée \og Lodève le 27.8.74\fg{} et adressée à Deligne, qui l'a transmise à Breen avec une note signée en marge de la p.~3 ; la cote~103 garde une copie plus longue de la même lettre, selon la trouvaille de l'édition \texttt{134-1-first-four-of-eight-pages}. Pour des faisceaux abéliens $M$, $N$ sur un topos, la lettre compare, par un triangle et une suite exacte, les champs de Picard stricts et non stricts d'invariants $M$, $N$ ; le brouillon de l'édition sur l'invariant de symétrie traite l'affirmation de la p.~5. La p.~6 finit sur deux questions : le triangle et la suite sont-ils connus des spécialistes, et y a-t-il des variantes \og supérieures\fg, pour lesquelles un principe \og géométrique\fg{} pourrait passer par des $n$-champs de Picard non nécessairement stricts. La lecture modernisée place ces variantes dans la langue d'aujourd'hui : un $n$-champ de Picard est un faisceau de spectres connectifs tronqué en degré~$n$, et les stricts sont les $H\mathbb Z$-modules ; cette identification est celle de la lecture, pas de la lettre. La page n'énonce pas l'hypothèse d'homotopie. Elle demande des objets supérieurs non stricts dans le cas abélien, ce que reprend la lettre de juillet 1975.
+
+\subsection*{Le post-scriptum du 5 février 1975}
+La \fac{134-2} garde, en annexe d'un tapuscrit de 1983 (section~3), des copies de trois lettres à Breen : du 5~février 1975 (pp.~38--47) et du 17~février 1975 (pp.~48--55), en français, et des 17--19~juillet 1975 dans une traduction anglaise revue par Grothendieck (pp.~56--77). La cote contient aussi l'original français manuscrit de la lettre de juillet (pp.~145--184) et une traduction dactylographiée de Ronald Brown (pp.~128--143). Selon la trouvaille de l'édition \texttt{134-2-breen-letters-printed}, la note de 1983 et les trois lettres figurent en appendice au chapitre~I dans l'édition du tapuscrit déposée sur arXiv (2111.01000v2) ; on n'a pas vérifié si le volume de la SMF les imprime, et la lecture modernisée de 134-2 dit que non. L'hypothèse est dans le post-scriptum de la première lettre, pp.~42--46.
+
+À un ensemble semi-simplicial $K_\bullet$, qu'il est \og prudent\fg{} de prendre de Kan, Grothendieck associe une $n$-catégorie $C_n(K_\bullet)$ : les $0$-objets sont les $0$-simplexes, les $1$-flèches les chemins, les $2$-flèches les homotopies entre chemins à extrémités fixes, et ainsi de suite, les $n$-flèches étant des homotopies prises à homotopie près (pp.~42--43). La composition n'est associative qu'à homotopie près ; $C_n(K_\bullet)$ n'est donc pas stricte, et il s'attend à des difficultés pour définir les $n$-catégories non strictes. Le yoga qui suit pourrait servir de \og fil d'Ariane\fg{} pour les définir, ainsi que leurs $n$-foncteurs et leurs $n$-équivalences (p.~43).
+
+$C_n(K_\bullet)$ est un $n$-groupoïde. Pour un $n$-groupoïde $C$ et un objet $x$, il définit $\pi_0(C)$ et les groupes $\pi_i(C, x)$, $1 \le i \le n$, par des classes de $i$-flèches de l'identité de l'identité dans elle-même. Il note que des isomorphismes canoniques $\pi_i(K_\bullet, x) \simeq \pi_i(C_n(K_\bullet))$, $0 \le i \le n$, découlent \og pratiquement des définitions\fg ; une application $f : K_\bullet \to K'_\bullet$ induit donc une $n$-équivalence $C_n(K_\bullet) \to C_n(K'_\bullet)$ si et seulement si elle induit des isomorphismes sur ces $\pi_i$ (pp.~43--44). Il demande alors si la catégorie des ensembles semi-simpliciaux localisée par ces applications est équivalente à celle des $n$-catégories localisée par les $n$-équivalences, et ajoute qu'il serait plus content avec une condition sur $\pi_{n+1}$ aussi (p.~44). Pour les $\infty$-catégories, il écrit, \og sauf erreur\fg, que la localisée par les $\infty$-équivalences est équivalente à la catégorie homotopique, ou à une sorte de complétion de celle-ci (p.~44).
+
+Pour prendre confiance, il traduit des constructions familières (p.~45) : l'espace des lacets devient la $(n-1)$-catégorie $\underline{\mathrm{Hom}}(x, x)$, les espaces d'applications deviennent des $n$-catégories de foncteurs, la fibre homotopique un produit fibré au-dessus du point, les $K(\pi, n)$ des $n$-gerbes ; la troncation est le passage d'une $N$-catégorie à une $n$-catégorie (p.~44). Il relativise le yoga au-dessus d'un topos : $n$-champs d'un côté, faisceaux simpliciaux de l'autre (p.~45). Il s'arrête sur un point, sous le titre \og Remords\fg{} : il ne voit pas comment définir un topos classifiant pour un $n$-champ en groupoïdes quand $n \ge 2$ ; il suffirait de le faire pour une $n$-gerbe liée par un faisceau abélien (p.~46).
+
+\subsection*{Les lettres du 17 février et de juillet 1975}
+La deuxième lettre associe à un topos $X$ son $n$-groupoïde fondamental $\Pi_n(X)$, par le pro-type d'homotopie d'Artin--Mazur, et s'attend à ce que les $(n-1)$-champs localement constants sur $X$ soient les $n$-foncteurs de $\Pi_n(X)$ vers les $(n-1)$-catégories ; elle demande si l'on peut retrouver $\Pi_n(X)$ comme la $n$-catégorie des \og foncteurs fibres\fg, comme dans la théorie de Galois pour $n = 1$ (pp.~48--51). La lecture modernisée note que c'est vrai aujourd'hui pour les $\infty$-topos, avec la forme (\emph{shape}) à la place de $\Pi_n$ ; la comparaison est celle de la lecture.
+
+Dans l'original français de juillet (\og Villecun 17/19 juillet 1975\fg), Grothendieck répond à la proposition de Breen d'une définition des $n$-catégories non strictes et d'un foncteur nerf. Il la trouve technique et peu intuitive, et il y manque à ses yeux un foncteur des ensembles (semi-)simpliciaux vers les $n$-groupoïdes : sans lui, une théorie lui semblerait \og canularesque\fg{} (p.~146). Des $n$-catégories de Picard strictes, il demande seulement qu'elles forment une $(n+1)$-catégorie $(n+1)$-équivalente à celle des complexes de chaînes de longueur~$n$ (p.~146). Il voit dans la correspondance entre ensembles semi-simpliciaux et $\infty$-groupoïdes la forme ensembliste ultime de Dold--Puppe, dont Dold--Puppe découlerait en identifiant les groupes abéliens dans les $\infty$-catégories aux complexes de chaînes ; reste à trouver les groupes dans les $\infty$-catégories (p.~147). Pour les groupes dans les $1$-catégories, il donne la réponse : un quadruplet $(L_1, L_0, d, \theta)$ avec deux axiomes, aujourd'hui un module croisé, avec $\pi_0 = \operatorname{Coker} d$, $\pi_1 = \operatorname{Ker} d$ et un invariant dans $H^3(\pi_0, \pi_1)$ (pp.~148--149). Plus loin, en réponse à la question~7 de Breen, il dessine le triangle formé des topos (ou espaces, ou ensembles semi-simpliciaux) modulo la $n$-homotopie, des $n$-groupoïdes et des $n$-catégories \og spéciales\fg, chacun déterminant les autres (p.~168) ; il définit les $n$-catégories spéciales, ou $n$-galoisiennes, comme celles qui sont $n$-équivalentes aux $(n-1)$-champs localement constants sur un espace ou un topos (p.~169), note que retrouver le $n$-groupoïde à partir d'elles entraîne dans l'\og inquiétant mirage\fg{} des $n$-limites (p.~169, le dernier mot lu avec doute), et dit que pour le topos étale d'un schéma le $n$-groupoïde fondamental doit être un pro-$n$-groupoïde (p.~170).
+
+\subsection*{Où s'arrêtent les lettres}
+Rien n'est démontré dans ces pages. Ce qui manque est une définition des $n$-catégories non strictes, avec un foncteur des ensembles simpliciaux vers les $n$-groupoïdes ; le topos classifiant d'une $n$-gerbe n'est pas défini pour $n \ge 2$ (p.~46) ; les groupes dans les $\infty$-catégories ne sont pas déterminés (p.~147). L'hypothèse sert à choisir les définitions, non comme un théorème sur des définitions données.
+
+\section{Autour de \emph{Pursuing Stacks} dans le fonds, 1982--84}
+
+\emph{Pursuing Stacks} commence comme une lettre à Daniel Quillen du 19~février 1983. Le texte de 1983 est imprimé dans l'édition de Maltsiniotis ; l'édition du fonds ne le transcrit pas et ne le paraphrase pas, le brouillon non plus. Voici ce que le fonds en garde.
+
+\begin{itemize}
+\item \emph{Cote 134-2, pp.~1--37.} Des plans et deux états de la table des matières (pp.~1--12), une dédicace manuscrite (p.~13), et le tapuscrit annoté de la lettre à Quillen, 19--23~février 1983, qui forme les §§~1--13 (pp.~14--36). Le brouillon ne nomme que le premier et le dernier titre de section, d'après les tables des pp.~3--4 : \og The importance of innocence\fg{} (§~1) et \og An urgent reflection on proper names: ``stacks'' and ``coherators''\fg{} (§~13). La p.~37 est la note de 1983 qui présente les trois lettres de 1975 comme appendice du chapitre~I, avec les notes (22) à (31) ; les pp.~78--80 commencent les \og NOTES to Chapter I and Appendix\fg, imprimées dans l'édition de la SMF.
+\item \emph{Cote 109} (1983--84). L'atelier de l'édition prévue en 1983 : notations, plan du volume, questions, et p.~8 une liste manuscrite \og Terminology\fg{} avec des numéros de section, dont \emph{coherator} (§§~13, 25), \emph{modelizer} (§§~26--29), \emph{test category} (§~27), \emph{homotopy interval} (§~37). Le reste de la cote (pp.~9--37) est fait de commentaires de correspondants et d'une liste de corrections de l'anglais, dont les auteurs ne sont pas nommés.
+\item \emph{Cote 114} (\og Asphéricité\fg, datée [1983] par l'inventaire). Quatre feuillets manuscrits et une page dactylographiée, numérotée~350, du tapuscrit ; la page dactylographiée énonce une proposition sur l'asphéricité totale et les localisateurs fondamentaux, que la lecture de l'édition ne reformule que pour la vérifier en Lean (section~4).
+\item \emph{Cote 104} (\og [Champs (stacks) 1]\fg, non datée, dans le groupe \og Autour de Pursuing stacks\fg). Une catégorie de \og modèles\fg, dont toutes les flèches sont des monomorphismes et tous les endomorphismes des identités, y est remplacée par des ensembles ordonnés à partir desquels on la reconstruit, avec trois exemples (simplexes, cubes, disques globulaires) p.~10, un complexe globulaire p.~4 et, sur la même page, une question sur les équivalences de systèmes globulaires.
+\item \emph{Cote 106} (\og [Champs (stacks) 3]\fg, de 1982 selon l'inventaire ; deux feuilles de listing intercalées sont imprimées des 24 et 25~août 1982, ce qui ne date que le papier). Elle travaille dans une catégorie munie d'équivalences faibles et de cofibrations vérifiant les axiomes C1--C3 de Baues, et tente de calculer la localisation par fractions. La phrase de la p.~11 que cite le chapitre Lean de l'édition se lit, après la révision sur le fac-similé du 27~novembre 2026, sans le \og ne\fg{} que le chapitre imprime ; le sens ne change pas.
+\item \emph{Cote 119}, pp.~282--286. Une lettre dactylographiée de Ronald Brown datée du 16~avril 1991 et poursuivie le 6~mai 1991, sur la symétrie d'ordre supérieur, les groupoïdes multiples et le groupoïde de Teichmüller. C'est une correspondance de tiers ; elle n'est pas transcrite.
+\end{itemize}
+
+\section{Ce que Lean démontre}
+
+\subsection*{Cotes 104, 106 et 114}
+Les fichiers sont dans GAP, sous \nolinkurl{Grothendieck/CategoryTheory/}. Chacun démontre des énoncés de la lecture modernisée, qui n'est pas forcément la page ; le chapitre Lean de l'édition (\nolinkurl{docs/lean/en/homotopy-test-categories.tex}) donne les preuves en prose. Aucun ne touche à l'hypothèse d'homotopie.
+
+\emph{Cote 104.} Soit $M$ une catégorie dont toutes les flèches sont des monomorphismes et tous les endomorphismes l'identité. Alors l'application de $\operatorname{Hom}(D', D)$ vers les sous-objets de $D$ est injective, deux flèches $D' \to D \to D'$ sont des isomorphismes inverses, et deux sous-objets comparables de même type sont égaux. Si $M$ est squelettique et que l'ordre strict \og une flèche et aucune en retour\fg{} est bien fondé, $M$ est une catégorie directe (de Reedy) ; l'ensemble ordonné $\mathbb Z$, vu comme catégorie, vérifie les deux premières hypothèses et n'est pas direct. Les trois exemples comptent $2^{n+1} - 1$, $3^n$ et $2n+1$ éléments (le dernier pour l'ensemble ordonné corrigé de la lecture). Pour des applications globulaires $s$, $t$, les différentielles $t - s$ sur les groupes abéliens libres se composent en zéro. Pour $M$ squelettique, les préfaisceaux non singuliers sur $M$ sont équivalents aux ensembles ordonnés $M$-épinglés des pp.~12--16. Lean : \lean{Grothendieck/CategoryTheory/Folder104}{etoile_injective}, \lean{Grothendieck/CategoryTheory/Folder104}{isIso_of_aller_retour}, \lean{Grothendieck/CategoryTheory/Folder104}{sousObjet_eq_of_meme_type}, \lean{Grothendieck/CategoryTheory/Folder104}{reedyDirecte}, \lean{Grothendieck/CategoryTheory/Folder104}{entiers_relatifs_non_directe}, \lean{Grothendieck/CategoryTheory/Folder104}{globulaire_complexe}, \lean{Grothendieck/CategoryTheory/Folder104}{equivalence_page13}. Non formalisés : la reconstruction $M \simeq M_0$ et sa réciproque (pp.~8--10), la sphéricité des réalisations, la question de la p.~11 et les conditions de la p.~4 sur les équivalences de systèmes globulaires.
+
+\emph{Cote 106.} Dans une catégorie avec objet initial, équivalences faibles $W$ et cofibrations vérifiant C1--C3 tels que les rappelle la lecture : le relèvement faible de la p.~1 vaut ; la factorisation de K.~S. Brown d'une équivalence faible entre objets cofibrants vaut (p.~9) ; et si tout objet est cofibrant, $W_0^{-1}\mathcal C \to W^{-1}\mathcal C$ est un isomorphisme de catégories, avec $W_0 = W \cap \mathrm{cof}$ (p.~11), et le foncteur qui va de la catégorie des composantes des zigzags $x \to \tilde y \leftarrow y$ (la première flèche une cofibration, la seconde dans $W$) vers $W^{-1}\mathcal C$ est un isomorphisme de catégories (pp.~11--15). Lean : \lean{Grothendieck/CategoryTheory/Folder106}{relevementFaible}, \lean{Grothendieck/CategoryTheory/Folder106}{factorisationDeBrown}, \lean{Grothendieck/CategoryTheory/Folder106}{localisation_W₀_iso_localisation_W}, \lean{Grothendieck/CategoryTheory/Folder106}{fidele}, \lean{Grothendieck/CategoryTheory/Folder106}{qFunctor_iso}. Le critère de la p.~15, que la classe de $(1_x, i)$ ne dépend pas du choix d'une section $i$, est donc toujours vrai dans ce cadre ; la preuve Lean ne compare jamais deux sections, et c'est celle de l'édition, pas celle de la page. Non formalisés : la proposition de la p.~5, la réduction aux objets cofibrants et les premières catégories de fractions des pp.~5--9.
+
+\emph{Cote 114.} Avec les axiomes LA--LC d'un localisateur fondamental : les foncteurs bijectifs sur $\pi_0$ forment un localisateur fondamental $W_0$ ; une petite catégorie est totalement $W_0$-asphérique si et seulement si elle est non vide et que tout produit $a \times b$ de représentables est $0$-connexe ; l'intersection $W_\infty$ de tous les localisateurs fondamentaux en est un. Pour tout localisateur fondamental $W$, la $W_\infty$-asphéricité totale entraîne la $W$-asphéricité totale, et si $W \subseteq W_0$, une catégorie totalement $W$-asphérique est non vide avec tout produit $a \times b$ $0$-connexe. Sans $W \subseteq W_0$ cette dernière étape échoue : la classe $W_{-1}$ des foncteurs $A \to B$ tels que $A$ est vide si et seulement si $B$ l'est est un localisateur fondamental, et $B(\mathbb Z/2)$ est totalement $W_{-1}$-asphérique alors que $\ast \times \ast$ n'est pas $0$-connexe. Lean : \lean{Grothendieck/CategoryTheory/Folder114}{W₀_localisateurFondamental}, \lean{Grothendieck/CategoryTheory/Folder114}{totalementAspherique_W₀_iff}, \lean{Grothendieck/CategoryTheory/Folder114}{Wmin_localisateurFondamental}, \lean{Grothendieck/CategoryTheory/Folder114}{proposition4_i_ii}, \lean{Grothendieck/CategoryTheory/Folder114}{proposition4_ii_iii}, \lean{Grothendieck/CategoryTheory/Folder114}{contreExemple_proposition4}.
+
+\begin{remarque}
+La page dactylographiée énonce sa proposition pour un localisateur vérifiant une condition \og Loc 4)\fg{} définie ailleurs dans \emph{Pursuing Stacks} ; l'édition n'a pas établi si Loc~4) exclut $W_{-1}$. Ce qui précède corrige donc la lecture, pas la page. Non formalisés : que $W_\infty$ soit la classe des équivalences faibles d'homotopie usuelles, théorème de Cisinski (2004) sur lequel s'appuie la page (Mathlib n'a pas d'équivalences faibles de petites catégories avec lesquelles comparer) ; l'implication réciproque, pour laquelle on renvoie au chapitre Lean ; les pp.~1, 2, 4 et~5.
+\end{remarque}
+
+La cote~109 n'a pas de fichier Lean : elle ne contient aucun énoncé à démontrer.
+
+\subsection*{L'étape d'expansion élémentaire}
+Henry (2016) a ramené l'hypothèse d'homotopie pour les $\infty$-groupoïdes de Grothendieck, à cohérateur fixé, à un seul énoncé : sur un $\infty$-groupoïde finiment cellulaire, ajouter librement une cellule parallèle à une $n$-cellule et une $(n+1)$-cellule entre les deux est une équivalence faible (Conj.~5.3.3, Cor.~5.3.13). Une forme de cet énoncé est démontrée en Lean dans lean-pool, dans des fichiers importés du dépôt d'OpenAI par la PR~1492 de lean-pool (commit de fusion \texttt{0bb22b9}). C'est vérifié par machine dans lean-pool.
+
+Les définitions sont celles de lean-pool (\pool{Model}{GlobularTheory.IsCoherator}, \pool{Model}{GlobularTheory.Model.IsCellular}, \pool{Model}{GlobularTheory.Model.WeakEquivalence}). Une \emph{paire admissible} d'une théorie globulaire $C$ est une paire de flèches parallèles $D_n \to S$, où $S$ est une somme globulaire de hauteur au plus $n+1$. $C$ est un \emph{cohérateur} s'il a une présentation cellulaire (une suite d'extensions libres par des remplissages de paires admissibles, partant d'une théorie initiale, de colimite $C$) et si toute paire admissible a un remplissage dans $C$. Un modèle $X$ de $C$ est \emph{cellulaire} s'il est un composé transfini d'attachements de bords à partir d'un modèle initial. Une application de modèles est une \emph{équivalence faible} si elle est bijective sur les composantes et sur les quotients d'homotopie pointés de toute dimension en tout point base. $J_n : D_n \to D_{n+1}$ est l'inclusion source des disques modèles.
+
+L'énoncé (lean-pool : \pool{ElementaryExpansion}{OAI.Grothendieck.elementary_expansion} ; reformulé dans GAP en \lean{OpenProblems/HomotopyHypothesis}{elementaryExpansion}) : soient $C$ un cohérateur, $X$ un modèle cellulaire et $n \ge 0$ ; dans un carré cocartésien de modèles
+\[
+\begin{array}{ccc}
+D_n & \xrightarrow{\;a\;} & X\\
+{\scriptstyle J_n}\downarrow & & \downarrow{\scriptstyle i}\\
+D_{n+1} & \xrightarrow{\;b\;} & Y
+\end{array}
+\]
+la flèche $i$ est une équivalence faible.
+
+Toutes les hypothèses sont dans l'énoncé, et lean-pool enregistre la preuve comme complète, sans \texttt{sorry}. Ce qu'elle ne contient pas : l'existence d'un cohérateur dans cette convention (l'énoncé quantifie sur les cohérateurs) ; la comparaison avec les espaces ; la déduction par Henry de l'hypothèse à partir de cette étape. La convention par la hauteur est celle que la fiche de lean-pool attribue à Ara et Henry ; selon la docstring du fichier de l'édition, ce n'est pas la condition originale de Maltsiniotis sur toutes les paires parallèles, et l'édition n'a pas vérifié que c'est la convention de Henry (2016). L'énoncé de Henry porte sur les objets finiment cellulaires, celui de Lean sur tous les modèles cellulaires ; si les conventions coïncident, l'énoncé Lean couvre celui de Henry.
+
+Le fichier de l'édition \nolinkurl{OpenProblems/HomotopyHypothesis.lean} (PR~331 de GAP, branche \texttt{homotopy-hypothesis}, non fusionnée à la date du brouillon ; les liens pointent vers sa place sur \texttt{main} après fusion) énonce trois propositions.
+\begin{itemize}
+\item \lean{OpenProblems/HomotopyHypothesis}{ElementaryExpansion} : l'énoncé ci-dessus, démontré.
+\item \lean{OpenProblems/HomotopyHypothesis}{HomotopyHypothesis} : pour tout cohérateur $C$ (univers~$0$) et toute réalisation $R$ de $C$ dans les espaces qui envoie les globes sur les disques avec leurs inclusions d'hémisphères, le foncteur $\Pi_\infty^R : X \mapsto \operatorname{Hom}(R(-), X)$ suivi de la localisation des modèles par les équivalences faibles est une localisation des espaces par les équivalences faibles d'homotopie. C'est ouvert.
+\item \lean{OpenProblems/HomotopyHypothesis}{HenryReduction} : l'implication de la première à la deuxième. Elle est ouverte en Lean, et, la première étant démontrée, équivalente à la deuxième (\lean{OpenProblems/HomotopyHypothesis}{henryReduction_iff}).
+\end{itemize}
+Les équivalences faibles d'homotopie des espaces sont définies dans le fichier à partir des groupes d'homotopie cubiques de Mathlib. Cette forme suit Ara (2013) ; nous n'avons pas vérifié qu'elle est mot pour mot celle de Henry (2016, Cor.~5.3.13).
+
+\section{Aujourd'hui}
+
+\subsection*{Modèles stricts et semi-stricts}
+Pour les $n$-groupoïdes stricts, l'hypothèse est fausse dès $n = 3$ : pour tout foncteur de réalisation qui préserve les groupes d'homotopie, aucun $3$-groupoïde strict ne réalise le $3$-type de $S^2$, et aucun $\infty$-groupoïde strict ne réalise $S^2$ (Simpson 1998, Prop.~5.1, Cor.~6.1). Simpson a conjecturé qu'une composition strictement associative avec des unités faibles suffit (§~7, Conj.~1). Henry (2018) démontre une version \og régulière\fg{} de cette conjecture pour les $\infty$-groupoïdes, où seules les compositions le long de diagrammes de recollement réguliers doivent être définies, et dit que la version générale reste ouverte (§§~6.1--6.3 et résumé).
+
+\subsection*{Les $\infty$-groupoïdes de Grothendieck}
+Maltsiniotis (2010) a tiré de \emph{Pursuing Stacks} une définition des $\infty$-groupoïdes de Grothendieck comme modèles d'un cohérateur. Ara (2013) construit, pour une catégorie de modèles où tout objet est fibrant, un foncteur $\Pi_\infty$ vers les $\infty$-groupoïdes de Grothendieck, et montre qu'il préserve les groupes d'homotopie et les équivalences faibles ; l'hypothèse d'homotopie demande, dans ce cadre, que $\Pi_\infty$ induise une équivalence des catégories homotopiques. Le localisateur fondamental minimal de Grothendieck, qu'utilise la cote~114, est la classe des équivalences faibles usuelles de petites catégories (Cisinski 2004) ; la théorie des catégories test est exposée dans Maltsiniotis (2005) et Cisinski (2006).
+
+\subsection*{La réduction de Henry et la dimension 3}
+Henry (2016) introduit des cohérateurs à cylindres, dont les modèles forment des catégories de semi-modèles Quillen-équivalentes aux espaces, et montre que l'hypothèse pour un cohérateur de Grothendieck fixé découle de l'énoncé d'expansion élémentaire (Conj.~5.3.3, Cor.~5.3.13). Lanari (2018) obtient une structure de semi-modèles sur les $3$-groupoïdes de Grothendieck \og of suitable type\fg ; Henry et Lanari (2019) montrent que si la structure canonique de semi-modèles à gauche sur les $n$-groupoïdes de Grothendieck existe, elle vérifie l'hypothèse d'homotopie, et en déduisent l'hypothèse pour les $3$-groupoïdes de Grothendieck. Pour ces deux articles, nous n'avons lu que les résumés.
+
+\subsection*{La prépublication d'OpenAI}
+Une prépublication intitulée \og The Grothendieck homotopy hypothesis via elementary expansions\fg, datée du 24~septembre 2026 et déposée dans le dossier \texttt{preprints} du dépôt \texttt{openai/math}, annonce l'hypothèse d'homotopie pour les cohérateurs de la convention ci-dessus. Elle est produite par une IA, vérifiée par personne, non évaluée par des pairs. Nous n'en avons trouvé aucune version sur arXiv au 22~décembre 2026, et nous n'avons pas lu son argument. Seule son étape d'expansion élémentaire est vérifiée par machine, dans lean-pool. Le reste, le passage de cette étape à la comparaison avec les espaces, repose sur le PDF et sur le Cor.~5.3.13 de Henry, et n'est formalisé nulle part. L'édition n'a pas vérifié que la convention Lean pour les cohérateurs est celle de Henry. Nous ne comptons pas cette prépublication comme un indice que l'hypothèse est vraie.
+
+\subsection*{Ce qui reste ouvert}
+\begin{enumerate}
+\item L'hypothèse d'homotopie pour les $\infty$-groupoïdes de Grothendieck dans la formulation de Maltsiniotis : ouverte dans la littérature évaluée par des pairs, à notre connaissance ; pour les $n$-groupoïdes de Grothendieck avec $3 < n < \infty$, l'existence de la structure canonique de semi-modèles à gauche (Henry--Lanari 2019).
+\item Si la convention de lean-pool pour les cohérateurs coïncide avec celle de Henry, et s'il existe des cohérateurs dans cette convention (ce n'est pas démontré dans les fichiers Lean cités).
+\item La déduction de Henry (Cor.~5.3.13) et la comparaison avec les espaces, en Lean (\nolinkurl{HenryReduction}, \nolinkurl{HomotopyHypothesis}).
+\item Le théorème de Cisinski sur $W_\infty$, en Lean.
+\item La version générale de la conjecture des unités faibles de Simpson pour les $\infty$-groupoïdes (Henry 2018).
+\item Côté archives : si le volume de la SMF imprime les lettres de 1975, et si la p.~6 de la cote 134-1 est la fin de la lettre à Deligne (trouvailles de l'édition \texttt{134-2-breen-letters-printed} et \texttt{134-1-first-four-of-eight-pages}).
+\end{enumerate}
+
+\section{Ce qui est vérifié, et ce qui ne l'est pas}
+
+Démontré en Lean, sous les hypothèses écrites : les énoncés des cotes 104, 106 et 114 (GAP, \texttt{main}) et l'étape d'expansion élémentaire (lean-pool ; sa reformulation dans GAP attend la PR~331). Énoncés en Lean et ouverts : \nolinkurl{HomotopyHypothesis}, \nolinkurl{HenryReduction}. Tiré de la littérature, aux endroits indiqués : la section~5. Lu dans les transcriptions, qui sont des lectures faites par machine : les sections~2 et~3. Aucun spécialiste n'a lu le brouillon, et la liste de relecture de l'édition n'y a pas été appliquée.
+
+Lean vérifie les preuves mécaniquement ; il ne vérifie pas qu'un énoncé rend fidèlement la page. Les transcriptions des cotes, leurs lectures modernisées, les preuves Lean de l'édition, un premier jet du brouillon et de cette note ont été produits avec des modèles de langage d'Anthropic (Claude, dont Opus~5.5), par Claude Code, sous la direction de l'auteur. Les preuves Lean de l'étape d'expansion élémentaire sont celles d'OpenAI, importées dans lean-pool. L'auteur prend la responsabilité du texte.
+
+\subsection*{Références}
+{\sloppy Les références complètes sont celles du brouillon anglais : Ara (2013, arXiv:1206.2941) ; Cisinski (2004, 2006) ; Henry (2016, arXiv:1609.04622 ; 2018, arXiv:1807.02627) ; Henry et Lanari (2019, arXiv:1905.05625) ; Lanari (2018, arXiv:1809.07923) ; Maltsiniotis (2005 ; 2010, arXiv:1009.2331) ; Simpson (1998, arXiv:math/9810059) ; Grothendieck, \emph{Pursuing Stacks}, éd.\ Maltsiniotis, Documents Mathématiques~20, SMF, 2022, et arXiv:2111.01000v2 ; OpenAI, prépublication du 24~septembre 2026, \url{https://github.com/openai/math/tree/main/preprints/The-Grothendieck-homotopy-hypothesis-via-elementary-expansions-September-24-2026} ; lean-pool, \url{https://github.com/LeanPool/lean-pool}, PR~1492 ; GrothendieckArchivesProofs, \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}.\par}
+
+\end{document}
