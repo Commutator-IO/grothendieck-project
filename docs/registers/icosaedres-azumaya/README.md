@@ -33,7 +33,7 @@ summarised in our words; the exact wording is on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Icosahedra, bi-icosahedra and Azumaya algebras of rank 4 | 83 | [chapter-1-icosahedra-azumaya.md](chapter-1-icosahedra-azumaya.md) | [`Grothendieck/AlgebraicGeometry/Folder83.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder83.lean); GAP PR #322 (open): `Grothendieck/Combinatorics/Folder83Icosahedron.lean`, `Grothendieck/GroupTheory/Folder83Braids.lean`, `Grothendieck/GroupTheory/Folder83SL2.lean`, `Grothendieck/AlgebraicGeometry/Folder83Rank4.lean` |
+| 1. Icosahedra, bi-icosahedra and Azumaya algebras of rank 4 | 83 | [chapter-1-icosahedra-azumaya.md](chapter-1-icosahedra-azumaya.md) | [`Grothendieck/AlgebraicGeometry/Folder83.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder83.lean), [`Grothendieck/Combinatorics/Folder83Icosahedron.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder83Icosahedron.lean), [`Grothendieck/GroupTheory/Folder83Braids.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/GroupTheory/Folder83Braids.lean), [`Grothendieck/GroupTheory/Folder83SL2.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/GroupTheory/Folder83SL2.lean), [`Grothendieck/AlgebraicGeometry/Folder83Rank4.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder83Rank4.lean) |
 
 The chapter has five sections, as in the other registers: what the chapter does (and what
 Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -53,14 +53,12 @@ counterexample not yet merged, to think it false as written).
 ### Totals
 
 Counted from the status table; [`scripts/check_register.py`](../../../scripts/check_register.py)
-checks the row against the chapter. The *ready* and *suspect* rows are those that GAP PR #322
-settles: on its merge the totals become proved 46, corrected 10, refuted 4, partial 57,
-not formalised 43, conjecture 2, reading to check 6.
+checks the row against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 83 | 8 | 1 | · | 8 | 43 | 2 | 6 | 87 | · | 13 | 168 |
-| **Total** | **8** | **1** | **·** | **8** | **43** | **2** | **6** | **87** | **·** | **13** | **168** |
+| 83 | 46 | 10 | 4 | 57 | 43 | 2 | 6 | · | · | · | 168 |
+| **Total** | **46** | **10** | **4** | **57** | **43** | **2** | **6** | **·** | **·** | **·** | **168** |
 
 ## Errata and review
 
