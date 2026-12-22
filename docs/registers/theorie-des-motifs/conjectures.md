@@ -385,7 +385,7 @@ equals the Mumford–Tate group.
 formalised*) ([ch. 6](chapter-6-arithmetic-theory.md)); 18.21 (18, p. 33), 18.25 (p. 35,
 « moyennant conj. de Hodge », *refuted*) ([ch. 8](chapter-8-hodge-theory.md)).
 
-**His implications.** Item 14; item 15; 18.25's boxed chain $f_\infty = 1$ ⟺ … ⟺ $G \in
+**His implications.** Item 14; item 15; 18.25's bracketed chain $f_\infty = 1$ ⟺ … ⟺ $G \in
 \{\mathbb{G}_m, e\}$ « moyennant » Hodge.
 
 **Lean.** None for the conjecture. 18.25 is *refuted* without any conjecture, in the Artin–Tate

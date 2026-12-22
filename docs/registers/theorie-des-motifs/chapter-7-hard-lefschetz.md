@@ -702,13 +702,15 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 3. **Misprint** (16.9, p. 10). Two labels « (6.7) » (pp. 9 and 10). His; no effect.
 4. **Misprint** (16.11, p. 12). « $\Lambda \in \mathcal{E}^{(2)}$ » for degree $-2$; both
    transcriptions.
-5. **False** (16.13, p. 13). Over $\mathbb{Z}$ the exterior model fails (6.1) for $n \ge 2$, and the
-   contraction is not the pseudo-inverse: `L₀_pow_ne_vol`, `lambda0_L0_un_ne_un`.
+5. **False** (16.13, p. 13). Over $\mathbb{Z}$ the exterior model fails (6.1) for $n \ge 2$, and
+   over any ring of characteristic 0 ($\mathbb{Q}$ included) the contraction is not the
+   pseudo-inverse: `L₀_pow_ne_vol`, `lambda0_L0_un_ne_un`.
 6. **Gap** (16.14, p. 14). $\Phi_0$ over $\mathbb{Z}$ does not contain the $\pi_{i,\alpha}$ for
    $n \ge 2$; index range $\alpha, \beta \le 2n - i$ doubtful. Checked by hand.
 7. **Attribution**. `lambda0_L0_un` and `lambda0_L0_un_ne_un` carry « 16, 16 » for a statement of
    p. 13; the docstring of `lambda0_L0_un_ne_un` no longer quotes, between guillemets, a French
-   sentence that is on no page (it is the edition's remark, now paraphrased).
+   sentence that is on no page; it now quotes p. 13's own « $\Lambda_0$ est l'opérateur associé
+   défini par (6.15) » (GAP #310).
    `sl2_normalisation`, `identification_seulement_si`, `commutateur_pseudo_inverse` carry page
    attributes for statements that are the edition's and not on any page; these five attributes
    are not changed yet. `reciproque_trois_un_fausse` and `projecteurs_mem_of_primitifs` carried
