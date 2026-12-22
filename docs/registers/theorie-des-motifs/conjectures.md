@@ -98,12 +98,21 @@ reference after « known » is where the implication (not the conjecture) is a t
    $A''(X)$, $A^0(Y)$ ⇒ $A^0(X)$), `aZero_even_of`, `lefschetz_surj_of_aPrimeZero_even`; for $n$
    odd only with a splitting of the middle algebraic classes of $Y$ (`split_odd`), which cannot be
    dropped in linear algebra (`odd_step_fails_without_splitting`, a model, not a variety). 16.49
-   *not formalised*, and **false as typed**: the critical index is typed once, $2i = n - 2$
+   *refuted* as typed: the critical index is typed once, $2i = n - 2$
    for $n$ even, for both conditions, and there $B(\mathbb{P}^1)$ holds while
    $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ fails ($h_1 \notin \varphi_*H^0(Y_T) =
-   \mathbb{Q}(ah_1 + bh_2)$; by hand); under weak and hard Lefschetz no $X \times X$ of positive
-   dimension satisfies $A''^0$ at that index. The edition's correction takes $2i = n$ for $A''^0$;
-   then « ⇒ » holds and « ⇐ » is Problem 5 of the problems article, open. His proof of $B(Y)$ ⇒
+   \mathbb{Q}(ah_1 + bh_2)$; in Lean for $a = b = 1$, `p1p1_typedProposition_false`); under weak
+   and hard Lefschetz no $X \times X$ of positive dimension satisfies $A''^0$ at that index (by
+   hand). The edition's correction takes $2i = n$ for $A''^0$; then « ⇒ » holds
+   (`Model.corrected_mp`, in a linear-algebra model with the Lefschetz theorems, Kleiman 2.5, 2.12
+   and the identity of the proof of 2.13 as hypotheses) and « ⇐ » is Problem 5 of the problems
+   article, open. In the model « ⇐ » holds with $A^0(Y_T)$ added (`Model.bX_iff_with_section`);
+   given $A'^0(T)$ and $A''^0(T)$, $A^0(T)$ and $A^0(Y_T)$ are equivalent; and
+   `corrected_not_formal` satisfies every hypothesis with $B(Y)$, $A'^0$, $A''^0$ and not $B(X)$.
+   The missing input is $\dim Z^{n+1}(X \times X) \le \dim Z^{n-1}(X \times X)$
+   (`Model.aZero_iff_finrank_le`), given for instance by $D(X \times X)$ in that degree
+   (`Model.aZero_of_numerical`; André 2004, 5.4.2.1, $D(X^2) \Rightarrow B(X)$, checked). For $n$
+   odd, given $A'^0$ and $A''^0$, the splitting is equivalent to $A^0$ (`aZero_odd_iff_split`). His proof of $B(Y)$ ⇒
    $A''$ (16.47) has a gap in the range of $A''$, and the clause is false at the typed even index.
    The conditions $A'$, $A''$ themselves, as consequences of $B$ and the index condition, are in
    Kleiman 1968, 3.14 (and André 2004, 5.2.5.1 (4), for $A'$; checked); not in Grothendieck 1969
@@ -223,8 +232,12 @@ collects his induction on hyperplane sections and what an attack needs.
 **His implications.** Items 1–8 of [How he links the conjectures](#how-he-links-the-conjectures).
 The Proposition of p. 49 (16.49) is false with the index as typed ($2i = n - 2$ for $n$ even, one
 index for $A'^0$ and $A''^0$): $B(\mathbb{P}^1)$ holds and $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$
-fails, checked by hand (item 8). The edition's correction, $2i = n$ for $A''^0$, is the form of
-Problem 5 of the problems article.
+fails (item 8; in Lean on $\mathbb{P}^1 \times \mathbb{P}^1$, `p1p1_typedProposition_false`). The
+edition's correction, $2i = n$ for $A''^0$, is the form of Problem 5 of the problems article. In
+the linear-algebra model of `Folder16Proposition49.lean` (GAP #311) its « ⇒ » is proved, « ⇐ »
+holds with $A^0(Y_T)$ added and is equivalent to $B(Y) + A'^0 + A''^0 \Rightarrow A^0(Y_T)$, and a
+model satisfying every hypothesis has $B(Y)$, $A'^0$, $A''^0$ without $B(X)$: the model's
+hypotheses do not let one drop $A^0(Y_T)$. For cycles the question is open.
 
 **Lean.** *partial* throughout, in an abstract graded algebra with Poincaré duality, $L$, $\Lambda$,
 $\varphi^*$, $\varphi_*$ and a set of « algebraic » maps: `C_X_implique_C_Y`, `formule_encadree`,
@@ -232,7 +245,11 @@ $\varphi^*$, $\varphi_*$ and a set of « algebraic » maps: `C_X_implique_C_Y`, 
 `inverse_Lefschetz_algebrique`, `rationalite_car_zero`, `inverse_algebrique_car_zero`,
 `classe_algebrique_of_image`, `APrimeZero`, `ADoublePrimeZero`, `aPrimeZero_of_aZero`,
 `aDoublePrimeZero_odd_of_aZero`, `aZero_of`, `aZero_even_of`, `lefschetz_surj_of_aPrimeZero_even`,
-`odd_step_fails_without_splitting`; *proved*: `lemme_page_50`, `corollaire_page_50`. The
+`odd_step_fails_without_splitting`, `aZero_even_of_corrected`, `aZeroSection_of_aZero_even`,
+`aZero_odd_iff_split`, `Model.bX_iff_aZero`, `Model.corrected_mp`, `Model.bX_iff_with_section`,
+`Model.correctedProposition_iff`, `corrected_not_formal`, `Model.aZero_iff_finrank_le`,
+`Model.aZero_of_numerical`; *proved*: `lemme_page_50`, `corollaire_page_50`; *refuted* (16.49 as
+typed): `p1p1_typedProposition_false`. The
 conjecture itself is never assumed as an axiom.
 
 **Known today.** **Open in general.** True for curves, surfaces, abelian varieties (Lieberman) and

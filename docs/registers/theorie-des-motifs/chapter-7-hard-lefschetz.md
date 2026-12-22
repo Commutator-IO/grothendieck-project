@@ -5,7 +5,8 @@ standard)*: handwritten notes, an annotated typescript and two carbon copies of 
 the archive 1966–1967, folder 16 (55 leaves; 41 of them in his hand or typed by him). Lean:
 `Grothendieck/AlgebraicGeometry/Folder16.lean`, `Grothendieck/AlgebraicGeometry/Folder16Primitive.lean`,
 `Grothendieck/AlgebraicGeometry/Folder16Problem5.lean`, `Grothendieck/AlgebraicGeometry/Folder16Graduation.lean`,
-`Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`.
+`Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`,
+`Grothendieck/AlgebraicGeometry/Folder16Proposition49.lean`.
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -540,9 +541,16 @@ has $C(Y) ⇒ A''$, which is not formalised. For $n$ even the page's $A''^0$ ($2
 outside the range $2i \ge n - 1$ of $A''$, and there the clause « $C(Y) ⇒ A''^0$ » is false: for
 $X = \mathbb{P}^1 \times \mathbb{P}^1$ ($n = 2$, typed index $i = 0$), a smooth hyperplane section
 $Y$ is a connected curve of class $ah_1 + bh_2$, so $\varphi_*H^0(Y) = \mathbb{Q}(ah_1 + bh_2)$
-does not contain the algebraic class $h_1$, while $C(Y)$ holds (a curve); checked by hand, not in
-Lean (Divergence 20). The edition's correction takes $2i = n$ for $A''^0$, inside the range of
-$A''$. As consequences of $C$ and the index condition, $A'$ and $A''$ are in Kleiman 1968, 3.14
+does not contain the algebraic class $h_1$, while $C(Y)$ holds (a curve); in Lean for $a = b = 1$
+(`p1p1_not_aDoublePrimeZeroTyped`, the cohomology of $\mathbb{P}^1 \times \mathbb{P}^1$ written
+as linear algebra, `Folder16Proposition49.lean`), by hand for general $a, b$ (Divergence 20). The
+edition's correction takes $2i = n$ for $A''^0$, inside the range of $A''$
+(`ADoublePrimeZeroCorrected`, `aDoublePrimeZeroCorrected_of_aDoublePrime`). On $T = X \times X$,
+in the model of `Folder16Proposition49.lean` (weak and hard Lefschetz, projection formulas and
+$C(X) \Rightarrow C(X \times X)$ as hypotheses), $C(X)$ gives $A'^0(T)$ and the corrected
+$A''^0(T)$ (`Model.aPrimeZero_of_bX`, `Model.aDoublePrimeZero_of_bX`): at these indices $\varphi^*$
+and $\varphi_*$ are bijective, so $x = \Lambda_T\varphi_*\varphi^*x$ and
+$y = \varphi^*\Lambda_Tz$ serve, without the index condition of Kleiman 3.14. As consequences of $C$ and the index condition, $A'$ and $A''$ are in Kleiman 1968, 3.14
 (left and right algebraic inverses; 2.11 for isomorphisms) and, for $A'$, in André 2004,
 5.2.5.1 (4); p. 48 says as much (« there should exist a left-inverse which is algebraic »). In the
 range of $A''$, the page's proof of $C(Y) \Rightarrow A''$ (« we take
@@ -555,8 +563,11 @@ $A'_\chi(T)^0$ and $A''_\chi(T)^0$, by factoring the critical operator through $
 $\varphi_*$.
 **Lean:** `aZero_odd_iff`, `odd_step_fails_without_splitting`,
 `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd`,
-`split_odd_circular` in `Grothendieck/AlgebraicGeometry/Folder16Problem5.lean` and
-`Grothendieck/AlgebraicGeometry/Folder16.lean`. Status: *partial*. Inside a classical Weil
+`split_odd_circular`, `aZero_even_of_corrected`, `aZeroSection_of_aZero_even`,
+`Model.aZero_of_aZeroSection`, `Model.aZeroSection_of_aZero`, `Model.aZero_iff_aZeroSection`,
+`aZero_odd_iff_split` in `Grothendieck/AlgebraicGeometry/Folder16Problem5.lean`,
+`Grothendieck/AlgebraicGeometry/Folder16.lean` and
+`Grothendieck/AlgebraicGeometry/Folder16Proposition49.lean`. Status: *partial*. Inside a classical Weil
 cohomology theory, with hard and weak Lefschetz, $L = \varphi_*\varphi^*$ and the projection
 formula as hypotheses: for $n$ odd the step holds if the algebraic classes of the middle degree of
 $Y$ split along $\operatorname{Im}\varphi^* \oplus \operatorname{Ker}\varphi_*$, and this
@@ -566,18 +577,43 @@ variety, so not a refutation); for $n$ even $A'^0 + A''^0$ at the typed index gi
 16.49), and $A'^0(X)$, the next case of $A''(X)$ ($2i = n$, the edition's correction of the index)
 and $A^0(Y)$ give $A^0(X)$. At the typed index the even case is unproved, not refuted: the
 factorisation also needs $L_X$ onto from the algebraic classes of degree $n$ to those of degree
-$n + 2$. Finding
+$n + 2$. At the corrected index the term $A^0(Y)$ is necessary as well as sufficient: given
+$A'^0(X)$ and the corrected $A''^0(X)$, $A^0(X) \iff A^0(Y)$ (`aZero_even_of_corrected`,
+`aZeroSection_of_aZero_even`, the converse using that $\varphi_*$ is injective in degree $n$). For
+$n$ odd, given $A'^0$ and $A''^0$, $A^0$ is equivalent to the splitting
+(`aZero_odd_iff_split`): the splitting is the conclusion restated, an extra assumption that the
+setting does not supply (issue #305, settled in the model). Finding
 `16-weak-variants-imply-strong`.
 
 **16.49 — Proposition (p. 49).** $C_\chi(X) \iff C_\chi(Y) + A'_\chi(X \times X)^0 + A''_\chi(X
 \times X)^0$, hence by induction the conjunction of $A'^0$, $A''^0$ for $X \times X$, $Y \times Y$,
 …; the same with $X \times Y$, $Y \times Z$, ….
-**Lean:** none. Status: *not formalised*: it rests on 16.48, whose step needs a splitting
-hypothesis the page does not give (`odd_step_fails_without_splitting`), on 16.41 (not
-formalised), and on algebraic cycles on $X \times X$. Book II hesitates between « $C$ » and « $A$ »
+**Lean:** `Model`, `Model.TypedProposition`, `p1p1`, `p1p1_typedProposition_false`,
+`Model.CorrectedProposition`, `Model.corrected_mp`, `Model.bX_iff_aZero`,
+`Model.bX_iff_with_section`, `Model.correctedProposition_iff`, `gapModel`,
+`corrected_not_formal`, `Model.aZero_iff_finrank_le`, `Model.aZero_of_numerical` in
+`Grothendieck/AlgebraicGeometry/Folder16Proposition49.lean`. Status: *refuted* (as typed). The
+model holds the critical square of $T = X \times X$ and a smooth hyperplane section $Y_T$
+($H^{2n-2}$, $H^{2n}$, $H^{2n+2}$ of $T$, $H^{2n-2}$, $H^{2n}$ of $Y_T$), with $\varphi^*$,
+$\varphi_*$, $L$, $\Lambda_T$, algebraic subspaces, and as hypotheses weak and hard Lefschetz, the
+projection formulas, $C(X) \iff [\Lambda_X]$ algebraic (Kleiman 2.3), Kleiman's identity
+$\mu = L_T^2[\Lambda_X]$ with $\mu$ algebraic under $C(Y)$ (proof of 2.13), $C(X) \Rightarrow C(Y)$
+(2.12) and $C(X) \Rightarrow C(X \times X)$ (2.5). As typed the Proposition fails on
+$\mathbb{P}^1 \times \mathbb{P}^1$ (`p1p1_typedProposition_false`, $Y_T$ of class $h_1 + h_2$,
+every class algebraic). In the model: Kleiman 2.13 (i) ⇔ (ii′) (`Model.bX_iff_aZero`); the
+corrected « ⇒ » (`Model.corrected_mp`); $C(X) \iff C(Y) + A'^0(T) + A''^0(T) + A^0(Y_T)$
+(`Model.bX_iff_with_section`); the corrected Proposition holds in a model iff $C(Y)$, $A'^0(T)$,
+$A''^0(T)$ force $A^0(Y_T)$ (`Model.correctedProposition_iff`); and a model over $\mathbb{Q}$
+satisfies every hypothesis with $C(Y)$, $A'^0(T)$, $A''^0(T)$ and not $C(X)$
+(`corrected_not_formal`, a model, not a variety): $A^0(Y_T)$ cannot be dropped by an argument from
+these hypotheses alone. What is missing is the inequality
+$\dim Z^{n+1}(T) \le \dim Z^{n-1}(T)$ (`Model.aZero_iff_finrank_le`), which the numerical
+condition on $T$ in these degrees supplies (`Model.aZero_of_numerical`, a case of $D(X \times X)$;
+André 2004, 5.4.2.1). Whether $A^0(Y_T)$ can be dropped for algebraic cycles stays open
+(Problem 5, GAP #305). Book II hesitates between « $C$ » and « $A$ »
 for the first letter; on the facsimile the letter is overtyped, and both transcriptions read $C$.
-**False as typed** (by hand, so the status stays *not formalised*: *refuted* needs a Lean
-counterexample). The conditions apply to $T = X \times X$ with a smooth hyperplane section $Y_T$
+**False as typed** ($\mathbb{P}^1 \times \mathbb{P}^1$ in Lean, the general $X \times X$ by
+hand). The conditions apply to $T = X \times X$ with a smooth hyperplane section $Y_T$
 of $T$, at the typed index $2i = \dim T - 2$. For $X = \mathbb{P}^1$: $C(\mathbb{P}^1)$ holds,
 $C$ of the point $Y$ trivially, and $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ fails (16.47), so
 « ⇒ » is false. For every $X$ of positive dimension, under weak and hard Lefschetz,
@@ -684,9 +720,9 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.44 | 48 | NB | char. 0 simplification | char. 0 | `rationalite_car_zero`, `inverse_algebrique_car_zero` | partial | Comparison with rational cohomology is the hypothesis `h𝒜`. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.45 | 48 | Corollary | $u^{-1}$ algebraic | $C(X)$, $C(X')$ | `inverse_Lefschetz_algebrique`, `classe_algebrique_of_image` | partial | Needs rationality (b). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.46 | 48 | — | motives semi-simple; $C + I ⇒$ semi-simple | — | — | conjecture | Numerical case settled (Jannsen 1992). [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
-| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero` | partial | Index typed $2i = n - 2$ ($n$ even) for both; there « $C(Y) ⇒ A''^0$ » is false ($\mathbb{P}^1 \times \mathbb{P}^1$, by hand); $C(Y) ⇒ A''$ in its range not formalised (gap). Consequences of $C$: Kleiman 3.14. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
-| 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd` | partial | Splitting hypothesis for $n$ odd; $n$ even with $2i = n$ (correction of the index). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
-| 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | — | not formalised | False as typed: $C(\mathbb{P}^1)$, not $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ (by hand); corrected index $2i = n$: « ⇐ » open (Problem 5). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `ADoublePrimeZeroCorrected`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero`, `Model.aPrimeZero_of_bX`, `Model.aDoublePrimeZero_of_bX`, `p1p1_not_aDoublePrimeZeroTyped` | partial | Index typed $2i = n - 2$ ($n$ even) for both; there « $C(Y) ⇒ A''^0$ » is false ($\mathbb{P}^1 \times \mathbb{P}^1$, in Lean for $a = b = 1$); $C(X) ⇒ A'^0, A''^0$ on $X \times X$ at the corrected index (model); $C(Y) ⇒ A''$ in its range not formalised (gap). Consequences of $C$: Kleiman 3.14. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd`, `aZero_even_of_corrected`, `aZeroSection_of_aZero_even`, `Model.aZero_iff_aZeroSection`, `aZero_odd_iff_split` | partial | $n$ odd: given $A'^0$, $A''^0$, $A^0$ ⇔ the splitting (an extra assumption); $n$ even, $2i = n$ (correction of the index): $A^0(X)$ ⇔ $A^0(Y)$ given $A'^0$, $A''^0$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | `p1p1_typedProposition_false`, `Model.corrected_mp`, `Model.bX_iff_with_section`, `Model.correctedProposition_iff`, `corrected_not_formal`, `Model.aZero_iff_finrank_le` | refuted | False as typed: $C(\mathbb{P}^1)$, not $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ (Lean). Corrected index $2i = n$, in a model: « ⇒ » proved; « ⇐ » needs $A^0(Y_T)$, which the model's hypotheses do not give; open for cycles (Problem 5). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.50 | 50–54 | Lemme | ring containing the Lefschetz inverses | — | `lefschetz_of_transposition`, `lemme_page_50` | proved | True; his step on $\zeta^{n-k}T_k$ fails. |
 | 16.51 | 50 | Corollaire | « $L$ » algebraic ⇔ inverses algebraic | — | `corollaire_page_50`, `corollaire_page_50_le` | proved | $\zeta^{n-i}$ for $\zeta^i$; page $1 \le i \le n$, Lean $i < n$ and $i \le n$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 
@@ -737,7 +773,9 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
     is condition b)'s first clause; $D(X)$ ⇒ it is a) ⇒ b), unproved on these leaves.
 14. **Gap** (16.48, p. 49). Factoring the critical operator through the hyperplane section does
     not by itself give $A^0$ from $A'^0 + A''^0$: `odd_step_fails_without_splitting` (linear
-    algebra; whether the splitting holds in a real Weil cohomology is open).
+    algebra; whether the splitting holds in a real Weil cohomology is open). Given $A'^0$ and
+    $A''^0$ the splitting ($n$ odd), resp. $A^0(Y)$ ($n$ even, corrected index), is equivalent to
+    $A^0(X)$ (`aZero_odd_iff_split`, `aZeroSection_of_aZero_even`).
 15. **Gap in the proof, statement true** (16.50, p. 52). $\zeta^{n-k}T_k$ is not zero on
     $H^\alpha$ for $k < \alpha \le 2k$, as the reading says; the Lemme holds
     (`lemme_page_50`), by the route of no. 5, and the stability of $A$ under transposition is not
@@ -763,5 +801,6 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
     $\mathbb{P}^1 \times \mathbb{P}^1$ ($h_1 \notin \mathbb{Q}(ah_1 + bh_2) = \varphi_*H^0(Y)$), so
     « $C(Y) ⇒ A''^0$ » and the « ⇒ » of the Proposition (with $X = \mathbb{P}^1$) are false;
     under weak and hard Lefschetz no $X \times X$ of positive dimension satisfies $A''^0$ at that
-    index. By hand. The edition's correction is $2i = n$ for $A''^0$ (the problems article, Problem
-    5; `aZero_even_of`).
+    index. $\mathbb{P}^1 \times \mathbb{P}^1$ in Lean (`p1p1_typedProposition_false`), the rest by
+    hand. The edition's correction is $2i = n$ for $A''^0$ (the problems article, Problem 5;
+    `aZero_even_of`, `aZero_even_of_corrected`).
