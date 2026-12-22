@@ -1,0 +1,827 @@
+# Chapter 2 — The old general draft (folder 62)
+
+*Courbes elliptiques (généralités – vieille rédaction)*: handwritten notes, undated (the archive:
+« à partir de 1963 »; the typed versos are Bourbaki drafts of 1957), folder 62, 96 pages. Lean:
+`Grothendieck/AlgebraicGeometry/Folder62.lean`, `Folder62Formulaire.lean`,
+`Folder62Classical.lean` (GAP #317).
+[Back to the register](README.md).
+
+## 1. What the chapter does
+
+Two layers. **Pages 3–57** (« Modules des courbes elliptiques »): an elliptic curve `C` over a
+locally noetherian `S` through the sheaves `𝓔ₙ = f_*(𝓛^{⊗n})` of the unit section (Riemann–Roch,
+the filtration and its graded pieces, Proposition 3 on derivations in characteristic `p`), the
+embedding in `P(𝓔₃)` and the equation in a « base spéciale », the scheme `𝔐` that represents
+curves with a special base and its triangular group, a finer normalisation; the symmetry and the
+cubic `y³ + ay² + by + c` of the 2-torsion (p. 15); scratch on the cubic and its invariant
+(pp. 18–24); the six substitutions of the cross-ratio, the involution `σ`, the quotients of `P¹`
+by `ℤ/3` and `𝔖₃` and the formula `j = −(1/27)((t+1)(2t−1)(t−2)/t(t−1))²` (pp. 27–39); conics with
+an étale trisection and their invariant (pp. 41–53). **Pages 58–96** (« Théorie transcendante
+(Généralités classiques) »): two older drafts of the classical theory — Théorèmes I–V, `℘`, `ζ`,
+`σ`, Hermite, Jacobi, the addition formulas, Legendre's `sn`, `cn`, `dn` through `℘` and `σ`
+(pp. 59–73); then the field of elliptic functions, `℘` and `℘'`, `ζ`, `σ`, the `Θ` functions, the
+modular function `J`, Legendre's functions and their table (pp. 74–96).
+
+Mathlib has Weierstrass curves, Möbius matrices, `℘`, `℘'`, `G n`, `g₂`, `g₃`, the differential
+equation, Liouville's theorem, Jacobi's `θ`; it has no curves over a base, Riemann–Roch,
+Brauer–Severi schemes, `ζ`, `σ`, quasi-periods, `sn`, `cn`, `dn`, residues on a parallelogram. In
+Lean (GAP #317): the formulas of pp. 13–56 (the group of p. 13, the symmetry, the discriminant,
+the cubic and its invariant, the cross-ratio, the full table of `𝔖₃`, `σ`, the quotient maps
+`f`, `g` and `σ' = 1/s`); of the classical part, Théorème I, the differential equation (Mathlib),
+the algebraic cores of Legendre through `℘`, (13), the quasi-periodicity of `Θ` term by term, the
+recapitulation of `g₂`, `g₃`, `J` at the hexagonal lattice, the case `k = 1`, and the
+consistency of the addition formulas. Six formulas are false as written and corrected or refuted
+in Lean (pp. 18, 20, 69, 90, 92, 93); nine more are slips found by the reading and kept
+*suspect* (no `σ`, `ζ`, `sn` in Lean).
+
+### Not his text, or no statement (outside the count)
+
+| Pages | What |
+|---|---|
+| 1, 58 | covers « Courbes elliptiques », « Théorie transcendante (Généralités classiques) » |
+| 2, 17, 26, 55 | blank |
+| 19, 21, 23, 25, 28–40 (even), 42, 44–54 (even) | typed leaves of Bourbaki n° 276 and n° 272 (finding `62-bourbaki-versos`); the pencil words on pp. 21, 23, 42 bear on those texts |
+| 46 | his jottings `(0,1,∞)`, `(x′,x″)`, `(2,½,−1)`: the three special orbits, no statement |
+| 7 | two corollaries in a cancelled frame |
+| 76 | a cancelled page (a lemma on poles; the proof of e) goes on p. 77) |
+
+## 2. Setting and notation
+
+| His term | Current name | Lean |
+|---|---|---|
+| `C/S`, `s`, `𝓛 = 𝓛_{C/S}`, `𝓔ₙ`, `𝓛ₙ` | elliptic curve, unit section, Lie sheaf (`ω⁻¹`), `f_*O(nD)`, graded pieces | — |
+| « base spéciale » of `𝓔₃`; `x`, `y` on pp. 8–16 | basis `1, y, x` with `x` of pole order 3 and `y` of order 2 (the reverse of today's use) | — |
+| `φ, ψ, λ, μ, ν` (p. 27) | the substitutions `1 − 1/t`, `1/(1 − t)`, `1/t`, `1 − t`, `t/(t − 1)` | `Mphi`, `Mpsi`, `Mlam`, `Mmu`, `Mnu`; `φ`, `ψ`, `lam`, `mu`, `nu` |
+| `σ` (p. 27), `σ'`, `σ''` | `t ↦ (t − 2)/(2t − 1)` and its images | `Folder62.kappa`, `Msig` |
+| `x'`, `x''`, `S̄` | primitive sixth roots of unity | `p37_roots` |
+| `f`, `g`, `j` (pp. 35–39) | `P¹ → P¹/(ℤ/3) → P¹/𝔖₃`; his `j = 1 − j_cl/1728` | `f`, `Folder62.j` |
+| `𝔓`, `ωᵢ` (pp. 74–96) | lattice `2ω₁ℤ + 2ω₂ℤ`, half-periods | `PeriodPair` (Mathlib) |
+| `cₖ` | Laurent coefficients of `℘`, `c₁ = 3G₄`, `c₂ = 5G₆` | `PeriodPair.G` |
+| `Θ(v|t)` | Jacobi's `ϑ₁` up to normalisation | `Θ` |
+
+The invariant `j` of pp. 18–53 is his: `j = 0` on the orbit `{−1, 2, ½}`, `j = 1` at the roots of
+`t² − t + 1`, `j = ∞` at `{0, 1, ∞}`; it is `1 − j_cl/1728`. Page 24 uses the classical one.
+
+## 3. Results, in the order of the pages
+
+Our transcription is `transcripts/62/batch-0{1,…,5}.fr.tex`; the second transcription is Book I
+of an independent edition (scan = page + 1, checked on pp. 3, 18, 22, 92, 93). The modernised
+reading is `transcripts/62/62.modern.tex`; most of its footnotes are verifications of the formulas
+of pp. 59–96, several numerical. A statement here is a labelled one (Proposition, Corollaire,
+Théorème, a numbered formula), a boxed formula, or an assertion set out as a result; a formula run
+that the page numbers together and that stands or falls together is one row.
+
+**62.1 (p. 3).** $s^*(\underline{L}) \simeq \mathcal{L}_{C/S}$ (Lie sheaf), $\underline{V}_{C/S} = f^*\mathcal{L}$, $s^*(\underline{L}^{\otimes n}) \simeq \mathcal{L}^{\otimes n}$. Assumes: $C/S$ elliptic, $S$ loc. noetherian.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.2 (p. 3).** The section $\sigma$ of $\underline{L}$ gives injections $\underline{L}^{\otimes n} \to \underline{L}^{\otimes n+1}$, $\mathcal{E}_n = f_*(\underline{L}^{\otimes n})$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.3 — Proposition 1 (p. 4).** $\underline{L}^{\otimes n}$ cohomologically flat; $f_*$ locally free of rank 0 ($n<0$), 1 ($n = 0, 1$), $n$ ($n \geq 1$); ample iff $n \geq 1$, very ample iff $n \geq 3$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib); Riemann–Roch.
+
+**62.4 — Proposition (p. 5).** $\mathcal{E}_0 = \mathcal{E}_1 \subset \mathcal{E}_2 \subset \cdots$, $\mathcal{E}_i$ locally free of rank $i$, $\mathcal{E}_0 = \underline{O}_S$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.5 — Proposition 2 (p. 5).** The injections are universally injective; $\mathcal{L}_n \otimes \mathcal{L}_m \simeq \mathcal{L}_{m+n}$ for $n, m \geq 0$, $\neq 1$; graded algebra.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.6 — Corollaire (p. 6).** $\mathcal{L}_n \simeq \mathcal{L}_2^{\otimes n'}$ or $\mathcal{L}_2^{\otimes n'}\otimes\mathcal{L}_3$. Assumes: $n \geq 2$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.7 — Corollaire (p. 6).** $\mathcal{E}_3$ generates $\Gamma_*(f, \underline{L})$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). Literally false in degrees 1, 2 (the reading); true for the filtered algebra $\bigcup\mathcal{E}_n$.
+
+**62.8 — Proposition 3 (p. 6).** $\mathcal{L}\otimes\mathcal{L}_n \to \mathcal{L}_{n+1}$ iso iff $p \nmid n$ ($p$ the characteristic exponent of $k(s)$). Assumes: $n \geq 2$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). The local computation (the derivative of a pole of order $n$) is on p. 7.
+
+**62.9 — Corollaire (p. 7).** In characteristic $p$, $\mathcal{L}\otimes\mathcal{L}_n \to \mathcal{L}_{n+1}$ is zero when $p \mid n$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.10 — boxed (p. 7).** Exact sequence $0\to\mathcal{E}_n\to\mathcal{E}_{n+1}\to\mathcal{L}^{\otimes n+1}\to R^1f_*$, hence $\mathcal{L}_{n+1}\simeq\mathcal{L}^{\otimes(n+1)}$, $n\geq 2$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). Holds from $n \geq 1$.
+
+**62.11 (p. 8).** $C \to \mathbf{P}(\mathcal{E}_3)$, $C$ a relative cubic divisor; $s$ a section, $D = \mathbf{P}(\mathcal{E}_3/\mathcal{E}_1)$ an inflexion tangent; adapted bases depend on 5 parameters.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.12 — boxed (p. 9).** $1, y, x, y^2, xy, y^3$ a basis of $\mathcal{E}_6$; the equation $x^2 + ay^3 + bxy + cy^2 + dx + ey + f = 0$; margin $\Delta \in \mathcal{L}^{\otimes 12}$.
+**Lean:** none. Status: *partial*.
+The weight 12 of $\Delta$ is Mathlib's `variableChange_Δ` ($u^{-12}$); the basis statement needs Riemann–Roch. His $x$ has a pole of order 3, his $y$ of order 2.
+
+**62.13 (p. 9).** $\Phi(x,y,z) = x^2z + ay^3 + bxyz + cy^2z + dxz^2 + fz^3$ defines $C$ in $\mathbf{P}(\mathcal{E}_3) \simeq \mathbf{P}^3_S$.
+**Lean:** none. Status: *reading to check*.
+The term $eyz^2$ is missing (as on the page) and the exponent 3 is doubtful (a plane is meant).
+
+**62.14 — Proposition (p. 10).** A curve with a « base spéciale » of $\mathcal{E}_3$ is the same as sections $a, \ldots, f$ with $\delta(a,\ldots,f) \neq 0$, compatibly with base change.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). « $\neq 0$ » read with reserve; « unité » two lines above. $\delta$ is not written (« \ldots »).
+
+**62.15 (p. 10).** $\mathfrak{M} = \mathrm{Spec}\,\mathbb{Z}[A,\ldots,F][\delta^{-1}]$ with the triangular group represents curves with special base.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). « $BXY^2$ » on p. 11 is a doubtful reading ($bxy$ on p. 9).
+
+**62.16 (p. 12).** Two points give isomorphic curves iff conjugate under $G(S)$; every curve comes from $\mathfrak{M}(S')$; the functor of classes is (pro-)representable.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). « pro-représentable » read with reserve.
+
+**62.17 — boxed $\mu^2 - \lambda^3 = 0$ (p. 13).** The automorphisms $(\lambda, \mathrm{diag}(1,\lambda^2,\lambda^3))$ are the triangular matrices with diagonal $(1, \lambda, \mu)$, $\lambda = (\mu/\lambda)^2$, $\mu = (\mu/\lambda)^3$. Assumes: units.
+**Lean:** `p13_mu_sq_eq_lambda_cube`, `p13_unique`. Status: *proved*.
+
+**62.18 (p. 13).** For such a base the equation is $x^2 - y^3 + bxy + cy^2 + dx + ey + f = 0$, characterised by $x^2 - y^3 \in \mathcal{E}_5$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). The page writes « $x$ » twice ($y$ meant the second time).
+
+**62.19 (p. 14).** No finer normalisation without base change; after a finite flat one, $\delta = 1$ by a 12th (or 24th) root.
+**Lean:** none. Status: *partial*.
+Mathlib's `variableChange_Δ`: $u$ with $u^{12} = \Delta$ normalises $\Delta = 1$; the descent statement is not formalised.
+
+**62.20 (p. 15).** The symmetry $x \mapsto -x$ turns $x^2 = y^3 + axy + by^2 + cx + dy + e$ into the same with $-a$, $-c$, so $a = c = 0$. Assumes: 2 invertible; the symmetry posed.
+**Lean:** `p15_symmetry`, `p15_a_c_zero`. Status: *proved*.
+The page poses $sx = -x$ (« en supposant »).
+
+**62.21 — boxed (p. 15).** $x^2 = y^3 + ay^2 + by + c$; $\delta \neq 0$ says the roots of $y^3 + ay^2 + by + c$ are distinct.
+**Lean:** `p15_discriminant`. Status: *proved*.
+$\Delta = 16\prod(y_i - y_j)^2$.
+
+**62.22 (p. 15).** $C/\mathbb{Z}_2$ is a Brauer–Severi $P$ with a section; $C$ ramified over the section at infinity and an étale divisor of degree 3 of $\underline{V}(\underline{L}^{\otimes 2})$. Assumes: char. $\neq 2$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.23 (p. 16).** The canonical symmetry of order 2 acts by $-1$ on $\mathcal{L}$; for residue characteristics $\neq 2$ a supplement $L_3$; the normalised group $\begin{pmatrix}1&\alpha&0\\0&\lambda^2&0\\0&0&\lambda^3\end{pmatrix}$, « groupe affine à 1 variable ».
+**Lean:** none. Status: *reading to check*.
+Heavily struck, « À compléter »; « groupe affine » read with reserve (that group is $\mathbb{G}_a \rtimes \mathbb{G}_m$ with weight 2, the affine group up to the central $\mu_2$).
+
+**62.24 — question (p. 16).** The corresponding normalisation of the equation.
+**Lean:** none. Status: *not formalised*.
+A question.
+
+**62.25 — scratch (p. 18).** $j$, $j-1$ units; local case: $(1 - j^{-1})^2$, $(1/(j-1))^3 \in A^6A^*$. Assumes: $A$ local.
+**Lean:** none. Status: *reading to check*.
+Scratch, several words illegible.
+
+**62.26 — scratch (p. 18).** $j \equiv 1$: $b^3 = 0$, $c$ invertible, invariant $c \in A^*/A^{*3}$ (Kummer $\mathbb{Z}/3$); $j \equiv 0$: $c^2 = 0$, invariant $b \in A^*/A^{*2}$ (Kummer $\mathbb{Z}/2$). Assumes: $A$ reduced.
+**Lean:** none. Status: *not formalised*.
+Right for the trisection data (weights 2, 3) of pp. 41–53; Kummer theory over a local ring is not formalised.
+
+**62.27 — boxed (p. 18).** $-27c^2/(b^3 - 27c^2) = j$, $b^3/c^2 = 27(j-1)/j$, the cubic $x^3 + 27\frac{j-1}{j}(x+1)$.
+**Lean:** `p18_page_j_false`, `p18_page_cubic_false`, `p18_corrected`, `p18_cubic_corrected`. Status: *corrected*.
+Built on the « $\Delta = b^3 - 27c^2$ ? » of p. 20; with $j = 27c^2/(4b^3 + 27c^2)$ (pp. 20, 22, 39): $b^3/c^2 = 27(1-j)/4j$, cubic $x^3 + h(x+1)$, $h = 27(1-j)/4j$.
+
+**62.28 (p. 20).** $\prod_{i\neq j}(x_i - x_j) = \prod_i f'(x_i)$.
+**Lean:** `p20_prod_deriv`. Status: *proved*.
+With $f'(x_i) = \prod_{j \neq i}(x_i - x_j)$.
+
+**62.29 — boxed « $\Delta = b^3 - 27c^2$ ? » (p. 20).** For $a = 0$, $j = -27c^2/\Delta$, $\Delta = \prod(3x_i^2 + b)$ expanded. Assumes: $x^3 + bx + c$.
+**Lean:** `p20_prod`, `p20_page_false`. Status: *corrected*.
+$\prod(3x_i^2 + b) = 4b^3 + 27c^2$; his own question mark, and a struck digit (« 9 » or « 4 », second transcription) before $b^3$.
+
+**62.30 (p. 22).** $\frac{(t+1)(2t-1)(t-2)}{t(t-1)} = \frac{(2x_1-x_2-x_3)(2x_2-x_3-x_1)(2x_3-x_1-x_2)}{(x_1-x_2)(x_2-x_3)(x_3-x_1)}$. Assumes: $t$ a cross-ratio of the roots.
+**Lean:** `p22_cross_ratio`, `p22_cross_ratio_inv`, `cr_div`. Status: *proved*.
+The second transcription reads a $-$ before the right side (ours: no sign, an overwritten sign in the numerator): with it the identity is exact for p. 24's $t = (x_3-x_1)/(x_3-x_2)$; without it, for $t = (x_3-x_2)/(x_3-x_1)$. Either way $j$, its square, is unaffected.
+
+**62.31 — boxed twice (p. 22).** $j = -\frac{1}{27\Delta}[\ldots]^2$, $\Delta = ((x_1-x_2)(x_2-x_3)(x_3-x_1))^2$; $\sqrt{-27\Delta j} = -2a^3 + 9ab - 27c$; $j = (27c + 2a^3 - 9ab)^2/(-27\Delta)$. Assumes: Vieta.
+**Lean:** `p22_sqrt`, `p22_j`. Status: *proved*.
+Ties to `Folder62.j`.
+
+**62.32 (p. 24).** $y^2 = 4x^3 - h(x+1)$, $h = 27j(j - 2^63^3)^{-1}$. Assumes: $j \neq 0, 1728$; 6 invertible.
+**Lean:** `p24_generic`. Status: *proved*.
+Here $j$ is the classical invariant (Mathlib's), unlike the $j$ of pp. 18–39.
+
+**62.33 — boxed (p. 24).** The cross-ratio $((0,1,\infty,t))$, $t = (x_3-x_1)/(x_3-x_2)$, $t-1$, $t+1$, $2t-1$, $t-2$.
+**Lean:** `p24_cross_ratio`. Status: *proved*.
+
+**62.34 — (1), (2) (p. 27).** $\mathrm{Aut}(\mathbf{P}^1_S; 0,1,\infty) = \mathfrak{S}_3 = \{1,\varphi,\psi,\lambda,\mu,\nu\}$; $\lambda, \mu, \nu$ the transpositions fixing $1, \infty, 0$.
+**Lean:** `p29_fixed`. Status: *proved*.
+The margin « renommer … ?? » is a suggestion, not counted.
+
+**62.35 — 3) a) (p. 27).** $\varphi^2 = \psi$, $\psi^2 = \varphi$, $\varphi\psi = \psi\varphi = 1$.
+**Lean:** `p27_table_a`. Status: *proved*.
+As Möbius matrices up to sign.
+
+**62.36 — 3) b) (p. 27).** $\lambda^2 = \mu^2 = \nu^2 = 1$.
+**Lean:** `p27_table_b`. Status: *proved*.
+
+**62.37 — 3) c) (p. 27).** $\lambda\mu = \mu\nu = \nu\lambda = \varphi$, $\mu\lambda = \nu\mu = \lambda\nu = \psi$.
+**Lean:** `p27_table_c`. Status: *proved*.
+Exact for the product « first the left factor »; for $g \circ h$ each product would be the other element of its class.
+
+**62.38 — 3) d) (p. 27).** The twelve relations $\varphi\lambda = \mu\varphi = \nu$, …, $\psi\lambda = \nu\psi = \mu$.
+**Lean:** `p27_table_d`. Status: *proved*.
+Same convention.
+
+**62.39 (p. 27).** $\{1,\varphi,\psi\}$ cyclic of order 3, invariant, quotient $\mathbb{Z}/2$, semidirect product; $\lambda,\mu,\nu$ the only elements of order 2.
+**Lean:** `p27_order_two`. Status: *proved*.
+In $\mathrm{Perm}(\mathrm{Fin}\,3)$.
+
+**62.40 — 4), 5) (p. 27).** The conjugations ${}^\varphi\lambda = \mu$, …, ${}^\lambda\varphi = \psi$, ….
+**Lean:** `p27_conj`. Status: *proved*.
+
+**62.41 — 6) (p. 27).** $\sigma t = (t-2)/(2t-1)$, $\sigma^2 = \mathrm{id}$. Assumes: 3 invertible.
+**Lean:** `p27_sigma`, `kappa_kappa`. Status: *proved*.
+
+**62.42 — « Normalisateur : $\mathfrak{S}_6$ »; margin p. 29 « Prouver … $\mathfrak{S}_3\times(\mathbb{Z}/2)$ » (p. 27).** The normaliser of $\mathfrak{S}_3$ in $\mathrm{Aut}\,\mathbf{P}^1_S$.
+**Lean:** `p27_sigma`. Status: *partial*.
+$\sigma$ commutes with $\mathfrak{S}_3$ and is not in it, so $\mathfrak{S}_3\times\mathbb{Z}/2$ is contained in the normaliser; equality not formalised. « $\mathfrak{S}_6$ »: index doubtful, and $\mathfrak{S}_6$ does not embed in $\mathrm{PGL}_2$.
+
+**62.43 — 7) (p. 29).** $\sigma 0 = 2$, $\sigma 1 = -1$, $\sigma\infty = \frac12$. Assumes: 3 invertible.
+**Lean:** `p29_sigma_values`. Status: *proved*.
+
+**62.44 — 8) (p. 29).** Ramification: fixed points $(1,-1)$, $(\infty,\frac12)$, $(0,2)$ of $\lambda,\mu,\nu$, stable by $\sigma$; $\Phi_6(t) = 0$ for $\varphi$, $\psi$; $\bar S$ fixed by $\sigma$.
+**Lean:** `p29_fixed`, `p29_sigma_fixed`, `p29_sigma_values`. Status: *proved*.
+
+**62.45 (p. 29).** $\bar S$ unramified over points of characteristic $\neq 2, 3$; $\mathbb{Z}_2 = \mathfrak{S}_3/(\mathbb{Z}/3)$ acts non-trivially.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib) (the discriminant of $t^2 - t + 1$ is $-3$).
+
+**62.46 — diagram p. 31 (p. 29).** The automorphisms of $\mathbf{P}^1$ preserving $\bar S$: an extension of $\mathbb{Z}/2$ by a twisted $\mathbf{G}_m$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.47 (p. 31).** $\mathfrak{S}_3\times\mathbb{Z}_2$ acts tamely without characteristic 2, 3; the quotients by $\mathfrak{S}_3$ and $\mathbb{Z}/3$ are $\mathbf{P}^1_S$ with three, resp. two, sections.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.48 (p. 33).** Over $S' = S(\sqrt{-3})$, $(\mathbf{P}^1_S/(\mathbb{Z}/3))_{S'} \simeq \mathbf{P}^1_{S'}$; $\mathbf{P}^1_S/(\mathbb{Z}/3)$ a $\mathbf{G}_m$-bundle with an unramified bisection (a nondegenerate quadratic form).
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.49 — (9) (p. 35).** $g(s) = \lambda s^n$, $n = 2$, $\lambda = 1$: $r = s^2$. Assumes: $S = \mathrm{Spec}\,\mathbb{Z}[\frac12,\frac13]$.
+**Lean:** `p39_f_sq`. Status: *partial*.
+$g \circ f = j$ is checked; that an endomorphism of $\mathbf{G}_m$ is $\lambda s^n$ needs a reduced connected base (the reading).
+
+**62.50 (p. 37).** $f(t) = (1+u^3)/(1-u^3)$, $u = (t-x')/(t-x'')$, $f = v^{-1}hu$, $h^*(t) = -t^3$; the expansion; $x'^3 = x''^3 = -1$, $x'+x'' = 1$, $x'x'' = 1$, …. Assumes: $x', x''$ primitive sixth roots.
+**Lean:** `p37_roots`, `p37_f`. Status: *proved*.
+
+**62.51 — (10), (11) boxed (p. 39).** $f(t) = \frac{1}{3\sqrt{-3}}\frac{(t+1)(2t-1)(t-2)}{t(t-1)}$, $j = (gf)^*(t) = -\frac{1}{27}(\ldots)^2$, defined over $S$; a Galois $\mathfrak{S}_3$-cover unramified over $\mathbf{G}_m - 1$.
+**Lean:** `p37_f`, `p39_f_sq`, `j_eq_iff`, `j_inv`, `j_one_sub`, `j_div_sub_one`, `j_one_div_one_sub`, `j_sub_one_div`, `j_sub_j`. Status: *proved*.
+Fibre by fibre over a field (existing `Folder62.lean`).
+
+**62.52 — (12) (p. 39).** $\sigma'(t) = \sigma''(t) = 1/t$.
+**Lean:** `p39_sigma'`, `j_kappa_mul`. Status: *proved*.
+
+**62.53 (p. 41).** A Brauer–Severi $X$ with an unramified trisection $X'$, classified by $H^1(S,\mathfrak{S}_3)$; an involution $\sigma$ giving the associated $X''$; a bisection.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib). « sur $X$ » twice, $S$ meant.
+
+**62.54 (p. 43).** $X \to \mathbf{P}^1_S$ ramified over $0,\infty,1$ with fibres $X'$, $X''$, $X_1$; a section $s$ off $X'$ gives the invariant $j$; if $j$, $j - 1$ are units, $j^{-1}$ of the $\mathfrak{S}_3$-cover defines $X$. Assumes: 6 invertible.
+**Lean:** `stabilizer_trivial_iff`, `j_eq_iff`. Status: *partial*.
+Fibre by fibre (existing). « celle de $\infty$ » for the fibre over 0.
+
+**62.55 (p. 45).** The invariant reconstructs $(X, X', s)$; for $X$ normal integral and $j \not\equiv 0, 1$ too; which $j$ occur? (i), (ii).
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.56 (p. 47).** $j = 0$: reduction to $\mathbb{Z}/2$, $H^1(S,\mathbb{Z}/2)$; $j = 1$: reduction to $\mathbb{Z}/3$, $H^1(S,\mathbb{Z}/3)$.
+**Lean:** `j_eq_zero_iff`, `j_eq_one_iff`. Status: *partial*.
+The stabilisers, fibre by fibre.
+
+**62.57 (p. 47).** $j$ invertible: $X \to \mathbf{P}^1 \to \mathbf{P}^1$, $\infty, 0, 1 \mapsto \infty, 0, j$, $t \mapsto jt^2$; the bisection is $\sqrt{j}$.
+**Lean:** none. Status: *reading to check*.
+« $t \mapsto jt^2$ », $j$ read with reserve; the roots of $jw^2 = 1$ are $\pm1/\sqrt j$ (reading).
+
+**62.58 (p. 49).** The data are an $\mathfrak{S}_3$-torsor $S'$ with $t$, $t-1$ units, $\sigma.t = \varphi_\sigma(t)$; « fonctoriel ».
+**Lean:** `j_eq_iff`. Status: *partial*.
+Finding `62-triples-rigidified-moduli`; over a base not formalised.
+
+**62.59 — Exemple (p. 49).** $\mathcal{O}$ complete local, residue field algebraically closed, char. $\neq 2,3$: data $\leftrightarrow$ $t$ with $t(t-1)$ a unit, up to $\varphi_\sigma$; « non fonctoriel ».
+**Lean:** `j_eq_iff`. Status: *partial*.
+Over a field only.
+
+**62.60 — Autre façon de procéder (p. 51).** $X - s_\infty = \Lambda$ a torsor under $\mathcal{L}$; the barycentric section ($3$ invertible); $\Lambda \simeq \mathcal{L}$.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.61 (p. 53).** The data are an invertible sheaf with an unramified trisection of $V(\underline{L})$ of sum zero; symmetric functions.
+**Lean:** none. Status: *not formalised*.
+Needs schemes over a base (not in Mathlib)
+
+**62.62 — scratch (p. 56).** $(D_\xi u_\xi)^2 = 4u_\xi^3 + b_\xi u_\xi + c_\xi$; $\rho = \lambda^2$, $u \mapsto \lambda^2 u$, $b \mapsto \lambda^4 b$, $c \mapsto \lambda^6 c$.
+**Lean:** `p56_weights`. Status: *proved*.
+« $b_\xi \in \Delta^0$ » then « $b \in \Delta^{-4}$ »; « $\Delta^? \simeq \mathcal{L}^{18}$ » unreadable.
+
+**62.63 — scratch (p. 57).** $B$ finite over $A$ local, generators by Nakayama, $\sum\lambda_i x_i = 0 \Rightarrow \lambda_i = 0$ in $B$.
+**Lean:** none. Status: *not formalised*.
+No statement is written; the reading's reconstruction adds an injectivity hypothesis.
+
+**62.64 — definition (p. 59).** An elliptic function has « deux périodes distinctes »; if not constant, their ratio is not real; his addition: « il faut remplacer $\omega_1$ et $\omega_2$ ».
+**Lean:** `p59_exp_periods`. Status: *partial*.
+As first written false ($\exp$, periods $2\pi i$, $4\pi i$); his own interlinear addition corrects it. The corrected statement (a non-constant function with a pair of independent periods) is not formalised.
+
+**62.65 (p. 59).** The tiling: a point is in one parallelogram, or two (sides), or four (vertices); every point homologous to one interior point, two side points or four vertices; zeros and poles counted once.
+**Lean:** none. Status: *not formalised*.
+Elementary, not formalised; « $n_1$ » twice in the second form (indices vary).
+
+**62.66 (p. 60).** The values in a parallelogram are all the values; sums, products, quotients, derivatives of elliptic functions are elliptic.
+**Lean:** none. Status: *not formalised*.
+Elementary.
+
+**62.67 — Théorème I (cross) (p. 60).** An elliptic function without poles is constant. Assumes: a `PeriodPair`.
+**Lean:** `p60_theorem_I`. Status: *proved*.
+Liouville.
+
+**62.68 — Théorème II (p. 60).** The sum of the residues in a parallelogram is 0; hence at least two poles.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.69 — Théorème III (p. 60).** As many zeros as poles; the order.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.70 — Théorème (blot) (p. 60).** Same zeros and poles ⇒ proportional; same principal parts ⇒ differ by a constant.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.71 — Théorème IV (p. 60).** Sum of zeros = sum of poles up to a period.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.72 — Théorème V (p. 60).** Two elliptic functions with the same periods are algebraically dependent.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.73 — 1. fonction $\wp$ (p. 61).** The intrinsic definition (order 2, double pole at 0, $\wp - z^{-2} \to 0$); $\wp$ even; $\wp = z^{-2} + c_1z^2 + c_2z^4 + \cdots$.
+**Lean:** `p61_even`. Status: *partial*.
+Mathlib's `weierstrassP_neg`; uniqueness and the Laurent shape not formalised.
+
+**62.74 (p. 61).** $\wp'^2 = 4\wp^3 - g_2\wp - g_3$, $g_2 = 20c_1$, $g_3 = 28c_2$.
+**Lean:** `p61_differential_equation`. Status: *proved*.
+Mathlib's `derivWeierstrassP_sq`, with $c_1 = 3G_4$, $c_2 = 5G_6$.
+
+**62.75 (p. 61).** $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$.
+**Lean:** none. Status: *not formalised*.
+Needs the half-periods and inversion; $\wp'(\omega_i) = 0$ follows from Mathlib's oddness and periodicity of $\wp'$, not written out.
+
+**62.76 (p. 61).** $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials.
+**Lean:** none. Status: *not formalised*.
+Needs differentiating the equation; not formalised.
+
+**62.77 — $\zeta$ (p. 61).** $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.78 (p. 62).** $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). Orientation fixed on p. 80.
+
+**62.79 — Hermite (p. 62).** Decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.80 — $\sigma$ (p. 63).** Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.81 (p. 63).** « $\sigma z$ est une fonction paire ».
+**Lean:** none. Status: *suspect*.
+$\sigma$ is odd ($\sigma = z + O(z^5)$), as p. 81 says; by hand.
+
+**62.82 — Jacobi (p. 64).** $a + \cdots + l = a_1 + \cdots + l_1 + \Omega$ and $f = c\prod\sigma(z-a_i)/\prod\sigma(z-b_i)$ with the factor $e^{2(n_1\eta_1 + n_2\eta_2)z}$.
+**Lean:** none. Status: *suspect*.
+The sign of the exponent should be $-$ (reading, checked numerically); not in Lean.
+
+**62.83 — addition (p. 64).** $\wp u - \wp v = -\sigma(u+v)\sigma(u-v)/\sigma^2u\sigma^2v$; $\zeta(u+v)$; $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.84 — 1°, (1) (p. 65).** $\mathrm{sn}\,z = \frac{12\wp(z-z_0) - (5-k^2)}{12\wp(z-z_0) - (5k^2-1)}$, $e_i$, $\wp z_0 = \frac{5-k^2}{12}$, $\wp'z_0 = -\frac{1-k^2}{2}$.
+**Lean:** `p65_sn_first`, `p65_sn_initial`. Status: *partial*.
+The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$; existence and uniqueness of $\mathrm{sn}$ not formalised.
+
+**62.85 — 2°, (2), (3) (p. 66).** $Z^2 = k^{-2}[\wp(z-z_0) - e_1]$, $e_1 = -\frac{1+k^2}3$, $e_2 = \frac{2-k^2}3$, $e_3 = \frac{2k^2-1}3$; $\mathrm{sn}^2 z = k^{-2}[\wp(z-\omega_1) - e_1]$.
+**Lean:** `p66_sn_second`. Status: *partial*.
+The differential identity.
+
+**62.86 — 3°, (4) (p. 66).** $\mathrm{sn}^2 z = 1/(\wp z - e_1)$.
+**Lean:** `p66_sn_third`. Status: *partial*.
+The differential identity.
+
+**62.87 (p. 66).** $(\wp z - e_1)(\wp(z-\omega_1) - e_1) = k^2$; $e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$.
+**Lean:** `p66_product`. Status: *partial*.
+The constant $(e_1-e_2)(e_1-e_3) = 3e_1^2 - g_2/4 = k^2$; the $\sigma$ formula not formalised.
+
+**62.88 — (5) (p. 66).** $\mathrm{sn}(z+\omega_1)\,\mathrm{sn}\,z = 1/k$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.89 — (6), (7) (p. 67).** $\mathrm{sn}$ through $\sigma$; the period table; poles, zeros, residues; $\mathrm{sn}$ odd; values at $\omega_2$, $\omega_3$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) Indices of the poles and zeros read badly.
+
+**62.90 — (8)–(10) (p. 68).** $\mathrm{cn}^2$, $\mathrm{dn}^2$ through $\wp$; $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$; parities and periods; poles and zeros of $\mathrm{cn}$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.91 (p. 69).** Poles and zeros of $\mathrm{dn}$, its values.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.92 — (11) (p. 69).** $\mathrm{sn}' = \mathrm{cn}\,\mathrm{dn}$, $\mathrm{cn}' = -\mathrm{sn}\,\mathrm{dn}$, $\mathrm{dn}' = -k^2\mathrm{sn}\,\mathrm{cn}$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.93 — (12) boxed (p. 69).** $\mathrm{cn}^2 + \mathrm{sn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$, $\mathrm{dn}^2 - k^2\mathrm{cn}^2 = 1 - k^2$. Assumes: (8).
+**Lean:** `p69_thirteen`. Status: *partial*.
+The third from the first two; the first two are the definitions (8).
+
+**62.94 — (13) (p. 69).** $\mathrm{cn}'^2 = (1-\mathrm{cn}^2)(1-k^2+k^2\mathrm{cn}^2)$, $\mathrm{dn}'^2 = (1-\mathrm{dn}^2)(\mathrm{dn}^2 - (1-k^2))$. Assumes: (11), (12).
+**Lean:** `p69_thirteen`. Status: *proved*.
+
+**62.95 (p. 69).** $\mathrm{cn}$, $\mathrm{dn}$ are the $\mathrm{sn}$ of $\rho = k/\sqrt{1-k^2}$, resp. $1/\sqrt{1-k^2}$.
+**Lean:** `p69_rho_page_false`, `p69_rho_corrected`. Status: *corrected*.
+For $\mathrm{cn}$, $\rho = ik/\sqrt{1-k^2}$; for $\mathrm{dn}$ right.
+
+**62.96 — (1)–(4) (p. 70).** $\mathrm{sn}_1$: $\mathrm{sn}_1^2 = 1/(\wp - e_1)$, through $\sigma$, $k_1^2 = (e_3-e_1)(e_2-e_1)$, periods, poles, zeros, $\mathrm{sn}_1\omega_2 = \pm1/\sqrt{e_2-e_1}$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.97 — (5)–(7) (p. 71).** $\mathrm{cn}_1$, $\mathrm{dn}_1$; residues at $\omega_1$: $\pm i\sqrt{e_3-e_1}$, $\pm i\sqrt{e_2-e_1}$.
+**Lean:** none. Status: *suspect*.
+The reading finds $\pm i/\sqrt{e_3 - e_1}$ (expansion at the pole); not in Lean.
+
+**62.98 — (1), (2) (p. 72).** $\mathrm{sn}'^2 = (1-z^2)(1-k^2z^2)$; $\mathrm{sn}^2 = 1/(\wp - e_1)$, $e_2 - e_1 = 1$, $e_3 - e_1 = k^2$.
+**Lean:** `p72_e`. Status: *partial*.
+$z$ for $\mathrm{sn}\,z$ on the right (slip).
+
+**62.99 — (5) (p. 72).** « $\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$ ».
+**Lean:** none. Status: *suspect*.
+Contradicted by the next sentence and by p. 67 (7): $-\mathrm{sn}\,z$ (Legendre's relation); not in Lean.
+
+**62.100 — (3), (4), (6) (p. 72).** $\mathrm{sn}$ through $\sigma$, $\mathrm{sn}\,z\,\mathrm{sn}(z+\omega_1) = 1/k$, poles and zeros, $\mathrm{sn}\,\omega_2 = 1$, $\mathrm{sn}\,\omega_3 = -1/k$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.101 — (8), (9) (p. 73).** Derivatives of $\mathrm{sn}_1$, $\mathrm{cn}_1$, $\mathrm{dn}_1$; $\mathrm{sn}_1'^2 = (1-(e_2-e_1)\mathrm{sn}_1^2)(1-(e_3-e_1)\mathrm{sn}_1^2)$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.102 — 1) généralités (p. 74).** Periods independent over $\mathbb{R}$, the period group discrete of rank 2; $E$ the field of meromorphic functions on $\mathbb{C}/\mathfrak{P}$, of finite degree over $\mathbb{C}(f)$.
+**Lean:** none. Status: *not formalised*.
+Riemann surfaces are not in Mathlib.
+
+**62.103 — a') (p. 74).** Sum of residues 0, as many zeros as poles, « immédiat par Liouville ».
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.104 — b), (2), (3) (p. 74).** $\wp$ by Mittag-Leffler, $\wp'$; $\wp'$ elliptic, $\wp$ periodic and even; the unique function with these poles.
+**Lean:** `p61_even`. Status: *partial*.
+Mathlib's `weierstrassP`, `derivWeierstrassP`, `periodic_weierstrassP`; uniqueness not formalised.
+
+**62.105 — c) (p. 75).** An even elliptic function with poles in $\mathfrak{P}$ is a polynomial in $\wp$, unique, of degree $k$.
+**Lean:** none. Status: *not formalised*.
+Needs Laurent expansions of elliptic functions.
+
+**62.106 — d) (p. 75).** An even elliptic function is a rational function of $\wp$.
+**Lean:** none. Status: *not formalised*.
+As c).
+
+**62.107 — e) (p. 77).** $[E : \mathbb{C}\langle\wp\rangle] = 2$.
+**Lean:** none. Status: *not formalised*.
+As c).
+
+**62.108 — f), g) (p. 77).** $f = R_1(\wp) + \wp'R_2(\wp)$ uniquely; poles in $\mathfrak{P}$ iff $R_1$, $R_2$ polynomials; an odd one is $\wp'R(\wp)$ (p. 78).
+**Lean:** none. Status: *not formalised*.
+As c).
+
+**62.109 — 2), (1)–(3) (p. 78).** The series of $\wp$, $\wp'$; $c_k = (2k+1)\sum'(2m\omega_1+2n\omega_2)^{-2k-2}$.
+**Lean:** none. Status: *partial*.
+Mathlib's `weierstrassP`, `derivWeierstrassP`; the coefficient formula not formalised.
+
+**62.110 — boxed (p. 78).** The zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct.
+**Lean:** none. Status: *not formalised*.
+Needs the order of an elliptic function.
+
+**62.111 — boxed (two) (p. 79).** $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$.
+**Lean:** `p61_differential_equation`. Status: *partial*.
+The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip).
+
+**62.112 — (6), (7) (p. 80).** $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$.
+**Lean:** `p80_coefficients`. Status: *partial*.
+The coefficient step; differentiating the equation not formalised.
+
+**62.113 — 3) $\zeta$, (7)–(11) (p. 80).** $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$. Assumes: direct orientation.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) « $c_2/3$ » for $c_1/3$ (index overwritten).
+
+**62.114 — (12) Hermite (p. 81).** The formula of Hermite.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.115 — (13)–(15) (p. 81).** $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.116 — (16) (p. 82).** $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$.
+**Lean:** none. Status: *suspect*.
+$2i\pi$ loses the sign; $i\pi$ as in (26) and p. 84; not in Lean.
+
+**62.117 — (17)–(20 bis) (p. 82).** Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.118 — (21), (21 bis), (22) (p. 83).** $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$; duplication; $4\wp(2u) = \sum\wp(u+\omega_i)$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.119 — (23)–(25) (p. 83).** $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.120 — (26) (p. 84).** Quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.121 (p. 84).** Fourier expansion of $\sigma$, $A_{n+1} = -h^{2n}A_n$, $h = e^{i\pi\omega_2/\omega_1}$.
+**Lean:** none. Status: *not formalised*.
+Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+
+**62.122 — (1)–(3) (p. 85).** $\Theta(v|t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$. Assumes: $\mathrm{Im}\,t > 0$.
+**Lean:** none. Status: *not formalised*.
+The definition is `Θ`; the sine form and (3) need convergence and $\sigma$.
+
+**62.123 — (4) (p. 85).** $\Theta(v+1|t) = -\Theta$, $\Theta(v+2|t) = \Theta$, $\Theta(v+t|t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$.
+**Lean:** `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`. Status: *proved*.
+Term by term, with no summability needed. The oddness is not written out in Lean.
+
+**62.124 — (5) (p. 85).** $\Theta(v|t+4) = -\Theta(v|t)$, $\Theta(v|t+8) = \Theta(v|t)$.
+**Lean:** `p85_theta_t_add_four`, `p85_theta_t_add_eight`. Status: *proved*.
+
+**62.125 (p. 85).** The zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant.
+**Lean:** none. Status: *not formalised*.
+Needs analysis of the series.
+
+**62.126 — (6), (7) (p. 86).** The forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$.
+**Lean:** none. Status: *not formalised*.
+Needs the series.
+
+**62.127 — (8) (p. 86).** The transformation $t \to -1/t$ from $\sigma(u|\omega_1,\omega_2) = \sigma(u|\omega_2,-\omega_1)$.
+**Lean:** none. Status: *suspect*.
+The factor $t$ is missing (reading, checked numerically); not in Lean.
+
+**62.128 — (9) (p. 86).** The heat equation $\partial_v^2\Theta = 4i\pi\partial_t\Theta$.
+**Lean:** none. Status: *not formalised*.
+Needs termwise differentiation; Mathlib's `jacobiTheta₂` is not connected to $\Theta$ here.
+
+**62.129 — (10)–(12 bis) (p. 87).** $\Theta(v|t) = e^{-i\pi v^2/t}\Theta(v/t|-1/t)\,i\sqrt{i/t}$; $\Theta'_v(0|t)$; the identity of the two series in $T$.
+**Lean:** none. Status: *not formalised*.
+Mathlib has `jacobiTheta₂_functional_equation`; the translation to $\Theta$ is not done.
+
+**62.130 (p. 88).** Numerical use: one of $\mathrm{Re}\,T$, $\mathrm{Re}\,1/T$ exceeds 1; $|h| \leq e^{-\pi} \approx \frac1{10}$.
+**Lean:** none. Status: *not formalised*.
+For complex $T$ the alternative can fail (reading); $e^{-\pi} \approx 1/23$.
+
+**62.131 — (13), (14) (p. 88).** $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$.
+**Lean:** none. Status: *suspect*.
+The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it); not in Lean.
+
+**62.132 — (15) (p. 89).** $e_i$ through the $\Theta_i(0)$; $2\eta_1\omega_1 = -\Theta'''0/6\Theta'0$, $\Theta'0 = \pi\Theta_10\Theta_20\Theta_30$.
+**Lean:** none. Status: *suspect*.
+« $\frac12$ » before $e_3$ for $\frac13$ (reading, checked numerically); not in Lean.
+
+**62.133 — recapitulation (p. 90).** $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$.
+**Lean:** `p61_differential_equation`. Status: *partial*.
+The boxed relations as in 62.74; $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms.
+
+**62.134 (p. 90).** $g_2 = 4(e_2e_3 + e_3e_1 + e_1e_2)$, $g_3 = 4e_1e_2e_3$. Assumes: $\sum e_i = 0$.
+**Lean:** `p90_g`, `p90_page_false`. Status: *corrected*.
+The sign of $g_2$ is missing.
+
+**62.135 (p. 90).** « $g_? = 20c_?$ » in terms of $c_1$, $c_2$.
+**Lean:** none. Status: *reading to check*.
+Indices unreadable; $g_3 = 28c_2$ expected.
+
+**62.136 — Fonction modulaire (p. 91).** $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group.
+**Lean:** none. Status: *not formalised*.
+The modular forms of Mathlib are not connected to `PeriodPair`. « degré 2 et 3 » are weights.
+
+**62.137 (p. 92).** $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$.
+**Lean:** none. Status: *not formalised*.
+As above.
+
+**62.138 (p. 92).** $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$).
+**Lean:** `p92_J_hexagonal`, `p92_g₃_square`. Status: *refuted*.
+Swapped: on $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$; on $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$, so $J(i) = 1$ given $\Delta \neq 0$ (not in Mathlib).
+
+**62.139 — (1), (2) (p. 93).** $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.140 — (3) (p. 93).** The Taylor expansions of $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$, $\alpha = \frac12(k + 1/k)$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) The reading checked the coefficients.
+
+**62.141 — Dégénérescence (p. 93).** $k = 0$: $\sin$, $\cos$, 1; $k = 1$: $\mathrm{th}$, $1/\mathrm{ch}$, $\mathrm{dn} = 1/\mathrm{th}$.
+**Lean:** `p93_dn_page_false`, `p93_dn_corrected`. Status: *corrected*.
+$\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$.
+
+**62.142 — Périodes (p. 93).** $K$, $K'$, $K''$; periods $4K$, $4iK'$; the table of periods, zeros and poles; the margin for $k < 1$; orders 2 and 4.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) « $2m'iK$ » for $2m'iK'$; « pôles » missing for $\mathrm{dn}$.
+
+**62.143 (p. 94).** The shifts by $2K$, $2iK'$, $2K''$ and by $K$, $iK'$, $K''$.
+**Lean:** none. Status: *suspect*.
+$\mathrm{dn}(u+K'') = -ik'\,\mathrm{sn}/\mathrm{cn}$, not $+$ (reading, checked numerically); not in Lean.
+
+**62.144 (p. 94).** $\mathrm{sn}(iu|k) = i\,\mathrm{sn}(u|k')/\mathrm{cn}(u|k')$, …; the table of values.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.145 (p. 95).** Weierstrass and Legendre: $k = \sqrt{(e_3-e_2)/(e_1-e_2)}$, $M = \sqrt{e_1-e_2}$, $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$, $\sigma_i$; $\wp = e_2 + M^2/\mathrm{sn}^2(Mu)$; $K = M\omega_1$, …; $3e_i$ in $k'$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.146 (p. 96).** $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\Theta$.
+**Lean:** none. Status: *not formalised*.
+Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+
+**62.147 — Formules d'addition (p. 96).** $\mathrm{sn}(u+v)$, $\mathrm{cn}(u+v)$, $\mathrm{dn}(u+v)$.
+**Lean:** `p96_addition_consistent`. Status: *partial*.
+Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$ proved; the formulas themselves need the functions.
+
+## 4. Status table
+
+| No. | Page | Label | Content | Assumes | Lean | Status | Notes |
+|---|---|---|---|---|---|---|---|
+| 62.1 | 3 | — | $s^*(\underline{L}) \simeq \mathcal{L}_{C/S}$ (Lie sheaf), $\underline{V}_{C/S} = f^*\mathcal{L}$, $s^*(\underline{L}^{\otimes n}) \simeq \mathcal{L}^{\otimes n}$ | $C/S$ elliptic, $S$ loc. noetherian | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.2 | 3 | — | the section $\sigma$ of $\underline{L}$ gives injections $\underline{L}^{\otimes n} \to \underline{L}^{\otimes n+1}$, $\mathcal{E}_n = f_*(\underline{L}^{\otimes n})$ | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.3 | 4 | Proposition 1 | $\underline{L}^{\otimes n}$ cohomologically flat; $f_*$ locally free of rank 0 ($n<0$), 1 ($n = 0, 1$), $n$ ($n \geq 1$); ample iff $n \geq 1$, very ample iff $n \geq 3$ | — | — | not formalised | Needs schemes over a base (not in Mathlib); Riemann–Roch. |
+| 62.4 | 5 | Proposition | $\mathcal{E}_0 = \mathcal{E}_1 \subset \mathcal{E}_2 \subset \cdots$, $\mathcal{E}_i$ locally free of rank $i$, $\mathcal{E}_0 = \underline{O}_S$ | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.5 | 5 | Proposition 2 | the injections are universally injective; $\mathcal{L}_n \otimes \mathcal{L}_m \simeq \mathcal{L}_{m+n}$ for $n, m \geq 0$, $\neq 1$; graded algebra | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.6 | 6 | Corollaire | $\mathcal{L}_n \simeq \mathcal{L}_2^{\otimes n'}$ or $\mathcal{L}_2^{\otimes n'}\otimes\mathcal{L}_3$ | $n \geq 2$ | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.7 | 6 | Corollaire | $\mathcal{E}_3$ generates $\Gamma_*(f, \underline{L})$ | — | — | not formalised | Needs schemes over a base (not in Mathlib). Literally false in degrees 1, 2 (the reading); true for the filtered algebra $\bigcup\mathcal{E}_n$. |
+| 62.8 | 6 | Proposition 3 | $\mathcal{L}\otimes\mathcal{L}_n \to \mathcal{L}_{n+1}$ iso iff $p \nmid n$ ($p$ the characteristic exponent of $k(s)$) | $n \geq 2$ | — | not formalised | Needs schemes over a base (not in Mathlib). The local computation (the derivative of a pole of order $n$) is on p. 7. |
+| 62.9 | 7 | Corollaire | in characteristic $p$, $\mathcal{L}\otimes\mathcal{L}_n \to \mathcal{L}_{n+1}$ is zero when $p \mid n$ | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.10 | 7 | boxed | exact sequence $0\to\mathcal{E}_n\to\mathcal{E}_{n+1}\to\mathcal{L}^{\otimes n+1}\to R^1f_*$, hence $\mathcal{L}_{n+1}\simeq\mathcal{L}^{\otimes(n+1)}$, $n\geq 2$ | — | — | not formalised | Needs schemes over a base (not in Mathlib). Holds from $n \geq 1$. |
+| 62.11 | 8 | — | $C \to \mathbf{P}(\mathcal{E}_3)$, $C$ a relative cubic divisor; $s$ a section, $D = \mathbf{P}(\mathcal{E}_3/\mathcal{E}_1)$ an inflexion tangent; adapted bases depend on 5 parameters | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.12 | 9 | boxed | $1, y, x, y^2, xy, y^3$ a basis of $\mathcal{E}_6$; the equation $x^2 + ay^3 + bxy + cy^2 + dx + ey + f = 0$; margin $\Delta \in \mathcal{L}^{\otimes 12}$ | — | — | partial | The weight 12 of $\Delta$ is Mathlib's `variableChange_Δ` ($u^{-12}$); the basis statement needs Riemann–Roch. His $x$ has a pole of order 3, his $y$ of order 2. |
+| 62.13 | 9 | — | $\Phi(x,y,z) = x^2z + ay^3 + bxyz + cy^2z + dxz^2 + fz^3$ defines $C$ in $\mathbf{P}(\mathcal{E}_3) \simeq \mathbf{P}^3_S$ | — | — | reading to check | The term $eyz^2$ is missing (as on the page) and the exponent 3 is doubtful (a plane is meant). |
+| 62.14 | 10 | Proposition | a curve with a « base spéciale » of $\mathcal{E}_3$ is the same as sections $a, \ldots, f$ with $\delta(a,\ldots,f) \neq 0$, compatibly with base change | — | — | not formalised | Needs schemes over a base (not in Mathlib). « $\neq 0$ » read with reserve; « unité » two lines above. $\delta$ is not written (« \ldots »). |
+| 62.15 | 10 | — | $\mathfrak{M} = \mathrm{Spec}\,\mathbb{Z}[A,\ldots,F][\delta^{-1}]$ with the triangular group represents curves with special base | — | — | not formalised | Needs schemes over a base (not in Mathlib). « $BXY^2$ » on p. 11 is a doubtful reading ($bxy$ on p. 9). |
+| 62.16 | 12 | — | two points give isomorphic curves iff conjugate under $G(S)$; every curve comes from $\mathfrak{M}(S')$; the functor of classes is (pro-)representable | — | — | not formalised | Needs schemes over a base (not in Mathlib). « pro-représentable » read with reserve. |
+| 62.17 | 13 | boxed $\mu^2 - \lambda^3 = 0$ | the automorphisms $(\lambda, \mathrm{diag}(1,\lambda^2,\lambda^3))$ are the triangular matrices with diagonal $(1, \lambda, \mu)$, $\lambda = (\mu/\lambda)^2$, $\mu = (\mu/\lambda)^3$ | units | `p13_mu_sq_eq_lambda_cube`, `p13_unique` | proved |  |
+| 62.18 | 13 | — | for such a base the equation is $x^2 - y^3 + bxy + cy^2 + dx + ey + f = 0$, characterised by $x^2 - y^3 \in \mathcal{E}_5$ | — | — | not formalised | Needs schemes over a base (not in Mathlib). The page writes « $x$ » twice ($y$ meant the second time). |
+| 62.19 | 14 | — | no finer normalisation without base change; after a finite flat one, $\delta = 1$ by a 12th (or 24th) root | — | — | partial | Mathlib's `variableChange_Δ`: $u$ with $u^{12} = \Delta$ normalises $\Delta = 1$; the descent statement is not formalised. |
+| 62.20 | 15 | — | the symmetry $x \mapsto -x$ turns $x^2 = y^3 + axy + by^2 + cx + dy + e$ into the same with $-a$, $-c$, so $a = c = 0$ | 2 invertible; the symmetry posed | `p15_symmetry`, `p15_a_c_zero` | proved | The page poses $sx = -x$ (« en supposant »). |
+| 62.21 | 15 | boxed | $x^2 = y^3 + ay^2 + by + c$; $\delta \neq 0$ says the roots of $y^3 + ay^2 + by + c$ are distinct | — | `p15_discriminant` | proved | $\Delta = 16\prod(y_i - y_j)^2$. |
+| 62.22 | 15 | — | $C/\mathbb{Z}_2$ is a Brauer–Severi $P$ with a section; $C$ ramified over the section at infinity and an étale divisor of degree 3 of $\underline{V}(\underline{L}^{\otimes 2})$ | char. $\neq 2$ | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.23 | 16 | — | the canonical symmetry of order 2 acts by $-1$ on $\mathcal{L}$; for residue characteristics $\neq 2$ a supplement $L_3$; the normalised group $\begin{pmatrix}1&\alpha&0\\0&\lambda^2&0\\0&0&\lambda^3\end{pmatrix}$, « groupe affine à 1 variable » | — | — | reading to check | Heavily struck, « À compléter »; « groupe affine » read with reserve (that group is $\mathbb{G}_a \rtimes \mathbb{G}_m$ with weight 2, the affine group up to the central $\mu_2$). |
+| 62.24 | 16 | question | the corresponding normalisation of the equation | — | — | not formalised | A question. |
+| 62.25 | 18 | scratch | $j$, $j-1$ units; local case: $(1 - j^{-1})^2$, $(1/(j-1))^3 \in A^6A^*$ | $A$ local | — | reading to check | Scratch, several words illegible. |
+| 62.26 | 18 | scratch | $j \equiv 1$: $b^3 = 0$, $c$ invertible, invariant $c \in A^*/A^{*3}$ (Kummer $\mathbb{Z}/3$); $j \equiv 0$: $c^2 = 0$, invariant $b \in A^*/A^{*2}$ (Kummer $\mathbb{Z}/2$) | $A$ reduced | — | not formalised | Right for the trisection data (weights 2, 3) of pp. 41–53; Kummer theory over a local ring is not formalised. |
+| 62.27 | 18 | boxed | $-27c^2/(b^3 - 27c^2) = j$, $b^3/c^2 = 27(j-1)/j$, the cubic $x^3 + 27\frac{j-1}{j}(x+1)$ | — | `p18_page_j_false`, `p18_page_cubic_false`, `p18_corrected`, `p18_cubic_corrected` | corrected | Built on the « $\Delta = b^3 - 27c^2$ ? » of p. 20; with $j = 27c^2/(4b^3 + 27c^2)$ (pp. 20, 22, 39): $b^3/c^2 = 27(1-j)/4j$, cubic $x^3 + h(x+1)$, $h = 27(1-j)/4j$. |
+| 62.28 | 20 | — | $\prod_{i\neq j}(x_i - x_j) = \prod_i f'(x_i)$ | — | `p20_prod_deriv` | proved | With $f'(x_i) = \prod_{j \neq i}(x_i - x_j)$. |
+| 62.29 | 20 | boxed « $\Delta = b^3 - 27c^2$ ? » | for $a = 0$, $j = -27c^2/\Delta$, $\Delta = \prod(3x_i^2 + b)$ expanded | $x^3 + bx + c$ | `p20_prod`, `p20_page_false` | corrected | $\prod(3x_i^2 + b) = 4b^3 + 27c^2$; his own question mark, and a struck digit (« 9 » or « 4 », second transcription) before $b^3$. |
+| 62.30 | 22 | — | $\frac{(t+1)(2t-1)(t-2)}{t(t-1)} = \frac{(2x_1-x_2-x_3)(2x_2-x_3-x_1)(2x_3-x_1-x_2)}{(x_1-x_2)(x_2-x_3)(x_3-x_1)}$ | $t$ a cross-ratio of the roots | `p22_cross_ratio`, `p22_cross_ratio_inv`, `cr_div` | proved | The second transcription reads a $-$ before the right side (ours: no sign, an overwritten sign in the numerator): with it the identity is exact for p. 24's $t = (x_3-x_1)/(x_3-x_2)$; without it, for $t = (x_3-x_2)/(x_3-x_1)$. Either way $j$, its square, is unaffected. |
+| 62.31 | 22 | boxed twice | $j = -\frac{1}{27\Delta}[\ldots]^2$, $\Delta = ((x_1-x_2)(x_2-x_3)(x_3-x_1))^2$; $\sqrt{-27\Delta j} = -2a^3 + 9ab - 27c$; $j = (27c + 2a^3 - 9ab)^2/(-27\Delta)$ | Vieta | `p22_sqrt`, `p22_j` | proved | Ties to `Folder62.j`. |
+| 62.32 | 24 | — | $y^2 = 4x^3 - h(x+1)$, $h = 27j(j - 2^63^3)^{-1}$ | $j \neq 0, 1728$; 6 invertible | `p24_generic` | proved | Here $j$ is the classical invariant (Mathlib's), unlike the $j$ of pp. 18–39. |
+| 62.33 | 24 | boxed | the cross-ratio $((0,1,\infty,t))$, $t = (x_3-x_1)/(x_3-x_2)$, $t-1$, $t+1$, $2t-1$, $t-2$ | — | `p24_cross_ratio` | proved |  |
+| 62.34 | 27 | (1), (2) | $\mathrm{Aut}(\mathbf{P}^1_S; 0,1,\infty) = \mathfrak{S}_3 = \{1,\varphi,\psi,\lambda,\mu,\nu\}$; $\lambda, \mu, \nu$ the transpositions fixing $1, \infty, 0$ | — | `p29_fixed` | proved | The margin « renommer … ?? » is a suggestion, not counted. |
+| 62.35 | 27 | 3) a) | $\varphi^2 = \psi$, $\psi^2 = \varphi$, $\varphi\psi = \psi\varphi = 1$ | — | `p27_table_a` | proved | As Möbius matrices up to sign. |
+| 62.36 | 27 | 3) b) | $\lambda^2 = \mu^2 = \nu^2 = 1$ | — | `p27_table_b` | proved |  |
+| 62.37 | 27 | 3) c) | $\lambda\mu = \mu\nu = \nu\lambda = \varphi$, $\mu\lambda = \nu\mu = \lambda\nu = \psi$ | — | `p27_table_c` | proved | Exact for the product « first the left factor »; for $g \circ h$ each product would be the other element of its class. |
+| 62.38 | 27 | 3) d) | the twelve relations $\varphi\lambda = \mu\varphi = \nu$, …, $\psi\lambda = \nu\psi = \mu$ | — | `p27_table_d` | proved | Same convention. |
+| 62.39 | 27 | — | $\{1,\varphi,\psi\}$ cyclic of order 3, invariant, quotient $\mathbb{Z}/2$, semidirect product; $\lambda,\mu,\nu$ the only elements of order 2 | — | `p27_order_two` | proved | In $\mathrm{Perm}(\mathrm{Fin}\,3)$. |
+| 62.40 | 27 | 4), 5) | the conjugations ${}^\varphi\lambda = \mu$, …, ${}^\lambda\varphi = \psi$, … | — | `p27_conj` | proved |  |
+| 62.41 | 27 | 6) | $\sigma t = (t-2)/(2t-1)$, $\sigma^2 = \mathrm{id}$ | 3 invertible | `p27_sigma`, `kappa_kappa` | proved |  |
+| 62.42 | 27 | « Normalisateur : $\mathfrak{S}_6$ »; margin p. 29 « Prouver … $\mathfrak{S}_3\times(\mathbb{Z}/2)$ » | the normaliser of $\mathfrak{S}_3$ in $\mathrm{Aut}\,\mathbf{P}^1_S$ | — | `p27_sigma` | partial | $\sigma$ commutes with $\mathfrak{S}_3$ and is not in it, so $\mathfrak{S}_3\times\mathbb{Z}/2$ is contained in the normaliser; equality not formalised. « $\mathfrak{S}_6$ »: index doubtful, and $\mathfrak{S}_6$ does not embed in $\mathrm{PGL}_2$. |
+| 62.43 | 29 | 7) | $\sigma 0 = 2$, $\sigma 1 = -1$, $\sigma\infty = \frac12$ | 3 invertible | `p29_sigma_values` | proved |  |
+| 62.44 | 29 | 8) | ramification: fixed points $(1,-1)$, $(\infty,\frac12)$, $(0,2)$ of $\lambda,\mu,\nu$, stable by $\sigma$; $\Phi_6(t) = 0$ for $\varphi$, $\psi$; $\bar S$ fixed by $\sigma$ | — | `p29_fixed`, `p29_sigma_fixed`, `p29_sigma_values` | proved |  |
+| 62.45 | 29 | — | $\bar S$ unramified over points of characteristic $\neq 2, 3$; $\mathbb{Z}_2 = \mathfrak{S}_3/(\mathbb{Z}/3)$ acts non-trivially | — | — | not formalised | Needs schemes over a base (not in Mathlib) (the discriminant of $t^2 - t + 1$ is $-3$). |
+| 62.46 | 29 | diagram p. 31 | the automorphisms of $\mathbf{P}^1$ preserving $\bar S$: an extension of $\mathbb{Z}/2$ by a twisted $\mathbf{G}_m$ | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.47 | 31 | — | $\mathfrak{S}_3\times\mathbb{Z}_2$ acts tamely without characteristic 2, 3; the quotients by $\mathfrak{S}_3$ and $\mathbb{Z}/3$ are $\mathbf{P}^1_S$ with three, resp. two, sections | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.48 | 33 | — | over $S' = S(\sqrt{-3})$, $(\mathbf{P}^1_S/(\mathbb{Z}/3))_{S'} \simeq \mathbf{P}^1_{S'}$; $\mathbf{P}^1_S/(\mathbb{Z}/3)$ a $\mathbf{G}_m$-bundle with an unramified bisection (a nondegenerate quadratic form) | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.49 | 35 | (9) | $g(s) = \lambda s^n$, $n = 2$, $\lambda = 1$: $r = s^2$ | $S = \mathrm{Spec}\,\mathbb{Z}[\frac12,\frac13]$ | `p39_f_sq` | partial | $g \circ f = j$ is checked; that an endomorphism of $\mathbf{G}_m$ is $\lambda s^n$ needs a reduced connected base (the reading). |
+| 62.50 | 37 | — | $f(t) = (1+u^3)/(1-u^3)$, $u = (t-x')/(t-x'')$, $f = v^{-1}hu$, $h^*(t) = -t^3$; the expansion; $x'^3 = x''^3 = -1$, $x'+x'' = 1$, $x'x'' = 1$, … | $x', x''$ primitive sixth roots | `p37_roots`, `p37_f` | proved |  |
+| 62.51 | 39 | (10), (11) boxed | $f(t) = \frac{1}{3\sqrt{-3}}\frac{(t+1)(2t-1)(t-2)}{t(t-1)}$, $j = (gf)^*(t) = -\frac{1}{27}(\ldots)^2$, defined over $S$; a Galois $\mathfrak{S}_3$-cover unramified over $\mathbf{G}_m - 1$ | — | `p37_f`, `p39_f_sq`, `j_eq_iff`, `j_inv`, `j_one_sub`, `j_div_sub_one`, `j_one_div_one_sub`, `j_sub_one_div`, `j_sub_j` | proved | Fibre by fibre over a field (existing `Folder62.lean`). |
+| 62.52 | 39 | (12) | $\sigma'(t) = \sigma''(t) = 1/t$ | — | `p39_sigma'`, `j_kappa_mul` | proved |  |
+| 62.53 | 41 | — | a Brauer–Severi $X$ with an unramified trisection $X'$, classified by $H^1(S,\mathfrak{S}_3)$; an involution $\sigma$ giving the associated $X''$; a bisection | — | — | not formalised | Needs schemes over a base (not in Mathlib). « sur $X$ » twice, $S$ meant. |
+| 62.54 | 43 | — | $X \to \mathbf{P}^1_S$ ramified over $0,\infty,1$ with fibres $X'$, $X''$, $X_1$; a section $s$ off $X'$ gives the invariant $j$; if $j$, $j - 1$ are units, $j^{-1}$ of the $\mathfrak{S}_3$-cover defines $X$ | 6 invertible | `stabilizer_trivial_iff`, `j_eq_iff` | partial | Fibre by fibre (existing). « celle de $\infty$ » for the fibre over 0. |
+| 62.55 | 45 | — | the invariant reconstructs $(X, X', s)$; for $X$ normal integral and $j \not\equiv 0, 1$ too; which $j$ occur? (i), (ii) | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.56 | 47 | — | $j = 0$: reduction to $\mathbb{Z}/2$, $H^1(S,\mathbb{Z}/2)$; $j = 1$: reduction to $\mathbb{Z}/3$, $H^1(S,\mathbb{Z}/3)$ | — | `j_eq_zero_iff`, `j_eq_one_iff` | partial | The stabilisers, fibre by fibre. |
+| 62.57 | 47 | — | $j$ invertible: $X \to \mathbf{P}^1 \to \mathbf{P}^1$, $\infty, 0, 1 \mapsto \infty, 0, j$, $t \mapsto jt^2$; the bisection is $\sqrt{j}$ | — | — | reading to check | « $t \mapsto jt^2$ », $j$ read with reserve; the roots of $jw^2 = 1$ are $\pm1/\sqrt j$ (reading). |
+| 62.58 | 49 | — | the data are an $\mathfrak{S}_3$-torsor $S'$ with $t$, $t-1$ units, $\sigma.t = \varphi_\sigma(t)$; « fonctoriel » | — | `j_eq_iff` | partial | Finding `62-triples-rigidified-moduli`; over a base not formalised. |
+| 62.59 | 49 | Exemple | $\mathcal{O}$ complete local, residue field algebraically closed, char. $\neq 2,3$: data $\leftrightarrow$ $t$ with $t(t-1)$ a unit, up to $\varphi_\sigma$; « non fonctoriel » | — | `j_eq_iff` | partial | Over a field only. |
+| 62.60 | 51 | Autre façon de procéder | $X - s_\infty = \Lambda$ a torsor under $\mathcal{L}$; the barycentric section ($3$ invertible); $\Lambda \simeq \mathcal{L}$ | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.61 | 53 | — | the data are an invertible sheaf with an unramified trisection of $V(\underline{L})$ of sum zero; symmetric functions | — | — | not formalised | Needs schemes over a base (not in Mathlib) |
+| 62.62 | 56 | scratch | $(D_\xi u_\xi)^2 = 4u_\xi^3 + b_\xi u_\xi + c_\xi$; $\rho = \lambda^2$, $u \mapsto \lambda^2 u$, $b \mapsto \lambda^4 b$, $c \mapsto \lambda^6 c$ | — | `p56_weights` | proved | « $b_\xi \in \Delta^0$ » then « $b \in \Delta^{-4}$ »; « $\Delta^? \simeq \mathcal{L}^{18}$ » unreadable. |
+| 62.63 | 57 | scratch | $B$ finite over $A$ local, generators by Nakayama, $\sum\lambda_i x_i = 0 \Rightarrow \lambda_i = 0$ in $B$ | — | — | not formalised | No statement is written; the reading's reconstruction adds an injectivity hypothesis. |
+| 62.64 | 59 | definition | an elliptic function has « deux périodes distinctes »; if not constant, their ratio is not real; his addition: « il faut remplacer $\omega_1$ et $\omega_2$ » | — | `p59_exp_periods` | partial | As first written false ($\exp$, periods $2\pi i$, $4\pi i$); his own interlinear addition corrects it. The corrected statement (a non-constant function with a pair of independent periods) is not formalised. |
+| 62.65 | 59 | — | the tiling: a point is in one parallelogram, or two (sides), or four (vertices); every point homologous to one interior point, two side points or four vertices; zeros and poles counted once | — | — | not formalised | Elementary, not formalised; « $n_1$ » twice in the second form (indices vary). |
+| 62.66 | 60 | — | the values in a parallelogram are all the values; sums, products, quotients, derivatives of elliptic functions are elliptic | — | — | not formalised | Elementary. |
+| 62.67 | 60 | Théorème I (cross) | an elliptic function without poles is constant | a `PeriodPair` | `p60_theorem_I` | proved | Liouville. |
+| 62.68 | 60 | Théorème II | the sum of the residues in a parallelogram is 0; hence at least two poles | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.69 | 60 | Théorème III | as many zeros as poles; the order | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.70 | 60 | Théorème (blot) | same zeros and poles ⇒ proportional; same principal parts ⇒ differ by a constant | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.71 | 60 | Théorème IV | sum of zeros = sum of poles up to a period | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.72 | 60 | Théorème V | two elliptic functions with the same periods are algebraically dependent | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.73 | 61 | 1. fonction $\wp$ | the intrinsic definition (order 2, double pole at 0, $\wp - z^{-2} \to 0$); $\wp$ even; $\wp = z^{-2} + c_1z^2 + c_2z^4 + \cdots$ | — | `p61_even` | partial | Mathlib's `weierstrassP_neg`; uniqueness and the Laurent shape not formalised. |
+| 62.74 | 61 | — | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$, $g_2 = 20c_1$, $g_3 = 28c_2$ | — | `p61_differential_equation` | proved | Mathlib's `derivWeierstrassP_sq`, with $c_1 = 3G_4$, $c_2 = 5G_6$. |
+| 62.75 | 61 | — | $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$ | — | — | not formalised | Needs the half-periods and inversion; $\wp'(\omega_i) = 0$ follows from Mathlib's oddness and periodicity of $\wp'$, not written out. |
+| 62.76 | 61 | — | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials | — | — | not formalised | Needs differentiating the equation; not formalised. |
+| 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). Orientation fixed on p. 80. |
+| 62.79 | 62 | Hermite | decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.80 | 63 | $\sigma$ | Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.81 | 63 | — | « $\sigma z$ est une fonction paire » | — | — | suspect | $\sigma$ is odd ($\sigma = z + O(z^5)$), as p. 81 says; by hand. |
+| 62.82 | 64 | Jacobi | $a + \cdots + l = a_1 + \cdots + l_1 + \Omega$ and $f = c\prod\sigma(z-a_i)/\prod\sigma(z-b_i)$ with the factor $e^{2(n_1\eta_1 + n_2\eta_2)z}$ | — | — | suspect | The sign of the exponent should be $-$ (reading, checked numerically); not in Lean. |
+| 62.83 | 64 | addition | $\wp u - \wp v = -\sigma(u+v)\sigma(u-v)/\sigma^2u\sigma^2v$; $\zeta(u+v)$; $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.84 | 65 | 1°, (1) | $\mathrm{sn}\,z = \frac{12\wp(z-z_0) - (5-k^2)}{12\wp(z-z_0) - (5k^2-1)}$, $e_i$, $\wp z_0 = \frac{5-k^2}{12}$, $\wp'z_0 = -\frac{1-k^2}{2}$ | — | `p65_sn_first`, `p65_sn_initial` | partial | The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$; existence and uniqueness of $\mathrm{sn}$ not formalised. |
+| 62.85 | 66 | 2°, (2), (3) | $Z^2 = k^{-2}[\wp(z-z_0) - e_1]$, $e_1 = -\frac{1+k^2}3$, $e_2 = \frac{2-k^2}3$, $e_3 = \frac{2k^2-1}3$; $\mathrm{sn}^2 z = k^{-2}[\wp(z-\omega_1) - e_1]$ | — | `p66_sn_second` | partial | The differential identity. |
+| 62.86 | 66 | 3°, (4) | $\mathrm{sn}^2 z = 1/(\wp z - e_1)$ | — | `p66_sn_third` | partial | The differential identity. |
+| 62.87 | 66 | — | $(\wp z - e_1)(\wp(z-\omega_1) - e_1) = k^2$; $e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$ | — | `p66_product` | partial | The constant $(e_1-e_2)(e_1-e_3) = 3e_1^2 - g_2/4 = k^2$; the $\sigma$ formula not formalised. |
+| 62.88 | 66 | (5) | $\mathrm{sn}(z+\omega_1)\,\mathrm{sn}\,z = 1/k$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.89 | 67 | (6), (7) | $\mathrm{sn}$ through $\sigma$; the period table; poles, zeros, residues; $\mathrm{sn}$ odd; values at $\omega_2$, $\omega_3$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) Indices of the poles and zeros read badly. |
+| 62.90 | 68 | (8)–(10) | $\mathrm{cn}^2$, $\mathrm{dn}^2$ through $\wp$; $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$; parities and periods; poles and zeros of $\mathrm{cn}$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.91 | 69 | — | poles and zeros of $\mathrm{dn}$, its values | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.92 | 69 | (11) | $\mathrm{sn}' = \mathrm{cn}\,\mathrm{dn}$, $\mathrm{cn}' = -\mathrm{sn}\,\mathrm{dn}$, $\mathrm{dn}' = -k^2\mathrm{sn}\,\mathrm{cn}$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.93 | 69 | (12) boxed | $\mathrm{cn}^2 + \mathrm{sn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$, $\mathrm{dn}^2 - k^2\mathrm{cn}^2 = 1 - k^2$ | (8) | `p69_thirteen` | partial | The third from the first two; the first two are the definitions (8). |
+| 62.94 | 69 | (13) | $\mathrm{cn}'^2 = (1-\mathrm{cn}^2)(1-k^2+k^2\mathrm{cn}^2)$, $\mathrm{dn}'^2 = (1-\mathrm{dn}^2)(\mathrm{dn}^2 - (1-k^2))$ | (11), (12) | `p69_thirteen` | proved |  |
+| 62.95 | 69 | — | $\mathrm{cn}$, $\mathrm{dn}$ are the $\mathrm{sn}$ of $\rho = k/\sqrt{1-k^2}$, resp. $1/\sqrt{1-k^2}$ | — | `p69_rho_page_false`, `p69_rho_corrected` | corrected | For $\mathrm{cn}$, $\rho = ik/\sqrt{1-k^2}$; for $\mathrm{dn}$ right. |
+| 62.96 | 70 | (1)–(4) | $\mathrm{sn}_1$: $\mathrm{sn}_1^2 = 1/(\wp - e_1)$, through $\sigma$, $k_1^2 = (e_3-e_1)(e_2-e_1)$, periods, poles, zeros, $\mathrm{sn}_1\omega_2 = \pm1/\sqrt{e_2-e_1}$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.97 | 71 | (5)–(7) | $\mathrm{cn}_1$, $\mathrm{dn}_1$; residues at $\omega_1$: $\pm i\sqrt{e_3-e_1}$, $\pm i\sqrt{e_2-e_1}$ | — | — | suspect | The reading finds $\pm i/\sqrt{e_3 - e_1}$ (expansion at the pole); not in Lean. |
+| 62.98 | 72 | (1), (2) | $\mathrm{sn}'^2 = (1-z^2)(1-k^2z^2)$; $\mathrm{sn}^2 = 1/(\wp - e_1)$, $e_2 - e_1 = 1$, $e_3 - e_1 = k^2$ | — | `p72_e` | partial | $z$ for $\mathrm{sn}\,z$ on the right (slip). |
+| 62.99 | 72 | (5) | « $\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$ » | — | — | suspect | Contradicted by the next sentence and by p. 67 (7): $-\mathrm{sn}\,z$ (Legendre's relation); not in Lean. |
+| 62.100 | 72 | (3), (4), (6) | $\mathrm{sn}$ through $\sigma$, $\mathrm{sn}\,z\,\mathrm{sn}(z+\omega_1) = 1/k$, poles and zeros, $\mathrm{sn}\,\omega_2 = 1$, $\mathrm{sn}\,\omega_3 = -1/k$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.101 | 73 | (8), (9) | derivatives of $\mathrm{sn}_1$, $\mathrm{cn}_1$, $\mathrm{dn}_1$; $\mathrm{sn}_1'^2 = (1-(e_2-e_1)\mathrm{sn}_1^2)(1-(e_3-e_1)\mathrm{sn}_1^2)$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.102 | 74 | 1) généralités | periods independent over $\mathbb{R}$, the period group discrete of rank 2; $E$ the field of meromorphic functions on $\mathbb{C}/\mathfrak{P}$, of finite degree over $\mathbb{C}(f)$ | — | — | not formalised | Riemann surfaces are not in Mathlib. |
+| 62.103 | 74 | a') | sum of residues 0, as many zeros as poles, « immédiat par Liouville » | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.104 | 74 | b), (2), (3) | $\wp$ by Mittag-Leffler, $\wp'$; $\wp'$ elliptic, $\wp$ periodic and even; the unique function with these poles | — | `p61_even` | partial | Mathlib's `weierstrassP`, `derivWeierstrassP`, `periodic_weierstrassP`; uniqueness not formalised. |
+| 62.105 | 75 | c) | an even elliptic function with poles in $\mathfrak{P}$ is a polynomial in $\wp$, unique, of degree $k$ | — | — | not formalised | Needs Laurent expansions of elliptic functions. |
+| 62.106 | 75 | d) | an even elliptic function is a rational function of $\wp$ | — | — | not formalised | As c). |
+| 62.107 | 77 | e) | $[E : \mathbb{C}\langle\wp\rangle] = 2$ | — | — | not formalised | As c). |
+| 62.108 | 77 | f), g) | $f = R_1(\wp) + \wp'R_2(\wp)$ uniquely; poles in $\mathfrak{P}$ iff $R_1$, $R_2$ polynomials; an odd one is $\wp'R(\wp)$ (p. 78) | — | — | not formalised | As c). |
+| 62.109 | 78 | 2), (1)–(3) | the series of $\wp$, $\wp'$; $c_k = (2k+1)\sum'(2m\omega_1+2n\omega_2)^{-2k-2}$ | — | — | partial | Mathlib's `weierstrassP`, `derivWeierstrassP`; the coefficient formula not formalised. |
+| 62.110 | 78 | boxed | the zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct | — | — | not formalised | Needs the order of an elliptic function. |
+| 62.111 | 79 | boxed (two) | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$ | — | `p61_differential_equation` | partial | The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip). |
+| 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p80_coefficients` | partial | The coefficient step; differentiating the equation not formalised. |
+| 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) « $c_2/3$ » for $c_1/3$ (index overwritten). |
+| 62.114 | 81 | (12) Hermite | the formula of Hermite | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.115 | 81 | (13)–(15) | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.116 | 82 | (16) | $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$ | — | — | suspect | $2i\pi$ loses the sign; $i\pi$ as in (26) and p. 84; not in Lean. |
+| 62.117 | 82 | (17)–(20 bis) | Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.118 | 83 | (21), (21 bis), (22) | $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$; duplication; $4\wp(2u) = \sum\wp(u+\omega_i)$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.119 | 83 | (23)–(25) | $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.120 | 84 | (26) | quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.121 | 84 | — | Fourier expansion of $\sigma$, $A_{n+1} = -h^{2n}A_n$, $h = e^{i\pi\omega_2/\omega_1}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.122 | 85 | (1)–(3) | $\Theta(v\vert t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$ | $\mathrm{Im}\,t > 0$ | — | not formalised | The definition is `Θ`; the sine form and (3) need convergence and $\sigma$. |
+| 62.123 | 85 | (4) | $\Theta(v+1\vert t) = -\Theta$, $\Theta(v+2\vert t) = \Theta$, $\Theta(v+t\vert t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$ | — | `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t` | proved | Term by term, with no summability needed. The oddness is not written out in Lean. |
+| 62.124 | 85 | (5) | $\Theta(v\vert t+4) = -\Theta(v\vert t)$, $\Theta(v\vert t+8) = \Theta(v\vert t)$ | — | `p85_theta_t_add_four`, `p85_theta_t_add_eight` | proved |  |
+| 62.125 | 85 | — | the zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant | — | — | not formalised | Needs analysis of the series. |
+| 62.126 | 86 | (6), (7) | the forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$ | — | — | not formalised | Needs the series. |
+| 62.127 | 86 | (8) | the transformation $t \to -1/t$ from $\sigma(u\vert \omega_1,\omega_2) = \sigma(u\vert \omega_2,-\omega_1)$ | — | — | suspect | The factor $t$ is missing (reading, checked numerically); not in Lean. |
+| 62.128 | 86 | (9) | the heat equation $\partial_v^2\Theta = 4i\pi\partial_t\Theta$ | — | — | not formalised | Needs termwise differentiation; Mathlib's `jacobiTheta₂` is not connected to $\Theta$ here. |
+| 62.129 | 87 | (10)–(12 bis) | $\Theta(v\vert t) = e^{-i\pi v^2/t}\Theta(v/t\vert -1/t)\,i\sqrt{i/t}$; $\Theta'_v(0\vert t)$; the identity of the two series in $T$ | — | — | not formalised | Mathlib has `jacobiTheta₂_functional_equation`; the translation to $\Theta$ is not done. |
+| 62.130 | 88 | — | numerical use: one of $\mathrm{Re}\,T$, $\mathrm{Re}\,1/T$ exceeds 1; $\vert h\vert  \leq e^{-\pi} \approx \frac1{10}$ | — | — | not formalised | For complex $T$ the alternative can fail (reading); $e^{-\pi} \approx 1/23$. |
+| 62.131 | 88 | (13), (14) | $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$ | — | — | suspect | The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it); not in Lean. |
+| 62.132 | 89 | (15) | $e_i$ through the $\Theta_i(0)$; $2\eta_1\omega_1 = -\Theta'''0/6\Theta'0$, $\Theta'0 = \pi\Theta_10\Theta_20\Theta_30$ | — | — | suspect | « $\frac12$ » before $e_3$ for $\frac13$ (reading, checked numerically); not in Lean. |
+| 62.133 | 90 | recapitulation | $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$ | — | `p61_differential_equation` | partial | The boxed relations as in 62.74; $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms. |
+| 62.134 | 90 | — | $g_2 = 4(e_2e_3 + e_3e_1 + e_1e_2)$, $g_3 = 4e_1e_2e_3$ | $\sum e_i = 0$ | `p90_g`, `p90_page_false` | corrected | The sign of $g_2$ is missing. |
+| 62.135 | 90 | — | « $g_? = 20c_?$ » in terms of $c_1$, $c_2$ | — | — | reading to check | Indices unreadable; $g_3 = 28c_2$ expected. |
+| 62.136 | 91 | Fonction modulaire | $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group | — | — | not formalised | The modular forms of Mathlib are not connected to `PeriodPair`. « degré 2 et 3 » are weights. |
+| 62.137 | 92 | — | $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$ | — | — | not formalised | As above. |
+| 62.138 | 92 | — | $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$) | — | `p92_J_hexagonal`, `p92_g₃_square` | refuted | Swapped: on $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$; on $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$, so $J(i) = 1$ given $\Delta \neq 0$ (not in Mathlib). |
+| 62.139 | 93 | (1), (2) | $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.140 | 93 | (3) | the Taylor expansions of $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$, $\alpha = \frac12(k + 1/k)$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) The reading checked the coefficients. |
+| 62.141 | 93 | Dégénérescence | $k = 0$: $\sin$, $\cos$, 1; $k = 1$: $\mathrm{th}$, $1/\mathrm{ch}$, $\mathrm{dn} = 1/\mathrm{th}$ | — | `p93_dn_page_false`, `p93_dn_corrected` | corrected | $\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$. |
+| 62.142 | 93 | Périodes | $K$, $K'$, $K''$; periods $4K$, $4iK'$; the table of periods, zeros and poles; the margin for $k < 1$; orders 2 and 4 | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) « $2m'iK$ » for $2m'iK'$; « pôles » missing for $\mathrm{dn}$. |
+| 62.143 | 94 | — | the shifts by $2K$, $2iK'$, $2K''$ and by $K$, $iK'$, $K''$ | — | — | suspect | $\mathrm{dn}(u+K'') = -ik'\,\mathrm{sn}/\mathrm{cn}$, not $+$ (reading, checked numerically); not in Lean. |
+| 62.144 | 94 | — | $\mathrm{sn}(iu\vert k) = i\,\mathrm{sn}(u\vert k')/\mathrm{cn}(u\vert k')$, …; the table of values | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.145 | 95 | — | Weierstrass and Legendre: $k = \sqrt{(e_3-e_2)/(e_1-e_2)}$, $M = \sqrt{e_1-e_2}$, $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$, $\sigma_i$; $\wp = e_2 + M^2/\mathrm{sn}^2(Mu)$; $K = M\omega_1$, …; $3e_i$ in $k'$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.146 | 96 | — | $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\Theta$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.147 | 96 | Formules d'addition | $\mathrm{sn}(u+v)$, $\mathrm{cn}(u+v)$, $\mathrm{dn}(u+v)$ | — | `p96_addition_consistent` | partial | Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$ proved; the formulas themselves need the functions. |
+
+## 5. Divergences and doubts
+
+1. **False, his question mark** (62.29, p. 20). « `Δ = b³ − 27c²` ? »: `∏(3xᵢ² + b) = 4b³ + 27c²`.
+   The boxed formulas of p. 18 (62.27) use the wrong value; the reading notes that `b³ − 27c²` is
+   the Weierstrass discriminant `g₂³ − 27g₃²` of `4x³ − g₂x − g₃`, not that of `x³ + bx + c`.
+2. **Transcriptions differ** (62.30, p. 22). With the second transcription's « − » the identity is exact for the cross-ratio of p. 24
+   (ours has no sign: then for its inverse); `j` is unaffected.
+3. **Convention** (62.35–62.40, p. 27). The table of `𝔖₃` is exact for the product « first the
+   left factor » (substitutions acting on functions); for `g ∘ h` the products would be swapped.
+4. **False** (62.95, p. 69). `ρ = k/√(1 − k²)` for `cn`: `ρ = ik/√(1 − k²)`.
+5. **False** (62.134, p. 90). `g₂` without the sign.
+6. **False** (62.138, p. 92). `J(i)` and `J(½ + i√3/2)` swapped; in Lean on the hexagonal lattice.
+   For the square lattice `g₃ = 0` is in Lean and `J(i) = 1` needs `Δ ≠ 0`, which Mathlib lacks.
+7. **False** (62.141, p. 93). `dn = 1/th` for `k = 1`; `1/ch`.
+8. **Suspect, by hand** (rows marked *suspect*): `σ` « paire » (p. 63), the sign of Jacobi's
+   exponential (p. 64), the residues of `cn₁`, `dn₁` (p. 71), `sn(z + 2ω₂)` without the sign
+   (p. 72), `2iπ` in (16) (p. 82), the missing `t` in (8) (p. 86), `Θ₂` without `(−1)ⁿ` (p. 88),
+   `½` for `⅓` in (15) (p. 89), `dn(u + K'')` (p. 94). All are slips, most contradicted by the page
+   itself elsewhere, all found and checked numerically by the modernised reading; they stay
+   *suspect* until `σ`, `ζ`, `sn` are in Lean.
+9. **Reading to check**: the plane « `P³_S` » and the missing `eyz²` (p. 9), « groupe affine »
+   (p. 16), the scratch of p. 18, « `t ↦ jt²` » (p. 47), « `g_? = 20c_?` » (p. 90).
+10. **Existing Lean** (`Folder62.lean`). `j_eq_one_sub_jcl` carries `@[montpellier "62, 35–47"]`
+    but `j = 1 − j_cl/1728` is the reading's comparison, not on the page; it is cited by no row.
+    The other declarations are fibre by fibre over a field, where the page works over a base.

@@ -79,6 +79,16 @@ def registers(gap):
             "partial_totals": False,
         },
         {
+            "name": "courbes-elliptiques",
+            "docs": DOCS / "courbes-elliptiques",
+            "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder6*.lean")
+                           if re.match(r"Folder6[23](?![0-9_])", p.name)),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: {1: "63", 2: "62"}[num],
+            "chapters": 2,
+            "partial_totals": False,
+        },
+        {
             "name": "groupes-de-witt",
             "docs": DOCS / "groupes-de-witt",
             "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder133*.lean")
