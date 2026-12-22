@@ -204,3 +204,31 @@ against $K_s$; 133.81 is a non-canonical identification « par dualité » rathe
 *Evidence:* checked by hand.
 *Action:* adjust the notes (and the errata line of 133.81). No status needs to change, unless the
 author prefers *not formalised* for 133.2.
+
+## Answers
+
+22 December 2026, GAP [#325](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/325)
+(squash-merged as `6d38a5c`) and the edition commit that adds this section. Each claim of the
+review was checked again on the facsimile (pp. 20, 23, 28, 36, 37, 45, viewed only), on both
+transcriptions and in the Lean; no disagreement with the reader remains.
+
+| Item | Answer |
+|---|---|
+| 133.50 (to correct), M1 | Agreed on the facsimile: the « $\mathbf{Z}$ » is an insertion with a caret above « polynômes », the polynomial ring « sur $\mathbf{Z}$ », and nothing is written under the sum. The slip is removed from the row (which now reads « over $\mathbf{Z}$ ») and from `errata.md`; p. 28 is added to `review/transcriptions.md` (« relu sur le fac-similé »), where the correction of our transcription and of the footnote of the modern reading is left for their next revision (transcriptions are revised through their own review queue, not from the register). *Conjecture* stays. |
+| 133.68, M2 | Note rewritten with the evidence both ways: for the labels, « $D_1^{D_0} = \Pi_1$ », $\theta$, p. 37, and the arcs of p. 36, which on the facsimile run from $L_1$ and $D_1$ to $G$ marked $D_0$ and $L_0$ and give the swap only with the arc convention of p. 45; against, our p. 36 « comme $D_0 \simeq G/(G, G)$ ». At 400 dpi that formula is cut by the edge of the sheet after « /( » and a $C$ or $G$, so « $G/(\mathrm{Cent}\ldots$ » is as possible as « $G/(G, G)$ »; recorded in `review/transcriptions.md`, with the `\uncertain` flag left for the transcription's next revision (our note on the arcs, « $L_1$ à $D_0$ », to revise as well). Errata row and §5 item 5 say the same. In GAP, the module docstring of `Folder133Groups.lean` says it too, and `solution_seq_centre`, a pure correction, lost its page attribute (#325); `solution_seq_derived` keeps it (it states « $D_1^{D_0} = \Pi_1$ »). *Corrected* stands. |
+| 133.70, M2 | « With the swap of 133.68 » dropped: the fibre product is symmetric in its two factors. |
+| 133.33, M3 | Second reading $\mathrm{cl}_0(H\backslash E)$ cited in the row and in `review/transcriptions.md`; the facsimile shows a stroke descending through the $H$ towards the $E$, compatible with it but not decisive. *Reading to check* kept. |
+| 133.37, M3 | « para-topos » cited; the facsimile has a hyphen before « topos » and a four-letter prefix, which fits it better than « prétopos ». *Reading to check* kept. |
+| 133.74, M3 | Both readings in the note (« voir fin », pointing to an end the folder does not supply; « voire fini », strengthening the question); the facsimile is not decisive. « No « fin » takes it up » removed. |
+| M4 (a) | New row 133.70a, *not formalised*: the margin NB of p. 35, $\mathrm{Im}\,\delta \simeq \hat H$, in both transcriptions; no formal groups in Mathlib, unchecked. |
+| M4 (b) | Sentence under 133.23: $\sigma^i(E) = Q_i(\lambda^j(E))$ fails at $i = 2$ with the $Q_2$ of the box, holds with $Q_2 = S_1 + S_2$ (133.24); higher $i$ not checked. Not a numbered row. |
+| 133.22, 133.23, 133.25, M5 | The rows, the errata and §5 item 1 now say that p. 18 is a scratch sheet without a sentence and that p. 19 starts again keeping the $\mathfrak{S}_n$-action; the verdict's independence of the setting ($G$-sets or $B_{\mathbb{Z}/2}$) is in 133.22. *Refuted* kept: the boxed formulas fail as written. |
+| 133.2, M6 | *Proved* → *not formalised*: a drawing, nothing asserted; Mathlib's pentagon axiom is named as what it depicts. |
+| 133.49, M6 | Note and errata: the refutation holds in $K$ (exact sequences), which pp. 27–28 write, not in $K_s$, where the regular representation is indecomposable. |
+| 133.81, M6 | « Non-canonical » rather than an error: errata row removed, §5 item 6 and the row reworded. |
+| 133.97, M6 | Note: the isomorphism $N/DG \simeq \mathcal{D}/\lambda_G(\pi_0 \otimes \pi_0)$ is by hand; *proved* is for the boxed « iff ». |
+| Other remarks (133.27, 133.31, 133.39, 133.40, 133.45, 133.48, 133.62, 133.71) | Agreed; rows left as they are, the statuses already covering them (for 133.31, the $\mathfrak{S}_n$-compatibility belongs to the missing step of *partial*; for 133.62, the remark applies once the reading is decided). |
+
+New totals for folder 133: proved 16, corrected 2, refuted 5, partial 14, not formalised 49,
+conjecture 7, reading to check 8; 101 rows (100 + 133.70a). `python3 scripts/check_register.py
+--gap` on GAP `origin/main` (`6d38a5c`): OK for this register.

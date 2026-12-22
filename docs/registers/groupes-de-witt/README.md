@@ -21,7 +21,8 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
 3. Our modernised reading, `transcripts/133/133.modern.tex`: it explains and corrects, and never
    replaces the statement.
 4. The facsimile `archives/batches/133/` for disputed places (pp. 18, 24, 29 viewed for this
-   register; nothing cropped or committed).
+   register; pp. 20, 23, 28, 36, 37, 45 for the answers to the review; nothing cropped or
+   committed).
 5. The findings of the edition on folder 133 (`src/content/findings.ts`):
    `133-centre-and-derived-group-from-two-crossed-modules`, `133-affine-quotient-not-constructible`,
    `133-laborde-offprints-after-witt-run`, `133-dating-cannot-support-precedence`.
@@ -59,20 +60,22 @@ For statements nobody has started: **ready**, **gap**, **suspect** (none left he
 
 ### Totals
 
-Counted from the chapter's status table (GAP #314, edition commit of 22 December 2026);
+Counted from the chapter's status table (GAP #314 and #325, edition commit of 22 December 2026,
+after the answers to the review: 133.2 *proved* → *not formalised*, new row 133.70a);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 133 | 17 | 2 | 5 | 14 | 47 | 7 | 8 | · | · | · | 100 |
-| **Total** | **17** | **2** | **5** | **14** | **47** | **7** | **8** | **·** | **·** | **·** | **100** |
+| 133 | 16 | 2 | 5 | 14 | 49 | 7 | 8 | · | · | · | 101 |
+| **Total** | **16** | **2** | **5** | **14** | **49** | **7** | **8** | **·** | **·** | **·** | **101** |
 
 ## Errata and review
 
 - [errata.md](errata.md): every false or incomplete statement found.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and the second one
   differ, and which reading was kept.
-- `review/chapter-1.md`: the fresh-reader review, not yet done (next step).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review (22 December 2026), with
+  its « Answers » section.
 
 ## Checking
 

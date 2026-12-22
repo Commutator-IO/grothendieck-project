@@ -97,8 +97,9 @@ square, and $\mathrm{Ext}(\pi_0, \pi_0; \pi_1) \xrightarrow{\delta^{(1)}} \mathr
 interpretation (a trilinear obstruction modulo the image of bilinear ones) is its own.
 
 **133.2 — Pentagon (p. 2).** The five vertices for $x, y, z, t$, drawn without the equality.
-**Lean:** Mathlib (the pentagon axiom of a monoidal category; the monoidal structure on
-complexes is HomologicalComplex.monoidalCategory). Status: *proved* (Mathlib). Mac Lane 1963, cited from
+**Lean:** none. Status: *not formalised*: a drawing on a scratch sheet with no sentence, so
+nothing is asserted. What it depicts is the pentagon axiom of a monoidal category, in Mathlib (the
+monoidal structure on complexes is HomologicalComplex.monoidalCategory). Mac Lane 1963, cited from
 memory (unchecked).
 
 **133.3 — « Je dis que » (p. 3).** For $E = L + L^{-1}$, $Q(x, x') = xx'$: $w_1 = \partial(-1)$,
@@ -214,11 +215,20 @@ bijection $E \times E \simeq \mathrm{Sym}^2 E \sqcup \mathfrak{P}_2(E)$: the gen
 point of $E \times E$ and fixes $\{0, 1\}$. Fixed points are additive and multiplicative on finite
 $G$-sets, hence a ring homomorphism on $k_0(G)$, so the classes differ (that step by hand). True
 for cardinalities. The second transcription reads $\sigma_t(E)\lambda_{-t}(E) = 1$, the same
-identity; the box is on the facsimile, unstruck.
+identity; the box is on the facsimile, unstruck. Page 18 is a scratch sheet, formulas without a
+sentence, and p. 19 starts again with $k(G \times \mathfrak{S}_n)$, keeping the action of
+$\mathfrak{S}_n$ that these identities lose: *refuted* says the boxed formula fails as written, not
+that he asserted it in a finished text. The verdict does not depend on reading $E$ as a finite
+$G$-set or as a finite object over a topos with $G$ acting (the same counterexample on
+$B_{\mathbb{Z}/2}$).
 
 **133.23 — $E \times E \simeq \sigma^2(E) + \lambda^2(E)$ (p. 18).** With $\sigma^2(E) =
 E^2 - \lambda^2(E)$.
-**Lean:** `no_equivariant_sq_eq_sym2_add_pow2`. Status: *refuted*, as 133.22.
+**Lean:** `no_equivariant_sq_eq_sym2_add_pow2`. Status: *refuted*, as 133.22 (same scratch
+sheet). The line above, « $\sigma^i(E) = Q_i(\lambda^j(E), 1 \leqslant j \leqslant i)$ » (both
+transcriptions), is not numbered: it says $\sigma^i$ is a universal polynomial in the
+$\lambda^j$. With the $Q_i$ that the box gives it fails at $i = 2$, for the same reason as here;
+with $Q_2 = S_1 + S_2$ it holds at $i = 2$, by 133.24. Higher $i$ not checked.
 
 **133.24 — $\sigma^2(E) = \lambda^2(E) + E$ (p. 18).**
 **Lean:** `sym2EquivSumPow2`, `sym2EquivSumPow2_map`. Status: *proved*: $\mathrm{Sym}^2 E \simeq
@@ -228,7 +238,7 @@ E \sqcup \mathfrak{P}_2(E)$, natural for injections, hence an isomorphism of $G$
 $2\frac{d(d-1)}{2} + d = d^2$.
 **Lean:** `no_equivariant_two_pow2_add_eq_sq`. Status: *refuted*: false in $k_0(\mathbb{Z}/2)$
 ($E = G$: the left side has two fixed points, $E \times E$ none); true for cardinalities, which is
-what the page checks.
+what the page checks (scratch sheet, as 133.22).
 
 **133.26 — $\sigma_t(L) = (1 - tL)^{-1}$ (p. 18).** $\sigma_t(L) = \sum L^i t^i = \lambda_{-t}(L)^{-1}$,
 $\lambda_t(L) = 1 + tL$.
@@ -265,9 +275,12 @@ $k_*$).
 
 **133.33 — $q_H$, $q^n_H$ (p. 20).** $q_H(\mathrm{cl}_n E) = \mathrm{cl}_0({}^H E)$ a
 homomorphism, $q^n_H = q_H \tau^n$ polynomial homogeneous of degree $n$.
-**Lean:** none. Status: *reading to check*: ${}^H E$ is written over the $E$, read as the
-invariants without certainty (orbits would give $\lambda^n$ for $H = \mathfrak{S}_n$, invariants
-give $0$).
+**Lean:** none. Status: *reading to check*: ours reads ${}^H E$, the invariants, without
+certainty; the second transcription reads $\mathrm{cl}_0(H\backslash E)$, the orbits, which is the
+reading that makes sense (orbits give $\lambda^n$ for $H = \mathfrak{S}_n$; invariants give $0$,
+since $\mathfrak{S}_n$ fixes no injection when $n \geqslant 2$). The facsimile (500 dpi) shows the
+$H$ with a stroke descending from left to right towards the $E$, compatible with « $H\backslash E$ »
+but not decisive.
 
 **133.34 — $T^n$ (p. 21).** $T^n(E) = \mathrm{cl}_n(\mathrm{Hom}(I_n, E))$, « évidemment »
 $T^*(E \sqcup F) = T^*(E)\,T^*(F)$, extended to $k_0(G)$.
@@ -286,8 +299,10 @@ $n!/\prod_i \alpha_i!\,(i!)^{\alpha_i}$.
 
 **133.37 — Prétopos (p. 23).** $\mathcal{H} = \underline{\mathrm{Hom}}(\mathcal{E}, (\mathrm{Ensf}))$
 is a « prétopos ».
-**Lean:** none. Status: *reading to check*: the word is doubtful in ours (the claim, if so read, is
-true: limits, sums and quotients computed pointwise).
+**Lean:** none. Status: *reading to check*: the word is doubtful in ours; the second transcription
+reads « para-topos », and the facsimile shows a hyphen before « topos » and a prefix of four
+letters, which fits « para- » better than « pré- ». « Para-topos » is not a defined term; if a
+pretopos is meant, the claim is true (limits, sums and quotients computed pointwise).
 
 **133.38 — a) Yoneda (p. 23).** $I \mapsto h_I$ is fully faithful $\mathcal{E}^\circ \to
 \mathcal{H}$.
@@ -355,13 +370,18 @@ are linearly independent over $K(X)$ in $K(X, *)$.
 $\mathfrak{S}_2$ ($\rho_1^2$) is a non-split extension of the trivial line by itself, so
 $\rho_1^2 = 2\rho_2$ in $K(B_{\mathfrak{S}_2})$ (K with exact sequences, as the page writes $K$;
 that step by hand): a relation with coefficients $1, -2$ for $X$ over $\mathbb{F}_2$. True over
-$\mathbb{Q}$ (the reading).
+$\mathbb{Q}$ (the reading). The refutation depends on $K$ being the group with exact sequences:
+p. 6 distinguishes $K_s$ (isomorphism classes) from $K$, and pp. 27–28 write $K$; in $K_s$ the
+regular representation is indecomposable and this relation does not hold. His « sans doute »
+hedges the NB.
 
-**133.50 — Question (p. 28).** For which rings $k$ is $R_k(1, *)$ the polynomial ring on the
-$\rho_i$? For $k$ local?
+**133.50 — Question (p. 28).** For which rings $k$ is $R_k(1, *)$ the polynomial ring over
+$\mathbf{Z}$ on the $\rho_i$? For $k$ local?
 **Lean:** `regular_rep_F2`. Status: *conjecture* (his question). Answered for $k = \mathbb{F}_2$,
 a local ring: no (the same relation); for fields of characteristic $0$: yes (Frobenius, by hand).
-The index « $i \in \mathbf{Z}$ » is for $i \geqslant 0$.
+The « $\mathbf{Z}$ » that our transcription puts under the sum as « $i \in \mathbf{Z}$ » is an
+insertion with a caret above « polynômes »: the polynomial ring « sur $\mathbf{Z}$ », as the second
+transcription reads it (facsimile viewed); there is no slip in the index.
 
 ### Pages 29–33: go
 
@@ -450,17 +470,31 @@ $\Pi_1 = L_1 \cap D_1$, $\Pi_0 = G/L_1D_1$, with $1 \to \Pi_1 \to L_1 \xrightarr
 **Lean:** `solution_labels_refuted`, `solution_seq_centre`, `solution_seq_derived`. Status:
 *corrected*: with the bracket's $L_0 = G/Z(G)$ no homomorphism $L_1 \to L_0$ has kernel $\Pi_1$ for
 $G = \mathbb{Z}/2$; with $L_0$ and $D_0$ swapped, both sequences are exact and the elements of
-$D(G)$ fixed by conjugation are $\Pi_1$. The swap is what « $D_1^{D_0} = \Pi_1$ » and the arcs of
-p. 36 ($L_1$ to $D_0$, $D_1$ to $L_0$) require; both transcriptions have the bracket as written.
-$D_{1\,D_0} = \{e\}$ is not formalised (it uses formal-group hypotheses).
+$D(G)$ fixed by conjugation are $\Pi_1$. That the bracket and the arrows are inconsistent is
+certain; which to change is a choice, and the evidence runs both ways. For changing the labels:
+$\theta : D_0 \to \mathrm{Aut}\,D_1$ and « $D_1^{D_0} = \Pi_1$ » need $D_0 = G/Z(G)$ acting on
+$D(G)$; the arcs of p. 36 (on the facsimile, from $L_1$ to $G$ marked $D_0$, from $D_1$ to $G$
+marked $L_0$) give $D_0 = G/L_1$, $L_0 = G/D_1$, but only when read with the convention of p. 45
+(an arc from $N$ to $G$ marked $M' = G/N$); p. 37 boxes « $\mathrm{Cent}(G/\mathbf{Z})$
+unipotent », the « $\mathrm{Cent}(D_0)$ unipotent » of p. 36 with $D_0 = G/Z$. Against: p. 36
+reads in ours, unflagged, « comme $D_0 \simeq G/(G, G)$ », the bracket's $D_0$; on the facsimile
+the formula is cut at the right edge of the sheet (after « $\simeq$ », a capital, « /( » and a $C$
+or $G$), and the second transcription leaves it undecided. Both transcriptions have the bracket as
+written. $D_{1\,D_0} = \{e\}$ is not formalised (it uses formal-group hypotheses).
 
 **133.69 — (p. 35).** $p^\infty\Pi_1 = e$, $\mathrm{at}(\Pi_0) = \{e\}$.
 **Lean:** none. Status: *not formalised*.
 
 **133.70 — Gluing (p. 35).** $D' = D_1 \amalg_{\Pi_1} L_1$, $L' = L_0 \times_{\Pi_0} D_0$;
 obstruction zero in $H^3(\Pi_0, \Pi_1)$, indeterminacy in $H^2(\Pi_0, \Pi_1)$.
-**Lean:** `fibre_product_of_two_normal`. Status: *partial*: $L' = G/\Pi_1$ (with the swap of
-133.68); the obstruction and indeterminacy are not formalised (Eilenberg–Mac Lane, unchecked).
+**Lean:** `fibre_product_of_two_normal`. Status: *partial*: $L' = G/\Pi_1$ (the fibre product
+$G/Z \times_{\Pi_0} G/D$ is symmetric in its two factors, so the labels of 133.68 do not matter
+here); the obstruction and indeterminacy are not formalised (Eilenberg–Mac Lane, unchecked).
+
+**133.70a — NB in the margin (p. 35).** $\mathrm{Im}\,\delta \simeq \hat H$, with $H$ an
+algebraic group, canonical up to étale isogeny (both transcriptions; « canonique » and « mod. is.
+étale » doubtful in ours).
+**Lean:** none. Status: *not formalised* (no formal groups, no algebraisation); unchecked.
 
 **133.71 — $\varphi_G$ (p. 36).** In the general situation, $(\mathrm{Cent}\,G_0) \cap
 \mathrm{Ker}\,\theta \to Z^1(\Pi_0, \Pi_1)$ with kernel the image of $Z(G)$.
@@ -477,8 +511,11 @@ obstruction zero in $H^3(\Pi_0, \Pi_1)$, indeterminacy in $H^2(\Pi_0, \Pi_1)$.
 
 **133.74 — Boxed list (p. 37).** $\mathrm{Cent}(\mathrm{Dér}\,G)$ unipotent,
 $(G/\mathbf{Z})_{ab}$ linear, $\mathrm{Cent}(G/\mathbf{Z})$ unipotent; question
-$(\mathrm{Dér}\,G)_{ab}$ unipotent? « voir fin ».
-**Lean:** none. Status: *not formalised* (scratch; no « fin » takes it up).
+$(\mathrm{Dér}\,G)_{ab}$ unipotent? and, at the end of an arrow, « voir fin » (ours) or « voire
+fini » (second transcription), the facsimile not decisive.
+**Lean:** none. Status: *not formalised* (scratch). Read « voir fin », it points to an end of the
+notes that no later page of the folder supplies; read « voire fini », it strengthens the question
+(unipotent, or even finite).
 
 **133.75 — $Z(E) = D(E)$ (p. 39).** For an extension $1 \to \hat G_a \to E \to \hat G_a \to 1$.
 **Lean:** none. Status: *not formalised* (formal groups; such a non-commutative extension exists
@@ -515,7 +552,9 @@ $Z_{\mathrm{aff}} = 1 \iff \mathrm{Ker}\,\varphi = 1$.
 **133.81 — 1°) characteristic 0 (p. 42).** $\mathfrak{z}_u = W(t)$, $\varphi_0 : t \to
 t_{\mathrm{Pic}} = H^1(A, \mathcal{O}_A)$, $\varphi_1 : \Gamma \to \mathrm{Pic}$, both injective;
 the data amount to $(t, \Gamma)$.
-**Lean:** none. Status: *not formalised*. The reading: $\varphi_0$ is defined on $t^\vee$, not $t$.
+**Lean:** none. Status: *not formalised*. The page says the data amount to $(t, \Gamma)$ « par
+dualité »; the canonical form has $\varphi_0$ defined on $t^\vee$ (the reading), and a map from $t$
+is the same datum after a choice of basis: a non-canonical identification, not an error.
 
 **133.82 — 2°) characteristic $p$ (p. 42).** « Bien connu »: $(Z_{\mathrm{aff}})_u$ isogenous to
 $\mathfrak{z}_u$, so $\mathfrak{z}_u$ finite; the data amount to $(\tau, \Gamma)$.
@@ -592,7 +631,9 @@ sentence on $E_G \in \underline{\mathrm{Extop}}(\pi_0, \pi_1)$ is unfinished.
 (N_{\mathrm{comm}})_M$; $\lambda_G : \pi_0 \otimes \pi_0 \to \mathcal{D}$ alternating; $N/DG \simeq
 \mathcal{D}/\lambda_G(\pi_0 \otimes \pi_0)$; $N = DG \iff \lambda_G$ surjective.
 **Lean:** `Dcal`, `lam`, `lam_mul_left`, `lam_mul_right`, `lam_self`, `lam_swap`,
-`eq_commutator_iff_lam_surjective`. Status: *proved*.
+`eq_commutator_iff_lam_surjective`. Status: *proved*: the boxed « iff ». The isomorphism
+$N/DG \simeq \mathcal{D}/\lambda_G(\pi_0 \otimes \pi_0)$ itself is not stated in Lean; it holds by
+hand (the image of $\lambda_G$ is $DG/[G, N]$).
 
 **133.98 — $\lambda_{G_1} = \lambda_G + \beta c_E$ (p. 52).**
 **Lean:** `lam_G1`, `commutator_G1`. Status: *partial*: as for 133.93.
@@ -612,7 +653,7 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
 | No. | Page | Label | Content | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|---|
 | 133.1 | 2 | — | obstruction in $\mathrm{Ext}^1$ mod $\delta^{(1)}$ | — | — | not formalised | Groups undefined on the page. |
-| 133.2 | 2 | — | pentagon | — | Mathlib `HomologicalComplex.monoidalCategory` | proved | Mathlib's monoidal axiom. |
+| 133.2 | 2 | — | pentagon | — | — | not formalised | Drawn, nothing asserted; Mathlib's monoidal axiom. |
 | 133.3 | 3 | Je dis que | $w_1 = \partial(-1)$, $w_2 \equiv c_1$ | — | — | not formalised | His « ? » on $c_1$. |
 | 133.4 | 3 | — | $\eta^2 + w_1\eta + w_2 = 0$ | — | — | not formalised | $W^*$ undefined. |
 | 133.5 | 3 | — | $(1+y)(1+y+\alpha)$ | $2 = 0$ | `sw_identity` | proved | |
@@ -643,11 +684,11 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
 | 133.30 | 19 | NB | $\tau^0 = 1$, $\tau^1 = \mathrm{cl}_0$ | — | `uniqueEmbFinZero`, `embFinOneEquiv` | proved | |
 | 133.31 | 19–20 | Prop | $\tau^*(E \sqcup F) = \tau^*(E)\tau^*(F)$ | — | `embSumEquiv`, `embSumEquiv_comp`, `card_emb_sum` | partial | Induction step not. |
 | 133.32 | 20 | Cor | $\tau^*$ on $k_0(G)$ | — | — | not formalised | |
-| 133.33 | 20 | — | $q_H$, $q^n_H$ | — | — | reading to check | ${}^H E$ doubtful. |
+| 133.33 | 20 | — | $q_H$, $q^n_H$ | — | — | reading to check | ${}^H E$ (ours) or $H\backslash E$ (second). |
 | 133.34 | 21 | — | $T^*(E \sqcup F) = T^*(E)T^*(F)$ | — | — | not formalised | |
 | 133.35 | 21 | — | $\mathrm{Hom}(I_n, E) = \coprod_Q \mathrm{Mon}(Q, E)$ | — | `funEquivSigmaEmb`, `kerSetoid_comp` | partial | $\mathfrak{S}_n$-action not. |
 | 133.36 | 22 | — | count of partitions of type $\alpha$ | — | — | not formalised | Classical. |
-| 133.37 | 23 | — | $\mathcal{H}$ a prétopos | — | — | reading to check | Word doubtful. |
+| 133.37 | 23 | — | $\mathcal{H}$ a prétopos | — | — | reading to check | « para-topos » (second). |
 | 133.38 | 23 | a) | $I \mapsto h_I$ fully faithful | — | Mathlib `CategoryTheory.coyoneda_full` | proved | Yoneda. |
 | 133.39 | 23–24 | Prop | $h_I$ connected; components of $H_J$ | — | `embedding_connected`, `funEquivSigmaEmb`, `kerSetoid_comp` | proved | |
 | 133.40 | 24 | — | special ⟺ summand of an $H_I$ | — | `not_injective_two_pt_to_pow`, `not_injective_comp` | refuted | $2h_{\{1\}}$; sums of $H_I$ meant. |
@@ -659,7 +700,7 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
 | 133.46 | 27 | — | $\tau^n(\xi) = \sum \Sigma_\alpha \rho^\alpha$ | — | — | not formalised | No K-theory of topoi. |
 | 133.47 | 27 | margin | direct sum for $\xi$ effective? | — | — | conjecture | Question; Schur–Weyl (reading). |
 | 133.48 | 28 | Corollaire | $\lambda^n$, Adams as coefficients | — | — | not formalised | Needs 133.49 (over $\mathbb{Q}$). |
-| 133.49 | 28 | NB | $\rho^\alpha$ linearly independent | — | `regular_rep_F2` | refuted | $\rho_1^2 = 2\rho_2$ over $\mathbb{F}_2$; K step by hand. |
+| 133.49 | 28 | NB | $\rho^\alpha$ linearly independent | — | `regular_rep_F2` | refuted | $\rho_1^2 = 2\rho_2$ over $\mathbb{F}_2$ in $K$ (not $K_s$); K step by hand. |
 | 133.50 | 28 | Question | $R_k(1, *)$ polynomial? | $k$ local | `regular_rep_F2` | conjecture | No for $\mathbb{F}_2$; yes in char. 0. |
 | 133.51 | 29 | boxed | $D = 2(P + T) - \nu^2 - \varepsilon$ | — | `go_score` | proved | |
 | 133.52 | 29 | — | $\nu^2 - D' = 2(P' + T') + \varepsilon$ | — | `go_score_slip`, `go_score_slip_iff`, `go_score_slip_corrected` | corrected | $\nu^2 + D'$; facsimile. |
@@ -681,6 +722,7 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
 | 133.68 | 35 | Solution | the two exact sequences | — | `solution_labels_refuted`, `solution_seq_centre`, `solution_seq_derived` | corrected | $L_0$, $D_0$ swapped. |
 | 133.69 | 35 | — | $p^\infty\Pi_1 = e$, $\mathrm{at}(\Pi_0) = e$ | — | — | not formalised | |
 | 133.70 | 35 | — | $D'$, $L'$; $H^3$, $H^2$ | — | `fibre_product_of_two_normal` | partial | $L' = G/\Pi_1$ only. |
+| 133.70a | 35 | NB, margin | $\mathrm{Im}\,\delta \simeq \hat H$ | — | — | not formalised | Formal groups. |
 | 133.71 | 36 | — | $\varphi_G$, kernel image of $Z(G)$ | — | `Psi`, `Psi_mul`, `injective_Psi_iff` | partial | p. 46's form. |
 | 133.72 | 36 | boxed | $\mathrm{Cent}\,D_0 \cap \mathrm{Ker}\,\theta$ quasi-unipotent | — | — | not formalised | |
 | 133.73 | 36 | — | $\mathrm{Cent}(D_0)$ unipotent | — | — | reading to check | |
@@ -691,7 +733,7 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
 | 133.78 | 41 | — | equivalent data a)–c′) | — | — | not formalised | |
 | 133.79 | 41 | — | $\mathrm{Ext}^1(A, \mathfrak{z}) = \mathrm{Hom}(D(\mathfrak{z}), \mathrm{Pic})$ | — | — | not formalised | $\mathrm{Pic}^0$ meant (by hand). |
 | 133.80 | 42 | — | $Z_{\mathrm{aff}} = D(\mathrm{Ker}\,\varphi)$ | — | — | not formalised | |
-| 133.81 | 42 | 1°) | characteristic $0$ | — | — | not formalised | $t^\vee$ (reading). |
+| 133.81 | 42 | 1°) | characteristic $0$ | — | — | not formalised | $t$ for $t^\vee$: non-canonical. |
 | 133.82 | 42 | 2°) | characteristic $p$ | — | — | not formalised | |
 | 133.83 | 43 | NB | which $\mathfrak{z}$ occur | $k$ alg. closed | — | not formalised | |
 | 133.84 | 43 | NB | $G_{\mathrm{aff}}$ not constructible | — | — | not formalised | Finding. |
@@ -707,7 +749,7 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
 | 133.94 | 48 | margin | $\pi_0$ not commutative? | — | — | not formalised | |
 | 133.95 | 50 | b) | $\Psi_0$ injective, $N' = \mathrm{Cent}(H)$ | — | — | reading to check | Struck in Book II; « (annulé ?) ». |
 | 133.96 | 51 | c) | $\overline\Psi_{G_1}$ injective | — | — | not formalised | Unfinished. |
-| 133.97 | 51–52 | — | $N = DG \iff \lambda_G$ surjective | $N' \subset \mathrm{Cent}\,G$ | `Dcal`, `lam`, `lam_mul_left`, `lam_mul_right`, `lam_self`, `lam_swap`, `eq_commutator_iff_lam_surjective` | proved | |
+| 133.97 | 51–52 | — | $N = DG \iff \lambda_G$ surjective | $N' \subset \mathrm{Cent}\,G$ | `Dcal`, `lam`, `lam_mul_left`, `lam_mul_right`, `lam_self`, `lam_swap`, `eq_commutator_iff_lam_surjective` | proved | The iso $N/DG \simeq \mathcal{D}/\mathrm{Im}\,\lambda_G$ by hand. |
 | 133.98 | 52 | — | $\lambda_{G_1} = \lambda_G + \beta c_E$ | — | `lam_G1`, `commutator_G1` | partial | As 133.93. |
 | 133.99 | 53 | b), vérifier | $\lambda_0$ onto; $dN = DM \iff N/\pi_1 = DK$ | $N \supset DG$ | `map_eq_map_iff_of_le` | partial | « vérifier » proved. |
 | 133.100 | 53 | c) | $\overline\lambda_G$ onto; dependence on $E$ | — | — | not formalised | |
@@ -718,17 +760,21 @@ $\overline\lambda_{G_1} = \overline\lambda_G + p\,c_E\,i$.
    underlined $E \times E \simeq \sigma^2(E) + \lambda^2(E)$ and the boxed $2\lambda^2(E) + E = E^2$
    fail for $G$-sets ($G = \mathbb{Z}/2$ on itself); they hold for cardinalities, which is all the
    page checks. The setting ($G$-sets) is read from « $G$ $E$ » on the leaf and from p. 19; for
-   $G$ trivial nothing is false. The next pages keep the action of $\mathfrak{S}_n$ on
+   $G$ trivial nothing is false. Page 18 is a scratch sheet of formulas without a sentence: the
+   identities were under trial, not published. The next pages keep the action of $\mathfrak{S}_n$ on
    $\mathrm{Mon}(I_n, E)$, which is what these identities lose (the reading).
 2. **False** (133.40, p. 24). « Sommandes directs … de foncteurs de la forme $H_I$ » (facsimile and
    both transcriptions): sums of $H_I$ are needed.
 3. **False** (133.49, p. 28). Linear independence of the $\rho^\alpha$ fails over $\mathbb{F}_2$;
    his « sans doute » hedges it.
 4. **Slip** (133.52, p. 29). $\nu^2 - D'$ for $\nu^2 + D'$; the boxed results are right.
-5. **Labels** (133.68, p. 35). The bracket gives $L_0 = G/Z(G)$, $D_0 = G/D(G)$; the diagram and
-   « $D_1^{D_0} = \Pi_1$ » need the converse. Both transcriptions agree on the bracket.
-6. **By hand, not in Lean** (133.79, p. 41). $\mathrm{Pic}_{A/k}$ for $\mathrm{Pic}^0_{A/k}$;
-   (133.81, p. 42) $t$ for $t^\vee$ (the reading).
+5. **Labels** (133.68, p. 35). The bracket gives $L_0 = G/Z(G)$, $D_0 = G/D(G)$; the arrows and
+   « $D_1^{D_0} = \Pi_1$ » need the converse. Both transcriptions agree on the bracket. The arcs of
+   p. 36 support the swap only with the convention of p. 45; our p. 36 « comme $D_0 \simeq
+   G/(G, G)$ », cut at the edge of the sheet, goes the other way.
+6. **By hand, not in Lean** (133.79, p. 41). $\mathrm{Pic}_{A/k}$ for $\mathrm{Pic}^0_{A/k}$.
+   (133.81, p. 42: $t$ for $t^\vee$ is a non-canonical identification « par dualité », not an
+   error.)
 7. **Not called false.** 133.95 (p. 50): only one direction of « $\Psi_0$ injective $\iff N' =
    \mathrm{Cent}(H)$ » holds, but the passage carries « (annulé ?) » and is partly struck in the
    second transcription: *reading to check*. 133.10: the arguments $\lambda^{i-1}$ of $P_i$ are in a
