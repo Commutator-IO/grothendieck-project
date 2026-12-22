@@ -15,7 +15,7 @@ are already found and checked in the modernised reading.
 | 63.18 | 63, 70 | In `τ`, the middle term loses its factor 3 and the last term of the summand its sign (`+m\|τ\|²τ⁻¹`); the closed form of `α` inherits both (facsimile and both transcriptions). | `p70_page_middle_ne`, `p70_page_summand_ne` | `−3(\|ω₁\|²/ω₁²)(1 − \|τ\|²)/τ`, `… − m\|τ\|²τ⁻¹` (`p70_tau_middle`, `p70_tau_summand`). |
 | 63.22 | 63, 74 | `4ρσ = 1 − αᾱ` (facsimile checked). | `p74_page_false` | `4ρσ = \|c\|²(αᾱ − 1)`, `c = ∫ω∧η` (`p74_four_rho_sigma`); at `τ = i` for the curve, `α = 0`, `σ < 0` (by hand). |
 | 63.23 | 63, 76 | « Ainsi `0 ≤ αᾱ ≤ 1` ». | `p76_bound_false` | No bound: `αᾱ ≥ 1` iff `σ ≥ 0`; for the curve `\|α\| → ∞` as `Im τ → ∞` (by hand, the reading). |
-| 63.25 | 63, 79 | « NB les `d` sont premiers ! » on `d = 1, 2, 3, 7, 11, 19, 43, 67, 163`. | — | All but `d = 1`. |
+| 63.25 | 63, 79 | « NB les `d` sont premiers ! » on `d = 1, 2, 3, 7, 11, 19, 43, 67, 163`. | `p79_d_prime` | All but `d = 1`. |
 | 63.39 | 63, 99 | « tangentes … sont égales »: in the Hesse model the four tangents are distinct. | `tangents_distinct`, `involution_transvection` | Distinct tangents, one orbit of `G'`; the splitting `V₁ × V₂` is not `G'`-stable. *Suspect*: the Hesse model's `c₄` is taken as given. |
 | 63.40 | 63, 99 | « d'indice 8 » (ours) for the 2-subgroup of `SL(2, 𝔽₃)`; the second transcription has « d'ordre 8 ». | `p99_sylow_two_index_ne_eight` | Order 8, index 3 (`p99_sylow_two`). |
 | — | 63, 68 | Misprint: the sum of `η₂` is indexed « `a ≠ ω₁` ». | — | `a ≠ ω₂`. |

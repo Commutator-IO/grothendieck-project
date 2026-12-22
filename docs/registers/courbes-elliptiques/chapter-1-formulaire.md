@@ -158,8 +158,8 @@ No bound: for the curve $|\alpha| \to \infty$ as $\mathrm{Im}\,\tau \to \infty$ 
 Ours reads a question (« comment … en fonction de $j$ ! », mostly illegible), the second transcription « déterminé directement en fonction de $j$ ! »: *reading to check* for that clause, which the page does not carry out either way. The reading gives $G_2^*(\tau)^6/\Delta(\tau)$, real-analytic, not holomorphic.
 
 **63.25 — pencil « NB les $d$ sont premiers ! » (p. 79).** On the list $d = 1, 2, 3, 7, 11, 19, 43, 67, 163$ of a typescript.
-**Lean:** none. Status: *suspect*.
-True except for $d = 1$; hand attributed to him with caution.
+**Lean:** `p79_d_prime`. Status: *corrected*.
+True for every $d$ but $d = 1$ (GAP #321); hand attributed to him with caution.
 
 **63.26 — pencil « euclidiens » (p. 79).** Brace over $d = 1, 2, 3, 7, 11$.
 **Lean:** none. Status: *not formalised*.
@@ -253,7 +253,7 @@ $G' \simeq \mathrm{Aut}(E_a)$ is not formalised; the paragraph before is struck.
 | 63.22 | 74 | — | $4\rho\sigma = 1 - \alpha\bar\alpha$, $\sigma = -\frac{1}{2i}\int\eta_0\bar\eta_0$ | $\bar\omega = \alpha\omega + \beta\eta$ | `p74_four_rho_sigma`, `p74_page_false` | corrected | True: $4\rho\sigma = \vert c\vert ^2(\alpha\bar\alpha - 1)$, $c = \int\omega\wedge\eta$; the sign is wrong whatever the normalisation. Refuted in Lean in the setting of p. 72; for the curve itself at $\tau = i$ ($\alpha = 0$, $\sigma < 0$), by hand. Facsimile checked. |
 | 63.23 | 76 | — | « Ainsi $0 \leq \alpha\bar\alpha \leq 1$ », $\alpha\bar\alpha = 1 - 4\rho\sigma$ | 63.22 | `p76_bound_false`, `p74_four_rho_sigma` | corrected | No bound: for the curve $\vert \alpha\vert  \to \infty$ as $\mathrm{Im}\,\tau \to \infty$ (by hand, reading); in Lean, $\alpha\bar\alpha = 5$ in the example of 63.22. |
 | 63.24 | 76 | — | normalising $\omega^{12} = \Delta$ fixes $\arg\alpha$ up to a sixth root of unity; $(\arg\alpha)^6$ canonical; how is it expressed in $j$?; $\rho$, $\sigma$ then fixed | — | `p76_alpha_scale`, `p76_sixth_root` | partial | Ours reads a question (« comment … en fonction de $j$ ! », mostly illegible), the second transcription « déterminé directement en fonction de $j$ ! »: *reading to check* for that clause, which the page does not carry out either way. The reading gives $G_2^*(\tau)^6/\Delta(\tau)$, real-analytic, not holomorphic. |
-| 63.25 | 79 | pencil « NB les $d$ sont premiers ! » | on the list $d = 1, 2, 3, 7, 11, 19, 43, 67, 163$ of a typescript | — | — | suspect | True except for $d = 1$; hand attributed to him with caution. |
+| 63.25 | 79 | pencil « NB les $d$ sont premiers ! » | on the list $d = 1, 2, 3, 7, 11, 19, 43, 67, 163$ of a typescript | — | `p79_d_prime` | corrected | True for every $d$ but $d = 1$ (GAP #321); hand attributed to him with caution. |
 | 63.26 | 79 | pencil « euclidiens » | brace over $d = 1, 2, 3, 7, 11$ | — | — | not formalised | The rings of integers of $\mathbb{Q}(\sqrt{-d})$ for these $d$ are norm-Euclidean (classical; not checked here). |
 | 63.27 | 95 | — | $\operatorname{div}(j)^+ = 3\operatorname{div}(c_4)$, $\operatorname{div}(j)^- = M^\infty$, $\operatorname{div}(j-12^3)^+ = 2\operatorname{div}(c_6)$, $M^\infty = \operatorname{div}\Delta$ | — | `j_mul_Δ`, `j_sub_mul_Δ` | partial | $j\Delta = c_4^3$, $(j - 12^3)\Delta = c_6^2$; divisors on the stack not formalised. |
 | 63.28 | 95 | — | $\mathrm{cl}(\frac13\operatorname{div}(j)^+) = \omega^4$, $\mathrm{cl}(\frac12\operatorname{div}(j-12^3)^+) = \omega^6$, $\mathrm{cl}(M^\infty) = \omega^{12}$ | — | — | partial | The weights 4, 6, 12 of $c_4$, $c_6$, $\Delta$ are Mathlib's `variableChange_c₄`, `variableChange_c₆`, `variableChange_Δ`; Picard groups of stacks are not in Mathlib. |

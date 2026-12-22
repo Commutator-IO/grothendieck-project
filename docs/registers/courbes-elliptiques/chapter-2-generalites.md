@@ -359,8 +359,8 @@ Mathlib's `weierstrassP_neg`; uniqueness and the Laurent shape not formalised.
 Mathlib's `derivWeierstrassP_sq`, with $c_1 = 3G_4$, $c_2 = 5G_6$.
 
 **62.75 (p. 61).** $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$.
-**Lean:** none. Status: *not formalised*.
-Needs the half-periods and inversion; $\wp'(\omega_i) = 0$ follows from Mathlib's oddness and periodicity of $\wp'$, not written out.
+**Lean:** `p61_derivWeierstrassP_half`, `p61_e_root`. Status: *partial*.
+$\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); the inversion of the integral is not formalised.
 
 **62.76 (p. 61).** $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials.
 **Lean:** none. Status: *not formalised*.
@@ -498,8 +498,8 @@ As c).
 Mathlib's `weierstrassP`, `derivWeierstrassP`; the coefficient formula not formalised.
 
 **62.110 — boxed (p. 78).** The zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct.
-**Lean:** none. Status: *not formalised*.
-Needs the order of an elliptic function.
+**Lean:** `p61_derivWeierstrassP_half`. Status: *partial*.
+That they are zeros is in Lean (GAP #321); that there are no others, and the $e_i$ distinct, need the order of an elliptic function.
 
 **62.111 — boxed (two) (p. 79).** $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$.
 **Lean:** `p61_differential_equation`. Status: *partial*.
@@ -550,8 +550,8 @@ Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathli
 The definition is `Θ`; the sine form and (3) need convergence and $\sigma$.
 
 **62.123 — (4) (p. 85).** $\Theta(v+1|t) = -\Theta$, $\Theta(v+2|t) = \Theta$, $\Theta(v+t|t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$.
-**Lean:** `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`. Status: *proved*.
-Term by term, with no summability needed. The oddness is not written out in Lean.
+**Lean:** `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`, `p85_theta_odd`. Status: *proved*.
+Term by term, with no summability needed (oddness: GAP #321).
 
 **62.124 — (5) (p. 85).** $\Theta(v|t+4) = -\Theta(v|t)$, $\Theta(v|t+8) = \Theta(v|t)$.
 **Lean:** `p85_theta_t_add_four`, `p85_theta_t_add_eight`. Status: *proved*.
@@ -726,7 +726,7 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.72 | 60 | Théorème V | two elliptic functions with the same periods are algebraically dependent | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.73 | 61 | 1. fonction $\wp$ | the intrinsic definition (order 2, double pole at 0, $\wp - z^{-2} \to 0$); $\wp$ even; $\wp = z^{-2} + c_1z^2 + c_2z^4 + \cdots$ | — | `p61_even` | partial | Mathlib's `weierstrassP_neg`; uniqueness and the Laurent shape not formalised. |
 | 62.74 | 61 | — | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$, $g_2 = 20c_1$, $g_3 = 28c_2$ | — | `p61_differential_equation` | proved | Mathlib's `derivWeierstrassP_sq`, with $c_1 = 3G_4$, $c_2 = 5G_6$. |
-| 62.75 | 61 | — | $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$ | — | — | not formalised | Needs the half-periods and inversion; $\wp'(\omega_i) = 0$ follows from Mathlib's oddness and periodicity of $\wp'$, not written out. |
+| 62.75 | 61 | — | $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$ | — | `p61_derivWeierstrassP_half`, `p61_e_root` | partial | $\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); the inversion of the integral is not formalised. |
 | 62.76 | 61 | — | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials | — | — | not formalised | Needs differentiating the equation; not formalised. |
 | 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). Orientation fixed on p. 80. |
@@ -761,7 +761,7 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.107 | 77 | e) | $[E : \mathbb{C}\langle\wp\rangle] = 2$ | — | — | not formalised | As c). |
 | 62.108 | 77 | f), g) | $f = R_1(\wp) + \wp'R_2(\wp)$ uniquely; poles in $\mathfrak{P}$ iff $R_1$, $R_2$ polynomials; an odd one is $\wp'R(\wp)$ (p. 78) | — | — | not formalised | As c). |
 | 62.109 | 78 | 2), (1)–(3) | the series of $\wp$, $\wp'$; $c_k = (2k+1)\sum'(2m\omega_1+2n\omega_2)^{-2k-2}$ | — | — | partial | Mathlib's `weierstrassP`, `derivWeierstrassP`; the coefficient formula not formalised. |
-| 62.110 | 78 | boxed | the zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct | — | — | not formalised | Needs the order of an elliptic function. |
+| 62.110 | 78 | boxed | the zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct | — | `p61_derivWeierstrassP_half` | partial | That they are zeros is in Lean (GAP #321); that there are no others, and the $e_i$ distinct, need the order of an elliptic function. |
 | 62.111 | 79 | boxed (two) | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$ | — | `p61_differential_equation` | partial | The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip). |
 | 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p80_coefficients` | partial | The coefficient step; differentiating the equation not formalised. |
 | 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) « $c_2/3$ » for $c_1/3$ (index overwritten). |
@@ -774,7 +774,7 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.120 | 84 | (26) | quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.121 | 84 | — | Fourier expansion of $\sigma$, $A_{n+1} = -h^{2n}A_n$, $h = e^{i\pi\omega_2/\omega_1}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.122 | 85 | (1)–(3) | $\Theta(v\vert t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$ | $\mathrm{Im}\,t > 0$ | — | not formalised | The definition is `Θ`; the sine form and (3) need convergence and $\sigma$. |
-| 62.123 | 85 | (4) | $\Theta(v+1\vert t) = -\Theta$, $\Theta(v+2\vert t) = \Theta$, $\Theta(v+t\vert t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$ | — | `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t` | proved | Term by term, with no summability needed. The oddness is not written out in Lean. |
+| 62.123 | 85 | (4) | $\Theta(v+1\vert t) = -\Theta$, $\Theta(v+2\vert t) = \Theta$, $\Theta(v+t\vert t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$ | — | `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`, `p85_theta_odd` | proved | Term by term, with no summability needed (oddness: GAP #321). |
 | 62.124 | 85 | (5) | $\Theta(v\vert t+4) = -\Theta(v\vert t)$, $\Theta(v\vert t+8) = \Theta(v\vert t)$ | — | `p85_theta_t_add_four`, `p85_theta_t_add_eight` | proved |  |
 | 62.125 | 85 | — | the zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant | — | — | not formalised | Needs analysis of the series. |
 | 62.126 | 86 | (6), (7) | the forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$ | — | — | not formalised | Needs the series. |

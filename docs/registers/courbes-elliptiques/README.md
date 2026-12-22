@@ -53,14 +53,14 @@ think it false as written; a counterexample by hand stays *suspect* until it is 
 
 ### Totals
 
-Counted from the two status tables after the first pass (GAP #317);
+Counted from the two status tables after the first pass (GAP #317, #321);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 63 | 9 | 3 | · | 13 | 13 | · | 1 | · | · | 2 | 41 |
-| 62 | 27 | 5 | 1 | 22 | 78 | · | 5 | · | · | 9 | 147 |
-| **Total** | **36** | **8** | **1** | **35** | **91** | **·** | **6** | **·** | **·** | **11** | **188** |
+| 63 | 9 | 4 | · | 13 | 13 | · | 1 | · | · | 1 | 41 |
+| 62 | 27 | 5 | 1 | 24 | 76 | · | 5 | · | · | 9 | 147 |
+| **Total** | **36** | **9** | **1** | **37** | **89** | **·** | **6** | **·** | **·** | **10** | **188** |
 
 Most *not formalised* rows of folder 62 are the classical theory of `ζ`, `σ`, `sn`, `cn`, `dn`
 and residues (pp. 60–96) and the scheme-theoretic draft (pp. 3–16, 29–53), for which Mathlib has
