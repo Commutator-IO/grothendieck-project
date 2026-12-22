@@ -15,6 +15,7 @@ false statements found and the fresh-reader reviews.
 | [*Théorème de Jordan*](theoreme-de-jordan/README.md) | 71 | GAP issue [#316](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/316) |
 | [*Groupes de Witt et formes quadratiques, groupes formels*](groupes-de-witt/README.md) | 133 | GAP issue [#319](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/319) |
 | [*Polygones réguliers et polynômes cyclotomiques*](polygones-cyclotomie/README.md) | 78 | GAP issue [#320](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/320) |
+| [*Icosaèdres, bi-icosaèdres et algèbres d'Azumaya de rang 4*](icosaedres-azumaya/README.md) | 83 | GAP issue [#324](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/324) |
 
 The registers were kept in
 [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) (GAP)
