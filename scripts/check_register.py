@@ -78,6 +78,16 @@ def registers(gap):
             "chapters": 1,
             "partial_totals": False,
         },
+        {
+            "name": "groupes-de-witt",
+            "docs": DOCS / "groupes-de-witt",
+            "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder133*.lean")
+                           if re.match(r"Folder133(?![0-9_])", p.name)),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "133",
+            "chapters": 1,
+            "partial_totals": False,
+        },
     ]
 
 

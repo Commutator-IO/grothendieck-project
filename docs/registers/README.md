@@ -12,6 +12,7 @@ false statements found and the fresh-reader reviews.
 | [*Vers une géométrie des formes*](geometrie-des-formes/README.md) | 156-1 to 156-9 (1986) | GAP issues [#203](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/203) (closed) and [#234](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/234) |
 | [*Théorie des motifs*](theorie-des-motifs/README.md) | 10 to 18, without 17 | GAP issue [#235](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/235) |
 | [*Théorème de Jordan*](theoreme-de-jordan/README.md) | 71 | GAP issue [#316](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/316) |
+| [*Groupes de Witt et formes quadratiques, groupes formels*](groupes-de-witt/README.md) | 133 | GAP issue #304 (folder issue linked there) |
 
 The registers were kept in
 [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) (GAP)
