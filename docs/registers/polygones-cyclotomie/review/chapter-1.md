@@ -268,3 +268,40 @@ slip is in his correction. Evidence: `page7_neg_one`, `prop4c_fails`, `page27_fa
 `page124_fails` read; corrected forms `order_facts`, `faithful_of_prime_or_four`,
 `exists_not_faithful`, `transitive_int_iff`, `transitive_zmod_iff`, `F_bezout`, `orderOf_u_map`
 read. Action: none. 78.124 fails at every odd `p`, not only at `p = 3`; the note could say so.
+
+## Answers
+
+22 December 2026, GAP [#327](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/327)
+(squash-merged as `63ef24c`) and the edition commit that adds this section. Every claim below was
+checked again on the facsimile (pp. 44–45, viewed at 300 and 600 dpi, nothing kept), in both
+transcriptions and in the Lean.
+
+| Item | Answer |
+|---|---|
+| 78.12 (to correct), M3 | Kept in the count, with the note that the whole sheet is struck in both transcriptions; the list of leaves outside the count now says why p. 9 is counted (identities legible and true) and p. 121 is not (aim unreadable). |
+| 78.47 (to correct), M2 | Agreed on the exception: ours (p. 43) has it too, « sauf dans le cas α = 2 » with « ou α = −2 » added. The row now states it; `page43_check` is cited as evidence for `α = 2` and its docstring is corrected (#327). Partly disagreed on the errata row: checking the case `α = −2` shows that his flagged check does fail there. For the strip `2p`-gon, `S` is the `2p` points of two parallel `𝔽_p`-lines, and a shear along them preserves `S` without being in `Aff(S, Z)` (induced group of order `2p²(p − 1)` against `2p(p − 1)`, by hand). New `page43_strip` (#327, « 78, 43 »): the hexagon over `𝔽₃`, the shear `(x, y) ↦ (2x + y, −x)` preserves `S` and is `s_n ↦ s_{an+c}` for no `a`, `c`. *Partial* kept, not counted false (he wrote « vérifier ! »); the errata row is rewritten for `α = −2` instead of removed; Divergence 3 updated. |
+| 78.48 (to correct), M2 | Confirmed on the facsimile (top of p. 44): « contient u² … », « égal à G » and « si n impair, et sinon » are inserted. Status *reading to check* → *ready* (a statement on `D_n`, within reach of Mathlib's `DihedralGroup`); the statement now includes the odd case; variant in `review/transcriptions.md`. |
+| 78.50 (to correct), M1 | Confirmed at 600 dpi: the lower line of p. 44 (« laisse invariant un pt de S ») carries the heavy strokes, and the clause « opère sur Z par λ ↦ λ⁻¹, et que σ invarie » above it is not struck; p. 45 reads « la condition unimodulaire » and « Z formé d'endom unimodulaires ». As finally written Prop. 7 is true (`{1, σ}·Z ≅ D_n` acts on `S`, which spans `E`). *Suspect* → *not formalised* (no notion of regular polygon in Lean); errata row removed; Divergence 3 updated. The misreading of our transcription is recorded in `review/transcriptions.md` (« relu sur le fac-similé ») for the transcription's review queue; `transcripts/78/` is not edited from the register. |
+| 78.82 (to correct), M4 | New `imp_side_incidence` (#327, « 78, 85 »): the sides lie on `y = −m` and `x = m + 1`, and a vertex on such a line is one of the two ends of that side, over any commutative ring. With `imp_vertex_eq_iff` and `imp_orderOf` this is the faithfulness of p. 50 for the improper `2p`-gon (and for the `∞`-gon in characteristic 0). *Proved* kept; the note names the lemma. |
+| 78.9 | Note: `page7_neg_one` gives the arithmetic; « a `2`-gon, excluded by `n ≥ 3` » is by hand. |
+| 78.38, 78.39, M5 | Book IV's labelling (b) composition, c) criterion) in both notes and in `review/transcriptions.md`. |
+| 78.42 | Note cites Book IV's continuation (the exceptions in characteristics 3 and 2). *Reading to check* kept: the facsimile was not read. |
+| 78.46, M6 | The NB of p. 42 is in the row (true: `(ℤ/n)* = {±1}` exactly for `n = 3, 4, 6`); Book IV's « Question à élucider » in the note and in `review/transcriptions.md`. |
+| 78.51 | Note: consistent with the exception of p. 43. |
+| 78.65, M7 | Note gives the exact condition `N_n ≠ 0` (`N_n = 1, 2` or `n`), equivalent to `Ψ_n(α) = 0` under `p ∤ n`. |
+| 78.73 | Row and note: for `n = 4`, `x² ± y²` are quasi-invariant, not invariant. |
+| 78.91, M8 | Misprint line added to the errata (merged with the blotted signs of p. 95) and a note in the row. One correction to the review: the vertex set is not unchanged in general. Read with `s₀ = (1/4, 1/4)`, the page's formulas give the orbit of the point `(1/2, 1/2)`, the image of the polygon under the symmetry at the centre: the same two lines, and the same set in characteristic `p` (where `1/2 ∈ 𝔽_p`), but a different set in characteristic 0. The consistent form is `s_{2n} = s₀ − na`, `s_{2n+1} = (−s₀ + a/2) + na`; `strip_vertex` is right. |
+| 78.93 | Row and note: infinite order in characteristic 0 is the edition's, not on p. 95. |
+| 78.103, M6 | The degree `[(n − 1)/2]` and the values `F_n(±2)` (all true) are in the note, not counted apart; `F_even_eval_two`, `F_odd_eval_two` cited for the values at `2`. |
+| 78.106, M5 | Book IV's `F_{n−1}F_n` in the row, the errata and `review/transcriptions.md`. *Reading to check* kept. |
+| 78.116, M7 | `orderOf_u_two`, `orderOf_u_two_char_two` and `strip_orderOf` cited for `n = 1, 2`. |
+| 78.117, M5 | Book IV's « par radicaux carrés » in the row, with « not constructible » (true); variant in `review/transcriptions.md`. |
+| 78.124, M9 | Note: it fails at every odd `p`; `page124_fails` takes `p = 3`. |
+| 78.129, M6 | « normaux ou Dedekind » (Book IV « anneaux de Dedekind ») in the note, not counted apart. |
+| 78.130, M5 | Book IV's « F_7 » kept (the sum is `Ψ₇(2)`); variant in `review/transcriptions.md`. |
+| M6 (p. 58) | The NB of p. 58 (orbits `D₁`, one-sided polygons excluded) is listed among the remarks outside the count. |
+| M9 | No action needed beyond 78.124. |
+
+New totals for folder 78: proved 30, corrected 6, refuted 3, partial 35, not formalised 22,
+reading to check 4, ready 31, gap 2, suspect 0; 133 rows. `python3 scripts/check_register.py
+--gap` on GAP `origin/main` (`63ef24c`): OK for this register.

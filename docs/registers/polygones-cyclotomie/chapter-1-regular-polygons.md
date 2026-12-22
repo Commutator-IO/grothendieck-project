@@ -81,7 +81,11 @@ the lower half of p. 114 (the start of an unrelated letter, struck, upside down)
 computation struck through, whose aim cannot be read). Not counted either: the struck
 « Commentaires philosophiques » of pp. 68–69, the « Construction » of p. 48 (three symbols), the
 Exercise of p. 61 (not done), the remarks on method of pp. 25–28 and the missing theory of étale
-morphisms of polygons (p. 107), the draft of p. 126 (no conclusion).
+morphisms of polygons (p. 107), the draft of p. 126 (no conclusion), the NB of p. 58 (excluding the
+orbits `D₁`, polygons with one side: a convention). P. 9, struck through as a whole, is counted
+(78.12) because its three identities are legible in both transcriptions and true; p. 121, struck
+too, is not, because its aim cannot be read. Small statements written beside a counted one are
+given in that row's note and not counted apart (pp. 42, 109, 126).
 
 **78.1 — Déf, re-Déf (p. 2).** A polygon is a finite `S ⊂ E` with `ω = {u, u⁻¹}`, two inverse circular permutations; it is regular if every element of the normaliser of `ω` in `𝔖_S` extends uniquely to an affinity. It suffices to ask it for generators: `u` and `σ_s`, or `σ_s` and `σ_a`; any two of `σ_s`, `σ_a`, `u = σ_a σ_s` generate. *Assumes:* `k` a field.
 **Lean:** none.
@@ -117,7 +121,7 @@ Status: *not formalised*. Needs the classification by α (pp. 81–90) and `α =
 
 **78.9 — classes (p. 7).** Isomorphism classes of real regular polygons ↔ `(𝒯/{±1}) ∖ {1̄}`, `𝒯 ≅ ℚ/ℤ` the roots of unity.
 **Lean:** `Grothendieck.Folder78Polygons.page7_neg_one`.
-Status: *refuted*. The class of `−1` must be removed too: its powers give two points. Book IV writes `𝒯` additively (`0_𝒯`), same claim.
+Status: *refuted*. The class of `−1` must be removed too: its powers give two points. Book IV writes `𝒯` additively (`0_𝒯`), same claim. `page7_neg_one` gives the arithmetic (`(−1)² = 1`, its class is not that of `1`); that this class would be a `2`-gon, excluded by the definition of p. 2 (`n ≥ 3`), is by hand.
 
 **78.10 — four vertices (p. 7).** `s_{i+3} − s_i = r (s_{i+2} − s_{i+1})`, `r = 1 + (ζ + ζ⁻¹)` real, independent of `i`.
 **Lean:** `Grothendieck.Folder78Polygons.four_consecutive`.
@@ -129,7 +133,7 @@ Status: *not formalised*. Announced; established on pp. 62–65 (row 78.64).
 
 **78.12 — loose sheet (p. 9).** `u(Tr v − v) = (Tr v) u − uv`, `Tr(u v̌) = Tr u Tr v − Tr uv`, `det(u + v) = det u + det v + Tr u Tr v − Tr uv`. *Assumes:* 2 × 2.
 **Lean:** `Grothendieck.Folder78Polygons.mul_trace_sub`, `Grothendieck.Folder78Polygons.trace_mul_trace_sub`, `Grothendieck.Folder78Polygons.det_add`.
-Status: *proved*. The rest of the sheet (trace-zero endomorphisms, `𝒪_ξ ⊂ √𝒥 ⊂ ℒ`) is too fragmentary to state.
+Status: *proved*. The whole sheet is struck through (both transcriptions: two long diagonals in ours, every formula marked deleted in Book IV, scan 010); kept in the count, unlike p. 121, because the three identities are legible and true. The rest of the sheet (trace-zero endomorphisms, `𝒪_ξ ⊂ √𝒥 ⊂ ℒ`) is too fragmentary to state.
 
 **78.13 — Prop 1 (p. 10).** `Γ = Aut(S, ω)` acts simply transitively on the flags (repères).
 **Lean:** none.
@@ -233,12 +237,12 @@ Status: *corrected*. False for `S` infinite: `r = ±1` works. Corrected: `(r, n)
 
 **78.38 — Prop 6 b) (p. 33).** For `n` finite, `Ψ_r(ω) = Ψ_{r'}(ω)` iff `r' ≡ ±r (n)`; `Ψ_n = (ℤ/n)*/{±1}` acts freely on `Pol(S)`.
 **Lean:** `Grothendieck.Folder78Polygons.prop6b`.
-Status: *proved*. His proof is the paragraph marked (c).
+Status: *proved*. His proof is the paragraph marked (c). Book IV (scan 034) labels the parts differently: b) the composition rule (inserted), c) this criterion, so its « (c) » proves its c); see `review/transcriptions.md`.
 
 **78.39 — Prop 6 c) (p. 33).** `Ψ_r(Ψ_{r'}(ω)) = Ψ_{rr'}(ω)`; `(ℤ/n)*` acts on `Pol(S)`.
 **Lean:** none.
 Mathlib: `zpow_mul`.
-Status: *proved*. `(u^{r'})^r = u^{rr'}`.
+Status: *proved*. `(u^{r'})^r = u^{rr'}`. Book IV labels this part b), inserted.
 
 **78.40 — Remarque (p. 34–35).** An oriented `n`-polygon structure is a `ℤ_n`-torsor structure; `(ℤ/n)*` acts freely on `Polor(S)`.
 **Lean:** none.
@@ -250,7 +254,7 @@ Status: *ready*.
 
 **78.42 — Question (p. 36–37).** Can `P ≅ Ψ_r(P)` for `r ≠ ±1`? Iff `Ψ_r(α) = α`; never if `(n, p) = 1`; if `p ∣ n` (`n = p` or `2p`) the `n`-gons are « non isom. » (ours) / « isom. » (Book IV).
 **Lean:** none.
-Status: *reading to check*. The two transcriptions differ on « non »; Book IV's « isom. » is what pp. 94–119 give (one class).
+Status: *reading to check*. The two transcriptions differ on « non »; Book IV's « isom. » is what pp. 94–119 give (one class). Book IV (scan 038) goes on to name the exceptions, the triangle and hexagon in characteristic 3 and the square in characteristic 2, which supports its reading; the facsimile has not been read here.
 
 **78.43 — étoilage of `D_∞` (p. 37–39).** `Ψ_r` is defined for every `r ∈ ℤ` on representations of `D_∞`; non-alignment may fail (e.g. `r = n`); question of the geometric meaning of the representation of invariant `Ψ_r(α)` in those cases.
 **Lean:** none.
@@ -264,29 +268,29 @@ Status: *not formalised*. No such category in Lean.
 **Lean:** none.
 Status: *reading to check*. « d'ordre 2n » is true; « d'indice deux » would hold only for `φ(n) = 4`. The facsimile leans to « d'ordre 2n ».
 
-**78.46 — « Vérifier » (p. 42).** A regular system of `n` vertices is an orbit of `(ℤ/n)*/{±1}` on the regular `n`-gons of `E`.
+**78.46 — « Vérifier » (p. 42).** A regular system of `n` vertices is an orbit of `(ℤ/n)*/{±1}` on the regular `n`-gons of `E`. NB beside it: `Aff(S, Z)` has other automorphisms than those of `Aff^±(S, Z)` unless `φ(n) = 2`, i.e. `n = 3, 4, 6`.
 **Lean:** none.
-Status: *ready*. His margin « Vérifier ».
+Status: *ready*. His margin « Vérifier » (Book IV: « Question à élucider »). The NB is true (`(ℤ/n)* = {±1}` exactly for `n = 3, 4, 6` when `n ≥ 3`), not counted apart.
 
-**78.47 — stabiliser of `S` (p. 43).** The stabiliser of the set `S` in `Aff(E)` is `Aut(E, S, ω)` (margin « vérifier ! »).
-**Lean:** `Grothendieck.Folder78Polygons.page43_check`.
-Status: *partial*. His check fails for the parabola `5`-gon over `𝔽₅` (`s_m ↦ s_{2m}` is linear); not called false, he flagged it. True for `α ≠ ±2` by the reading's argument, not in Lean.
+**78.47 — stabiliser of `S` (p. 43).** The stabiliser `G` of the set `S` in `Aff(E)` is `Aut(E, S, ω)`, except for `α = 2` or `α = −2`, where, `G` seen as a group of permutations of `S`, it is `Aff(S, Z)` (margin « vérifier ! »).
+**Lean:** `Grothendieck.Folder78Polygons.page43_check`, `Grothendieck.Folder78Polygons.page43_strip`.
+Status: *partial*. For `α ≠ ±2` true by the reading's argument, not in Lean. For `α = 2`, `page43_check` is evidence for the exception: for the parabola `5`-gon over `𝔽₅`, `s_m ↦ s_{2m}` is affine, in `Aff(S, Z)` and not in `D₅`; that the whole `Aff(S, Z)` (the affine group of `𝔽_p` acting on the parabola) is induced is by hand. For `α = −2` his check fails: `page43_strip`, for the hexagon over `𝔽₃` the shear `(x, y) ↦ (2x + y, −x)` preserves `S` and is not in `Aff(S, Z)`; for every odd `p`, `S` is the `2p` points of two parallel `𝔽_p`-lines and the stabiliser induces a group of order `2p²(p − 1)`, against `2p(p − 1)` for `Aff(S, Z)` (by hand). Not called false: he flagged it.
 
-**78.48 — `Z` from `Aff^±(S)` (p. 43–44).** `Z` is the largest cyclic normal subgroup `≠ G` of `G = Aff^±(S)`: the normal subgroup generated by `σ ∉ Z` is `{±1}·ℤ/n'`, `n' = n/2`, not cyclic.
+**78.48 — `Z` from `Aff^±(S)` (p. 43–44).** `Z` is the largest cyclic normal subgroup `≠ G` of `G = Aff^±(S)`: the normal subgroup generated by `σ ∉ Z` contains `u²` (`u` a generator of `Z`), so is `G` if `n` is odd and otherwise `{±1}·ℤ/n'`, `n' = n/2`; it is not cyclic.
 **Lean:** none.
-Status: *reading to check*. The passage is overloaded; for `n` odd the normal closure is `G` itself (still not cyclic). Conclusion true.
+Status: *ready*. The facsimile (top lines of p. 44) and Book IV (scan 045) show « égal à G » and « si n impair, et sinon » inserted: the page treats `n` odd itself, and the statement is right as written (for `n ≥ 4` even the normal closure of a reflection is dihedral of order `n`). Our transcription leaves these words unread (`review/transcriptions.md`). A statement on `D_n`, within reach of Mathlib's `DihedralGroup`; not done.
 
 **78.49 — « sauf erreur » (p. 44).** The quasi-polygonal structure of a regular system of vertices is unique.
 **Lean:** none.
 Status: *gap*. The case of `Aff(S)` is left (« faire dém… »); the reading completes it.
 
-**78.50 — Principe, Prop 7 (p. 44–45).** A regular system of `n` vertices ⟺ `(Z, S)`, `Z ⊂ Aff(E)` cyclic of order `n`, `S` a `Z`-orbit, 1) `S` not on a line, 2) some `σ ∈ Norm(Z)` fixes a point of `S` [« opère sur `Z` par `λ ↦ λ⁻¹` » struck], 3) « minimality ».
+**78.50 — Principe, Prop 7 (p. 44–45).** A regular system of `n` vertices ⟺ `(Z, S)`, `Z ⊂ Aff(E)` cyclic of order `n`, `S` a `Z`-orbit, with 1) `S` not on a line, 2) some `σ ∈ Norm(Z)` acts on `Z` by `λ ↦ λ⁻¹` and fixes a point of `S`; « et éventuellement » 3) `Z` made of unimodular endomorphisms.
 **Lean:** none.
-Status: *suspect*. As finally written 2) holds with `σ = 1`; then any cyclic orbit not on a line would qualify, e.g. `u = diag(ζ, ζ²)`, `ζ⁵ = 1`, over ℂ (not unimodular, not improper). The struck clause and `σ ≠ 1` must be restored. Hand counterexample only.
+Status: *not formalised*. Read on the facsimile (pp. 44–45) and in Book IV (scans 045–046): the line « laisse invariant un pt de S » is struck and the clause on `λ ↦ λ⁻¹` written above it is kept; 3) is « la condition unimodulaire ». Our transcription reverses the striking and reads « minimalité » (`review/transcriptions.md`). As finally written the statement is true: `{1, σ}·Z ≅ D_n` acts on `S`, which spans `E`, so `(S, {u, u⁻¹})` is a regular polygon, and the converse is the definition of p. 2. The earlier *suspect* verdict, which rested on our reading (where `σ = 1` satisfied 2)), is withdrawn. No notion of regular polygon in Lean.
 
 **78.51 — Remarque (p. 45).** The automorphism group of a regular system is `Aff^±(S) ≅ D_n` or `Aff(S)`, according to `p` and `n`.
 **Lean:** `Grothendieck.Folder78Polygons.page43_check`.
-Status: *partial*. An extra symmetry beyond `D_n` exists for the parabola `5`-gon; the full `Aff(S)` not shown.
+Status: *partial*. An extra symmetry beyond `D_n` exists for the parabola `5`-gon; the full `Aff(S)` not shown. Consistent with the exception of p. 43 (78.47).
 
 **78.52 — descent, a) (p. 46–47).** Programme: regular systems form a gerbe over the prime field; a) a regular system over `ℤ[1/n]`: `Z₀ = μ_n ⊂ SL₂`, `σ₀` the swap, `s₀ = (1, 1)`, automorphism group scheme `μ_n ⋊ {±1}`, systems ↔ torsors. *Assumes:* `n ≥ 3`.
 **Lean:** none.
@@ -342,7 +346,7 @@ Status: *not formalised*. His argument is complete (the reading adds the exclude
 
 **78.65 — Proposition (p. 64–65).** a) every pinned regular `n`-gon is some `Π_{ζ,k}`; b) classes ↔ pairs `{ζ, ζ⁻¹}` of primitive `n`-th roots ↔ `α` with both roots of `ζ² − αζ + 1` primitive; c) origin = barycentre = unique fixed point, axes = eigenlines. *Assumes:* alg. closed, `p ∤ n`, `3 ≤ n < ∞`.
 **Lean:** `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff`.
-Status: *partial*. In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `n` invertible (Literature check of hexagon:2612.00011).
+Status: *partial*. In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `N_n ≠ 0` in `k` (`N_n = 1` for `n` an odd prime or `4`, `2` for `n = 2p`, `n` otherwise), which under `p ∤ n` is `Ψ_n(α) = 0` (Literature check of hexagon:2612.00011).
 
 **78.66 — invariant forms (p. 65).** `F ∘ u = F` iff `c_{αβ} = 0` unless `β − α ≡ 0 (n)`; `σ`-invariance is symmetry.
 **Lean:** none.
@@ -372,9 +376,9 @@ Status: *partial*. `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean.
 **Lean:** none.
 Status: *not formalised*.
 
-**78.73 — semi-invariants (p. 71–73).** `k[x, y]^{G⁺} = k[W, U, V]`, `UV = Wⁿ`; components `⟨x^d, y^{n−d}⟩`; in degree ≤ 2: only `a + bxy` invariant under `G` for `n ≥ 5` and `n = 3`; for `n = 4` also `x² ± y²`, and `x² − y² = 0` is circumscribed.
+**78.73 — semi-invariants (p. 71–73).** `k[x, y]^{G⁺} = k[W, U, V]`, `UV = Wⁿ`; components `⟨x^d, y^{n−d}⟩`; in degree ≤ 2: only `a + bxy` invariant under `G` for `n ≥ 5` and `n = 3`; for `n = 4` the quasi-invariants `x² ± y²` (they change sign under `u`), and `x² − y² = 0` is circumscribed.
 **Lean:** none.
-Status: *ready*.
+Status: *ready*. For `n = 4`, `x² ± y²` are quasi-invariant, not invariant; `x² − y² = 0` passes through the vertices `(i^m, i^{−m})`.
 
 **78.74 — programme (p. 74–76).** Two `Π`-isomorphic realisations are isomorphic by a unique isomorphism; `Π_n` is a quotient of `Π_∞`; steps a)–c), « c) essentiellement triviale ».
 **Lean:** `Grothendieck.Folder78.affine_eq_of_frame`.
@@ -409,8 +413,8 @@ Status: *proved*. Page 81 writes `s₂ = (0, 1)` for `s₋₁` (both transcripti
 Status: *partial*. The two ingredients are in Lean; the bijection with realisations is not stated.
 
 **78.82 — cas impropre (p. 84–85).** Unique up to isomorphism (char ≠ 2): `u(x, y) = (1 − y, −x)`, `u²` the translation by `(1, −1)`; char 0: infinite order, faithful; char `p > 0`: `u` of order `2p`, a faithful `2p`-gon.
-**Lean:** `Grothendieck.Folder78.ui`, `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82`.
-Status: *proved*. Uniqueness: (v) forces `α = 0`, `β = −2`. « on vérifie aisément » done in Lean. The projective explanation is not in the folder.
+**Lean:** `Grothendieck.Folder78.ui`, `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.imp_side_incidence`.
+Status: *proved*. Uniqueness: (v) forces `α = 0`, `β = −2`. « on vérifie aisément », faithfulness in the sense of p. 50: `imp_side_incidence` (the sides lie on `y = −m` and `x = m + 1`, and a vertex on such a line is one of the two ends of that side), with distinct vertices (`imp_vertex_eq_iff`) and order `2p` (`imp_orderOf`). The projective explanation is not in the folder.
 
 **78.83 — Scholie (p. 85).** A proper regular realisation of `Π_∞` is described by `α ∈ k`, arbitrary (« invariant numérique »).
 **Lean:** `Grothendieck.Folder78Polygons.σ0_sq_iff`.
@@ -446,15 +450,15 @@ Status: *partial*. `u_{ζ+ζ⁻¹}^N = id ⟺ ζ^N = 1` (Literature); the invari
 
 **78.91 — cas II (p. 94–95).** `α = −2`, `p ≠ 2`: `uᵥ = −(id + v₀)`, `v₀² = 0`; centre `(1/4, 1/4)`; `s_{2n} = s₀ + na`, `s_{2n+1} = (−s₀ − a/2) − na`; char 0 an `∞`-polygon, char `p` order `2p`, a proper `2p`-gon.
 **Lean:** `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_zpow_eq_one_iff`, `Grothendieck.Folder78.strip_F_eq_zero_iff`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det`.
-Status: *proved*. The signs of p. 95's last line are blots; Lean states the vertices in the original coordinates (two parallel lines).
+Status: *proved*. The signs of p. 95's last line are blots; Lean states the vertices in the original coordinates (two parallel lines). Both transcriptions give `s₀ = (1/4, 1/4)` in the centred coordinates `X = x − 1/4`, the centre's old coordinates: it is `−(1/4, 1/4)`, so `s_{2n} = s₀ − na`, `s_{2n+1} = (−s₀ + a/2) + na` (errata). As written, the formulas describe the orbit of `(1/2, 1/2)`, the image of the polygon under the symmetry at the centre: on the same two lines, and the same set in characteristic `p`.
 
 **78.92 — car. 2 (p. 95).** For `p = 2`, `α = −2 = 0 = 2` is the square, of order `4`, without centre.
 **Lean:** `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff`.
 Status: *proved*.
 
-**78.93 — cas III (p. 95).** `α = 2`: `uᵥ = id + v₀`, no centre, `u_Ê = id + w`, `w³ = 0`, `w² ≠ 0`; order `p` for `p ≥ 3`, the square for `p = 2`, infinite order in char 0.
+**78.93 — cas III (p. 95).** `α = 2`: `uᵥ = id + v₀`, no centre, `u_Ê = id + w`, `w³ = 0`, `w² ≠ 0`; order `p` for `p ≥ 3`, the square for `p = 2` (and, the edition's, infinite order in char 0).
 **Lean:** `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78Polygons.u_two_zpow_eq_one_iff_charZero`.
-Status: *proved*. Through `F_n(2)`; the nilpotent `w` is not in Lean.
+Status: *proved*. Through `F_n(2)`; the nilpotent `w` is not in Lean. Infinite order in characteristic 0 (`u_two_zpow_eq_one_iff_charZero`) is not on p. 95: the edition adds it, as the analogue of p. 85.
 
 **78.94 — § 6 (p. 96–97).** The invariant functions of degree ≤ 2 are `a f_α + b`, `f_α = x² − x + y² − y − αxy`; `f_α` is characterised by a) vanishing on `S`, b) `f₀(s_i − s_{i−1}) = 1`.
 **Lean:** `Grothendieck.Folder78.conic_invariant`.
@@ -494,7 +498,7 @@ Status: *partial*. Vertices and order in Lean; quotients `Π_(n)` are not (« le
 
 **78.103 — `F_n` (p. 109).** `F_{2m} = (T^{2m} − 1)/(T² − 1) · T^{−(m−1)}`, `F_{2m+1} = (T^{2m+1} − 1)/(T − 1) · T^{−m}`, `F₀ = 0`, `F_{−n} = −F_n`, polynomials in `U = T + T⁻¹`; `(F_n, F_{n+2}) = (1)`.
 **Lean:** `Grothendieck.Folder78.F`, `Grothendieck.Folder78.F_even_closed`, `Grothendieck.Folder78.F_odd_closed`, `Grothendieck.Folder78.F_zero`, `Grothendieck.Folder78.F_neg`, `Grothendieck.Folder78.isCoprime_F`.
-Status: *proved*. The sign of `F_{−n} = −F_n` is faint on the page.
+Status: *proved*. The sign of `F_{−n} = −F_n` is faint on the page. Written beside, not counted apart: `d°F_n = [(n − 1)/2]` and the values `F_{2m}(2) = m`, `F_{2m+1}(2) = 2m + 1`, `F_{2m}(−2) = (−1)^{m−1}m`, `F_{2m+1}(−2) = (−1)^m`, all true; the values at `2` are `Grothendieck.Folder78Polygons.F_even_eval_two` and `Grothendieck.Folder78Polygons.F_odd_eval_two`, the rest by hand.
 
 **78.104 — Prop. (p. 109).** `X_n − U X_{n−1} + X_{n−2} = 1`, `X_n = F_nF_{n+1}`, for all `n ∈ ℤ`.
 **Lean:** `Grothendieck.Folder78.F_identity`.
@@ -504,9 +508,9 @@ Status: *proved*. Via Cassini's identity for Chebyshev polynomials; his proof by
 **Lean:** `Grothendieck.Folder78.vertex`, `Grothendieck.Folder78.u_zpow_apply`.
 Status: *proved*.
 
-**78.106 — matrix of `u^n` (p. 111).** The matrix of `u_α^n`; the kept (second) version has third column `(F_{n+1}F_{n+1}, F_{n−1}F_{n+1})` as read.
+**78.106 — matrix of `u^n` (p. 111).** The matrix of `u_α^n`; the kept (second) version has third column `(F_{n+1}F_{n+1}, F_{n−1}F_{n+1})` as read in ours, `(F_{n+1}F_{n+1}, F_{n−1}F_n)` in Book IV (scan 112).
 **Lean:** `Grothendieck.Folder78.u_zpow_apply`.
-Status: *reading to check*. Indices overwritten and doubtful; the struck first version `(F_nF_{n+1}, F_{n−1}F_n)` is the right one (Lean).
+Status: *reading to check*. Indices overwritten and doubtful; the struck first version `(F_nF_{n+1}, F_{n−1}F_n)` is the right one (Lean). In Book IV's reading only the first entry of the kept column is wrong.
 
 **78.107 — Théorème (p. 112).** Over any ring `k`, `α ∈ k`, `n ∈ ℤ`: a) `u_α^n = id` ⟺ b) `s_n = s₀` ⟺ b_i) `u_α^n s_i = s_i` ⟺ d) `F_n(α) = 0`.
 **Lean:** `Grothendieck.Folder78.zpow_eq_one_iff`, `Grothendieck.Folder78.vertex_eq_iff`, `Grothendieck.Folder78.zpow_fix_iff`.
@@ -546,12 +550,12 @@ Status: *partial*. `u_α⁴ = id ⟺ α = 0` over any ring follows from `F₄ = 
 Status: *proved*. His induction on `r + n'` (formula (2) corrected in place to a tautology); Lean through Mathlib's `cyclotomic_mul_prime_pow_eq`.
 
 **78.116 — Corollaire (p. 118–119).** `k` of char `p > 0`, `Ψ_n(α) = 0`, `n = p^r n'`: the polygon of invariant `α` has order `n'` if `n' ≥ 3`, `2p` if `n' = 2` (so `p ≠ 2`), `p` if `n' = 1`.
-**Lean:** `Grothendieck.Folder78Cyclotomic.page118_fails`, `Grothendieck.Folder78Cyclotomic.orderOf_u_map`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two_lt`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one_char_two`.
-Status: *corrected*. False for `p = 2`, `n' = 1`: order `4` (the square, his own p. 95). The four cases are proved over an algebraically closed field (Literature) and carried to any field by `orderOf_u_map`. The proof stops at « une racine de 1 ».
+**Lean:** `Grothendieck.Folder78Cyclotomic.page118_fails`, `Grothendieck.Folder78Cyclotomic.orderOf_u_map`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two_lt`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one_char_two`, `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78.strip_orderOf`.
+Status: *corrected*. False for `p = 2`, `n' = 1`: order `4` (the square, his own p. 95). The four cases are proved over an algebraically closed field (Literature) and carried to any field by `orderOf_u_map`. The proof stops at « une racine de 1 ». The Literature lemmas assume `n ≥ 3`; the cases `n = 1, 2` of his corrected `n ≥ 1` (`α = 2`, `α = −2`) are `orderOf_u_two`, `orderOf_u_two_char_two` and `strip_orderOf`.
 
-**78.117 — table (p. 120).** `φ(n)` even for `n ≥ 3`; `φ(n) ≤ 2`: `n = 1, 2, 4, 3, 6`, `α = 2, −2, 0, −1, 1`; `φ(n) = 4`: `n = 8, 12, 5, 10`; `φ(n) = 6`: `n = 9, 7, 18, 14`, with their equations; the cubics are « non résolubles ».
+**78.117 — table (p. 120).** `φ(n)` even for `n ≥ 3`; `φ(n) ≤ 2`: `n = 1, 2, 4, 3, 6`, `α = 2, −2, 0, −1, 1`; `φ(n) = 4`: `n = 8, 12, 5, 10`; `φ(n) = 6`: `n = 9, 7, 18, 14`, with their equations; the cubics are « non résolubles par radicaux carrés » (Book IV; ours leaves the qualifier unread), i.e. not constructible.
 **Lean:** none.
-Status: *ready*. Finite computations; the regular polygons over ℚ are the triangle, square and hexagon (reading).
+Status: *ready*. Finite computations; the regular polygons over ℚ are the triangle, square and hexagon (reading). With Book IV's qualifier the remark on the cubics is true; « non résolubles » alone would not be (Cardano).
 
 **78.118 — `Φ_n`, `Ψ_n` (his `F_n`) (p. 122).** `Φ_n(T) = T^{φ(n)/2}Ψ_n(T + T⁻¹)` (`n ≠ 1, 2`), degrees, `Ψ₁ = U − 2`, `Ψ₂ = U + 2`, and the table of `Ψ₁, …, Ψ₁₀`, `Φ₁, …, Φ₁₀`.
 **Lean:** `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`.
@@ -579,7 +583,7 @@ Status: *partial*. Literature has `r = 1`. « `p^r ≠ 2` i.e. `n ≠ 4` » shou
 
 **78.124 — « en particulier » (p. 124).** `F_p ≡ (T − 1)^{p'}`, `F_{2p} ≡ (T + 1)^{p'} mod p`. *Assumes:* `p` odd prime.
 **Lean:** `Grothendieck.Folder78Cyclotomic.page124_fails`, `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`.
-Status: *corrected*. False at `p = 3`; the general formula of the same page gives `T ∓ 2`. Both transcriptions read `T − 1`, `T + 1`.
+Status: *corrected*. False at `p = 3`; the general formula of the same page gives `T ∓ 2`. Both transcriptions read `T − 1`, `T + 1`. It fails at every odd `p` (`1 ≢ 2 mod p`); `page124_fails` takes `p = 3`.
 
 **78.125 — `A_p`, `B_p` normal (p. 125).** `A_p = ℤ[T]/Φ_p` and `B_p = ℤ[U]/Ψ_p` are normal.
 **Lean:** none.
@@ -602,11 +606,11 @@ Status: *proved*. The question whether `B[T]/(T² − αT + 1) → A` is an isom
 **78.129 — `B_{p^r}` (p. 126–127).** `(α − 2)^{φ'} = pε'`, `N(α − 2) = ±Ψ_{p^r}(2) = ±Φ_{p^r}(1) = ±p`, `Φ_{p^r}(1) = p`. *Assumes:* `p^r ≠ 2`.
 **Lean:** `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`.
 Mathlib: `Polynomial.eval_one_cyclotomic_prime_pow`.
-Status: *partial*. `Ψ_p(2) = p` and `Φ_{p^r}(1) = p` in Lean; `(α − 2)^{φ'} = pε'` is not.
+Status: *partial*. `Ψ_p(2) = p` and `Φ_{p^r}(1) = p` in Lean; `(α − 2)^{φ'} = pε'` is not. The page also says `A_{p^r}`, `B_{p^r}` are normal (« normaux ou Dedekind » in ours, « anneaux de Dedekind » in Book IV): true, as rings of integers; not counted apart, not in Lean (Mathlib lacks the ring of integers of `ℚ(ζ + ζ⁻¹)`).
 
 **78.130 — « `F_p(2) = p` ? » (p. 127).** His question, and the check `Ψ₇(2) = 8 + 4 − 4 − 1 = 7`. *Assumes:* `p` odd prime.
 **Lean:** `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`, `Grothendieck.Folder78Cyclotomic.Psi_seven_eval_two`.
-Status: *proved*. Yes.
+Status: *proved*. Yes. Ours reads « F_5 » beside `8 + 4 − 4 − 1`, Book IV (scan 128) « F_7 »; the sum is `Ψ₇(2)`, so Book IV's reading is kept (`review/transcriptions.md`).
 
 **78.131 — `A_{n'} ⊗ A_{n''}` (p. 128).** For `(n', n'') = 1`, `A_{n'} ⊗ A_{n''} ≅ A_n`, `μ*_{n'n''} ≅ μ*_{n'} × μ*_{n''}`, `μ*_n/{±1} = Spec B_n`; normality of `A_n` « par hypothèse de récurrence ».
 **Lean:** none.
@@ -635,7 +639,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.9 | 7 | classes |  | `Grothendieck.Folder78Polygons.page7_neg_one` | refuted | The class of `−1` must be removed too: its powers give two points. |
 | 78.10 | 7 | four vertices |  | `Grothendieck.Folder78Polygons.four_consecutive` | proved | In any field, `ζ ≠ 0`; his computation. |
 | 78.11 | 8 | complexification |  | — | not formalised | Announced; established on pp. |
-| 78.12 | 9 | loose sheet | 2 × 2 | `Grothendieck.Folder78Polygons.mul_trace_sub`, `Grothendieck.Folder78Polygons.trace_mul_trace_sub`, `Grothendieck.Folder78Polygons.det_add` | proved | The rest of the sheet (trace-zero endomorphisms, `𝒪_ξ ⊂ √𝒥 ⊂ ℒ`) is too fragmentary to state. |
+| 78.12 | 9 | loose sheet | 2 × 2 | `Grothendieck.Folder78Polygons.mul_trace_sub`, `Grothendieck.Folder78Polygons.trace_mul_trace_sub`, `Grothendieck.Folder78Polygons.det_add` | proved | The whole sheet is struck through (both transcriptions); kept in the count, unlike p. 121, because the three identities are legible and true. |
 | 78.13 | 10 | Prop 1 |  | — | ready | Dihedral group on `ℤ/n`; not done. |
 | 78.14 | 10 | Cor 1 |  | — | ready | Formal from Prop 1. |
 | 78.15 | 11 | Cor 2 |  | — | ready | Formal from Prop 1 and the uniqueness of extensions. |
@@ -661,7 +665,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.35 | 31–32 | Remarque |  | — | not formalised |  |
 | 78.36 | 32–33 | NB |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame` | partial | Any `α` with `β = 0` satisfies (22); an affinity fixing `s₀, s₁, s₋₁` is the identity. |
 | 78.37 | 33 | Prop 6 a) |  | `Grothendieck.Folder78Polygons.prop6a_fails`, `Grothendieck.Folder78Polygons.transitive_int_iff`, `Grothendieck.Folder78Polygons.transitive_zmod_iff` | corrected | False for `S` infinite: `r = ±1` works. |
-| 78.38 | 33 | Prop 6 b) |  | `Grothendieck.Folder78Polygons.prop6b` | proved | His proof is the paragraph marked (c). |
+| 78.38 | 33 | Prop 6 b) |  | `Grothendieck.Folder78Polygons.prop6b` | proved | His proof is the paragraph marked (c), which is c) in Book IV's labelling. |
 | 78.39 | 33 | Prop 6 c) |  | Mathlib: `zpow_mul` | proved | `(u^{r'})^r = u^{rr'}`. |
 | 78.40 | 34–35 | Remarque |  | — | ready |  |
 | 78.41 | 35–36 | (26), (27) | `(r, n) = 1` | — | ready |  |
@@ -669,11 +673,11 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.43 | 37–39 | étoilage of `D_∞` |  | — | not formalised | Question left open on the page. |
 | 78.44 | 40–41 | quasi-polygons |  | — | not formalised | No such category in Lean. |
 | 78.45 | 41 | `Aff(S)` |  | — | reading to check | « d'ordre 2n » is true; « d'indice deux » would hold only for `φ(n) = 4`. |
-| 78.46 | 42 | « Vérifier » |  | — | ready | His margin « Vérifier ». |
-| 78.47 | 43 | stabiliser of `S` |  | `Grothendieck.Folder78Polygons.page43_check` | partial | His check fails for the parabola `5`-gon over `𝔽₅` (`s_m ↦ s_{2m}` is linear); not called false, he flagged it. |
-| 78.48 | 43–44 | `Z` from `Aff^±(S)` |  | — | reading to check | The passage is overloaded; for `n` odd the normal closure is `G` itself (still not cyclic). |
+| 78.46 | 42 | « Vérifier » |  | — | ready | His margin « Vérifier » (Book IV: « Question à élucider »). |
+| 78.47 | 43 | stabiliser of `S` |  | `Grothendieck.Folder78Polygons.page43_check`, `Grothendieck.Folder78Polygons.page43_strip` | partial | The page excepts `α = ±2`: evidence for `α = 2` (`page43_check`); for `α = −2` his flagged check fails (`page43_strip`), not called false. |
+| 78.48 | 43–44 | `Z` from `Aff^±(S)` |  | — | ready | The facsimile and Book IV show « égal à G si n impair » inserted: the page treats `n` odd and is right as written. |
 | 78.49 | 44 | « sauf erreur » |  | — | gap | The case of `Aff(S)` is left (« faire dém… »); the reading completes it. |
-| 78.50 | 44–45 | Principe, Prop 7 |  | — | suspect | As finally written 2) holds with `σ = 1`; then any cyclic orbit not on a line would qualify, e.g. |
+| 78.50 | 44–45 | Principe, Prop 7 |  | — | not formalised | As finally written (facsimile, Book IV) 2) asks `σ` to invert `Z` and fix a point of `S`, and the statement is true; *suspect* withdrawn. |
 | 78.51 | 45 | Remarque |  | `Grothendieck.Folder78Polygons.page43_check` | partial | An extra symmetry beyond `D_n` exists for the parabola `5`-gon; the full `Aff(S)` not shown. |
 | 78.52 | 46–47 | descent, a) | `n ≥ 3` | — | not formalised | Group schemes and torsors over `ℤ[1/n]` are not in Mathlib in this form. |
 | 78.53 | 47–48 | b), c) |  | `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder85Factorisation.Psi_four` | partial | Questions. |
@@ -688,7 +692,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.62 | 59–60 | § 6 orientations |  | — | ready |  |
 | 78.63 | 60–61 | Prop (7.) | `3 ≤ n ≤ ∞` | — | ready | The Exercise of p. |
 | 78.64 | 62–63 | normal form |  | — | not formalised | His argument is complete (the reading adds the excluded case `{1, −1}`). |
-| 78.65 | 64–65 | Proposition | alg. closed, `p ∤ n`, `3 ≤ n < ∞` | `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff` | partial | In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `n` invertible (Literature check of hexagon:2612.00011). |
+| 78.65 | 64–65 | Proposition | alg. closed, `p ∤ n`, `3 ≤ n < ∞` | `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff` | partial | In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `N_n ≠ 0` (`N_n ∣ n`), which under `p ∤ n` is `Ψ_n(α) = 0` (Literature check of hexagon:2612.00011). |
 | 78.66 | 65 | invariant forms |  | — | ready |  |
 | 78.67 | 66 | basis | `n ≥ 1` | `Grothendieck.Folder78Polygons.page66_fails` | refuted | `xy` is invariant and not in their span: the `(xy)^a` are missing (both transcriptions). |
 | 78.68 | 66 | invariant ring |  | — | not formalised | Classical; not in Mathlib. |
@@ -696,7 +700,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.70 | 67 | Corollaire | `n ≥ 3` | — | ready | Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`. |
 | 78.71 | 67–68 | `q₀` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul` | partial | `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean. |
 | 78.72 | 69–70 | Remarque |  | — | not formalised |  |
-| 78.73 | 71–73 | semi-invariants |  | — | ready |  |
+| 78.73 | 71–73 | semi-invariants |  | — | ready | For `n = 4`, `x² ± y²` are quasi-invariant, not invariant; `x² − y² = 0` passes through the vertices `(i^m, i^{−m})`. |
 | 78.74 | 74–76 | programme |  | `Grothendieck.Folder78.affine_eq_of_frame` | partial | Uniqueness: an affinity is determined on the frame `s₀, s₁, s₋₁`. |
 | 78.75 | 77–78 | (2), (3), (8) |  | — | ready |  |
 | 78.76 | 79 | Lemme |  | — | ready | His proof; the page writes « affinement indépendants » for « engendrent ». |
@@ -705,7 +709,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.79 | 82–84 | Proposition (i)–(v) | (22) | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.four_vertices` | proved | (iii′) is written as (iii) on the page. |
 | 78.80 | 83 | (17)–(22) |  | `Grothendieck.Folder78Polygons.σ0_sq_iff` | proved | Page 81 writes `s₂ = (0, 1)` for `s₋₁` (both transcriptions). |
 | 78.81 | 83 | Proposition |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame` | partial | The two ingredients are in Lean; the bijection with realisations is not stated. |
-| 78.82 | 84–85 | cas impropre |  | `Grothendieck.Folder78.ui`, `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82` | proved | Uniqueness: (v) forces `α = 0`, `β = −2`. |
+| 78.82 | 84–85 | cas impropre |  | `Grothendieck.Folder78.ui`, `Grothendieck.Folder78.imp_zpow_apply`, `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78.imp_noncollinear`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.imp_side_incidence` | proved | Uniqueness: (v) forces `α = 0`, `β = −2`. |
 | 78.83 | 85 | Scholie |  | `Grothendieck.Folder78Polygons.σ0_sq_iff` | proved | `β = 0` satisfies (22) for every `α`. |
 | 78.84 | 86 | (27) |  | `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.σ0_char_two`, `Grothendieck.Folder78Polygons.fixed_σ0_char_two` | proved |  |
 | 78.85 | 86 | (28) |  | `Grothendieck.Folder78Polygons.fixed_σ1_iff` | proved |  |
@@ -739,7 +743,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.113 | 116 | `n = 2p` | `p` odd prime | `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | partial | « 2p » (not « 2 ») read on the facsimile (#145) and in Book IV. |
 | 78.114 | 116 | `n = 4` |  | `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder78.zpow_eq_one_iff` | partial | `u_α⁴ = id ⟺ α = 0` over any ring follows from `F₄ = U`; realisations over rings are not defined in Lean. |
 | 78.115 | 117 | Proposition |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | proved | His induction on `r + n'` (formula (2) corrected in place to a tautology); Lean through Mathlib's `cyclotomic_mul_prime_pow_eq`. |
-| 78.116 | 118–119 | Corollaire |  | `Grothendieck.Folder78Cyclotomic.page118_fails`, `Grothendieck.Folder78Cyclotomic.orderOf_u_map`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two_lt`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one_char_two` | corrected | False for `p = 2`, `n' = 1`: order `4` (the square, his own p. |
+| 78.116 | 118–119 | Corollaire |  | `Grothendieck.Folder78Cyclotomic.page118_fails`, `Grothendieck.Folder78Cyclotomic.orderOf_u_map`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two_lt`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one_char_two`, `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78.strip_orderOf` | corrected | False for `p = 2`, `n' = 1`: order `4` (the square, his own p. |
 | 78.117 | 120 | table |  | — | ready | Finite computations; the regular polygons over ℚ are the triangle, square and hexagon (reading). |
 | 78.118 | 122 | `Φ_n`, `Ψ_n` (his `F_n`) |  | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F` | partial | The page calls `F_n` what pp. |
 | 78.119 | 122 | `Ψ_p` | `p = 2p' + 1` prime | `Grothendieck.Folder78Cyclotomic.Psi_prime_eq_sum` | proved |  |
@@ -774,14 +778,17 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
    p. 113; the Corollary of pp. 118–119 for `p = 2`; `(T ∓ 1)^{p'}` of p. 124. Each is refuted
    in Lean and, except p. 7 and p. 66 and p. 97, corrected. All are slips of statement in an
    argument that is right: the proofs on the page, or the same page, give the correct form.
-3. **Not called false although doubtful.** P. 43 (stabiliser of `S`): his margin says « vérifier ! »,
-   and the check fails for `α = ±2` (`page43_check`); p. 22, Prop. 4 (b): a sign under `ℕ*` is
-   unread (perhaps « `d ≠ n` »); p. 41: « d'indice deux » (ours) against « d'ordre 2n » (Book IV,
-   true, and the facsimile leans to it); pp. 36–37: « non isom. » (ours) / « isom. » (Book IV);
-   pp. 43–44: the normal closure of a reflection; p. 111: the kept version of the matrix of `uⁿ`.
-   Prop. 7 (pp. 44–45) is *suspect*: as finally written its condition 2) is empty (the clause
-   « opère sur `Z` par `λ ↦ λ⁻¹` » is struck), and a hand counterexample shows the statement then
-   fails; it is not in Lean.
+3. **Not called false although doubtful.** P. 43 (stabiliser of `S`): the page excepts
+   `α = ±2`, where it finds `Aff(S, Z)`, and his margin says « vérifier ! »; `page43_check` is
+   evidence for `α = 2`, and for `α = −2` the check fails (`page43_strip`: the stabiliser is
+   larger than `Aff(S, Z)`); p. 22, Prop. 4 (b): a sign under `ℕ*` is unread (perhaps
+   « `d ≠ n` »); p. 41: « d'indice deux » (ours) against « d'ordre 2n » (Book IV, true, and the
+   facsimile leans to it); pp. 36–37: « non isom. » (ours) / « isom. » (Book IV); p. 111: the kept
+   version of the matrix of `uⁿ`. Two places were settled on the facsimile by the review: p. 44,
+   the normal closure of a reflection (« égal à G si n impair » inserted, 78.48 right as
+   written), and Prop. 7 of pp. 44–45 (78.50), once *suspect* on our reading, true as finally
+   written: the struck line is « laisse invariant un pt de S », and the kept clause makes `σ`
+   invert `Z` and fix a point of `S`.
 4. **His own corrections, kept.** P. 3 « sauf » (checked on the facsimile by a reader, #35);
    p. 106 « le plus grand » corrected to « le plus petit »; p. 118 `n ≥ 3` corrected to `n ≥ 1`;
    p. 123's exponent `φ(p^r)` corrected on p. 124 to `φ(p^r)/2`; p. 117 formula (2) corrected in

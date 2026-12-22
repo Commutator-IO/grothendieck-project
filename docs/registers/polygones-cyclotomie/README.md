@@ -24,7 +24,7 @@ number is one of GAP.
 3. Our modernised reading, `transcripts/78/78.modern.tex`: it explains and corrects, and never
    replaces the statement.
 4. The facsimile `archives/batches/78/` for disputed places (pp. 22 and 41 viewed for this
-   register; no crop is kept).
+   register, pp. 44–45 for its review; no crop is kept).
 5. The edition's findings `78-strip-2p-gon`, `78-parabola-p-gon` and
    `78-closure-criterion-over-rings` (`src/content/findings.ts`).
 
@@ -56,14 +56,15 @@ statements not started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 after the proofs pass of #304 (22 December 2026);
+Counted from the status table of chapter 1 after the answers to the fresh-reader review
+(22 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 78 | 30 | 6 | 3 | 35 | 21 | · | 5 | 30 | 2 | 1 | 133 |
-| **Total** | **30** | **6** | **3** | **35** | **21** | **·** | **5** | **30** | **2** | **1** | **133** |
+| 78 | 30 | 6 | 3 | 35 | 22 | · | 4 | 31 | 2 | · | 133 |
+| **Total** | **30** | **6** | **3** | **35** | **22** | **·** | **4** | **31** | **2** | **·** | **133** |
 
 ## Errata and review
 
@@ -71,7 +72,8 @@ chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and Book IV
   differ on a statement, and which reading was kept.
-- `review/chapter-1.md`: the fresh-reader review, not yet done (next step of the issue).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1, with the
+  answers (« Answers »).
 
 ## Checking
 

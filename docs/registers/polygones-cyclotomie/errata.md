@@ -1,7 +1,6 @@
 # Errata — false or incomplete statements
 
-Every statement of folder 78 found false or incomplete: the refuted and corrected ones, the
-suspect one with its evidence, the places where his own check fails, and misprints that change a
+Every statement of folder 78 found false or incomplete: the refuted and corrected ones, the places where his own check fails, and misprints that change a
 statement. The number is that of the [chapter](chapter-1-regular-polygons.md)'s status table
 (`—` for a misprint outside the count); the status itself is only in the chapter. All the false
 statements are slips in an argument that is right: the proof on the page, or the same page,
@@ -15,8 +14,7 @@ gives the correct form. Both transcriptions agree on each of them unless said.
 | 78.28 | 22 | Prop. 4 (c): the kernel « engendré par $u^d$ … $n' = n/d \ge 3$ »: for the triangle, $d = 3$ and $n/d = 1$. | `prop4c_fails` | Kernel $\langle u^{n'} \rangle$, $n'$ the order of $u$ $= \operatorname{card} S$, $n' \mid n$, $n' \ge 3$ (`order_facts`), as his proof says. |
 | 78.32 | 27 | (15) need only be tested for $3 \le d \le [n/3]$, so automatic for $n \le 8$: fails at $n = 6$ (triangle twice) and $n = 8$ (square twice). | `page27_fails` | Automatic exactly for $n$ prime or $n = 4$ (`faithful_of_prime_or_four`, `exists_not_faithful`). |
 | 78.37 | 33 | Prop. 6 a): « $n$ fini et $(r, n) = 1$ »: for $S$ infinite, $r = \pm1$ works. | `prop6a_fails` | $(r, n) = 1$ for $n$ finite, $r = \pm1$ for $n$ infinite (`transitive_zmod_iff`, `transitive_int_iff`). |
-| 78.47 | 43 | His check (« vérifier ! »): the stabiliser of $S$ is $\mathrm{Aut}(E, S, \omega)$. Fails for the parabola $5$-gon over $\mathbb F_5$; not counted false, he flagged it. | `page43_check` | True for $\alpha \ne \pm 2$ (the reading's argument, not in Lean); for $\alpha = \pm2$ the stabiliser is larger. |
-| 78.50 | 44–45 | Prop. 7 as finally written: condition 2) holds with $\sigma = 1$ (the clause « opère sur $Z$ par $\lambda \mapsto \lambda^{-1}$ » is struck), so every cyclic orbit not on a line would be a regular system; e.g. $u = \mathrm{diag}(\zeta, \zeta^2)$, $\zeta^5 = 1$, over $\mathbb C$. Suspect, by hand. | — | Restore the struck clause and $\sigma \ne 1$. |
+| 78.47 | 43 | His check (« vérifier ! »): the stabiliser of $S$ is $\mathrm{Aut}(E, S, \omega)$, except for $\alpha = \pm 2$, where it is $\mathrm{Aff}(S, Z)$. The case $\alpha = 2$ holds (`page43_check` is evidence for it); for $\alpha = -2$ the stabiliser is larger than $\mathrm{Aff}(S, Z)$ (the hexagon over $\mathbb F_3$, a shear). Not counted false, he flagged it. | `page43_strip` | For $\alpha = -2$, $p$ odd: the group induced on $S$ is that of the two parallel $\mathbb F_p$-lines, of order $2p^2(p-1)$ (by hand). |
 | 78.67 | 66 | The invariants have « une base formée de $1$ et des $\varphi_{a,i}$, $i \in \mathbb N^*$ »: $xy$ is invariant and not in their span. | `page66_fails` | Add the $(xy)^a$, $a \ge 1$; the ring $k[xy, x^n + y^n]$ drawn next is right. |
 | 78.95 | 97 (margin) | « si $\alpha \ne 0, 1$ (i.e. $n \ge 5$) » the canonical conic is the only circumscribed one: fails at $\alpha = -1$ (triangle; the circle $f_0 = 0$ passes through it). | `page97_fails` | At least five distinct vertices ($\alpha \ne 0, -1$ in characteristic $0$); $\alpha = 1$ is the hexagon. |
 | 78.108 | 113 | Bézout pair $A_n = F_{n-2} - U F_{n-1}$: fails at $n = 4$. | `page_A_four_fails` | $A_n = F_{n-2} - U F_n$ (`F_bezout`). |
@@ -29,8 +27,8 @@ gives the correct form. Both transcriptions agree on each of them unless said.
 | — | 79 | (a) « affinement indépendants » for « engendrent $E$ »; « $\sigma_0 a_0$ », « $a_1$ » for $\sigma_1 a_0$, $a_0$. | — | |
 | — | 81 | $s_2 = (0, 1)$ for $s_{-1}$. | — | |
 | — | 82 | (iii′) written as (iii). | — | $s_{n+3} - s_n \parallel s_{n+2} - s_{n+1}$. |
-| — | 95 | Signs of $s_{2n+1} = (-s_0 - \frac12 a) - na$ are blots. | `strip_vertex` | Vertices on $x + y = 0$ and $x + y = 1$. |
-| — | 111 | The kept version of the matrix of $u^n$ (third column $F_{n+1}F_{n+1}$, $F_{n-1}F_{n+1}$ as read). | `u_zpow_apply` | The struck first version (*reading to check*, 78.106). |
+| — | 95 | In the centred coordinates $X = x - \frac14$, $s_0 = (\frac14, \frac14)$ (the centre's old coordinates) for $-(\frac14, \frac14)$; hence $s_{2n} = s_0 + na$, $s_{2n+1} = (-s_0 - \frac12 a) - na$ (signs blotted), which as written give the orbit of $(\frac12, \frac12)$, the polygon's image under the symmetry at the centre. | `strip_vertex` | $s_{2n} = s_0 - na$, $s_{2n+1} = (-s_0 + \frac12 a) + na$: vertices $(-m, m)$, $(1 + m, -m)$ on $x + y = 0$ and $x + y = 1$. |
+| — | 111 | The kept version of the matrix of $u^n$ (third column $F_{n+1}F_{n+1}$, $F_{n-1}F_{n+1}$ as read in ours; Book IV reads the second entry $F_{n-1}F_n$, right). | `u_zpow_apply` | The struck first version (*reading to check*, 78.106). |
 | — | 112 | « $F_n(\alpha) = 1$, cqfd ». | — | $= 0$. |
 | — | 123 | $(n, n') = 1$ for $(p, n') = 1$; first exponent $\varphi(p^r)$ (he corrects it on p. 124). | — | |
 | — | 124 | « $p^r \ne 2$ i.e. $n \ne 4$ ». | — | The excluded case is $n = 2$, already outside $n \ge 3$. |
