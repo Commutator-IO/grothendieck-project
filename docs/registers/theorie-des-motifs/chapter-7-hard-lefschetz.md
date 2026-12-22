@@ -179,7 +179,7 @@ $\Lambda\pi_{2n-i,\alpha} = L^{n-i+\alpha-1}w_{i-2\alpha}L^\alpha\pi_{2n-i,\alph
 summed block by block, and satisfies both relations (6.7). The factor $L^{\alpha-1}$ of (6.12) is
 confirmed on the facsimile (our transcription) and read the same in Book II.
 
-**16.10 — « à prouver que (iv) implique (ii) » (p. 12, margin; « Démonstration à fournir »).**
+**16.10 — « à prouver que (iv) implique (ii) » (p. 12, interlinear; « Démonstration à fournir »).**
 **Lean:** `reciproque_trois_un_fausse`, `projecteurs_mem_of_primitifs` in
 `Grothendieck/AlgebraicGeometry/Folder16.lean`. Status: *refuted*. In $E = M_2(R)$ (any nonzero
 commutative $R$, $\mathbb{Z}$ included), $n = 1$, $L = e_{21}$, $\mathcal{E}$ the lower-triangular
@@ -528,15 +528,24 @@ of the conjectures gives the references.
 **16.47 — $A'$, $A''$ and their critical cases (p. 49).** $A'_\chi(X)$: if $2i \le n - 1$, a class
 of $H^i(X)$ whose image in $H^i(Y)$ is algebraic is algebraic; $A''_\chi(X)$: if $2i \ge n - 1$,
 every algebraic class of $H^{i+2}(X)$ is the image of an algebraic class of $H^i(Y)$;
-$A'^0$, $A''^0$ in the critical dimension; they are trivially implied by $A_\chi(X)$, resp.
-$C_\chi(Y)$.
+$A'^0$, $A''^0$ in the critical dimension, typed once for both: « $2i = n- 1$ if n odd,
+$2i = n-2$ if n even » (facsimile viewed 22 December 2026; both transcriptions); « all these
+conditions » are trivially implied by $A_\chi(X)$, resp. $C_\chi(Y)$.
 **Lean:** `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `aPrimeZero_of_aPrime`,
 `aDoublePrimeZero_odd_of_aDoublePrime`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero`
 in `Grothendieck/AlgebraicGeometry/Folder16Problem5.lean`. Status: *partial*. Lean indexes by
 codimension ($H^{2r}$) where the page writes $H^i$; $A^0 ⇒ A'^0$ is proved under $L =
 \varphi_*\varphi^*$ and hard Lefschetz (hypotheses), and $A^0(X) ⇒ A''^0(X)$ for $n$ odd — the page
 has $C(Y) ⇒ A''$, which is not formalised. For $n$ even the page's $A''^0$ ($2i = n - 2$) lies
-outside the range $2i \ge n - 1$ of $A''$. The page's proof of $C(Y) \Rightarrow A''$ (« we take
+outside the range $2i \ge n - 1$ of $A''$, and there the clause « $C(Y) ⇒ A''^0$ » is false: for
+$X = \mathbb{P}^1 \times \mathbb{P}^1$ ($n = 2$, typed index $i = 0$), a smooth hyperplane section
+$Y$ is a connected curve of class $ah_1 + bh_2$, so $\varphi_*H^0(Y) = \mathbb{Q}(ah_1 + bh_2)$
+does not contain the algebraic class $h_1$, while $C(Y)$ holds (a curve); checked by hand, not in
+Lean (Divergence 20). The edition's correction takes $2i = n$ for $A''^0$, inside the range of
+$A''$. As consequences of $C$ and the index condition, $A'$ and $A''$ are in Kleiman 1968, 3.14
+(left and right algebraic inverses; 2.11 for isomorphisms) and, for $A'$, in André 2004,
+5.2.5.1 (4); p. 48 says as much (« there should exist a left-inverse which is algebraic »). In the
+range of $A''$, the page's proof of $C(Y) \Rightarrow A''$ (« we take
 $y = \Lambda_Y\varphi^+(x)$ ») has a gap: by (5), $\varphi_*\Lambda_Y\varphi^*x = x -
 \sum_ip^X_ix$, which for $x$ in the critical degree $n + 1$ ($n$ odd) misses the top component
 $L_XP^{n-1}(X)$ of $x$ (Divergence 19).
@@ -552,8 +561,12 @@ cohomology theory, with hard and weak Lefschetz, $L = \varphi_*\varphi^*$ and th
 formula as hypotheses: for $n$ odd the step holds if the algebraic classes of the middle degree of
 $Y$ split along $\operatorname{Im}\varphi^* \oplus \operatorname{Ker}\varphi_*$, and this
 hypothesis cannot be dropped in linear algebra (`odd_step_fails_without_splitting`, a model, not a
-variety, so not a refutation); for $n$ even $A'^0 + A''^0$ give only the first half, and
-$A'^0(X)$, the next case of $A''(X)$ and $A^0(Y)$ give $A^0(X)$. Finding
+variety, so not a refutation); for $n$ even $A'^0 + A''^0$ at the typed index give the first half
+(whether they give more is not shown, and that $A''^0$ never holds for a product $X \times X$:
+16.49), and $A'^0(X)$, the next case of $A''(X)$ ($2i = n$, the edition's correction of the index)
+and $A^0(Y)$ give $A^0(X)$. At the typed index the even case is unproved, not refuted: the
+factorisation also needs $L_X$ onto from the algebraic classes of degree $n$ to those of degree
+$n + 2$. Finding
 `16-weak-variants-imply-strong`.
 
 **16.49 — Proposition (p. 49).** $C_\chi(X) \iff C_\chi(Y) + A'_\chi(X \times X)^0 + A''_\chi(X
@@ -562,7 +575,20 @@ $A'^0(X)$, the next case of $A''(X)$ and $A^0(Y)$ give $A^0(X)$. Finding
 **Lean:** none. Status: *not formalised*: it rests on 16.48, whose step needs a splitting
 hypothesis the page does not give (`odd_step_fails_without_splitting`), on 16.41 (not
 formalised), and on algebraic cycles on $X \times X$. Book II hesitates between « $C$ » and « $A$ »
-for the first letter.
+for the first letter; on the facsimile the letter is overtyped, and both transcriptions read $C$.
+**False as typed** (by hand, so the status stays *not formalised*: *refuted* needs a Lean
+counterexample). The conditions apply to $T = X \times X$ with a smooth hyperplane section $Y_T$
+of $T$, at the typed index $2i = \dim T - 2$. For $X = \mathbb{P}^1$: $C(\mathbb{P}^1)$ holds,
+$C$ of the point $Y$ trivially, and $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ fails (16.47), so
+« ⇒ » is false. For every $X$ of positive dimension, under weak and hard Lefschetz,
+$\varphi_*H^{2n-2}(Y_T) = L_TH^{2n-2}(T)$ meets the primitive part of $H^{2n}(T)$ only in $0$,
+while the algebraic classes $\xi^a \otimes \xi^{n-a}$ span $V_n \otimes V_n$ under
+$\mathfrak{sl}_2$, which has a primitive vector in the middle degree: no $X \times X$, $Y \times Y$,
+… satisfies $A''^0$ at the typed index, and « ⇐ » is vacuous for them; the odd-dimensional
+$X \times Y$, $Y \times Z$, … are not affected. Checked by hand (adversarial review of the
+motives-conjectures draft, 22 December 2026, finding A1, re-checked). With the edition's
+correction $2i = n$ for $A''^0$, « ⇒ » holds and « ⇐ » is Problem 5 of the problems article,
+open (GAP #305).
 
 **16.50 — Lemme (pp. 50–54).** $A$ a ring of endomorphisms of $H^*(X)$ stable under homogeneous
 components (total degree) and transposition, $\zeta \in A$, and for $0 \le i < n$ some $u_i \in A$
@@ -620,7 +646,7 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.7 | 9 | Théorème (i)–(iii) | Lefschetz in $\mathcal{E}$ ⇔ $\Lambda \in \mathcal{E}$ | — | `critere_lefschetz`, `critere_lefschetz_decomposition`, `lefschetz_iff_pseudoInverse` | proved | $\Lambda$ read through (6.7). |
 | 16.8 | 9 | Théorème (iv), (v) | consequences | (i)–(iii) | `projecteurs_primitifs_mem`, `seule_famille_fausse`, `unicite_lefschetz` | corrected | (v) false; true among Lefschetz gradings. |
 | 16.9 | 10–12 | (6.9)–(6.13) | formulas for $\pi_{i,\alpha}$, $\Lambda$ | (6.3) | `formule_bas`, `formule_haut`, `pseudoInverse`, `mul_pseudoInverse`, `pseudoInverse_mul` | proved | |
-| 16.10 | 12 | margin | (iv) ⇒ (ii) | — | `reciproque_trois_un_fausse`, `projecteurs_mem_of_primitifs` | refuted | Lower-triangular $2 \times 2$ matrices. |
+| 16.10 | 12 | interlinear | (iv) ⇒ (ii) | — | `reciproque_trois_un_fausse`, `projecteurs_mem_of_primitifs` | refuted | Lower-triangular $2 \times 2$ matrices. |
 | 16.11 | 12–13 | Remarque, (6.14), (6.15) | $L$, $\pi_i$ determine $\Lambda$, $\pi_{i,\alpha}$ | — | `decomposition_primitive_unique`, `pseudoInverse_unique_of_formules`, `pseudo_inverse_unique_degre` | proved | No $\Lambda L \Lambda = \Lambda$ needed. |
 | 16.12 | 13 | Question | synthetic relations in $L$, $\Lambda$ | — | — | not formalised | A question; open on the page. |
 | 16.13 | 13 | n° 7 | exterior model satisfies (6.1), $\Lambda_0$ associated | — | `lambda0_L0_un_ne_un`, `not_exists_xi₀_pow_mul_eq_vol`, `L₀_pow_ne_vol` | refuted | For $n \ge 2$; attribute says p. 16. |
@@ -658,9 +684,9 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.44 | 48 | NB | char. 0 simplification | char. 0 | `rationalite_car_zero`, `inverse_algebrique_car_zero` | partial | Comparison with rational cohomology is the hypothesis `h𝒜`. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.45 | 48 | Corollary | $u^{-1}$ algebraic | $C(X)$, $C(X')$ | `inverse_Lefschetz_algebrique`, `classe_algebrique_of_image` | partial | Needs rationality (b). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.46 | 48 | — | motives semi-simple; $C + I ⇒$ semi-simple | — | — | conjecture | Numerical case settled (Jannsen 1992). [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
-| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero` | partial | $C(Y) ⇒ A''$ not formalised. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
-| 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd` | partial | Splitting hypothesis for $n$ odd. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
-| 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | — | not formalised | Rests on 16.48 and 16.41. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero` | partial | Index typed $2i = n - 2$ ($n$ even) for both; there « $C(Y) ⇒ A''^0$ » is false ($\mathbb{P}^1 \times \mathbb{P}^1$, by hand); $C(Y) ⇒ A''$ in its range not formalised (gap). Consequences of $C$: Kleiman 3.14. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd` | partial | Splitting hypothesis for $n$ odd; $n$ even with $2i = n$ (correction of the index). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | — | not formalised | False as typed: $C(\mathbb{P}^1)$, not $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ (by hand); corrected index $2i = n$: « ⇐ » open (Problem 5). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.50 | 50–54 | Lemme | ring containing the Lefschetz inverses | — | `lefschetz_of_transposition`, `lemme_page_50` | proved | True; his step on $\zeta^{n-k}T_k$ fails. |
 | 16.51 | 50 | Corollaire | « $L$ » algebraic ⇔ inverses algebraic | — | `corollaire_page_50`, `corollaire_page_50_le` | proved | $\zeta^{n-i}$ for $\zeta^i$; page $1 \le i \le n$, Lean $i < n$ and $i \le n$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 
@@ -730,3 +756,10 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
     $\varphi_*\Lambda_Y\varphi^*x = x - \sum_ip^X_ix$; in the critical degree $n + 1$ ($n$ odd)
     this misses the component of $x$ on $L_XP^{n-1}(X)$, which $\varphi^*$ kills. $y =
     \varphi^*\Lambda_Xx$ works but uses $C(X)$. Checked by hand from the page's own formulas.
+20. **False as typed** (16.47, 16.49, p. 49). The critical index is typed once for $A'^0$ and
+    $A''^0$: $2i = n - 2$ for $n$ even (facsimile, both transcriptions). There $A''^0$ fails for
+    $\mathbb{P}^1 \times \mathbb{P}^1$ ($h_1 \notin \mathbb{Q}(ah_1 + bh_2) = \varphi_*H^0(Y)$), so
+    « $C(Y) ⇒ A''^0$ » and the « ⇒ » of the Proposition (with $X = \mathbb{P}^1$) are false;
+    under weak and hard Lefschetz no $X \times X$ of positive dimension satisfies $A''^0$ at that
+    index. By hand. The edition's correction is $2i = n$ for $A''^0$ (the problems article, Problem
+    5; `aZero_even_of`).
