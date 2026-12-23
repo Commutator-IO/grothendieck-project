@@ -1448,7 +1448,7 @@ pp. 115–116).
 | 10.107 | 118 | 1 §4 | ⊗-functors, b) not from a) | — | `not_unit_of_tensor`, `unit_of_tensor_of_isIso` | partial | his corrected guess confirmed; invertible case proved; N.B. on $i$ not formalised |
 | 10.108 | 118–119 | 1 §2, §4 | dissociation | — | — | not formalised | needs a model without the triangle axiom |
 | 10.109 | 119 | 1 §1.3 | $\mathrm{End}(\mathbf 1)$ | — | `endUnit_tensor_eq_comp`, `endUnit_comm` | partial | Eckmann–Hilton; $k$-linear structure not formalised |
-| 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff` | partial | algebra level, no topology |
+| 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
 | 10.111 | 120–121 | 3 | 7) graded modules | — | — | not formalised | comodules over $k[T,T^{-1}]$ |
 | 10.112 | 121 | 3 | Künneth, Koszul | — | — | not formalised | |
 | 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one` | partial | false in char. 2; core in char. $\ne 2$ |
