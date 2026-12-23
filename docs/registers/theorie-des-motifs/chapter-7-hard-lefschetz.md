@@ -369,9 +369,20 @@ multiplicative isomorphism from the algebra of p. 26 to that of p. 24 for `refor
 defines an endomorphism $u$ of $\Lambda^2V$; « l'orbite sous $u$ des éléments $\xi$ et
 $\check\varphi$ … peuvent être infinis, si $\dim V \ge 4$ (ou 6?) », with spans of unbounded
 dimension.
-**Lean:** none. Status: *not formalised*: an interrupted sketch on both transcriptions, whose
-claim cannot be reconstructed (orbits of a linear map on a finite-dimensional space span a
-finite-dimensional space; what « infinis » means is not clear).
+**Lean:** `ExempleHodge.exemple_page_28`, `ExempleHodge.Q_α`, `ExempleHodge.Q_ξ_ξ`,
+`ExempleHodge.Q_bloc`, `ExempleHodge.Q_nondegenerate`, `ExempleHodge.ω_eq` in
+`Grothendieck/AlgebraicGeometry/Folder16HodgeExample.lean` (#376). Status: *partial*. The example
+itself, with the constants of issue #353 (A5): $V$ symplectic of dimension $2g$ with basis
+$(e_i, f_i)$, $g(g-1)$ invertible, $\tilde W = \Lambda^2V$, $\alpha = \mathrm{id}$,
+$\chi(x,y,z,t) = (\omega_0(x,y)\omega_0(z,t) - \omega_0(x,z)\omega_0(y,t) +
+\omega_0(x,t)\omega_0(y,z))/(g(g-1))$ (a multiple of $\varphi^2 = \omega_0 \wedge \omega_0$),
+$\xi = \sum e_i \wedge f_i$: $\tilde Q$ ($= \chi'$) is non-degenerate, $\tilde Q(\xi,\xi) = 1$, the
+block of the $e_i \wedge f_i$ is $(J - I)/(g(g-1))$, $\varphi = \omega_0/g$ (« un choix convenable
+de $\xi$ donne … $\varphi$ … à un facteur scalaire »), and the algebra is associative, Poincaré
+and Lefschetz. The page gives no constants; they are the issue's and all check out. The orbit
+claim remains an interrupted sketch on both transcriptions, whose claim cannot be reconstructed
+(orbits of a linear map on a finite-dimensional space span a finite-dimensional space; what
+« infinis » means is not clear); not formalised.
 
 **16.29 — Formulaire A), (1)–(3) (p. 32).** $\operatorname{Im}L_X = \bigcap_{i \le n}
 \operatorname{Ker}p^X_i$, $\operatorname{Ker}L_X = \sum_{i \ge n}\operatorname{Im}p^X_i$, and
@@ -708,7 +719,7 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.25 | 24 | Condition de Poincaré | ⇔ $Q$ non-degenerate | — | `DonneesHodge.poincare_iff` | proved | |
 | 16.26 | 26 | Cas particulier | $(xy)(zt) = 0$ | $k$ alg. closed | `exists_isotrope`, `cas_particulier` | partial | Conclusion trails off. |
 | 16.27 | 26 | — | $\chi$ alternating; reformulation | — | `DonneesHodge.chi_eq`, `DonneesHodge.chi_alt`, `DonneesHodge.identite_iff_chi`, `reformulation`, `reformulation_spec`, `DonneesHodgeTilde.equivPage24_mul`, `DonneesHodgeTilde.assoc_iff_chiAlterne`, `DonneesHodgeTilde.chi_eq`, `DonneesHodgeTilde.lefschetz_iff`, `DonneesHodgeTilde.poincare_iff` | proved | Also in the page-26 data (#373). |
-| 16.28 | 28 | Ex. | orbits under $u$ infinite | $\dim V \ge 4$ | — | not formalised | Interrupted sketch. |
+| 16.28 | 28 | Ex. | orbits under $u$ infinite | $\dim V \ge 4$ | `ExempleHodge.exemple_page_28`, `ExempleHodge.Q_bloc` | partial | The example (#376); the orbit sketch is not formalised. |
 | 16.29 | 32 | Formulaire A) | images, kernels of $L_X$, $\Lambda_X$ | hard Lefschetz | `DecompositionPrimitive.bas_mul_L`, `DecompositionPrimitive.lambda_mul_bas`, `mem_range_L_iff`, `lambda_apply_eq_zero_iff` | proved | From (6.7) and the degree. |
 | 16.30 | 32 | Formulaire B) (4) | $\Lambda_XL_X$, $L_X\Lambda_X$ | — | `mul_pseudoInverse`, `pseudoInverse_mul` | proved | = (6.7). |
 | 16.31 | 32 | Formulaire C) (5)–(7) | $\varphi_*\Lambda_Y\varphi^*$, $T_X$ | (H1)–(H3) | `formule_cinq`, `formule_sept`, `SectionHyperplane.formule_cinq_section`, `SectionHyperplane.formule_T`, `SectionHyperplane.formule_sept_section` | proved | From (H1)–(H3) (#366). |
