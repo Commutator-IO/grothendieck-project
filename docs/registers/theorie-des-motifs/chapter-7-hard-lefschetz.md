@@ -206,7 +206,9 @@ degree $-2$ is meant.
 and relations expressing the $\pi_i$ as non-commutative polynomials in $L$, $\Lambda$, that
 define $\Lambda$ from $L$ and the $\pi_i$.
 **Lean:** none. Status: *not formalised*: a question, left open on the page, with no statement
-to prove. The table of $\Phi_0$ (16.14) is an answer in his own terms. The edition's computation
+to prove. The table of $\Phi_0$ (16.14) is an answer in his own terms, and `HomPhi0.e_eq_poly`
+(#377) writes each $\varphi^{\beta,\alpha}_j$, hence each $\pi_{i,\alpha}$, as a non-commutative
+polynomial in $L$, $\Lambda$ (the edition's; not in the count). The edition's computation
 `commutateur_pseudo_inverse` shows that $[L, \Lambda]$ only sees the ends of the chains (not in
 the count).
 
@@ -230,19 +232,27 @@ multiplication table $\varphi^{\beta',\alpha'}_{i'}\varphi^{\beta,\alpha}_i = \d
 be replaced by any ring ».
 **Lean:** `HomPhi0`, `HomPhi0.decomposition`, `HomPhi0.L_mul`, `HomPhi0.Λ_mul` in `Grothendieck/AlgebraicGeometry/Folder16Graduation.lean`;
 `DecompositionPrimitive.pow_mul_eq_zero` in `Grothendieck/AlgebraicGeometry/Folder16.lean`.
-Status: *partial*. The table is taken as the definition of $\Phi_0$: a homomorphism $\Phi_0 \to
-E$ is a family satisfying it (`HomPhi0`), and in it $L_0$, $\Lambda_0$ act as on the chains. The index
-range is $\alpha, \beta \le n - i$: for $n - i < \beta$, $L^\beta$ kills $P^i$
-(`DecompositionPrimitive.pow_mul_eq_zero`), so the page's range $2n - i$ adds zero elements. The
-free module itself is not built; over $\mathbb{Z}$ inside $\operatorname{End}(\Lambda M_0)$ the
-$\varphi$'s do not exist for $n \ge 2$ (16.13).
+Status: *corrected*. Over $\mathbb{Z}$ inside $\operatorname{End}(\Lambda M_0)$ the $\varphi$'s do
+not exist for $n \ge 2$ (16.13), and the page's range $2n - i$ adds zero elements (for $n - i <
+\beta$, $L^\beta$ kills $P^i$, `DecompositionPrimitive.pow_mul_eq_zero`). The corrected form, the
+ring that the basis ($\alpha, \beta \le n - i$) and the table determine, is built in
+`Grothendieck/AlgebraicGeometry/Folder16Phi.lean` (#377): `Phi0 n` $= \prod_{j \le n}
+M_{n-j+1}(\mathbb{Z})$, with `Phi0.phi_mul_phi` (the table), `Phi0.sum_entry`, `Phi0.eq_sum` (free
+on the $\varphi$), `Phi0.act_injective` (faithful on the free module with basis $\varepsilon_{j,\beta}$)
+and `Phi0.closure_L₀_Λ₀` ($\Phi_0 = \mathbb{Z}[L_0, \Lambda_0]$, via `HomPhi0.e_eq_poly`:
+$\varphi^{\beta,\alpha}_j = \Lambda^{n-j-\beta}(1 - \Lambda L)L^{n-j}(1 - L\Lambda)\Lambda^\alpha$).
+`HomPhi0.ofRingHom`, `HomPhi0.toRingHom` identify the families `HomPhi0` with the ring maps out of
+it.
 
 **16.15 — Proposition (pp. 14–15).** For $\mathcal{E} \subset \operatorname{End}(M^*)$ graded and
 $L \in \mathcal{E}^{(2)}$, equivalent: (i) $L$ satisfies the Lefschetz condition and $\Lambda \in
 \mathcal{E}$; (ii) there is a graded ring homomorphism $\varphi : \Phi_0 \to \mathcal{E}$ with
 $\varphi(L_0) = L$, $\varphi(\pi_i) = \pi_i$. It is then unique and carries $\Lambda_0$,
 $\pi_{i,\alpha}$, $\varphi^{\beta,\alpha}_i$ to their namesakes.
-**Lean:** `proposition_page_14`, `lefschetz_of_homPhi0`, `homPhi0_unique`, `Lefschetz.homPhi0`,
+**Lean:** `Phi0.universel`, `Phi0.universel_unique` in
+`Grothendieck/AlgebraicGeometry/Folder16Phi.lean` (#377, with $\Phi_0$ the ring itself and ring
+maps $u : \Phi_0 \to E$ with values in $\mathcal{E}$);
+`proposition_page_14`, `lefschetz_of_homPhi0`, `homPhi0_unique`, `Lefschetz.homPhi0`,
 `Lefschetz.elem_mul_elem` in `Grothendieck/AlgebraicGeometry/Folder16Graduation.lean`; `pseudo_inverse_unique` in
 `Grothendieck/AlgebraicGeometry/Folder16.lean`. Status: *proved*, in the ring form, with
 $\Phi_0$ given by its basis and table (16.14). (i) ⇒ (ii): $\varphi^{\beta,\alpha}_j \mapsto
@@ -705,9 +715,9 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.11 | 12–13 | Remarque, (6.14), (6.15) | $L$, $\pi_i$ determine $\Lambda$, $\pi_{i,\alpha}$ | — | `decomposition_primitive_unique`, `pseudoInverse_unique_of_formules`, `pseudo_inverse_unique_degre` | proved | No $\Lambda L \Lambda = \Lambda$ needed. |
 | 16.12 | 13 | Question | synthetic relations in $L$, $\Lambda$ | — | — | not formalised | A question; open on the page. |
 | 16.13 | 13 | n° 7 | exterior model satisfies (6.1), $\Lambda_0$ associated | — | `lambda0_L0_un_ne_un`, `not_exists_xi₀_pow_mul_eq_vol`, `L₀_pow_ne_vol` | refuted | For $n \ge 2$; attribute says p. 16. |
-| 16.14 | 14 | n° 7 | $\Phi_0$ free on $\varphi^{\beta,\alpha}_i$ | — | `HomPhi0`, `DecompositionPrimitive.pow_mul_eq_zero` | partial | Range $n - i$; free module not built. |
-| 16.15 | 14–15 | Proposition | Lefschetz ⇔ hom $\Phi_0 \to \mathcal{E}$, unique | — | `proposition_page_14`, `homPhi0_unique` | proved | $\Phi_0$ by its basis and table. |
-| 16.16 | 16 | Cor. | $u$ unique; existence criterion | — | `cor_page_16_tel_quel`, `seule_famille_fausse`, `proposition_page_14`, `homPhi0_unique`, `unicite_lefschetz` | corrected | Uniqueness of the $\pi_i$ by (1.1), (1.3) false (as p. 9 (v)); $(w_iL^{n-i} - 1)\pi_{2n-i}$ misprint. |
+| 16.14 | 14 | n° 7 | $\Phi_0$ free on $\varphi^{\beta,\alpha}_i$ | — | `HomPhi0`, `DecompositionPrimitive.pow_mul_eq_zero`, `Phi0.phi_mul_phi`, `Phi0.eq_sum`, `Phi0.closure_L₀_Λ₀` | corrected | Range $n - i$; the ring built (#377). |
+| 16.15 | 14–15 | Proposition | Lefschetz ⇔ hom $\Phi_0 \to \mathcal{E}$, unique | — | `proposition_page_14`, `homPhi0_unique`, `Phi0.universel`, `Phi0.universel_unique` | proved | Also with $\Phi_0$ the ring itself (#377). |
+| 16.16 | 16 | Cor. | $u$ unique; existence criterion | — | `cor_page_16_tel_quel`, `seule_famille_fausse`, `proposition_page_14`, `homPhi0_unique`, `unicite_lefschetz`, `Phi0.universel_unique` | corrected | Uniqueness of the $\pi_i$ by (1.1), (1.3) false (as p. 9 (v)); $(w_iL^{n-i} - 1)\pi_{2n-i}$ misprint. |
 | 16.17 | 16 | Question, « Non » | $L$ alone does not fix $u$ | — | `question_non` | proved | Conjugation by $1 + L$. |
 | 16.18 | 17 | n° 8 | necessary conditions $L^n \neq 0$ … | — | `Lefschetz.conditions_necessaires` | proved | All six equivalent; both readings hold. |
 | 16.19 | 17 | N.B. | duality $L \leftrightarrow \Lambda$ | — | `Lefschetz.dual`, `dualite` | proved | Reversed grading, no opposite ring. |
