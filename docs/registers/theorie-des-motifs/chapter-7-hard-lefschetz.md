@@ -648,7 +648,7 @@ $H^i$. Range: the page has $1 \le i \le n$ (Book II: $1 \le i < n$ or $\le n$, d
 `corollaire_page_50` has $i < n$. Both cover the degrees $0, \dots, n - 1$ if $\zeta^i$ is read as
 $H^{n-i} \to H^{n+i}$ (index from the middle); read literally as $H^{2n-i} \to H^i$, the page's
 range would miss $i = 0$ and its $i = n$ would be trivial. `corollaire_page_50_le` takes $i \le n$
-in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes nothing.
+in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes nothing. The consequence $C(X, \xi) \Rightarrow A(X, \xi)$ (if $\Lambda$ keeps the algebraic classes, $L^{n-2r} : C^r \to C^{n-r}$ is bijective) is `Systeme.bijOn_classes` in `Grothendieck/AlgebraicGeometry/Folder16ConditionA.lean` (GAP #353, A7, #369), untagged: the page does not write it.
 
 ### Not in the count
 
@@ -721,7 +721,7 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd`, `aZero_even_of_corrected`, `aZeroSection_of_aZero_even`, `Model.aZero_iff_aZeroSection`, `aZero_odd_iff_split` | partial | $n$ odd: given $A'^0$, $A''^0$, $A^0$ ⇔ the splitting (an extra assumption); $n$ even, $2i = n$ (correction of the index): $A^0(X)$ ⇔ $A^0(Y)$ given $A'^0$, $A''^0$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | `p1p1_typedProposition_false`, `Model.corrected_mp`, `Model.bX_iff_with_section`, `Model.correctedProposition_iff`, `corrected_not_formal`, `Model.aZero_iff_finrank_le` | refuted | False as typed: $C(\mathbb{P}^1)$, not $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ (Lean). Corrected index $2i = n$, in a model: « ⇒ » proved; « ⇐ » needs $A^0(Y_T)$, which the model's hypotheses do not give; open for cycles (Problem 5). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.50 | 50–54 | Lemme | ring containing the Lefschetz inverses | — | `lefschetz_of_transposition`, `lemme_page_50` | proved | True; his step on $\zeta^{n-k}T_k$ fails. |
-| 16.51 | 50 | Corollaire | « $L$ » algebraic ⇔ inverses algebraic | — | `corollaire_page_50`, `corollaire_page_50_le` | proved | $\zeta^{n-i}$ for $\zeta^i$; page $1 \le i \le n$, Lean $i < n$ and $i \le n$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.51 | 50 | Corollaire | « $L$ » algebraic ⇔ inverses algebraic | — | `corollaire_page_50`, `corollaire_page_50_le`, `Systeme.bijOn_classes` | proved | $\zeta^{n-i}$ for $\zeta^i$; page $1 \le i \le n$, Lean $i < n$ and $i \le n$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 
 ## 5. Divergences and doubts
 
