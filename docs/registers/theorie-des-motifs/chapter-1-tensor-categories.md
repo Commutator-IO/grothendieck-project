@@ -790,9 +790,15 @@ must send an odd line to a line. Known (Deligne 2002).
 **10.114 — 8) (pp. 121–122).** Twisted fibre functors; $F$ through $\mathrm{Gradf}(k)$ ↔ $A \to
 k[T^{\pm1}]$ ↔ projectors $\pi_i$; ⊗ with a), b) ⟺ algebra on $A$ with $A \to k[T^{\pm1}]$
 multiplicative; $\Delta(\pi_i) = \sum_{j+k=i} \pi_j \otimes \pi_k$; symmetry ⟺ $A$ anticommutative
-for the operator grading. Status: *not formalised*: the factorisation through $\mathrm{Gradf}(k)$ as
-projectors $\pi_i$ and the anticommutativity condition need comodules over $k[T, T^{-1}]$ and super
-(co)algebras; the parenthesis « il y aurait lieu de prouver » is left open on the page. Known in the
+for the operator grading. **Lean:** `koszul_hom_iff`, `twist_theta_tmul`. Status: *partial*. On the
+finite comodules over $A$ with a tensor law (#353 B5): with the even and odd projectors $\pi^\pm \in
+U$ and $\Theta = \pi^+\otimes\pi^+ + \pi^+\otimes\pi^- + \pi^-\otimes\pi^+ - \pi^-\otimes\pi^-$
+(the margin of p. 125), $\tau \circ \Theta$ is the Koszul flip on homogeneous elements, and it is a
+morphism of $\underline{C}$ for all $X$, $Y$ iff $\Theta\Delta(u) = \Delta(u)'\Theta$ for all $u$.
+Not formalised: the factorisation through $\mathrm{Gradf}(k)$ as a coalgebra map $A \to k[T^{\pm1}]$,
+and the page's own form, $A$ « anticommutative » for the operator grading (on coefficients of
+bidegrees $(p, q)$, $(p', q')$ it reads $(-1)^{pp'}ab = (-1)^{qq'}ba$); the parenthesis « il y aurait
+lieu de prouver » is left open on the page. Known in the
 language of super-tannakian categories (Deligne 2002).
 
 **10.115 — 9) (p. 122).** The ⊗-automorphisms of the forgetful functor are the $g \in U$ with
@@ -811,8 +817,12 @@ permettra pas de reconstituer la situation ».
 
 **10.116 — p. 123.** $\underline{C} \simeq \mathrm{Rep}_k(G)$ described by $G$, the grading
 $\mathbb{G}_m \to G$ and Koszul compatible with $G$; car. 2 no restriction; sufficient: $\mu_2 \to
-G$ central. Status: *not formalised*; known (Deligne 2002, super-tannakian categories with parity
-element).
+G$ central. **Lean:** `koszul_hom_of_central`. Status: *partial*. The sufficiency is proved on finite
+comodules (#353 B5): if $A$ is commutative and $\pi^+$, $\pi^-$ are central in $U$ (« la
+décomposition … en composants pairs et impairs soit invariante sous $G$ »), the Koszul symmetry is a
+morphism; no hypothesis on the characteristic is needed in that form. Not formalised: the
+description of $\underline{C} \simeq \mathrm{Rep}_k(G)$. Known (Deligne 2002, super-tannakian
+categories with parity element).
 
 **10.117 — 10) (p. 123).** For semisimple motives the gradings come from the category (algebraic
 Künneth components) — « On respire ! »; the $H^\bullet$ are twisted fibre functors. Status:
@@ -830,8 +840,11 @@ condition (Deligne 1990, 2002); false in characteristic $p$ without more (Verlin
 $\sigma(\Delta u)\sigma^{-1} = (\Delta u)'$; unit: $(\mathrm{id} \otimes \varepsilon)(\sigma) =
 (\varepsilon \otimes \mathrm{id})(\sigma) = 1$; hexagon « du style » $(\mathrm{id} \hat\otimes
 \Delta)(\sigma) = \sigma^{12}\sigma^{13}$; graded case $\sigma = \pi^+\otimes\pi^+ +
-\pi^+\otimes\pi^- + \pi^-\otimes\pi^+ - \pi^-\otimes\pi^-$. Status: *not formalised*: $\sigma \in (U
-\hat\otimes U)^*$ lives in the topological setting; the order of the factors in the hexagon is a
+\pi^+\otimes\pi^- + \pi^-\otimes\pi^+ - \pi^-\otimes\pi^-$. **Lean:** `twist_hom_iff`. Status:
+*partial*. On finite comodules, with $\sigma \in (A \otimes A)^*$ (no topology; #353 B5): the flips
+$\tau \circ \sigma$ are morphisms for all $X$, $Y$ iff $\sigma\Delta(u) = \Delta(u)'\sigma$ for all
+$u$. Not formalised: $\sigma \in (U
+\hat\otimes U)^*$ in the topological setting; the order of the factors in the hexagon is a
 convention (quasi-triangular structures, Drinfeld), which is why he does not guarantee it. The
 graded case is the Koszul sign $(-1)^{ij}$. The unit condition as typed, « $\varepsilon \in 1 + U^+
 \hat\otimes U^+$ », is a slip for $\sigma$ (errata).
@@ -1465,13 +1478,13 @@ pp. 115–116).
 | 10.111 | 120–121 | 3 | 7) graded modules | — | — | not formalised | comodules over $k[T,T^{-1}]$ |
 | 10.112 | 121 | 3 | Künneth, Koszul | — | — | not formalised | |
 | 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one`, `two_eq_zero_of_braided` | partial | false in char. 2; in char. $\ne 2$ proved for any braided category with an object of self-symmetry $-1$ (#353 B6); the Koszul category itself not built |
-| 10.114 | 121–122 | 1 §5.7, 2 | 8) twisted | — | — | not formalised | comodules, super algebras; his gap stays |
+| 10.114 | 121–122 | 1 §5.7, 2 | 8) twisted | — | `koszul_hom_iff`, `twist_theta_tmul` | partial | on finite comodules: Koszul symmetry a morphism iff $\Theta\Delta(u) = \Delta(u)'\Theta$ (#353 B5, with the margin of p. 125); « anticommutative » form and his gap not formalised |
 | 10.115 | 122 | 2 | 9) group-likes | — | `acts_monoidally_iff`, `unitAct_eq_one_iff`, `pointEquiv`, `pointRepEquiv` | partial | elementwise criterion; on finite comodules, unital ⊗-endomorphisms of $F \otimes R$ ≃ unital multiplicative $A \to R$, represented by a quotient of $A$ (#353 B3); monoid structure not formalised |
-| 10.116 | 123 | 2 | $\mu_2$ central | — | — | not formalised | Deligne 2002 |
+| 10.116 | 123 | 2 | $\mu_2$ central | — | `koszul_hom_of_central` | partial | sufficiency proved ($A$ commutative, $\pi^\pm$ central; #353 B5); $\mathrm{Rep}_k(G)$ description not formalised |
 | 10.117 | 123 | 3 | 10) motives | standard conj. C | — | conjecture | [map: S2](conjectures.md#s2-standard-conjecture-of-künneth-type) |
 | 10.118 | 124 | 3 | Koko on motives | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 10.119 | 124 | 5 | 11) gerbes | — | — | conjecture | char. 0 settled [map: Q](conjectures.md#q-questions-on-tensor-categories) |
-| 10.120 | 125 | 2 | symmetry data $\sigma$ | — | — | not formalised | topological $U \hat\otimes U$; factor order a convention |
+| 10.120 | 125 | 2 | symmetry data $\sigma$ | — | `twist_hom_iff` | partial | on finite comodules (#353 B5): $\tau\circ\sigma$ morphisms iff $\sigma\Delta(u) = \Delta(u)'\sigma$; the rest in B4 |
 | 10.121 | 126–127 | 2 | base change | — | — | not formalised | torsors |
 | 10.122 | 128 | 2 | Question | — | `twisted_group_algebra_not_comm`, `pauli_not_coboundary` | refuted | answered no on p. 130 |
 | 10.123 | 128 | 2 | $\tau$ invariant | — | — | conjecture | contradicted p. 130 [map: Q](conjectures.md#q-questions-on-tensor-categories) |
