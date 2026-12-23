@@ -16,6 +16,7 @@ false statements found and the fresh-reader reviews.
 | [*Groupes de Witt et formes quadratiques, groupes formels*](groupes-de-witt/README.md) | 133 | GAP issue [#319](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/319) |
 | [*Polygones réguliers et polynômes cyclotomiques*](polygones-cyclotomie/README.md) | 78 | GAP issue [#320](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/320) |
 | [*Icosaèdres, bi-icosaèdres et algèbres d'Azumaya de rang 4*](icosaedres-azumaya/README.md) | 83 | GAP issue [#324](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/324) |
+| [*Formes quadratiques*](formes-quadratiques/README.md) | 84 | GAP issue [#333](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/333) |
 
 The registers were kept in
 [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) (GAP)
