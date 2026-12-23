@@ -37,6 +37,16 @@
 %   checked in GrothendieckArchivesProofs PR #111) is fixed-point-free but not
 %   the flag set of an admissibly filtered surface, so the image is too large
 %   already for n = 2.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-23 — answers to the fresh-reader
+%   review of the register (docs/registers/cartes-cellulaires/review/chapter-1.md):
+%   p. 25, the page restates the class, it does not take the claim back; p. 38,
+%   « librement » written above the struck « sans pts fixes » (facsimile), and
+%   the summary below brought in line with the 2026-12-11 footnote; p. 50,
+%   « peut » perhaps struck; p. 57-58, the clause on u_epsilon read as a doubt
+%   (it fits sigma, not u); p. 60, the mark after « 10 classes »; p. 61, the
+%   injection into P(E) also needs that two points of the boundary on one line
+%   are equal or opposite; pp. 49, 50, 61, 62 footnoted with the Lean
+%   (Folder76CubeFaces.lean, GAP #391).
 % The folder was read whole, its four batches together; this is one document
 % for the shelfmark. It was made on Opus 5.5 and has not been measured against
 % the reference reading of folder 115 (made on Opus 5). The four
@@ -103,8 +113,9 @@
 %   (boundary of a triangle); (a') + (d) does not give (a) (example).
 % - p. 35: « n-admissible » for (n-1)-admissible. p. 37: sigma_1 ... sigma_{n-2}
 %   for sigma_0 ... sigma_{n-2}.
-% - p. 38, Th. 1: the essential image as stated is right only for n <= 2; for
-%   n >= 3 cell boundaries and vertex links must be spheres (p. 42 says so).
+% - p. 38, Th. 1: the essential image as stated is too large already for n = 2
+%   (the two-dart example); for n >= 3 cell boundaries and vertex links must
+%   be spheres (p. 42 takes the essential image up again as a programme).
 % - p. 45: the formula for P_{G/B} is inverted.
 % - p. 50: Isom_proj = Isom_aff fails for n = 1. p. 53: the centre of Aut(C) is
 %   {1, sigma} for every n >= 1. p. 54: sigma_i, 0 <= i <= n-1 (not 1..n).
@@ -968,7 +979,7 @@ simplexe, et tel que deux sommets comparables soient joints par une arête. Les
 drapeaux de $\mathfrak{X}$ sont ceux où, de plus, toute partie totalement
 ordonnée est un simplexe.\footnote{La page commence par « les $(D_*, \prec)$
 obtenus sont ceux pour lesquels on a, en plus de (a), (b), (c), la condition
-(d) », puis se reprend : « Donc il faut prendre les multiplicités simpliciales
+(d) », puis reformule la même classe, sans la retirer : « Donc il faut prendre les multiplicités simpliciales
 avec une structure d'ordre sur l'ensemble des sommets, induisant un ordre
 total sur chaque simplexe, et \ldots\ (sur les simplexes seulement\ldots ».
 Le bord d'un triangle $\{0 < 1 < 2\}$ satisfait (a) à (d) et ne vient d'aucun
@@ -1215,7 +1226,10 @@ et induit un foncteur pleinement fidèle
 dont l'image essentielle est formée de $G_n$-ensembles finis où les $\sigma_i$
 opèrent sans point fixe.\footnote{« Isotypique » se lit à la page 38,
 « isotopique » à la page 39 ; c'est la catégorie dont les morphismes sont les
-classes d'isotopie. La page affirme que l'image essentielle est formée
+classes d'isotopie. Les derniers mots, « sans pts fixes », sont barrés et
+« librement » est écrit au-dessus (fac-similé ; notre transcription barre les
+deux, la seconde garde « librement ») ; pour des involutions c'est la même
+chose. La page affirme que l'image essentielle est formée
 \emph{des} $G_n$-ensembles où les $\sigma_i$ opèrent sans point fixe. C'est
 déjà trop large pour $n = 2$. Dans l'exemple à deux brins (Alayrangues,
 Daragon, Lachaud et Lienhardt, 2008, § 2.4 et fig.~14), $F = \{a, b\}$ avec
@@ -1517,7 +1531,9 @@ La page ajoute qu'on peut remplacer les isomorphismes affines par les
 isomorphismes projectifs.\footnote{C'est vrai pour $n \geqslant 2$, les
 sommets du cube contenant alors un repère projectif, faux pour $n = 1$ : les
 homographies de la droite qui fixent les deux extrémités d'un segment forment
-un groupe à un paramètre qui préserve le segment.}
+un groupe à un paramètre qui préserve le segment. Dans « on peut aussi
+écrire », le mot « peut » est peut-être barré (la seconde transcription le
+barre ; le trait est douteux sur le fac-similé), sans changer l'affirmation.}
 
 \textbf{Corollaire.} Les faces d'un cube sont des cubes.
 
@@ -1693,7 +1709,12 @@ $u_I$ est un cycle sur $I$, de longueur $n$. Il y a alors deux cas :
   \item[a)] $\mathbb{B}$ est réunion de deux orbites de $u$, chacune une
   section de $\mathbb{B} \to I$ ; si $\varepsilon$ est l'ensemble de ces deux
   orbites, $\mathbb{B} \simeq \varepsilon \times I$ et $u = \mathrm{id}_\varepsilon
-  \times u_I$ ;
+  \times u_I$ ;\footnote{Sur le fac-similé, le premier facteur de la formule
+  de la page 57 est surchargé et un $\mathrm{id}_I$ est barré devant $u_I$ ;
+  la page 58 poursuit « où $u_\varepsilon$ est la perm.\ non identique de
+  $\varepsilon$ ». Cette clause ne convient pas à $u$, qui fixe les deux
+  orbites ; elle convient à $\sigma = u_\varepsilon \times \mathrm{id}_I$,
+  qui les échange, et reste peut-être d'un premier état de la formule.}
   \item[b)] le « cas tordu » : $\mathbb{B}$ est une seule orbite, de longueur
   $2n$, et $u^n = \sigma$. La situation est déterminée à isomorphisme près
   par $n$.
@@ -1748,8 +1769,9 @@ marge le signe du déterminant et le cardinal de la classe :
 partitions de poids total 3, et les cardinaux font $8 + 8 + 4 \cdot 6 + 1 + 3
 + 3 + 1 = 48$. Les cinq classes de signe $+$, de cardinaux $1, 8, 3, 6, 6$,
 sont celles de $\mathfrak{S}_4$.\footnote{Le décompte de contrôle et le
-rapprochement avec $\mathfrak{S}_4$ sont les nôtres ; la page met un point
-d'interrogation après « 10 classes ». Pour le 3-cycle, la page note que la
+rapprochement avec $\mathfrak{S}_4$ sont les nôtres. Après « 10 classes »
+(le « 10 » surchargé sur un « 14 »), un petit signe que notre transcription
+lit comme un point d'interrogation, la seconde comme une virgule. Pour le 3-cycle, la page note que la
 relation entre cas tordu et non tordu, par composition avec l'antipodie, vaut
 « chaque fois que la dimension $n$ est impaire » : pour un cycle de longueur
 impaire, changer tous les signes change le signe total. Dans le cas
@@ -1803,8 +1825,12 @@ décomposition de $\partial C$ en faces ouvertes passe au quotient :
 \[
   \widetilde{C} = \partial C/\sigma = \coprod_{F \in \Phi^{**}/\sigma} p(F) .
 \]
-Chaque face fermée $\overline{F}$ s'injecte dans $P(E)$, puisque $\overline{F}
-\cap \sigma\overline{F} = \emptyset$ (page 53), et
+Chaque face fermée $\overline{F} \neq C$ s'injecte dans $P(E)$ : deux points
+de $\partial C$ sur une même droite issue du centre sont égaux ou opposés, et
+$\overline{F} \cap \sigma\overline{F} = \emptyset$ (page 53),\footnote{Vérifié
+en Lean : \texttt{injOn\_span\_singleton} (\texttt{Folder76CubeFaces.lean},
+GrothendieckArchivesProofs \#391), une coordonnée valant $\pm 1$ sur toute la
+face.} et
 \[
   p(\overline{F}) \cap p(\overline{F'}) = p(\overline{F} \cap \overline{F'})
   \cup p(\overline{F} \cap \sigma\overline{F'}) ,
@@ -1828,7 +1854,11 @@ est injectif sur $\overline{F}$.} Enfin
 une arête du carré est dans l'image de l'arête opposée. C'est vrai pour les
 classes modulo $\sigma$, qui sont les cellules de $\widetilde{C}$ : $\overline{F}$,
 connexe, est dans la réunion disjointe de $\overline{F'}$ et de
-$\sigma\overline{F'}$ si et seulement s'il est dans l'une d'elles.}
+$\sigma\overline{F'}$ si et seulement s'il est dans l'une d'elles. La forme
+écrite est réfutée en Lean (\texttt{page62}, \texttt{Folder76Projective.lean})
+et la forme corrigée y est démontrée pour toutes les faces du cube
+(\texttt{image\_span\_singleton\_subset\_iff}, \texttt{Folder76CubeFaces.lean},
+GrothendieckArchivesProofs \#391).}
 
 On obtient une décomposition de $P_{\mathbf{R}}(E)$ en cellules
 topologiques dont les cellules fermées sont plongées, deux cellules fermées

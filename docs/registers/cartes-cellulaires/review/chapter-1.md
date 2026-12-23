@@ -302,3 +302,46 @@ Counts: 93 *faithful*, 16 *faithful with remarks*, 3 *to correct* (76.40, 76.54,
   row, and the struck Proposition of p. 53 is rightly outside the count.
 - Evidence: our transcription, labels of every page; pp. 45–62 read whole.
 - Action: add the remark of p. 53 to 76.83's Notes.
+
+## Answers
+
+23 December 2026, GAP [#391](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/391)
+(squash-merged as `cc1ae43`) and the edition commit that adds this section. Each point was checked
+against both transcriptions, the Lean on GAP `origin/main` and, for pp. 38, 50, 57 and 60, the
+facsimile (viewed only, nothing kept). Transcription points are in `review/transcriptions.md` for
+the next revision of `transcripts/76/`, which is not edited from the register; the modern reading
+`76.modern.tex` is corrected where the review shows it wrong (pp. 25, 38, 50, 57–58, 60, 61, and
+its summary of Th. 1, which still said « right only for `n ≤ 2` »).
+
+| Item | Answer |
+|---|---|
+| 76.54, M2 | Accepted. *Partial* → *not formalised*: nothing of Th. 1 is in Lean, and the two-dart file is a check of an AI-produced paper (checked by no person), named in the Notes as a lead with `card_F_one`, never as evidence. The row now has « Soit `n ≥ 1` », the divergence on the last words, and p. 42 (Th. 7) as his own reopening of the essential image. On the facsimile « librement » is written above the struck « sans pts fixes », unstruck, as Book IV reads. Section III, errata « Not counted false » and the modern reading (footnote and header summary) follow. |
+| 76.40, M3 | Accepted. Both transcriptions read « Donc il faut prendre … » as a restatement of the same class, breaking off; the page takes nothing back. The note now gives the ambiguity (necessary condition, right; characterisation, false for the boundary of a triangle) as the reason it is not counted false. No refutation added: the page does not assert the characterisation reading as finally written. The modern reading's « se reprend » is corrected. |
+| 76.66, M1 | Accepted, by a Lean statement. New `faceSet_subset_faceSet_iff` (`76, 49`): the face of `t` lies in the face of `s` iff `t` extends `s`, so the bijection of `isFaceOf_cube_iff` / `faceEquiv` reverses the order. `isFaceOf_cube_iff` is retagged `76, 49` (was `52–53`; nothing renamed), and the file's module doc names p. 49. *Ready* → *proved*; the Notes say faces are closed in Lean where the page's `F(I′)` is the open face. |
+| 76.67, M1 | Accepted, by Lean statements. `facetSection`, `faceSet_facetSection_injective` and `exists_facetSection` (`76, 49`): the elements of `𝔹` are the facets; `disjoint_faceSet_facetSection_iff` (`76, 49`): the facets not meeting the facet of `(i, b)` are exactly that of `(i, ¬b)`, which is `σF` (`flip_facetSection`). *Ready* → *proved*; the parenthesis on the supporting hyperplanes (uncertain reading) is not formalised and said so. |
+| 76.72, M1 | Accepted, by a Lean statement. `faceEmbed_injective_and_image` (`76, 50`): the face of `s` is the image of `[−1, 1]^d`, `d = #{i ∣ s i = none}`, by an injective affine map (`faceEmbed`). *Ready* → *proved*. |
+| 76.106, M1 | Accepted, by a Lean statement. `injOn_span_singleton` (`76, 61`): for a face `F̄ ≠ C`, `x ↦ ℝx` is injective on `F̄` (a coordinate is constant `±1` on `F̄`, `exists_coord_of_ne_cube`). *Ready* → *proved*. The modern reading gave only `F̄ ∩ σF̄ = ∅` as the reason; it now adds that two points of `∂C` on one line are equal or opposite. |
+| 76.79, 76.80, 76.82, 76.83, M1 | Accepted: *ready* → *proved* with `neg_mem_faceSet_iff`, `neg_notMem_of_ne_cube`, `faceCountDim_eq`, `sum_neg_one_pow_mul_faceCountDim` in the Lean column. |
+| 76.73 | Accepted: the Notes say that the passage to the flags of the convex cube goes through 76.66, whose order is now in Lean, and that the bijection of maximal chains with complete flags is not one Lean statement. *Proved* kept. |
+| 76.109, M8 | Accepted, by a Lean statement. `image_span_singleton_subset_iff` (untagged, a correction): `p(F̄) ⊂ p(F̄′)` iff `F̄ ⊂ F̄′` or `F̄ ⊂ σF̄′`, for all faces of the cube. *Refuted* → *corrected*, with `page62` as the refutation of the form written; errata and modern reading updated. |
+| M4 (a) | Accepted. `signed_injective` (76.69), `stdFlag` (76.78) and `antipody_commute` (76.81) are helpers and move to the Notes; those rows keep their tagged statements. For 76.87, `ncard_setOf_isOrientation` is now tagged `76, 54`, as the page's count under the two hypotheses it needs (connected flag graph, one orientation), and its file's doc says so; `isBalancedPartition_flagGraph_iff` and `exists_isOrientation_of_involutions` move to the Notes. *Partial* kept. |
+| M4 (b) | Accepted for five: `Folder76.not_prec_self`, `prec_of_mem`, `flagSS_prec_iff`, `flagSS_prec_trans` are cited in 76.43 (they prove « `i < j` and a common majorant » and its semi-simplicial form), `triangleBoundary_trans` in 76.36 (with `triangleBoundary_not_hornFill`). `card_F_one` belongs to the two-dart check of an AI-produced paper and is named in the Notes of 76.54 only; its tag (like those of the five other declarations of that file) is the Literature file's own and is not cited as a proof. |
+| M4 (c) | Accepted: the Lean columns of 76.18 and 76.51 are now « — », the two-dart instances in the Notes. |
+| M4 (d) | Accepted: `isFaceOf_cube_iff` now `76, 49`; `IsFlagGeom`, `isFlagGeom` now `76, 20–21` ((1) and `D_d ≃ 𝔓^*(Δ_m)` on p. 20, (a) written on p. 21). |
+| M4 (e) | Moot: no row is *ready* now. |
+| M4 (f) | Accepted: the list is under « ### Outside the count » at the end of § 3. |
+| M5 | Accepted, with one disagreement. Three rows added to `review/transcriptions.md` (pp. 38, 50, 60) and the p. 50 agreement amended. On the facsimile: p. 38 as the review says; p. 50, a horizontal stroke runs through « peut », which may be the pen line of the word or a striking (the review read it as written): left undecided; p. 60, the mark after « 10 classes » is small and can be read either way, and « 10 » is written over a « 4 ». The rows 76.54, 76.71, 76.100 point to them; no verdict changes. |
+| M6, 76.61 | Accepted: « refutation and corrected form proved for `GL₂` » in the Notes and errata, and the `GP(2)` case by hand (`(1 − q)²/((1 − q²)(1 − q³))` against `(q + 1)(q² + q + 1)`). Not added in Lean. |
+| M7, 76.93 | Accepted. On the facsimile p. 57 reads `u = id_ε × [id_I struck] u_I`, the first factor overwritten, and p. 58 « perm. non identique » (after a struck « autom. »). The Notes, `review/transcriptions.md` and a new footnote of the modern reading give the review's reading as a doubt: the clause fits `σ = u_ε × id_I`, not `u`. |
+| M9, 76.103 | Accepted: injectivity from `page60` and `page54`; `card_centralizer` gives `48`, and `card Aut⁺(C) = 24` is by hand. |
+| M10 | No action asked; none taken. |
+| M11, 76.60, 76.83 | Accepted: the `SL(3, 𝔽_q)` line is said covered in 76.60; the remark « valable … pour tt polyèdre convexe » is in 76.83's Notes (right, not formalised). |
+| 76.18, 76.51 | See M4 (c). |
+| 76.31 | See M4 (d). |
+| 76.87 | See M4 (a). |
+| 76.100, 76.71 | See M5. |
+
+New totals for folder 76: proved 20, corrected 2, refuted 1, partial 18, not formalised 70,
+reading to check 1, ready 0; 112 rows. `python3 scripts/check_register.py --gap` on a detached
+worktree of GAP `origin/main` (`cc1ae43`, which contains #391): OK for this register (7 Lean
+files, 213 declarations, 64 citations, 112 statements).

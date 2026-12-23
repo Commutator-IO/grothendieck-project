@@ -5,9 +5,10 @@ folder 76: 62 facsimile pages, of which 54 carry mathematics (pp. 1, 10, 14, 34,
 blank, p. 43 is a cover). Lean: `Grothendieck/Combinatorics/Folder76.lean` (pp. 20–28, before
 this register), `Grothendieck/Combinatorics/Folder76Orientations.lean` (p. 54, GAP #339),
 `Grothendieck/Combinatorics/Folder76Hyperoctahedral.lean`, `Grothendieck/GroupTheory/Folder76FiniteGroups.lean`
-(GAP #354) and `Grothendieck/Geometry/Folder76Projective.lean` (GAP #355), with the two-dart example
-of `Literature/Combinatorics/Alderliefste2612_00478TwoDarts.lean`. GAP PR #343 (open) adds
-`Grothendieck/Combinatorics/Folder76CubeFaces.lean`; the rows it settles are *ready*. Issues #304
+(GAP #354), `Grothendieck/Geometry/Folder76Projective.lean` (GAP #355) and
+`Grothendieck/Combinatorics/Folder76CubeFaces.lean` (GAP #343, with the answers to the review in
+GAP #391), with the two-dart example of `Literature/Combinatorics/Alderliefste2612_00478TwoDarts.lean`
+(a check of an AI-produced paper, checked by no person: a lead, never evidence). Issues #304
 (folder 76) and #356, method of #203 and #235.
 [Back to the register](README.md).
 
@@ -44,12 +45,14 @@ Mathlib has posets, simplicial objects, group actions, finite fields and the car
 It does not have regular CW complexes or the geometric realisation of a poset or of a
 semi-simplicial set as a topological space, cellular or admissibly filtered spaces, isotopy
 categories, recognition of manifolds and spheres, faces and flags of convex polytopes (lean-pool's
-KalaiD5 has faces; GAP PR #343 uses it for the cube), Euler–Poincaré for polytopes, the
+KalaiD5 has faces; GAP #343 uses it for the cube), Euler–Poincaré for polytopes, the
 hyperoctahedral group with its signed cycle types, Chevalley groups and Bruhat cells, or
 projective general linear groups. The Lean therefore proves: the combinatorics of pp. 20–28 in
 general (before this register); the cube on its maquette, for every `n` (automorphisms, order,
-centre, flags, the Proposition of p. 60); counts over finite fields of p. 45; two
-counterexamples (pp. 50, 62). Most of pp. 2–19 and 35–42, written about topological spaces,
+centre, flags, the Proposition of p. 60); the faces of the convex cube `[−1, 1]ⁿ` (faces ↔ partial
+sections with the order, facets, faces are cubes, `c_d`, Euler–Poincaré, the antipody, the
+injection into `P(E)`); counts over finite fields of p. 45; two counterexamples (pp. 50, 62),
+with the corrected form of p. 62. Most of pp. 2–19 and 35–42, written about topological spaces,
 categories and functors that are only sketched, is *not formalised*.
 
 ## 2. Setting and notation
@@ -64,7 +67,7 @@ categories and functors that are only sketched, is *not formalised*.
 | (a), (b), (c), (2°), (2 bis) | lower sets simplices; common majorant; total on `I_d`; transitivity of `≺`; horn filling | `Grothendieck.Folder76.Sommets.IsVertexOrder`, `Grothendieck.Folder76.Sommets.NonSingular.HornFill` |
 | `D(H) = X/N_H`, drapeaux de type `H` | the flag presheaf of a `G`-set | `Grothendieck.Folder76.D`, `Grothendieck.Folder76.res` |
 | `(𝔹, σ)`, maquette; `I = 𝔹/σ` | a set with a free involution; its orbits | `Grothendieck.Folder76Hyperoctahedral.antipody` (`𝔹 = Fin n × Bool`) |
-| section partielle, `Spd`, `Fac(C)`, `Comb(C)` | partial section; face poset | — (GAP PR #343) |
+| section partielle, `Spd`, `Fac(C)`, `Comb(C)` | partial section; face poset | `Grothendieck.Folder76CubeFaces.faceSet`, `Grothendieck.Folder76CubeFaces.faceEquiv` |
 | `Aut((𝔹, σ))`, `𝔖_I · {±1}^I`, `G₀` | hyperoctahedral group `{±1}ⁿ ⋊ 𝔖_n` | `Grothendieck.Folder76Hyperoctahedral.signed` |
 | `Drap(C)`, `Rep(C)` (« repères ») | complete flags of faces | `Grothendieck.Folder76Hyperoctahedral.IsFlag` |
 | antipodisme, symétrie `σ` | central symmetry `-id` | `Grothendieck.Folder76Hyperoctahedral.antipody` |
@@ -104,15 +107,19 @@ transcriptions; the boundary of a triangle satisfies (2°) and not (2 bis)
 (a) (76.42, `flagSS_isFlagGeom`), the relation `≺` is transitive for every `G`-set (76.43,
 `prec_trans`), by the Lemma (76.44, `flag_lemma`, `mem_mul_of_split`), proved under the margin's
 two hypotheses, weaker than the statement's. The remarks of p. 25 on Ex 1 (76.40, 76.41) are
-taken back by the page itself or hold only one way (the reading's examples), *not formalised*.
+*not formalised*: the first can be read as a necessary condition (right) or as a characterisation
+(false for the boundary of a triangle), and the page does not say which; the second holds only
+one way (the reading's example).
 
 ### III. Cellular n-maps and the cartographic group (pp. 35–42): 76.49–76.58
 
-Definitions and theorems stated without proof (Th. 1–4; Th. 5–7 named only). The two-dart example
-(`Literature/…/Alderliefste2612_00478TwoDarts.lean`) is a `G₂`-set on which the `σᵢ` act freely
-but which fails the conditions (S) and (R) of a paper's recognition theorem; by that theorem's
-necessity half, not formalised, the essential image claimed in Th. 1 (76.54) is too large already
-for `n = 2`, as the modern reading says. *Partial*.
+Definitions and theorems stated without proof (Th. 1–4; Th. 5–7 named only), all *not
+formalised*. For Th. 1 (76.54) the reading argues that the essential image is too large already
+for `n = 2` (the two-dart example of Alayrangues, Daragon, Lachaud and Lienhardt, 2008), and
+p. 42 takes the essential image up again as a programme (Th. 7). The Lean file
+`Literature/…/Alderliefste2612_00478TwoDarts.lean` checks the combinatorial half of that example
+against the conditions of an AI-produced paper (checked by no person); it bears on Th. 1 only
+through that paper's theorem, which is not formalised, and is named in the Notes as a lead.
 
 ### IV. Asides (pp. 45, 47): 76.59–76.65
 
@@ -127,10 +134,12 @@ formalised.
 
 ### V. The combinatorial cube (pp. 49–62): 76.66–76.112
 
-- **Faces (pp. 49, 53).** Faces ↔ partial sections, the antipody on faces, `c_d = C(n, d)2^{n−d}`
-  and Euler–Poincaré are GAP PR #343 (`isFaceOf_cube_iff`, `neg_notMem_of_ne_cube`,
-  `faceCountDim_eq`, `sum_neg_one_pow_mul_faceCountDim`): *ready* until it is merged (76.66,
-  76.67, 76.72, 76.79, 76.80, 76.82, 76.83, 76.106).
+- **Faces (pp. 49, 50, 53).** On the convex cube `[−1, 1]ⁿ` (GAP #343, #391): the nonempty
+  closed faces are the faces of the partial sections, and the bijection reverses the order
+  (76.66, `isFaceOf_cube_iff`, `faceSet_subset_faceSet_iff`); the elements of `𝔹` are the facets
+  and `σF` is the unique facet not meeting `F` (76.67); the faces of a cube are cubes (76.72,
+  `faceEmbed_injective_and_image`); the antipody on faces (76.79, 76.80), `c_d = C(n, d)2^{n−d}`
+  and Euler–Poincaré (76.82, 76.83). All *proved*.
 - **Automorphisms, flags, centre (pp. 50–53).** An automorphism of the maquette is a signed
   permutation (76.69, `eq_signed`), of order `2ⁿ n!` (`card_centralizer`); `Aut(C)` is simply
   transitive on the complete flags, of which there are `2ⁿ n!` (76.73, 76.74, `page51`,
@@ -145,10 +154,19 @@ formalised.
   not formalised: Mathlib has cycle types of permutations, not signed cycle types.
 - **The Proposition of p. 60** (76.101, `page60`): for `n ≥ 3`, `u x = ±x` on every vertex forces
   `u = ±1`; the hypothesis `n ≥ 3`, added between the lines, is needed (`page60_two`).
-- **Cube gauche (pp. 61–62).** The intersection formula of p. 61 is overwritten (76.108, *reading
-  to check*). « `p(F̄) ⊂ p(F̄') ⇔ F̄ ⊂ F̄'` » (76.109) fails for two opposite facets (`page62`),
-  *refuted* as written; the figure beside it identifies the opposite sides of the square, and the
-  statement holds for faces up to `σ` (the reading).
+- **Cube gauche (pp. 61–62).** A face `F̄ ≠ C` injects into `P(E)` (76.106,
+  `injOn_span_singleton`). The intersection formula of p. 61 is overwritten (76.108, *reading to
+  check*). « `p(F̄) ⊂ p(F̄') ⇔ F̄ ⊂ F̄'` » (76.109) fails for two opposite facets (`page62`); the
+  figure beside it identifies the opposite sides of the square, and the statement for faces up to
+  `σ` is proved (`image_span_singleton_subset_iff`): *corrected*.
+
+### Outside the count
+
+The blank pages 1, 10, 14, 34, 44, 46, 48 and the cover p. 43; page 5 (struck
+by one long stroke: exact sequences of automorphism groups); the struck lower half of p. 8 (the
+categories `𝒞_n`); the struck first attempt (1) of p. 36; the struck c) of p. 19; the boxed and
+struck Proposition of p. 53 (`F ∩ F′ ≠ ∅` or `F ∩ σF′ ≠ ∅`); the struck lines of pp. 50, 57, 59.
+Programmes not counted: p. 29 a), b); p. 42 « Autres points »; p. 47 subjects 1), 2), 4).
 
 ## 4. Status table
 
@@ -171,7 +189,7 @@ formalised.
 | 76.15 | 6 | Prop: `∣F_*∣` a topological `n`-manifold ⇒ 1, 1′, 2, 2′, 3, 4; « il faut et il suffit » 1, 1′, 2, 2′, 3, 3′, 4 and `∣F(x)∣` a sphere for `α ≥ 3` (modulo Poincaré: simply connected, homology sphere for `α ≥ 5`) |  | — | not formalised | The reading finds the sufficiency false (the suspension of a torus: the upper links must be spheres too). Not counted false: nothing of it is in Lean. |
 | 76.16 | 6–7 | filtered space `X₀ ⊂ ⋯ ⊂ X_n`, differences unions of open balls; its flags `𝒜` under `G_n`, the `σᵢ` free |  | — | not formalised | Definitions. |
 | 76.17 | 7 | Prop: the functor from filtered `n`-manifolds to finite `G_n`-sets with free `σᵢ` is fully faithful; « Déterminer l'image essentielle… plus grande » |  | — | not formalised | The reading: only on the isotopy category. |
-| 76.18 | 7 | « `n`-variété combinatoire finie »: a finite set with `n + 1` fixed-point-free involutions, non-consecutive ones commuting |  | `Grothendieck.Alderliefste2612_00478.sigma_mul_self`, `Grothendieck.Alderliefste2612_00478.sigma_smul_ne` | not formalised | A definition; the Lean is one instance (two darts, `n = 2`). |
+| 76.18 | 7 | « `n`-variété combinatoire finie »: a finite set with `n + 1` fixed-point-free involutions, non-consecutive ones commuting |  | — | not formalised | A definition. An instance (two darts, `n = 2`): `Grothendieck.Alderliefste2612_00478.sigma_mul_self`, `…sigma_smul_ne`, in the check of an AI-produced paper (checked by no person), not cited as a proof. |
 | 76.19 | 7–8 | « `n`-complexe combinatoire fini »: `D_n → ⋯ → D₀`, `D_i` a special `G_{i−1}`-set, `G_{i−2}`-maps, composites `σ_{i−1}, …, σ_{j+1}`-invariant |  | — | not formalised | Definition (the cascade of p. 38). |
 | 76.20 | 8 | the boundary of the `i`-decomposition is the `(i − 1)`-variété `δ_{i−1} = (D_n/(σ_n, …, σ_{i+1}); σ₀, …, σ_{i−1})` |  | — | not formalised | The `σ_j`, `j ≤ i − 1`, commute with the `σ_k`, `k ≥ i + 1`, and descend; that they stay free on the quotient is not automatic and not proved. The rest of p. 8 is struck. |
 | 76.21 | 9 | `n`-carte conique: compact `X` with closed filtration, a) `X₀` finite, b) each component of `Z̄_i` a cone on `Ż_i^α ≠ ∅`, c) `Ż_i → X_{i−1}` finite, d) equisingular |  | — | not formalised | Definition; d) overwritten and partly illegible. |
@@ -189,14 +207,14 @@ formalised.
 | 76.33 | 22 | (2°) `≺` is transitive « oui si » (2 bis) `D₂ → D₁ ×_{D₀} D₁` is surjective; proof | (1) | `Grothendieck.Folder76.Sommets.NonSingular.trans_of_hornFill` | proved | His proof. |
 | 76.34 | 22 | `≼` is an order: `x ≺ y` and `y ≺ x` incompatible, since `x ≺ x` is impossible by (1) (margin) | (1), (2°) | `Grothendieck.Folder76.Sommets.NonSingular.not_prec_self`, `Grothendieck.Folder76.Sommets.NonSingular.trans_iff_vertexOrder` | proved | As in the margin. |
 | 76.35 | 22 | the order of `I_d` is induced by `≼`; margin (b): `x ≺ y` ⇒ common majorant | (1), (2°) | `Grothendieck.Folder76.Sommets.NonSingular.trans_iff_vertexOrder` | proved | `ofVertex r = ord`: the simplex orders come from `≺`, which satisfies (b) and (c). |
-| 76.36 | 23–24 | converse: a poset with (a) and an order on `D₀` with (b), (c) gives a semi-simplicial set with (1); the two classes correspond (« (1) et (2) ») |  | `Grothendieck.Folder76.Sommets.vertexOrderEquiv`, `Grothendieck.Folder76.Sommets.triangleBoundary_not_hornFill` | partial | The correspondence holds with (2°), not (2 bis) (the boundary of a triangle); the numeral after « (1) et » is uncertain in both transcriptions. The poset side is proved; the passage to a semi-simplicial set is `Folder104.lean`'s. |
+| 76.36 | 23–24 | converse: a poset with (a) and an order on `D₀` with (b), (c) gives a semi-simplicial set with (1); the two classes correspond (« (1) et (2) ») |  | `Grothendieck.Folder76.Sommets.vertexOrderEquiv`, `Grothendieck.Folder76.Sommets.triangleBoundary_not_hornFill`, `Grothendieck.Folder76.Sommets.triangleBoundary_trans` | partial | The correspondence holds with (2°), not (2 bis) (the boundary of a triangle); the numeral after « (1) et » is uncertain in both transcriptions. The poset side is proved; the passage to a semi-simplicial set is `Folder104.lean`'s. |
 | 76.37 | 23–24 | the order `≺` given in advance is recovered as `≺_*` |  | `Grothendieck.Folder76.Sommets.NonSingular.vertexOrder_unique` | proved | « `y₀ = δ₀(z₁)` » for `δ₁` on p. 24 is a misprint ([errata](errata.md)). |
 | 76.38 | 24 | Rmq: the opposite order `ω°` also satisfies (b) and gives another semi-simplicial law (unless `D₁ = ∅`), with homeomorphic realisations |  | — | not formalised | The first part is immediate; realisations are not set up. |
 | 76.39 | 25 | Ex 1: the flags of a poset `𝔛` satisfy (a), (b); `∣D_*∣ ≃ ∣𝔛∣` |  | — | not formalised | Order complexes; realisations are not set up. |
-| 76.40 | 25 | « En fait » the `(D_*, ≺)` obtained are those satisfying moreover (d) `d = Sup(I_d)`, i.e. simplicial complexes with an order on the vertices total on each simplex |  | — | not formalised | The page takes it back (« Donc il faut prendre … (sur les simplexes seulement… »). The reading: (a)–(d) do not characterise Ex 1 (the boundary of a triangle). Not counted false. |
+| 76.40 | 25 | « En fait » the `(D_*, ≺)` obtained are those satisfying moreover (d) `d = Sup(I_d)`, i.e. simplicial complexes with an order on the vertices total on each simplex |  | — | not formalised | Not counted false: « sont ceux pour lesquels » can be read as a necessary condition (right: the flags of a poset satisfy (d)) or as a characterisation (false: the boundary of a triangle with `0 < 1 < 2` satisfies (a)–(d) and is not the set of flags of a poset; the reading). The page does not take it back: « Donc il faut prendre … » restates the same class and breaks off (both transcriptions). Not formalised; `Grothendieck.Folder76.Sommets.triangleBoundary` would give the counterexample to the second reading. |
 | 76.41 | 25 | « (a) + (d) équivaut (a′) + (d) », (a′) bounded finite sups exist |  | — | not formalised | The reading: right to left fails (three minimal elements under one element). Not checked in Lean; not counted false. |
 | 76.42 | 26 | Ex 2: `D(H) = X/N_H`, a presheaf; `D_*` satisfies (a), `D_*(d) ≃ 𝔓(I_d)` | `σᵢσⱼ = σⱼσᵢ` for `j ≥ i + 2` | `Grothendieck.Folder76.flagSS_le_iff`, `Grothendieck.Folder76.flagSS_isFlagGeom` | proved | For the semi-simplicial set of flags of type `H`. |
-| 76.43 | 27 | `x_i ≺ y_j` iff `i < j` and a common majorant; transitivity reduced to the surjectivity of `D({i, j, k}) → D({i, j}) ×_{D({j})} D({j, k})` | idem | `Grothendieck.Folder76.prec_trans`, `Grothendieck.Folder76.prec_iff_pair`, `Grothendieck.Folder76.flagSS_vertexOrder` | proved | For every `G`-set, without `σᵢ² = 1`. |
+| 76.43 | 27 | `x_i ≺ y_j` iff `i < j` and a common majorant; transitivity reduced to the surjectivity of `D({i, j, k}) → D({i, j}) ×_{D({j})} D({j, k})` | idem | `Grothendieck.Folder76.prec_trans`, `Grothendieck.Folder76.prec_iff_pair`, `Grothendieck.Folder76.prec_of_mem`, `Grothendieck.Folder76.not_prec_self`, `Grothendieck.Folder76.flagSS_prec_iff`, `Grothendieck.Folder76.flagSS_prec_trans`, `Grothendieck.Folder76.flagSS_vertexOrder` | proved | For every `G`-set, without `σᵢ² = 1`; `not_prec_self`, `prec_of_mem` give « `i < j` » and the common majorant, `flagSS_prec_iff`, `flagSS_prec_trans` the same on the semi-simplicial set of flags. |
 | 76.44 | 27–28 | Lemme: `H ∩ H′` a final segment of `H`, an initial segment of `H′` ⇒ `D(H ∪ H′) → D(H) ×_{D(H∩H′)} D(H′)` surjective; Dém: `G_{K∪K′} = G_K · G_{K′}` | idem | `Grothendieck.Folder76.flag_lemma`, `Grothendieck.Folder76.mem_mul_of_split` | proved | Under the margin's two hypotheses (the last element of `H` is in `H′`; `H ∩ H′` initial in `H′`), weaker than the statement's. |
 | 76.45 | 30 | a presheaf `D` on the finite subsets of `ℕ`; the poset `Θ(D)` and `Θ(D) → 𝔓_f(ℕ)` |  | — | not formalised | Definitions. |
 | 76.46 | 31 | if the `D(A)` are finite and vanish off `[0, N]`, `Θ(D)` is finite and `∣D∣` a finite triangulation |  | — | not formalised | Immediate; realisations are not set up. |
@@ -204,85 +222,80 @@ formalised.
 | 76.48 | 32–33 | the same with an ordered set `N` and its flags `Dr(N)` |  | — | not formalised | Sketched. |
 | 76.49 | 35 | « filtration `n`-admissible »: a), b), by induction; the cases (0), (1) |  | — | not formalised | Definition; « `n`-admissible » for `(n − 1)`-admissible at the foot of p. 35 is a misprint ([errata](errata.md)). |
 | 76.50 | 36 | morphisms of spaces with regular `n`-filtrations; `𝓕_n`, `𝓕_n°` |  | — | not formalised | Definitions. |
-| 76.51 | 36 | `G_n`, the `n`-cartographic group: `σᵢ² = 1`, `σᵢσⱼ = σⱼσᵢ` for `j ≥ i + 2` |  | `Grothendieck.Alderliefste2612_00478.commute_sigma_zero_two` | not formalised | A definition; the Lean is one instance. |
+| 76.51 | 36 | `G_n`, the `n`-cartographic group: `σᵢ² = 1`, `σᵢσⱼ = σⱼσᵢ` for `j ≥ i + 2` |  | — | not formalised | A definition. An instance: `Grothendieck.Alderliefste2612_00478.commute_sigma_zero_two`, in the check of an AI-produced paper (checked by no person), not cited as a proof. |
 | 76.52 | 36–37 | (1) `n = 1`: the fibres of `∂X̃₁ → π₀(X̃₁)` have 2 elements, whence `σ₀` free; for a 1-manifold, `∂X̃₁ → X₀` too, whence `σ₁` |  | — | not formalised | Right (a segment has two ends); spaces are not set up. |
 | 76.53 | 37 | (2) `n ≥ 2`: `E_n(X_n) = E°_{n−1}(∂X̃_n)`; for an `n`-manifold the fibres of `E_{n−1}(∂X̃_n) → E_{n−1}(X_{n−1})` have 2 elements, whence `σ_n` |  | — | not formalised | « commute à `σ₁, …, σ_{n−2}` » for `σ₀, …` (the reading). |
-| 76.54 | 38 | Th. 1: `E_n°` passes to the isotopy category and is fully faithful, « dont l'image essentielle est formée des `G_n`-ens. » on which the `σᵢ` act freely |  | `Grothendieck.Alderliefste2612_00478.not_condS`, `Grothendieck.Alderliefste2612_00478.not_condR` | partial | Stated, not proved. The two-dart `G₂`-set has free `σᵢ` and fails (S), (R); that a filtered surface's flag set satisfies (S), (R) is the paper's theorem, not formalised. The reading concludes that the image is too large for `n ≥ 2`. Not counted false. |
+| 76.54 | 38 | Th. 1: `E_n°` passes to the isotopy category and is fully faithful, « dont l'image essentielle est formée des `G_n`-ens. » on which the `σᵢ` act freely |  | — | not formalised | Stated, not proved; « Soit `n ≥ 1` » is added between the lines. The last words: ours strikes « librement » and « sans pts fixes », Book IV strikes only the second and inserts « librement »; on the facsimile « librement » is written above the struck « sans pts fixes » ([review/transcriptions.md](review/transcriptions.md)); for involutions the meaning is the same. The reading argues that the image is too large for `n ≥ 2` (the two-dart example, Alayrangues–Daragon–Lachaud–Lienhardt 2008), and p. 42 sets the essential image as a programme (Th. 7). Not counted false. A lead, not evidence: `Grothendieck.Alderliefste2612_00478.not_condS`, `…not_condR`, `…card_F_one` check the combinatorial half against an AI-produced paper (checked by no person), whose necessity theorem is not formalised. |
 | 76.55 | 38 | the cascade `R_n(X_n) → ⋯ → R₀(X_n)` of sets with operators |  | — | not formalised | Construction. |
 | 76.56 | 38–39 | Th 2: `𝓕_n` (isotopy) `→ (Casc)_n` fully faithful |  | — | not formalised | Stated, not proved. |
 | 76.57 | 39 | Th. 3: for `X_n ∈ 𝓕_n°`, `R_{n−k}(X_n) ≃ E_n°(X_n)/(σ_n, …, σ_{n−k+1})` |  | — | not formalised | Stated, not proved. |
 | 76.58 | 40–42 | `ψ_n : (Casc)_n → 𝓕_n` by multicône, `π₀(X̃_n) ≃ E_n/G_{n−1}`; Th 4–7 announced; NB: `X_n ≃ ψ_nφ_n(X_n)` amounts to homeomorphisms `X̃_i^α ≃ Cône(∂X̃_i^α)` rel boundary |  | — | not formalised | Announced only. |
 | 76.59 | 45 | sets of 2, 3, 4, 5 elements as finite geometries: the projective lines over `𝔽₂`, `𝔽₃` (3 and 4 points), an « oriented » set of 5 the projective line over `𝔽₄` |  | `Grothendieck.Folder76FiniteGroups.card_projectiveLine` | partial | The counts `q + 1` are proved; « + orientation », the link with `𝔽₄` and the six points over `𝔽₅` are not. |
-| 76.60 | 45 | boxed: `card G(𝔽_q) = q^N (q − 1)^r ∏_λ (q^{d_λ} − 1)/(q − 1)`, for `G = GP(2, 𝔽_q)` (`N = 3`, `r = 2`, `d_λ = 2, 3`) |  | `Grothendieck.Folder76FiniteGroups.page45_card_GL_three` | partial | Proved for `GP(2) = GL(3)/𝔽_q^*`, as `card GL(3, 𝔽_q) = (q − 1) ×` the box; Chevalley groups in general are not in Mathlib. |
-| 76.61 | 45 | `P_{G/B} = (1 − T²)^r/∏_λ(1 − T^{2d_λ})` |  | `Grothendieck.Folder76FiniteGroups.page45_poincare` | corrected | Inverted: for `GL₂` at `T = √q` it gives `1/(q + 1)`, not the `q + 1` points of `ℙ¹`; the inverse quotient is right, as the page's `P_{BG} · P_{G/B} = P_{BT}` and the next line give. |
+| 76.60 | 45 | boxed: `card G(𝔽_q) = q^N (q − 1)^r ∏_λ (q^{d_λ} − 1)/(q − 1)`, for `G = GP(2, 𝔽_q)` (`N = 3`, `r = 2`, `d_λ = 2, 3`) |  | `Grothendieck.Folder76FiniteGroups.page45_card_GL_three` | partial | Proved for `GP(2) = GL(3)/𝔽_q^*`, as `card GL(3, 𝔽_q) = (q − 1) ×` the box; Chevalley groups in general are not in Mathlib. The line « `Sl(3, 𝔽_q)` card … » gives the same number (`card SL(3) = card GP(2)`) and is covered. |
+| 76.61 | 45 | `P_{G/B} = (1 − T²)^r/∏_λ(1 − T^{2d_λ})` |  | `Grothendieck.Folder76FiniteGroups.page45_poincare` | corrected | Inverted: for `GL₂` at `T = √q` it gives `1/(q + 1)`, not the `q + 1` points of `ℙ¹`; the inverse quotient is right, as the page's `P_{BG} · P_{G/B} = P_{BT}` and the next line give. Refutation and corrected form proved for `GL₂`. For the page's own example `GP(2)` (`d_λ = 2, 3`) the written series gives `(1 − q)²/((1 − q²)(1 − q³))` against `(q + 1)(q² + q + 1)` flags (by hand, not in Lean). |
 | 76.62 | 45 | `card G(𝔽_q) = q^N (q − 1)^r card (G/B)(𝔽_q)`, `card (G/B)(𝔽_q) = Σ_α q^{d(α)} = P_{G/B}(√q)` |  | `Grothendieck.Folder76FiniteGroups.page45_card_GL_two` | partial | Proved for `GL₂` (`N = 1`, `r = 2`, `G/B = ℙ¹`). |
 | 76.63 | 45 | `card SL(2, 𝔽_q) = q(q − 1)(q + 1)`, `card GP(1) = (q + 1)q(q − 1)`, `card GL(2) = q(q − 1)²(q + 1)`, `card Aff(1) = q(q − 1)`, `card Aff(2) = q³(q − 1)²(q + 1)` |  | `Grothendieck.Folder76FiniteGroups.page45_card_SL_two`, `Grothendieck.Folder76FiniteGroups.page45_card_GL_two` | partial | `SL₂`, `GL₂` proved; `GP(1)` and the affine groups not (Mathlib has no `PGL` and no count of affine groups). |
 | 76.64 | 45 | the table of orders for `q = 2, 3, 4, 5` |  | `Grothendieck.Folder76FiniteGroups.page45_table` | partial | Every entry is the value of the formulas above; the `GL₂`, `SL₂` rows are thereby proved, the `GP(1)`, `Aff` rows only as values. |
 | 76.65 | 47 | Sujets DEA, 3): for `A` convex in a real projective space, is there a hyperplane not meeting it? |  | — | not formalised | A question; « convexe » is not defined there. |
-| 76.66 | 49 | Proposition: `I′ ↦ F(I′)` is an order-reversing bijection from the partial sections of `𝔹` over `I` onto the non-empty faces of `C` |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `isFaceOf_cube_iff`, `faceEquiv` (closed faces ↔ partial sections). |
-| 76.67 | 49 | margin NB: the elements of `𝔹` ↔ the facets; `σF` is the unique facet not meeting `F` (supporting hyperplanes parallel) |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `neg_notMem_of_ne_cube` (a proper face misses its image). Uniqueness not there. |
+| 76.66 | 49 | Proposition: `I′ ↦ F(I′)` is an order-reversing bijection from the partial sections of `𝔹` over `I` onto the non-empty faces of `C` |  | `Grothendieck.Folder76CubeFaces.isFaceOf_cube_iff`, `Grothendieck.Folder76CubeFaces.faceSet_subset_faceSet_iff` | proved | On the convex cube `[−1, 1]ⁿ`, faces as convex extreme subsets (lean-pool KalaiD5): the nonempty closed faces are the `faceSet s` of the partial sections `s` (`faceEquiv` is the bijection), and the face of `t` lies in the face of `s` iff `t` extends `s`. The page's `F(I′)` is the open face; `faceSet` is its closure. |
+| 76.67 | 49 | margin NB: the elements of `𝔹` ↔ the facets; `σF` is the unique facet not meeting `F` (supporting hyperplanes parallel) |  | `Grothendieck.Folder76CubeFaces.faceSet_facetSection_injective`, `Grothendieck.Folder76CubeFaces.exists_facetSection`, `Grothendieck.Folder76CubeFaces.disjoint_faceSet_facetSection_iff` | proved | `(i, b) ↦` the facet of `{(i, b)}` is injective, and every facet (dimension `n − 1`, `rank_eq`, `card_facetSection`) is one of them; the facets not meeting the facet of `(i, b)` are exactly the facet of `(i, ¬b)`, which is `σF` (`flip_facetSection`). The parenthesis on the supporting hyperplanes, of uncertain reading, is not formalised. |
 | 76.68 | 49 | Proposition: `p ↦ 𝒫(p)` is fully faithful from surjections (with isomorphisms) to posets; `𝔹` = the minimal elements of `𝒫 − {∅}`; `p(b) = p(b′) ⇔ b = b′` or `C_b ∩ C_{b′} = ∅` |  | — | not formalised | Right (the reading); not stated in Lean. |
-| 76.69 | 50 | Corollaire: `Isom((𝔹, σ), (𝔹′, σ′)) → Isom_aff(C, C′) → Isom_ord(Comb C, Comb C′)` bijections; `Aut((𝔹, σ))` = commutant of `σ` in `𝔖_𝔹`, `≃ 𝔖_I · {±1}^I` |  | `Grothendieck.Folder76Hyperoctahedral.eq_signed`, `Grothendieck.Folder76Hyperoctahedral.signed_injective`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | partial | The description of the commutant is proved (signed permutations, `2ⁿ n!`); the bijections `α`, `β` with affine and order isomorphisms are not (faces of polytopes). |
+| 76.69 | 50 | Corollaire: `Isom((𝔹, σ), (𝔹′, σ′)) → Isom_aff(C, C′) → Isom_ord(Comb C, Comb C′)` bijections; `Aut((𝔹, σ))` = commutant of `σ` in `𝔖_𝔹`, `≃ 𝔖_I · {±1}^I` |  | `Grothendieck.Folder76Hyperoctahedral.eq_signed`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | partial | The description of the commutant is proved (signed permutations, `2ⁿ n!`; the signed permutation is determined by its data, `signed_injective`); the bijections `α`, `β` with affine and order isomorphisms are not (faces of polytopes). |
 | 76.70 | 50 | Dém: `βα` bijective, `β` injective since an isomorphism is known on the extreme points |  | — | not formalised | The proof of 76.69. |
-| 76.71 | 50 | NB: « Au lieu de `Isom_aff(C, C′)` on peut aussi écrire `Isom_proj(C, C′)` » |  | `Grothendieck.Folder76Projective.page50_proj_one` | refuted | False for `n = 1`: `t ↦ (2t + 1)/(t + 2)` maps `[−1, 1]` onto itself fixing `±1` and is not affine. Right for `n ≥ 2` (the vertices contain a projective frame; the reading), not formalised. |
-| 76.72 | 50 | Corollaire: the faces of a cube are cubes |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `faceSet s` is the product of the sides `{±1}` and `[−1, 1]`, of dimension `rank_eq`. |
-| 76.73 | 51 | Prop: `Aut(C)` is simply transitive on `Drap(C)` (« régulier ») |  | `Grothendieck.Folder76Hyperoctahedral.page51` | proved | On the maquette: complete flags as maximal chains of partial sections, the faces being the partial sections (76.66). His proof goes through the count and the Lemma (76.75). |
+| 76.71 | 50 | NB: « Au lieu de `Isom_aff(C, C′)` on peut aussi écrire `Isom_proj(C, C′)` » |  | `Grothendieck.Folder76Projective.page50_proj_one` | refuted | False for `n = 1`: `t ↦ (2t + 1)/(t + 2)` maps `[−1, 1]` onto itself fixing `±1` and is not affine. Right for `n ≥ 2` (the vertices contain a projective frame; the reading), not formalised. Book IV marks « peut » struck in « on peut aussi écrire »; same assertion either way ([review/transcriptions.md](review/transcriptions.md)). |
+| 76.72 | 50 | Corollaire: the faces of a cube are cubes |  | `Grothendieck.Folder76CubeFaces.faceEmbed_injective_and_image` | proved | The face of `s` is the image of the cube `[−1, 1]^d`, `d = #{i ∣ s i = none}` its dimension (`rank_eq`), by an injective affine map. The page says « facettes » for faces. |
+| 76.73 | 51 | Prop: `Aut(C)` is simply transitive on `Drap(C)` (« régulier ») |  | `Grothendieck.Folder76Hyperoctahedral.page51` | proved | On the maquette: complete flags as maximal chains of partial sections. The passage to the flags of the convex cube is 76.66 (faces ↔ partial sections, order reversed: `isFaceOf_cube_iff`, `faceSet_subset_faceSet_iff`); the bijection of maximal chains with complete flags of faces is not stated as one Lean statement. His proof goes through the count and the Lemma (76.75). |
 | 76.74 | 51 | a face of dimension `d` lies in `n − d` faces of dimension `d + 1`, so `card Drap(C) = 2ⁿ n!`, « qui est aussi l'ordre de `Aut(C)` » |  | `Grothendieck.Folder76Hyperoctahedral.card_flags`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | proved | The two counts; the local count `n − d` is not stated separately. |
 | 76.75 | 51 | Lemme: an automorphism of a convex polytope fixing a flag is the identity; proof by induction (a symmetry would exchange the half-spaces) | `C` convex polytope | — | not formalised | Faces of polytopes are not in Mathlib. For the cube it follows from `page51`. |
 | 76.76 | 51–52 | Corollaire: `u ↦ u(D₀)`, `Isom(C₀, C) ≃ Drap(C)`; `Drap(C)` a right `G₀`-torsor, a left torsor under `Aut(C)` « qui est le commutant de `G₀` » |  | `Grothendieck.Folder76Hyperoctahedral.page51` | partial | For `C = C₀` on one maquette; isomorphisms between two cubes and the torsor structures are not set up. |
 | 76.77 | 52 | the functor `C ↦ Drap(C)` from `n`-cubes to right `G₀`-torsors is an equivalence of categories |  | — | not formalised | Not set up. |
-| 76.78 | 52 | NB: the standard cube `𝔹 = [1, n] × {±1}` with the flag of the constant section `1` restricted to `[1, i]`; `G₀ ≃ {±1}ⁿ · 𝔖_n ≃ Aut(C_n)`, « produit ½ direct » |  | `Grothendieck.Folder76Hyperoctahedral.stdFlag`, `Grothendieck.Folder76Hyperoctahedral.eq_signed`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | partial | The bijection with `𝔖_n × {±1}ⁿ` and the standard flag; the semidirect group law is not stated. |
-| 76.79 | 53 | the symmetry of the cube is `−id`; combinatorially `I′ ↦ σI′`; on the maquette `σ` |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `neg_mem_faceSet_iff`. |
-| 76.80 | 53 | for every face `F ≠ C`, `F` and `σF` do not meet; for a facet, `σF` is a facet not meeting `F` |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `neg_notMem_of_ne_cube`. |
-| 76.81 | 53 | the centre of `Aut(C)` is `{1, σ}` [NB for `n ≥ 3` the centre of `𝔖_I` is trivial]; `σ` the unique central element `≠ 1` |  | `Grothendieck.Folder76Hyperoctahedral.page53_center`, `Grothendieck.Folder76Hyperoctahedral.antipody_commute` | proved | For every `n` (the sign changes at one coordinate suffice; the page's argument is for `n ≥ 3`). |
-| 76.82 | 53 | `c_d = C(n, d) 2^{n−d}` faces of dimension `d` |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `faceCountDim_eq`. |
-| 76.83 | 53 | boxed Euler–Poincaré `Σ₀ⁿ (−1)^d c_d = 1` |  | — (pending GAP PR #343) | ready | Pending GAP PR #343: `sum_neg_one_pow_mul_faceCountDim`. |
+| 76.78 | 52 | NB: the standard cube `𝔹 = [1, n] × {±1}` with the flag of the constant section `1` restricted to `[1, i]`; `G₀ ≃ {±1}ⁿ · 𝔖_n ≃ Aut(C_n)`, « produit ½ direct » |  | `Grothendieck.Folder76Hyperoctahedral.eq_signed`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | partial | The bijection with `𝔖_n × {±1}ⁿ`; the standard flag is the definition `stdFlag` (with `isFlag_stdFlag`); the semidirect group law is not stated. |
+| 76.79 | 53 | the symmetry of the cube is `−id`; combinatorially `I′ ↦ σI′`; on the maquette `σ` |  | `Grothendieck.Folder76CubeFaces.neg_mem_faceSet_iff` | proved | `−x` is in the face of `s` iff `x` is in the face of `σs` (the two points over each `i` exchanged). |
+| 76.80 | 53 | for every face `F ≠ C`, `F` and `σF` do not meet; for a facet, `σF` is a facet not meeting `F` |  | `Grothendieck.Folder76CubeFaces.neg_notMem_of_ne_cube`, `Grothendieck.Folder76CubeFaces.disjoint_faceSet_facetSection_iff` | proved | A face other than `C` does not meet its image under `σ`; for facets see 76.67. |
+| 76.81 | 53 | the centre of `Aut(C)` is `{1, σ}` [NB for `n ≥ 3` the centre of `𝔖_I` is trivial]; `σ` the unique central element `≠ 1` |  | `Grothendieck.Folder76Hyperoctahedral.page53_center` | proved | For every `n` (the sign changes at one coordinate suffice; the page's argument is for `n ≥ 3`). That `σ` commutes with every automorphism is the helper `antipody_commute`. |
+| 76.82 | 53 | `c_d = C(n, d) 2^{n−d}` faces of dimension `d` |  | `Grothendieck.Folder76CubeFaces.faceCountDim_eq` | proved | Faces of dimension `d` = faces of KalaiD5 rank `d + 1`. |
+| 76.83 | 53 | boxed Euler–Poincaré `Σ₀ⁿ (−1)^d c_d = 1` |  | `Grothendieck.Folder76CubeFaces.sum_neg_one_pow_mul_faceCountDim` | proved | His computation (`(1 − 2)ⁿ`). The remark after the box, « valable en fait pour tt polyèdre convexe de dim `n` ! », is right (Euler's relation, counting `C` itself) and not formalised. |
 | 76.84 | 54 | `ω_C = ω_E ≃ ω_I ∧ ⋀_{i∈I} 𝔹ᵢ`; `σ` acts on `ω_C` by `(−1)ⁿ` |  | — | not formalised | Contracted products of torsors are not set up; the sign is 76.85. |
 | 76.85 | 54 | Prop: the antipody preserves the orientation iff `n` is even |  | `Grothendieck.Folder76Hyperoctahedral.page54` | proved | `det(−id) = (−1)ⁿ > 0` iff `n` even. |
 | 76.86 | 54 | Cor: for `n` odd, `Aut(C) ≃ Aut⁺(C) × {±1}` |  | — | not formalised | The orientation character of `Aut(C)` is not set up. |
-| 76.87 | 54 | NB, Indication, Solution: an orientation is a partition `D = D⁺ ⊔ D⁻` exchanged by every `σᵢ`; « il y a exactement 2 telles partitions » |  | `Grothendieck.Folder76Orientations.ncard_setOf_isOrientation`, `Grothendieck.Folder76Orientations.isBalancedPartition_flagGraph_iff`, `Grothendieck.Folder76Orientations.exists_isOrientation_of_involutions` | partial | Proved for any connected flag structure with one orientation, and the existence for polygons; for the cube or a convex polytope the connectedness and the existence are not formalised. « `σᵢ` (`1 ≤ i ≤ n`) » for `0 ≤ i ≤ n − 1` is a misprint ([errata](errata.md)). |
+| 76.87 | 54 | NB, Indication, Solution: an orientation is a partition `D = D⁺ ⊔ D⁻` exchanged by every `σᵢ`; « il y a exactement 2 telles partitions » |  | `Grothendieck.Folder76Orientations.ncard_setOf_isOrientation` | partial | Proved for any connected flag structure with one orientation (with `isBalancedPartition_flagGraph_iff`, and `exists_isOrientation_of_involutions` for polygons); for the cube or a convex polytope the connectedness and the existence are not formalised. « `σᵢ` (`1 ≤ i ≤ n`) » for `0 ≤ i ≤ n − 1` is a misprint ([errata](errata.md)). |
 | 76.88 | 55 | Prop: `Aut(C) → Aut_ord(Fac C) → Aut(Rep C)` injective, `Aut_ord(Fac C)` free on `Rep(C)`; proof by induction and a « argument topologique de connexité » | `C` convex polytope | — | not formalised | The connectivity is Balinski's theorem (the reading). Faces of polytopes are not in Mathlib. |
 | 76.89 | 55–56 | Déf: régulier (`Aut_aff(C)` transitive, hence simply, on `Rep(C)`); homogène (constants `d_i`); `card Rep(C) = d₀ ⋯ d_{n−1}` (« car `d_n = 1` ») |  | — | not formalised | Indices confused on the page (both transcriptions differ: `Fac_{i+1}` / `Fac_{i−1}`); with `d_i` counted downward the formula is right (the reading). |
 | 76.90 | 56 | régulier ⇒ homogène; `N ∣ N_c ∣ R`; `C` régulier ⇔ `N = R`, and then `N = N_c = d₀ ⋯ d_{n−1}` |  | `Grothendieck.Folder76Hyperoctahedral.card_centralizer`, `Grothendieck.Folder76Hyperoctahedral.card_flags` | partial | For the cube `N = R = 2ⁿ n!`; the general statement (a subgroup, then a free action) is not set up. |
 | 76.91 | 56 | the orientation set `ω(C)` depends only on `Φ(C) = Fac(C)`; `Aut_ord(Φ(C)) → {±1}`; the antipody has signature `(−1)ⁿ` |  | `Grothendieck.Folder76Hyperoctahedral.page54` | partial | The last clause is proved; the rest is 76.87 and not set up for polytopes. |
 | 76.92 | 57 | an automorphism decomposes `I` into orbits, `C = ∏ C_α`, `u = ∏ u_α`; reduction to `u_I` transitive |  | — | not formalised | Signed cycle decomposition; not in Mathlib. |
-| 76.93 | 57–58 | two cases: a) two orbits, `𝔹 ≃ ε × I`, `u = id_ε × u_I`; b) « cas tordu », one orbit, determined by `n` |  | — | not formalised | The facsimile seems to read « perm. non identique » for `u_ε`, against `u = id_ε × u_I` ([review/transcriptions.md](review/transcriptions.md)). |
+| 76.93 | 57–58 | two cases: a) two orbits, `𝔹 ≃ ε × I`, `u = id_ε × u_I`; b) « cas tordu », one orbit, determined by `n` |  | — | not formalised | On the facsimile (pp. 57–58) the formula reads `u = id_ε × u_I`, the first factor overwritten and an `id_I` struck before `u_I`, and p. 58 continues « où `u_ε` est la perm. non identique de `ε` ». In case a) `u` fixes both orbits, so the clause does not fit `u`; it fits `σ = u_ε × id_I`, which exchanges them, and may be left from a first version of the formula (a doubt; [review/transcriptions.md](review/transcriptions.md)). |
 | 76.94 | 58 | the conjugacy classes of `Aut(C_n) = {±1}ⁿ · 𝔖_n` are given by two sequences `α_i^+`, `α_i^−` with `Σ i(α_i^+ + α_i^−) = n` |  | — | not formalised | Classical (signed cycle types; the reading). Mathlib has cycle types of permutations only. |
 | 76.95 | 58–59 | fixed faces ↔ `u`-stable partial sections; their number is `3^{Σ α_i^+}` (`C` included) |  | — | not formalised | Right (the reading). « stables par `I` » for « par `u` ». |
 | 76.96 | 59 | boxed: `Σ f_d t^d = ∏ (1 + 2t^i)^{α_i^+}`, `f_d` the fixed faces of codimension `d` |  | — | not formalised | Right (the reading); for `u = 1` it is `(1 + 2t)ⁿ`, the face count of 76.82. Book IV reads the exponent `α_n^+`. |
 | 76.97 | 59 | `n = 3`, indecomposable: `e₁ → e₂ → e₃ → e₁`, a rotation of order 3 with 2 fixed proper faces; the twisted one, of order 6, its product with the antipody (« vaut chaque fois que `n` est impair ») |  | — | not formalised | Right (the reading). |
 | 76.98 | 60 | `n = 3`, two cycles: the four classes, orders 2, 2, 4, 4, their geometric names; margins `−, 6`, `+, 6`, `+, 6`, `−, 6` |  | — | not formalised | Right (the reading: plane reflection, edge half-turn, face quarter-turn, rotatory reflection). |
 | 76.99 | 60 | `n = 3`, three cycles: identity, coordinate plane reflection, coordinate axis half-turn, antipody; margins `+, 1`, `−, 3`, `+, 3`, `−, 1` |  | — | not formalised | Right (the reading). |
-| 76.100 | 60 | « En tout il y a 10 classes ? (`10 = 2 + 4 + 4`) » |  | — | not formalised | Yes: the pairs of partitions of total weight 3; the class sizes add up to 48 (the reading). |
+| 76.100 | 60 | « En tout il y a 10 classes ? (`10 = 2 + 4 + 4`) » |  | — | not formalised | Yes: the pairs of partitions of total weight 3; the class sizes add up to 48 (the reading). Ours reads a « ? » after « 10 classes », Book IV a comma; the mark is small on the facsimile ([review/transcriptions.md](review/transcriptions.md)). |
 | 76.101 | 60 | Prop: if `u x = ±x` for every vertex `x`, then « (si `n ≥ 3`) » `u` is the identity or the antipody |  | `Grothendieck.Folder76Hyperoctahedral.page60`, `Grothendieck.Folder76Hyperoctahedral.page60_two` | proved | For every `n ≥ 3`; the hypothesis, added between the lines, is needed (the exchange of coordinates of the square). |
 | 76.102 | 60 | « Donc » `Aut(C)/(±1) ↪ Aut(Φ₀(C)/σ)`; for `n` odd `Aut⁺(C) ↪ Aut(Φ₀(C))` |  | `Grothendieck.Folder76Hyperoctahedral.page60` | partial | `page60` is the kernel statement; the action on diagonals is not set up. The second injection is true but weaker than the one used next (the reading). |
-| 76.103 | 61 | Corollaire: for `n = 3`, `Aut⁺(C) ≃ Aut_ens(Φ₀(C)/σ)`, a set of 4 elements |  | `Grothendieck.Folder76Hyperoctahedral.page60`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | partial | Injectivity from `page60` and `24 = 24` from `card_centralizer`; the map itself is not set up. |
+| 76.103 | 61 | Corollaire: for `n = 3`, `Aut⁺(C) ≃ Aut_ens(Φ₀(C)/σ)`, a set of 4 elements |  | `Grothendieck.Folder76Hyperoctahedral.page60`, `Grothendieck.Folder76Hyperoctahedral.card_centralizer` | partial | Injectivity of `Aut⁺(C₃) → Aut(Φ₀(C)/σ)` from `page60` (kernel `{±1}`) and `page54` (`−1 ∉ Aut⁺(C₃)`); `card_centralizer` gives `card Aut(C) = 48`, and `card Aut⁺(C) = 24 = card 𝔖₄` is by hand (the orientation character is not set up, 76.86); the map itself is not set up. |
 | 76.104 | 61 | Corollaire: `C ↦ Φ₀(C)/σ` is an equivalence from oriented 3-cubes to sets of 4 elements (with isomorphisms) |  | — | not formalised | Not set up. |
 | 76.105 | 61 | cube gauche: `∂C/σ ≃ E^*/ℝ^* = P(E)`, the real projective space of dimension `n − 1`; `C̃ = ∐_{F∈Φ**} p(F)` |  | — | not formalised | Topology of `P(E)` is not used in Mathlib this way. |
-| 76.106 | 61 | NB: for `F ∈ Φ**`, `F̄ → P(E)` is injective |  | — (pending GAP PR #343) | ready | Follows from `F̄ ∩ σF̄ = ∅`, pending GAP PR #343: `neg_notMem_of_ne_cube`. |
+| 76.106 | 61 | NB: for `F ∈ Φ**`, `F̄ → P(E)` is injective |  | `Grothendieck.Folder76CubeFaces.injOn_span_singleton` | proved | Two points of `F̄` on one line through the origin are equal: a coordinate is constant `±1` on `F̄` (`exists_coord_of_ne_cube`). |
 | 76.107 | 61 | NB: `F̄ ∩ F̄′ ≠ ∅` and `F̄ ∩ σF̄′ ≠ ∅` do not exclude each other; `p(F̄) ∩ p(F̄′)` not necessarily connected, connected if not both |  | — | not formalised | Right (the reading). |
 | 76.108 | 61 | `p(F̄) ∩ p(F̄′) = ∅` if `F̄ ∩ F̄′ = F̄ ∩ σF̄′ = ∅`, else `[p(F̄) ∩ p(F̄′)] ∪ [p(F̄) ∩ p(F̄′)]` |  | — | reading to check | The second bracket is overwritten (both transcriptions; on the facsimile a stroke over the `∩` may be a `σ`); the reading writes `p(F̄ ∩ F̄′) ∪ p(F̄ ∩ σF̄′)`. |
-| 76.109 | 62 | `[p(F̄) ⊂ p(F̄′)] ⇔ F̄ ⊂ F̄′` |  | `Grothendieck.Folder76Projective.page62` | refuted | Fails for two opposite facets (same image, not contained). The figure beside it identifies the opposite sides `a`, `c` of the square; for faces up to `σ` (« `F̄ ⊂ F̄′` or `F̄ ⊂ σF̄′` ») it is right (the reading), not formalised. |
+| 76.109 | 62 | `[p(F̄) ⊂ p(F̄′)] ⇔ F̄ ⊂ F̄′` |  | `Grothendieck.Folder76Projective.page62`, `Grothendieck.Folder76CubeFaces.image_span_singleton_subset_iff` | corrected | As written it fails for two opposite facets (same image, not contained; `page62`). The figure beside it identifies the opposite sides `a`, `c` of the square; for faces up to `σ`, « `F̄ ⊂ F̄′` or `F̄ ⊂ σF̄′` », it is proved for all faces (`image_span_singleton_subset_iff`). |
 | 76.110 | 62 | NB: a decomposition of `P_ℝ(E)` into topological cells, two of which meet in a cell or two disjoint cells; its poset is `Φ**/σ`, opposite to `Φ*/σ` |  | — | not formalised | A regular CW complex (the hemicube for `n = 3`; the reading). |
 | 76.111 | 62 | `Aut(C)/σ → Aut_proj C̃ → Aut_ord(Φ(C̃))`: the first injective, the second evidently; is the composite surjective ? (`n ≥ 3`) |  | — | not formalised | A question; the reading answers yes for all `n ≥ 3` by its own argument. |
 | 76.112 | 62 | for `n` odd, `(𝓗, σ)` is recovered as the oriented canonical cover of `C̃`, and every automorphism of `Φ(C̃)` comes from an oriented automorphism; « Cas `n` pair : à examiner… » |  | — | not formalised | Not set up. |
-
-Outside the count: the blank pages 1, 10, 14, 34, 44, 46, 48 and the cover p. 43; page 5 (struck
-by one long stroke: exact sequences of automorphism groups); the struck lower half of p. 8 (the
-categories `𝒞_n`); the struck first attempt (1) of p. 36; the struck c) of p. 19; the boxed and
-struck Proposition of p. 53 (`F ∩ F′ ≠ ∅` or `F ∩ σF′ ≠ ∅`); the struck lines of pp. 50, 57, 59.
-Programmes not counted: p. 29 a), b); p. 42 « Autres points »; p. 47 subjects 1), 2), 4).
 
 ## 5. Divergences and doubts
 
 1. **Two transcriptions.** Folder 76 is in Book IV of the second transcription (scan number = our
    page + 1, checked on pp. 2, 6, 8, 22–25, 38, 45, 47, 49–62). The disagreements that bear on a
    statement are in [review/transcriptions.md](review/transcriptions.md). The facsimile was
-   consulted for pp. 58 and 61 (view only).
+   consulted for pp. 38, 50, 57, 58, 60, 61 and 62 (view only).
 2. **What is false, and what is not.** Three statements are false as written, unstruck and read
    the same in both transcriptions: the Poincaré series of p. 45 (inverted, *corrected*), the NB of
    p. 50 for the segment (*refuted*, right for `n ≥ 2`), and « `p(F̄) ⊂ p(F̄′) ⇔ F̄ ⊂ F̄′` » of
-   p. 62 (*refuted* as written, the figure beside it showing the intended statement up to `σ`).
+   p. 62 (false as written; the statement up to `σ`, which the figure beside it shows, is proved:
+   *corrected*).
    Not counted false: the characterisation of p. 2 (marked « Vérifier »), the manifold criterion
    of p. 6, the two remarks of p. 25 and Th. 1 of p. 38, which the reading finds false or too
    strong but which are not refuted in Lean; the « (si `n ≥ 3`) » of p. 60, which is needed and
@@ -291,7 +304,8 @@ Programmes not counted: p. 29 a), b); p. 42 « Autres points »; p. 47 subjects 
    permutations commuting with `σ`, vertices the sections, complete flags the maximal chains of
    partial sections. That these are the affine automorphisms, vertices and flags of the convex
    cube `[−1, 1]ⁿ` is the page's own Proposition and Corollary (76.66, 76.69): faces ↔ partial
-   sections is GAP PR #343, the affine side is not formalised.
+   sections, with the order, is `Folder76CubeFaces.lean` (GAP #343, #391); the affine side of the
+   Corollary (`Aut((𝔹, σ)) ≃ Aut_aff(C)`) is not formalised.
 4. **What is ours.** The names hyperoctahedral group, signed cycle type, hemicube, regular CW
    complex, Balinski's theorem, simplicial poset, and the answers to the questions of pp. 60 and
    62, are the reading's or the edition's, not the page's.
