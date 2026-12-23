@@ -13,7 +13,9 @@ not listed. Rows are grouped by folder.
 
 Our transcription (`transcripts/10/batch-*.fr.tex` in the edition) against the second, independent
 transcription (Book II of an independent edition, `raw/clean_book/II/pages/fr/10/10_scanPPP.tex`,
-scan = our page + 1, checked on pp. 3, 114, 188; pp. 32–57 in its Book I). Listed: disagreements
+scan = our page + 1, checked on pp. 3, 114, 188; pp. 32–57 in its Book I: the typescript of
+SGA 3, Exposé VI$_B$, §§ 10–11, outside the count, see
+[chapter 1](../chapter-1-tensor-categories.md), « Outside the count »). Listed: disagreements
 on a symbol, a hypothesis or a word that bears on a statement of
 [chapter 1](../chapter-1-tensor-categories.md). On pp. 7, 28, 156–179 the second transcription
 reads much more of the prose than ours; the statements of those pages are marked *reading to
@@ -69,27 +71,36 @@ absent, and the parity of the scan numbers follows the leaves in his hand).
 
 ## 12
 
-Scan = page + 1 checked on pp. 1, 2, 15, 29, 30, 33, 115, 119 and 154; the scans of the blank
-pages are absent (scans 20, 103, 110, 124).
+Scan = page + 1 checked on pp. 1, 2, 6, 15, 20, 29, 30, 33, 115, 119, 132 and 154; the scans of
+the blank pages are absent (scans 20, 103, 110, 124).
+
+On 22 December 2026 an outside edition, produced by an AI and checked by no person, proposed
+readings for pp. 6, 20, 29, 115 and 132 (its pages at commit `f7e89060c5` of the second
+transcription). The edition read each place on the facsimile on 23 December 2026 (a machine pass,
+not checked by a reader; crops at 800–1000 dpi, none committed); the rows below say what it found.
+The notes « relu sur le fac-similé » are for the next revision of `transcripts/12`, which goes
+through the review queue; `transcripts/` is not changed here.
 
 | Folder, page | Ours | Book II | Kept, and why |
 |---|---|---|---|
 | 12, 1 (§ 1) | « Résumé » | « Réserves » | No effect. |
 | 12, 1 (§ 3) | `𝓜^+(X)` (doubtful) | `𝓜^{+0}(k)` | No effect on 12.1. |
 | 12, 1 (§§ 4–5) | « La connexion « discrète » », « Connexion continue » | « Le car.tère "discret" », « Car.tère continu » | No effect: the statement (full faithfulness under extension of algebraically closed fields, 12.3) is the same. |
-| 12, 6 (margin) | `ε y(λ) = λ²` | `ε y(λ) = λ^1` | Ours: `ℚ(-1)` has weight `2` (p. 15, boxed, 12.22). |
+| 12, 6 (margin) | `ε y(λ) = λ²` | `ε y(λ) = λ^1` (at `f7e89060c5`: `λ^1` or `λ^2`, undecided) | Ours, by the mathematics: `ℚ(-1)` has weight `2` (p. 15, boxed, 12.22). Relu sur le fac-similé (23 December 2026): the exponent is a short hooked stroke, nearer a `1` than a `2`, its foot lost in the struck line below; the ink does not decide. For the next revision: keep `λ^{2}` and mark it \uncertain, with a note that the stroke may be read `1`. |
 | 12, 8 (box `(*)`) | « se factorise donc en un isomorphisme canonique » | « en un épimorphisme canonique », then « on peut voir … que `(*)` est un isomorphisme » | Book II's: the argument that follows proves the isomorphism under Tate (12.14), as the modern reading has it. |
 | 12, 14 (§ 12 a)) | grading « de type `M` », `D_K(M)`; « sous-⊗-catégorie grad. » | « de type `Π` », `D_K(Π)`; « sous-⊗-catégorie `ℚ`-linéaire » | No effect on 12.20. |
+| 12, 20 (point 5) | « Les `ℚ_ℓ(n)` » | « Les `ℚ_ℓ(-n)` » | Book II's. Relu sur le fac-similé (23 December 2026): a clear minus inside the parenthesis, « `(-n)` ». It agrees with point 5 as carried out on pp. 25–26 (`ℚ(-1)` and its powers, 12.27). For the next revision: `\mathbb{Q}_{\ell}(-n)`. No effect on a status. |
+| 12, 20 (point 8) | « Motifs constants, tordus, et \uncertain{pt. con.} » | « Motifs \unsure{constants tordus\|constants, tordus}, et pol. car. » | Book II's « pol. car. » (polynômes caractéristiques). Relu sur le fac-similé (23 December 2026): the abbreviations are written exactly as « pol. car. » on p. 90 (« le pol. car. modifié », a reading checked by a reader on the facsimile, #139) and the « car » of p. 29 (« car rés. »); a comma stands before « tordus ». Point 8 as carried out (p. 29) ends on the characteristic polynomials, 12.30–12.31. For the next revision: « Motifs constants, tordus, et pol.\ car. ». |
 | 12, 16 | « comme on pense » | « comme on verra » | Book II's fits the margin « expliciter la construction de `H(α)` »; no effect on 12.23. |
-| 12, 29 (box) | `Tr T_ℓ(u) = Tr T_{ℓ'}(u)` | `Tr T_ℓ(u) = Tr T_ℓ(u')` | Ours: the line before introduces `T_{ℓ'}(u)` (12.31). |
+| 12, 29 (first box) | `Tr T_ℓ(u) = Tr T_{ℓ'}(u)` | `Tr T_ℓ(u) = Tr T_ℓ(u')` | Book II's for the ink; ours for the sense. Relu sur le fac-similé (23 December 2026): the prime stands after the `u`, inside the parenthesis, and the right-hand `T` has the index `ℓ` without a prime: the ink is `T_ℓ(u')`, a slip of his for `T_{ℓ'}(u)`, which the line before introduces and the second box writes (`P(T_{ℓ'}(u), t)`, ink confirmed). Errata, 12.31. For the next revision: `\operatorname{Tr} T_{\ell}(u')` with a note « lapsus pour $T_{\ell'}(u)$ ». |
 | 12, 33 | « tous \uncertain{équiv. can.} à `𝓖_0(X)` » | « tous équiv. can. à `𝓖_0(X)` » | Same reading; by twisting it holds for even `i` only (12.33, not called false). |
 | 12, 36 (point 10) | « les `Ext^i` (`i > 0`) \uncertain{sont nuls} » | « sont nuls » | Same reading; 12.35 settled negatively either way (Kummer extensions). |
 | 12, 89–90 (point 18) | `k[ℕ]`, `R(ℕ; k)`, the letter « fortement surchargée », read `ℕ` | at the three places of p. 89, `ℕ` and `ℤ` both, the order left open (« ℤ struck, ℕ » or « ℕ struck, ℤ »); `R(ℕ, k)` on p. 90 | The facsimile shows `ℤ` and `ℕ` superposed three times on p. 89 and once on p. 90 (`R(·, k)`). `ℕ` kept: « munis d'un endomorphisme `f` », `k[t]` in clear, all monic irreducible `P ∈ k[t]` as a basis, and a plain `R(ℕ, k)` on pp. 91–92 in both. With `ℤ` (`f` invertible) the injectivity of 12.75 would be true; with `ℕ` it is refuted. |
 | 12, 111 (3.2) | « Supposons `S` qu. cpt \uncertain{sép}. » | « Supposons `S` qu. cpt qu. sép. » | No effect on 12.120. |
-| 12, 115 (bracket after the `E_2^{p0}` bound) | « avec \uncertain{égalité} si `p ≥ n-1` » | « au complet si `p ≥ n-1` » | Undecided; no effect on `PageBounds` (upper bounds only), 12.94. |
-| 12, 115 (summary line) | « En tous cas, » | « en tous cas? » | Ours: the facsimile has a comma, no question mark; the line is asserted (12.95). |
+| 12, 115 (bracket after the `E_2^{p0}` bound) | « avec \uncertain{égalité} si `p ≥ n-1` » | « au complet si `p ≥ n-1` » (at `f7e89060c5`: « avec coupe » or « au complet ») | Undecided; no effect on `PageBounds` (upper bounds only), 12.94. Relu sur le fac-similé (23 December 2026): « avec » is sure; the next word is short, low, with one descender and a final `e`, written under a struck « `≤ 2p` »; it has none of the ascenders of « égalité », and « coupe » fits the strokes no better than another short word. The question stays open in the review queue (`folder-12-readings-2026-11-28.md`, P2). |
+| 12, 115 (summary line) | « En tous cas, » | « en tous cas? » (at `f7e89060c5`: « en tous cas, ») | Ours: the facsimile has a comma, no question mark; the line is asserted (12.95). Read again on 23 December 2026: a comma. |
 | 12, 124 (definition) | `gr^i` isomorphic to « \uncertain{sommes directes} d'un » sheaf `R^n g_*(ℚ_ℓ)` (margin) | « quotient ess. const. … d'un sous-quotient ess. const. » of such a sheaf | Open; with Book II's sub-quotients Lemme 1 is the modern reading's (12.100, *reading to check*). |
-| 12, 132 (label) | « Proposition 1 » | « Proposition 4 » | Ours kept for the numbering; both read `d + d' - 1` with doubt (Book II: `-2` struck, `-1` written, or `d + d' 1`), 12.103, *reading to check*. |
+| 12, 132 (label) | « Proposition 1 » | « Proposition 4 » (at `f7e89060c5`: « 1 » or « 4 ») | Ours. Relu sur le fac-similé (23 December 2026): an underlined `1` with a flag, no crossbar and no open angle of a `4`. The index: a `2` struck and a `1` written above it, after « `d + d'` »; both read `d + d' - 1`, the minus not separately visible, 12.103, *reading to check*. |
 
 The slips of 12.5 (p. 2), 12.33 (p. 33), 12.37 (p. 38), 12.38 (p. 39, `⋃_{α ≥ 0}` in the
 definition of `σ_i`; Book II over a struck `0 < j < i`), 12.65 (p. 72), 12.75 (p. 90, « injectif »)

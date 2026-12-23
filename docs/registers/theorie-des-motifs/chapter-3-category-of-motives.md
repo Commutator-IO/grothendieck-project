@@ -275,8 +275,11 @@ characteristic polynomials on each `H^i` are rational and independent of `ℓ` (
 Math. 23, 1974). The argument (`Tr T_ℓ(u) = T_ℓ(c(u))`, `c(u) ∈ End(1_X) = ℚ`) is formal in a rigid
 `⊗`-category with `End(1) = ℚ` and a `⊗`-functor to vector spaces; it is not formalised (Mathlib has
 rigid categories but no categorical trace, and nothing giving the characteristic polynomial through
-the traces of the `∧^i u`). Duals exist in `𝓜(X)`, not in `𝓜^+(X)` (the modern reading). The second
-transcription writes `Tr T_ℓ(u')` in the box, a slip.
+the traces of the `∧^i u`). Duals exist in `𝓜(X)`, not in `𝓜^+(X)` (the modern reading). The ink of
+the first box is `Tr T_ℓ(u) = Tr T_ℓ(u')` (facsimile, 23 December 2026; the second transcription
+reads it so): a slip of his for `T_{ℓ'}(u)`, which the line before defines and the second box
+uses; the statement registered is the intended one (errata). Point 8 of the plan of p. 20 names
+this subject: « pol. car. », the characteristic polynomials.
 
 **12.32 — The weight filtration (pp. 30–33, point 9, 1°).** `𝓜^{+0} ⊂ 𝓜^{+1} ⊂ ⋯` exhaustive,
 checked fibrewise or at closed points (by Frobenius), local; `R^j f_!` raises weights by `j`;
@@ -766,7 +769,9 @@ sketched proof. `ℓ`-adic sheaves are not in Mathlib.
 « qui reste à traiter…!! ».
 **Lean:** none. Status: *reading to check*.
 The index is overwritten: ours « `d + d' - 1` », doubtful; the second transcription `d + d' - 1`
-corrected from `- 2` (or `d + d' 1`), and it labels the statement « Proposition 4 ». With `- 1` it
+corrected from `- 2` (or `d + d' 1`). On the facsimile (23 December 2026) a `2` is struck and a `1`
+written above it; the label is « Proposition 1 » (an underlined `1`; the second transcription read
+« 4 », now « 1 » or « 4 »). With `- 1` it
 fails over a finite field for `F = ℚ_ℓ` (by hand: a curve minus a point, where
 `R^1 i_* ℚ_ℓ = ℚ_ℓ(-1)` has type `1`, not `0`); `d + d'` is what purity gives. The proof stops at «
 qui reste à traiter…!! ». `ℓ`-adic sheaves and purity are not in Mathlib.
@@ -1098,12 +1103,15 @@ check 3; 120 statements.
    (12.38).
 7. **Transcriptions.** The two agree on every slip listed above. They differ on p. 8 (the boxed
    `(*)`: « isomorphisme » in ours, « épimorphisme » in the second, which the argument supports),
-   on p. 132 (« Proposition 1 » / « Proposition 4 », and the overwritten index), on p. 36 (« sont
+   on p. 132 (« Proposition 1 » / « Proposition 4 », the facsimile has `1`; and the overwritten
+   index), on p. 29 (the first box: the ink is `T_ℓ(u')`, his slip, which ours had silently
+   corrected), on p. 20 (points 5 and 8: `ℚ_ℓ(-n)` and « pol. car. » on the facsimile, against
+   ours), on p. 36 (« sont
    nuls » doubtful in ours), on p. 124 (« sommes directes » in ours, « sous-quotient » in the
    second, 12.100) and on p. 33 (« équiv. can. » doubtful in ours); after the review, also on pp. 1,
    6, 14, 16, 115 (words with no effect on a status) and on pp. 89–90, the overwritten `ℕ`/`ℤ`
    (12.75, `ℕ` read); see `review/transcriptions.md`.
-8. **Not compared line by line.** The second transcription was read on pp. 1, 2, 8, 11, 15, 29,
+8. **Not compared line by line.** The second transcription was read on pp. 1, 2, 6, 8, 11, 15, 20, 29,
    30, 33, 36, 38, 39, 72, 89, 90, 124, 132, 146, 154, 157, and searched for the key formulas on
    pp. 111, 115, 119, 124, 126; on the other pages only the scan alignment (scan = page + 1,
    checked on pp. 1, 2, 29, 33, 115, 154) was checked. A reviewer should compare the rest.

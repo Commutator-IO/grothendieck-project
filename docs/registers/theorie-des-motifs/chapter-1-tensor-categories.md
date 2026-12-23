@@ -126,7 +126,7 @@ are in its Book I, scans 033–058.
 
 **Outside the count.** Pp. 32–57: typescript of SGA 3, n°s 10 (projective limits of group
 preschemes) and 11 (affine group preschemes, Chevalley's theorems 11.16–11.17), corrected in his
-hand; it is not his text for this folder and is not registered. Pp. 85–86: one leaf of a typescript
+hand; it is not his text for this folder and is not registered. The identification was checked on 23 December 2026 against the published text, SGA 3, Exposé VI$_B$, J.-E. Bertin, « Généralités sur les schémas en groupes » (the SMF reedition, version of 13 October 2024 on P. Polo's SGA 3 page, and the scan of the original edition there): § 10 « Passage à la limite projective dans les schémas en groupes et les schémas à groupe d'opérateurs » opens with the 10.0 of p. 32 (EGA IV 8.8), § 11 is « Schémas en groupes affines », and 11.16 and 11.17 are theorems of Chevalley there. The published exposé says in a footnote that §§ 10 and 11 were entirely rewritten after the mimeographed edition, which agrees with the margin of p. 32 (« Les \uncertain{11} pages qui suivent sont le texte correspondant aux anc. pages 82 à 117 »); the old page numbers 82–117, those of the mimeographed edition, are not verified. The identification was also proposed on 22 December 2026 by an outside AI-produced edition checked by no person. Pp. 85–86: one leaf of a typescript
 « Topos classifiant d'un pro-groupe » (2.7.1–2.7.3) and, on its back, in his hand, a census of the
 simple types (« 21 cas à examiner ») — foreign to the folder. Blank or cover leaves: pp. 1–2, 17,
 19, 21, 31, 58, 84, 87, 91, 93, 99, 100, 109, 113, 137, 140, 141, 155. Struck passages (Exemple 2

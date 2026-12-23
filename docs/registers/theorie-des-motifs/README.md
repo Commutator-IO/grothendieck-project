@@ -74,13 +74,16 @@ pp. 115–116):
 | 9. Questions of effectivity | 5 (folder 14: effectivity structures) |
 
 His margin adds three possible chapters: the noncommutative case, a variant for triangulated
-categories, and Picard categories.
+categories, and Picard categories. Folder 10, pp. 32–57, is not part of this treatise: it is a
+typescript of SGA 3, Exposé VI$_B$ (J.-E. Bertin), §§ 10–11, corrected by hand, outside the count
+(checked against the published exposé; [chapter 1](chapter-1-tensor-categories.md), « Outside the
+count »).
 
 **The list « Motifs » in 19 points** (12, p. 20; the numbers are his):
 
 | His points | Our chapters |
 |---|---|
-| 1)–11): ℳ⁺(X), variances, X = lim Xᵢ, T_ℓ, ℚ_ℓ(n), ℳ(X), Hom and RHom, constant and twisted motives, filtrations, the rings M⁺(X) and M(X), levels | 3 (folder 12) |
+| 1)–11): ℳ⁺(X), variances, X = lim Xᵢ, T_ℓ, ℚ_ℓ(−n), ℳ(X), Hom and RHom, constant and twisted motives and characteristic polynomials (« pol. car. »), filtrations, the rings M⁺(X) and M(X), levels | 3 (folder 12) |
 | 12) L(K) → M⁺(K) and birational invariants | 3, 5 |
 | 13) geometric characterisation of the filtrations (Tate conjecture) | 3, 5 |
 | 14) Galois invariants, commutation theorems | 6 |
