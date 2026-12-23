@@ -28,7 +28,7 @@
 % thin reading it says so in the body, not only in a note.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 6, 7, 17, 18, 20, 24–26, 55, 56, 58, 125, 127, 130: follows the revised transcription (#145).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-23 — pp. 50–51, Corollaire 1 rewritten after the fresh-reader review of the register foncteurs-hom (GAP #368): a bound n^nu on numbers of connected components, not a bound on dimension.
-% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 25, 61–79: follows the transcription read again on the facsimile (#273); each place changed carries a dated footnote.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 25, 61–119: follows the transcription read again on the facsimile (#273); each place changed carries a dated footnote.
 % Not transcribed, hence not read: p. 1 and p. 80 are covers (their words are
 % used as titles); blanks or unrelated versos 3, 14, 29, 32, 59, 82, 84, 85,
 % 87, 89, 91, 93, 95, 97, 99, 101, 102, 111, 116, 118, 120, 122, 124, 126,
@@ -1447,8 +1447,8 @@ $f^{-1}(U_i)$ le sont ; et les $U_i$ sont rétrocompacts si et seulement si tout
 ouvert quasi-compact l'est.
 
 \textbf{Proposition 2 et corollaires} (pages 107 à 109). \emph{Si $f : X \to Y$
-est continue et que l'image inverse d'un ouvert rétrocompact soit
-rétrocompacte, $f$ ramène les parties (localement) constructibles en parties
+est continue et que, pour tout couple d'ouverts $V \subset U$ de $Y$ avec $V$
+rétrocompact dans $U$, $f^{-1}(V)$ soit rétrocompact dans $f^{-1}(U)$, $f$ ramène les parties (localement) constructibles en parties
 (localement) constructibles, et $f^{\mathrm{cons}}$ est continue. Pour $X$, $Y$ de
 la classe précédente : $f$ est quasi-compacte si et seulement si
 $f^{\mathrm{cons}}$ est propre ; si $X$ et $Y$ sont quasi-compacts, $f$ envoie
@@ -1458,8 +1458,13 @@ une partie $E$ de $f(X)$ est pro-constructible si et seulement si $f^{-1}(E)$
 l'est, et si $f$ est surjective, $E$ est constructible si et seulement si
 $f^{-1}(E)$ l'est.}\footnote{Page 109, (iii) écrit « $f^{-1}(Y)$ » ; on lit
 $f^{-1}(E)$. Une marge renvoie à Bourbaki, \emph{Topologie générale}, I, § 10,
-pour les applications propres. Une note marginale page 107 juge l'hypothèse de
-la proposition 2 « trop restrictive pour un morphisme de préschémas ».}
+pour les applications propres. Une note marginale page 107 dit l'hypothèse de
+la proposition 2 toujours vérifiée pour un morphisme de préschémas (« hyp.\ tjrs
+vérifiée », relecture du 23 décembre 2026 sur le fac-similé, passe machine, non
+vérifiée par un lecteur ; la première lecture, « trop restrictive », disait le
+contraire) ; et en effet un morphisme quasi-compact le reste après changement
+de base. Un N.B. de la page 109 remarque que $f$ « en général ne transforme pas
+parties constructibles en parties constructibles ».}
 
 \textbf{Théorème} (page 110). \emph{Si $X$ est affine, $X^{\mathrm{cons}}$ est
 compact. Si $X$ est quasi-séparé, $X$ est $T_0$ et a une base d'ouverts
@@ -1470,8 +1475,10 @@ les ouverts fermés de $X^{\mathrm{cons}}$ ; les parties pro-constructibles sont
 les images des morphismes quasi-compacts $X' \to X$, et l'on peut prendre
 $X' \to X$ un monomorphisme.}\footnote{La page écrit « [quasi-compact et
 quasi-séparé] quasi-noethérien » : un mot de plus que la parenthèse, sans
-définition ; nous gardons la parenthèse. Le point (iv) de la page, qui reprend
-le corollaire 3, est en partie illisible. Ces énoncés sont ceux d'EGA IV 1.9 ;
+définition ; nous gardons la parenthèse. Le point (iv) de la page reprend
+le corollaire 3 : si $E$ et $X - E$ « ont cette propriété », celle de (iii), ils
+sont constructibles (relecture du 23 décembre 2026, passe machine, non vérifiée
+par un lecteur). Ces énoncés sont ceux d'EGA IV 1.9 ;
 la topologie constructible fait de $X$ ce qu'on appelle aujourd'hui un espace
 spectral muni de sa topologie « patch ».}
 
@@ -1491,7 +1498,8 @@ sur $(\mathrm{Cons\,Aff})$, et la page 113 affirme que $(X,E) \mapsto
 \mathrm{Cons}(X,E)$ est pleinement fidèle, de même que les foncteurs
 $(\mathrm{Cons\,Aff}) \to (\text{couples}) \to \mathrm{Ind}(\mathrm{Cons\,Aff})' \to
 \underline{\mathrm{Hom}}((\mathrm{Cons\,Aff})^{\circ}, \mathrm{Ens})$\footnote{Le
-$\mathrm{Ind}(\ldots)'$ est glosé « systèmes inductifs injectifs\ldots ». La
+$\mathrm{Ind}(\ldots)'$ est glosé « systèmes inductifs immersifs\ldots » (mot
+douteux). La
 pleine fidélité du dernier est le lemme de Yoneda ; celle des autres est
 affirmée sans démonstration.}.
 
@@ -1548,15 +1556,20 @@ La page 115, barrée entière, est un premier essai de la définition 1.
 
 La page 117 est un plan : N° 1 schémas compacts et localement compacts,
 anneaux flasques ; N° 2 proschémas flasques, espaces schématiques compacts ;
-N° 3 espaces schématiques ; N° 4 opérations, et limites projectives ; N° 5
-espaces quasi-schématiques ; N° 6 « Pb d'espaces. Espaces de Néron ». Il est
+N° 3 espaces schématiques, « catégorie recollable pour les recouvrements
+ouverts » ; N° 4 opérations : sommes, et limites projectives, cas des
+paracompacts, sommes de compacts ; N° 5
+espaces quasi-schématiques ; N° 6 « Pts épais. Espaces de Néron »\footnote{Relu
+le 23 décembre 2026 sur le fac-similé (passe machine, non vérifiée par un
+lecteur) ; la première lecture était « Pb d'espaces ». « Pts » reste douteux.
+Les points épais sont l'objet des pages 123 à 127.}. Il est
 suivi de deux diagrammes de catégories (pages 117 et 119) : schémas
 quasi-compacts quasi-séparés, pro-schémas « flasques », schémas compacts
 réduits, et leurs versions $\mathrm{Ind}$, avec des foncteurs $\gamma$, $\beta$ et
 des adjoints $\gamma'$, $\beta'$ pleinement fidèles, $\mathrm{Hom}(K, \gamma X)
 \simeq \mathrm{Hom}(\gamma' K, X)$, où $\gamma'$ est donc adjoint \emph{à gauche}
 de $\gamma$\footnote{Plusieurs étiquettes de ces diagrammes sont incertaines
-(« surjectif », « subjectif », « immersion ») et le départ de l'arc
+(« submersif », sous $\alpha$, $\beta$ et $\overline{\beta}$, « immersion ») et le départ de l'arc
 $\overline{\gamma}$ de la page 119 n'est pas sûr. On ne rapporte que les
 formules d'adjonction, qui sont lisibles.}. Ce que sont les « espaces de
 Néron » n'est dit nulle part.
