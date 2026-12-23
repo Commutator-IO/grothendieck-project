@@ -19,22 +19,22 @@
 %     degree; then the relative form for G' ⊂ G with A' = B^{G'} and the
 %     transfer t(G,G'), the reduction b'(q) ⟺ b'(0), and the statement that
 %     when 1 = Tr_{G/G'} φ for some φ ∈ Hom_{G'}(M,M) the transfer is onto
-%     and the corestriction injective with image the stable elements
+%     and the restriction injective with image the stable elements
 %     Ĥ(G',M)^G — « Ceci contient le Th. sur les groupes de Sylow ». Page 43
-%     applies this to a local ring O with decomposition group G_d and
+%     applies this to a semi-local ring O with decomposition group G_d and
 %     inertia G_i, and closes with the comparison square between Ĥ(G,M),
 %     Ĥ(G_i,M)^{G/G_i}, Ĥ(G_d,M)^{G/G_d} and Ĥ(G_d, M_{m_0}). Page 44,
 %     cancelled by two long diagonals, is class field theory: the two exact
 %     sequences for G_k and G_k^0, their S-versions, and the lemma that an
 %     extension of a local field is unramified iff N_{L/k} U_L = U_k.
-%   Pages 46-51 — ink, a fast draft: a Proposition giving four equivalent
+%   Pages 46-51 — ink, a fast draft: a Proposition giving five equivalent
 %     conditions on a field k and an integer n for the vanishing of H^i(k,G)
-%     above n — for commutative algebraic groups, for finite groups, and for
+%     above n — for commutative algebraic groups, finite groups, tori, and
 %     the groups of units of separable commutative algebras — with the
 %     implication diagram and the dévissages (unipotent/semi-simple, the
 %     ℓ-adic filtration, characteristic 0 against characteristic p, the
 %     passage to the torsion subgroup U of G and H^i(g,U) = lim H^i(g, _nU)).
-%     Page 49 proves c) ⟹ b') through A = k̄(Γ), the norm N_{A/k} and the
+%     Page 49 proves c') ⟹ b') through A = k̄(Γ), the norm N_{A/k} and the
 %     subgroup G_1 of elements of norm 1. Pages 50-51 are two lemmas: a field
 %     of transcendence degree 1 over an algebraically closed field is
 %     quasi-algebraically closed, with the corollaries for Ĥ^i(K,G_m) and
@@ -50,12 +50,13 @@
 %     curves meeting in two points a and b with the Mayer–Vietoris sequence
 %     H^0(Y_1) × H^0(Y_2) → H^0(Y_{12}) → H^1(Y,F_Y) → 0 and the section
 %     (0,1) ∈ F_a × F_b that does not come from a global one — and page 58
-%     lifts the last to a Y of dimension 2 by cutting X with a plane. Page 59
-%     is a Proposition listing (i), (i bis), (ii), (ii bis), (iii) on the
+%     lifts the last to an irreducible Y of dimension 2 by a closed X_1 that
+%     meets it in the same figure. Page 59
+%     is a Proposition listing (i), (i bis), (ii), (ii bis) on the
 %     vanishing of H^i(U,F) and of the Čech groups of a covering, with the
 %     implications and the Leray spectral sequence.
-%   Page 60 — pencil, a scrap: an N.B. on k → K, the condition k ⊂ ℓ(K^p)
-%     for δ(L/K, k/ℓ) = 0, the example L = K(x) with x^p ∈ K and x^p ∉
+%   Page 60 — pencil, a scrap: an N.B. on ℓ → k → K, the condition k ⊂ ℓ(K^p)
+%     for δ(L/K, k/ℓ) = 0, the example L = K(x) with x^p ∈ k and x^p ∉
 %     ℓ(K^p), the map Ω^1_{K/k} ⊗_K L → Ω^1_{L/k}, and a boxed inclusion
 %     K''_∞ ⊂ K_∞(K_0'^p).
 %
@@ -64,6 +65,7 @@
 % The dating is the inventory's own, for the whole shelfmark.
 
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-15 — the edition's clean figures of the modernised reading added after the drawings 03-2, with their legend; the faithful redraws and the text are unchanged.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — transcribed again from the facsimile (issue 273), each page read before its existing text was opened; the struck passages and the notes in the margins are read, formulas checked sign by sign; the drawings and the edition's figure are unchanged. Not checked by a reader.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -81,239 +83,259 @@
 \page{41}
 Soit $B$ un anneau avec unité et un groupe fini $G$ d'automorphismes,
 $A = B^{G}$. On pose $\operatorname{Tr}_{G} b = \sum_{g \in G} gb$.
-Conditions équivalentes \note{Une parenthèse de deux lignes suit l'énoncé,
-qui définit $\varphi$ comme l'action de $B$ sur un module et
-$\operatorname{Tr}_{G} : B \to A$ ; elle est en grande partie
-\ill{}.}
+Conditions équivalentes ($q$ est un entier donné) ; $A$ est un sous-anneau,
+et $\operatorname{Tr}_{G} : B \to A$ est un homom.\ de bi-$A$-modules :
 \begin{itemize}
-\item[a)] $A = \operatorname{Tr}_{G} B$
-\item[a$'$)] $1 \in \operatorname{Tr}_{G} B$
-\item[b)] pour tout $(G,B)$-module $M$, $\hat{H}(G,M) = 0$
-\item[b(q))] pour tout $(G,B)$-module $M$, $\hat{H}^{q}(G,M) = 0$
+\item[a)] $A = \operatorname{Tr}_{G} B$, i.e. $\hat{H}^{0}(G,B) = \{0\}$
+\item[a$'$)] $1 = \operatorname{Tr}_{G} b$ avec $b \in B$
+\item[b)] $\hat{H}(G,M) = 0$ pour tout $(B,G)$-module $M$
+\item[b(q))] $\hat{H}^{q}(G,M) = 0$
 \end{itemize}
 
-\textbf{Démonstration} : a) $\Rightarrow$ a$'$) trivial. a$'$) $\Rightarrow$
-b) : \ill{} on désigne par $\varphi_{M}(b)$ l'homothétie dans $M$ définie
-par $b \in B$, on a $g\,\varphi_{M}(b)\,g^{-1} = \varphi_{M}(gb)$, d'où
+\marginal{Commencer par ça, \uncertain{donner} la \uncertain{prop.}\ de
+\ill{}, \ill{} en corollaire 1, puis}
+\note{Note montante, en regard de l'énoncé, qu'une accolade embrasse ; elle
+reste en suspens.}
+
+Démonstration : a) $\Rightarrow$ a$'$) trivial, a$'$ $\Rightarrow$ b car on
+a, en désignant par $\varphi_{M}(b)$ l'homothétie dans $M$ définie par un
+$b \in B$ : $g\,\varphi_{M}(b)\,g^{-1} = \varphi_{M}(gb)$ d'où
 \[
 \varphi_{M}(\operatorname{Tr}_{G} b) = \operatorname{Tr}_{G}\varphi_{M}(b),
 \]
 d'où le
 
-\textbf{Corollaire} : Si $\lambda \in \operatorname{Tr}_{G} B$,
-l'homothétie $\lambda$ dans $\hat{H}(G,M)$ est nulle
-\note{Une incise suit, largement \ill{}, qui observe que la condition est
-aussi nécessaire, en prenant $M = B$ ; c'est elle qui donne
-a$'$) $\Rightarrow$ b).}
+\emph{Corollaire} Si $\lambda \in \operatorname{Tr}_{G} B$, l'homothétie
+$\lambda$ dans $\hat{H}(G,M)$ est \emph{nulle} \add{[et la condition est
+manifestement nécessaire, en prenant $M = B$]} qui implique a$'$
+$\Rightarrow$ b.
 
-b) $\Rightarrow$ b(q) trivial. On a b(q) $\Rightarrow$ b(q$+1$) car on a la
-suite exacte
+b $\Rightarrow$ b(q) trivial. Or b(q) $\Rightarrow$ b(q$+1$) car on a
 \[
 0 \to M \to M \otimes_{\mathbb{Z}} \mathbb{Z}(G) \to N \to 0,
-\qquad m \mapsto \sum_{g} m \otimes g,
+\qquad m \mapsto \sum m \otimes g,
 \]
-où la structure de $B$-module est définie par $\lambda(m \otimes g) =
-\lambda m \otimes g$, et la structure de $G$-module par $g'(m \otimes g) =
-g'm \otimes g'g$ ; alors $g'(\lambda[m \otimes g]) = (g'\lambda)(g'[m
-\otimes g])$ car $g'(\lambda m \otimes g) = g'(\lambda m) \otimes g'g$ et
-$(g'\lambda)(g'm \otimes g'g) = (g'\lambda)(g'm) \otimes g'g$,
-c'est-à-dire $g'(\lambda m) = (g'\lambda)(g'm)$. \ill{} puisque
-$\hat{H}(G, M \otimes_{\mathbb{Z}} \mathbb{Z}(G)) = 0$, on a
-$\hat{H}^{q+1}(G,M) = \hat{H}^{q}(G,N) = 0$. \ill{}
+où on met dans le terme médian la structure de $B$-module définie par
+$\lambda(m \otimes g) = \lambda m \otimes g$, et la structure de $G$-module
+définie par $g'(m \otimes g) = g'm \otimes g'g$, alors
+$g'.(\lambda[m \otimes g]) = (g'.\lambda)(g'.[m \otimes g])$ car les deux
+membres sont resp\textsuperscript{t} $g'.(\lambda m \otimes g) =
+g'(\lambda m) \otimes g'g$ et $(g'\lambda)(g'm \otimes g'g) =
+(g'\lambda)(g'm) \otimes g'g$ ; c'est la même chose car $g'.(\lambda m) =
+(g'.\lambda)(g'.m)$. Alors on a, puisque
+$\hat{H}(G, M \otimes_{\mathbb{Z}} \mathbb{Z}(G)) = 0$,
+$\hat{H}^{q+1}(G,M) = \hat{H}^{q}(G,N) = 0$. On prouve de façon analogue que
+b(q) $\Rightarrow$ b(q$-1$), d'où b(q) $\Rightarrow$ b(0). Mais b(0)
+$\Rightarrow$ a trivial\struck{ement}.
 
-\textbf{Corollaire} Supposons $B$ \struck{intègre et intégralement clos},
-\marginal{$A$ local.} les conditions de la proposition sont vérifiées si
-l'indice de ramification $e$ de $B$ sur $A$ ($=$ ordre du groupe d'inertie)
-\struck{\ill{}} est inversible dans $A$, i.e. \ill{}
-\struck{$A/\mathfrak{m}(A)$}
-\note{Les trois dernières lignes sont biffées et reprises ; seul « est
-inversible dans $A$ » se lit avec certitude.}
-
-\marginal{\ill{} le corollaire \ill{} --- Comment voir ça ?}
+\emph{Corollaire} Supposons $B$ \add{commutatif} intègre et intégralement
+clos, \add{$A$ local,} les conditions de la proposition sont vérifiées si
+l'indice de ramification $e$ de $B$ sur $A$ ($=$ ordre des groupes
+d'inertie) \struck{n'est pas \ill{} divisible par la caractéristique
+supposée $\ne 0$) plus généralement s'il existe un $u \in B$ tel que
+$eu = 1$} est inversible dans $A$, i.e. non nul dans $A/\mathfrak{r}(A)$
+\struck{\ill{}}
+\note{Dans le passage biffé, « divisible » est écrit au-dessus d'une première
+rédaction, « premier à la ». Le $\mathfrak{r}$ est repassé sur une autre
+lettre.}
 
 \page{42}
-Avec les conditions et la proposition générale, soit $G' \subset G$, et soit
+Avec les conditions de la proposition générale, soit $G' \subset G$, et soit
 $A' = B^{G'}$, $A \subset A' \subset B$. Conditions équivalentes
 \begin{itemize}
-\item[a)] $\operatorname{Tr}_{G/G'} A' = A$
-\item[a$'$)] $1 \in \operatorname{Tr}_{G/G'} A'$
-\item[b)] pour tout $(G,B)$-module $M$, $t(G,G') : \hat{H}(G',M) \to
-\hat{H}(G,M)$ est \struck{injectif} \struck{bijectif} surjectif
-\item[b$'$)] \ill{}
-\item[b(q))] \ill{}
-\item[b$'$(q))] \ill{}
+\item[a)] $\operatorname{Tr}_{G/G'} A' = A$ \quad
+($\operatorname{Tr}_{G/G'}$ = transfert)
+\item[a$'$)] $\operatorname{Tr}_{G/G'} A' \ni 1$
+\item[b)] Pour tout $(G,B)$-module $M$, $\hat{H}(G',M)^{G}
+\xrightarrow{t(G,G')} \hat{H}(G,M)$ est \struck{injectif} \add{bijectif}
+\item[b$'$)] $\hat{H}(G',M) \to \hat{H}(G,M)$ \struck{bijectif}
+\add{surjectif}
+\item[b(q))]
+\item[b$'$(q))]
 \end{itemize}
-\note{Les quatre dernières conditions ne sont pas rédigées : b$'$), b(q) et
-b$'$(q) ne sont que nommées, les énoncés restant à écrire.}
+\note{L'exposant $G$ de b) est repassé et peu net ; un autre, à droite, est
+couvert d'encre. b(q) et b$'$(q) ne sont que nommées : ce sont b) et b$'$) en
+un seul degré.}
 
-a) $\Leftrightarrow$ a$'$) trivial. a$'$) $\Rightarrow$ b) car on a
-$t(G,G')\varphi(b) = \varphi(t(G,G')b)$ pour $b \in A'$, d'où si
-$t(G,G')b = 1$, $t(G,G')\varphi(b) = 1$, d'où b) d'après un lemme général.
+a) $\Leftrightarrow$ a$'$ trivialement. a$'$) $\Rightarrow$ b) car on a
+\uncertain{imm.}\ $t(G,G')\varphi(b) = \varphi(t(G,G')b)$ pour $b \in A'$,
+d'où si $t(G,G')b = 1$, $t(G,G')\varphi(b) = 1$, d'où b) d'après un lemme
+général.
 
 \begin{tikzcd}
 \text{b} \arrow[r, Rightarrow] \arrow[d, Rightarrow] & \text{b}' \arrow[d, Rightarrow] \\
 \text{b}(q) \arrow[r, Rightarrow] & \text{b}'(q)
 \end{tikzcd}
 
-De plus on voit de la même façon que b$'$(q) $\Rightarrow$ b$'$(q$+1$) et
-b$'$(q) $\Rightarrow$ b$'$(q$-1$), donc b$'$(q) $\Leftrightarrow$ b$'$(0).
-Appliquant b$'$(0) à $M = B$, on trouve que
+De plus on voit toujours de la même façon que b$'$(q) $\Rightarrow$
+b$'$(q$+1$) et b$'$(q) $\Rightarrow$ b$'$(q$-1$), donc b$'$(q)
+$\Leftrightarrow$ b$'$(0). Appliquons b$'$(0) à $M = B$, on trouve que
 \[
-A'/\operatorname{Tr}_{G'} B \longrightarrow A/\operatorname{Tr}_{G} B
+A/\operatorname{Tr}_{G} B \longleftarrow A'/\operatorname{Tr}_{G'} B
 \]
 est surjectif, i.e. que l'on a
 $1 \in \operatorname{Tr}_{G} B + \operatorname{Tr}_{G/G'} A' =
 \operatorname{Tr}_{G/G'} A'$.
-\note{La flèche est écrite de droite à gauche sur la page ; elle est ici
-rétablie dans le sens de la lecture.}
 
-Reste à prouver : Soient $G' \subset G$ ($G$ fini), soit $M$ un $G$-module
-tel que $1 \in \operatorname{Hom}_{\mathbb{Z}}(M,M)$ soit de la forme
-$1 = \operatorname{Tr}_{G/G'}\varphi$ \struck{\ill{}} ($\varphi \in
-\operatorname{Hom}_{G'}(M,M)$) ; alors
+\emph{Reste à prouver} Soient $G' \subset G$ ($G$ fini) soit $M$ un
+$G$-module, tel que $1 \in \operatorname{Hom}_{\mathbb{Z}}(M,M)$ soit du
+type $1 = \operatorname{Tr}_{G/G'}\varphi$ \struck{\ill{}} ($\varphi \in
+\operatorname{Hom}_{G'}(M,M)$) alors
 \[
-\operatorname{Tr}_{G/G'} : \hat{H}(G',M) \to \hat{H}(G,M)
+\operatorname{Tr}_{G/G'} : \hat{H}(G',M) \longrightarrow \hat{H}(G,M)
 \ \text{est surjective},
 \]
 \[
-\operatorname{Tr}_{G'/G} : \hat{H}(G,M) \to \hat{H}(G',M)
-\ \text{est \uncertain{injective}},
+\operatorname{Tr}'_{G'/G} : \hat{H}(G',M) \longleftarrow \hat{H}(G,M)
+\ \text{est injective},
 \]
-d'image \ill{} l'ensemble des éléments de $\hat{H}(G',M)$ qui sont
-« stables », c'est-à-dire $\hat{H}(G',M)^{G}$.
-\note{La seconde flèche est également écrite de droite à gauche.}
+l'image de ce dernier homom.\ est l'ens.\ des éléments de $\hat{H}(G',M)$
+qui sont « stables », noté $\hat{H}(G',M)^{G}$.
 
-(Ceci contient le Th.\ sur les groupes de Sylow, \struck{\ill{}} \ill{} en
-se plaçant dans la catégorie des groupes \ill{}, mais \ill{} les groupes de
-torsion, où par ex.\ \ill{} \ill{}
-$\operatorname{Tr}_{G'/G' \cap {}^{g}G'} \ill{}
-\operatorname{Tr}_{{}^{g}G'/G' \cap {}^{g}G'}$ \ill{})
+\marginal{la coimage du premier est $\hat{H}(G',M)_{G}$, i.e. le quotient de
+$\hat{H}(G',M)$ par le \uncertain{s-gr} \struck{\ill{}} \ill{} engendré par
+les différences $\operatorname{Tr}_{G'/G' \cap G'^{g}} \xi -
+g\operatorname{Tr}_{G'^{g}/G' \cap G'^{g}} \xi$}
+\note{Une flèche mène de la première des deux applications à cette note, dont
+la fin court au bas de la page. Le signe entre les deux traces est une tache
+d'encre ; « différences » le donne.}
 
-\marginal{On peut l'\ill{} en prenant $G' = G_{i}$, mais aussi pour $G'$ un
-sous-groupe de Sylow $H$ pour $p$, où $p$ est la caractéristique de $k$. On
-a \ill{} : itération. On \ill{} $(\mathcal{O}'^{H}/\operatorname{Tr}_{H}
-\mathcal{O}')^{G}$, donc d'abord $M = B$, \ill{} : détermination de
-$\mathcal{O}'^{H}/\operatorname{Tr}_{H}\mathcal{O}'$ pour une
-\struck{\ill{}} $p$-extension.}
+(Ceci contient le Th.\ sur les groupes de Sylow, \struck{\ill{}} en se
+plaçant dans la catégorie des groupes abéliens \add{mod} les groupes de
+torsion où $p$ est inversible.
+
+\marginal{On peut l'appliquer ensuite en prenant $G' = G_{i}$, mais aussi
+pour $G'$ un sous-groupe de Sylow $H$ pour $p$, où $p$ est la
+caractéristique de $k$. On est donc ramené à étudier
+$(\mathcal{O}'^{H}/\operatorname{Tr}_{H}\mathcal{O}')^{G}$, donc d'abord à
+déterminer $\mathcal{O}'^{H}/\operatorname{Tr}_{H}\mathcal{O}'$ pour une
+$p^{n}$-extension.}
+\note{Note montante, à laquelle renvoie une flèche partie de la liste des
+conditions équivalentes.}
 
 \page{43}
-1) Soit $G$ un groupe fini d'automorphismes d'un anneau \uncertain{local}
-$\mathcal{O}$. $G$ est transitif sur les idéaux maximaux $\mathfrak{m}$,
-soit $G_{d}$ le stabilisateur de $\mathfrak{m}_{0}$, et $G_{i} \subset
-G_{d}$ le noyau \ill{} de $G_{d}$, formé des automorphismes qui induisent
-l'identité sur $\mathcal{O}/\mathfrak{m}$.
-
-Soit, en conditions
+1) Soit $G$ groupe fini d'automorphismes d'un anneau ½ local $\mathcal{O}$.
+$G$ est transitif sur les idéaux maximaux $\mathfrak{m}$, soit $G_{d}$ le
+stabilisateur de $\mathfrak{m}_{0}$, et $G_{i} \subset G_{d}$ l'ens.\ des
+éléments de $G_{d}$ qui définissent l'automorphisme identique de
+$\mathcal{O}/\mathfrak{m}$. Sous ces conditions
 \begin{itemize}
 \item[a)] Il existe $x \in \mathcal{O}^{G_{i}}$ tel que
 $\operatorname{T}_{G/G_{i}} x = 1$. Donc pour tout $G$-$\mathcal{O}$-module
 $M$, on a
 \[
-\hat{H}(G,M) = \hat{H}(G_{i},M)^{G/G_{i}} .
+\hat{H}(G,M) = \hat{H}(G_{i},M)^{G/G_{i}}
 \]
 Donc pour qu'on ait $1 \in \operatorname{T}_{G}\mathcal{O}$, i.e.
-$\hat{H}(G,M) = 0$ pour tout $M$, il faut et il suffit que
-$[G_{i} : e]$ ne soit pas multiple de la caractéristique $p$ de
-$\mathcal{O}/\mathfrak{m}$.
+$\hat{H}(G,M) = 0$ qq soit $M$, il f.\ et s.\ que $[G_{i} : e]$ ne soit pas
+multiple de la caractéristique $p$ de $\mathcal{O}/\mathfrak{m}$.
 \item[b)] Si $G_{i} = \{e\}$, on a $H^{1}(G, \mathcal{O}^{*}) = \{e\}$.
 \end{itemize}
 
-Plus généralement, quel que soit $G_{i}$, l'homomorphisme naturel
+Plus généralement, quel que soit $G_{i}$, l'hom.\ naturel
 $H^{1}(G, \mathcal{O}^{*}) \to H^{1}(G_{i},
-(\mathcal{O}/\mathfrak{m})^{*})$ est \uncertain{bijectif} (?). Ceci
-\ill{} dans le cas de $GL(n,\mathcal{O})$ --- le \ill{}
+(\mathcal{O}/\mathfrak{m})^{*})$ est bijectif (?). Qu'en est-il dans le cas
+\struck{\ill{}} de $Gl(n,\mathcal{O})$ au lieu de $\mathcal{O}^{*}$ ?
+\note{Un trait et un « ? » dans la marge portent sur ces trois lignes.}
 
-(Dans a), en tout \ill{}
+Dans a, noter
 \[
 \overline{\hat{H}(G,M)} = \hat{H}(G,\bar{M})
-= \hat{H}\Bigl(G, \bigoplus_{s \in G/G_{d}} s\,\bar{M}_{\mathfrak{m}_{0}}\Bigr)
+= \hat{H}\Bigl(G, \bigoplus_{s \in G/G_{d}} s.\bar{M}_{\mathfrak{m}_{0}}\Bigr)
 = \hat{H}(G_{d}, \bar{M}_{\mathfrak{m}_{0}})
-= \overline{\hat{H}(G_{d}, M_{\mathfrak{m}_{0}})}\,.
+= \overline{H(G_{d}, M_{\mathfrak{m}_{0}})}\,.
 \]
-\marginal{\uncertain{justification} pour Zariski ; il y a donc \ill{} hyp.\
-\ill{} : finie ??}
+\marginal{justification par Zariski ; il y a \uncertain{deux} hyp.\
+noethériennes à faire ??}
+\note{Sous une accolade qui porte sur la première égalité.}
 
-Considérons donc le diagramme :
+\marginal{dans le cas où $\mathcal{O}$ est de dim $1$, cela donne
+$\hat{H}(G,M)$ !}
+
+Considérons alors le diagramme :
 
 \begin{tikzcd}[column sep=small, row sep=small, nodes={font=\scriptsize}]
-\hat{H}(G,M) \arrow[r, "\sim"] \arrow[d, "?"'] &
-\hat{H}(G_{i},M)^{G/G_{i}} \arrow[r, "\alpha"] &
+\hat{H}(G,M) \arrow[r, "\sim"] \arrow[d, "\wr"] &
+\hat{H}(G_{i},M)^{G/G_{i}} \arrow[r, "\alpha"'] &
 \hat{H}(G_{i}, M_{\mathfrak{m}_{0}})^{G_{d}/G_{i}} \\
-\hat{H}(G_{d},M)^{G/G_{d}} \arrow[r, "\beta"'] &
-\hat{H}(G_{d}, M_{\mathfrak{m}_{0}}) \arrow[r, "\sim"'] &
+\hat{H}(G_{d},M)^{G/G_{d}} \arrow[rr, "\beta"] & &
+\hat{H}(G_{d}, M_{\mathfrak{m}_{0}}) \simeq
 \hat{H}(G_{d},M)_{\mathcal{O}_{d} - \mathfrak{m} \cap \mathcal{O}_{d}}
-\arrow[u, "?"']
+\arrow[u, "\wr"']
 \end{tikzcd}
 
-\marginal{$\alpha$ et $\beta$ sont injectifs, à images denses ; on passe aux
-\ill{} !}
+\marginal{$\alpha$ et $\beta$ sont injectifs, à images denses}
 
-\marginal{\ill{} de dim ?, $\mathcal{O} \to$ \ill{} $\hat{H}(G,M)$ ?
-\ill{}}
+\marginal{on passe au quotient !}
+\note{Au crayon, comme le trait qui entoure la partie droite du diagramme.}
 
 \page{44}
-\note{Toute la page est barrée de deux longues diagonales qui se croisent.}
+\note{La page est barrée de deux longues diagonales qui se croisent, de la
+deuxième suite exacte à la quatrième ; la première suite, et le lemme du bas,
+sont en dehors.}
 \[
-0 \to G_{k}^{0} \to G_{k} \to \mathfrak{P}_{k} \to 0
+0 \to G_{K}^{0} \to G_{K} \to \mathfrak{P}_{K} \to 0
 \]
-\note{Sous $G_{k}$ : « extension abélienne \ill{} maximale » ; sous
-$\mathfrak{P}_{k}$ : « extension non ramifiée maximale ». Le second groupe
-est écrit d'un $P$ barré ; la lecture $\mathfrak{P}_{k}$ est conventionnelle.}
+\note{Sous $G_{K}$ : « extension abélienne maximale » ; sous
+$\mathfrak{P}_{K}$ : « extension non ramifiée maximale ». Le second groupe
+est écrit d'un $P$ barré ; la lecture $\mathfrak{P}_{K}$ est conventionnelle.}
 \[
-0 \to \mathbb{Z}_{2}^{r_{1}} \to G_{k}^{0} \to
+0 \to \mathbb{Z}_{2}^{r_{1}} \to G_{K}^{0} \to
 \mathcal{U}_{K}^{0}/\operatorname{Im} E \to 0
 \]
-\note{Sous $\mathcal{U}_{K}^{0}$ : « idèles unités \ill{} » ; sous
-$\operatorname{Im} E$ : « idèles unités \ill{} principaux ».}
+\note{Sous $\mathcal{U}_{K}^{0}$ : « idèles unités finis » ; sous
+$\operatorname{Im} E$ : « idèles unités finis principaux » ; sous
+$\mathbb{Z}_{2}^{r_{1}}$, au crayon : « \uncertain{ou} un quotient ??? ».}
 
-\textbf{N.B.} $G_{k}/\mathbb{Z}_{2}^{r_{1}}$ \uncertain{pourrait} être un
-groupe dont la définition ne fait plus intervenir \ill{} que le groupe de
-Galois de l'extension abélienne non ramifiée \ill{} maximale (i.e. qui est
-\uncertain{complètement décomposée} au-dessus de toutes les places réelles
-de $k$) --- soit de façon générale, $S$ un ensemble \uncertain{fini} de
-places, finies ou infinies réelles, alors le groupe de Galois de
-l'extension abélienne non ramifiée hors $S$ maximale, soit $G_{k}^{S}$,
+N.B. $G_{K}/\mathbb{Z}_{2}^{r_{1}}$ (qui est un groupe dont la définition ne
+fait plus intervenir d'éléments à l'infini) est le groupe de Galois de
+l'extension abélienne non ramifiée à l'infini maximale (i.e. qui soit \ill{}
+au-dessus de ttes places réelles de $K$) --- Soit de façon générale, $S$ un
+ensemble \struck{fini} de places finies ou infinies réelles, alors le groupe
+de Galois top.\ de l'extension \add{abélienne} non ramifiée dans
+$\complement S$ maximale, est $G_{K}^{S}$, où
 \[
-0 \to G_{k}^{0,S} \to G_{k}^{S} \to \mathfrak{P}_{k} \to 0
+0 \to G_{K}^{0S} \to G_{K}^{S} \to \mathfrak{P}_{K} \to 0
 \]
 \[
-0 \to \mathbb{Z}_{2}^{S_{\infty}} \Big/ \bigcap_{k}
-\operatorname{Im}\bigl(E^{(S,k)}\bigr)
-\to G_{k}^{0,S} \to \mathcal{U}_{K}^{S,0}/\operatorname{Im} E \to 0
+0 \to \mathbb{Z}_{2}^{S^{\infty}} \Big/ \bigcap_{k}
+\operatorname{Im}\bigl(E^{(S^{0})k}\bigr)
+\to G_{K}^{0S} \to \mathcal{U}_{K}^{S^{0}}/\operatorname{Im} E \to 0
 \]
-\note{Sous la seconde suite, au crayon : « ceci n'est \ill{} intéressant
-$\overline{S^{\infty}}$ ??? $\mathbb{Z}_{2}$ ».}
+\note{Sous le premier terme de la seconde suite : « ceci est-il identique à
+$\mathbb{Z}_{2}^{S^{\infty}}$ ??? ». Les exposants du premier terme sont
+repassés.}
 
-Ceci résulte du lemme : Pour qu'une extension \struck{abélienne} $L$
-\struck{\ill{}} d'un corps local \struck{\ill{}} $K$ soit non ramifiée, il
-faut et il suffit que $N_{L/k}\mathcal{U}_{L} = \mathcal{U}_{k}$, ou
-$N_{L/k} L^{*} \supset \mathcal{U}_{k}$.
+Ceci résulte du \emph{lemme} Pour qu'une \struck{\ill{}} \add{extension $L$}
+d'un corps local \struck{\ill{}} $K$ soit non ramifiée, il faut et il suffit
+que $N_{L/K}\mathcal{U}_{L} = \mathcal{U}_{K}$ // \uncertain{ou}
+$N_{L/K} L^{*} \supset \mathcal{U}_{K}$
 
 \section*{Une proposition sur $H^{i}(k,G)$ et deux lemmes sur les corps de fonctions (pages 46 à 51)}
 
 \page{46}
-\textbf{Proposition} Soit $k$ un corps, $n$ un entier. Conditions
-équivalentes :
+\emph{Proposition} Soit $k$ un corps, $n$ un entier. Conditions équivalentes
 \begin{itemize}
-\item[a)] $H^{i}(k,G) = 0$ pour $i > n$ et tout groupe alg.\ commutatif $G$
-défini$/k$
-\item[b)] $H^{i}(k,\Gamma) = 0$ \struck{\ill{}} pour $\Gamma$ fini défini$/k$
-\item[b$'$)] $H^{i}(k,\Gamma) = 0$ pour $i > n$ et \struck{tout groupe fini
-qui est \ill{}} \add{(fini)} \ill{} \struck{\ill{}} sur un corps
-$\mathbb{Z}/\ell$, donc le \ill{} $\mathbb{V}/k$ qui est (ou un groupe
-abélien) \uncertain{irréductiblement} \ill{}
-\item[c)] $H^{i}(k,G) = 0$ pour $i > n$ et tout p.-g.\ alg.\ commutatif $G$
-défini$/k$ \struck{\ill{}} devenant isomorphe à un groupe \struck{\ill{}}
-sur la clôture galoisienne de $k$, $(\mathbb{G}_{m})^{n}$ \ill{} ---
-chaque fois que $G$ est le groupe des éléments inversibles d'une algèbre
-\add{(commut.)} séparable \struck{\ill{}} déf$/k$
-\item[c$'$)] $H^{i}(k,G) \ne 0$ pour $i > n$, \ill{}
+\item[a)] $H^{i}(k,G) = 0$ pour $i > n$ et tout groupe alg.\ comm.\ $G$
+déf$/k$
+\item[b)] $H^{i}(k,\Gamma) = 0$ \quad \emph{fini} $\Gamma$ déf$/k$
+\item[b$'$)] $H^{i}(k,\Gamma) = 0$ pour $i > n$ et tout \struck{groupe
+espace vectoriel} groupe \add{(fini)} $\Gamma$ qui est un espace vectoriel
+sur un corps $\mathbb{Z}/\ell$, dans lequel $\mathfrak{g}_{k}$ opère (avec
+noyau ouvert) irréductiblement
+\item[c)] $H^{i}(k,G) =$ \supplied{$0$} pour $i > n$ et tout groupe alg.\
+comm.\ $G$ déf$/k$ \struck{connexe et affine} devenant isomorphe à un groupe
+\struck{\ill{}} $(\mathbb{G}_{m})^{m}$ sur la clôture galoisienne de $k$
+\item[c$'$)] $H^{i}(k,G)$ \supplied{$= 0$} pour $i > n$, chaque fois que $G$
+est le groupe des éléments inversibles d'une algèbre \add{(comm.)}
+\struck{semi-simple} \add{séparable} déf$/k$
 \end{itemize}
-\note{L'énoncé est un brouillon rapide : b$'$) et c) sont écrits par-dessus
-des versions biffées, et la prose qui les relie est en grande partie
-perdue.}
+\note{$\mathfrak{g}_{k}$ désigne ici le groupe de Galois ; il est écrit d'une
+gothique à longue hampe, $\mathfrak{g}$ tout court aux pages 47 et 48.}
 
-\textbf{Démonstration.}
+\marginal{b, b$'$ sont tjrs vérifiés ($n > 0$) si $\Gamma$ est un $p$-groupe}
+
+\emph{Démonstration}
 
 \begin{tikzcd}[column sep=small, row sep=small, nodes={font=\scriptsize}]
 & \text{a} \arrow[dl, Rightarrow] \arrow[dr, Rightarrow] & \\
@@ -321,161 +343,177 @@ perdue.}
 \text{b}' & &
 \end{tikzcd}
 
-Prouverons c) $\Rightarrow$ b$'$) et b$'$) $\Rightarrow$ b), ce qui
-achèvera la démonstration.
+est trivial. Nous prouverons c $\Rightarrow$ b$'$ et b$'$ $\Rightarrow$
+\struck{b $\Rightarrow$} a ce qui achèvera la démonstration
+\note{Une flèche de c vers une lettre primée, sous c, est couverte d'encre.}
 
-b$'$) $\Rightarrow$ b) : \struck{\ill{}} comme on voit par un
-\struck{rapport} \add{dévissage} d'abord de $\Gamma$ \struck{\ill{}}
-\add{commutatif}, dévissage immédiat en considérant la filtration
-\[
-\Gamma \supset \ell\Gamma \supset \ell^{2}\Gamma \supset \cdots
-\supset \ell^{k}\Gamma = 0 ,
-\]
-\ill{} par $\ell$, i.e. \ill{} \struck{\ill{}}
+b$'$ $\Rightarrow$ b) \struck{En effet, b$'$ $\Rightarrow$ b} comme on voit
+par un dévissage immédiat [\struck{supposant} \add{se ramenant} d'abord à
+$\Gamma$ \struck{d'ordre} \add{annulé par un} $\ell^{k}$, puis en filtrant
+par $\Gamma \supset \ell\Gamma \supset \ell^{2}\Gamma \supset \cdots \supset
+\ell^{k}\Gamma = 0$, au cas où $\Gamma$ est annulé par $\ell$ i.e. est un
+vectoriel sur $\mathbb{Z}/\ell$, puis enfin au cas irréductible].
 
-b) $\Rightarrow$ a) : En effet, \struck{Considérons} \ill{} Considérons
-\ill{} le plus grand \ill{} groupe unipotent de $G$, qui est défini sur
-$k$, \ill{} de sorte que
+b $\Rightarrow$ a \struck{En effet considérons le plus grand sous-groupe
+linéaire $G_{1}$ de $G$, (qui est défini sur $k$). Alors} Supposons d'abord
+que le corps \struck{soit \ill{}} $k$ soit \emph{parfait}. Soit alors $G_{1}$
+le plus grand sous-groupe linéaire de $G$, on sait qu'il est \emph{défini sur
+$k$}, et on a la suite exacte
 \[
-0 \to G_{u} \to G \to G/G_{u} \to 0 .
+0 \to G_{1} \to G \to G/G_{1} \to 0 \qquad (\text{déf}/k)
 \]
 
 \page{47}
-Cela nous ramène au cas où $G$ est soit \uncertain{complet}, soit
-\uncertain{linéaire}. Dans le deuxième \struck{\ill{}} cas,
-\struck{\ill{}} on a $G = G_{u} \times G_{ss}$ (décomposition en partie
-semi-simple et unipotente) et cette décomposition est définie sur $k$. Donc
-on peut se ramener au cas où $G$ est soit unipotent, soit
-\struck{semi-simple} \ill{} d'éléments semi-simples, soit commutatif
-\ill{} complet. Dans les deux derniers cas, soit $\mathcal{U}$ \ill{} le
-sous-groupe des éléments d'ordre fini de $G = G^{\bar{k}}$ ; alors le
-groupe $G/\mathcal{U}$ est un \ill{}
-
-\marginal{ici c'est faux : le \ill{} inductive \ill{} commutatif}
-
-\ill{} $G_{0}$ (comp.\ connexe de $e$) \ill{} variété abélienne, et c'est
-un th.\ de Weil pour \ill{} (i.e. $G \simeq \bar{k}^{*n}$) \ill{}
-\struck{\ill{}} $G \simeq G_{0} + G/G_{0}$, \ill{} un quotient de
-$\mathbb{V}/k$, d'où \ill{} $G/G_{0}$ \ill{}
-
-\ill{} on voit que $G/\mathcal{U}$ s'identifie au quotient de $G_{0}$ par
-$\mathcal{U} \cap G_{0}$, donc \ill{} est divisible. Donc
-$H^{i}(\mathfrak{g}, G/\mathcal{U}) = 0$, \struck{tandis que} d'où pour
-$i > 0$
+Cela nous ramène au cas où $G$ est soit complet, soit \emph{linéaire}. Dans
+le \struck{premier} \add{deuxième} cas, \struck{considérons pour tout entier
+$n$} \add{on a} $G = G_{u} \times G_{s}$ (décomposition en partie
+semi-simple et unipotente) et cette décomposition est \emph{définie sur $k$}.
+\marginal{à vérifier} Donc on peut supposer que $G$ est soit unipotent, soit
+\struck{semi-simple,} formé d'éléments semi-simples, soit complet. Dans les
+deux derniers cas, soit $\mathcal{U}$ l'ens.\ des éléments d'ordre fini de
+$G = G^{\bar{k}}$ ; alors le groupe $G/\mathcal{U}$ est un groupe sans
+torsion, de plus il est divisible ; pour le voir, on note que $G_{0}$ (comp.\
+connexe de $0$) est divisible (c'est un th.\ de Weil pour une variété
+abélienne, et \struck{\ill{}} trivial pour le cas où $G \simeq
+\bar{k}^{*n}$) et \struck{\ill{}} par suite $G \simeq G_{0} + G/G_{0}$,
+(abstraction faite des opérations de $\mathfrak{g}_{k}$) d'où résulte que
+$\mathcal{U}$ contient le facteur $G/G_{0}$ et que $G/\mathcal{U}$
+s'identifie au quotient de $G_{0}$ par $\mathcal{U} \cap G_{0}$, donc est
+divisible \uncertain{aussi}). Donc $H^{i}(\mathfrak{g}, G/\mathcal{U}) = 0$,
+\add{pour $i > 0$} \struck{tandis que} d'où
 \[
 H^{i}(\mathfrak{g}, G) \simeq H^{i}(\mathfrak{g}, \mathcal{U})
 \quad \text{pour } i \geq 1
 \]
-\note{$\mathfrak{g}$ désigne ici le groupe de Galois ; il est écrit d'un
-$g$ à longue hampe, et la page passe de $H^{i}(k,-)$ à
-$H^{i}(\mathfrak{g},-)$ sans le dire.}
-
-(comme \ill{} pour $G \to G/\mathcal{U}$ est surjectif \ill{}) \ill{}
-$\mathcal{U}$, le \ill{}-groupe de $\mathcal{U}$ formé des éléments
-d'ordre premier \ill{}. On a
+(compte tenu que $G \to G/\mathcal{U}$ est surjectif...) Or, pour tout $n$,
+soit $\mathcal{U}(n)$ le sous-groupe de $\mathcal{U}$ formé des éléments
+annulés par $n$. On a
 \[
 H^{i}(\mathfrak{g}, \mathcal{U}) = \varinjlim_{n}
-H^{i}(\mathfrak{g}, {}_{n}\mathcal{U})
+H^{i}(\mathfrak{g}, \mathcal{U}(n))
 \]
 
+\marginal{lemme : dégager cf plus bas}
+\note{En regard de « alors le groupe $G/\mathcal{U}$ est un groupe sans
+torsion ».}
+
+\marginal{ici le fait de passer à la limite inductive est essentiel}
+
+\marginal{dégager un \emph{lemme}, lorsque $G$ n'a pas de sous-groupe linéaire
+connexe unipotent non nul]}
+\note{En regard de l'isomorphisme $H^{i}(\mathfrak{g}, G) \simeq
+H^{i}(\mathfrak{g}, \mathcal{U})$.}
+
 \page{48}
-et lorsque $i > n$, les \struck{deux} $H^{i}(\mathfrak{g},
-{}_{n}\mathcal{U})$ sont nuls (car ${}_{n}\mathcal{U}$ est fini) ---
-d'après b), d'où résulte notre assertion.
+et lorsque $i > n$, les \struck{derniers} $H^{i}(\mathfrak{g},
+\mathcal{U}(n))$ sont nuls d'après b), \add{(car $\mathcal{U}(n)$ est fini)}
+d'où résulte notre assertion.
 
-\ill{} $G$ un groupe linéaire unipotent commutatif, on distingue deux cas :
+Si enfin $G$ est \struck{\ill{}} un groupe linéaire unipotent
+connexe, on distingue deux cas
 
-1$^{\circ}$) Caractéristique nulle. Alors $G$ \struck{est} $\simeq
-\bar{k}^{n}$ sur $\bar{k}$, donc aussi sur $k$ (car $H^{1}(k, Gl(n)) = 0$).
-Et \struck{comme} $H^{i}(k, \mathbb{G}_{a}) = 0$ pour $i > 0$, l'assertion
-est valable.
+1$^{\circ}$) Caractéristique nulle. Alors $G$ est \struck{\ill{}}
+$\bar{k}^{n}$ sur $\bar{k}$, donc aussi sur $k$ (en vertu de
+$H^{1}(k, Gl(n)) = 0$). Et comme $H^{i}(k, \mathbb{G}_{a}) = 0$ pour $i > 0$,
+l'assertion est valable.
 
-2$^{\circ}$) Car.\ $p \ne 0$. Alors on a la filtration
+2$^{\circ}$) Car.\ $p \ne 0$. Alors on filtre $G$ par
 \[
 G \supset pG \supset \cdots \supset p^{\ell}G = 0 .
 \]
-On \ill{} ramener au cas \add{i.e. où} $pG = 0$ (car chaque $p^{i}G$ est
-\emph{défini sur $k$}). Mais, on sait \ill{} alors $\mathbb{G}_{a} \simeq
-\bar{k}^{n}$ sur $\bar{k}$, donc \ill{} aussi sur $k$ (car
-$H^{1}(k, Gl(n)) = 0$), et on \ill{} comme dans 1$^{\circ}$.
+On est ramené au cas où $pG = 0$ (les groupes $p^{i}G$ étant \emph{définis sur
+$k$}). Mais on sait qu'alors $G$ est $\simeq \bar{k}^{n}$ sur $\bar{k}$ donc
+aussi sur $k$ (car $H^{1}(k, Gl(n)) = 0$), et on finit comme dans
+1$^{\circ}$.
+\note{Deux traits dans la marge, en regard de « où $pG = 0$ (les groupes
+$p^{i}G$ étant définis sur $k$) ».}
 
-Supposons que $k$ soit quelconque \ill{}
+Supposons que $k$ soit quelconque ......
 \note{La page s'arrête sur cette phrase, laissée en suspens.}
 
 \page{49}
-c) $\Rightarrow$ b$'$) : Soit en effet $\Gamma$ un groupe comme dans
-b$'$) ; supposons d'abord $\ell \ne p$. \struck{Il suffit} \add{\ill{} dans
-la clôture \ill{} de $\Gamma$ \ill{} évidente.} Soit $A = \bar{k}(\Gamma)$
-\struck{l'algèbre} \add{une algèbre} \ill{} \add{c'est une algèbre déf$/k$,
-commutative} et \struck{semi-simple} séparable (car $[\Gamma : e]$ est
-premier à $p$), donc \ill{} on a $H^{i}(k,G) = 0$ si $i > n$, $G$
-désignant le groupe des éléments inversibles de $A$. Soit $G_{1}$ le
-sous-groupe de $G$ formé des $x \in G$ tels que $N_{A/k}\,x = 1$
-(i.e. \struck{soit} $N_{A/k}\,x = $ dét.\ de la translation à gauche par
-$x$ dans $A$) ; c'est un sous-groupe défini sur $k$ (noyau de
-l'homomorphisme $N_{A/k} : G \to \bar{k}^{*}$, qui est déf$/k$).
-
-Comme $\Gamma \to \ill{}$ \ill{} $\mathbb{V}$-module, \add{et comme
-$\Gamma \subset G$} il est visible \add{que} \struck{\ill{}} l'on a
-$\Gamma \subset G_{1}$, i.e. $\Gamma \cap G_{1} = \struck{\ill{}}
-\{e\}$, et on vérifie facilement que \ill{} (distinguer le cas $\ell$
-premier impair, et le cas $\ell = 2$ ; \ill{} dans ce dernier cas \ill{}
-et $N_{A/k}\,\xi = \pm 1$ si $\xi \in \Gamma$).
-
-Comme $\ell\Gamma \struck{\ill{}} = \{0\}$, \ill{} enfin $\Gamma \subset
-G_{1}$. Il est d'ailleurs visible que $\Gamma \to \ill{} G_{1}$. Le noyau
-\ill{} de l'hom.\ $G_{1} \xrightarrow{\ \ell\ } G_{1}$ \ill{} d'ordre
-$\ell^{n_{1}}$, i.e. $n_{1} = n - 1$ \ill{}
-\note{La fin de la page est une suite de calculs rapides dont la prose ne
-se lit pas.}
+c$'$ $\Rightarrow$ b$'$ \quad Soit en effet $\Gamma$ un groupe comme dans
+b$'$), Supposons d'abord $\ell \ne p$. Soit $A = \bar{k}(\Gamma)$ l'algèbre
+\add{de $\Gamma$} à coefficients dans la clôture algébrique $\bar{k}$ de $k$,
+\add{$\mathfrak{g}_{k}$ y opérant de façon évidente.} C'est une algèbre
+déf$/k$, commutative et \struck{semi-simple,} \emph{séparable} (car
+$[\Gamma : e]$ est premier à $p$), donc en vertu de c$'$), on a
+$H^{i}(k,G) = 0$ si $i > n$, $G$ désignant le groupe des éléments inversibles
+de $A$. Soit $G_{1}$ le sous-groupe de $G$ formé des $x \in G$ tels que
+$N_{A/\bar{k}}\,x = 1$ (où \struck{\ill{}} $N_{A/k}\,x = $ dét.\ de la
+translation à g.\ par $x$ dans $A$), c'est un sous-groupe \emph{défini sur
+$k$} (noyau de l'homomorphisme $N_{A/k} : G \to \bar{k}^{*}$, qui est
+déf$/k$). Comme $\Gamma$ est \emph{simple} comme $\mathfrak{g}$-module,
+\add{et que $\Gamma \subset G$} il en résulte que \struck{\ill{}} l'on a
+$\Gamma \subset G_{1}$, ou $\Gamma \cap G_{1} =$ \struck{\ill{}} $\{e\}$, et
+on vérifie facilement que ce deuxième cas est exclu (distinguer le cas
+\struck{\ill{}} \add{$\ell$} impair, et le cas $\ell = 2$, en notant dans ce
+dernier cas qu'en tous cas on a $N_{A/k}\,\xi = \pm 1$ si $\xi \in \Gamma$).
+Donc $\Gamma \subset G_{1}$. Comme $\ell\Gamma$ \struck{\ill{}} $= \{0\}$, il
+en résulte que $\Gamma$ est contenu dans le noyau de l'hom.\
+$G_{1} \xrightarrow{\ \ell\ } G_{1}$. Ce noyau est d'ailleurs d'ordre
+$\ell^{n_{1}}$, où $n_{1} = n - 1$ est la dim de $G_{1}$, \uncertain{donc}
+\uncertain{$n$} l'ordre de $G$.
+\note{Le $G$ de la fin est net ; le sens demanderait l'ordre de $\Gamma$, qui
+est la dimension de $A$. La page s'arrête là.}
 
 \page{50}
-\textbf{Lemme 1} Soit $k$ un corps algébriquement clos, $K$ une extension
-de type fini, de degré de transcendance $1$, de $k$. Alors $K$ est
-\struck{\ill{}} quasi-algébriquement clos.
+\emph{Lemme 1} Soit $k$ un corps algébriquement clos, $K$ une extension de
+type fini, de degré de transcendance $1$, de $k$. Alors $K$ est
+\struck{\ill{}} quasi algébriquement clos
 
-\textbf{Corollaire 1} $\hat{H}^{i}(K, \mathbb{G}_{m}) = 0$ pour tout $i$.
+\emph{Corollaire 1} $\hat{H}^{i}(K, \mathbb{G}_{m}) = 0$ pour tout $i$
+\note{Un signe repassé, astérisque ou prime, suit le $K$.}
 
-En effet, $K$ est un corps \ill{} galoisienne $K'$, \ill{} quasi-alg.\
-clos, donc \struck{\ill{}} le corollaire est bien connu.
+En effet, $K$ et ses extensions galoisiennes $K'$ sont quasi-alg.\ clos, donc
+\struck{\ill{}} la conclusion est bien connue.
 
-\textbf{Corollaire 2} $H^{i}(K,\Gamma) = 0$ \struck{pour $i > 0$} pour
-$i > 1$ et \ill{} $\Gamma$ d'ordre fini, i.e. $G_{K}$ opère trivialement.
+\emph{Corollaire 2} $H^{i}(K,\Gamma) = 0$ \struck{si $i > 0$, pour}
+\add{pour tt $i > 1$ et} tout groupe abélien fini $\Gamma$ où $G_{K}$ opère
+trivialement.
 
-Soit \add{une} \struck{\ill{}} clôture galoisienne de $K$, $\tilde{K}$.
-\struck{\ill{}}
+Soit en effet $\tilde{K}$ \struck{la} \add{une} clôture galoisienne de $K$,
+[$\mathcal{U} \subset \tilde{K}^{*}$ le groupe des racines de l'unité dans
+$\tilde{K}$. Alors $\tilde{K}^{*}/\mathcal{U}$ est uniquement divisible sauf
+pour $p$ (exposant car.) d'où la suite exacte \emph{mod $p$}
+\[
+H^{i}(K, \mathcal{U}) \xrightarrow{\ \sim\ } H^{i}(K, \mathbb{G}_{m})
+\qquad \text{mod } p
+\]
+\marginal{est-ce même un vrai isomorphisme ?}
+Or le \struck{premier} deuxième mb.\ est nul, donc le premier l'est, donc
+comme le premier \struck{\ill{}} a sa $p$-composante nulle, il est nul.]
+\note{Le coefficient $\mathcal{U}$ du premier terme est repassé et peu net ;
+les chapeaux des deux $H^{i}$ sont biffés.}
 
-\note{Suit un bloc encadré, écrit très vite, dont voici ce qui se lit :
-$\mathcal{U} \subset \tilde{K}^{*}$ le sous-groupe des racines de l'unité
-dans $\tilde{K}$ ; alors $\tilde{K}^{*}/\mathcal{U}$ est uniquement
-divisible si \ill{} ; d'où \ill{} ; $\hat{H}^{i}(K, \ill{})
-\xrightarrow{\sim} \hat{H}^{i}(K, \mathbb{G}_{m})$ \ill{} mod $p$
-« isomorphismes ? » ; le deuxième est nul, donc le premier \ill{}.}
+On \struck{\ill{}} voit plus généralement que si $n$ est premier à la
+caractéristique, alors $\tilde{K}^{*} \xrightarrow{\,x \to x^{n}\,}
+\tilde{K}^{*}$ est un épimorphisme de \struck{groupes de} noyau $\simeq
+\mathbb{Z}/n$, donc la suite exacte de cohomologie donne le résultat
+$H^{i}(K, \mathbb{Z}_{n}) = 0$.
+\note{L'astérisque du premier $\tilde{K}^{*}$ manque sur la page.}
 
-Plus généralement \ill{} la caractéristique, alors
-$\tilde{K} \xrightarrow{\,x \mapsto x^{n}\,} \tilde{K}$ \ill{} est un
-épimorphisme de noyau $\simeq \mathbb{Z}/n$, donc la suite exacte de
-cohomologie \ill{} on a donc $H^{i}(K, \mathbb{Z}/n) = 0$. Reste \ill{}
-$H^{i}(K, \mathbb{Z}/p) = 0$ si $i > 1$ : \ill{} on \ill{}
+\struck{Lemme 2 Soit} Reste à prouver $H^{i}(K, \mathbb{Z}/p) = 0$ si
+$i > 1$. Pour ceci, on considère la suite exacte
 \[
 0 \to \mathbb{Z}/p \to \tilde{K} \xrightarrow{\ \wp\ } \tilde{K} \to 0 .
 \]
 
 \page{51}
-\textbf{Lemme 2} Soit $k$ un corps, \add{$\Gamma$ (?)} \struck{\ill{}}
-tel que $H^{i}(k',\Gamma) = 0$ pour toute extension $k'$ \add{\ill{}} de
-type fini de $k$, $i > n$. \struck{Soit $K$ une extension de degré de
-transcendance $\le 1$.} Alors $H^{i}(K,\Gamma) = 0$ pour $i > n+1$.
+\emph{Lemme 2} Soit $k$ un corps, tel que $H^{i}(k',\Gamma) = 0$ pour
+$i > n$ \add{et tout groupe abélien fini $\Gamma$ où $G_{k}$ opère
+trivialement, \uncertain{et} tte extension finie $k'$ de $k$.} Soit $K$ une
+extension de \struck{\ill{}} type fini de $k$, de degré de transcendance $1$.
+Alors $H^{i}(K,\Gamma) = 0$ pour $i > n+1$
 
 \begin{tikzcd}[column sep=small, row sep=small, nodes={font=\scriptsize}]
-k' = \tilde{k}k & k \arrow[l] \\
-K \arrow[u] & \tilde{k}K \arrow[l] \arrow[r, "G'"] & \tilde{K}K
+k \arrow[d, dashed, no head] & & \\
+k' = \tilde{k} \cap K \arrow[r, no head] \arrow[d, no head] &
+K \arrow[d, "G''"'] \arrow[dr, "G"] & \\
+\tilde{k} \arrow[r, no head] & \tilde{k}K \arrow[r, "G'"'] & \tilde{K}
 \end{tikzcd}
-\note{Le diagramme de la page est un croquis d'extensions ; il est ici
-redressé, et les groupes $G$, $G'$, $G''$ y sont portés le long des
-flèches auxquelles ils correspondent.}
 
-d'où une suite exacte
+On a la suite exacte
 \[
 e \to G' \to G \to G'' \to e ,
 \]
@@ -484,74 +522,77 @@ d'où une suite spectrale
 H^{i}\bigl(G'', H^{j}(G',\Gamma)\bigr) \Longrightarrow H^{*}(G,\Gamma).
 \]
 
-Or $H^{j}(G',\Gamma) = 0$ si $j > 1$ en vertu du lemme 1, et d'autre part
-$H^{i}\bigl(G'', H^{j}(G',\Gamma)\bigr) = 0$ si $i > n$, en
-\struck{$G''$ étant \ill{}} \ill{} d'après \struck{fini de
-l'hypothèse}. D'où \struck{\ill{}} $H^{*}(G,\Gamma) = 0$ si $* > n+1$,
-cqfd.
+Or $H^{j}(G',\Gamma) = 0$ si $j > 1$ en vertu du lemme 1, et d'autre part,
+\struck{$G''$ étant un sous-groupe d'indice fini de}
+\add{$H^{i}\bigl(G'', H^{j}(G',\Gamma)\bigr) = 0$ si $i > n$, par}
+l'hypothèse. D'où par suite $H^{p}(G,\Gamma) = 0$ si $p > n+1$, cqfd.
 
-\textbf{Corollaire} Soit $K$ un \struck{\ill{}} corps de fonctions
-algébriques sur un corps alg\supplied{ébriquement} clos $k$,
-$\deg\operatorname{tr}_{k} K = n$. Alors $H^{i}(K,\Gamma) = 0$ pour
-$i > n$ et \add{d'ordre fini} tel que \ill{} $\Gamma$, i.e. $G_{K}$ opère
-trivialement.
+\emph{Corollaire} Soit $K$ un corps de fonctions algébriques sur un corps
+algt.\ clos $k$, $\deg.\operatorname{tr}_{k} K = n$. Alors
+$H^{i}(K,\Gamma) = 0$ pour $i > n$ et tt groupe \add{abélien} fini $\Gamma$
+où $G_{K}$ opère trivialement.
 
-\section*{Th.\ fondamentale des morphismes propres [Changement de base] : Théorème d'échange --- Questions marginales (pages 54 à 59)}
+\section*{Th.\ fondamental des morphismes propres [Cohomologie discrète...] : Théorème d'échange --- Questions marginales (pages 54 à 59)}
 
 \note{Le titre est celui de la page 53, un feuillet de couverture inscrit
 de sa main et par ailleurs vierge, qui ne reçoit donc pas de numéro de page
 propre. Une ligne biffée le précède, illisible.}
 
 \page{54}
-\textbf{Question} $X$ espace topologique, $Y$ fermé de $X$, $F$ faisceau
-\struck{injectif} sur $X$, a-t-on
+\emph{Question} $X$ espace topologique, $Y$ fermé de $X$, $F$ faisceau
+\emph{injectif} sur $X$, est-il vrai que
 \[
 H^{i}(Y, F|Y) = 0 \quad \text{pour } i > 0
 \]
+[d'où résulterait que $H^{i}(V, F|V) = 0$ pour tt ouvert $V$ de $Y$,
+$i > 0$]. Réponse \emph{négative}.
+
+Tout d'abord, il n'est pas vrai que pour un faisceau $F$ sur $X$, même
+injectif, l'hom.\ injectif
 \[
-\bigl[H^{i}(V, F|V) = 0 \ \text{pour tout \ill{} voisinage } V
-\text{ de } Y,\ i > 0\bigr].
+\varinjlim_{U\ \text{vois. de}\ Y} H^{0}(U,F) \longrightarrow H^{0}(Y,F)
 \]
-Réponse négative.
+soit aussi \emph{surjectif}, i.e. qu'une section se prolonge à un voisinage
+[i.e. à $X$ tt entier si $F$ est flasque, p.\ ex.\ injectif]
 
-Tout d'abord, il n'est pas vrai que pour un faisceau $F$ sur $X$ injectif,
-l'homomorphisme
-\[
-\varinjlim_{U \supset Y} H^{0}(U,F) \longrightarrow H^{0}(Y,F)
-\]
-soit \uncertain{surjectif}, i.e. qu'une section \ill{} se prolonge à un
-voisinage [i.e. si $X$ \ill{} $2^{\circ}$ $F$ est \ill{} injectif].
+\emph{Ex 1} $X$ espace irréductible, $Y$ formé de deux pts fermés distincts
+\add{$a, b$}, $F$ faisceau des applications \uncertain{quelc.}\ dans
+$\mathbb{Q}$, La section de $F|Y$ qui est le germe $0$ en $a$, le germe $1$
+en $b$, ne se prolonge pas \struck{\ill{}} à \struck{un voisinage} $X$, car si
+oui la section prolongée serait $0$ dans un voisinage $U$ de $a$, $1$ dans un
+voisinage $V$ de $b$, or $U \cap V \ne \emptyset$, absurde. Ici, $X$
+\uncertain{pouvant} être une courbe algébrique.
 
-\textbf{Ex 1} $X$ espace irréductible, $Y$ fermé de \ill{} deux points
-fermés distincts $a$, $b$ ; $F$ faisceau des \ill{}, la section de $F|Y$
-qui vaut $0$ en $a$, la valeur $1$ en $b$, ne se prolonge pas
-\struck{à un voisinage} \ill{} $X$, car \ill{} contient un $U$ de $a$
-\ill{} un voisinage $V$ de $b$, et $U \cap V \ne \emptyset$, absurde.
-
-\textbf{Ex 2} $X = \overline{M}$ \ill{} une courbe algébrique, $Y$ \ill{}
-irréductible, \add{\ill{}} \struck{\ill{}}, mais \ill{} par exemple une
-\ill{} $H^{0}$ \ill{} de Zariski.
-\note{La fin de l'exemple 2 est un brouillon rapide dont la prose ne porte
-plus.}
+\emph{Ex 2} Même exemple \add{essentiellement} que le précédent, mais $Y$
+étant irréductible, par exemple une droite dans le plan (topologie de
+Zariski).
+\note{Deux petits croquis dans la marge : en regard de l'exemple 1, un ovale au
+crayon entourant deux points ; en regard de l'exemple 2, un cercle coupé en
+deux points par une droite, la figure de la page 55.}
 
 \page{55}
 \note{La page ouvre sur une figure : un cercle, coupé par une droite $Y$ en
 deux points $a$ et $b$ ; l'ensemble est $X$.}
 \drawing{en tête de la page, une figure : un cercle coupé par une droite $Y$ en deux points $a$ (petit rond) et $b$ (point noir) ; en haut à gauche, un « $X$ » qu'un arc au crayon sépare du reste}
 
-Considérons $X_{1} = $ cercle de la figure, et le faisceau $F_{1}$
-\add{sur $X$} \struck{\ill{}} induit dans $\mathbb{Q}$, soit $F$ son image
-sur $X$. La section \ill{} prolonge une section \ill{} elle \ill{} enfin
-sur $Y \cap X_{1}$ à $X_{1}$, c'est en général impossible \ill{}
+Considérons $X_{1}$ = cercle (cf figure), et le faisceau $F_{1}$
+\add{sur $X_{1}$} des applications dans $\mathbb{Q}$, soit $F$ son image sur
+$X$. La question de prolonger une section sur $Y$ à $X$ est équivalente à
+celle de prolonger une section sur $Y \cap X_{1}$ à $X_{1}$, or on a vu que
+c'est en général impossible.
 
-\textbf{Ex 3} Un faisceau injectif \struck{\ill{}}
-\note{L'exemple 3 est barré de plusieurs longs traits horizontaux. On y
-distingue les exemples 1 et 2 rappelés, $F|Y$, $X$, $Y$, et un
-$\mathbb{Q}$ ; le reste ne se lit pas.}
+\emph{Ex 3} Un faisceau induit par un injectif n'est généralement pas flasque,
+\add{[ni \emph{mou} ; les Exemples 1 et 2 prouvent qu'un faisceau
+\struck{flasque} injectif, donc flasque, n'est pas nécess.\ mou, donc il
+\ill{} \ill{} \ill{} \uncertain{prendre} $X = Y$]}
+\struck{De façon précise, dans l'ex.\ de 2, le faisceau $F|Y$}
+\struck{soient $X, Y$ comme dans l'exemple 2, $F$ étant \ill{} \ill{}
+\ill{} le faisceau des applications de $X$ dans $\mathbb{Q}$,}
+\note{L'insertion est serrée entre les lignes et par-dessus le début du
+passage biffé.}
 
-On ne s'en tire pas \ill{} $Y$ \ill{} un compact irréductible [i.e. \ill{}
-le faisceau irréductible n'est \ill{} de type fini \ill{}]. \ill{} $Y$ le
-voisinage \ill{} $V$ \ill{}, sur $X$ irréd.
+On ne s'en tire pas avec $Y$ une courbe \emph{irréductible} [i.e.\ dans ce cas
+le faisceau induit est tjrs flasque, gratis].
 \drawing{plus bas, à gauche, sous l'exemple barré, un petit croquis : une droite horizontale et une courbe qui la traverse en un point marqué d'un gros point}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
@@ -567,34 +608,42 @@ voisinage \ill{} $V$ \ill{}, sur $X$ irréd.
 \legende{Figure de l'édition, reprise de la lecture modernisée et redessinée d'après le dessin de la page 55 (dessin 31/03-2). Une droite et une courbe qui la traverse en un point marqué ; la page n'y met aucune lettre. Le croquis précède, sur la page, le passage à deux courbes $Y_1$ et $Y_2$ se coupant en un point, celui de l'exemple 3.}
 
 
-Mais prenons pour $Y$ $Y_{1}$ et $Y_{2}$ deux \ill{} \ill{}
+Mais prenons pour $Y$ la réunion de $2$ courbes \add{$Y_{1}$ et $Y_{2}$}
+\struck{\ill{}} se coupant en $a$, dans $X$ \emph{irréd}
 
 \page{56}
 \note{Une figure ouvre la page : deux droites $Y_{1}$ et $Y_{2}$ se
-coupant en un point $a$, accolées par une accolade portant $Y$.}
+coupant en un point $a$, qu'un arc au crayon, portant $X$, sépare du texte.}
 \drawing{en tête de la page, une figure : deux droites $Y_1$ et $Y_2$ se coupant en un point $a$ ; à droite, un grand arc au crayon et un « $X$ »}
 
-Soit $F$ le faisceau \struck{\ill{}} des \ill{} \ill{} dans $\mathbb{Q}$,
-et $Y' = Y - \{a\}$ ; considérons la section de $F|Y'$ qui vaut $0$ sur
-$Y'_{1}$, $1$ sur $Y'_{2}$ ; \ill{} \ill{} un $U$ de $a$, et un \ill{}
-$\mathbb{Q}$ qui \ill{} voisinage de $Y_{1}$ ($Y_{2}$), absurde car \ill{}
-\ill{} !
+Soit $F$ le faisceau \add{sur $X$} des applications \uncertain{quelc.}\ dans
+$\mathbb{Q}$, et $Y' = Y - \{a\}$, considérons la fonction de $F|Y'$ qui est
+$0$ sur $Y'_{1}$, $1$ sur $Y'_{2}$, on ne peut la prolonger à $Y$, car si on
+pouvait, il y aurait un voisinage ouvert $U$ de $a$, et une application
+$U \to \mathbb{Q}$ qui au \struck{voisinage de $Y'_{1}$ ($Y'_{2}$) induirait}
+voisinage de $Y'_{1}$ ($Y'_{2}$) induirait $0$ ($1$), absurde car ces
+voisinages doivent se couper !
 
-\note{Suit un bloc entièrement barré, sur lequel se lisent
-$Y'_{1}$ ($Y'_{2}$) induisant $0$ (1), puis, plus bas, la suite}
+\note{Suit un bloc encadré et barré :}
+
+\struck{On ne peut cependant s'en tirer avec $Y$ une \emph{courbe} pour
+contre-exempler le pb du début. En effet, décomposant $Y$ en ses composantes
+irr.\ $Y_{i}$, on aurait}
 \[
-\struck{F_{Y} \to \textstyle\coprod_{i} F_{Y_{i}} \to G \to \ill{}}
+\struck{0 \to F_{Y} \to \textstyle\coprod_{i} F_{Y_{i}} \to G \to 0}
 \]
+\struck{$G$ concentré en un ens.\ fini, d'où (les $F_{Y_{i}}$ étant flasques,
+donc $H^{1}(Y, F_{Y_{i}}) = 0$]}
 \[
-\struck{H^{0}(Y_{2}, F_{Y_{i}}) \to H^{1}(Y,G) \to H^{1}(Y, F_{Y}) = 0}
+\struck{\textstyle\coprod_{i} H^{0}(Y_{i}, F_{Y_{i}}) \to H^{0}(Y,G) \to
+H^{1}(Y, F_{Y}) \to 0}
 \]
-\note{avec, dans la marge du bloc, « remarquer que $H^{1}(Y, F_{Y_{i}}) =
-0$ ».}
 
 \page{57}
-\textbf{Exemple 4} Donnons un contre-exemple à la seconde question en \ill{} : $Y$ \ill{} \ill{} dans une courbe irréductible,
-$Y_{1}$, $Y_{2}$ irréductibles se coupant en deux points $a$, $b$, le $X$
-irréductible. $F$ est le faisceau des \ill{} de $X$ dans $\mathbb{Q}$. On a
+\emph{Exemple 4} Donnant un contre-exemple à la question du début. $Y$ est
+formé de deux courbes irréductibles \add{$Y_{1}, Y_{2}$} se coupant en $2$ pts
+$a, b$, dans $X$ irréductible. $F$ est le faisceau des applications de $X$ dans
+$\mathbb{Q}$. \struck{\ill{}} On a la suite exacte
 \[
 H^{0}(Y_{1}, F_{1}) \times H^{0}(Y_{2}, F_{Y_{2}}) \to
 H^{0}(Y_{12}, F_{12}) \to H^{1}(Y, F_{Y}) \to 0
@@ -602,113 +651,128 @@ H^{0}(Y_{12}, F_{12}) \to H^{1}(Y, F_{Y}) \to 0
 \[
 [\,F_{i} = F_{Y_{i}},\quad F_{12} = F_{Y_{12}}\,]
 \]
+\note{Sous $H^{0}(Y_{12}, F_{12})$ : « $= F_{a} \times F_{b}$ ».}
 \note{La page ouvre sur une figure : deux ovales $Y_{1}$ et $Y_{2}$ qui se
 recoupent, leurs deux points communs marqués $a$ et $b$.}
 \drawing{à gauche de l'exemple 4, une figure : deux ovales $Y_1$ et $Y_2$ qui se recoupent en deux points, marqués $a$ (en haut) et $b$ (en bas)}
 
-\struck{\ill{}} $F_{a} \times F_{b}$ dans le premier \ill{} \ill{} car
-\[
-H^{0}(Y_{12}, F_{12}) = F_{a} \times F_{b}
-\]
-\ill{} $f_{1} - f_{2}$, i.e. $f_{i} \in H^{0}(Y_{i}, F_{i})$. Or
-$(0,1) \in F_{a} \times F_{b}$ \ill{} \ill{} $\mathcal{U}$.
+donc la question est de représenter un élément de
+$H^{0}(Y_{12}, F_{12}) = F_{a} \times F_{b}$ comme \emph{différence}
+$f_{1} - f_{2}$, où $f_{i} \in H^{0}(Y_{i}, F_{i})$. Je prends l'élément
+$(0,1) \in F_{a} \times F_{b}$, je dis qu'il ne se représente pas comme diff.
 
-En effet, si on avait une \ill{} $f_{1}$, $f_{2}$ \ill{}
-\note{Suit un bloc barré où l'on distingue $\varphi_{1}, \varphi_{2} \in
-\Gamma(U,F)$, $f_{ix} = \varphi_{ix}$ et $f_{ix} = \varphi'_{ix}$, puis
-$\varphi'_{2} - \varphi'_{1} = 1$ ; la prose entre les formules est
-perdue.}
+En effet, si on avait une solution $f_{1}$, $f_{2}$, on aurait un voisinage
+$U$ \add{($U'$)} de $a$ \add{($b$)} et \struck{\ill{}} $\varphi_{1},
+\varphi_{2} \in \Gamma(U,F)$ [$\varphi'_{1}, \varphi'_{2} \in \Gamma(V,F)$]
+\struck{\ill{}} tels que pour tt $x \in Y_{i} \cap U$, on ait $f_{ix} =
+\varphi_{ix}$ ($x \in Y_{i} \cap U'$ on ait $f_{ix} = \varphi'_{ix}$). De
+plus, prenant $U$ ($U'$) assez petits, on devra avoir $\varphi_{2} -
+\varphi_{1} = 0$ [resp.\ $\varphi'_{2} - \varphi'_{1} = 1$] ;
+\note{Les deux signes « $-$ » sont repassés sur un premier signe, peut-être
+« $=$ », et le $1$ sur un autre chiffre. L'ouvert $V$ de la seconde paire est celui
+qui s'appelle $U'$ partout ailleurs.}
+
+\struck{\ill{} dans un fermé de $X$ ne rencontrant pas $a$ ni $b$ [réunion
+d'un voisinage de $Y_{1}$ et d'un voisinage de $Y_{2}$] on devra avoir}
+\struck{que tt pt de $x \in Y_{1} \cap U \cap U'$ \ill{} on aura}
+
+De même alors $\varphi_{1x} = \varphi'_{1x}$ ($= f_{1x}$) \struck{\ill{}} pour
+$x \in$
 
 \page{58}
-$x \in U \cap U' \cap Y_{1}$, donc dans un voisinage $W_{1}$ de
-$U \cap U' \cap Y_{1}$, et $\varphi_{2x} = \varphi'_{2x}\ (= f_{2x})$ pour
-$x$ \ill{} ; \struck{i.e. $\varphi_{1x} = \varphi$} pour $x \in U \cap U'
+$x \in U \cap U' \cap Y_{1}$ donc dans un voisinage $W_{1}$ de
+$U \cap U' \cap Y_{1}$, et $\varphi_{2x} = \varphi'_{2x}\ (= f_{2x})$
+\struck{pour $x$ dans i.e. $\varphi_{1x} = \varphi$} pour $x \in U \cap U'
 \cap Y_{2}$, donc
 \[
 \varphi_{1x} = \varphi'_{1x} + 1 \quad \text{pour } x \in U \cap U'
 \cap Y_{2},
 \]
-\ill{} pour $x$ dans un voisinage $W_{2}$ de $U \cap U' \cap Y_{2}$. Donc
-si $x \in W_{1} \cap W_{2}$, \ill{}, et
+donc pour $x$ dans un voisinage $W_{2}$ de $U \cap U' \cap Y_{2}$. Donc
+si $x \in W_{1} \cap W_{2}$, on aura \struck{\ill{}} à la fois
 \[
-\varphi_{1x} = \varphi'_{1x} + 1, \qquad \varphi_{1x} = \varphi'_{2x},
+\varphi_{1x} = \varphi'_{2x} \quad \text{et} \quad
+\varphi_{1x} = \varphi'_{1x} + 1
 \]
-i.e. $0 = 1$, absurde [compte tenu \ill{} $W_{1} \cap W_{2} \ne
-\emptyset$, $X$ étant irréductible].
+\note{L'indice $2$ de $\varphi'_{2x}$ est repassé ; ce qui précède demande
+$\varphi'_{1x}$.}
+i.e. $0 = 1$, absurde [compte tenu que $W_{1} \cap W_{2} \ne \emptyset$, $X$
+étant irréductible].
 
-Utilisant \ill{} exemple, on trouve un exemple avec $Y$ \emph{irréd.}
-(de \emph{dim 2} \ill{}), \ill{} ceci, dans $X$ \ill{} $X_{1}$ plan
-(dim 2) qui, considérant un $X_{1}$ plan \ill{} recoupe $Y$ suivant $2$
-\ill{}
+Utilisant cet exemple, on trouve un exemple avec $Y$ \emph{irréd} (de
+\emph{dim 2} \add{dans $X$ de dim 3}), Pour ceci, dans $X$ on considère un
+$X_{1}$ \add{fermé (dim 2)} qui recoupe $Y$ suivant la figure
 \[
-Y_{1} = X_{1} \cap Y .
+Y_{1} = X_{1} \cap Y
 \]
+précédente.
 \note{Deux figures accompagnent le passage : un parallélogramme portant
 $Y$, et deux ovales qui se recoupent.}
 \drawing{deux figures au crayon : à gauche un parallélogramme portant « $Y$ » ; à droite, sous le mot « figure », deux ovales qui se recoupent}
 
-On prend alors le faisceau $F$ \ill{} sur $X$ \ill{} des \ill{} de $X_{1}$
-dans $\mathbb{Q}$.
+On prend alors le faisceau $F$ sur $X$ extension \uncertain{can.}\ du faisceau
+des applications de $X_{1}$ dans $\mathbb{Q}$. ...
 
 \page{59}
-\note{Page au crayon, d'une écriture rapide ; les conditions sont
-numérotées mais leurs énoncés ne sont écrits qu'à demi.}
-
-\textbf{Proposition} $F$ faisceau abélien sur \ill{} $V$ \ill{} tout $V$
-(ordinaire) $X$. Conditions :
+\emph{Proposition} $F$ faisceau abélien sur espace top.\ (ordinaire) $X$.
+Conditions équivalentes
 \begin{itemize}
-\item[(i)] \ill{}
-\item[(i bis)] Pour tout ouvert $U$ de $X$, $H^{i}(U,F) = 0$
-\item[(ii)] Pour tout ouvert $U$ de $X$, $H^{i}(U,F) = 0$ pour $i > 0$
-\item[(iii)] Pour tous ouverts $U$, $V$ de $F$ \add{[pour $X$ noeth.]}
-\end{itemize}
+\item[(i)] Pour tt ouvert $U$ de $X$, $H^{1}(U,F) = 0$
+\item[(i bis)] Pour tt ouvert $U$ de $X$, $H^{i}(U,F) = 0$ pour $i > 0$
+\item[(ii)] \add{[pour $X$ noeth.]} Pour deux ouverts $U$, $V$ de $F$,
+\note{sic, pour « de $X$ »}
 \[
-H^{1}\bigl(C(U,V); F\bigr) = H^{0}(U \cap V, F) \big/
+H^{1}\bigl((U,V); F\bigr) = H^{0}(U \cap V, F) \big/
 \operatorname{Im}\bigl(H^{0}(U,F) \times H^{0}(V,F)\bigr)
 \]
-\begin{itemize}
-\item[(ii bis)] Pour tout \uncertain{recouvrement} $U$ et tout
-recouvrement $\underline{\mathcal{U}} = (\mathcal{U}_{i})$ de
-$\mathcal{U}$, \ill{} $H^{i}(\underline{\mathcal{U}}, F) = 0$ pour $i > 0$.
+est nul
+\item[(ii bis)] Pour tt ouvert $U$ et tt recouvrement \add{ouvert}
+$\underline{\mathcal{U}} = (U_{i})$ de $U$, on a
+$H^{i}(\underline{\mathcal{U}}, F) = 0$ pour $i > 0$.
 \end{itemize}
 
-(i bis) $\Rightarrow$ (ii bis) par suite spectrale de Leray, et bien connu
-(petit argument de Cartan \ill{} immédiat)
+(i bis) $\Leftrightarrow$ (ii bis) par suite spectrale de Leray, est bien
+connu (petit argument de Cartan dans une direction)
 
-(i bis) $\Rightarrow$ (i) trivial
+(i bis) $\Rightarrow$ (i)
 
-(ii bis) $\Rightarrow$ (ii) trivial
+(ii bis) $\Rightarrow$ (ii) \quad trivial
 
-(i) $\Leftrightarrow$ (ii) car $H^{1}(U \cap V, F) \subset
-H^{1}(U \cup V, F)$, d'où \ill{} ; pour (ii) $\Rightarrow$ (i), \ill{} en
-considérant $\xi \in H^{1}(U,F)$ \add{(N.B. $X$ \ill{})} \ill{}
-$U' \subset U$ \ill{} $\xi$ soit nul, \ill{} dis que $U' = U$, \ill{}
+(i) $\Leftrightarrow$ (ii) En effet $H^{1}((U,V), F) \subset
+H^{1}(U \cup V, F)$, d'où (i) $\Rightarrow$ (ii), pour (ii) $\Rightarrow$ (i)
+on \struck{\ill{}} considère $\xi \in H^{1}(U,F)$, \struck{\ill{}} considère
+un ouvert $U' \subset U$ \emph{maximal} \add{(N.B. $X$ noeth.\ !)} où $\xi$
+soit nul, \ill{} dis que $U' = U$, \ill{} \uncertain{regarder} ......
 
 \section*{N.B. : $N_{L/K}$ et la condition $k \subset \ell(K^{p})$ (page 60)}
 
 \page{60}
-\note{Feuillet au crayon, sans rapport apparent avec ce qui précède, barré
-de deux longs traits obliques.}
+\note{Feuillet sans rapport apparent avec ce qui précède, barré
+de longs traits obliques.}
 
-\textbf{N.B.} $k \to K$ \ill{}, \ill{} \ill{} que toute extension $L$ de
-\ill{} (ou finie) de $K$, \ill{} $N_{L/K}$
+\emph{NB} $\ell - k - K$ donnés, pour que, pour \emph{tte} extension $L$ de
+t.f.\ (ou finie) de $K$, on ait \struck{\ill{}}
 \[
 \delta(L/K,\ k/\ell) = 0 \quad \text{i.e.}
 \]
-$k$ soit $\ell$-\ill{} \ill{} $L/K$, il faut et il suffit que
+$k$ soit $\ell$-admissible pour $L/K$, il f.\ et s.\ que
 \[
 k \subset \ell(K^{p}) \qquad \text{i.e.} \quad k(K^{p}) \subset
 \ell(K^{p})
 \]
-\ill{}
+\ill{} \ill{}
 \[
-K \to L = K(x), \qquad x^{p} \in K,\quad x^{p} \notin \ell(K^{p})
+K - L = K(x), \qquad x^{p} \in k,\quad x^{p} \notin \ell(K^{p})
 \]
+\note{Dans « $x^{p} \in k$ », une boucle ajoutée fait d'un $K$ un $k$ ; le signe
+« $\in$ » est repassé.}
+alors
 \[
-N_{L/K/k} = 0, \qquad N_{L/K/\ell} \simeq L, \qquad N_{L/K}
+N_{L/K} \to N_{L/K/\ell} \simeq L \to N_{L/K/k} = 0 \to 0
 \]
+\note{La suite est écrite de bas en haut.}
 \[
-\Omega^{1}_{K/k} \otimes_{K} L \longrightarrow \Omega^{1}_{L/k}
+\Omega^{1}_{K/k} \otimes_{K} L - \Omega^{1}_{L/k}
 \]
 \[
 K_{0} \ \big| \ K \qquad k(K_{0}^{p}) \subset K_{0}^{p}
@@ -717,6 +781,8 @@ K_{0} \ \big| \ K \qquad k(K_{0}^{p}) \subset K_{0}^{p}
 \[
 \boxed{\ K''_{\infty} \subset K_{\infty}(K_{0}'^{p})\ }
 \]
-\struck{$K_{\infty}(\ill{}) \subset$} \ill{}
+dans \emph{formules précédentes}
+\note{Sous le cadre, un signe « $=$ » vertical et une ligne biffée :
+$K_{\infty}((\ill{}^{p})) \subset$.}
 
 \end{document}
