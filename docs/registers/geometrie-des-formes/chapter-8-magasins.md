@@ -661,8 +661,9 @@ existing rows and placed at their page.
 23. **Gap** (pp. 17–20). The atelier canonique of a magasin is an atelier (`figAtelier`), but not
     every atelier of 156-7 arises so: `threeStrata_not_figAtelier` (three multistrates $a \between
     b$, $c \mathring{\ll} a$, $c$ incompatible with $b$), by the necessary condition
-    `compat_of_intLl_figAtelier`. Which ateliers arise, and the part of At Fil (p. 19), is left
-    open (`versions.md`, V.12).
+    `compat_of_intLl_figAtelier` (`versions.md`, V.12). Which ateliers arise is settled by
+    `iso_figAtelier_iff` (V.13): a criterion on the multistrates, and every set of pairwise
+    compatible multistrates bounded. The part of At Fil (p. 19) is left open.
 
 ## References
 

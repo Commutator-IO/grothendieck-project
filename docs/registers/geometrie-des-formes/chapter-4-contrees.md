@@ -394,7 +394,9 @@ commutation of induction with suprema instead. b) is false in `TwoCells` (`not_p
 refines the strata $A$ and $B$ of $A \cup B$ and no smaller one, so there is no least. b) holds
 under `InfComm`, sup-primeness and well-foundedness (`WellFoundedLT`, the page's finite
 dimension), by the page's argument: take $Y$ minimal, Lemme 2 gives $X \ll Y \wedge Y'$, a) a
-stratum $Z$ of $Y \wedge Y'$ with $X \ll Z$, and minimality $Z = Y$.
+stratum $Z$ of $Y \wedge Y'$ with $X \ll Z$, and minimality $Z = Y$. Without well-foundedness
+`InfComm` is not enough, even under C 1–C 8 (`comb_contree`); commutation with the infima of
+non-empty families is then equivalent to b) (`missing_axiom_tfae`; `versions.md`, V.14).
 
 **4.17 — Corollaire (p. 80).** If $F \ll G$, sending a strate of $F$ to the least strate of $G$ it
 refines is defined and is an increasing map $\bar F \to \bar G$.
@@ -464,7 +466,7 @@ it, so a) fails. 156-6 p. 45 turns it into the axiom At 8.
 | 4.13 | 76 | Proposition | C 6 | `Depart5.prop_p76`, `Depart5.not_propP76Inf`, `Depart5.prop_p76_inf_of_infComm` | corrected | Existence, maximality, strata proved. The infimum half is false (`TwoCells`), true under `InfComm` (NB of p. 78). |
 | 4.14 | 77 | Lemme 1 | C 6 (b) | `Depart5.lemma1_p77` | proved | Transitivity of the induction proved by the uniqueness in C 6 (a). |
 | 4.15 | 78 | Lemme 2 | C 6, C 7₀ | `Depart5.not_lemma2_p78`, `Depart5.TwoCells.contree`, `Depart5.lemma2_p78_of_infComm` | corrected | Abandoned on the page. False in an eight-figure model of C 1–C 8 with sup-prime multistrates; true under `InfComm`. Where it holds, (1.29) satisfies At 7 of 156-6 (`at7_raff_of_lemma2`; versions.md V.11). |
-| 4.16 | 78–79 | Proposition | C 6 (c), finite dimension | `Depart5.prop_p78_a`, `Depart5.not_prop_p78_b`, `Depart5.prop_p78_b_of_infComm` | corrected | a) under sup-primeness. b) false (`TwoCells`); true under `InfComm`, sup-primeness, well-foundedness. |
+| 4.16 | 78–79 | Proposition | C 6 (c), finite dimension | `Depart5.prop_p78_a`, `Depart5.not_prop_p78_b`, `Depart5.prop_p78_b_of_infComm` | corrected | a) under sup-primeness. b) false (`TwoCells`); true under `InfComm`, sup-primeness, well-foundedness; without the last, `InfComm` must be asked for families (`missing_axiom_tfae`, `comb_contree`; versions.md V.14). |
 | 4.17 | 80 | Corollaire | as above | `Depart5.not_cor_p80`, `Depart5.cor_p80_of_infComm`, `Depart5.cor_p80_mono` | corrected | Equivalent to 4.16 b). |
 | 4.18 | 80–82 | Corollaire | C 6 (b) | `Depart5.cor_p80_82` | proved | C 6 (b) for `F ≼ F`; not the page's route. C 8 (0) follows from C 6 (a) (`Depart5.c8₀_of_c6a`). It gives At 6 of 156-6 for (1.29) in every contrée (`at6_raff`; versions.md V.11). |
 | 4.19 | 82–83 | Corollaire | C 7₀, C 8 | `Depart5.raff_antisymm`, `Depart5.raff_trans`, `Depart5.remarque_p84_i` | proved | The page's proof, with `F ≤ H ≼ F ⇒ F = H` from C 6 (a) instead of C 8 (a). |

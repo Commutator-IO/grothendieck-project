@@ -13,7 +13,7 @@ For each register:
     Lean column of a chapter's status table, is declared in one of the register's Lean files
     (in GAP: `Grothendieck/Order/Folder156_*.lean`, with the Literature checks
     `Literature/Order/Alderliefste2612_02941*.lean` and
-    `Literature/Order/GrothendieckMontpellierArchive2612Issue1*.lean`, for *Vers une géométrie des
+    `Literature/Order/GrothendieckMontpellierArchive2612*.lean`, for *Vers une géométrie des
     formes*, the files
     `Grothendieck/*/Folder10*.lean` to `Folder18*.lean` for *Théorie des motifs*). A cited name
     `A.b` matches a declaration whose fully qualified name is `A.b` or ends with `.A.b`
@@ -59,7 +59,7 @@ def registers(gap):
                            + list((gap / "Literature" / "Order")
                                   .glob("Alderliefste2612_02941*.lean"))
                            + list((gap / "Literature" / "Order")
-                                  .glob("GrothendieckMontpellierArchive2612Issue1*.lean"))),
+                                  .glob("GrothendieckMontpellierArchive2612*.lean"))),
             "statuses": STATUSES_156,
             "folder": lambda num: f"156-{num}",
             "chapters": 9,

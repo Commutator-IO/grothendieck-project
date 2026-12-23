@@ -39,7 +39,7 @@ The statements are summarised in our words; the exact wording is on the page.
 
 Chapters IV, VI, VII and VIII are four successive versions (« moutures ») of the same *Analysis
 situs*; their axioms (C, At, ML, Mag) change meaning from one to the next, and each has its own
-Lean structure. [versions.md](versions.md) compares them by theorems (results V.1–V.10, not in
+Lean structure. [versions.md](versions.md) compares them by theorems (results V.1–V.15, not in
 the count below).
 
 ## Status
