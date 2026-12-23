@@ -12,9 +12,13 @@
  *
  * The counts are a lighter version of scripts/hand.mjs (notes and formulas left out, words as
  * letter runs): consistent from one snapshot to the next, not identical to the tab's totals.
+ *
+ * In a shallow clone the early history is missing. The snapshots already in the file are then
+ * kept as they are, and only the points after the last of them are computed, the last one's
+ * commit being needed for the lines revised (`git fetch --depth=1 origin tag transcripts-v1.1`).
  */
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -79,7 +83,11 @@ function snapshot(commit) {
   return files;
 }
 
-const first = git(['log', '--reverse', '--format=%ad', '--date=short', '--', 'transcripts']).split('\n')[0];
+const shallow = git(['rev-parse', '--is-shallow-repository']).trim() === 'true';
+const kept = shallow ? JSON.parse(readFileSync(OUT, 'utf8')).snapshots : [];
+const first = kept.length
+  ? kept[0].date
+  : git(['log', '--reverse', '--format=%ad', '--date=short', '--', 'transcripts']).split('\n')[0];
 const today = new Date().toISOString().slice(0, 10);
 const points = [];
 for (let t = Date.parse(first); t < Date.parse(today); t += 14 * 86400000) points.push({ date: new Date(t).toISOString().slice(0, 10) });
@@ -88,9 +96,14 @@ for (const tag of git(['tag', '--list', 'transcripts-v*']).split('\n').filter(Bo
   points.push({ date: git(['log', '-1', '--format=%ad', '--date=short', tag]).trim(), tag });
 points.sort((a, b) => a.date.localeCompare(b.date));
 
-const snapshots = [];
+const snapshots = [...kept];
 let prev = null;
+if (kept.length) {
+  const commit = git(['rev-parse', kept.at(-1).commit]).trim();
+  prev = { commit, files: snapshot(commit) };
+}
 for (const p of points) {
+  if (kept.length && (p.date <= kept.at(-1).date || p.tag)) continue;
   const commit = git(['rev-list', '-1', ...(p.tag ? [p.tag] : [`--before=${p.date}T23:59:59`, 'HEAD'])]).trim();
   if (!commit) continue;
   if (prev && prev.commit === commit) {
