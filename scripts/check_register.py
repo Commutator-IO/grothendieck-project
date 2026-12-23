@@ -159,6 +159,18 @@ def registers(gap):
             "partial_totals": False,
         },
         {
+            "name": "jeux-de-position",
+            "docs": DOCS / "jeux-de-position",
+            "lean": sorted([p for p in (gap / "Grothendieck").glob("*/Folder68*.lean")
+                            if re.match(r"Folder68(?![0-9_])", p.name)]
+                           + list((gap / "Literature" / "AlgebraicTopology")
+                                  .glob("Alderliefste2612_00472*.lean"))),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "68",
+            "chapters": 1,
+            "partial_totals": False,
+        },
+        {
             "name": "cartes-cellulaires",
             "docs": DOCS / "cartes-cellulaires",
             "lean": sorted([p for p in (gap / "Grothendieck").glob("*/Folder76*.lean")

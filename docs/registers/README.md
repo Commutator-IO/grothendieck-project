@@ -20,6 +20,7 @@ false statements found and the fresh-reader reviews.
 | [*Formes quadratiques*](formes-quadratiques/README.md) | 84 | GAP issue [#333](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/333) |
 | [*Polyèdres réguliers et hyperpolyèdres réguliers*](polyedres-reguliers/README.md) | 72 | GAP issue [#347](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/347) |
 | [*Complexes cubiques*](complexes-cubiques/README.md) | 74 | GAP issue [#349](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/349) |
+| [*Jeux de position*](jeux-de-position/README.md) | 68 | GAP issue [#365](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/365) |
 | [*2-polyèdres réguliers triangulés, et modules libres de rang 2*](polyedres-triangules/README.md) | 79 | GAP issue [#360](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/360) |
 | [*n-cartes cellulaires*](cartes-cellulaires/README.md) | 76 | GAP issue [#356](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/356) |
 
