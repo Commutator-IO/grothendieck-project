@@ -214,7 +214,8 @@ reproduces it in a build.
 
 Every skill lives under `.claude/skills/` and, since 19 October 2026, runs on
 Opus 5.5 and nothing else; earlier passes ran under Fable 5, Fable 5.1 and
-Opus 5, which are no longer admitted. Each file's header records the model
+Opus 5, which are no longer admitted. `/transcribe-grothendieck` also admits
+Opus 5.6 since 23 December 2026. Each file's header records the model
 that read its pages and the date, so that a batch's provenance stays a fact
 about the file rather than about whichever model happened to be selected.
 

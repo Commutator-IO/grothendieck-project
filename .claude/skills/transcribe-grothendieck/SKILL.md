@@ -6,8 +6,8 @@ description: Transcribes a batch of twenty handwritten pages from the Alexandre 
 # Transcribing a batch from the Grothendieck fonds
 
 
-**Runs on Opus 5.5, and on nothing else — except a revision on the
-facsimile, which may also run on Fable 5.2.** The
+**Runs on Opus 5.6 or Opus 5.5, and on nothing else — except a revision on
+the facsimile, which may also run on Fable 5.2.** The
 frontmatter used to pin Fable 5, which made the choice automatic; the pin is
 gone so that the models can be measured against one another. Since 2026-09-22
 the Fable models are no longer admitted for new passes; the batches they
@@ -15,9 +15,12 @@ produced stay as they are, and their headers say so; Opus 5 likewise since
 2026-10-19. What replaces the pin is
 a check you make yourself, before reading a single page:
 
-- **Opus 5.5 (`claude-opus-5-5`)** — the only model admitted since
-  2026-10-19 (the default since 2026-09-22); the successor to Opus 5, which
-  produced most batches so far. Every first transcription is made on it.
+- **Opus 5.6 (`claude-opus-5-6`)** — admitted since 2026-12-23 (the editor's
+  decision, #273), for first transcriptions and for revisions, in every
+  folder.
+- **Opus 5.5 (`claude-opus-5-5`)** — admitted since 2026-09-22, and the only
+  model for a first transcription from 2026-10-19 to 2026-12-23; the
+  successor to Opus 5, which produced most batches before it.
 - **Fable 5.2 (`claude-fable-5-2`)** — for a revision pass on the facsimile
   only, since 2026-11-14 (the editor's decision, #145), never for a first
   transcription. Such a pass re-reads the `\uncertain{}` and `\ill{}` places
@@ -89,11 +92,11 @@ this file and never from the manuscript.
 reading degrades towards the end of the pass with nothing to signal it, and a
 transcription whose weakening point is unknown cannot be used.
 
-**One batch per conversation, under one of the two permitted models.** The pass
+**One batch per conversation, under one of the permitted models.** The pass
 lives or dies on sustained visual attention to fourteen-plus page images at
 once; a fresh context per batch is what keeps page 18 read as carefully as page
 2. Note the model and the date in the file's header comment — a disputed
-reading years later needs to know what produced it, and now that two models
+reading years later needs to know what produced it, and now that several models
 are allowed the header is the only place that says which one read the page.
 
 ## Before anything: what these pages are
@@ -469,8 +472,8 @@ Corrections go in the `.tex`, never in the HTML or the PDF, which are derived.
 A correction to a reading is also a correction to the translation: take both
 files up together, or they drift.
 
-A revision on the facsimile may run on Fable 5.2 as well as on Opus 5.5
-(#145, 14 November 2026). It settles the doubtful places one by one: an
+A revision on the facsimile may run on Fable 5.2 as well as on Opus 5.6 or
+Opus 5.5 (#145, 14 November 2026; #273, 23 December 2026). It settles the doubtful places one by one: an
 `\uncertain{}` is confirmed (the flag dropped), corrected or left; an
 `\ill{}` is read or left. A flag is dropped only when the page is clear on
 the crop, or when the mathematics around it leaves one reading, and then a
@@ -509,7 +512,8 @@ if it is true.
 
 Every commit made under this skill ends with one trailer only, the model's
 `Co-Authored-By: Claude <model> <noreply@anthropic.com>` line (for instance
-`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`). Never add a
+`Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`), naming the model
+that did the work. Never add a
 `Claude-Session:` line, even when the session's attribution reminder asks for
 one: it links to a private session (Michel's rule, 12 November 2026). Check
 with `git log -1 --format=%B` before pushing.

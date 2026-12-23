@@ -413,6 +413,7 @@ const MODELS = {
   'Fable 5.1': 'claude-fable-5-1',
   'Opus 5': 'claude-opus-5',
   'Opus 5.5': 'claude-opus-5-5',
+  'Opus 5.6': 'claude-opus-5-6',
 };
 
 /**
