@@ -180,3 +180,27 @@ Counts: 68 *faithful*, 5 *faithful with remarks*, 5 *to correct* (79.173, 79.213
   under 79.239–79.240; they could be named there.
 - Evidence: our transcription as listed above.
 - Action: optional.
+
+## Answers
+
+23 December 2026, GAP [#395](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/395)
+(squash-merged as `c0af4a2`) and the edition commit that adds this section. Each point was checked
+against the page, Book IV and the Lean on GAP `origin/main`; the places of the facsimile are
+those of the pass of issue 273 (commits `d29b0db` to `db45f4e`, notes in
+`docs/review/revision-145/79.md`), whose verdicts the register takes; no page was viewed again for
+these answers. The references are collected in the [README](../README.md#references), and the
+convention for questions and hedges the Lean answers is stated there
+([Status](../README.md#status)).
+Status changes in this chapter: none.
+
+| Item | Answer |
+|---|---|
+| 79.173, 79.213, 79.234, M1 | Accepted, settled on the facsimile (#273): p. 182 reads « finis »; p. 242 (70 b) reads `(λ⁻¹s₀, λt₀)`, (H1) for `λ⁻¹` (and (69) `{{uλs₀, uλt₀}}`, its first element flagged); p. 277 reads `α + β`. The three errata lines are withdrawn, the rows and § 3 say what the page has, the docstring of `IsHomothetyGroup` says it too (GAP #395), and the modern reading was already corrected by the pass. 79.213 stays *partial* (the definition is formalised in the coset graph only). |
+| 79.233, M2 | Accepted, by a Lean statement: `same_star_iff_one_type` (one type, p. 45); the Note now says that `same_star_iff` assumes every type, as (*). Cited in 79.49, 79.52 and 79.233. |
+| 79.236, M3 | Answered by a convention, now in the [README](../README.md#status): a question or hedge the Lean answers is *proved* (complete answer) or *partial*, whatever the direction, with the answer in the Notes — as 68.81 (*proved*, his « Existence … ? ») and 10.126 (*partial*, answered « no » in part). 79.236 keeps *proved*, its Notes saying that it is the answer (no other vertex) to a hedge he does not assert; 79.116 (*partial*) and 79.174 (*not formalised*, unanswered) fit the same rule. |
+| 79.174, 79.177, M4 | Accepted: `η_H1` leaves the Lean column of 79.174, and the sixteen declarations of the `PSL(2, 𝔽₁₃)` example leave that of 79.177; both Notes name them as an example from the check of an AI-produced paper, checked by no person. |
+| 79.177 (i) | The letter « b) » of p. 188 is the one of (30) before he exchanged a) and b) on p. 187 (facsimile, #145); one line in the errata, not counted. |
+| 79.171 | Accepted: the row says that the stabilisers are closed with finitely many components. |
+| 79.178 | Accepted: Singerman and Strudwick, Theorem 9, with the full reference (README). |
+| 79.238 | Accepted: the Notes say that the pencil Dém. is right by hand and not in Lean; *proved* covers the « Pas vrai pour `ℤ/4` ». |
+| M5 | Not taken: the computations of p. 282 are drafts under 79.239–79.240 and do not change them. The word « rayons » of pp. 228–234 is now « voyages » / « covoyages » (facsimile, #273) in § 1, § 2 and the rows 79.206–79.223. |

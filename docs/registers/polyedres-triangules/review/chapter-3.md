@@ -153,3 +153,28 @@ Counts: 59 *faithful*, 4 *faithful with remarks*, 4 *to correct* (79.141, 79.151
   the Notes of 79.159 with `IsHomothetyGroup.comm`.
 - Evidence: our transcription, pp. 101–158 whole, pp. 159–177 by label.
 - Action: add the two Notes.
+
+## Answers
+
+23 December 2026, GAP [#395](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/395)
+(squash-merged as `c0af4a2`) and the edition commit that adds this section. Each point was checked
+against the page, Book IV and the Lean on GAP `origin/main`; the places of the facsimile are
+those of the pass of issue 273 (commits `d29b0db` to `db45f4e`, notes in
+`docs/review/revision-145/79.md`), whose verdicts the register takes; no page was viewed again for
+these answers. The references are collected in the [README](../README.md#references), and the
+convention for questions and hedges the Lean answers is stated there
+([Status](../README.md#status)).
+Status changes in this chapter: 79.151 *reading to check* → *not formalised*
+(chapter: not formalised 49 → 50, reading to check 2 → 1).
+
+| Item | Answer |
+|---|---|
+| 79.141, M3 | Accepted, by a Lean statement: `totient_le_two_iff` (`φ(n) ≤ 2` iff `n ∈ {1, 2, 3, 4, 6}`, every `n > 0`) and `page141_nontrivial` (`79, 141`: `Z'_n ≠ 1` iff `n ∉ {1, 2, 3, 4, 6}`). *Proved* kept, now for every `n`; 79.14 and 79.39 cite `totient_eq_two_iff`, so the three rows agree. 79.145 is a list of values and stays « checked up to 40 ». |
+| 79.151, M1 | Accepted. The end of the aside reads « il est quand même évident a priori que `ε` se factorise par (56) » (facsimile, #273, as Book IV); the Notes give the argument, right by hand; *reading to check* → *not formalised*. No Lean check added. |
+| 79.156, M2 | Accepted. (i) The Note now says `Z ≃ (ℤ/n)*/±1`, as the errata. (ii) The facsimile reads « de « déterminant » égal à −1 » (Book IV's reading); « contenu dans `G₀⁺` » is then a slip for `G₀`, added to the errata line of p. 154; the `Z`-orbit is a « voyage ». Both in [transcriptions.md](transcriptions.md). |
+| 79.167 | Accepted, settled on the facsimile: `(τ₁τ₀)³` under `ρ_∞`. Row corrected; errata line withdrawn. |
+| 79.109 | Accepted: the Notes say that *proved* is the formula and that non-injectivity depends on `n`. |
+| 79.116 | Accepted in part. Coxeter and Moser § 8.4 is cited for the regularity; the trivial commutant `Z'` of the torus is in the Notes as the review's argument, by hand. The margin of p. 114 now reads « (38) devrait venir avant `T₀1`, `T₀2`, `T₀3` » (facsimile, #273): it is not a question, so the torus does not « answer » it; the Notes say so. *Partial* kept, under the README's convention. |
+| 79.140 | Accepted: `commutant`, `exceptional_zmod_iff` and `octAnti_comm` added to the Lean column. |
+| 79.154 | Accepted: the second (65) is in the Notes, with the same slip, not counted. |
+| M4 | Accepted: the margin of p. 157 is in the Notes of 79.159. The name of § VIII's structures is now « précongruentielles » (facsimile, pp. 132–135) in the title, § 1 and 79.133; p. 136 of our transcription still reads « prégroupale », next to a reader's check, and is left to a reader. |

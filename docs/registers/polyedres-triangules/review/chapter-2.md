@@ -187,3 +187,32 @@ Counts: 52 *faithful*, 9 *faithful with remarks*, 4 *to correct* (79.47, 79.63, 
 - Action: compare the remaining errata lines with Book IV, enter each divergence in
   [transcriptions.md](transcriptions.md), and settle them on the facsimile before keeping them as
   his slips.
+
+## Answers
+
+23 December 2026, GAP [#395](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/395)
+(squash-merged as `c0af4a2`) and the edition commit that adds this section. Each point was checked
+against the page, Book IV and the Lean on GAP `origin/main`; the places of the facsimile are
+those of the pass of issue 273 (commits `d29b0db` to `db45f4e`, notes in
+`docs/review/revision-145/79.md`), whose verdicts the register takes; no page was viewed again for
+these answers. The references are collected in the [README](../README.md#references), and the
+convention for questions and hedges the Lean answers is stated there
+([Status](../README.md#status)).
+Status changes in this chapter: 79.95 *proved* → *partial*; 79.97 *partial* → *proved*
+(totals of the chapter unchanged).
+
+| Item | Answer |
+|---|---|
+| 79.47, M7 | Accepted, settled on the facsimile (#273): the both-ends form of e) is struck and `{T_λ̇² s, t}` is written above it (Book IV's reading), moving one end as p. 45 and (125). The errata line rested on the struck form and is withdrawn; the Notes say what the page has. The small exponent (read `2`, uncertain) would give `λ²` by (99): left to a reader (question 11 of the pass), not counted. Status *partial* kept. |
+| 79.63, M7 | Accepted, settled on the facsimile: `Gl` written over `Sl`, exponent `±1`, i.e. `GL^±(M)/±1`, the right group. Row and Notes corrected; errata line withdrawn. |
+| 79.83, M1 | Accepted. The facsimile confirms « p. ex. `Λ` ½ local » on pp. 80 and 81, unstruck. New `page80_semilocal_fails` (`79, 80–81`): over `𝔽₂ × 𝔽₂` the only unit is `1`, the factor swap on the coordinates preserves `∧` up to the swap (bases and triangles), and no `Λ`-linear map fixing the standard basis induces it. In the errata as false as written; the Notes no longer say « true for semi-local rings » and give the right condition (at most one residue field `𝔽₂`, by hand). Status *partial* kept (the main claim is under « sauf erreur »). |
+| 79.95, M2 | Accepted, by a Lean statement and a status change. New `commutant_unimod` (`79, 92–94`): a map of `M*` commuting with `SL(2, R)` is a scalar of `R*`, any commutative ring, no exception (and `commutant_unimod_converse`). Both halves of the Proposition are now in Lean; the identification `Z ≃ N_G(H)/H` is not, so *proved* → *partial*. |
+| 79.97 | Follows from M2: `commutant_unimod` is A) of p. 93; *partial* → *proved*. The two rows now agree. |
+| 79.40, 79.61, M3 | Accepted, by a Lean statement. `page39_center_four` (`79, 39`): every `g = (a b; c d)` over `ℤ/4` of determinant `±1` has `gA = Ag` or `gA = −Ag`, `A = (1 2; 2 −1)`, by `decide`. The Notes of 79.40 replace the one-conjugation argument; those of 79.61 say that `σ` commutes with `GL^±(M)'` because `A` is central modulo `±1` (the passage to `σ` by hand). Both *partial*, as hedged statements right except for `n = 4`. |
+| 79.49 | Accepted, by a Lean statement: `same_star_iff_one_type` (`79, 45, 49, 276–277`), the one-type form, now cited in 79.49 and 79.52 beside `same_star_iff`. |
+| 79.69 | Accepted as a note; the reading « jauge » was not reopened (not among the places of the pass), so *reading to check* stays, with the review's remark in the Notes. |
+| 79.76 | Accepted: the Notes say that the group generated is `GL(2, ℤ)`, with Mathlib's `SL2Z_generators`, and give Shimura for the surjectivity. |
+| 79.80, 79.84, M4 | Accepted: both Notes say that the declarations come from the check of an AI-produced paper, checked by no person, and are tagged `79, 81–82`; 79.84 says for which `Λ` it is *proved* (`ℤ`, `ℤ/n`, fields; in general iff the basis graph is connected). |
+| 79.86 | Accepted: `page83_semilinear` is now tagged `79, 83`. |
+| 79.100, M5 | The facsimile pass of #273 did not settle the sign (its question 21). The comparison (ours « un 4 ? », Book IV `♮`) is now in [transcriptions.md](transcriptions.md) and in the Notes, with what an exponent would change; *proved* kept for the statement without exponent. The clause « inverse … p. 47′ » is said to be not formalised. |
+| M6 | Accepted for 79.98 (the margin of p. 95 on the exceptional rings, as read on the facsimile); the NB of p. 61 is not added (no statement of its own). |

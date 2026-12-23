@@ -127,3 +127,25 @@ Counts: 29 *faithful*, 8 *faithful with remarks*, 0 *to correct*.
   the « formulaire 1981 », absent from the folder.
 - Evidence: our transcription, pp. 2–40 read whole.
 - Action: none.
+
+## Answers
+
+23 December 2026, GAP [#395](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/395)
+(squash-merged as `c0af4a2`) and the edition commit that adds this section. Each point was checked
+against the page, Book IV and the Lean on GAP `origin/main`; the places of the facsimile are
+those of the pass of issue 273 (commits `d29b0db` to `db45f4e`, notes in
+`docs/review/revision-145/79.md`), whose verdicts the register takes; no page was viewed again for
+these answers. The references are collected in the [README](../README.md#references), and the
+convention for questions and hedges the Lean answers is stated there
+([Status](../README.md#status)).
+Status changes in this chapter: none.
+
+| Item | Answer |
+|---|---|
+| 79.9, M2 | Accepted: the Notes name `det2_neg_right` (now in the Lean column) for the sign of p. 12 and say that `twist_edge` bears on the row only at `μ = −1`. |
+| 79.14, M3 | Accepted, and the general fact is now in Lean: `totient_eq_two_iff` (`φ(n) = 2` iff `n ∈ {3, 4, 6}`, every `n`) replaces `page142_right` in the Lean column; the Notes say that only the arithmetic step is formalised and no longer say « `φ(n) ≤ 2` ». *Partial* kept (the stars of `P_M` have no Lean). The same for 79.39 (chapter 2). |
+| 79.17 | Accepted: the unit `μ ≠ ±1` exists exactly for `n ∉ {1, 2, 3, 4, 6}`, now `page141_nontrivial`; Singerman and Strudwick, *The Farey maps modulo N* (Acta Math. Univ. Comenianae 89, 2020), Theorems 9 and 11, checked against the paper, are in the README's references and in the docstrings. |
+| 79.18, 79.28, 79.33, 79.36, M1 | Accepted: Hardy and Wright ch. III (79.18), Shimura Lemma 1.38 (79.28), Serre I.4.2 (79.33, 79.36), in the Notes and the README. 79.33: Book IV reads the last member as ours; the Notes say so, the « sous réserve » note of our transcription stays. |
+| 79.23, M4 | Accepted: the Notes say that `N = 144, 336` is by hand, and that Mathlib has the prime case (`Matrix.card_SL_field`); § 1 says the same. |
+| 79.30 | Accepted: the Notes say what `page33_flags` checks and what follows from the definitions. |
+| M5 | Nothing to do. |

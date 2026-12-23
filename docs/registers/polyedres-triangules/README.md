@@ -22,15 +22,19 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
 
 1. Our transcription, what is on the page: `transcripts/79/batch-01.fr.tex` to
    `batch-15.fr.tex` in [this repository](../../../transcripts/79/) (`\page{P}`). Folder 79 is
-   on the list of dense folders of issue #273 (doubtful readings not yet all read again).
+   on the list of dense folders of issue #273; its batches were read again on the facsimile in
+   that pass (23 December 2026; notes in `docs/review/revision-145/79.md`), first at the places
+   of the review.
 2. The second transcription, Book IV of an independent edition, page by page in French
    (`raw/clean_book/IV/pages/fr/79/79_scanPPP.tex`, scan number = our page + 1, checked on
    pp. 27, 46, 66, 82–83, 93, 113–114 and 142). An AI-produced reading: a check, not evidence.
    Read only.
 3. Our modernised reading, `transcripts/79/79.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile, for disputed places: no page was viewed for this register; the readings of
-   pp. 136 (« m° », #35), 275 and 277 quoted by the reading were checked on it before.
+4. The facsimile, for disputed places: the register takes the verdicts of the pass of #273
+   (pp. 44, 63, 80–81, 149, 154, 175, 182, 188, 228–234, 242, 277: see
+   [review/transcriptions.md](review/transcriptions.md)); the readings of pp. 136 (« m° », #35),
+   275 and 277 quoted by the reading were checked on it before.
 
 The page decides what a statement is; sources 1 and 2 are two machine readings of it. The
 statements are summarised in our words; the exact wording is on the page.
@@ -44,7 +48,7 @@ them in four chapters, numbered continuously `79.1`–`79.247`.
 |---|---|---|---|
 | 1. Triangles of a module of rank 2, the cartographic group | 2–37 | [chapter-1-triangles-and-cartographic-group.md](chapter-1-triangles-and-cartographic-group.md) | [`Folder79.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder79.lean), [`Folder79Matrices.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder79Matrices.lean) |
 | 2. The family of polyhedra, any ring, the commutant | 37–101 | [chapter-2-family-of-polyhedra.md](chapter-2-family-of-polyhedra.md) | the same, and `Literature/Combinatorics/Alderliefste2612_00481*.lean` |
-| 3. Axiomatics: congruential, pregroupal, graphs with homotheties | 102–177 | [chapter-3-axiomatics.md](chapter-3-axiomatics.md) | the same, and `Grothendieck/GroupTheory/Folder83SL2.lean` (folder 83) |
+| 3. Axiomatics: congruential, precongruential, graphs with homotheties | 102–177 | [chapter-3-axiomatics.md](chapter-3-axiomatics.md) | the same, and `Grothendieck/GroupTheory/Folder83SL2.lean` (folder 83) |
 | 4. Antipodisms, pregraphs and gauges, the loose leaves | 178–295 | [chapter-4-pregraphs-and-leaves.md](chapter-4-pregraphs-and-leaves.md) | the same, and `Literature/Combinatorics/Alderliefste2612_00009*.lean` |
 
 Each chapter document has five sections: what the chapter does (and what Mathlib has and
@@ -61,10 +65,20 @@ those of the [*Théorie des motifs*](../theorie-des-motifs/README.md#status) reg
 **conjecture**, **reading to check**, and, for statements not started in Lean, **ready**,
 **gap**, **suspect**.
 
+**Questions and hedges that the Lean answers.** A question he asks, or a statement he hedges
+(« J'ignore si … », « il n'est pas vrai nécessairement que … », « sauf erreur »), is never
+*refuted* or *corrected*: he does not assert it. When the Lean answers it, in either direction,
+the row is *proved* if the answer is complete and *partial* if it is not, and the Notes say
+« his question; answered: … » and which way. This is the convention of the other registers
+(*Jeux de position* 68.81, *Théorie des motifs* 10.126). Here: 79.116 (*partial*, an orientable
+example given, its regularity classical), 79.236 (*proved*, the answer being that there are no
+other vertices), 79.40 and 79.61 (*partial*, right except for `n = 4`); a question the Lean does
+not answer stays *not formalised* (79.174).
+
 ### Totals
 
 Counted from the status tables (inventory and proofs pass, 23 December 2026, GAP #360 and the
-pull request of `Folder79Matrices.lean`);
+pull request of `Folder79Matrices.lean`; answers to the review, GAP #395);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row against its
 chapter.
 
@@ -72,9 +86,9 @@ chapter.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 79, ch. 1 | 9 | 0 | 0 | 15 | 13 | 0 | 0 | · | · | · | 37 |
 | 79, ch. 2 | 8 | 2 | 1 | 18 | 35 | 0 | 1 | · | · | · | 65 |
-| 79, ch. 3 | 6 | 1 | 0 | 9 | 49 | 0 | 2 | · | · | · | 67 |
+| 79, ch. 3 | 6 | 1 | 0 | 9 | 50 | 0 | 1 | · | · | · | 67 |
 | 79, ch. 4 | 16 | 0 | 0 | 10 | 48 | 0 | 4 | · | · | · | 78 |
-| **Total** | **39** | **3** | **1** | **52** | **145** | **0** | **7** | **·** | **·** | **·** | **247** |
+| **Total** | **39** | **3** | **1** | **52** | **146** | **0** | **6** | **·** | **·** | **·** | **247** |
 
 ## Errata and review
 
@@ -82,7 +96,25 @@ chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and Book IV
   were compared on a statement, and which reading was kept.
-- The fresh-reader review has not been done yet.
+- `review/chapter-1.md` to `review/chapter-4.md`: the fresh-reader review of the four chapters
+  (#360, step 2, edition commit `5fa76fe`) and, at the end of each, its answers (step 3).
+
+## References
+
+Classical results the Notes name (checkable; none is in Mathlib at the pinned version unless
+said):
+
+- J.-P. Serre, *Arbres, amalgames, SL₂*, Astérisque 46 (1977), ch. I, § 4.2: `SL(2, ℤ)` is the
+  amalgam `ℤ/4 *_{ℤ/2} ℤ/6`, `PSL(2, ℤ) ≅ ℤ/2 * ℤ/3` (79.33, 79.36).
+- G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton (1971),
+  Lemma 1.38: `SL(2, ℤ) → SL(2, ℤ/N)` is surjective (79.28, 79.76).
+- G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, ch. III (Farey
+  series): consecutive fractions have determinant `±1` (79.18).
+- H. S. M. Coxeter and W. O. J. Moser, *Generators and Relations for Discrete Groups*, § 8.4:
+  the maps `{3,6}_(b,c)` on the torus, regular when `bc(b − c) = 0` (79.116).
+- D. Singerman and J. Strudwick, *The Farey maps modulo N*, Acta Math. Univ. Comenianae 89
+  (2020), no. 1, 39–52 (arXiv:1803.08851): Theorem 9 (two distinct poles `a/0` are at distance
+  `3`), Theorem 11 (the diameter is `3` for `n ≥ 5`) (79.17, 79.178).
 
 ## Checking
 
