@@ -36,7 +36,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Binary forms, quadratic covers, contracted products | 84 | [chapter-1-folder-84.md](chapter-1-folder-84.md) | [`Grothendieck/RingTheory/Folder84.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder84.lean), [`Grothendieck/RingTheory/Folder84Conjugation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder84Conjugation.lean) |
+| 1. Binary forms, quadratic covers, contracted products | 84 | [chapter-1-folder-84.md](chapter-1-folder-84.md) | [`Grothendieck/RingTheory/Folder84.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder84.lean), [`Grothendieck/RingTheory/Folder84Conjugation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder84Conjugation.lean), [`Grothendieck/RingTheory/Folder84Coordinates.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder84Coordinates.lean) |
 
 The chapter document has five sections: what the chapter does (and what Mathlib has and lacks);
 setting and notation; the results in the order of the pages, every labelled statement numbered
@@ -63,13 +63,14 @@ For statements nobody has started: **ready**, **gap**, **suspect** (none here).
 
 Counted from the chapter's status table (GAP #332 and #344, after the answers to the
 fresh-reader review, 23 December 2026: 84.73, 84.114, 84.116, 84.117, 84.118 went from proved to
-partial); [`scripts/check_register.py`](../../../scripts/check_register.py) checks
+partial; GAP #364, step 4, 23 December 2026: 84.1, 84.2, 84.163 not formalised → proved,
+84.27, 84.172 partial → proved, 84.8, 84.25, 84.136, 84.162, 84.164 not formalised → partial); [`scripts/check_register.py`](../../../scripts/check_register.py) checks
 each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 84 | 45 | 3 | · | 24 | 96 | 2 | 8 | · | · | · | 178 |
-| **Total** | **45** | **3** | **·** | **24** | **96** | **2** | **8** | **·** | **·** | **·** | **178** |
+| 84 | 50 | 3 | · | 27 | 88 | 2 | 8 | · | · | · | 178 |
+| **Total** | **50** | **3** | **·** | **27** | **88** | **2** | **8** | **·** | **·** | **·** | **178** |
 
 ## Errata and review
 
