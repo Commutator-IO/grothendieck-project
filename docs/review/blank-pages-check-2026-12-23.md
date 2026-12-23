@@ -20,8 +20,8 @@ carry something of his, or probably his, and are not transcribed.
 | 72 | 30 | a full page in his hand, struck by one line: reflections, λ_i, μ_i, matrices, (Tr u)²/det u | nothing: the page is not mentioned |
 | 134-8 | 61, 62, 64–76, 78, 80 | 17 pages of handwritten notes (derived functors, coalgebras, λ) | left out on purpose: folder of *Pursuing Stacks* |
 | 161-1 | 16 | pencil notes, upside down, struck: filtered F-crystals, G_m → G_Ω, p-adic periods; whose hand is to be settled | absent « as it should be » |
-| 14 | 96, 98, 100 | typed draft for EGA 0_IV in the first person (« ma rédaction »), with handwritten additions on p. 96 | « not the » typescript of these notes: others' paper |
-| 12 | 82, 84 | typed draft for EGA IV in the first person (Th. 7.5.1; Déf. 5, Lemme 6), struck | skipped, scrap |
+| 14 | 96, 98, 100 | typed draft for EGA 0_IV in the first person (« ma rédaction »), with handwritten additions on p. 96 | skipped: his comments on a redaction, « not the mathematics of this folder » |
+| 12 | 82, 84 | typed draft for EGA IV in the first person (Th. 7.5.1; Déf. 5, Lemme 6), struck | skipped: an EGA IV draft used as scrap, « not the mathematics of this folder » |
 | 83 | 76, 78, 128 | typed leaves of his on pairs of qualities (« yin-yang »), struck | nothing: not mentioned |
 | 84 | 124–140, 162–180 (even) | typed leaves of a non-mathematical text, apparently *Récoltes et Semailles* | 124–140 skipped as scrap; 162–180 called « blank versos », which is wrong |
 | 81 | 12 | a table of his notes and their years, in his hand | absent, not mathematics |
@@ -34,4 +34,4 @@ hand of the mémoire's author, not his.
 **Covers.** 97 covers carrying his words were compared with their batch: 95 are mentioned there;
 93 p. 160 and 144 p. 140 are not.
 
-The attribution of 12 and 14 rests on the wording alone.
+The attribution of folder 12's two leaves rests on the wording alone.
