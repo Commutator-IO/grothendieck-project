@@ -139,6 +139,16 @@ def registers(gap):
             "partial_totals": False,
         },
         {
+            "name": "polyedres-reguliers",
+            "docs": DOCS / "polyedres-reguliers",
+            "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder72*.lean")
+                           if re.match(r"Folder72(?![0-9_])", p.name)),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "72",
+            "chapters": 1,
+            "partial_totals": False,
+        },
+        {
             "name": "formes-quadratiques",
             "docs": DOCS / "formes-quadratiques",
             "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder84*.lean")
