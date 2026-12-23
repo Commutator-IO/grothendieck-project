@@ -390,8 +390,10 @@ above describes the older text and is left as it is.
   91.111, 91.117, 91.128, 91.143, 91.145, 91.149, 91.163.
 - Looked at on the facsimile for two rows the transcription left undecided: p. 24 (« Corollaire 1 »
   stands; the margin reads « sép. clos suffit ») and p. 48 (a `V` before `F` in the formula).
-- Lean: no statement cited contradicts the new text, and nothing was changed in GAP. Two module
-  docstrings are behind it (chapter, § 5.5).
+- Lean: no statement cited contradicts the new text. Two module docstrings were behind it, corrected in
+  GAP #400 (chapter, § 5.5).
+- Transcription: the `V` of p. 48 is entered, flagged (question 35, its meaning); the margin of
+  p. 24, next to an answered place, is left for a reader (question 36).
 - Waiting for a reader: 91.150, 91.152 and the finding `91-greenberg-rational-maps-constructible`
   (questions 28, 29, 31; the finding is unchanged). The other open questions are named in the rows.
 

@@ -31,7 +31,7 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    for the places that bear on 91.12, 91.20, 91.29, 91.32 and 91.67 (pp. 9, 13, 21, 25, 50–51).
    The whole folder was then read again on it for issue 273 (23 December 2026, a machine pass,
    not checked by a reader), and the register was aligned with that text the same day; the
-   places left to a reader are questions 1–34 of
+   places left to a reader are questions 1–36 of
    [docs/review/revision-145/91.md](../../review/revision-145/91.md). 91.150, 91.152 and the
    finding `91-greenberg-rational-maps-constructible` wait for questions 28, 29 and 31.
 5. The findings of the edition on folder 91 (`src/content/findings.ts`, ids `91-…`), whose Lean

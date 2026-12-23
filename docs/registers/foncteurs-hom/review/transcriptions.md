@@ -27,7 +27,7 @@ N » a reader question of [docs/review/revision-145/91.md](../../../review/revis
 | 91.32 | 25 | (i) « loc. de présentation finie et \struck{séparé} sur `S` » | « … finie et séparé sur `S` » | Not settled on the facsimile: dark marks over the first letters of « séparé », a striking or an overwriting. It is in the conclusion; `ResRepresentableBySchemePage25` states « représentable » only. |
 | 91.32 | 25 | (ii) circled addition « (\uncertain{sur} `S` et quasi-séparé) » | « Supposons `S` est quasi-séparé » | Not settled: on the facsimile the circled words start with a struck word, then `S`, a struck word and « quasi-séparé ». Bears on (ii), not formalised. |
 | 91.61 | 46 | `M` « projectif de rang `k` » | « rang `k∣n` » | `k`, as the base `(m_i)_{1 ≤ i ≤ kν}` and `B^k → M` require. |
-| 91.64 | 48 | `f_*(X/T) = Spec(f_*(F))` | `Spec(f_* V F)` | Book I: relu sur le fac-similé (alignment of 23 December 2026, machine), a letter `V` stands before `F`. Our transcription not changed here. The sign of `V` is still not settled; *reading to check*, the reading takes the formula of p. 37. |
+| 91.64 | 48 | `f_*(X/T) = Spec(f_* \uncertain{V}F)` (first read `Spec(f_*(F))`) | `Spec(f_* V F)` | Book I: relu sur le fac-similé (alignment of 23 December 2026, machine), a letter `V` stands before `F`. Done: transcription corrected on 23 December 2026. What `V` means there is question 35; *reading to check*, the reading takes the formula of p. 37. |
 | 91.65 | 48 | struck `T = Spec k[E]/\ill{}` | struck `T = Spec k[ε]/ε²` | Both strike a formula for `T` of the form `k[ε]/(ε²)`; the Lean takes `T = Spec k[ε]`. |
 | 91.67 | 50–51 | Cor. 1: « maximum des rgs [rangs] des anneaux locaux artiniens », « dimension relative », « `≤ nν` » | « maximum des nbs de composantes connexes absolues », « maximum analogue », « `≤ n^ν` » | Book I (facsimile: « absolues » and the exponent `ν` legible). Transcription and modern reading corrected. |
 | 91.69 | 52 | « on se ramène au cas où `T` est local, i.e. `T → S` radiciel et surjectif » | « `T` connexe, i.e. `T → S` géométriquement injectif » | Not settled (question 12). Same reduction (`k` algebraically closed); `page52_finrank` does not use it. |
@@ -39,7 +39,7 @@ row:
 
 | No. | Page | Ours | Book I | Kept |
 |---|---|---|---|---|
-| 91.31 | 24 | margin of Cor. 1: « (déjà \ill{} \uncertain{difficile} !) » | « sép. clos suffit! » | Book I: relu sur le fac-similé (alignment, machine), « sép. clos suffit », tied by a line to « alg. clos ». Our transcription not changed here. |
+| 91.31 | 24 | margin of Cor. 1: « (déjà \ill{} \uncertain{difficile} !) » | « sép. clos suffit! » | Book I: relu sur le fac-similé (alignment, machine), « sép. clos suffit », tied by a line to « alg. clos ». Done as question 36: the line is next to an answered place, so the transcription is left for a reader. |
 | 91.31–91.39 | 25 | « Corollaires 1 à 7 contenus dans le suivant » | « Corollaire 1 … contenu dans le suivant » | Ours (facsimile, question 4 closed on the machine side). « Corollaire 1 » of p. 24 stands on the facsimile. |
 | 91.73 | 54 | « fibrés formellement principaux » | « faibles / faiblement », not settled | Ours (question 9); the rest of the sentence agrees. |
 | 91.82 | 66 | « on \uncertain{suppose} qu'on a » `W(B) = Hom(Λ, B)`; margin « spécial » | the same | Agreed (question 14). |
