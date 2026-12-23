@@ -333,7 +333,11 @@ form fails); `SFun`, `Special`, `NatT`, `poincare_all`, `gen`, `faithful`, `exte
 *corrected*. The constant object `I ↦ P` and `I ↦ P^{⊗I}` have the same value `P` and are not
 isomorphic. Corrected: on special objects (Künneth maps isomorphisms, gauges multiplicative,
 which the page does not write) evaluation is faithful, full and essentially surjective.
-Commutative case only; the graded case with Koszul signs is not formalised.
+Graded case with Koszul signs (GAP #382, item C7 of #353): `Folder11.Signed.GAlg.P0.Special`
+(for `F : NEFinᵒᵖ ⥤ 𝒫₀`, the Künneth maps `F(I ⊔ J) → F(I) ⊗ F(J)` isomorphisms, i.e. `F` preserves
+the products, `⊗` being the product of `𝒫₀`) and `Folder11.Signed.GAlg.P0.eq_of_app_pt`
+(evaluation at a point is faithful); fullness and essential surjectivity in the graded case are not
+formalised.
 
 **11.23 — Proposition (p. 39).** For subspaces `A_n ⊂ H^*(X^n)` stable under the symmetric group,
 equivalent: (i) a) `u(x) ∈ H^*(X^m)` for `u ∈ A_{n+m}`, `x ∈ A_n`; b) `x ⊠ y ∈ A_{n+m}`,
@@ -510,7 +514,7 @@ under composition and the boxed generation are not formalised.
 | 11.19 | 33 | `f_*` determined by `f^*` | `φ_B` injective | `Folder11.Bivariant.exists_push_iff`, `Folder11.Bivariant.push_unique_of_inj`, `Folder11.Bivariant.exists_push_iff_ring`, `Folder11.Bivariant.graded_push_formulas`, `Folder11.Simplicial.adj_unique` | proved | Any rings, so graded included; second formula for `f_*` even. |
 | 11.20 | 35 | Degree shift | `κ` through `A^{d}` | `Folder11.Bivariant.push_mem_degree` | proved | His argument. |
 | 11.21 | 37 | `⊗` not a product | | `Folder11.Bivariant.tensor_not_isProduct`, `Folder11.Simplicial.GHom.tensor_isProduct`, `Folder11.Signed.GAlg.tensor_prod_bijective` | proved | Canonical projections; counterexample `k`, `κ = 0`; product for Poincaré, graded with signs (#363). |
-| 11.22 | 37 | Equivalence | `A_0` Poincaré | `Folder11.Simplicial.constFun_not_full`, `constFun_not_special`, `evaluation_equivalence`, `faithful`, `full`, `essSurj` | corrected | Fails without « spéciale »; commutative case. |
+| 11.22 | 37 | Equivalence | `A_0` Poincaré | `Folder11.Simplicial.constFun_not_full`, `constFun_not_special`, `evaluation_equivalence`, `faithful`, `full`, `essSurj`, `Folder11.Signed.GAlg.P0.eq_of_app_pt` | corrected | Fails without « spéciale »; commutative case; graded: faithful only (#382). |
 | 11.23 | 39 | Proposition | `S` stable under `σ^*`, `σ_*` | `Folder11.Signed.stable_iff_condI`, `Folder11.Signed.stable_iff_condII`, `Folder11.Signed.stable_iff_condIII` | proved | Book II's « ss-vectoriel »; no final object (#381); (iii) with its cases `n, m = 0` (`condIIIPos_not_stable`). |
 | 11.24 | 41 | Special, `(A(0), Δ)` | | `Folder11.Simplicial.push_sumPt`, `SFun.pull_sumPt`, `adj_tensor`, `Grothendieck.Folder11.GradedPoincare.gauge_unique` | partial | `β = id_pt` only; axioms on `Δ` not on the page. |
 | 11.25 | 41 | (*) | | `Folder11.Simplicial.GHom.scale_isIso` | proved | |
