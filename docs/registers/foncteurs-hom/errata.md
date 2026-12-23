@@ -28,5 +28,8 @@ would make `G ×_S G → G` flat). By hand, not in Lean; implicit hypotheses (on
 « plat » for `H`), not counted false.
 The diagram (2) of p. 18 is said cartesian « grâce au fait que `M_{v₀} → M_{u₀}` est surjectif »;
 the Lean proves it with `J → J_η` injective added, which the existence half uses, and no
-counterexample without it was built. The Remarque of p. 48 is his own negative statement, and is
+counterexample without it was built; if « irrédondant » (doubtful) is confirmed on p. 17, the
+hypothesis is the page's own (91.25). After the new reading of the folder (23 December 2026) every
+line of the table stands as written on the page, and none is added: the writing `F'₁/F'` for the
+quotient on p. 45 (91.60) is noted in its row only. The Remarque of p. 48 is his own negative statement, and is
 confirmed (`page48_points_reduced`).

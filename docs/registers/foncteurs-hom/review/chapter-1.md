@@ -370,3 +370,29 @@ New totals for folder 91: proved 13, partial 10, not formalised 138, reading to 
 `python3 scripts/check_register.py --gap` on a detached worktree of GAP `origin/main` (`7d0297d`,
 which contains #392): OK for this register (7 Lean files, 66 declarations, 39 citations, 163
 statements).
+
+## Alignment with the new reading of the folder, 23 December 2026
+
+After the review and its answers, the whole folder was read again on the facsimile for issue 273
+(commits `abf58f5` to `c52d7a7`, machine passes, not checked by a reader). Every row whose page
+changed was compared with the new text, and with Book I where it bears on a statement; the review
+above describes the older text and is left as it is.
+
+- Status: 91.96 *reading to check* → *not formalised* (the conclusion is read: `W^a(f)`
+  separated); 91.141 *not formalised* → *partial* ((iv) of p. 110 is read; `page110_cor2_ii`
+  proves it for « analytic » as closed in `X^cons`); 91.150 and 91.152 *not formalised* → *reading
+  to check* (thickness assumed or concluded, question 28; the bracketed hypothesis, question 31).
+- Statement or hypotheses rewritten: 91.31, 91.38, 91.45, 91.48, 91.50, 91.52, 91.63, 91.64,
+  91.66, 91.73, 91.76, 91.82, 91.83, 91.88, 91.90–91.97, 91.99, 91.100, 91.102, 91.105, 91.110,
+  91.113–91.115, 91.124, 91.129, 91.132–91.134, 91.141, 91.142, 91.148, 91.150–91.153,
+  91.158–91.160.
+- Notes only: 91.16 (with its label), 91.25, 91.32, 91.37, 91.60, 91.69–91.71, 91.75, 91.87, 91.89, 91.108,
+  91.111, 91.117, 91.128, 91.143, 91.145, 91.149, 91.163.
+- Looked at on the facsimile for two rows the transcription left undecided: p. 24 (« Corollaire 1 »
+  stands; the margin reads « sép. clos suffit ») and p. 48 (a `V` before `F` in the formula).
+- Lean: no statement cited contradicts the new text, and nothing was changed in GAP. Two module
+  docstrings are behind it (chapter, § 5.5).
+- Waiting for a reader: 91.150, 91.152 and the finding `91-greenberg-rational-maps-constructible`
+  (questions 28, 29, 31; the finding is unchanged). The other open questions are named in the rows.
+
+Totals: proved 13, partial 11, not formalised 136, reading to check 3; 163 rows.
