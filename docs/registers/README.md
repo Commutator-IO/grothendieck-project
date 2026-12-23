@@ -19,6 +19,7 @@ false statements found and the fresh-reader reviews.
 | [*Icosaèdres, bi-icosaèdres et algèbres d'Azumaya de rang 4*](icosaedres-azumaya/README.md) | 83 | GAP issue [#324](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/324) |
 | [*Formes quadratiques*](formes-quadratiques/README.md) | 84 | GAP issue [#333](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/333) |
 | [*Polyèdres réguliers et hyperpolyèdres réguliers*](polyedres-reguliers/README.md) | 72 | GAP issue [#347](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/347) |
+| [*Complexes cubiques*](complexes-cubiques/README.md) | 74 | GAP issue [#349](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/349) |
 
 The registers were kept in
 [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) (GAP)

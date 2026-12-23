@@ -1,0 +1,85 @@
+# *Complexes cubiques* — register
+
+A. Grothendieck, folder 74 of the Montpellier archive, « Complexes cubiques : notes manuscrites
+(s.d.) », dated by the inventory « à partir de 1976 »: 135 pages, 117 with mathematics. The
+« complexes cubiques » are not cubical complexes: they are the graph of the twenty-seven lines of
+a cubic surface (two lines linked when they meet) and the graphs that share its axioms — every
+edge in exactly one triangle, every vertex off a triangle linked to exactly one of its vertices —
+which are the generalised quadrangles of order `(2, c)`, `c = 1, 2, 4` (the pavé `3 × 3`, the
+fifteen duads of a six-set, the 27 lines; the name is not on the pages). Around them: ternary
+relations and loops, central extensions over `𝔽₂`, triads, hexagons and pavés of the 27 lines,
+coverings and polygons, the symmetries `σ_t` of a triangle and the group they generate, the
+counts of embedded substructures. The work is tracked in
+[issue #349](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/349) (folder 74 of
+the list of [#304](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/304)); the
+method is that of [#203](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/203)
+and [#235](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/235). The Lean files
+are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs)
+(GAP): a path `Grothendieck/…`, an issue or a pull request number is one of GAP.
+
+## Sources
+
+1. Our transcription, what is on the page: `transcripts/74/batch-01.fr.tex` to
+   `batch-07.fr.tex` in [this repository](../../../transcripts/74/) (`\page{P}`).
+2. The second transcription, Book IV of an independent edition, page by page in French
+   (`raw/clean_book/IV/pages/fr/74/74_scanPPP.tex`, scan number = our page + 1, checked on
+   pp. 5, 10, 12, 16, 64, 86, 106, 107, 119, 120 and 128). Read only.
+3. Our modernised reading, `transcripts/74/74.modern.tex`: it explains and corrects, and never
+   replaces the statement.
+4. The facsimile, `archives/batches/74/`, consulted for p. 128.
+5. The finding of the edition on folder 74 (`src/content/findings.ts`),
+   `74-gq2t-latin-square-reduction`, whose Lean (`Folder74.lean`) predates this register.
+
+The page decides what a statement is; sources 1 and 2 are two machine readings of it, neither
+checked throughout by a person. The statements are summarised in our words; the exact wording is
+on the page.
+
+## Chapter
+
+| Chapter | Folder | Document | Lean files |
+|---|---|---|---|
+| 1. Generalised cubic complexes | 74 | [chapter-1-cubic-complexes.md](chapter-1-cubic-complexes.md) | [`Grothendieck/Combinatorics/Folder74.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74.lean), [`Grothendieck/Combinatorics/Folder74Loops.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Loops.lean), [`Grothendieck/Combinatorics/Folder74Symmetries.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Symmetries.lean), [`Grothendieck/Combinatorics/Folder74Lines.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Lines.lean) |
+
+The chapter document has five sections, as in the other registers: what the chapter does (and
+what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
+labelled statement numbered `74.1`, `74.2`, …; the status table; divergences and doubts.
+Leaves that are not his text and struck passages are listed in the chapter, outside the count.
+
+## Status
+
+The status of a statement is held in the chapter's status table and nowhere else. The values are
+those of the [*Théorie des motifs*](../theorie-des-motifs/README.md#status) register:
+**proved**, **corrected** (the original form refuted in Lean and a corrected form proved),
+**refuted**, **partial**, **not formalised** (with the reason), **conjecture**, **reading to
+check** (the transcriptions differ, or a symbol that matters is doubtful), and, for statements not
+started in Lean, **ready**, **gap**, **suspect**.
+
+### Totals
+
+Counted from the status table of chapter 1 (GAP #348, 23 December 2026, before the fresh-reader
+review); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+against the chapter.
+
+| Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 74 | 30 | 3 | · | 14 | 89 | · | 5 | · | · | · | 141 |
+| **Total** | **30** | **3** | **·** | **14** | **89** | **·** | **5** | **·** | **·** | **·** | **141** |
+
+## Errata and review
+
+- [errata.md](errata.md): every false or incomplete statement found, and the misprints that
+  change a statement.
+- [review/transcriptions.md](review/transcriptions.md): where our transcription and Book IV
+  differ on a statement, and which reading was kept.
+- The fresh-reader review of chapter 1 is the next step (#349).
+
+## Checking
+
+From the root of the edition, with a checkout of GAP brought to main:
+
+```bash
+python3 scripts/check_register.py --gap ../grothendieckarchivesproofs
+```
+
+checks that every Lean name cited on a **Lean:** line or in the Lean column of the status table
+is declared in the Lean files above, and that the totals agree with the table.

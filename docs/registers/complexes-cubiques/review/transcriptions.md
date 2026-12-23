@@ -1,0 +1,25 @@
+# Where the two transcriptions differ
+
+Our transcription (`transcripts/74/batch-*.fr.tex` in the edition) and the second, independent
+transcription (Book IV of an independent edition, page by page,
+`raw/clean_book/IV/pages/fr/74/74_scanPPP.tex`, scan number = our page + 1, checked on pp. 5, 10,
+12, 16, 64, 86, 106, 107, 119, 120 and 128) are two machine readings of the same pages, neither
+checked throughout by a person. Listed: the disagreements found on a symbol, a hypothesis or a
+word that bears on a statement of the [chapter](../chapter-1-cubic-complexes.md). The comparison
+was made for the statements given a verdict (every corrected row and the rows proved as on the
+page); it is not a page-by-page collation of the folder, which is left to the review.
+[Back to the register](../README.md).
+
+| No. | Page | Ours | Book IV | Kept |
+|---|---|---|---|---|
+| 74.133 | 128 | « Donc dans ce cas, si `ν ≠ 0`, `u` est injectif »; « impair sauf pour `ν = 0` (cas du point) » | « a) Si `ν = 0`, `u` est injectif donc iso »; « (cas du pavé) » | Book IV, confirmed on the facsimile (« Si `ν=0` », « cas du pavé », after a struck « Donc dans ce »), and by p. 129 « b) Si `ν ≠ 0` ». The statement is then true (`page128_injective_iff`). |
+| 74.85 | 86 | the Prop. ends « ou encore un … coproduit de deux triades est un pavé ? » | no question mark; « graphe iso. au produit de deux triangles » | Same claim; proved either way (`page86`). |
+| 74.111 | 107 | margin: `𝒢°` transitive on `S` « mais pas sur `A` » (uncertain) | « mais pas sur `T` » (a struck `A`) | Book IV's reading agrees with the model (`page107_c1`: not transitive on ordered edges, hence not on rows and columns). |
+| 74.114 | 107 | Lemma 2: `s, t` linked to `a` | adds « `s ≠ t` et `s` non lié à `t` » and « (Supposons `c ≠ 1` …) » | Book IV's hypotheses are those the proof uses; not formalised. |
+| 74.127 | 120 | `(1/6) c(c+1)(2c+1)`, `(1/30) c(c+1)(2c+1)(c−1)` | the same, with a struck `c` before the first `c(c+1)(2c+1)`; the order of `Aut` at `c = 2` read « 720 or 360 » | Same formulas; false either way against the table (`page119_120`). |
+| — | 16 | page barred by two large diagonals | the whole blue layer struck (« a large pencil cross ») | Outside the count. |
+
+Agreements checked on the places that carry a verdict: p. 5 (the lemma and its proof), p. 10
+(a)–c) and « On a `σ₂σ₁ = id` … »), p. 12 (b), c) and the conclusions), p. 64 (`6, 9, 6, 3`),
+p. 106 (Prop. a), b), « `card S^u = 3` », not struck), p. 119 (`c'_{β,γ}` and `c_{0,γ}` with the
+factor `(c − 1)`).
