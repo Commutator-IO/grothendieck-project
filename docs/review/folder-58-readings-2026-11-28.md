@@ -13,7 +13,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. P. 40
 
-- [ ] 58 p40 batch-02:348 | reading | first line of the page | « Ces prop. résultent » (« Ces » flagged) | « La prop. résulte aussitôt des définitions, le corollaire de la prop. et du » (then « Lemme »; machine reading of 24 December 2026) | P3
+- [ ] 58 p40 batch-02:348 | reading | first line of the page | « Ces prop. résultent » (« Ces » flagged) | « La prop. résulte aussitôt des définitions, le corollaire de la prop. et du » (then « Lemme »; machine reading of 23 December 2026) | P3
 - [ ] 58 p40 batch-02:359 | reading | Théorème 1, the word after « f : X' → X, » | « posant » (flagged) | « pour » | P3
 
 ## 2. P. 45
