@@ -19,7 +19,7 @@ carry something of his, or probably his, and are not transcribed.
 |---|---|---|---|
 | 72 | 30 | a full page in his hand, struck by one line: reflections, λ_i, μ_i, matrices, (Tr u)²/det u | nothing: the page is not mentioned; **transcribed on 23 December 2026** |
 | 134-8 | 61, 62, 64–76, 78, 80 | 17 pages of handwritten notes (derived functors, coalgebras, λ) | left out on purpose: folder of *Pursuing Stacks* |
-| 161-1 | 16 | pencil notes, upside down, struck: filtered F-crystals, G_m → G_Ω, p-adic periods; whose hand is to be settled | absent « as it should be »; **transcribed on 23 December 2026** |
+| 161-1 | 16 | pencil notes, upside down, struck: filtered F-crystals, G_m → G_Ω, p-adic periods; in his hand (Michel Hua, 23 December 2026) | absent « as it should be »; **transcribed on 23 December 2026** |
 | 14 | 96, 98, 100 | typed draft for EGA 0_IV in the first person (« ma rédaction »), with handwritten additions on p. 96 | skipped: his comments on a redaction, « not the mathematics of this folder »; **transcribed on 23 December 2026** |
 | 12 | 82, 84 | typed draft for EGA IV in the first person (Th. 7.5.1; Déf. 5, Lemme 6), struck | skipped: an EGA IV draft used as scrap, « not the mathematics of this folder »; **transcribed on 23 December 2026** |
 | 83 | 76, 78, 128 | typed leaves of his on pairs of qualities (« yin-yang »), struck | nothing: not mentioned |
