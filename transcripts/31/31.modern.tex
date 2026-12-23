@@ -78,6 +78,7 @@
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 21-38 aligned with the retranscription of batch 02 (#273): the margin of p. 21, the regular case of p. 22, the labels and index range of p. 28, the proof on p. 37; not checked by a reader.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 81-100 follow the retranscription of batch 05 (docs/review/revision-145/31.md): the counterexample of p. 81, Th. 3.1-3.2, Cor. 4.8-4.9, Lemmes 1-3, the applications of p. 97, pp. 98 and 100.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 2-19: follows the retranscription of batch 01 (docs/review/revision-145/31.md); not checked by a reader.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 61-80 follow the retranscription of batch 04 (docs/review/revision-145/31.md): p. 66 b), the boxed bound of p. 67, the hypothesis of p. 69, 1_n and the Lemmes of pp. 73-76, the proof of pp. 77-79 and its margin, the theorem of p. 79 (affine and general bounds), p. 80.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -253,7 +254,7 @@ noyau ;
 \item la démonstration du Th.\ 3 de la page 38 s'arrête à sa première ligne ;
 \item le feuillet de tapuscrit de la page 25 casse au milieu du mot « à
 l'aide » ;
-\item la récurrence sur $r$ ouverte à la page 80 n'est pas conduite ;
+\item la récurrence sur $r$ ouverte à la page 80 s'arrête, pour $r \geqslant 2$, sur la suite spectrale à utiliser ;
 \item la conjecture 1 bis) de la page 84 est écrite trois fois, et l'hypothèse de
 la dernière version reste elliptique ;
 \item la Question marginale de la page 69 et celle de la page 22 (« cette
@@ -813,9 +814,12 @@ donnée s'annule.\footnote{Les énoncés de la page 59, donnés auparavant comme
 demi, se lisent en entier (retranscription du 23 décembre 2026, passage machine non relu par un lecteur). La lecture précédente ajoutait la
 flasquité de $F$ à la liste ; la page ne le fait pas, et elle ne serait pas
 équivalente : sur l'espace à deux points, l'un ouvert et l'autre fermé, (i bis) vaut
-pour tout $F$.} La dernière
-implication est celle que la page 61 achève : on plonge $F$ dans un flasque
-$C^0$, l'hypothèse fait de la suite une suite exacte de flasques, donc $C^1$
+pour tout $F$.} Reste
+(ii) $\Rightarrow$ (i bis), que la page 61 achève : on plonge $F$ dans un injectif
+$C^0$, de conoyau $C^1$ ; l'hypothèse fait de $0 \to F \to C^0 \to C^1 \to 0$ une
+suite exacte de \emph{préfaisceaux}\footnote{« Préfaisceaux » est souligné sur la
+page ; la lecture précédente avait « flasques » (retranscription du 23 décembre
+2026, passage machine non relu par un lecteur).}, donc $C^1$
 est flasque comme $C^0$, donc la résolution calcule la cohomologie, et les
 $H^i(U,F)$ s'annulent au-delà du premier cran par décalage.
 
@@ -956,18 +960,22 @@ C'est le dévissage des faisceaux constructibles, et il ramène toute question
 d'annulation à ces briques-là. D'où :
 
 \textbf{Corollaire 1.} $\operatorname{cd}_{\ell}(X) \leqslant n$ si et seulement
-si, pour tout fermé intègre $Y \subset X$, tout fermé $Z \subset Y$, tout point
-$x$ et tout faisceau fini de $\ell$-torsion $G$ sur $\operatorname{Spec} k(x)$ :
+si, pour tout fermé intègre $Y \subset X$ de point générique $x$, tout fermé
+$Z \subset Y$ et tout faisceau fini de $\ell$-torsion $G$ sur $\operatorname{Spec} k(x)$ :
 \begin{itemize}
 \item[a)] $H^n(Y, i_{*}G) \to H^n(Z, i_{*}G|Z)$ est surjectif,
 \item[b)] $H^{n+1}(Y, i_{*}G) = 0$.
 \end{itemize}
-Une variante (ii bis) remplace l'immersion par un morphisme fini $Y \to X$ avec
-$Y$ intègre unibranche ; et un Corollaire 1 bis dit la même chose pour la
-cohomologie à support dans un fermé $T$.
+Une variante (ii bis) remplace l'immersion par un morphisme fini $Y \to X$,
+génériquement une immersion, avec $Y$ intègre unibranche et $i_{*}G$ non ramifié
+sur $Y - Z$ ; et un Corollaire 1 bis dit la même chose pour la
+cohomologie à support dans un fermé $T$.\footnote{La page annule de longs traits
+obliques le Corollaire 1 bis, comme la suivante le Corollaire 2 bis.}
 
 Vient alors le raffinement. On remplace l'entier $n$ par une fonction
-$\varphi : X \to \mathbf{N}$, et l'on pose pour toute partie fermée $Y$
+$\varphi : X \to \mathbf{N}$ \emph{strictement croissante} (elle décroît
+strictement par spécialisation)\footnote{Le mot « strictement », donné d'abord
+pour biffé, est souligné deux fois (retranscription du 23 décembre 2026, passage machine non relu par un lecteur).}, et l'on pose pour toute partie fermée $Y$
 \[
 \varphi(Y) = \operatorname*{Sup}_{x \in Y} \varphi(x)
 = \operatorname*{Max}_{x \text{ maximal dans } Y} \varphi(x),
@@ -978,68 +986,85 @@ avec $\varphi(Y)$ à la place de $n$.
 
 Le théorème que tout cela prépare est celui-ci :
 
-\textbf{Proposition (page 66).} Soit $\varphi$ une fonction sur $X$ telle que
+\textbf{Lemme (page 66).} Soit $\varphi$ une fonction sur $X$ noethérien telle que
 \begin{itemize}
 \item[a)] $\varphi(x) \geqslant \operatorname{cd}_{\ell}(k(x))$ pour tout
 $x \in X$ ;
 \item[b)] pour toute spécialisation $y \in \overline{\{x\}}$ avec $y \neq x$,
 \[
 \varphi(y) < \varphi(x) - \operatorname{cd}_{\ell}
-\bigl(\mathcal{O}_{X,\bar{y}} \otimes k(x)\bigr),
+\bigl(\mathcal{O}_{\bar{x},\bar{y}} \otimes_{\mathcal{O}_{\bar{x},y}}
+k(x)\bigr),
 \]
-$\mathcal{O}_{X,\bar{y}}$ désignant l'hensélisé strict.
+où $\bar{x}$ est l'adhérence $\overline{\{x\}}$, $\bar{y}$ un point
+géométrique sur $y$, et $\mathcal{O}_{\bar{x},\bar{y}}$ l'anneau strictement
+local ; l'argument de $\operatorname{cd}_{\ell}$ est son anneau total des
+fractions.\footnote{Lecture de la retranscription du 23 décembre 2026, passage machine non relu par un lecteur ; la lecture précédente portait
+$\mathcal{O}_{X,\bar{y}} \otimes k(x)$. Les deux anneaux sont les mêmes,
+remarque de l'édition : tensoriser par $k(x)$ revient à passer d'abord au
+quotient de $\mathcal{O}_{X,y}$ par l'idéal premier de $x$, et l'hensélisation
+stricte commute aux quotients. L'énoncé ne change donc pas. Le titre « Lemme »
+est au crayon, au-dessus de « Prop » barré.}
 \end{itemize}
 Alors, pour tout faisceau $F$ de $\ell$-torsion,
-$H^i(X,F) = 0$ dès que $i > \varphi(F) =
+$H^i(X,F) = 0$ dès que $i > \nu(F) =
 \operatorname*{Sup}_{x \in \operatorname{Supp} F} \varphi(x)$.
 
 Il faut lire ces deux conditions pour ce qu'elles sont. La première dit que
 $\varphi$ majore ce que les corps résiduels apportent déjà — c'est le socle
 établi plus haut. La seconde est une condition de \emph{décroissance stricte le
 long des spécialisations}, et le terme qu'on retranche est exactement la
-cohomologie de l'anneau local strict relatif $K_{\bar{y}} =
-\mathcal{O}_{X,\bar{y}} \otimes k(x)$ : en descendant d'un point à une de ses
+cohomologie de cet anneau, noté $K_{\bar{y}}$ quand $X$ est l'adhérence de
+$x$ : en descendant d'un point à une de ses
 spécialisations, $\varphi$ doit perdre au moins ce que la fibre peut faire
-remonter.
+remonter. Dans la marge, la page propose d'inclure le cas « $\ell = 0$ »,
+celui des faisceaux de $\mathbf{Q}$-vectoriels : alors b) dit simplement que
+$\varphi$ est strictement croissante, et l'on a intérêt à prendre pour
+$\varphi(x)$ la dimension de Krull de $\overline{\{x\}}$.
 
 Cette proposition est publiée : c'est le théorème~4.1 de l'exposé~X de
 SGA~4, dû à M.~Artin (1973).\footnote{L'inventaire date la cote
 « [1963-1973] » ; on n'en tire rien sur l'ordre de la page et de l'exposé.}
 
-La démonstration est une récurrence noethérienne. Le dévissage ramène au cas
+La démonstration est une récurrence noethérienne. On peut supposer $F$
+noethérien ; son support est alors constructible et, $\varphi$ étant strictement
+croissante, $\nu(F) = \varphi(Y)$ avec $Y = \overline{\operatorname{supp} F}$. Le
+Corollaire 2 ramène alors au cas où $X$ est intègre de point générique $x$ et
 $F = g_{*}(G)$, avec $g : \operatorname{Spec} k(x) \to X$ et $G$ fini de
-$\ell$-torsion sur $\operatorname{Spec} k(x)$, où $\varphi(F) = \varphi(x)$ ;
+$\ell$-torsion sur $\operatorname{Spec} k(x)$, où $\nu(F) = \varphi(X) =
+\varphi(x)$ ;
 on écrit la suite spectrale de Leray
 \[
 E_2^{pq} = H^p\bigl(X, R^q g_{*}(G)\bigr) \Longrightarrow
 H^{p+q}\bigl(k(x), G\bigr),
 \]
 dont l'aboutissement est nul en degré $> \operatorname{cd}_{\ell} k(x)$, donc
-en degré $> \varphi(x)$ par a).\footnote{La page écrit $g : \bar{x} \to X$,
-« Spec » étant biffé, et $H^{*}(\overline{\{x\}}, G)$ pour l'aboutissement ;
-la première version de cette lecture avait écrit $g : \overline{\{x\}} \to X$.
-Ce ne peut être l'immersion fermée de l'adhérence, qui n'a pas d'images
-directes supérieures : c'est le morphisme du point $x$, dont les fibres sont
-celles que la page calcule ensuite. La prose de ce dévissage, page 66, est en
-grande partie illisible.} Tout tient alors dans une majoration, encadrée sur
+en degré $> \varphi(x)$ par a).\footnote{La page écrit $g : x \to X$, « Spec » étant biffé, et
+$H^{*}(x, G)$ pour l'aboutissement : c'est bien le morphisme du point générique,
+non l'immersion fermée de son adhérence, comme l'avait cru une première lecture
+(retranscription du 23 décembre 2026, passage machine non relu par un lecteur).} Tout tient alors dans une majoration, encadrée sur
 la page :
 \[
-\varphi\bigl(R^q g_{*}(G)\bigr) \leqslant \varphi(x) - q.
+\nu\bigl(R^q g_{*}(G)\bigr) < \varphi(x) - q \qquad (q > 0).
 \]
 Elle s'obtient en calculant la fibre $R^q g_{*}(G)_{\bar{y}} =
 H^q(K_{\bar{y}}, G)$, qui est nulle dès que $q > \operatorname{cd}_{\ell}
 (K_{\bar{y}})$, et en reportant dans la condition b). Pour $q > 0$, le support
 de $R^q g_{*}(G)$ ne contient pas $x$, et l'inégalité b) est stricte en
-$y \neq x$ : $\varphi(R^q g_{*}(G)) \leqslant \varphi(x) - q - 1$. L'hypothèse
+$y \neq x$.\footnote{La page porte un « $\leqslant$ » corrigé en « $<$ », lu
+d'abord « $\leqslant$ » : elle écrit donc elle-même l'inégalité stricte que la
+démonstration demande, et la condition $p+q < \varphi(x)$ qui en résulte
+(retranscription du 23 décembre 2026, passage machine non relu par un lecteur).} L'hypothèse
 de récurrence donne donc $E_2^{pq} = 0$ pour $q > 0$ et $p + q \geqslant
 \varphi(x)$. Pour $p > \varphi(x)$, les différentielles qui arrivent sur
 $E_r^{p,0}$ partent de termes $E_r^{p-r,\,r-1}$, de degré total $p - 1
 \geqslant \varphi(x)$ et avec $r - 1 \geqslant 1$, donc nuls ; ainsi $E_2^{p,0} =
-H^p(X, g_{*}G)$ s'injecte dans l'aboutissement, nul en ce degré.\footnote{La
-page s'arrête sur un croquis du plan $(p, q)$, où la région $p + q \geqslant
-\varphi(x)$ ne rencontre aucune croix, sans écrire ce dernier pas ; il est de
-l'édition. C'est l'inégalité stricte de b) qui fait que $p + q = \varphi(x)$
-est déjà vide pour $q > 0$, ce qu'il faut pour $p = \varphi(x) + 1$.}
+H^p(X, g_{*}G)$ s'injecte dans l'aboutissement, nul en ce degré. La page l'écrit
+en une ligne : la suite spectrale donne $H^n(X, g_{*}(G)) \simeq H^n(x,G)$ pour
+$n \geqslant \varphi(x)+1$, et a) annule le second membre.\footnote{Le détail des
+différentielles est de l'édition. Un croquis du plan $(p,q)$ accompagne la
+conclusion : le triangle des termes non nuls s'arrête au pied de
+$\varphi(x)-1$.}
 
 La page 68 note au passage la façon dont $\varphi$ se comporte le long d'un
 morphisme de type fini $f : X \to Y$ : pour $x \in X$ et $y = f(x)$,
@@ -1049,8 +1074,14 @@ morphisme de type fini $f : X \to Y$ : pour $x \in X$ et $y = f(x)$,
 Le facteur $2$ est celui du Théorème 2 de la page 21 : chaque degré de
 transcendance coûte deux crans de dimension cohomologique, pas un.
 
-\textbf{Corollaire (page 69).} Supposons que partout
-$\operatorname{cd}_{\ell} K_{x,\bar{y}} \leqslant \dim \mathcal{O}_{X,\bar{y}}$.
+\textbf{Corollaire (page 69).} Supposons que, pour tout sous-schéma fermé $Y$ de
+$X$ et tout point géométrique $\bar{y}$ de $Y$, l'anneau total des fractions
+$K_{Y,\bar{y}}$ de $\mathcal{O}_{Y,\bar{y}}$ satisfasse
+$\operatorname{cd}_{\ell} K_{Y,\bar{y}} \leqslant \dim \mathcal{O}_{Y,\bar{y}}$ —
+« c'est probablement toujours le cas », dit la page, « du moins si $X$ est
+“bon” ».\footnote{L'hypothèse porte sur les fermés $Y$ de $X$ et la
+dimension est celle de $\mathcal{O}_{Y,\bar{y}}$ ; la lecture précédente avait
+$\dim \mathcal{O}_{X,\bar{y}}$ (retranscription du 23 décembre 2026, passage machine non relu par un lecteur).}
 Alors la fonction
 \[
 \varphi(x) = \operatorname*{Sup}_{y \in \overline{\{x\}}}
@@ -1060,9 +1091,12 @@ Alors la fonction
 satisfait a) et b), on a pour toute partie fermée $Y$ la même formule avec
 $\mathcal{O}_{Y,y}$, et $\operatorname{cd}_{\ell}(X) \leqslant \varphi(X)$.
 
-La page en donne quatre domaines d'application : les schémas algébriques et plus
-généralement les schémas de type fini ; les corps de nombres ; le spectre d'un
-anneau strictement local ; les schémas affines de dimension $1$.
+La page en donne quatre exemples : les schémas algébriques et, plus généralement,
+le cas d'extensions résiduelles de degré de transcendance fini ; les corps de
+nombres ; conjecturalement, un schéma rattaché à $\operatorname{Spec} A$ avec $A$
+strictement local (le mot qui dit comment est douteux) ; les schémas algébriques
+affines de dimension $1$. Une note cerclée introduit une seconde fonction,
+$\psi(x) = \operatorname{cd}_{\ell}(x) + \dim \bar{x}$, sans rien en dire.
 
 Et dans la marge, encadrée, la question qui reste :
 
@@ -1078,40 +1112,41 @@ pas.
 \pagerange{73}{80}
 \subsection*{Les deux rungs de la récurrence, et le théorème d'Artin (pages 73 à 80)}
 
-Huit pages écrites à toute vitesse, dont la prose de liaison est en grande partie
-perdue et dont les énoncés, eux, passent. Elles portent la démonstration
+Huit pages écrites à toute vitesse. Elles portent la démonstration
 proprement dite, et son architecture est une \emph{récurrence croisée} entre
 deux familles d'énoncés.
 
 Les deux familles sont indexées par un entier $n$, et le dossier les note
-$1_n$ et $2_n$ (puis $1'_n$, $2'_n$ pour les variantes restreintes aux schémas
-de type fini sur un corps) :
+$1_n$ et $2_n$ ; $1'_n$ et $2'_n$ désignent la réunion des énoncés $1_{n'}$, resp.\
+$2_{n'}$, pour $n' \leqslant n$ :
 
-\textbf{Énoncé $1_n$.} Pour $A$ strictement local noethérien de dimension $n$ et
+\textbf{Énoncé $1_n$.} Pour $A$ strictement local noethérien de dimension $n$,
+$X = \operatorname{Spec} A[t]$, $\ell$ premier à la caractéristique résiduelle et
 $F$ un faisceau de $\ell$-torsion « nul en codimension $< m$ » — c'est-à-dire
 tel que $x \in \operatorname{Supp} F$ entraîne
 $\dim \mathcal{O}_{X,x} \geqslant m$ — on a $H^i(X,F) = 0$ pour
-$i > n+1-m$.\footnote{Tel que la page l'écrit, avec $X = \operatorname{Spec} A$,
-l'énoncé est vide : le spectre d'un anneau strictement hensélien n'a aucune
-cohomologie supérieure, et les conséquences que la page en tire —
-$\operatorname{cd}_{\ell}(X) \leqslant n+1$, et
+$i > n+1-m$. En particulier $\operatorname{cd}_{\ell}(X) \leqslant n+1$, et
 $\operatorname{cd}_{\ell}(Z) \leqslant n+1-\operatorname{codim}(Z,X)$ pour $Z$
-fermé — sont alors vraies mais sans contenu. L'argument du Lemme 1, qui
-travaille sur un sous-schéma $S \subset X$ et sur $\mathbf{P}^1_Y$, montre que
-l'objet visé est un ouvert de $\operatorname{Spec} A$ ou un schéma de type fini
-au-dessus de lui ; le feuillet ne permet pas de dire lequel, et la présente
-lecture ne le répare pas.}
+fermé dans $X$.\footnote{Le schéma est bien la droite affine sur
+$\operatorname{Spec} A$ : une première lecture avait $X = \operatorname{Spec} A$, ce
+qui rendait l'énoncé vide, et cette note en faisait reproche au feuillet
+(retranscription du 23 décembre 2026, passage machine non relu par un lecteur). Une insertion cerclée ajoute à $A$ une condition dont le nom n'est pas
+lu ; la marge demande s'il est nécessaire que $F$ soit de torsion.}
 
-\textbf{Énoncé $2_n$.} Pour $A$ local noethérien de dimension $n$, $f \in A$ et
+\textbf{Énoncé $2_n$.} Pour $A$ strictement local noethérien de dimension $n$, $f \in A$ et
 $X = \operatorname{Spec} A$, on a $\operatorname{cd}_{\ell}(X_f) \leqslant n$,
 pour tout $\ell$ premier à la caractéristique résiduelle.
 
-Puis les trois lemmes qui les relient.
+L'énoncé $1_n$ entraîne $2_n$ : $X_f$ est fermé de codimension $\geqslant 1$ dans la
+droite affine sur $\operatorname{Spec} A$. Puis viennent les trois lemmes qui les
+relient.
 
 \textbf{Lemme 1.} $2_{n'}$ pour tout $n' \leqslant n+1$ entraîne $1_n$.
 
-La démonstration est un joli tour. Pour $Y \subset X$ fermé de codimension $m$,
-on compactifie dans $\bar{X} = \mathbf{P}^1_Y$ ; on pose $T = \bar{S} - S$, qui
+La démonstration est un joli tour. Il s'agit de voir que
+$\operatorname{cd}_{\ell}(S) \leqslant n+1-m$ pour $S \subset X$ fermé irréductible
+de codimension $m$. On prend l'adhérence $\bar{S}$ de $S$ dans
+$\bar{X} = \mathbf{P}^1_Y$, où $Y = \operatorname{Spec} A$ ; on pose $T = \bar{S} - S$, qui
 est strictement local ; et l'on écrit la suite longue reliant $H^i(\bar{S},F)$,
 $H^i(S,F)$ et $H^{i+1}_T(\bar{S},F)$. Le premier terme se calcule sur la fibre
 spéciale, $H^i(\mathbf{P}^1_k, F_0)$, nul dès $i \geqslant 3$ ; le troisième
@@ -1122,12 +1157,21 @@ l'inégalité
 \dim \bar{S}_x + \operatorname{codim}\bigl(\bar{S}_x, \bar{X}_x\bigr)
 \leqslant \dim \bar{X}_x = n+1
 \]
-et le fait que la codimension y est $\geqslant m$.
+et le fait que la codimension y est $\geqslant m$. Cela suffit quand
+$n+1-m \geqslant 2$. Restent $m = n+1$, où $S$ est une partie finie de la fibre
+spéciale $X_0$, et $m = n$ : si $S \neq X_0$, $\bar{S}_0$ est de dimension $0$ ; si
+$S = X_0$, on est ramené à $\operatorname{cd}_{\ell}(\operatorname{Spec} k[t])
+\leqslant 1$ pour $k$ séparablement clos, « ce qui est connu ».
 
-\textbf{Lemme 2.} $1'_n$ et $2'_{n+1}$ entraînent $2'_{n+2}$.
+\textbf{Lemme 2.} Pour les anneaux essentiellement de type fini sur un corps,
+$1'_n$ et $2'_{n+1}$ entraînent $2'_{n+2}$.
 
-On plonge $A$ dans une algèbre de séries $k\langle x_1, \dots, x_{n+2}\rangle$,
-on fibre $\operatorname{Spec}$ de celle-ci sur
+On complète $f$ en un système de paramètres $f_1 = f, f_2, \dots, f_{n+2}$, qui
+rend $A$ fini sur $k\langle x_1, \dots, x_{n+2}\rangle$ ; l'ouvert $X_f$ est
+l'image inverse de l'ouvert $x_1 \neq 0$, et l'on est ramené à ce dernier anneau
+avec $f = x_1$.\footnote{La page écrit qu'il reste à prouver
+$\operatorname{cd}_{\ell}(U') \leqslant n$ ; l'énoncé $2'_{n+2}$ et la fin de la
+démonstration demandent $n+2$.} On fibre $\operatorname{Spec}$ de celle-ci sur
 $\operatorname{Spec} k\langle x_1, \dots, x_{n+1}\rangle$ — une fibration de
 dimension relative $1$ — et l'on applique $1'_n$ aux fibres pour conclure que
 $R^q f_{*}(F)$ est nul en codimension $< q-1$. La suite spectrale donne alors
@@ -1137,7 +1181,7 @@ p \leqslant n+1-(q-1), \quad \text{soit } p+q \leqslant n+2,
 \]
 d'où l'annulation voulue.
 
-\textbf{Lemme 3.} $1'_n$ entraîne : pour $X$ affine de type fini sur un corps
+\textbf{Lemme 3.} $1'_n$ entraîne : pour $X$ affine essentiellement de type fini sur un corps
 séparablement clos $k$, de dimension de Krull $d \leqslant n+1$,
 \[
 \operatorname{cd}_{\ell}(X) \leqslant \dim X.
@@ -1151,7 +1195,7 @@ $d \leqslant 0$ est trivial ; on se ramène à $X = \mathbf{A}^d_k$ ; on fibre
 \mathbf{A}^d_k \xrightarrow{\ f\ } \mathbf{A}^{d-1}_k
 \]
 avec des fibres de dimension $1$ ; l'hypothèse $1'_n$ appliquée aux fibres donne
-que $R^q f_{*}(F)$ est nul en codimension $\leqslant q-1$ ; et l'hypothèse de
+que $R^q f_{*}(F)$ est nul en codimension $< q-1$ ; et l'hypothèse de
 récurrence en dimension $d-1$ donne
 \[
 H^p\bigl(Y, R^q f_{*}(F)\bigr) \neq 0 \Longrightarrow p \leqslant n-(q-1),
@@ -1159,26 +1203,61 @@ H^p\bigl(Y, R^q f_{*}(F)\bigr) \neq 0 \Longrightarrow p \leqslant n-(q-1),
 \]
 Tous les $E_2^{pq}$ hors de ce cône sont nuls, et la conclusion tombe.
 
-Les pages 77 à 80 poursuivent vers une forme relative, sur une base strictement
-locale plutôt que sur un corps :
+Les théorèmes 1 et 2 sont ainsi prouvés pour les schémas essentiellement de type
+fini sur un corps. Les pages 77 à 79 veulent les étendre à une base $\Lambda$
+noethérienne de dimension $\leqslant 1$. On suppose $\Lambda$ strictement local
+intègre de dimension $1$, $\Lambda \to A$ local injectif ; on prend $\pi \neq 0$
+dans l'idéal maximal de $\Lambda$, et pour $X = \operatorname{Spec} A$ on pose $V = X_f$,
+$U = V_{\pi}$, $Z = V - U$. L'ouvert $U$ vit sur le corps des fractions $K$ de
+$\Lambda$, avec $\operatorname{cd}_{\ell}(K) \leqslant 1$, d'où
+$\operatorname{cd}_{\ell}(U) \leqslant (n-1)+1 = n$. Pour $H^i_Z(V,F)$, on veut que
+$\underline{H}^q_Z(F)_{\bar{x}} \neq 0$ entraîne
+$\dim \mathcal{O}_{Z,x} \geqslant q-1$, ce qui donnerait $p+q \leqslant n$ dans la suite
+spectrale $H^p(Z,\underline{H}^q_Z(F)) \Rightarrow H^{p+q}_Z(V,F)$.
 
-\textbf{Théorème (page 79).} Soient $A$ strictement local, $Y =
-\operatorname{Spec} A$, $Y' = Y - \{\text{point fermé}\}$, $X$ affine de type
-fini sur $Y$, et $X' = X \times_Y Y'$. Alors
+La page note elle-même au crayon, dans la marge, que l'argument est « canulé
+d'une unité ».\footnote{Lecture de la retranscription du 23 décembre 2026, passage machine non relu par un lecteur. On voit où l'unité se perd, remarque
+de l'édition : pour $q \geqslant 2$, $\underline{H}^q_Z(F)_{\bar{x}} =
+H^{q-1}(X_{\bar{x}} - V(\pi)_{\bar{x}}, F)$ est nul, dit la page, si $q-1 >
+\dim X_{\bar{x}}$ ; or $\dim X_{\bar{x}} = \dim \mathcal{O}_{Z,x} + 1$, et il
+faudrait la nullité dès que $q-1 > \dim \mathcal{O}_{Z,x}$.}
+
+Suit une forme relative, sur une base strictement locale plutôt que sur un corps :
+
+\textbf{Énoncé (page 79).} Soient $A$ strictement local, $Y =
+\operatorname{Spec} A$, $Y' = Y - \{\text{point fermé}\}$, $X$ affine essentiellement
+de type fini sur $Y$, et $X' = X \times_Y Y'$. Alors, pour $\ell$ premier à la
+caractéristique résiduelle,
+\[
+\operatorname{cd}_{\ell}(X) \leqslant \nu, \qquad
+\nu = \operatorname{Sup}\bigl[\,\dim X_0,\ \dim X' + 1\,\bigr],
+\]
+$X_0$ désignant la fibre spéciale.\footnote{La page a d'abord « Question »,
+remplacé par « Th. », mais la phrase reste interrogative (« Alors est-il vrai
+que »), et la marge dit l'énoncé prouvé « pour l'instant » pour un anneau
+essentiellement de type fini sur un anneau de dimension $\leqslant 1$. La lecture
+précédente donnait ici, pour $X$ affine, la borne
+$\operatorname{Sup}[2\dim X_0, 2\dim X'+1]$, qui est celle que la page réserve au
+cas où $X$ n'est pas supposé affine (retranscription du 23 décembre 2026, passage machine non relu par un lecteur).} Si $X$ est intègre et domine $Y$
+(« ce qu'on peut toujours supposer »), cela donne
+$\operatorname{cd}(X) \leqslant \dim Y + d$, où $d$ est la dimension de la fibre
+générique.
+
+Si l'on ne suppose pas $X$ affine, « la formule serait »
 \[
 \operatorname{cd}_{\ell}(X) \leqslant \operatorname{Sup}
 \bigl[\,2\dim X_0,\ 2\dim X' + 1\,\bigr],
 \]
-$X_0$ désignant la fibre spéciale.\footnote{La page écrit d'abord
-« Question », puis biffe le mot et le remplace par « Théorème » — la trace, dans
-l'encre, du moment où il a cessé de douter.} Une note marginale ajoute le cas
-qui intéresse : si $X$ est intègre et domine $Y$, on trouve
-$\operatorname{cd}(X) \leqslant \dim Y + d$, où $d$ est la dimension de la fibre
-générique.
+et, pour $X$ irréductible dominant $Y$ avec $\dim Y \neq 0$,
+$\operatorname{cd}_{\ell}(X) \leqslant 2\dim Y - 1 + 2d$.
 
-La page 80 ouvre la récurrence sur $r$ qui devrait établir ce dernier point, en
-plongeant $X$ dans $\mathbf{A}^r_Y$ et en comparant les codimensions selon que
-$X$ rencontre ou non la fibre spéciale. Elle ne la conduit pas à son terme.
+La page 80 plonge $X$ intègre dans $E = \mathbf{A}^r_Y$, avec $Y$ intègre de
+dimension $n$, et montre $\nu \geqslant n + r - \operatorname{codim}(X,E)$ en
+distinguant $X \neq X_0$ et $X = X_0$. Elle se propose alors de prouver la borne
+plus fine $\operatorname{cd}_{\ell}(X) \leqslant (n+r) -
+\operatorname{codim}(X,E)$ par récurrence sur $r$ : le cas $r = 0$ est trivial, le
+cas $r = 1$ est l'énoncé $1_n$, et pour $r \geqslant 2$ on utilise la suite
+spectrale de $\mathbf{A}^r_Y \to \mathbf{A}^{r-1}_Y$. Le texte s'arrête là.
 
 \pagerange{81}{84}
 \subsection*{Ce qui reste conjectural (pages 81 à 84)}

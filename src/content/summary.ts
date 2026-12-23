@@ -116,7 +116,7 @@ export const PLAIN: PlainItem[] = [
     what:
       'To bound the étale cohomological dimension of a noetherian scheme, folder 31 asks for any function φ on its points with two local properties: at each point φ is at least the dimension of the residue field, and it drops by enough along every specialisation. Cohomology then vanishes above the largest value of φ.',
     ours:
-      'The names of the two conditions, and the reason for the amount subtracted, are the reading’s; the statements and the proof are the page’s. The prose around one condition on page 66 is largely illegible, and the item does not rest on it.',
+      'The names of the two conditions, and the reason for the amount subtracted, are the reading’s; the statements and the proof are the page’s. The prose of page 66, once given as largely illegible, was read in the retranscription of 23 December 2026, a machine pass not checked by a reader.',
     settle: 'SGA 4, Exposés X and XVIII: is the criterion stated there for an arbitrary φ, or only for the particular functions it is applied to?',
   },
   {
