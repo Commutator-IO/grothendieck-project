@@ -7,8 +7,9 @@
 % the pages by a human.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-14 — read again on the facsimile, not checked by a reader.
 % All eighteen pages were read again, flag by flag; the record is docs/review/revision-145/1.md.
-% Formula (19) is now read ||u||_2 = ||h||_2, and the tensor sign of the second Th. 3 (page 54)
-% carries a hat; the summary of the pages below is the first pass's and predates this.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 41-60 transcribed afresh from the facsimile, page by page, before the existing text of the page was opened, then compared with it and settled on crops (#273); not checked by a reader.
+% The revision of 14 November: formula (19) was read ||u||_2 = ||h||_2, and the tensor sign of the second Th. 3 (page 54)
+% carries a hat; both hold.
 %
 % Eighteen of the twenty pages are transcribed. Pages 42 and 46 are blank and
 % absent.
@@ -19,20 +20,18 @@
 % once for the folder.
 %
 % The batch falls into three runs, all in the same fast blue-black hand on
-% yellowed sheets, and the connective prose is largely reduced to dashes —
-% the apparatus says so rather than inventing. The statements and the
-% numbered formulas come through; the sentences between them are
-% \uncertain{} word by word or \ill{}.
+% yellowed sheets, the connective prose largely reduced to dashes; since the
+% transcription of 23 December nearly all of it reads.
 %
 %   Page 41 — the end of the « II » of the set that closed batch 2 (pages
 %     37-40): the dual of L_0(E,F) is L^1(F,E) under (u,v) = Tr vu, proved
 %     through the polar decomposition v = Ww of the operator a continuous
-%     form defines, then a sketch of « une méthode plus élémentaire » for
-%     L^p and L^q.
+%     form defines, then « méthode plus élémentaire » through the
+%     duality of L^{(2)}(E,F) and L^{(2)}(F,E).
 %   Pages 43-57 — a run he heads « 2. Produits tensoriels hilbertiens »,
 %     after a plan line « 1. Rappels et notations. Opérateurs de Fredholm »:
 %     the conjugate space Ē, (1) Ē̄ = E, sesquilinear maps as linear maps on
-%     E ⊗ F̄, (2) \overline{E⊗F} = Ē⊗F̄, (3) E' = Ē; the form (5)
+%     E ⊗ F̄, (2) \overline{E⊗F} = Ē⊗F̄, (3) (x̄,ȳ) = (y,x), (4) E' = Ē; the form (5)
 %     (x₁⊗y₁, x₂⊗y₂) = (x₁,x₂)(y₁,y₂), (6) its orthonormality, the
 %     definition of the Hilbert tensor product E ⊗^{(2)} F, Prop 1 (e_i⊗f_j
 %     is an orthonormal basis), (7) ‖x⊗y‖₂ = ‖x‖‖y‖, (8); the example
@@ -41,10 +40,10 @@
 %     L²(μ⊗ν); then (14) (ā⊗b)·x = (x,a)·b, (15) (ux,y) = (u, x̄⊗y), the
 %     embedding Ē ⊗^{(2)} F → L(E,F), Définition 2 of the Hilbert-Schmidt
 %     operators L^{(2)}(E,F), (16) ‖u‖_∞ ≤ ‖u‖₂, Théorème 2 with (17)
-%     ‖Au‖₂ ≤ ‖A‖‖u‖₂ and (18), Th. 3 with (19) ‖u‖₂ = ‖u*‖₂ = (Σρ_i²)^{1/2}
+%     ‖Au‖₂ ≤ ‖A‖‖u‖₂ and (18), Th. 3 with (19) ‖u‖₂ = ‖h‖₂ = (Σρ_i²)^{1/2}
 %     and its proof through u = Uh; a second « Th 3 » on Fredholm operators
 %     with (20) ‖u‖₁ = ‖h‖₁ = Σρ_i, Cor. 1 (21) u = Σρ_i ā_i⊗b_i, (22) ‖u‖₁ =
-%     Tr √(u*u) = Tr √(uu*), Cor. 2 (23) ‖u‖₁ = sup |Tr Au|; Th. 4 (24)
+%     Tr √(u*u) = Tr √(uu*), Cor. 2 (numbered (22) again) ‖u‖₁ = sup |Tr Au|; Th. 4 (24)
 %     ‖vu‖₁ ≤ ‖v‖₂‖u‖₂ and (25) (u,v) = Tr uv* = Tr v*u with its proof,
 %     Cor. 1 (26) ‖u‖₂ = sup |Tr vu|, Cor. 2 (Fredholm = product of two
 %     Hilbert-Schmidt).
@@ -52,7 +51,7 @@
 %     inégalités diverses », his heading: the n-fold Hilbert tensor product
 %     with (1) and (2) ‖u₁⊗…⊗u_n‖ ≤ ‖u₁‖…‖u_n‖, reduced to (17) through the
 %     associativity noted in the margin; the antisymmetriser (3) a_n =
-%     (1/n!) Σ ε_σ σ, the definition of Λ^{n (2)} E as its image, and the
+%     (1/n!) Σ ε_σ σ, the definition of Λ^{n (2)} E as a quotient by a_n, then as its image, and the
 %     formula (a₁∧…∧a_n, b₁∧…∧b_n) = n!(a_n A, a_n B) = det((a_i,b_j)).
 %     The numbering of formulas restarts at (1) with this section.
 %
@@ -93,327 +92,367 @@
 \note{Titre de l'éditeur. La page 41 achève le « II » des feuillets jaunis qui closent le lot 2 (pages 37 à 40) : après $\|u\|_1 = \sum \rho_i(u)$ et la définition de $L^{p}(E,F)$, le dual de $L_0(E,F)$.}
 
 \page{41}
-\emph{Dual de $L_0(E,F)$.} \struck{Il} Il \ill{} \uncertain{est} \uncertain{en} \uncertain{dualité} \ill{} \uncertain{naturelle} avec $L^{1}(F,E)$, \struck{\ill{}} par
+\emph{Dual de $L_{0}(E,F)$.} \struck{Est} Cet espace est en dualité \struck{\ill{}} naturelle avec $L^{(1)}(F,E)$, \struck{\ill{}} par
 \[
-  (u, v) = \operatorname{Tr} vu
+  (u,v) = \operatorname{Tr} vu
 \]
-\note{encadré} (\ill{} $E' \otimes F$ et $F' \otimes E$ \ill{} \ill{} \ill{}) et l'\uncertain{injection} naturelle de $L^{1}(F,E)$ dans $(L_0(E,F))'$ \uncertain{est} une isométrie : si $v \in L^{1}(F,E)$ a \ill{} $\sum \rho_i\, \bar{f}_i \otimes e_i$ \note{le $\bar{f}_i$ est surchargé}, il suffit de prendre $u = \sum_{1}^{n} \rho_i\, \bar{e}_i \otimes f_i$ pour trouver $(u,v) = \sum_{1}^{n} \rho_i$. \note{ainsi sur la page, le facteur $\rho_i$ dans les deux sommes ; avec $v = \sum \rho_i \bar{f}_i \otimes e_i$ on attendrait $u = \sum \bar{e}_i \otimes f_i$} Montrons \uncertain{qu'elle} \uncertain{est} \ill{}. En effet, si $\Phi$ est une forme linéaire continue sur $L_0(E,F)$, alors $\Phi(x' \otimes y)$ est une forme bilinéaire continue sur $E' \times F$, donc définit une application linéaire $F \to E$, \uncertain{soit} $v$. On \struck{\ill{}} $\langle u, \Phi\rangle = \operatorname{Tr} vu$, il suffit de montrer que $v$ est de Fredholm, \uncertain{et} \uncertain{alors} $|\operatorname{Tr} vu| \leq M\,\|u\|$ pour $u \in E' \otimes F$. Considérons \struck{$p = vv^{*} \in L(E,E)$}, \struck{on a $\operatorname{Tr} Wv = \operatorname{Tr} vW$ ($u \in E' \otimes E$)}
+\note{encadré} (\uncertain{sur} $E' \otimes F$ et $F' \otimes E$, cela donne ce qu'il faut) et l'application naturelle de $L^{(1)}(F,E)$ dans $(L_{0}(E,F))'$ est une isométrie : si $v \in L^{(1)}(F,E)$ \uncertain{est} $\sum \rho_{i}\, \overline{f}_{i} \otimes e_{i}$, il suffit de prendre $u = \sum_{1}^{n} \rho_{i}\, \overline{e}_{i} \otimes f_{i}$ pour trouver $(u,v) = \sum_{1}^{n} \rho_{i}$. \note{ainsi sur la page : le facteur $\rho_{i}$ figure dans $v$ et dans $u$ ; il n'est plus dans le $u$ de la fin de la preuve} Montrons que c'est \emph{\uncertain{sur}}. En effet, si $\varphi$ est une forme linéaire continue sur $L_{0}(E,F)$, alors $\varphi(x' \otimes y)$ est une forme bilinéaire continue sur $E' \times F$, donc définit une application linéaire $F \to E$, notons-la $v$. Comme $\langle u, \varphi\rangle = \operatorname{Tr} vu$, il suffit de montrer que $v$ est de Fredholm, utilisant $|\operatorname{Tr} vu| \leq M \|u\|$ pour $u \in E' \otimes F$. Considérons \struck{$p = vv^{*} \in L(E,E)$, on a $\operatorname{Tr}$ \ill{} $= \operatorname{Tr} vw$ ($u \in L_{0}(E,E)$, $u \in E' \otimes E$)}
 
-\struck{$|\operatorname{Tr} uw| = |\operatorname{Tr} uvv^{*}| \leq |\operatorname{Tr} v^{*}uv|$ \ill{} \uncertain{donc} \ill{} $w$ \ill{} \uncertain{pourtant} \uncertain{que} $v$. \uncertain{On} \ill{}} \note{bloc de trois lignes biffé d'un trait ondulé}
+\struck{$|\operatorname{Tr} uw| = |\operatorname{Tr} uvv^{*}| = |\operatorname{Tr} v^{*}uv| \leq M |v^{*}u|$ ; donc $w$ a la même propriété que $v$. On va en conclure que $w$ est compact (donc $v$ sera compact) :} \note{bloc de quatre lignes cerné et barré d'un trait en dents de scie ; après « On », des mots biffés auparavant, non lus}
 
-$w = (vv^{*})^{1/2} \in L(E,E)$, donc $v = Ww$, $w = Vv$, on voit aussitôt que $W$ \note{en interligne : « $= Vv$ », biffé} \uncertain{la} \uncertain{partie} \uncertain{unitaire} de $v$, montrons que $w$ est opérateur de Fredholm, donc $v$ \note{en interligne : « $= Ww$ »} \ill{} (ce qui ramène à $F = E$). On \struck{\uncertain{montre}} d'abord $w$ est \uncertain{compact}, \uncertain{par} \struck{\ill{}} il \uncertain{contient} un sous-espace $E_1 \subset E$ stable \note{« stable » en interligne} \uncertain{sous} $w$, \uncertain{où} $w$ serait \uncertain{inversible}, ce qui \uncertain{amène} une contradiction. On aura donc $w = \sum \rho_i\, \bar{f}_i \otimes e_i$, et prenant $u = \sum \bar{e}_i \otimes f_i$, on trouve $\sum \rho_i \leq M$. D'où la conclusion. --- Méthode \note{« méthode » en interligne} plus élémentaire. $\Phi$ \uncertain{est} une forme linéaire \uncertain{continue} sur $L^{p}(E,F)$, \uncertain{donc} donnée par un $v \in L^{q}(F,E)$, \ill{} \uncertain{un} \uncertain{véritable} \uncertain{opérateur}. \uncertain{On} \ill{} \ill{} \struck{\uncertain{tout}} \uncertain{à} \ill{}
+$w = (vv^{*})^{1/2} \in L(E,E)$, donc $v = Ww$, $w = Vv$, on voit aussitôt que $w$ \add{$= Vv$} a \uncertain{la} propriété de $v$, montrons que $w$ est op. de Fredholm, donc $v$ \add{$= Ww$} le sera (ce qui ramène à $F = E$). Or \struck{\ill{}} d'abord $w$ est compact, \uncertain{car} autrement il existerait un sous-espace \struck{$E_{1}$} $H \subset E$ stable sous $w$, où $w$ serait inversible, ce qui amène contradiction. On aura donc $w = \sum \rho_{i}\, \overline{f}_{i} \otimes e_{i}$, et prenant $u = \sum_{1}^{n} \overline{e}_{i} \otimes f_{i}$, on trouve $\sum_{1}^{n} \rho_{i} \leq M$. D'où la conclusion. --- Méthode plus élémentaire. \note{« stable », « sous » et « méthode » sont récrits au-dessus des mêmes mots, d'une encre plus pâle} $\varphi$ est une forme linéaire continue sur $L^{(2)}(E,F)$, donc donnée par un $v \in L^{(2)}(F,E)$, qui est en particulier compact. On achève comme tout à l'heure.
 \note{la page s'arrête sur cette ligne ; la page 42 est blanche}
 
 \section{Produits tensoriels hilbertiens}
 
-\note{Titre de sa main, en tête de la page 43, sous une ligne de plan « 1. Rappels et notations. Opérateurs de Fredholm » ; ce N° 2 court des pages 43 à 57. Il écrit le produit tensoriel hilbertien $\otimes$ avec un petit « (2) » au-dessus du signe ; ce « (2) » est rendu ici en exposant, $\otimes^{(2)}$. Les classes d'opérateurs de Hilbert-Schmidt et de Fredholm sont écrites tour à tour $L^{(2)}$, $L^{2}$, $L^{(1)}$, $L^{1}$ ; uniformisées en $L^{(2)}(E,F)$ et $L^{(1)}(E,F)$.}
+\note{Titre de sa main, en tête de la page 43, sous une ligne de plan « 1. Rappels et notations. Opérateurs de Fredholm » ; ce N° 2 court des pages 43 à 57. Il écrit le produit tensoriel hilbertien $\otimes$ avec un petit « (2) » au-dessus du signe ; ce « (2) » est rendu ici en exposant, $\otimes^{(2)}$. Les classes d'opérateurs de Hilbert-Schmidt et de Fredholm sont écrites tour à tour $L^{(2)}$, $L^{2}$, $L^{(1)}$, $L^{1}$ ; uniformisées en $L^{(2)}(E,F)$ et $L^{(1)}(E,F)$, dès la page 41.}
 
 \page{43}
-1. \emph{Rappels} \struck{\ill{}} et notations. \emph{Opérateurs de Fredholm} \note{les mots « Opérateurs de Fredholm » sont soulignés au crayon orange}
+1. \emph{Rappels} \struck{\ill{}} et notations. Opérateurs de Fredholm
 
-2. \emph{Produits tensoriels hilbertiens.} \struck{\uncertain{Des} Fredholm et \uncertain{des} Hilbert-Schmidt} \note{titre souligné deux fois ; en interligne au-dessous : « Tout le contenu de ce N° est \ill{} classique », avec « vraiment » ajouté au-dessus}
+2. \emph{Produits tensoriels hilbertiens.} \struck{Op. de Fredholm} et de Hilbert-Schmidt \note{ligne soulignée de deux traits ; « et de Hilbert-Schmidt » n'est pas biffé}
 
-Soit $E$ un espace de Banach (sur le corps des \uncertain{nombres} complexes), désignons par $\bar{E}$ l'espace \struck{\ill{}} vectoriel obtenu en prenant sur $E$ la structure vectorielle ayant la même structure additive que $E$, mais où la multiplication scalaire \struck{\ill{}} est donnée par $(\lambda, x) \to \bar{\lambda}.x$ \struck{$\bar{E}$ \ill{}} \uncertain{On a} $\lambda \bar{x} = \overline{\bar{\lambda} x}$ \note{lecture incertaine des barres de conjugaison sur cette formule} On a bien là une \struck{\ill{}} structure d'espace vectoriel, \struck{et la \uncertain{fonction} $\|x\|$ sur $\bar{E}$ \uncertain{est} \uncertain{encore} \uncertain{une}} \struck{\uncertain{norme}}. L'application identique de $E$ sur $\bar{E}$ est antilinéaire, i.e. additive et satisfait à $\overline{\lambda x} = \bar{\lambda}\,\bar{x}$, \struck{\ill{} \ill{} \uncertain{isométrie} \ill{} (\uncertain{en} \uncertain{particulier} \ill{} \ill{} \uncertain{de} Banach $\bar{E}$).} \note{depuis la virgule, une ligne et demie biffée d'un trait} Notons \uncertain{qu'on a} aussi
+Tout le contenu de ce N° est classique.
+
+Soit $E$ un espace \struck{de Banach} \add{vectoriel} \note{« vectoriel » est écrit au-dessus, relié par une flèche à « Banach » biffé} (sur le corps des réels ou complexes), désignons par $\overline{E}$ l'espace \struck{\ill{}} vectoriel obtenu en prenant sur $E$ la structure vectorielle ayant la même structure additive que $E$, mais où la multiplication scalaire est donnée par $(\lambda,x) \to \overline{\lambda}.x$. \struck{$\overline{E}$ \ill{}} Donc $\lambda \overline{x} = \overline{\overline{\lambda} x}$. On a bien là une \struck{\ill{}} structure d'espace vectoriel. \struck{et la fonction $\|x\|$ sur $\overline{E}$ est encore une norme}. L'application identique \add{$x \to \overline{x}$} de $E$ sur $\overline{E}$ est antilinéaire, i.e. est additive et satisfait à $\overline{\lambda x} = \overline{\lambda}\,\overline{x}$, \struck{c'est de plus une isométrie (ce qui suffit à caractériser l'espace de Banach $\overline{E}$)}. Notons qu'on a aussi
 \[
-  \text{(1)}\qquad \bar{\bar{E}} = E
+  \text{(1)}\qquad \overline{\overline{E}} = E
 \]
-\note{au-dessous, une ligne biffée : « $\bar{E} = E$ \ill{} »}
+\struck{Bien entendu, $\overline{E} = E$ comme \ill{}} \struck{(\ill{} un espace de Banach)}
 
-\struck{\ill{} $F$ \ill{} \uncertain{application} \ill{} $E$ dans $F$ \ill{} $E$ dans $F$, $G$ \ill{}} \note{bloc de quatre lignes biffé d'un trait ondulé et de traits obliques} \uncertain{Soient} $E$, $F$, $G$ \struck{\ill{}} trois \uncertain{espaces} \uncertain{vectoriels}, \uncertain{une} \uncertain{application} \add{$(x,y) \to u(x,y)$} \struck{bilinéaire} de $E \times \bar{E}$ \struck{\ill{}} dans $G$ est dite \emph{sesquilinéaire} si elle est linéaire en $x$, antilinéaire en $y$ ; \uncertain{cela} \uncertain{signifie} \uncertain{donc} \uncertain{aussi} \uncertain{manifestement} \uncertain{qu'il s'agit} \uncertain{d'une} application bilinéaire de $E \times \bar{F}$ dans $G$. \uncertain{Ces} applications \uncertain{correspondent} donc \uncertain{exactement} \uncertain{aux} applications linéaires de $E \otimes \bar{F}$ dans $G$. \note{en fin de ligne, à droite : « N.b. \uncertain{aussi} $L(E,\bar{F}) = \overline{L(E,F)}$ », lecture incertaine}
+\struck{Si $F$ est un autre espace vectoriel, les applications antilinéaires de $E$ dans $F$ sont exactement les applications linéaires de $\overline{E}$ dans $F$}, \struck{et \ill{}} \struck{Soit de plus} \note{bloc de quatre lignes biffé d'un trait ondulé et de traits obliques}
 
-\struck{\ill{} $B$ \ill{} $\|x\|$ \ill{}} \note{deux lignes biffées de zigzags au bas de la page}
+\marginal{Bien entendu, si le corps des scal\supplied{aires} est le corps des réels, \struck{\ill{} $E = \overline{E}$} alors $\overline{E}$ \struck{est \ill{}} \uncertain{canoniquement} identifié à $E$.} \note{en marge gauche, en oblique, avec des reprises biffées, reliée par des traits à la formule (1)}
 
-\marginal{en marge gauche, le long d'un trait oblique, sur plusieurs lignes : \ill{} $\bar{E}$ \ill{} $E'$ \ill{} $(x,y)$ \ill{}}
+Soient $E$, $F$, $G$ trois \struck{$G$ un troisième} espaces vectoriels, une application \add{$(x,y) \to u(x,y)$} \struck{bilinéaire} de $E \times F$ \struck{\ill{}} dans $G$ est dite \emph{sesquilinéaire} si elle est linéaire en $x$, et antilinéaire en $y$ ; cela signifie donc aussi manifestement que c'est une application \emph{bilinéaire} de $E \times \overline{F}$ dans $G$. Ces applications correspondent donc exactement aux applications linéaires de $E \otimes \overline{F}$ dans $G$. Notons aussi $L(E,F) = L(\overline{E},\overline{F})$. \note{cette dernière phrase est d'une encre plus pâle}
+
+\struck{Si $E$ est un espace de B\supplied{anach}, \ill{} de considérer $\overline{E}$ comme un espace de Banach, muni de la \ill{} $\|x\|$}
 
 \page{44}
-Notons que pour deux espaces vectoriels $E$, $F$, on a un isomorphisme canonique
+Notons que \struck{\ill{}} \add{pour deux espaces} vectoriels $E, F, \ldots$, on a un isomorphisme canonique
 \[
-  \text{(2)}\qquad \overline{E \otimes F} = \bar{E} \otimes \bar{F}
+  \text{(2)}\qquad \overline{E \otimes F} = \overline{E} \otimes \overline{F}
 \]
-En effet, l'application $(\bar{x}, \bar{y}) \to \overline{x \otimes y}$ de $\bar{E} \times \bar{F}$ \note{le signe entre $\bar{E}$ et $\bar{F}$ est surchargé} dans $\overline{E \otimes F}$ est manifestement bilinéaire, donc se prolonge en une application linéaire $\bar{E} \otimes \bar{F} \to \overline{E \otimes F}$. On vérifie alors aussitôt, au moyen de bases dans $E$ et $F$ par exemple, que \uncertain{c'est} un isomorphisme du premier espace sur le second.
+En effet, l'application $(\overline{x},\overline{y}) \to \overline{x \otimes y}$ de $\overline{E} \times \overline{F}$ dans $\overline{E \otimes F}$ est manifestement bilinéaire, donc se prolonge en une application linéaire $\overline{E} \otimes \overline{F} \to \overline{E \otimes F}$. On vérifie alors aussitôt, au moyen de bases dans $E$ et $F$ par exemple, qu'on a là un isomorphisme du premier espace \emph{sur} le second.
 
-\struck{Supposons} Rappelons, \uncertain{qu'on} \uncertain{appelle} \uncertain{espace} préhilbertien un espace vectoriel $E$, muni d'une forme sesquilinéaire sur $E \times E$, \struck{\ill{} $x, y$} \uncertain{notée} $(x,y)$, satisfaisant à la condition $(x,x) \geq 0$ pour \struck{tout} $x$. Alors \struck{\ill{} $E \otimes$} $\|x\| = \sqrt{(x,x)}$ est une semi-norme sur $E$, et $E$ est dit un espace de Hilbert si $E$ est séparé et complet pour cette norme. \struck{Soit \ill{}} \struck{\ill{}} \uncertain{Soient} \ill{} \ill{} \struck{\uncertain{préhilbertiens}} $E$ et $F$ deux espaces \struck{préhilbertiens} \add{de Hilbert} \ill{}. On \uncertain{peut} \uncertain{définir} \uncertain{sur} $E \otimes F$ une structure \struck{préhilbertienne} \add{\uncertain{d'espace} \uncertain{préhilbertien} \uncertain{séparé}} : on \uncertain{doit} définir une forme linéaire sur $(E \otimes F) \otimes \overline{E \otimes F}$ ; \struck{\ill{}} \ill{} \uncertain{en vertu de} (2), \uncertain{cet espace} \uncertain{est} isomorphe canoniquement à $(E \otimes \bar{E}) \otimes (F \otimes \bar{F})$, il faut donc définir une forme linéaire sur \uncertain{ce dernier}, \uncertain{ou} \uncertain{encore} \uncertain{une}
-\note{la phrase se poursuit page 47, après la reprise de la page 45}
+\struck{Supposons} Rappelons qu'on appelle espace \emph{préhilbertien} un espace vectoriel $E$, muni d'une forme sesquilinéaire sur $E \times E$, \struck{\ill{}} dont la valeur pour les éléments $x$, $y$ est notée $(x,y)$, satisfaisant à la condition $(x,x) \geq 0$ pour \struck{tout} $x$. Alors \struck{Nous allons alors munir $E \otimes$ \ill{}} $\|x\| = \sqrt{(x,x)}$ est une semi-norme sur $E$, et $E$ est dit un \emph{espace de Hilbert} si $E$ est séparé et complet pour cette norme. \struck{On sait que dans ce cas Soient maintenant}
+\note{ici, en petit et d'une encre plus pâle, un renvoi : « Notons maintenant ..... », premiers mots de la page 45, qui s'insère donc à cet endroit}
 
-\marginal{dans un cercle, en bas à gauche : « Introduire $E \otimes F \subset L(\bar{E}, F)$ \uncertain{puis} $\operatorname{Tr}(v^{*}u)$ directement »}
+Soient maintenant $E$ et $F$ deux espaces \struck{préhilbertiens} \add{de Hilbert}, nous allons mettre \add{canoniquement} sur $E \otimes F$ une structure \struck{préhilbertienne} \add{d'espace préhilbertien séparé}. Pour ceci, on doit définir une forme linéaire sur $(E \otimes F) \otimes \overline{E \otimes F}$ ; \struck{donc} or en vertu de (2), \struck{une forme} cet espace est isomorphe canoniquement à $(E \otimes \overline{E}) \otimes (F \otimes \overline{F})$, il faut donc définir une forme linéaire sur ce dernier, ou encore une
+\note{la phrase se poursuit page 47}
 
-\marginal{en marge gauche, sideways, le long de traits obliques, un brouillon de ce que la page 45 écrit au net : \ill{} $y \in E$ \ill{} $(x,y)$ \ill{} $E$ \ill{} $E'$ \ill{} ; (3) $E' = \bar{E}$ ($E$ \ill{}) ; $\|\bar{x}\| = $ \ill{}}
+\marginal{\struck{Si à tout $y \in E$ on fait correspondre la forme linéaire $x \to (x,y)$ sur $E$, on obtient une application biunivoque antilinéaire de $E$ \emph{sur} le dual $E'$ conservant la norme. Par suite, on a un isomorphisme canonique d'espaces (3) $E' = \overline{E}$ ($E$ Hilbert)}} \note{en marge gauche, dans le sens de la hauteur, biffé ; la page 45 l'écrit au net, avec le numéro (4)}
+
+\marginal{Introduire $E \otimes F \subset L(\overline{E},F)$, \ill{} forme $\operatorname{Tr}(v^{*}u)$ directement} \note{en bas à gauche, dans un cercle}
 
 \page{45}
-\note{les cinq premières lignes du feuillet, plus étroit, reprennent mot pour mot le début de la page 44, de « Notons que » à « $\bar{E} \otimes \bar{F} \to \overline{E \otimes F}$ » ; elles ne sont pas répétées}
+\note{les cinq premières lignes du feuillet, plus étroit, reprennent mot pour mot le début de la page 44, de « Notons que » à « $\overline{E} \otimes \overline{F} \to \overline{E \otimes F}$ » ; elles ne sont pas répétées}
 
-Notons maintenant que si $E$ est un espace préhilbertien, alors la fonction $(\bar{x}, \bar{y}) \to \overline{(y,x)}$ sur $\bar{E} \times \bar{E}$ est une forme sesquilinéaire ; qui \uncertain{sera} \uncertain{notée} $(\bar{x}, \bar{y})$ ; \uncertain{qui} \struck{\ill{} $\bar{E}$ \ill{}} est \struck{\ill{}} positive, car $(\bar{x}, \bar{x}) = (x, x)$. Elle \uncertain{permet} de \uncertain{considérer} $\bar{E}$ \uncertain{comme} un espace préhilbertien, Comme \uncertain{on a} \note{sous la ligne, en petit : « $(\bar{x},\bar{y}) = (y,x)$ », « $\|x\| = \|\bar{x}\|$ »} $\|x\| = \|\bar{x}\|$, la norme de $\bar{E}$ \uncertain{coïncide} donc \uncertain{avec} celle de $E$. Si donc $E$ est séparé, $\bar{E}$ l'est, et si $E$ est un espace de Hilbert, $\bar{E}$ est aussi un espace de Hilbert. Dans ce dernier cas, on sait que l'application qui à \struck{\ill{}} $y \in E$ fait correspondre la forme $x \to (x,y)$ sur $E$, est une \uncertain{application} \uncertain{antilinéaire} \note{« antilinéaire » en interligne} \uncertain{bijective} de $E$ sur le dual $E'$, conservant la norme ; par suite \uncertain{on} \uncertain{a} \struck{\ill{}} \add{\uncertain{alors}} un isomorphisme canonique d'espaces normés :
+Notons maintenant que si $E$ est un espace préhilbertien, alors la fonction $\overline{x},\overline{y} \to (y,x)$ \note{une barre au-dessus de $(y,x)$ est biffée} sur $\overline{E} \times \overline{E}$ est une forme sesquilinéaire ; qu'on notera $(\overline{x},\overline{y})$ ; \uncertain{qui} \struck{qui fait aussi de $\overline{E}$ un espace préhilbertien} est \struck{\ill{}} \add{\uncertain{encore}} positive, car $(\overline{x},\overline{x}) = (x,x)$. Cela permet de considérer $\overline{E}$ comme un espace préhilbertien ;
 \[
-  \text{(3)}\qquad E' = \bar{E} \qquad (E \text{ espace de Hilbert})
+  \text{(3)}\qquad (\overline{x},\overline{y}) = (y,x)
 \]
-Cet isomorphisme permet de considérer $E'$ comme \struck{\ill{}} \struck{\ill{}} un espace de Hilbert.
+\note{formule ajoutée en petit entre deux lignes, avec son numéro ; c'est elle qui a fait passer la suivante de (3) à (4), et décalé ensuite les numéros des pages 47 et 48}
+Comme on a $\|x\| = \|\overline{x}\|$, la norme de $\overline{E}$ coïncide avec celle de $E$. Si donc $E$ est séparé, $\overline{E}$ l'est, et \emph{si $E$ est un espace de Hilbert, $\overline{E}$ est aussi un espace de Hilbert}. Dans ce dernier cas, on sait que l'application qui à \struck{\ill{}} $y \in E$ fait correspondre la forme $x \to (x,y)$ sur $E$, est une \struck{isométrie} \add{appl. biuniv.} \struck{\ill{}} \add{antilinéaire} de $E$ \emph{sur} le dual $E'$, conservant les normes ; par suite, on a \struck{\ill{}} \add{alors} un isomorphisme canonique d'espaces normés :
+\[
+  \text{(4)}\qquad E' = \overline{E} \qquad (E\text{ espace de Hilbert})
+\]
+\add{Cet isomorphisme} \struck{\ill{} qui est un isomorphisme} permet de considérer $E'$ comme un espace de Hilbert.
 \note{le reste du feuillet est blanc ; la page 46 est blanche}
 
 \page{47}
-forme 4 fois linéaire sur $E \times \bar{E} \times F \times \bar{F}$. \struck{Pour \ill{} ceci \ill{}} Ceci revient par suite à définir dans $E \otimes F$ \struck{une structure préhilbertienne} une forme sesquilinéaire, \struck{\ill{}} \uncertain{notée} $(u,v)$ donnée par :
+forme 4 fois linéaire sur $E \times \overline{E} \times F \times \overline{F}$. \struck{Pour ceci,} \add{Ceci montre} qu'on peut considérer dans $E \otimes F$ \struck{la structure préhilbertienne donnée} \add{une forme sesquilinéaire $(u,v)$ donnée} par
 \[
-  \text{(5)}\qquad (x_1 \otimes y_1,\; x_2 \otimes y_2) = (x_1, x_2)\,(y_1, y_2)
+  \text{(5)}\qquad (x_{1} \otimes y_{1}, x_{2} \otimes y_{2}) = (x_{1},x_{2})(y_{1},y_{2})
 \]
-\note{encadré au crayon rouge ; aucun (4) n'apparaît ; dans le second membre, les virgules sont surchargées sur des signes $\otimes$} (car le deuxième membre de (5) est bien linéaire en $x_1 \in E$, $x_2 \in \bar{E}$, $y_1 \in F$, $y_2 \in \bar{F}$). \struck{Montrons que \ill{}} Montrons que \uncertain{cette} forme \struck{définie positive} \uncertain{est} \uncertain{une} forme \emph{définie positive},
-
-\struck{i.e. que $(u,u) \geq 0$ \uncertain{et} $(u,u) = 0 \Longleftrightarrow u = 0$. Soit $(e_i)_{i \in I}$ une base orthonormale dans $E$, $(f_j)_{j \in J}$ \uncertain{une} \uncertain{base orthonormale} dans $F$, alors $(e_i \otimes f_j)_{(i,j) \in I \times J}$ \ill{}} \note{bloc de trois lignes biffé d'un trait ondulé}
-
-En effet, si $u, v \in E \otimes F$, alors \struck{$u$ \ill{} \ill{}} \struck{$u, v \in E_0 \otimes F_0$, \ill{} \ill{}} \uncertain{où} $E_0$ et $F_0$ \struck{\ill{}} \uncertain{sont} \uncertain{deux} sous-espaces de dimension finie de $E$ \uncertain{et} \uncertain{de} $F$, \struck{Prenons alors une} \uncertain{soit} $(e_i)$ \note{en interligne} une base orthonormale dans $E_0$, une autre $(f_j)$ dans $F_0$, \struck{\ill{} $u = \sum$} alors $(e_i \otimes f_j)$ est une base de l'espace vectoriel, et on voit sur (5) que
+\note{encadré au crayon rouge ; le numéro (5) est corrigé sur un (3), et dans le second membre les virgules sont écrites sur des signes $\otimes$}
+(car le deuxième membre de (3) \note{sic ; c'est la formule (5), dont le numéro a changé} est bien linéaire en $x_{1} \in E$, $x_{2} \in \overline{E}$, $y_{1} \in F$, $y_{2} \in \overline{F}$). \struck{Montrons que cette forme est une forme définie positive, i.e. que $(x,x) \geq 0$ et $(x,x) = 0 \Longleftrightarrow x = 0$.} \add{Montrons qu'on a bien là une forme définie positive.} \struck{En effet Soit $(e_{i})_{i \in I}$ une base orthonormale dans $E$, $(f_{j})_{j \in J}$ une base orthonormale dans $F$, alors $(e_{i} \otimes f_{j})_{(i,j) \in I \times J}$ est une base \ill{}} \note{bloc biffé de deux traits} \struck{En effet, si $u,v \in E \otimes F$, alors \ill{} on a $u,v \in E_{0} \otimes F_{0}$, où} \add{Soient en effet} $E_{0}$ et $F_{0}$ \struck{sont} des sous-espaces de dim. finie de $E$ resp. $F$, \add{et prenons} \struck{Prenant alors} une base orthonormale $(e_{i})$ dans $E_{0}$, une autre $(f_{j})$ dans $F_{0}$, \struck{on aura $u = \sum$} alors $(e_{i} \otimes f_{j})$ est une base de l'espace vectoriel, et on voit avec (3) \note{sic, pour (5)} que
 \[
-  \text{(6)}\qquad (e_i \otimes f_j,\; e_{i'} \otimes f_{j'}) = \delta_{(i,j),(i',j')} \qquad (\text{indice de Kronecker}),
+  \text{(6)}\qquad (e_{i} \otimes f_{j}, e_{i'} \otimes f_{j'}) = \delta_{(i,j),(i',j')} \qquad (\text{indice de Kronecker})
 \]
-ce qui prouve que $(u,v)$ induit sur $E_0 \otimes F_0$ une forme \emph{définie positive}. Comme $E \otimes F$ est réunion des espaces $E_0 \otimes F_0$, \uncertain{cela} \uncertain{prouve} que $(u,v)$ est \emph{définie} positive.
+\note{le « 6 » du numéro est corrigé sur un « 4 »}
+ce qui prouve que $(u,v)$ induit sur $E_{0} \otimes F_{0}$ une forme \emph{définie positive}. Comme $E \otimes F$ est réunion des espaces $E_{0} \otimes F_{0}$, cela prouve que $(u,v)$ est \struck{\ill{}} \add{définie} positive.
 
-\emph{Définition.} Soient $E$, $F$ deux espaces de Hilbert. On appelle produit tensoriel hilbertien de $E$ et $F$, et on note $E \otimes^{(2)} F$, le complété de l'espace \struck{$E \otimes F$} préhilbertien
+\emph{Définition}. Soient $E$, $F$ deux espaces de Hilbert. On appelle produit tensoriel hilbertien de $E$ et $F$, et on note $E \otimes^{(2)} F$, le complété de l'espace \struck{$E \otimes F$} préhilbertien
 \note{la phrase se poursuit page 48}
 
 \page{48}
-\uncertain{séparé} $E \otimes F$, \struck{\ill{}} le produit scalaire \uncertain{étant} défini par (5). \uncertain{La} \uncertain{norme} \uncertain{d'un} \uncertain{élément} \struck{\ill{}} $u \in E \otimes^{(2)} F$ \uncertain{est} \uncertain{notée} $\|u\|_2$. \note{ligne serrée entre les lignes ; seuls deux mots en sont biffés} $E \otimes^{(2)} F$ \uncertain{devient} un espace de Hilbert.
+séparé $E \otimes F$, \struck{\ill{}} \add{où} le produit scalaire est défini par (3) \note{sic, pour (5)}. La norme d'un élément \struck{\ill{}} $u \in E \otimes^{(2)} F$ est notée $\|u\|_{2}$. $E \otimes^{(2)} F$ \uncertain{est donc} un espace de Hilbert.
 
-\emph{Prop 1.} Soient $E$ et $F$ deux espaces de Hilbert. \struck{Si $x \in E$, $y \in F$, \uncertain{on a} $\|x \otimes y\|_2 = \|x\|\,\|y\|$. 2) Soit} Soit $(e_i)_{i \in I}$ une base orthonormale dans $E$, $(f_j)_{j \in J}$ une base orthonormale dans $F$, alors $(e_i \otimes f_j)_{(i,j) \in I \times J}$ est une base orthonormale dans $E \otimes^{(2)} F$. \note{l'énoncé est embrassé d'une accolade en marge gauche}
+\emph{Prop. 1} Soient $E$ et $F$ deux espaces de Hilbert. \struck{1) Si $x \in E$, $y \in F$, on a $\|x \otimes y\|_{2} = \|x\| \|y\|$. 2)} Soit $(e_{i})_{i \in I}$ une base orthonormale dans $E$, $(f_{j})_{j \in J}$ une base orthonormale dans $F$, alors $(e_{i} \otimes f_{j})_{i,j \in I \times J}$ est une base orthonormale dans $E \otimes^{(2)} F$.
 
-En effet, d'après (4) \note{« (4) » sur la page ; la formule d'orthonormalité porte le numéro (6) page 47, et aucun (4) n'apparaît}, le système $(e_i \otimes f_j)$ est orthonormal, \struck{\ill{} \ill{}} \struck{\ill{} \uncertain{dense} $E \otimes^{(2)} F$} \struck{\ill{}} \ill{} \struck{\ill{}} \ill{} \uncertain{l'espace} \uncertain{vectoriel} \uncertain{qu'il} \uncertain{engendre} est \uncertain{dense} dans $E \otimes^{(2)} F$. \struck{\uncertain{Pour} \uncertain{le} \uncertain{voir},} \uncertain{Si} $E_0$ (\uncertain{resp.} $F_0$) \struck{\uncertain{est}} \add{\uncertain{désigne}} \uncertain{l'espace} \uncertain{engendré} par les $e_i$ (\uncertain{resp.} les $f_j$) \struck{\ill{}} \struck{\ill{}} $E_0$ est dense dans $E$, $F_0$ dense dans $F$, donc $E_0 \otimes F_0$ dense dans $E \otimes F$, donc \uncertain{aussi} dans $E \otimes^{(2)} F$. Notons aussi 2 formules :
+En effet, d'après (4) \note{sic ; la formule est numérotée (6) page 47} le système $(e_{i} \otimes f_{j})$ est orthonormal, \struck{de plus \ill{} total}, \struck{montrons qu'il est \ill{} dans $E \otimes^{(2)} F$. En effet, \ill{}} montrons que l'espace vectoriel qu'il engendre est dense dans $E \otimes^{(2)} F$. \struck{Pour ceci,} Si $E_{0}$ (resp. $F_{0}$) \struck{est} \add{désigne} l'espace engendré par les $e_{i}$ (resp. les $f_{j}$), \struck{il suffit de \ill{}} \struck{\ill{} résulte en effet} \struck{\ill{} que} $E_{0}$ est dense dans $E$, $F_{0}$ dense dans $F$, donc $E_{0} \otimes F_{0}$ dense dans $E \otimes F$, donc aussi dans $E \otimes^{(2)} F$.
+
+Notons aussi la formule
 \[
-  \text{(7)}\qquad \|x \otimes y\|_2 = \|x\|\,\|y\|
+  \text{(7)}\qquad \|x \otimes y\|_{2} = \|x\| \|y\|
 \]
-\note{encadré au crayon rouge} (\uncertain{équivalente} \uncertain{en} \uncertain{effet} à \struck{\ill{}} \struck{\uncertain{qui} \uncertain{résulte} \uncertain{aussitôt} \uncertain{de}} \note{la ligne « qui résulte aussitôt de » est biffée et remplacée au-dessus} $(x \otimes y, x \otimes y) = (x,x)(y,y)$). \struck{\ill{}} Notons aussi que l'isomorphisme canonique $\overline{E \otimes F} = \bar{E} \otimes \bar{F}$ (\uncertain{formule} (2)) \uncertain{conserve} \uncertain{manifestement} les \uncertain{structures} \uncertain{préhilbertiennes}, , d'où un isomorphisme canonique
+\note{encadré au crayon rouge}
+équivalente en effet à \struck{\ill{}} \struck{qui résulte aussitôt de} $(x \otimes y, x \otimes y) = (x,x)(y,y)$ \struck{\ill{} le plus important \ill{}}
+
+Notons aussi que l'isomorphisme \add{canonique} $\overline{E \otimes F} = \overline{E} \otimes \overline{F}$ (formule (2)) conserve manifestement les structures préhilbertiennes, d'où un isomorphisme canonique
 \[
-  \text{(8)}\qquad \overline{E \otimes^{(2)} F} = \bar{E} \otimes^{(2)} \bar{F}
+  \text{(8)}\qquad \overline{E \otimes^{(2)} F} = \overline{E} \otimes^{(2)} \overline{F}
 \]
 
 \page{49}
-\note{les quatre premières lignes de la page sont enfermées dans une longue boucle partant du haut à gauche ; « Th 1 » et un premier « Exemple » y sont biffés}
+\struck{L'exemple le plus important de produit tensoriel hilbertien est donné par le Th 1. Soit $E$ un espace de Hilbert, soit $\mu$ une mesure positive sur un espace loc\supplied{alement} compact $M$, considérons l'espace de Hilbert $L^{2}(\mu)$, et l'espace de Hilbert} \note{les quatre premières lignes de la page sont annulées par une longue boucle ; quelques mots y étaient déjà biffés}
 
-L'exemple le plus important de produit tensoriel hilbertien est donné par le \struck{Th 1} Soit $E$ un espace de Hilbert, \struck{\uncertain{Soit} $\mu$ une mesure} positive sur un espace localement compact $M$, considérons \uncertain{l'espace} de Hilbert $L^{2}(\mu)$, et l'espace de Hilbert
+\emph{Exemple} Soit \struck{Soit \ill{}} $M$ un espace loc\supplied{alement} compact muni d'une mesure positive $\mu$, considérons l'espace de Hilbert $L^{2}(\mu)$ (où $(\varphi,\psi) = \int \varphi \overline{\psi} d\mu$). Pour tout espace de Banach $E$, $L^{2}_{E}(\mu)$ désigne l'espace des fonctions sur $M$, à valeurs dans $E$, de puissance \ill{} \ill{} intégrable, muni de la norme
+\[
+  \text{(9)}\qquad \|f\|_{2} = \Bigl(\int \|f(t)\|^{2} d\mu(t)\Bigr)^{1/2}
+\]
+qui en fait un espace de Banach ( ) \note{parenthèse laissée vide}. Si $E$ est un espace de Hilbert, la norme (9) peut aussi être définie par un produit scalaire
+\[
+  \text{(10)}\qquad (f,g) = \int \langle f(t), \overline{g}(t) \rangle d\mu(t)
+\]
+donc $L^{2}_{E}(\mu)$ est alors un espace de Hilbert.
 
-\struck{\emph{Exemple}} \struck{Soit} Soit $M$ un espace localement compact \uncertain{muni} d'une mesure positive $\mu$, considérons l'espace de Hilbert $L^{2}(\mu)$ (où $(\varphi, \psi) = \int \varphi\,\bar{\psi}\, d\mu$). Plus généralement, \ill{} \ill{} \uncertain{Banach} $E$, $L^{2}_{E}(\mu)$ désigne l'espace des fonctions sur $M$ à valeurs dans $E$, de \ill{} \ill{} intégrable, muni de la norme
-\[
-  \text{(9)}\qquad \|f\|_2 = \Bigl(\int \struck{\ill{}}\, \|f(t)\|^{2}\, d\mu(t)\Bigr)^{1/2}
-\]
-qui en fait un espace de Banach ( ) \note{parenthèse laissée vide}. Si $E$ est un espace de Hilbert, la \uncertain{norme} (9) \uncertain{peut} \uncertain{aussi} \uncertain{être} \uncertain{définie} par un produit scalaire
-\[
-  \text{(10)}\qquad (f, g) = \int \langle f(t), g(t)\rangle\, d\mu(t)
-\]
-dont $L^{2}_{E}(\mu)$ est \uncertain{alors} un espace de Hilbert. On a une application bilinéaire \uncertain{naturelle} $(\varphi, a) \to \varphi.a$ de $L^{2}(\mu) \times E$ dans $L^{2}_{E}$, d'où une application linéaire $L^{2} \otimes E \to L^{2}_{E}$ \note{en interligne : « $u \to \tilde{u}$ »}, dont l'image est \uncertain{d'ailleurs} dense dans $L^{2}_{E}$. \struck{\ill{}} c'est un isomorphisme \uncertain{pour} \uncertain{les} \uncertain{structures} \uncertain{préhilbertiennes} \uncertain{car} \add{\uncertain{on a} \ill{}}, $(\varphi.a, \psi.b) = (\varphi, \psi)(a, b)$, i.e. $(\widetilde{\varphi \otimes a}, \widetilde{\psi \otimes b}) = (\varphi \otimes a, \psi \otimes b)$, d'où \uncertain{par} \uncertain{linéarité} $(\tilde{u}, \tilde{v}) = (u, v)$ pour \uncertain{tout} $u, v \in L^{2} \otimes E$.
+On a une application bilinéaire naturelle $(\varphi,a) \to \varphi.a$ de $L^{2} \times E$ dans $L^{2}_{E}$, d'où une application linéaire \add{$u \to \widetilde{u}$} $L^{2} \otimes E \to L^{2}_{E}$, dont l'image est d'ailleurs dense dans $L^{2}_{E}$. \struck{Je dis que} c'est un isomorphisme pour les structures préhilbertiennes, car on a immédiatement $(\varphi.a, \psi.b) = (\varphi,\psi)(a,b)$, i.e. $(\widetilde{\varphi \otimes a}, \widetilde{\psi \otimes b}) = (\varphi \otimes a, \psi \otimes b)$, d'où par linéarité $(\widetilde{u},\widetilde{v}) = (u,v)$ pour tous $u,v \in L^{2} \otimes E$.
 
 \page{50}
 On en conclut le
 
-\emph{Théorème 1.} \note{suivi d'un petit « 10 » entre deux grosses parenthèses} $E$ \uncertain{étant} un espace de Hilbert, \struck{$L^{2}(\mu)$ \ill{}} $\mu$ une mesure positive sur un \uncertain{certain} espace localement compact, on a un isomorphisme canonique d'espaces hilbertiens
+\emph{Théorème 1} (10) \note{ce numéro, écrit gros devant l'énoncé, est celui que porte déjà la formule de la page 49 ; la formule du théorème est numérotée (11)} $E$ étant un espace de Hilbert, \struck{$L^{2}(\mu)$ \ill{}} $\mu$ une mesure positive sur un certain espace loc\supplied{alement} compact, on a un isomorphisme canonique d'espaces hilbertiens
 \[
   \text{(11)}\qquad L^{2}(\mu) \otimes^{(2)} E = L^{2}_{E}(\mu)
 \]
-\note{l'énoncé est embrassé d'une accolade en marge gauche, comme les deux corollaires}
 
-\emph{Corollaire 1.} $I$ étant un ensemble quelconque d'indices, $E$ un espace de Hilbert, on a un isomorphisme canonique
+\emph{Corollaire 1} $I$ étant un ensemble quelconque d'indices, $E$ un \struck{indice} espace de Hilbert, on a un isomorphisme canonique
 \[
   \text{(12)}\qquad l^{2}(I) \otimes^{(2)} E = l^{2}_{E}(I)
 \]
-\uncertain{où} \uncertain{le} \uncertain{dernier} \uncertain{membre} \uncertain{est} \uncertain{l'espace} \struck{\ill{}} \uncertain{familles} \add{\uncertain{de carré sommable}} \note{« familles » est souligné ou biffé ; « de carré sommable » en interligne} $(a_i)_{i \in I}$ d'éléments de $E$, \struck{\ill{}} (\uncertain{muni} \struck{\ill{}} \add{\uncertain{produit}} scalaire $((x_i), (y_i)) = \sum (x_i, y_i)$).
+où le deuxième membre est l'espace \struck{de Banach} des \struck{\ill{}} familles $(x_{i})_{i \in I}$ \add{de carré sommable} d'éléments de $E$, \struck{de carré \ill{}} muni \struck{\ill{}} du produit scalaire $((x_{i}),(y_{i})) = \sum (x_{i},y_{i})$.
 
-\emph{Corollaire 2.} Soient $M$, $N$ deux espaces localement compacts, \uncertain{munis} de mesures positives $\mu$, $\nu$, alors on a un isomorphisme canonique d'espaces hilbertiens
+\emph{Corollaire 2} Soient $M$, $N$ deux espaces loc\supplied{alement} compacts, munis de mesures positives $\mu$, $\nu$. Alors on a un isomorphisme canonique d'espaces hilbertiens
 \[
   \text{(13)}\qquad L^{2}(\mu) \otimes^{(2)} L^{2}(\nu) = L^{2}(\mu \otimes \nu)
 \]
-(où $\mu \otimes \nu$ est la \uncertain{mesure} produit \ill{} sur $M \times N$). En effet, \uncertain{on a un} \uncertain{isomorphisme canonique} : $L^{2}(\mu \otimes \nu) = L^{2}_{L^{2}(\nu)}(\mu)$. En \uncertain{particularisant} $L^{2}(\mu)$ et $L^{2}(\nu)$ à $l^{2}(I)$ et $l^{2}(J)$, \uncertain{on} retrouve la prop. 1. \struck{\ill{}}
+(où $\mu \otimes \nu$ est la mesure produit \add{de $\mu$ par $\nu$} sur $M \times N$). En effet, on a un isomorphisme canonique $L^{2}(\mu \otimes \nu) = L^{2}_{L^{2}(\nu)}(\mu)$. En spécialisant $L^{2}(\mu)$ et $L^{2}(\nu)$ à $l^{2}(I)$ et $l^{2}(J)$, on retrouve la prop. 1.
 
-Soient maintenant $E$ et $F$ deux espaces de Hilbert, \ill{} \ill{} à $E' = \bar{E}$, \struck{\ill{}} il y a un \uncertain{isomorphisme} \uncertain{naturel} de $\bar{E} \otimes F$ sur l'espace des applications \struck{\ill{}} \uncertain{continues} de rang fini de $E$ dans $F$, \uncertain{donné} par
+Soient maintenant $E$ et $F$ deux espaces de Hilbert, en vertu de $E' = \overline{E}$, \struck{l'espace des} il y a un isomorphisme naturel de $\overline{E} \otimes F$ sur l'espace des opérateurs \struck{\ill{}} continus de rang fini de $E$ dans $F$, donné par
 \[
-  \text{(14)}\qquad (\bar{a} \otimes b).x = (x, a).b
+  \text{(14)}\qquad (\overline{a} \otimes b).x = (x,a).b
 \]
-\note{suivi d'un point d'exclamation}
 
 \page{51}
-\struck{\uncertain{Montrons} \uncertain{que} \ill{}} \struck{\ill{}} \struck{(15) \ill{}} \struck{\uncertain{Comme} \ill{}} \note{quatre lignes biffées en tête de page} \uncertain{Formule} \uncertain{qui} \uncertain{permet} \uncertain{d'écrire}, \struck{\ill{}} \add{\uncertain{lorsque}} $u = \bar{a} \otimes b$ :
+\struck{Montrons que \ill{} $u \in E$} Formule qui peut s'écrire, en \struck{\ill{}} \add{posant} $u = \overline{a} \otimes b$ \struck{Montrons} \struck{On a de plus} \note{plusieurs lignes biffées, avec un premier numéro (15)}
 \[
-  \text{(15)}\qquad (ux, y) = (u,\; \bar{x} \otimes y)
+  \text{(15)}\qquad (ux,y) = (u, \overline{x} \otimes y)
 \]
-(\uncertain{dans} le \uncertain{second} \uncertain{membre}, \struck{\ill{} (15) \uncertain{la} \uncertain{seconde}} \uncertain{on} \uncertain{prend} \uncertain{le} \uncertain{produit} \ill{} \uncertain{dans} l'espace préhilbertien $\bar{E} \otimes F$), formule qui \uncertain{reste} \uncertain{valable} \add{\uncertain{par linéarité}} \struck{\uncertain{pour} \ill{}} $u \in \bar{E} \otimes F$. \uncertain{On} \uncertain{en} \uncertain{conclut} \struck{\ill{}}
+\struck{\ill{} le second} (dans le second membre, on prend le produit scalaire dans l'espace préhilbertien $\overline{E} \otimes F$), formule qui restera valable \add{par linéarité} pour tout $u \in \overline{E} \otimes F$. On en conclut que
 \[
-  |(ux, y)| \leq \|u\|_2\, \|\bar{x} \otimes y\|_2 = \|u\|_2\, \|\bar{x}\|\, \|y\| = \|u\|_2\, \|x\|\, \|y\|,
+  |(ux,y)| \leq \|u\|_{2} \|\overline{x} \otimes y\|_{2} = \|u\|_{2} \|\overline{x}\| \|y\| = \|u\|_{2} \|x\| \|y\|,
 \]
-d'où résulte que l'opérateur \uncertain{défini} \uncertain{par} $u$ \uncertain{a} \uncertain{une} norme $\leq \|u\|_2$. Par suite, l'application $u \to \tilde{u}$ de $\bar{E} \otimes F$ dans $L(E,F)$ se prolonge \uncertain{par} \uncertain{continuité} en une application linéaire continue de \struck{$\bar{E} \otimes$} norme $\leq 1$ de $\bar{E} \otimes^{(2)} F$. Cette application est d'ailleurs biunivoque, car si $(e_i)_{i \in I}$ est une base orthonormale dans $E$ \note{en interligne : « $(\bar{e}_i)$ une base orthonormale dans $\bar{E}$ »}, $(f_j)_{j \in J}$ une base orthonormale dans $F$, alors $\bar{E} \otimes^{(2)} F$ s'identifie à l'espace \struck{\ill{}} des matrices \uncertain{infinies} $u = (u_{ij})_{(i,j) \in I \times J}$ \uncertain{qui} \uncertain{sont} de carré sommable \add{(prop. 1)}, et il \uncertain{est} \struck{\ill{}} \add{\uncertain{trivial}} que l'opérateur $\tilde{u}$ \uncertain{défini} par $u$ a \add{\uncertain{pour}} \uncertain{la} matrice $(u_{ij})$, donc $u$ est nul si cet opérateur est nul. \struck{Nous ne distinguerons pas par la notation \uncertain{entre} les $u \in$ $\bar{E} \otimes^{(2)} F$ et les opérateurs qu'ils définissent}
+d'où résulte que l'opérateur défini par $u$ a une norme $\leq \|u\|_{2}$. Par suite, l'application $u \to \widetilde{u}$ de $\overline{E} \otimes F$ dans $L(E,F)$ se prolonge par continuité en une application linéaire continue de \struck{$\overline{E} \otimes$} norme $\leq 1$ de $\overline{E} \otimes^{(2)} F$. Cette application est d'ailleurs biunivoque, car si $(e_{i})_{i \in I}$ est une base orthonormale dans $E$ \add{(donc aussi dans $\overline{E}$)}, $(f_{j})_{j \in J}$ une base orthonormale dans $F$, alors $\overline{E} \otimes^{(2)} F$ s'identifie à l'espace \struck{\ill{}} des matrices infinies $u = (u_{ij})_{ij \in I \times J}$ qui sont de carré sommable \add{(prop. 1)}, et il est \struck{évident} \add{trivial} que l'opérateur défini par $u$ a \add{pour} \struck{la} matrice $(u_{ij})$, donc $u$ est nul si cet opérateur est nul. \struck{Nous ne distinguerons pas par la suite entre les $u \in \overline{E} \otimes^{(2)} F$ et les op. qu'ils définissent}
 
-\emph{Définition 2.} Soient $E$ et $F$ deux espaces de Hilbert. On appelle opérateur de Hilbert-Schmidt de $E$ dans $F$ \struck{\ill{}} toute \uncertain{application} linéaire de $E$ dans $F$ défini par \uncertain{un} \uncertain{élément} de $\bar{E} \otimes^{(2)} F$. L'ensemble de ces opérateurs, muni de la structure
+\emph{Définition 2} Soient $E$ et $F$ deux espaces de Hilbert. On appelle op. de H.-S. de $E$ dans $F$, \struck{\ill{}} les applications linéaires de $E$ dans $F$ définies par des éléments de $\overline{E} \otimes^{(2)} F$. L'espace de ces op., \struck{\ill{}} muni de la structure
 \note{la phrase se poursuit page 52}
 
 \page{52}
-hilbertienne \uncertain{déduite} de celle de $\bar{E} \otimes^{(2)} F$ \uncertain{par} \uncertain{transport} de \uncertain{structure}, \uncertain{est} \uncertain{ainsi} noté $L^{(2)}(E,F)$ \note{en interligne : « $L^{(2)}(E)$ si $F = E$ »} ; \uncertain{La} \uncertain{norme} de Hilbert-Schmidt, \uncertain{d'un} \uncertain{élément} $u \in L^{(2)}(E,F)$ \uncertain{est} \uncertain{notée} $\|u\|_2$. On a \struck{\ill{}} donc
+hilbertienne déduite de celle de $\overline{E} \otimes^{(2)} F$ par transport de structure, est aussi noté $L^{(2)}(E,F)$, \add{ou $L^{(2)}(E)$ si $F = E$.} La norme de \struck{\ill{}} l'élément $u \in L^{(2)}(E,F)$ est notée $\|u\|_{2}$. On a \struck{évidemment} donc
 \[
-  \text{(16)}\qquad \|u\|_{\infty} \leq \|u\|_2
+  \text{(16)}\qquad \|u\|_{\infty} \leq \|u\|_{2}
 \]
-Les opérateurs de Hilbert-Schmidt de $E$ dans $F$ sont des applications compactes, \uncertain{car} \uncertain{limites} dans $L(E,F)$ \uncertain{d'opérateurs} de \uncertain{rang} \uncertain{fini}. \ill{} \ill{} \struck{\ill{}} les \uncertain{matrices} $(u_{ij})$ \ill{} \ill{} \ill{} \uncertain{bases} \ill{} \ill{} \ill{} \uncertain{op.} $u$ \ill{} orthonormales $(e_i)$, $(f_j)$, \struck{\ill{}} de \uncertain{carré} \uncertain{sommable} (\uncertain{matrices} \uncertain{dites} \uncertain{aussi} de H.-S.), \add{et on a \uncertain{alors} $\|u\|_2 = \bigl(\sum |u_{ij}|^{2}\bigr)^{1/2}$}. \uncertain{Pour} la \uncertain{suite}, \uncertain{nous} \uncertain{identifions} $\bar{E} \otimes^{(2)} F$ et $L^{(2)}(E,F)$.
+Les op. de Hilbert-Schmidt de $E$ dans $F$ sont des applications compactes, car limites dans $L(E,F)$ d'op. de rang fini. Ce sont \struck{\ill{} donc ceux dont} aussi exactement les op. $u$ dont les matrices $(u_{ij})$, pour \ill{} bases orthonormales $(e_{i})$, $(f_{j})$, sont de carré sommable (matrices dites aussi de H.-S.), \add{et on a alors $\|u\|_{2} = (\sum |u_{ij}|^{2})^{1/2}$.} Par la suite, nous identifions $\overline{E} \otimes^{(2)} F$ et $L^{(2)}(E,F)$.
 
-\marginal{au crayon, en marge gauche, en oblique : « (\uncertain{mais} \uncertain{aussi} \ill{} $\|u\|$ \ill{} $\|\bar{u}\|$ \ill{}) »}
+\marginal{arranger \struck{(mettre \ill{})} ? \emph{Une \uncertain{proposition}}} \note{au crayon, en oblique, avec une accolade embrassant ce qui précède}
 
-\emph{Théorème 2.} \note{l'intitulé est surchargé d'un trait ondulé} Soient $E$ et $F$ deux espaces de Hilbert, soit $u$ une \struck{\uncertain{op. de} H.-S.} application linéaire continue de $E$ dans $F$. \note{accolade en marge gauche}
+\emph{Théorème 2} \note{l'intitulé est couvert d'un trait ondulé, avec un « 3 » griffonné en marge ; la suite le cite encore comme th. 2} Soient $E$ et $F$ deux espaces de Hilbert, soit $u$ une \struck{op. de H.-S.} \add{application linéaire continue de $E$ dans $F$} \struck{et soit $G$ un autre espace de Hilbert}
 
-1) Si $u$ est un opérateur de H.-S., \struck{\ill{}} il en est de même de $Au$ (resp. $uA$ \note{le $A$ est surchargé}) \uncertain{pour} \struck{\ill{}} application linéaire continue de $F$ dans \struck{\ill{}} un espace de Hilbert $G$ (resp. de $G$ dans $E$) ; et on a
+1) Si $u$ est un op. de H.-S., il en est de même de $Au$ (resp. $uA$) pour toute application linéaire continue \add{de $F$ dans} un espace de Hilbert $G$ \struck{\ill{}} (resp. de $G$ dans $E$), et on a
 \[
-  \text{(17)}\qquad \|Au\|_2 \leq \|A\|\,\|u\|_2 \qquad (\text{resp. } \|uA\|_2 \leq \|A\|\,\|u\|_2)
+  \text{(17)}\qquad \|Au\|_{2} \leq \|A\| \|u\|_{2} \quad (\text{resp. } \|uA\|_{2} \leq \|A\| \|u\|_{2})
 \]
-\note{encadré au crayon rouge ; un premier « (17) » est biffé au-dessous}
+\note{encadré au crayon rouge, un premier numéro biffé au-dessous ; de légers traits ondulés courent sur les bords du cadre}
 
-2) Pour que $u$ soit un opérateur de Hilbert-Schmidt, il faut et il suffit que $u^{*}$ soit un opérateur de H.-S. (\uncertain{de} $F$ \uncertain{dans} $E$), et alors $\|u\|_2 = \|u^{*}\|_2$ \note{encadré au crayon rouge ; « et alors … Plus précisément » est ajouté en interligne}. Plus précisément, (On a, pour $u, v \in L^{(2)}(E,F)$
+2) Pour que $u$ soit un op. de Hilbert-Schmidt, il faut et il suffit que $u^{*}$ soit un op. de H.-S. (de $F$ dans $E$) \add{et alors $\|u\|_{2} = \|u^{*}\|_{2}$. Plus généralement,} on a, pour $u,v \in L^{(2)}(E,F)$
 \[
-  \text{(18)}\qquad \struck{(u, v) = (v^{*}, u^{*})}
+  \text{(18)}\qquad (u,v) = (v^{*},u^{*})
 \]
-\note{ligne encadrée au crayon rouge puis biffée d'un trait ondulé ; suivie de « \uncertain{cor.} \ill{} \ill{} \uncertain{dans} $E$) »}
+\note{un épais trait ondulé couvre le cadre de crayon rouge, sans passer sur la formule : il semble annuler le cadre, non la formule, que la démonstration de la page 53 établit}
 
-\emph{Th. 3.} Soit $h = \sqrt{u^{*}u}$ \note{« $(u^{*}u)$ » en interligne} \ill{} Pour que $u$ soit un opérateur de H.-S., il faut et \uncertain{il} suffit \struck{\ill{} \uncertain{que} \ill{} soit \uncertain{de} \uncertain{carré} \uncertain{sommable}} \note{deux lignes biffées, avec « (") » en interligne} \uncertain{que} \uncertain{les} \uncertain{valeurs} \uncertain{propres} $(\rho_i)$ \uncertain{de} $u$ \uncertain{que} \uncertain{l'on} \uncertain{ait} $\sum \rho_i^{2} < +\infty$. Alors,
+\add{Th.} 3) Soit $h = \sqrt{u^{*}u}$ (op. hermitien positif dans $E$). Pour que $u$ soit un H.-S., il faut et suffit que \struck{($h$ soit \ill{})} \struck{les valeurs propres $(\rho_{i})$ de $h$ soit de carré sommable, et alors on a} $u$ soit c\supplied{om}p\supplied{a}ct et que l'on ait $\sum \rho_{i}(u)^{2} < +\infty$. Alors
 \[
-  \text{(19)}\qquad \|u\|_2 = \|h\|_2 = \Bigl(\sum \rho_i^{2}\Bigr)^{1/2}
+  \text{(19)}\qquad \|u\|_{2} = \|h\|_{2} = \Bigl(\sum \rho_{i}^{2}\Bigr)^{1/2}
 \]
-\note{encadré au crayon rouge ; le terme médian est relu $\|h\|_2$ (une lettre à hampe, sans astérisque, sous une trace de crayon rouge), là où la première passe donnait $\|u^{*}\|_2$ ; lecture non vérifiée par un lecteur}
+\note{encadré au crayon rouge ; une trace rouge couvre le $h$}
 
-\struck{\ill{}} \emph{Corollaire 1.} $u$ H.-S. $\Longleftrightarrow$ $u^{*}u$ Fredholm, et on a $\|u\|_2 = \sqrt{\operatorname{Tr} \struck{\ill{}}\, u^{*}u} = \sqrt{\|u^{*}u\|_1}$.
+\struck{On peut aussi remplacer $h$ par $\sqrt{uu^{*}}$}
 
-\marginal{en marge gauche, en oblique, l'amorce du même énoncé : « Corollaire », « $u$ H.-S. $\Longrightarrow$ », « $\|u\|_1$ » ; au crayon, au-dessous : « (\uncertain{Caractérisation} \ill{}) »}
+\emph{Corollaire 1} $u$ H.-S. $\Longleftrightarrow$ $|u|$ H.-S. \quad alors $\|u\|_{2} = \|\,|u|\,\|_{2}$ \note{écrit en oblique dans la marge du bas, devant le corollaire 2}
+
+\emph{Corollaire 2} $u$ H.-S. $\Longleftrightarrow$ $u^{*}u$ Fredholm, et on a $\|u\|_{2} = \sqrt{\operatorname{Tr} u^{*}u} = \sqrt{\|u^{*}u\|_{1}}$
+
+\marginal{(Caractérisation spectrale) ?} \note{au crayon, à la hauteur du 3)}
 
 \page{53}
-\emph{Démonstration.} \struck{Il suffit} 1) Prouvons par exemple que $Au$ est un opérateur de Hilbert-Schmidt si $u$ l'est, et que \struck{\ill{}} $\|Au\|_2 \leq \|A\|\,\|u\|_2$. En effet, soit $(e_i)$ une base orthonormale dans $E$, on a \struck{$\sum \|Aue_i\|$} $\sum \|Aue_i\|^{2} \leq \struck{\ill{}} \sum \|A\|^{2} \struck{\ill{}} \|ue_i\|^{2} = \|A\|^{2} \sum \|ue_i\|^{2}$, d'où \struck{\ill{}} \struck{\uncertain{résulte} \uncertain{aussitôt}} l'assertion \ill{} \ill{} \ill{} \struck{$\sum \|ue_i\|^{2}$ \ill{}} \ill{} \ill{} (?). \struck{\ill{}} \note{plusieurs lignes biffées} 2) \struck{\uncertain{On} \uncertain{a} \ill{} \ill{}} \ill{} \uncertain{canonique} de $\bar{E} \otimes^{(2)} F$ sur $\overline{\bar{E} \otimes^{(2)} F}$, \uncertain{espace} qui \ill{} \uncertain{s'identifie} à $\bar{\bar{E}} \otimes^{(2)} \bar{F}$ (\uncertain{formule} 8) $= E \otimes^{(2)} \bar{F}$, donc \ill{} \ill{} \uncertain{canoniquement} \uncertain{isomorphe} à $\bar{F} \otimes^{(2)} E$. \struck{\ill{}} \add{\uncertain{En} \uncertain{d'autres} \uncertain{termes}}, on a un isomorphisme \uncertain{d'espaces} de Hilbert de \struck{$\bar{E} \otimes F$} $\overline{L^{(2)}(E,F)}$ \note{une barre de conjugaison surmonte $L^{(2)}(E,F)$, et plus bas le $u$ de $\bar{u} \to u^{*}$} sur $L^{(2)}(F,E)$, et on vérifie aussitôt que cette application est donnée par $\bar{u} \to u^{*}$ ($u \in L^{(2)}(E,F)$), d'où 2).
+\emph{Démonstration} \struck{Il suffit} 1) Prouvons \struck{\ill{}} que $Au$ est un op. de Hilbert-Schmidt si $u$ l'est, et que \struck{$\|Au\|_{2} \leq$} $\|Au\|_{2} \leq \|A\| \|u\|_{2}$. En effet, soit $(e_{i})$ une base orthonormale dans $E$, on a \struck{$\sum \|ue_{i}\|$} $\sum \|Aue_{i}\|^{2} \leq \sum \|A\|^{2} \|ue_{i}\|^{2} = \|A\|^{2} \sum \|ue_{i}\|^{2}$, d'où \struck{\ill{}} notre assertion. L'assertion analogue pour $uA$ en résultera par transposition, compte tenu de 2). \struck{Si $\sum \|ue_{i}\|^{2}$ est fini, \ill{} $\sum$ \ill{}} \note{deux lignes biffées, le texte définitif écrit au-dessus}
 
-3) On sait \uncertain{qu'on} \uncertain{a} $u = Uh$, où $U$ est une application partiellement isométrique de $E$ dans $F$, et $h = Vu$, où $V$ est une application partiellement isométrique de $F$ dans $E$. On en conclut, \uncertain{en vertu de} 1), que \struck{\ill{}} \add{\uncertain{si} \uncertain{l'un} \uncertain{des}} op. $u$ et $h$ est de H.-S., il en est de même de \uncertain{l'autre}, \struck{et \uncertain{inversement} \ill{}} \add{\uncertain{et} \ill{} \uncertain{normes} de H.-S. \ill{} \ill{}} \ill{}, d'où \uncertain{en} \struck{\uncertain{effet}} \add{\uncertain{fait}} $\|u\|_2 = \|h\|_2$. \struck{\uncertain{D'autre} \uncertain{part},}, pour que $h$ soit \struck{\ill{}} de Hilbert-Schmidt, il faut \uncertain{d'abord} que $h$ \uncertain{soit} \uncertain{compact}. Alors on sait
+2) \struck{On a \ill{} un} antiisomorphisme \note{le trait passe aussi sur ce mot, que la suite de la phrase suppose} canonique de $\overline{E} \otimes^{(2)} F$ sur $\overline{\overline{E} \otimes^{(2)} F}$, espace qui peut s'identifier à $\overline{\overline{E}} \otimes^{(2)} \overline{F}$ (formule 8) $= E \otimes^{(2)} \overline{F}$, donc espace lui-même canoniquement isomorphe à $\overline{F} \otimes^{(2)} E$. \struck{\ill{}} En d'autres termes, on a un isomorphisme d'espaces de Hilbert de \struck{$\overline{\overline{E} \otimes F}$} $\overline{L^{(2)}(E,F)}$ sur $L^{(2)}(F,E)$, et on vérifie aussitôt que cette application est donnée par $\overline{u} \to u^{*}$ ($u \in L^{(2)}(E,F)$), d'où 2).
+
+3) On sait qu'on a $u = Uh$, où $U$ est une application partiellement isométrique de $E$ dans $F$, et $h = Vu$, où $V$ est une application partiellement isométrique de $F$ dans $E$. On en conclut, \struck{\ill{}} en vertu de 1), que \struck{\ill{}} si l'un des op. $u$ et $h$ est de H.-S., il en est de même de l'autre, \struck{et leurs normes sont égales} et a une norme de H.-S. \uncertain{au plus} égale, d'où en \struck{effet} fait $\|u\|_{2} = \|h\|_{2}$. \struck{On} D'autre part, \struck{\ill{}} pour que $h$ soit un Hilbert-Schmidt, il faut d'abord que $h$ soit c\supplied{om}p\supplied{a}ct. Alors on sait
 \note{la phrase se poursuit page 54}
 
 \page{54}
-\uncertain{qu'il} \uncertain{y} \uncertain{a} une base orthonormale \uncertain{convenable} dans $E$, \ill{} \ill{} \ill{} \ill{} \uncertain{forme} \uncertain{d'une} matrice diagonale ; \struck{\ill{}} \add{alors} les \uncertain{termes} \uncertain{diagonaux} \struck{\ill{}} \ill{} \ill{} \uncertain{sont} les valeurs propres $(\rho_i)$ de $h$. \uncertain{On} \uncertain{sait} \uncertain{alors} que $h$ est de H.-S. si et seulement si \uncertain{cette} \uncertain{matrice} est de carré sommable, i.e. si $\bigl(\sum |\rho_i|^{2}\bigr)^{1/2} < +\infty$, et \uncertain{qu'on} \uncertain{a} alors $\|h\|_2 = \bigl(\sum \rho_i^{2}\bigr)^{1/2}$. Le th. \uncertain{2} \note{le chiffre se lit « 2 » plutôt que « 3 » : c'est le 3) du Théorème 2, renuméroté « Th. 3 » en marge de la page 52} est \uncertain{ainsi} \uncertain{complètement} démontré.
+que, \uncertain{pour} une base orthonormale \emph{convenable} dans $E$, $h$ se met sous forme d'une matrice \emph{diagonale} ; \struck{\ill{}} \add{alors} les termes diagonaux \struck{sont} non nuls sont les valeurs propres \add{non nulles $(\rho_{i})$} de $h$. On sait alors que $h$ est de H.-S. si et seulement si cette matrice est de carré sommable, i.e. si $(\sum \rho_{i}^{2})^{1/2} < +\infty$, et qu'on a alors $\|h\|_{2} = (\sum \rho_{i}^{2})^{1/2}$. Le th. 2 est par là complètement démontré.
 
 Les relations entre opérateurs de H.-S. et opérateurs de Fredholm sont exprimées dans le
+\note{un trait sépare cette phrase de l'énoncé, qu'une boucle entoure à partir de la marge}
 
-\emph{Th 3.} \note{ce théorème porte le même numéro que le Th. 3 de la page 52 ; le « 3 » est surchargé} Soient $E$ et $F$ deux espaces de Hilbert. L'application linéaire canonique de $\bar{E} \mathbin{\widehat{\otimes}} F$ \note{le signe porte ici un chapeau, $\widehat{\otimes}$, et non le « (2) » du produit hilbertien} dans $L(E,F)$ est biunivoque. Pour qu'une application linéaire $u$ de $E$ dans $F$ soit application de Fredholm, il faut et il suffit que $h = \sqrt{u^{*}u}$ le soit \struck{\uncertain{Pour}} Pour ceci, il faut et il suffit que $h$ \uncertain{soit} \uncertain{compact} et \uncertain{que} \uncertain{la} \uncertain{suite} $(\rho_i)$ \uncertain{de} \uncertain{ses} \uncertain{valeurs} \uncertain{propres} \struck{\ill{}} \uncertain{soit} \struck{\ill{} \uncertain{valeurs} \uncertain{propres} de $h$,} \uncertain{sommable}, et alors on a \struck{\ill{} $\sum \rho_i < +\infty$, et alors \uncertain{on} \uncertain{a}} \note{la seconde ligne de cette phrase et le début de la troisième sont biffés, la première tachée de rouge ; accolade en marge gauche sur l'énoncé} \struck{\ill{}}
+\emph{Th. 3} \note{le même numéro que « Th. 3) » de la page 52} Soient $E$ et $F$ deux espaces de Hilbert. L'application linéaire canonique de $\overline{E} \widehat{\otimes} F$ \note{avec un chapeau, et non le « (2) » du produit hilbertien} dans $L(E,F)$ est biunivoque. Pour qu'une application linéaire $u$ de $E$ dans $F$ soit application de Fredholm, il faut et il suffit que $h = \sqrt{u^{*}u}$ le soit. \struck{et si $(\lambda_{i})$ est la suite des valeurs propres de $h$, il faut et il suffit que $\sum \lambda_{i} < +\infty$, et alors on a} Pour ceci, il faut et il suffit que $h$ soit compact et la suite $(\rho_{i})$ de ses valeurs propres sommable, et alors on a
 \[
-  \text{(20)}\qquad \|u\|_1 = \|h\|_1 = \sum \rho_i
+  \text{(20)}\qquad \|u\|_{1} = \|h\|_{1} = \sum \rho_{i}
 \]
-On peut aussi y remplacer $h$ par $\sqrt{uu^{*}}$. \struck{\ill{}}
+On peut aussi y remplacer $h$ par $\sqrt{uu^{*}}$.
 
-Que $u$ et $h$ soient simultanément des \uncertain{opérateurs} de Fredholm, et $\|u\|_1 = \|h\|_1$, résulte du fait qu'on a $u = Uh$, $h = Vu$, avec $\|U\| \leq 1$, $\|V\| \leq 1$. \struck{\ill{}} Alors, $h$ sera un opérateur compact, \struck{\uncertain{s'il} \uncertain{en} \uncertain{est} \ill{}} donc \struck{$h = \sum \lambda_i\, \bar{a}_i \otimes a_i$} de la forme $\sum \rho_i\, \bar{a}_i \otimes a_i$ \note{le $\rho$ corrigé sur un $\lambda$}, où les $(a_i)$ forment un système orthonormal \add{\uncertain{dans} $E$} et \uncertain{où} les $\rho_i$ sont les valeurs propres de $h$. Soit $p_n$ le projecteur de $E$ sur l'espace engendré par les $a_1, \ldots, a_n$, on aura 
+\struck{\ill{} résulte}
+
+Que $u$ et $h$ soient simultanément des opérateurs de Fredholm, et $\|u\|_{1} = \|h\|_{1}$, résulte du fait qu'on a $u = Uh$, $h = Vu$, avec $\|U\| \leq 1$, $\|V\| \leq 1$. \struck{Si $h$ est \ill{}} \struck{$h = \sum \lambda_{i} \overline{a}_{i} \otimes a_{i}$} Alors, $h$ sera un opérateur compact, donc de la forme $\sum \rho_{i} \overline{a}_{i} \otimes a_{i}$, où les $(a_{i})$ forment un système orthonormal \add{dans $E$} et où les $\rho_{i}$ sont les valeurs propres de $h$. Soit $p_{n}$ la projection de $E$ sur l'espace engendré par les $a_{1}, \ldots, a_{n}$, on aura
 \[
-  \sum_{1}^{n} \rho_i = \operatorname{Tr} p_n h \leq \|p_n h\|_1 \leq \|h\|_1,
+  \sum_{1}^{n} \rho_{i} = \operatorname{Tr} p_{n}h \leq \|p_{n}h\|_{1} \leq \|h\|_{1},
 \]
-d'où $\sum \rho_i \leq \|h\|_1$. Réciproquement, supposons
+d'où $\sum \rho_{i} \leq \|h\|_{1}$. Réciproquement, supposons
 \note{la phrase se poursuit page 55}
 
-\marginal{en marge gauche, sideways, reliée par une boucle aux deux lignes biffées de l'énoncé : « \ill{} \uncertain{dans} \uncertain{2} \uncertain{premières} \ill{} ; \ill{} \uncertain{des} \uncertain{théorèmes} \ill{} ; \uncertain{d'où} \ill{} \uncertain{signalé} \uncertain{de} \uncertain{la} \uncertain{fin} \uncertain{des} ; § 1, N° 1, (\uncertain{petites} \uncertain{corrections}) » ; au crayon rouge, un « ? »}
+\marginal{La validité de la première \struck{partie} assertion du théorème a déjà été signalée à la fin du §2, N° 1, (\uncertain{petites} \uncertain{corrections})} \note{en marge gauche, dans le sens de la hauteur ; la parenthèse est soulignée au crayon rouge, un « ? » de même à côté}
+
+\marginal{N° 1}
 
 \page{55}
-$h$ \uncertain{compact} et la série de ses valeurs propres \note{« $(\rho_i)$ » en interligne} \uncertain{convergente}, on aura $h = \sum \rho_i\, \bar{a}_i \otimes a_i$, où $(a_i)$ \uncertain{est} orthonormal, d'où $\|h\|_1 \leq \sum \rho_i\, \|a_i\|^{2} = \sum \rho_i$ \note{le premier signe se lit « $\leq$ » plutôt que « $=$ » ; c'est l'inégalité inverse de celle de la page 54}, ce qui prouve que $h$ est \uncertain{op.} de Fredholm, et \uncertain{qu'on} a (20). On peut d'ailleurs remplacer $h$ par $h' = \sqrt{uu^{*}}$, \struck{\ill{}} \ill{} soit directement, soit par application du fait \struck{\uncertain{bien connu}} que \struck{\ill{}} \struck{\ill{}} \uncertain{si} \ill{} \uncertain{op.} \uncertain{compact} \uncertain{quelconque} \add{$\in L(E,F)$}, \uncertain{alors} $\sqrt{u^{*}u}$ et $\sqrt{uu^{*}}$ ont les mêmes valeurs propres \note{« les mêmes valeurs propres » est biffé puis récrit}. En effet si $(\lambda_i)$ \uncertain{sont} les valeurs propres de $h = \sqrt{u^{*}u}$, on aura $h = \sum \rho_i\, \bar{a}_i \otimes a_i$ et $u = Uh$, où $U$ est isométrique sur l'espace engendré par les $a_i$, d'où
+$h$ compact et la série \add{$(\rho_{i})$} de ses valeurs propres convergente, on aura $h = \sum \rho_{i} \overline{a}_{i} \otimes a_{i}$, où $(a_{i})$ est orthonormal \struck{est}, d'où $\|h\|_{1} \leq \sum \rho_{i} \|a_{i}\|^{2} = \sum \rho_{i}$, ce qui prouve que $h$ est op. de Fredholm, et qu'on a (20). On peut d'ailleurs remplacer \struck{$h$ par} $h = \sqrt{u^{*}u}$ par $h' = \sqrt{uu^{*}}$, \ill{} on voit soit directement, soit par application du fait \add{bien connu} que \add{si $u$ \uncertain{est}} \struck{\ill{}} \emph{un op. compact quelconque} (\add{\uncertain{de} $L(E,F)$}), \emph{alors} $\sqrt{u^{*}u}$ et $\sqrt{uu^{*}}$ \emph{ont les mêmes valeurs propres}. En effet, si $(\lambda_{i})$ sont les valeurs propres de $h = \sqrt{u^{*}u}$, on aura $h = \sum \rho_{i} \overline{a}_{i} \otimes a_{i}$ et $u = Uh$, où $U$ est isométrique sur l'espace engendré par les $a_{i}$, d'où $u = \sum \rho_{i} \overline{a}_{i} \otimes b_{i}$, où $(b_{i}) = (Ua_{i})$ forme un système orthonormal \add{dans $F$}. On en \struck{conclut} tire $u^{*} = \sum \rho_{i} \overline{b}_{i} \otimes a_{i}$, et
 \[
-  u = \sum \rho_i\, \bar{a}_i \otimes b_i,
+  uu^{*} = \sum_{ij} \rho_{i}\rho_{j} (a_{i},a_{j}) \overline{b}_{j} \otimes b_{i} = \sum_{i} \rho_{i}^{2} \overline{b}_{i} \otimes b_{i},
 \]
-où $(b_i) = (Ua_i)$ \uncertain{forme} un système orthonormal \add{dans $F$}. \struck{\ill{}} donc
+d'où
 \[
-  u^{*} = \sum \rho_i\, \bar{b}_i \otimes a_i, \quad \text{et}\quad uu^{*} = \sum_{i,j} \rho_i \rho_j\, (a_i, a_j)\, \bar{b}_j \otimes b_i = \sum \rho_i^{2}\, \bar{b}_i \otimes b_i,
+  \sqrt{uu^{*}} = \sum_{i} \rho_{i}^{2} \overline{b}_{i} \otimes b_{i},
 \]
+\note{ainsi sur la page, semble-t-il : un petit signe en exposant, tracé comme les autres « 2 » de ces lignes, suit $\rho_{i}$ ; ce qui précède donne $\sum_{i} \rho_{i} \overline{b}_{i} \otimes b_{i}$}
+
+\emph{Corollaire 1} Les op. de Fredholm de $E$ dans $F$ \struck{sont ceux de} sont \struck{ceux} les opérateurs compacts de la forme
 \[
-  \text{d'où}\quad \sqrt{uu^{*}} = \sum \rho_i\, \bar{b}_i \otimes b_i,
+  \text{(21)}\qquad u = \sum \rho_{i} \overline{a}_{i} \otimes b_{i}
+\]
+où $(a_{i})$ (resp. $(b_{i})$) est un système orthonormal dans $E$ (resp. $F$), et $(\rho_{i}) \in l^{1}$. On a $\|u\|_{1} = \sum \rho_{i}$.
+
+Comme $E' \widehat{\otimes} E \to L(E)$ est biunivoque, on peut parler de \emph{la trace d'un op. de Fredholm} dans l'espace de Hilbert $E$. \struck{On aura donc} La formule (20) peut s'écrire aussi
+\[
+  \text{(22)}\qquad \|u\|_{1} = \operatorname{Tr} \sqrt{u^{*}u} = \operatorname{Tr} \sqrt{uu^{*}}
+\]
+\note{le second chiffre du numéro est surchargé}
+
+\emph{Corollaire 2} Si $u$ est un op. de Fredholm de $E$ dans $F$, on a
+\[
+  \text{(22)}\qquad \|u\|_{1} = \sup_{\|A\| \leq 1} |\operatorname{Tr} A \circ u| \qquad (A \in L(F,E))
+\]
+\note{le numéro est cerclé et se lit (22), comme celui de la formule précédente ; la page 56 cite cette formule-ci sous le numéro (22). Le (23) est en marge}
+(En effet, le dual de $E' \widehat{\otimes} F$ est $B(E',F) \approx L(F,E)$)
+
+\struck{\ill{}} Les relations \add{\uncertain{importantes}} entre opérateurs de Fredholm et op. de H.-S. sont incluses dans l'important
+
+\emph{Th. 4} Soient \struck{$E$ et $F$ deux} \add{$E, F, G$ des} espaces de Hilbert, $u \in L^{(2)}(E,F)$, $v \in L^{(2)}(F,G)$. Alors $v \circ u \in L^{(1)}(E,G)$, et
+\[
+  \text{(24)}\qquad \|vu\|_{1} \leq \|v\|_{2} \|u\|_{2}
 \]
 
-\emph{Corollaire 1.} Les opérateurs de Fredholm de $E$ dans $F$ sont \uncertain{exactement} les \struck{\ill{}} opérateurs \ill{} de la forme
-\[
-  \text{(21)}\qquad u = \sum \rho_i\, \bar{a}_i \otimes b_i
-\]
-\note{le numéro est cerclé, la formule encadrée} où $(a_i)$ (resp. $(b_i)$) est un système orthonormal dans $E$ (resp. $F$), et $(\rho_i) \in l^{1}$. On a $\|u\|_1 = \sum \rho_i$. Comme $E' \mathbin{\widehat{\otimes}} E \to L(E)$ \note{le signe porte un chapeau, et le premier facteur un accent ou une barre mal formés ; la première passe donnait $\bar{E} \otimes^{(2)} E = L(E)$} est biunivoque, on \uncertain{peut} \uncertain{parler} de la \uncertain{trace} d'un \uncertain{op.} de Fredholm dans l'espace de Hilbert $E$ ; \struck{\ill{} 2. \uncertain{Tr} \uncertain{de} \ill{}} \struck{\ill{}} la formule (20) peut s'écrire aussi \note{« s'écrire aussi » en interligne}
-\[
-  \text{(22)}\qquad \|u\|_1 = \operatorname{Tr} \sqrt{u^{*}u} = \operatorname{Tr} \sqrt{uu^{*}}
-\]
-\note{le numéro est cerclé, la formule encadrée}
+\note{le « 4 » du numéro est corrigé ; formule encadrée au crayon rouge}
 
-\emph{Corollaire 2.} Si $u$ est un opérateur de Fredholm de $E$ dans $F$,
-\[
-  \text{(23)}\qquad \|u\|_1 = \sup_{\|A\| \leq 1} |\operatorname{Tr} Au| \qquad (A \in L(F,E))
-\]
-\note{le numéro est cerclé ; « $\|A\| \leq 1$ » est ajouté en interligne} (En effet , le dual de $E' \otimes F$ \note{ni chapeau ni « (2) » lisibles sur ce signe ; la première passe donnait $\otimes^{(2)}$, mais le dual indiqué, $B(E',F)$, est celui du produit tensoriel projectif} \uncertain{est} \ill{} $B(E', F) \approx L(F,E)$) \note{coche au crayon rouge} \struck{\ill{}} Les \uncertain{relations} \uncertain{entre} opérateurs de Fredholm et opérateurs de H.-S. \uncertain{sont} \uncertain{incluses} dans l'énoncé \ill{}
+\marginal{\struck{Conjuguant avec le Th. 2, formule (19), on trouve le \emph{Corollaire 3} Pour que $u$ soit un op. de H.-S., il faut et il suffit que $u^{*}u$ soit un op. de Fredholm, et alors on a (23) $\|u\|_{2} = \sqrt{\operatorname{Tr}(u^{*}u)} = \sqrt{\|u^{*}u\|_{1}}$}} \note{en marge gauche, dans le sens de la hauteur, barré de longs traits ; l'énoncé est passé au bas de la page 52, corollaire 2}
 
-\emph{Th. 4.} Soient $E$, $F$, $G$ des espaces de Hilbert, $u \in L^{(2)}(E,F)$, $v \in L^{(2)}(F,G)$. Alors $vu \in L^{(1)}(E,G)$, et \struck{\ill{}}
-\[
-  \text{(24)}\qquad \|vu\|_1 \leq \|v\|_2\, \|u\|_2
-\]
-\note{le numéro est cerclé, la formule encadrée au crayon rouge}
-
-\marginal{en marge gauche, sideways, sur une dizaine de lignes, des corollaires en brouillon : « \uncertain{Utiliser} \uncertain{aussi} \ill{} ; \uncertain{Corollaire} 3 \ill{} \uncertain{par} \uncertain{le} \uncertain{th.} 2, \uncertain{puis} (19), \ill{} ; \uncertain{pour} \uncertain{que} $u$ \uncertain{soit} \ill{} \uncertain{que} $u^{*}u$ \uncertain{soit} \uncertain{un} \uncertain{opérateur} \uncertain{de} Fredholm, \uncertain{et} \uncertain{alors} (23) $\|u\|_2 = \sqrt{\operatorname{Tr}(u^{*}u)}$ ; \ill{} $= \sqrt{\|u^{*}u\|_1}$ ; \uncertain{Corollaire} \ill{} $L^{(1)}(E,F) = \bar{E} \otimes F \subset E' \otimes^{(2)} F$ \ill{} $L^{(2)}(E,F)$ \ill{} $L^{(1)}(E)$ \ill{} » ; le (23) de la marge n'est pas celui du corps de la page}
+\marginal{L'espace des applications de Fredholm de $E$ dans $F$ est noté $L^{(1)}(E,F)$, on a donc $L^{(1)}(E,F) \approx \overline{E} \widehat{\otimes} F = E' \widehat{\otimes} F$ \uncertain{canoniq}\supplied{uement}. Si $F = E$ on écrit \uncertain{simplement} $L^{(1)}(E)$} \note{au-dessous de la note barrée, reliée d'un trait à la phrase sur la trace}
 
 \page{56}
-De plus, si $u, v \in L^{(2)}(E,F)$, on a
+De plus, si $u,v \in L^{(2)}(E,F)$, on a
 \[
-  \text{(25)}\qquad (u, v) = \operatorname{Tr} uv^{*} = \operatorname{Tr} v^{*}u
+  \text{(25)}\qquad (u,v) = \operatorname{Tr} uv^{*} = \operatorname{Tr} v^{*}u
 \]
-\note{le numéro est cerclé, la formule encadrée}
 
-\emph{Démonstration.} Pour prouver (24), il suffit par raison de continuité \struck{\ill{}} de le prouver au cas où $u, v$ sont de rang fini (alors \struck{\uncertain{l'application}} \uncertain{par} \uncertain{prolongement} par continuité \uncertain{on} \uncertain{aura} une application bilinéaire de norme $\leq 1$ de $L^{(2)}(E,F) \times L^{(2)}(F,G)$ dans $L^{(1)}(E,G)$, qui \ill{} \uncertain{forcément} \struck{\ill{}} ne \uncertain{pourra} être que $(u,v) \to vu$). Or, \struck{on} d'après (22), on \uncertain{est} \uncertain{ramené} \ill{} à \uncertain{prouver} $|\operatorname{Tr} Avu| \leq \|v\|_2\, \|u\|_2$ pour $A \in L(G,E)$, $\|A\| \leq 1$. Comme $\|Av\|_2 \leq \|A\|\,\|v\|_2$ \struck{\ill{}} (formule (17)), on \uncertain{est} \uncertain{ramené} à \uncertain{prouver} $|\operatorname{Tr} wu| \leq \|w\|_2\, \|u\|_2$. \uncertain{En} \uncertain{posant} $w = v^{*}$ \note{« posons $w = v^{*}$ » en interligne} ($v \in \struck{\bar{E} \otimes F}$) \note{en interligne, cerné : « ($v \in E' \otimes F$) »}, $\|v\| = \|v^{*}\|_2$, on \struck{\ill{} $v$ \uncertain{par} $v^{*}$ \ill{}} \add{\uncertain{est} \ill{} \uncertain{ramené}} à \uncertain{prouver} $|\operatorname{Tr} v^{*}u| \leq \|v^{*}\|_2\, \|u\|_2$. Mais \uncertain{cela} résulte de la \uncertain{formule} (25), puisque $|(u,v)| \leq \|u\|_2\, \|v\|_2$. \struck{\uncertain{Reste}} Or la \uncertain{formule} (25) pour \uncertain{opérateurs} de rang fini est triviale : il suffit de la \uncertain{vérifier} pour 
+\emph{Démonstration} Pour prouver (24), il suffit \struck{par raison de continuité} de se borner au cas où $u,v$ sont de rang fini (alors \struck{l'application} par prolongement par continuité on aura une application bilinéaire de norme $\leq 1$ de $L^{(2)}(E,F) \times L^{(2)}(F,G)$ dans $L^{(1)}(E,G)$, qui manifestement ne pourra être que $(u,v) \to vu$). Or, \struck{$uv$} d'après (22) on est ramené \struck{\ill{}} à prouver $|\operatorname{Tr} Avu| \leq \|v\|_{2} \|u\|_{2}$ pour $A \in L(G,E)$, $\|A\| \leq 1$. Comme $\|Av\|_{2} \leq \|A\| \|v\|_{2}$ \struck{(prop. \quad )} (formule (17)) on est ramené à prouver $|\operatorname{Tr} wu| \leq \|w\|_{2} \|u\|_{2}$. En vertu de $\|v\| = \|v^{*}\|$, on peut \struck{\ill{} $v$ par $v^{*}$ \ill{}} \add{poser $w = v^{*}$} \struck{($v \in$ \ill{})} \add{($v \in E' \otimes F$)}, et on est ramené à prouver $|\operatorname{Tr} v^{*}u| \leq \|u\|_{2} \|v\|_{2}$. Mais cela résultera de la formule (25), puisque $|(u,v)| \leq \|u\|_{2} \|v\|_{2}$. \struck{\ill{}} Or la formule (25) pour opérateurs de rang fini est triviale : il suffit de la vérifier pour
 \[
-  u = \bar{a} \otimes b, \quad v = \bar{a}' \otimes b', \quad \text{d'où}\quad v^{*} = \bar{b}' \otimes a',
+  u = \overline{a} \otimes b, \quad v = \overline{a'} \otimes b', \quad \text{d'où}\quad v^{*} = \overline{b'} \otimes a',
 \]
 \[
-  v^{*}u = (b, b')\, \bar{a} \otimes a', \qquad \struck{uv^{*} = (a', a)\, \bar{b} \otimes \ill{}} \qquad \text{d'où}
+  v^{*}u = (b,b') \overline{a} \otimes a',
 \]
+\struck{$uv^{*} = (a,a') \overline{b} \otimes$} d'où \struck{Tr}
 \[
-  (u, v) = (\bar{a}, \bar{a}')\,(b, b') = \struck{(a^{*}, a')}\,(b, b'), \qquad \operatorname{Tr} v^{*}u = (a', a)\,(b, b').
+  (u,v) = (\overline{a},\overline{a'})(b,b') = (a',a)(b,b'), \qquad \operatorname{Tr} v^{*}u = (a',a)(b,b').
 \]
-\note{au-dessus du facteur biffé, en interligne : « $(a', a)$ »}
-Comme $\operatorname{Tr} v^{*}u = \operatorname{Tr} uv^{*}$ (\struck{\ill{}} \note{en interligne : « \uncertain{formule} \uncertain{de} »} \ill{} \uncertain{pour} \uncertain{2} \uncertain{traces}) (25) est \uncertain{démontré} pour $u, v$ de rang fini. \struck{\uncertain{Remarquons}} \uncertain{Ainsi} la première partie du th. est démontrée, donc aussi : la \uncertain{formule} (25), pour \struck{\uncertain{tout}} $u \in L^{(2)}(E,F)$, $v \in L^{(2)}(E,F)$, par \uncertain{prolongement} par continuité.
+\note{$(a',a)$ est écrit au-dessus d'un facteur biffé, $(a,a')$} Comme $\operatorname{Tr} v^{*}u = \operatorname{Tr} uv^{*}$ (\add{formule de} commutation pour la trace) (25) est démontré pour $u,v$ de rang fini. \struck{Par là,} Ainsi la première partie du Th. est démontrée, donc aussi la formule (25) pour tous $u \in L^{(2)}(E,F)$, $v \in L^{(2)}(E,F)$, par prolongement par continuité.
 
 \page{57}
-\emph{Corollaire 1.} Pour que $u \in L(E,F)$ soit \struck{\ill{}} de H.-S., il faut et il suffit que \struck{\ill{}} $vu$ soit opérateur de Fredholm pour \struck{tout} $v \in L^{(2)}(F,E)$. Alors \struck{Alors}
+\emph{Corollaire 1} Pour que $u \in L(E,F)$ soit \struck{\ill{}} de H.-S., il faut et il suffit que \struck{\ill{}} $vu$ soit op. de Fredholm pour tout $v \in L^{(2)}(F,E)$. \struck{\ill{}} \add{Alors}
 \[
-  \text{(26)}\qquad \|u\|_2 = \sup_{\|v\|_2 \leq 1} |\operatorname{Tr} vu| \qquad (v \in L^{(2)}(F,E))
+  \text{(26)}\qquad \|u\|_{2} = \sup_{\|v\|_{2} \leq 1} |\operatorname{Tr} vu| \qquad (v \in L^{(2)}(F,E))
 \]
-En effet, \uncertain{on a vu} \uncertain{que} la condition est nécessaire, et d'autre part la formule (25) s'écrit
-\[
-  \|u\|_2 = \sup_{\|w\|_2 \leq 1} |\operatorname{Tr} w^{*}u| \qquad (w \in L^{(2)}(E,F))
-\]
-ce qui résulte immédiatement de $\operatorname{Tr} w^{*}u = (u, w)$. Réciproquement, si $vu \in L^{(1)}(E,E)$ pour \struck{tout} $v \in L^{(2)}(F,E)$, l'application $v \to vu$ de $L^{(2)}(F,E)$ dans $L^{(1)}(E)$ \note{un signe biffé après $L^{(1)}(E)$, ici et deux lignes plus bas} est continue \uncertain{en vertu} du th. du \uncertain{graphe} fermé (\uncertain{car} elle est continue \uncertain{quand} $L^{(1)}(E)$ est \uncertain{muni} de la topologie induite par $L(E)$, \uncertain{qui} est \ill{} \ill{} \ill{}). Donc la forme \uncertain{linéaire} \struck{\ill{}} $w \to \operatorname{Tr} w^{*}u$ \note{le $w^{*}$ est corrigé} sur $\bar{E} \otimes^{(2)} F$ est continue, donc \uncertain{provient} d'un élément $u_0$ de $\bar{E} \otimes^{(2)} F$ par la \uncertain{formule} \struck{\ill{}} $\operatorname{Tr}(w^{*}u) = (u_0, w)$ ; \uncertain{faisant} $w = \bar{x} \otimes y$, on trouve que $(ux, y) = (u_0 x, y)$ pour \struck{tout} $x \in E$, $y \in F$, d'où $u = u_0$, d'où la \uncertain{conclusion}. 
 
-\emph{Corollaire 2.} Pour que $u \in L(E)$ soit opérateur de Fredholm, il faut et il suffit que $u = vw$, où $u, v \in L^{(2)}(E)$ \note{sic : $u, v$ sur la page, là où l'on attend $v, w$}, et on peut choisir $\|v\|_2 = \|w\|_2 = \sqrt{\|u\|_1}$ \note{les lettres $u$, $v$, $w$ se confondent dans cette ligne ; lecture d'après le sens ; accolade en marge gauche sur l'énoncé}. \uncertain{En} \uncertain{effet}, la suffisance \struck{\ill{}} \add{résulte du th. 4}, la nécessité \uncertain{se} \uncertain{voit} en \uncertain{écrivant} $u = Uh = UW^{2}$, où $W = \sqrt{h}$, on a \uncertain{manifestement} $\|W\|_2^{2} = \|h\|_1 = \|u\|_1$, et \uncertain{posant} $v = UW$, on \uncertain{aura} $\|v\|_2 \leq \|W\|_2$, et \struck{$\|u\|_1$} $u = vW$. On a d'ailleurs $\|v\|_2 = \|W\|_2$ ($= \sqrt{\|u\|_1}$), \uncertain{sinon} \struck{\ill{}} \uncertain{on} \uncertain{aurait} $\|u\|_1 \leq \|v\|_2\, \|W\|_2 < \|u\|_1$. \note{ainsi lu : la double inégalité, avec « $<$ » à droite, est ce qu'exige l'argument (si $\|v\|_2 < \|W\|_2$, alors $\|u\|_1 \leq \|v\|_2 \|W\|_2 < \|W\|_2^{2} = \|u\|_1$)}
-\note{la page s'arrête sur cette ligne}
+En effet, on a vu que la condition est nécessaire, et d'autre part la formule (25) s'écrit
+\[
+  \|u\|_{2} = \sup_{\|w\|_{2} \leq 1} |\operatorname{Tr} w^{*}u| \qquad (w \in L^{(2)}(E,F))
+\]
+ce qui résulte immédiatement de $\operatorname{Tr} w^{*}u = (u,w)$. Réciproquement, si $vu \in L^{(1)}(E,E)$ pour tout $v \in L^{(2)}(F,E)$, l'application $v \to vu$ de $L^{(2)}(F,E)$ dans $L^{(1)}(E)$ est continue en vertu du th. du graphe fermé, (car elle est continue quand $L^{(1)}(E)$ est muni de la topologie induite par $L(E)$, qui est séparée et moins fine). Donc la forme linéaire $\overline{w} \to \operatorname{Tr} w^{*}u$ \struck{\ill{}} sur $\overline{\overline{E} \otimes^{(2)} F}$ est continue, donc provient d'un élément $u_{0}$ de $\overline{E} \otimes^{(2)} F$ par la formule \struck{\ill{}} $\operatorname{Tr}(w^{*}u) = (u_{0},w)$ ; faisant $w = \overline{x} \otimes y$, on trouve que $(ux,y) = (u_{0}x,y)$ pour tout $x \in E$, $y \in F$, d'où $u = u_{0}$, d'où la conclusion.
+
+\emph{Corollaire 2} Pour que $u \in L(E)$ soit op. de Fredholm, il faut et il suffit que $u = vw$, où $u,v \in L^{(2)}(E)$ \note{sic, pour $v,w$}, \uncertain{et} on peut choisir $\|w\|_{2} = \|v\|_{2} = \sqrt{\|u\|_{1}}$.
+
+En effet, la suffisance \struck{est contenue} résulte du Th. 4, la nécessité se voit en écrivant $u = Uh = UW^{2}$, où $W = \sqrt{h}$, on a manifestement $\|W\|_{2}^{2} = \|h\|_{1} = \|u\|_{1}$, et posant $v = UW$, on aura $\|v\|_{2} \leq \|W\|_{2}$, et \struck{$\|u\|_{1}$} $u = vW$. On a d'ailleurs $\|v\|_{2} = \|W\|_{2}$ $(= \sqrt{\|u\|_{1}})$, \uncertain{autrement} on aurait $\|u\|_{1} \leq \|v\|_{2} \|W\|_{2} < \|u\|_{1}$.
+
+\marginal{\uncertain{supprimer}, on \ill{} \ill{} \ill{} Fredholm} \note{en marge gauche, au crayon très pâle, dans le sens de la hauteur, le long d'un trait qui descend du corollaire 1 à la fin de sa preuve}
 
 \section{Produits extérieurs hilbertiens. Applications : des inégalités diverses}
 
 \note{Titre de sa main, en tête de la page 58, numéroté « 3. ». La numérotation des formules repart de (1).}
 
 \page{58}
-Soient $E_1, \ldots, E_n$ n espaces de Hilbert. Alors on \uncertain{peut}, \uncertain{encore} sur leur produit tensoriel $\bigotimes^{(2)}_{1 \leq i \leq n} E_i$, \uncertain{introduire} un produit scalaire, donné sur les \uncertain{tenseurs} \uncertain{décomposables} par 
+Soient $E_{1},\ldots,E_{n}$ $n$ espaces de Hilbert. Alors on peut encore, sur leur produit tensoriel $\bigotimes_{1 \leq i \leq n} E_{i}$, introduire un produit scalaire, donné sur les tenseurs décomposables par
 \[
-  \text{(1)}\qquad (a_1 \otimes \cdots \otimes a_n,\; b_1 \otimes \cdots \otimes b_n) = (a_1, b_1) \cdots (a_n, b_n)
+  \text{(1)}\qquad (a_{1} \otimes \cdots \otimes a_{n}, b_{1} \otimes \cdots \otimes b_{n}) = (a_{1},b_{1}) \cdots (a_{n},b_{n})
 \]
-\uncertain{On} \uncertain{vérifie} \uncertain{comme} au N° 1 qu'on obtient là une forme sesquilinéaire \uncertain{qui} \uncertain{est} \uncertain{strictement} positive, \struck{\ill{}} \uncertain{d'où} \ill{} \struck{\ill{} \uncertain{appelé} produit tensoriel hilbertien des $E_i$, et} \note{ligne biffée, la fin enfermée dans une boucle ; en interligne : « $\bigotimes^{(2)}_{i \in I_\alpha}$ \ill{} »} \ill{} de Hilbert, \uncertain{complété} \ill{} \uncertain{noté} $\bigotimes^{(2)}_{1 \leq i \leq n} E_i$, ou $\bigotimes^{n\,(2)} E$ si \uncertain{tous} les $E_i$ sont \uncertain{identiques} à un \uncertain{même} \uncertain{espace} $E$. Si pour tout $i$, $(e^{i}_{\alpha_i})_{\alpha_i \in A_i}$ est une base orthonormale dans $E_i$, alors on obtient une base orthonormale $(e_\alpha)_{\alpha \in A}$ dans $\bigotimes^{(2)}_{1 \leq i \leq n} E_i$, où $A = A_1 \times \cdots \times A_n$, et pour $\alpha = (\alpha_1, \ldots, \alpha_n)$, on pose $e_\alpha = e^{1}_{\alpha_1} \otimes \cdots \otimes e^{n}_{\alpha_n}$.
+On vérifie comme au N° 1 qu'on obtient là une forme sesquilinéaire \struck{\ill{}} strictement positive. \struck{\ill{} $(e^{(\alpha)}_{i_{\alpha}})_{i_{\alpha} \in I_{\alpha}}$ est une base orthonormale \ill{}} L'espace \struck{\ill{}} de Hilbert complété \add{est appelé \emph{produit tensoriel hilbertien des $E_{i}$}, et} \struck{est} noté $\bigotimes^{(2)}_{1 \leq i \leq n} E_{i}$, ou $\bigotimes^{n\,(2)} E$ si tous les $E_{i}$ sont identiques à un même espace $E$. Si pour tout $i$, $(e^{i}_{\alpha_{i}})_{\alpha_{i} \in A_{i}}$ est une base orthonormale dans $E_{i}$, alors on obtient une base orthonormale $(e_{\alpha})_{\alpha \in A}$ dans $\bigotimes^{(2)}_{1 \leq i \leq n} E_{i}$, où $A = A_{1} \times \cdots \times A_{n}$, et pour $\alpha = (\alpha_{1},\ldots,\alpha_{n})$, on pose $e_{\alpha} = e^{1}_{\alpha_{1}} \otimes \cdots e^{n}_{\alpha_{n}}$.
 
-\struck{\uncertain{Soit} \ill{}} \add{\uncertain{Supposons} \uncertain{donnée}} \struck{\ill{}} \uncertain{deuxième} séquence $(F_i)_{1 \leq i \leq n}$ d'espaces de Hilbert, et soit pour tout $i$, $u_i$ une application linéaire continue de $E_i$ dans $F_i$, alors l'application $\bigotimes u_i$ de $\bigotimes_{1 \leq i \leq n} E_i$ dans $\bigotimes F_i$ est continue pour les \uncertain{normes} hilbertiennes, et \emph{de façon précise}
+\struck{Soit \ill{}} \add{Supposons donnée} une \struck{séq} deuxième séquence $(F_{i})_{i \leq n}$ d'espaces de Hilbert, et soit, pour tout $i$, $u_{i}$ une application lin. continue de $E_{i}$ dans $F_{i}$, alors l'application $\bigotimes_{1 \leq i \leq n} u_{i}$ de $\bigotimes E_{i}$ dans $\bigotimes F_{i}$ est continue pour les normes hilbertiennes, et \struck{\ill{}} \add{de façon précise}
 \[
-  \text{(2)}\qquad \|u_1 \otimes \cdots \otimes u_n\| \leq \|u_1\| \cdots \|u_n\|
+  \text{(2)}\qquad \|u_{1} \otimes \cdots \otimes u_{n}\| \leq \|u_{1}\| \cdots \|u_{n}\|
 \]
-Il suffit \uncertain{en effet} de le démontrer quand tous les $u_i$ sauf l'un sont l'identité, \struck{\uncertain{et} \uncertain{alors}} le résultat en découle \ill{}
+Il suffit en effet de le démontrer quand tous les $u_{i}$ sauf l'un sont l'identité, \struck{(alors le résultat en découle}
 \note{la phrase se poursuit page 59}
 
-\marginal{en marge gauche, sideways, sur plusieurs lignes : « \emph{l'associativité de l'opération} \ill{} ; $1 \leq \alpha < \beta \cdots < \gamma < n$, \ill{} ; \uncertain{avec} $(\bigotimes^{(2)}_{1 \leq i \leq \alpha} E_i) \otimes^{(2)} (\bigotimes^{(2)}_{\alpha < i \leq \beta} E_i) \otimes \cdots \otimes (\bigotimes^{(2)}_{\gamma < i \leq n} E_i)$ \ill{} ; \ill{} \uncertain{est} \uncertain{aussi} \uncertain{le} \uncertain{produit} \uncertain{tensoriel} \uncertain{hilbertien} : \uncertain{si} \ill{} \uncertain{de} $\bigotimes^{(2)} E_i$ \uncertain{à} \ill{} »}
+\note{la note de marge qui suit est écrite dans le sens de la hauteur, en deux blocs reliés par des traits}
+
+\marginal{Sur la formule (1), on voit aussitôt \emph{l'associativité} de l'opération de produit tensoriel hilbertien : si $1 \leq \alpha < \beta \cdots < \gamma < n$, on a un isomorphisme canonique de $\bigotimes^{(2)}_{1 \leq i \leq n} E_{i}$ avec $(\bigotimes^{(2)}_{1 \leq i \leq \alpha} E_{i}) \otimes^{(2)} (\bigotimes^{(2)}_{\alpha < i \leq \beta} E_{i}) \otimes^{(2)} \cdots \otimes^{(2)} (\bigotimes^{(2)}_{\gamma < i \leq n} E_{i})$. On voit de même que pour toute permutation $\sigma \in \mathfrak{S}_{n}$ de $[1,n]$, on a un isomorphisme canonique, noté encore $\sigma$, de $\bigotimes^{(2)}_{1 \leq i \leq n} E_{i}$ sur $\bigotimes^{(2)}_{1 \leq i \leq n} E_{\sigma i}$ \struck{noté encore $\sigma$}, donné sur les tenseurs décomposables par $\sigma(x_{1} \otimes \cdots \otimes x_{n}) = x_{\sigma 1} \otimes \cdots \otimes x_{\sigma n}$ (\emph{commutativité} du prod. tensoriel hilbertien)}
 
 \page{59}
-\struck{\uncertain{de} \uncertain{le} \uncertain{prouver} \uncertain{au} \uncertain{produit}, \uncertain{en} \uncertain{suivant} \ill{}} car on a $u_1 \otimes \cdots \otimes u_n = U_1 \circ \cdots \circ U_n$, où $U_i$ est le \struck{$u = 1 \otimes \cdots \otimes 1 \otimes \ill{}$} \note{ligne lourdement biffée} produit tensoriel de $n$ opérateurs, tous égaux à l'identité sauf le $i$-ème, \uncertain{qui} \uncertain{est} égal à $u_i$. \struck{\uncertain{Mais} \ill{} \uncertain{Prenons} \uncertain{par} \ill{}} Mais, \struck{\uncertain{le} \uncertain{produit} \uncertain{tensoriel} $u \otimes 1 \otimes \cdots \otimes 1$}, où $A \in L(E_1, F_1)$, \uncertain{identifions} $E_i$ à \uncertain{un} \uncertain{espace} $l^{2}(A_i)$, \ill{} $F_1$ \ill{} \ill{} $l^{2}(B_1)$, alors $\bigotimes^{(2)}_{1 \leq i \leq n} E_i$ est \uncertain{identifié} à \uncertain{l'espace} $l^{2}(A_1 \times \cdots \times A_n)$ \struck{et \ill{} $F_1 \otimes^{(2)} E_2 \otimes^{(2)} \cdots \otimes^{(2)} E_n$ est \uncertain{identifié} à \ill{} $l^{2}(A_1 \ldots$} \note{les quatre lignes de « $A \in L(E_1,F_1)$ » à « $F_1 \otimes E_2 \otimes \cdots$ » sont enfermées dans une longue boucle et barrées d'un trait en dents de scie, comme les blocs biffés des pages 41 et 47 ; la dernière est de plus biffée d'un trait droit} en vertu de l'associativité \uncertain{et} de la \uncertain{commutativité} du produit tensoriel hilbertien, on \struck{\ill{}} est ramené \uncertain{alors} au cas de deux facteurs $E_1$ et $E_2$, $F_1$ et $F_2 = E_2$, et \uncertain{où} $A_1 \in L(E_1, F_1)$, $A_2 = 1$. Mais alors, identifiant $E_1 \otimes^{(2)} E_2$ à $L^{(2)}(\bar{E}_1, E_2)$, $F_1 \otimes^{(2)} E_2$ à $L^{(2)}(\bar{F}_1, E_2)$, \struck{on est ramené à} on est ramené à prouver que pour $u \in L^{(2)}(\bar{E}_1, E_2)$, \uncertain{on} \uncertain{a} $u \circ {}^{t}\!A \in L^{(2)}(\bar{F}_1, E_2)$ \note{lecture incertaine de l'opérateur composé avec $u$ ; un $A$ affecté d'un signe, transposé ou adjoint}, et \uncertain{on a} $\|u\, {}^{t}\!A_1\|_2 \leq \|u\|_2\, \|{}^{t}\!A_1\|$, ce qui n'est en effet autre que la formule (17) du N° 1 \note{ainsi sur la page ; la formule (17) est celle du N° 2 ci-dessus}, \ill{} \ill{} \ill{}. Par suite, \struck{l'application $u_1 \otimes \cdots \otimes$} donc l'application $\bigotimes u_i$ \struck{\ill{}} se \struck{\ill{}} prolonge par continuité en une application de $\bigotimes^{(2)}_{1 \leq i \leq n} E_i$ dans $\bigotimes^{(2)} F_i$, \uncertain{notée} encore de la même façon. \note{après « façon », quelques mots au crayon pâle, non lus} \uncertain{Soit} \ill{} \uncertain{maintenant} $E$ un espace de Hilbert, considérons \struck{\ill{} espaces de Hilbert $E_i \ldots E_n$} $\bigotimes^{n\,(2)} E$. \struck{Posons encore \ill{}} Posons
+\struck{de proche en proche, en écrivant $u_{1} \otimes \cdots \otimes u$} car on a $u_{1} \otimes \cdots \otimes u_{n} = U_{1} \circ \cdots \circ U_{n}$, où $U_{i}$ est le \struck{$U_{i} = 1 \otimes \cdots$ \ill{} $\otimes \cdots \otimes 1$} produit tensoriel de $n$ opérateurs, tous égaux à l'identité sauf le $i$-ième, qui est égal à $u_{i}$. \struck{Mais identifiant les} \struck{Prenons \ill{}}
+
+\struck{le produit tensoriel $u \otimes 1 \otimes \cdots \otimes 1$, où $A \in L(E_{1},F_{1})$, identifions $E_{i}$ à un espace $l^{2}(A_{i})$, et $F$ à un espace $l^{2}(B_{1})$, alors $\bigotimes^{(2)}_{1 \leq i \leq n} E_{i}$ est identifié à l'espace $l^{2}(A_{1} \times \cdots \times A_{n})$ et $F_{1} \otimes^{(2)} E_{2} \otimes^{(2)} \cdots \otimes^{(2)} E_{n}$ est identifié à l'espace $l^{2}(A_{1}$} \note{bloc de quatre lignes cerné et barré d'un trait en dents de scie}
+
+Mais, en vertu de l'associativité et de la commutativité du produit tensoriel hilbertien, on est ramené alors au cas de deux facteurs $E_{1}$ et $E_{2}$, $F_{1}$ et $F_{2} = E_{2}$, et où $A_{1} \in L(E_{1},F_{1})$, $A_{2} = 1$. Mais alors, identifiant $E_{1} \otimes^{(2)} E_{2}$ à $L^{(2)}(E_{1}',E_{2})$, $F_{1} \otimes^{(2)} E_{2}$ à $L^{(2)}(F_{1}',E_{2})$, \struck{on est ramené à} on est ramené à prouver que pour $u \in L^{(2)}(E_{1}',E_{2})$, \uncertain{avec} $u$ de rang fini, on a $\|u\,{}^{t}\!A_{1}\|_{2} \leq \|u\|_{2} \|{}^{t}\!A_{1}\|$, ce qui n'est en effet autre que la \struck{formule} deuxième formule (17) du N° 1 \note{sic ; (17) est la formule du N° 2, page 52}, aux notations près. Par suite, \struck{l'application $u_{1} \otimes \cdots \otimes$} \add{on a bien (2),} donc l'application $\bigotimes_{1 \leq i \leq n} u_{i}$ \struck{\ill{}} se \struck{transfo} prolonge par continuité en une application de $\bigotimes^{(2)}_{1 \leq i \leq n} E_{i}$ dans $\bigotimes^{(2)}_{1 \leq i \leq n} F_{i}$, notée encore de la même façon. \emph{Propriétés usuelles}, \ill{} notables \note{ces derniers mots au crayon pâle}
+
+\struck{Soient toujours $n$ espaces de Hilbert $E_{1} \ldots E_{n}$.} Soit maintenant $E$ un espace de Hilbert, considérons $\bigotimes^{n\,(2)} E$, \struck{Posons encore} Posons
 \[
-  \text{(3)}\qquad a_n = \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_n} \varepsilon_\sigma\, \sigma
+  \text{(3)}\qquad a_{n} = \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_{n}} \varepsilon_{\sigma} \sigma
 \]
-\note{le $\varepsilon_\sigma$ est marqué au crayon rouge ; le groupe symétrique est un S gothique} où le \ill{} du \uncertain{deuxième} membre est considéré comme \ill{} \uncertain{d'opérateur} de \uncertain{symétrie} dans $\bigotimes^{n\,(2)} E$ \note{« $\otimes$ » avec « $n$ » et « (2) » en exposant} ($\varepsilon_\sigma$ \uncertain{signature} de la permutation $\sigma$). \struck{\ill{}} \uncertain{au} \uncertain{calcul}, on \uncertain{trouve} \ill{} :
+où la somme du deuxième membre est considérée comme somme d'opérateurs de symétrie dans $\bigotimes^{n\,(2)} E$ ($\varepsilon_{\sigma}$, signature de la permutation $\sigma$). \struck{\ill{}} $a_{n}$ induit, au facteur $n!$
 \note{la phrase se poursuit page 60}
 
 \page{60}
-\uncertain{près}, l'opérateur $a_n$ \note{« $a_n$ » en interligne} \uncertain{usuel} \uncertain{d'antisymétrisation} dans $\bigotimes^{(2)}_{1 \leq i \leq n} E_i$ \struck{\ill{}} \struck{\ill{} \uncertain{que} $a_n$ \uncertain{est}} évidemment un \emph{projecteur} \uncertain{continu} (car il est \uncertain{continu}, et on sait que \struck{\ill{}} $a_n^{2} = a_n$ sur le \struck{\uncertain{produit}} produit tensoriel algébrique \uncertain{ordinaire}, qui est dense), d'ailleurs hermitien (noter que l'adjoint de $\sigma$ est $\sigma^{-1}$, à cause de la formule
+près, l'opérateur usuel d'antisymétrisation dans $\bigotimes_{1 \leq i \leq n} E_{i}$. \struck{\ill{}} \struck{Je dis que $a_{n}$ est} $a_{n}$ est évidemment un \emph{projecteur continu} (car il est continu, et \struck{\ill{}} on sait que $a_{n}^{2} = a_{n}$ sur le \struck{produit} produit tensoriel algébrique ordinaire, qui est dense), d'ailleurs hermitien (noter que l'adjoint de $\sigma$ est $\sigma^{-1}$, à cause de la formule
 \[
-  (a_{\sigma 1} \otimes \cdots \otimes a_{\sigma n},\; b_1 \otimes \cdots \otimes b_n) = (a_1 \otimes \cdots \otimes a_n,\; b_{\sigma^{-1} 1} \otimes \cdots \otimes b_{\sigma^{-1} n})
+  (a_{\sigma 1} \otimes \cdots \otimes a_{\sigma n}, b_{1} \otimes \cdots \otimes b_{n}) = (a_{1} \otimes \cdots \otimes a_{n}, b_{\sigma^{-1}1} \otimes \cdots \otimes b_{\sigma^{-1}n})
 \]
 conséquence immédiate de (1)). \struck{\ill{}}
 
-\emph{Définition.} Soit $E$ un espace de Hilbert, $n$ un entier $\geq 0$, on appelle puissance extérieure hilbertienne $n$-ième de $E$, et on note $\Lambda^{n\,(2)} E$ \note{$\Lambda$ avec « $n$ » et « (2) » en exposant ; accolade en marge gauche sur la définition}, \struck{\ill{}} \add{l'espace de Hilbert} \uncertain{projection} de $\bigotimes^{n\,(2)} E$ par l'opérateur $a_n$ défini par (3), \uncertain{mais} \uncertain{où} le produit scalaire est multiplié par $n!$. \uncertain{Cet} espace s'identifie aussi \add{(au \uncertain{facteur} $n!$ près)} \struck{\ill{}} à un sous-espace de $\bigotimes^{(2)} E$ image du projecteur $a_n$. Par définition, on \uncertain{voit} qu'il y a une \uncertain{application} \emph{biunivoque} naturelle de la puissance extérieure algébrique $\Lambda E$ dans $\Lambda^{(2)} E$, dont l'image est identique à l'image de $\bigotimes E$, donc \emph{dense} dans $\Lambda^{(2)} E$. On \uncertain{identifiera} donc $\Lambda E$ à un sous-espace préhilbertien de $\Lambda^{(2)} E$, \uncertain{dont} ce dernier est le complété de $\Lambda E$. Le produit scalaire dans $\Lambda E$ s'explicite aisément \struck{\ill{}} sur les \struck{\ill{}} multivecteurs décomposables \note{trait ondulé au crayon rouge sous cette ligne} : Posons $A = a_1 \otimes \cdots \otimes a_n$, $B = b_1 \otimes \cdots \otimes b_n$, on a
+\emph{Définition} Soit $E$ un espace de Hilbert, $n$ un entier $\geq 0$, on appelle \struck{produit} \add{puissance} extérieure hilbertienne $n$-ième de $E$, et on note $\Lambda^{n\,(2)} E$, \struck{le} \add{l'espace de Hilbert} quotient de $\bigotimes^{n\,(2)} E$ par l'opérateur $a_{n}$ défini par (3), mais où le produit scalaire est multiplié par $n!$.
+
+Cet espace s'identifie aussi à un sous-espace de $\bigotimes^{n\,(2)} E$, image du projecteur $a_{n}$ \add{(au facteur $n!$ près)}. Par définition, on voit qu'il y a une application \emph{biunivoque} naturelle du produit extérieur algébrique $\Lambda^{n} E$ dans $\Lambda^{n\,(2)} E$, dont l'image est identique à l'image de $\bigotimes^{n} E$, donc \emph{dense} dans $\Lambda^{n\,(2)} E$. On identifiera donc $\Lambda^{n} E$ à un sous-espace préhilbertien de $\Lambda^{n\,(2)} E$, donc ce dernier est le complété de $\Lambda^{n} E$. Le produit scalaire dans $\Lambda^{n} E$ s'explicite aisément \struck{\ill{}} sur les \struck{\ill{}} multivecteurs décomposables : Posons $A = a_{1} \otimes \cdots \otimes a_{n}$, $B = b_{1} \otimes \cdots \otimes b_{n}$, on a
+\struck{$(a_{1} \wedge \cdots \wedge a_{n}, b_{1} \wedge \cdots \wedge b_{n}) = (\frac{1}{n!})^{2} \sum_{\sigma \in \mathfrak{S}, \tau \in \mathfrak{S}} \varepsilon_{\sigma} \varepsilon_{\tau} a_{1}$}
 \[
-  \struck{(a_1 \wedge \cdots \wedge a_n,\; b_1 \wedge \cdots \wedge b_n) = \Bigl(\frac{1}{n!}\Bigr)^{2} \sum_{\sigma \in \mathfrak{S}_n} \varepsilon_\sigma\, \sigma\, a_1 \ldots}
-\]
-\note{ligne biffée d'un trait, le facteur $(1/n!)^{2}$ cerné}
-\[
-  (a_1 \wedge \cdots \wedge a_n,\; b_1 \wedge \cdots \wedge b_n) = n!\,(a_n A,\; a_n B) = n!\,(A,\; a_n^{2} B) = n!\,(A,\; a_n B)
+  (a_{1} \wedge \cdots \wedge a_{n}, b_{1} \wedge \cdots \wedge b_{n}) = n!(a_{n}A, a_{n}B) = n!(A, a_{n}^{2}B) = n!(A,a_{n}B)
 \]
 \[
-  = \sum_{\sigma \in \mathfrak{S}_n} \varepsilon_\sigma\, (a_1, b_{\sigma 1}) \cdots (a_n, b_{\sigma n}) = \det\bigl((a_i, b_j)\bigr), \qquad \text{donc}
+  = \sum_{\sigma \in \mathfrak{S}_{n}} \varepsilon_{\sigma} (a_{1},b_{\sigma 1}) \cdots (a_{n},b_{\sigma n}) = \det((a_{i},b_{j}))
 \]
-\ill{} \struck{\ill{}} \ill{} (
-\note{la page, et le lot, s'arrêtent sur cette parenthèse ouverte}
+donc
+\note{la page, et le lot, s'arrêtent sur ce mot}
 
 \end{document}
