@@ -787,17 +787,22 @@ iff $\psi$ is the Koszul one. Status: *not formalised*; known (sign in Künneth)
 **10.113 — « A prouver » (p. 121, « ??? »).** With the Koszul symmetry, $\mathrm{Gradf}(k)$ has no
 fibre functor over any extension. **Lean:** `comm_eq_id_of_finrank_one`,
 `two_eq_zero_of_koszul_line`, `two_eq_zero_of_braided`, `koszul_no_fibre_functor`,
-`koszul_hom_eq_of_two`. Status: *partial*. False as stated in characteristic 2 (the Koszul
-rule changes nothing, as he notes p. 123). In characteristic $\ne 2$ the core is proved: on a line
+`finKoszul_no_fibre_functor`, `koszul_hom_eq_of_two`, `koszul_fibre_functor_of_two`,
+`finKoszul_fibre_functor_of_two`. Status: *corrected*. False as stated in characteristic 2 (the
+Koszul rule changes nothing, as he notes p. 123). In characteristic $\ne 2$ the core is proved: on a line
 $L$ the flip of $L \otimes L$ is the identity, so a ⊗-functor compatible with the symmetries cannot
 send an odd line (Koszul sign $-1$) to a line unless $2 = 0$. Not formalised: that a fibre functor
 must send an odd line to a line. Since #353 B6 the category itself is built (`Koszul`: graded
 objects over $\mathbb{Z}$ with Mathlib's symmetry twisted by $(-1)^{ij}$, both hexagons proved),
 and `koszul_no_fibre_functor` proves the claim in characteristic $\ne 2$ for every additive
 faithful braided functor to $K$-vector spaces, $K$ any field; `koszul_hom_eq_of_two` is his remark
-of p. 123 (in characteristic 2 the Koszul symmetry is the plain one). Not formalised: the claim on
-finite-dimensional graded spaces only (stronger), and the forgetful functor as a monoidal functor
-in characteristic 2. Known (Deligne 2002).
+of p. 123 (in characteristic 2 the Koszul symmetry is the plain one). Since #390 the claim is
+also proved on graded spaces of finite total dimension only (`finKoszul_no_fibre_functor`, his
+« même en se bornant aux vectoriels de dimension finie », stronger), and the characteristic-2
+case is refuted in Lean: the forgetful functor $X \mapsto igoplus X_n$ is a braided additive
+faithful functor from `Koszul k`, and from its finite-dimensional part, to $k$-vector spaces
+(`koszul_fibre_functor_of_two`, `finKoszul_fibre_functor_of_two`; the total-space functor is
+built as a monoidal functor, `totalMonoidal`). Known (Deligne 2002).
 
 **10.114 — 8) (pp. 121–122).** Twisted fibre functors; $F$ through $\mathrm{Gradf}(k)$ ↔ $A \to
 k[T^{\pm1}]$ ↔ projectors $\pi_i$; ⊗ with a), b) ⟺ algebra on $A$ with $A \to k[T^{\pm1}]$
@@ -901,11 +906,12 @@ is an exact ⊗-functor compatible with $\varphi, \psi, \mathbf 1$ that kills $X
 
 **10.126 — Question (p. 129).** Between ⊗-categories with all axioms, rigidity included, is a
 ⊗-functor compatible with everything faithful and exact? **Lean:** `exists_stable_tensor_equiv`,
-`stableFunctor_not_faithful`. Status: *partial* (question answered no). In characteristic 2,
+`stableFunctor_not_faithful`, `fdStableFunctor_not_faithful`. Status: *partial* (question
+answered no). In characteristic 2,
 $V \mapsto \mathrm{Ker}(g-1)/\mathrm{Im}(g-1)$ on representations of $\mathbb{Z}/2$ is a braided
 ⊗-functor (`stableBraided`) that kills the regular representation, so it is not faithful
-(`stableFunctor_not_faithful`). Not formalised: its restriction to finite-dimensional
-representations (the rigid case the question asks about), and non-exactness directly. Settled in
+(`stableFunctor_not_faithful`). Since #390 also on Mathlib's `FDRep k (ℤ/2)`, the rigid case the
+question asks about (`fdStableFunctor_not_faithful`). Not formalised: non-exactness directly. Settled in
 the literature: exact ⇒ faithful (Deligne–Milne 1982, 1.19); exactness can fail
 (semisimplification functors, Etingof–Ostrik 2018).
 
@@ -1501,7 +1507,7 @@ pp. 115–116).
 | 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv`, `TensorLaw.tensorLawEquiv`, `FunctorOver.functorOverEquiv`, `FunctorOver.isTensor_iff` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
 | 10.111 | 120–121 | 3 | 7) graded modules | — | — | not formalised | comodules over $k[T,T^{-1}]$ |
 | 10.112 | 121 | 3 | Künneth, Koszul | — | — | not formalised | |
-| 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one`, `two_eq_zero_of_braided`, `koszul_no_fibre_functor` | partial | false in char. 2 (his p. 123, `koszul_hom_eq_of_two`); in char. $\ne 2$ proved on the Koszul category of all graded spaces (#353 B6); the finite-dimensional subcategory not built |
+| 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one`, `two_eq_zero_of_braided`, `koszul_no_fibre_functor`, `finKoszul_no_fibre_functor` | corrected | false in char. 2 (his p. 123, `koszul_hom_eq_of_two`; the forgetful functor is a fibre functor, `koszul_fibre_functor_of_two`, `finKoszul_fibre_functor_of_two`); in char. $\ne 2$ proved on all graded spaces and on those of finite dimension (#353 B6) |
 | 10.114 | 121–122 | 1 §5.7, 2 | 8) twisted | — | `koszul_hom_iff`, `twist_theta_tmul` | partial | on finite comodules: Koszul symmetry a morphism iff $\Theta\Delta(u) = \Delta(u)'\Theta$ (#353 B5, with the margin of p. 125); « anticommutative » form and his gap not formalised |
 | 10.115 | 122 | 2 | 9) group-likes | — | `acts_monoidally_iff`, `unitAct_eq_one_iff`, `pointEquiv`, `pointRepEquiv` | partial | elementwise criterion; on finite comodules, unital ⊗-endomorphisms of $F \otimes R$ ≃ unital multiplicative $A \to R$, represented by a quotient of $A$ (#353 B3); monoid structure not formalised |
 | 10.116 | 123 | 2 | $\mu_2$ central | — | `koszul_hom_of_central` | partial | sufficiency proved ($A$ commutative, $\pi^\pm$ central; #353 B5); $\mathrm{Rep}_k(G)$ description not formalised |
@@ -1514,7 +1520,7 @@ pp. 115–116).
 | 10.123 | 128 | 2 | $\tau$ invariant | — | — | conjecture | contradicted p. 130 [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.124 | 128–129 | 5 | intrinsic $F$ | — | — | conjecture | false in general [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.125 | 129 | 3 | 12) a) | — | — | not formalised | $G$-graded categories not set up; the example is correct |
-| 10.126 | 129 | 2 | Question | rigidity | `exists_stable_tensor_equiv`, `stableFunctor_not_faithful` | partial | answered no for faithfulness on all representations of $\mathbb{Z}/2$ in char. 2; the rigid case (finite-dimensional) not packaged [map: Q](conjectures.md#q-questions-on-tensor-categories) |
+| 10.126 | 129 | 2 | Question | rigidity | `exists_stable_tensor_equiv`, `stableFunctor_not_faithful`, `fdStableFunctor_not_faithful` | partial | answered no for faithfulness in char. 2, on all representations of $\mathbb{Z}/2$ and on the rigid `FDRep`; non-exactness not proved directly [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.127 | 130 | 3 | 12) b) | — | `pauli_not_coboundary` | partial | $H^2 \ne 0$ for $(\mathbb{Z}/2)^2$ |
 | 10.128 | 131 | 3 | constraints | — | — | not formalised | needs the category of $k(G)$-modules |
 | 10.129 | 131 | 3 | « sans doute » | — | `int_degree_eq_zero`, `two_eq_zero_of_int_graded` | reading to check | $\mathbb{Z}$-graded (n° 8): his guess holds; $\mathbb{Z}/2$-graded (margin p. 130): fails (super vector spaces) |

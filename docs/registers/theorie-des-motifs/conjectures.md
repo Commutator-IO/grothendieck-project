@@ -603,7 +603,8 @@ bialgebras, in the treatise of folder 10; not about motives.
 10.156 (p. 154), 10.190 (p. 131) ([ch. 1](chapter-1-tensor-categories.md)).
 
 **Lean.** 10.126: `stableFunctor_not_faithful` (a braided ⊗-functor that is not faithful, in
-characteristic 2, on all representations of $\mathbb{Z}/2$; the rigid case not packaged).
+characteristic 2, on all representations of $\mathbb{Z}/2$), `fdStableFunctor_not_faithful` (the
+same on the rigid `FDRep`).
 
 **Known today.** As in the rows: 10.104 settled over a field (Saavedra Rivano 1972; Deligne–Milne
 1982, 2.11); 10.119 and 10.124 settled in characteristic 0 (Deligne 1990, 2002) and false in
