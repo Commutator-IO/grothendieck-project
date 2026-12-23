@@ -399,15 +399,20 @@ Status: *proved*. `act_comp` is the formula with the order of page 2, for all ri
 page claims the identity only « mod signes », so the rule of § 5, item 8 applies: *proved*. The
 « axiome cartésien oublié ! » of the margin is the hypothesis `Exch`. The second version lives on
 the `X^I` for finite non-empty `I` (p. 37), whose opposite category has binary products (disjoint
-union) but no final object: it is an instance of the Lean `Bivariant` only after adding `I = ∅`
-with `A(∅) = k`, which the page does not do (§ 2).
+union) but no final object: it is an instance of the `Bivariant` of `Folder11Correspondences` only after adding `I = ∅`
+with `A(∅) = k`, which the page does not do (§ 2). Without it (GAP #374, issue 353 C5):
+`Folder11.Signed.NEFin` gives `NEFinᵒᵖ` binary products and no final object, and for a theory on it
+satisfying `Exch`, `Folder11.Signed.pow_act_comp` is the identity and `Folder11.Signed.comp_page45`
+the page's order for commutative `A(I)`.
 
 **11.28 — Units in the second version (p. 47).** `Δ_I = δ_*(1)` acts as the identity. The page
 then announces associativity and units and stops on a comma.
 **Lean:** `Folder11.Correspondences.Bivariant.act_unit`, `Folder11.Correspondences.Bivariant.comp_unit_left`, `Folder11.Correspondences.Bivariant.comp_unit_right`, `Folder11.Correspondences.Bivariant.comp_assoc`.
 Status: *proved*. `Δ_I` acts as the identity (his computation, `act_unit`); the associativity and
-units announced before the page stops are 11.1 and 11.2 for the category of the `X^I`, with the
-same proviso as 11.27: the Lean setting needs `I = ∅` added.
+units announced before the page stops are 11.1 and 11.2 for the category of the `X^I`. On the `X^I`
+for non-empty `I` only, with no final object (GAP #374, issue 353 C5): `Folder11.Signed.powCategory`
+(the `A(I ⊔ I')` form a category with units `Δ_I`, by `corrCategory`), `Folder11.Signed.pow_act_unit`,
+`Folder11.Signed.powActFunctor`.
 
 **11.29 — Tautological subalgebra, `X`, `X²`, `X³` (p. 50).** Generators, relations and « bases »:
 `y² = 0`; on `X²`, `y_1 δ = y_2 δ = y_1 y_2`, `δ² = χ y_1 y_2` (`χ` the Euler characteristic);
@@ -487,8 +492,8 @@ under composition and the boxed generation are not formalised.
 | 11.24 | 41 | Special, `(A(0), Δ)` | | `Folder11.Simplicial.push_sumPt`, `SFun.pull_sumPt`, `adj_tensor`, `Grothendieck.Folder11.GradedPoincare.gauge_unique` | partial | `β = id_pt` only; axioms on `Δ` not on the page. |
 | 11.25 | 41 | (*) | | `Folder11.Simplicial.GHom.scale_isIso` | proved | |
 | 11.26 | 43 | Formalisme des correspondances | | `Folder11.Correspondences.Bivariant.act`, `Folder11.Signed.GAlg.corr`, `Folder11.Signed.GAlg.corr_bijective` | partial | Graded form with signs (#363); faces suffice: not formalised. |
-| 11.27 | 45 | `(v∘u)~ = ṽ∘ũ` | exchange | `Folder11.Correspondences.Bivariant.act_comp_page45`, `Folder11.Correspondences.Bivariant.act_comp` | proved | « mod signes »: page 45's order needs commutativity (rule of § 5, 8); `I = ∅` added. |
-| 11.28 | 47 | `Δ_I` | | `Folder11.Correspondences.Bivariant.act_unit` | proved | Announced items are 11.1, 11.2. |
+| 11.27 | 45 | `(v∘u)~ = ṽ∘ũ` | exchange | `Folder11.Correspondences.Bivariant.act_comp_page45`, `Folder11.Correspondences.Bivariant.act_comp`, `Folder11.Signed.pow_act_comp`, `Folder11.Signed.comp_page45` | proved | « mod signes »: page 45's order needs commutativity (rule of § 5, 8); non-empty `I`, no final object (#374). |
+| 11.28 | 47 | `Δ_I` | | `Folder11.Correspondences.Bivariant.act_unit`, `Folder11.Signed.powCategory`, `Folder11.Signed.pow_act_unit` | proved | Announced items are 11.1, 11.2; non-empty `I` (#374). |
 | 11.29 | 50 | Tables `X`, `X²`, `X³` | | `Folder11.table_two`, `table_three`, `model`, `model_χ` | partial | Relations in the commutative model; « bases » not formalised. |
 | 11.30 | 52 | Generators of `T(X^k)` | | `Folder11.adjoin_small_diagonals` | partial | Commutative model; redundant but generating. |
 | 11.31 | 54 | `ε_{R,J} ε_{R',J'}` | | `Folder11.join_rule`, `join_rule_marked`, `join_rule_two_marks` | partial | Commutative model. |
