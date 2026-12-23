@@ -38,7 +38,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Generalised cubic complexes | 74 | [chapter-1-cubic-complexes.md](chapter-1-cubic-complexes.md) | [`Grothendieck/Combinatorics/Folder74.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74.lean), [`Grothendieck/Combinatorics/Folder74Loops.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Loops.lean), [`Grothendieck/Combinatorics/Folder74Symmetries.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Symmetries.lean), [`Grothendieck/Combinatorics/Folder74Lines.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Lines.lean) |
+| 1. Generalised cubic complexes | 74 | [chapter-1-cubic-complexes.md](chapter-1-cubic-complexes.md) | [`Grothendieck/Combinatorics/Folder74.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74.lean), [`Grothendieck/Combinatorics/Folder74Loops.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Loops.lean), [`Grothendieck/Combinatorics/Folder74Symmetries.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Symmetries.lean), [`Grothendieck/Combinatorics/Folder74Lines.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Lines.lean), [`Grothendieck/Combinatorics/Folder74Counts.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Counts.lean) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -62,8 +62,8 @@ against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 74 | 30 | 3 | · | 15 | 90 | · | 4 | · | · | · | 142 |
-| **Total** | **30** | **3** | **·** | **15** | **90** | **·** | **4** | **·** | **·** | **·** | **142** |
+| 74 | 30 | 3 | · | 18 | 87 | · | 4 | · | · | · | 142 |
+| **Total** | **30** | **3** | **·** | **18** | **87** | **·** | **4** | **·** | **·** | **·** | **142** |
 
 ## Errata and review
 
