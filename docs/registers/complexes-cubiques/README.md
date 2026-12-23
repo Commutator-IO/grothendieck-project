@@ -26,7 +26,8 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    pp. 5, 10, 12, 16, 28, 52, 64, 83, 86, 106, 107, 119, 120 and 128). Read only.
 3. Our modernised reading, `transcripts/74/74.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile, `archives/batches/74/`, consulted for pp. 28, 52, 83, 106 and 128.
+4. The facsimile, `archives/batches/74/`, consulted for pp. 28, 46–47, 52, 57–58, 68–70, 83, 106,
+   110, 113 and 128.
 5. The finding of the edition on folder 74 (`src/content/findings.ts`),
    `74-gq2t-latin-square-reduction`, whose Lean (`Folder74.lean`) predates this register.
 
@@ -38,7 +39,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Generalised cubic complexes | 74 | [chapter-1-cubic-complexes.md](chapter-1-cubic-complexes.md) | [`Grothendieck/Combinatorics/Folder74.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74.lean), [`Grothendieck/Combinatorics/Folder74Loops.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Loops.lean), [`Grothendieck/Combinatorics/Folder74Symmetries.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Symmetries.lean), [`Grothendieck/Combinatorics/Folder74Lines.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Lines.lean), [`Grothendieck/Combinatorics/Folder74Counts.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Counts.lean) |
+| 1. Generalised cubic complexes | 74 | [chapter-1-cubic-complexes.md](chapter-1-cubic-complexes.md) | [`Grothendieck/Combinatorics/Folder74.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74.lean), [`Grothendieck/Combinatorics/Folder74Loops.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Loops.lean), [`Grothendieck/Combinatorics/Folder74Symmetries.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Symmetries.lean), [`Grothendieck/Combinatorics/Folder74Lines.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Lines.lean), [`Grothendieck/Combinatorics/Folder74Counts.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Counts.lean), [`Grothendieck/Combinatorics/Folder74Hexagons.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Hexagons.lean), [`Grothendieck/Combinatorics/Folder74Transitive.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Transitive.lean), [`Grothendieck/Combinatorics/Folder74Orders.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Orders.lean), [`Grothendieck/Combinatorics/Folder74Shadows.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Shadows.lean), [`Grothendieck/Combinatorics/Folder74Categories.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder74Categories.lean) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -56,14 +57,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #348, and #351, #352 answering the fresh-reader
-review, 23 December 2026); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+Counted from the status table of chapter 1 (GAP #348, #351 and #352 answering the fresh-reader
+review, then #398, #403, #405, #407, #409, #410, #411, 23 December 2026); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 74 | 30 | 3 | · | 18 | 87 | · | 4 | · | · | · | 142 |
-| **Total** | **30** | **3** | **·** | **18** | **87** | **·** | **4** | **·** | **·** | **·** | **142** |
+| 74 | 50 | 5 | · | 19 | 64 | · | 4 | · | · | · | 142 |
+| **Total** | **50** | **5** | **·** | **19** | **64** | **·** | **4** | **·** | **·** | **·** | **142** |
 
 ## Errata and review
 
