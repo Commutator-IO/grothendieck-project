@@ -1451,7 +1451,7 @@ pp. 115–116).
 | 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
 | 10.111 | 120–121 | 3 | 7) graded modules | — | — | not formalised | comodules over $k[T,T^{-1}]$ |
 | 10.112 | 121 | 3 | Künneth, Koszul | — | — | not formalised | |
-| 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one` | partial | false in char. 2; core in char. $\ne 2$ |
+| 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one`, `two_eq_zero_of_braided` | partial | false in char. 2; in char. $\ne 2$ proved for any braided category with an object of self-symmetry $-1$ (#353 B6); the Koszul category itself not built |
 | 10.114 | 121–122 | 1 §5.7, 2 | 8) twisted | — | — | not formalised | comodules, super algebras; his gap stays |
 | 10.115 | 122 | 2 | 9) group-likes | — | `acts_monoidally_iff`, `unitAct_eq_one_iff` | partial | elementwise criterion |
 | 10.116 | 123 | 2 | $\mu_2$ central | — | — | not formalised | Deligne 2002 |
