@@ -345,3 +345,28 @@ New totals for folder 76: proved 20, corrected 2, refuted 1, partial 18, not for
 reading to check 1, ready 0; 112 rows. `python3 scripts/check_register.py --gap` on a detached
 worktree of GAP `origin/main` (`cc1ae43`, which contains #391): OK for this register (7 Lean
 files, 213 declarations, 64 citations, 112 statements).
+
+### Step 4 (23 December 2026)
+
+GAP [#394](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/394) (squash-merged as
+`1ae9a5c`) takes up what the answers above left open:
+
+- M9, 76.103: the map is now set up. `Folder76CubeAutomorphisms.lean` defines the orientation
+  character `orient` (the determinant of `eᵢ ↦ ±e_{π i}`, `orient_eq_one_iff` for the real
+  determinant), `Aut⁺(C)` as its kernel (index 2), and the action of `Aut(C)` on `Φ₀(C)/σ`.
+  76.102 (`page60_ker`, `page60_vertices`, `page60_odd`) and 76.103 (`page61`) are *proved*.
+- 76.97–76.100: `card_conjClasses_three` (ten classes) and `page60_classes` (the ten
+  automorphisms written on pp. 59–60, with the margins' signs and class sizes and the page's
+  orders), `page59_60_antipody`. 76.98–76.100 *proved*, 76.97 *partial* (its fixed faces are not
+  formalised). The general classification 76.94–76.96 stays *not formalised*.
+- M6, 76.61: the `GP(2)` case is in Lean (`page45_poincare_GP_two`); *corrected* kept.
+- 76.3 and 76.41: one direction of each characterisation proved and an example against the other
+  (`page2_card_le`, `page2_reading`, `page25_of_isFlagGeom`, `page25_reading`), as statements about
+  a reading: p. 2 is marked « Vérifier », and the (a′) of p. 25 breaks off. *Not formalised* →
+  *partial*; neither is counted false. 76.40 is not touched (M3).
+- M5: the transcription points of pp. 38, 57, 58, 60 are applied to `transcripts/76/`; the
+  « peut » of p. 50 stays undecided on the facsimile and is a reader question.
+
+New totals: proved 25, corrected 2, refuted 1, partial 19, not formalised 64, reading to check 1;
+112 rows.
+

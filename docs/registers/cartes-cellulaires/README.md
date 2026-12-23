@@ -24,8 +24,8 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    being the blank pages; checked on pp. 2, 6, 8, 22–25, 38, 45, 47 and 49–62). Read only.
 3. Our modernised reading, `transcripts/76/76.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile, `archives/batches/76/`, consulted for pp. 38, 50, 57, 58, 60, 61 and 62 (view
-   only).
+4. The facsimile, `archives/batches/76/` (or `archives/raw/76.pdf`, PDF page = our page + 1),
+   consulted for pp. 38, 50, 57, 58, 60, 61 and 62 (view only).
 5. The finding of the edition on folder 76 (`src/content/findings.ts`),
    `76-flag-presheaf-gset-lemma`, whose Lean (`Folder76.lean`) predates this register.
 
@@ -37,7 +37,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Cellular n-maps and the combinatorial cube | 76 | [chapter-1-cellular-maps.md](chapter-1-cellular-maps.md) | [`Grothendieck/Combinatorics/Folder76.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76.lean), [`Grothendieck/Combinatorics/Folder76Orientations.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76Orientations.lean), [`Grothendieck/Combinatorics/Folder76Hyperoctahedral.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76Hyperoctahedral.lean), [`Grothendieck/GroupTheory/Folder76FiniteGroups.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/GroupTheory/Folder76FiniteGroups.lean), [`Grothendieck/Geometry/Folder76Projective.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder76Projective.lean), [`Grothendieck/Combinatorics/Folder76CubeFaces.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76CubeFaces.lean); the two-dart example [`Literature/Combinatorics/Alderliefste2612_00478TwoDarts.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Combinatorics/Alderliefste2612_00478TwoDarts.lean) is a check of an AI-produced paper (checked by no person), named in the Notes only |
+| 1. Cellular n-maps and the combinatorial cube | 76 | [chapter-1-cellular-maps.md](chapter-1-cellular-maps.md) | [`Grothendieck/Combinatorics/Folder76.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76.lean), [`Grothendieck/Combinatorics/Folder76Orientations.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76Orientations.lean), [`Grothendieck/Combinatorics/Folder76Hyperoctahedral.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76Hyperoctahedral.lean), [`Grothendieck/GroupTheory/Folder76FiniteGroups.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/GroupTheory/Folder76FiniteGroups.lean), [`Grothendieck/Geometry/Folder76Projective.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder76Projective.lean), [`Grothendieck/Combinatorics/Folder76CubeFaces.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76CubeFaces.lean), [`Grothendieck/Combinatorics/Folder76CubeAutomorphisms.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76CubeAutomorphisms.lean), [`Grothendieck/Combinatorics/Folder76Characterisations.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder76Characterisations.lean); the two-dart example [`Literature/Combinatorics/Alderliefste2612_00478TwoDarts.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Combinatorics/Alderliefste2612_00478TwoDarts.lean) is a check of an AI-produced paper (checked by no person), named in the Notes only |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -47,7 +47,11 @@ Leaves that are not his text and struck passages are listed in the chapter, outs
 GAP #343 (the faces of the cube, on lean-pool's KalaiD5, now pinned upstream) was merged during
 the review; GAP #391 adds what the review found missing (the order of p. 49, the facets, faces
 are cubes, the injection into `P(E)`, the corrected form of p. 62). The eight rows that were
-*ready* are *proved*.
+*ready* are *proved*. GAP #394 (step 4 of #356) adds the orientation character, the action on
+the diagonals and the Corollary `Aut⁺(C₃) ≃ 𝔖₄` of p. 61, the ten conjugacy classes of `Aut(C₃)`
+with the page's margins, the `GP(2)` case of p. 45, and, for p. 2 and the second remark of
+p. 25, one direction of each characterisation with an example against the other (statements
+about a reading, not counted false).
 
 ## Status
 
@@ -60,14 +64,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #343, #354, #355, #391, 23 December 2026);
+Counted from the status table of chapter 1 (GAP #343, #354, #355, #391, #394, 23 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 76 | 20 | 2 | 1 | 18 | 70 | · | 1 | · | · | · | 112 |
-| **Total** | **20** | **2** | **1** | **18** | **70** | **·** | **1** | **·** | **·** | **·** | **112** |
+| 76 | 25 | 2 | 1 | 19 | 64 | · | 1 | · | · | · | 112 |
+| **Total** | **25** | **2** | **1** | **19** | **64** | **·** | **1** | **·** | **·** | **·** | **112** |
 
 ## Errata and review
 
