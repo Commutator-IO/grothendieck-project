@@ -1409,13 +1409,13 @@ export const FINDINGS: Finding[] = [
     claim:
       'The four leaves carrying the construction of an f-torsion module whose quotient M/fM is not of finite type are bound out of the order in which their text runs: the argument goes 10 → 14 → 12 → 16, not 10 → 12 → 14 → 16.',
     basis:
-      'Page 14 ends on « Le premier résulte de (a_n) et f·A/fA = 0 », opening the verification of the three induction hypotheses (a_{n+1}), (b_{n+1}), (c_{n+1}); page 12 opens on « la deuxième … voulue » and carries out the second of the three. The transcription gives the pages in text order and records the break at the foot of page 14.',
+      'Page 14 ends on « Le premier résulte trivialement de (a_n) et f·A/fA = 0 », opening the verification of the three induction hypotheses (a_{n+1}), (b_{n+1}), (c_{n+1}); page 12 opens on « le deuxième se ramène à » E_n = _{f^n}E_{n+1} and carries out the second of the three, then the third. The transcription gives the pages in text order and records the break at the foot of page 14.',
     ours:
       'The ordering is the transcription’s, arrived at from the broken sentence; the folder’s pagination is untouched, and the modernised reading follows the transcription.',
     literature: ['Transcription 31, batch 1 (batch-01.fr.tex), header and pages 10, 12, 14, 16'],
     status: 'candidate',
     settle:
-      'A person checks on the facsimile that the foot of page 14 and the head of page 12 join, and whether 10–11, 12–13, 14–15, 16–17 are recto/verso pairs of single leaves — in which case the disorder belongs to the stack of typescript he wrote on, not to the binding. Machine pass on the facsimile, 2026-11-23, not checked by a reader: the leaf numbers 30, 29, 28, 27 are handwritten; the typescript shows through mirrored on each manuscript page, so 10–11, 12–13, 14–15, 16–17 are the two sides of four leaves, and the disorder comes from the reversed typescript stack; the join p. 14 → p. 12 fits but is only partly legible at 150 dpi.',
+      'A person checks on the facsimile that the foot of page 14 and the head of page 12 join, and whether 10–11, 12–13, 14–15, 16–17 are recto/verso pairs of single leaves — in which case the disorder belongs to the stack of typescript he wrote on, not to the binding. Machine pass on the facsimile, 2026-11-23, not checked by a reader: the leaf numbers 30, 29, 28, 27 are handwritten; the typescript shows through mirrored on each manuscript page, so 10–11, 12–13, 14–15, 16–17 are the two sides of four leaves, and the disorder comes from the reversed typescript stack; the join p. 14 → p. 12 fits but is only partly legible at 150 dpi. Machine retranscription, 2026-12-23, not checked by a reader: the join now reads in full, « Le premier résulte trivialement … » / « le deuxième se ramène à … ».',
   },
   {
     id: '31-typescript-runs-reversed',

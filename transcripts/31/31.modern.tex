@@ -75,6 +75,7 @@
 %   uses dim_p, not nu) and the edition's Spec Z remark on the constant 3.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-24 — p. 84: follows the revised transcription (#145).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-05 — readings checked by Michel Hua (#268): p. 84, 4°), « affine » checked by the reader; the statement is now for U an affine open.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 2-19: follows the retranscription of batch 01 (docs/review/revision-145/31.md); not checked by a reader.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -280,7 +281,9 @@ infinitésimal de type multiplicatif, infinitésimal de type
 additif.\footnote{C'est le dévissage qui structure toute la suite. La page
 l'écrit avec les abréviations « t.m.\ » et « add », et les trois dimensions
 partielles $\operatorname{cd}^{\text{ét}}_p$,
-$\operatorname{cd}^{\mathrm{t.m.}}_p$, $\operatorname{cd}^{\mathrm{add}}_p$.}
+$\operatorname{cd}^{\mathrm{t.m.}}_p$, $\operatorname{cd}^{\mathrm{add}}_p$
+(« rad, add » à la page 8). L'exposant « ! » est celui de la chemise ; la
+page 2 écrit $cd_p'$, avec un accent.}
 
 Le cas étale se règle d'un mot : $\operatorname{cd}^{\text{ét}}_p(k)$ vaut $0$
 ou $1$ selon que $k$ n'a pas, ou a, une extension séparable finie de degré
@@ -299,8 +302,12 @@ avec $T$, $T'$ des tores. D'où :
 seulement si, pour tout tore $T$ sur $k$, la composante $p$-primaire
 $H^i(k,T)(p)$ est nulle pour $i > n$ et $p$-divisible pour $i = n$.
 De façon équivalente, pour toute extension séparable finie $k'$ de $k$ :
-$H^i(k', \mathbf{G}_m) = 0$ pour $i > n$, et $H^n(k', \mathbf{G}_m)$ est
-$p$-divisible.
+$H^i(k', \mathbf{G}_m)(p) = 0$ pour $i > n$, et $H^n(k', \mathbf{G}_m)$ est
+$p$-divisible.\footnote{La page écrit « $H^i(k',G_m) = 0$ », sans la composante
+$p$-primaire, qu'elle porte dans la première forme. Elle ajoute entre
+crochets, sans démonstration : « il suffit d'ordre premier à $p$ », c'est-à-dire
+qu'il suffirait des $k'$ de degré premier à $p$ ; la lecture ne certifie pas
+cette réduction.}
 
 La nécessité se lit sur la suite de Kummer
 $0 \to {}_pT \to T \xrightarrow{p} T \to 0$. Pour la suffisance, on descend à
@@ -332,7 +339,9 @@ la pathologie qui gouverne tout le reste du dossier : il existe des corps dont
 la dimension cohomologique en $2$ est infinie, et l'on sait exactement
 lesquels.
 
-\textbf{Théorème 1.} Soit $K$ une extension de type fini de $\mathbf{Q}$. Les
+\textbf{Théorème 1.} Soit $K$ une extension de type fini de
+$\mathbf{Q}$.\footnote{En marge, une question restée sans réponse sur la page :
+« suffit-il : de degré de transcendance fini ?? ».} Les
 conditions suivantes sont équivalentes :
 \begin{enumerate}
 \item[(i)] $-1$ est une somme de carrés dans $K$ ;
@@ -341,7 +350,8 @@ conditions suivantes sont équivalentes :
 \item[(ii)] il existe un modèle $X$ de $K$ sans point réel lisse ;
 \item[(ii bis)] $\dim X(\mathbf{R}) < \deg\operatorname{tr} K/\mathbf{Q}$,
 la dimension étant la dimension topologique ;
-\item[(ii ter)] $X(\mathbf{R})$ est rare dans $X_{\mathbf{C}}$ ;
+\item[(ii ter)] $X(\mathbf{R})$ est rare dans $X_{\mathbf{C}}$ pour la
+topologie de Zariski ;
 \item[(ii quater)] si $X$ est lisse sur $\mathbf{Q}$, $X(\mathbf{R}) =
 \emptyset$ ;
 \item[(iii)] $\operatorname{cd}_2(K) < +\infty$.
@@ -784,7 +794,8 @@ hypothèse.
 Soient $A$ un anneau, $f \in A$ un élément $A$-régulier, $g \in A$ un élément
 $B$-régulier où $B = A/fA$, avec $B/gB \neq 0$ — par exemple $A$ local régulier
 de dimension $2$ et $(f,g)$ un système de paramètres. On construit un
-$A$-module $M$ tel que
+$A$-module $M$ tel que\footnote{La page 10 écrit « régulier de dim $2$ » aussi
+pour $A/(fA+gA)$ ; dans l'exemple qu'elle donne, c'est $0$.}
 \begin{enumerate}
 \item[(i)] $M = \bigcup_{n} {}_{f^n}M$ avec
 ${}_{f^{n+1}}M/{}_{f^n}M \simeq B$ — donc $M$ est de $f$-torsion, à support
@@ -792,6 +803,12 @@ dans $V(f)$, et ses crans successifs sont aussi petits qu'on veut ;
 \item[(ii)] $M/fM \simeq (B/gB)^{(\mathbf{N})}$ — donc $M/fM$ n'est pas de type
 fini.
 \end{enumerate}
+La page le dit en termes de cofinitude : $M$ est « $fA$-cofini », et $M/fM$ ne
+l'est pas.\footnote{Elle ne définit pas le mot. Au sens « support dans $V(f)$ et
+$\operatorname{Hom}(A/fA, -)$ de type fini », les deux affirmations sont exactes :
+$\operatorname{Hom}(A/fA, M) = {}_{f}M \simeq B$, et
+$\operatorname{Hom}(A/fA, M/fM) = M/fM$. Le choix de ce sens est de la présente
+lecture.}
 
 La construction est une récurrence sur des extensions. On pose $E_{n+1}$ égale
 à l'image directe (le \emph{pushout}) de la suite
@@ -815,9 +832,19 @@ E_{n+1}/fE_{n+1} \simeq
 \simeq B \times (B/gB)^{n}.
 \]
 On pose $M = \varinjlim E_n$, et le quotient $M/fM$ est la somme directe
-infinie annoncée.\footnote{La prose des pages 12, 14 et 16 est écrite très vite
-et en grande partie perdue ; les formules, elles, passent. La lecture donne la
-construction et le calcul, et ne reconstitue pas les liaisons.}
+infinie annoncée : l'application $Q_n \to Q_{n+1}$ entre les quotients
+$Q_n = E_n/fE_n$ s'annule sur $gQ_n$ et envoie une base du $B/gB$-module libre
+$Q_n/gQ_n$ sur une partie d'une base, d'où
+$\varinjlim Q_n \simeq \varinjlim Q_n/gQ_n \simeq
+(B/gB)^{(\mathbf{N})}$.\footnote{C'est l'argument de la page 16, que la
+retranscription de décembre 2026 a permis de lire ; la page dit « applique une
+base sur une base ». De même, la page 12 démontre la seconde condition :
+si $x \in E_n$, $h \in A$ et $f^n(x,h) = \lambda(\xi_n, f)$, alors
+$\lambda = f^{n-1}h$, donc $h\eta_n = 0$ avec $\eta_n = f^{n-1}\xi_n$, élément non
+nul de ${}_fE_n \simeq B$, et la page conclut $h \in fA$. Il faut pour cela que
+l'annulateur de $\eta_n$ dans $B$ soit nul, ce qui est vrai ici parce que
+$\eta_n$ correspond à $g$, qui est $B$-régulier ; la page dit seulement
+$\eta_n \neq 0$.}
 
 \pagerange{64}{70}
 \section*{La dimension cohomologique des schémas affines}
@@ -1279,7 +1306,11 @@ multiplicatif. Ils courent vers un seul théorème :
 
 \textbf{Théorème 5.16.} Sur un schéma localement noethérien \emph{normal}, tout
 groupe de type multiplicatif de type fini est \emph{isotrivial} — c'est-à-dire
-devient diagonalisable après un revêtement fini étale surjectif.
+devient diagonalisable après un revêtement fini étale surjectif.\footnote{Au bas
+du feuillet, il propose à la main deux voies : appliquer 5.13 à
+$P = \underline{\operatorname{Isom}}(H,G)$ en raisonnant comme dans 5.11,
+(ii) $\Rightarrow$ (i), ou bien appliquer 5.11 en utilisant 5.14 pour
+$R = D_S(H)$.}
 
 Le chemin passe par l'anti-équivalence entre groupes de type multiplicatif de
 type fini et groupes constants tordus à engendrement fini (Corollaire 5.9), par
@@ -1299,7 +1330,8 @@ renumérotations en chaîne — le chiffre des unités repassé à l'encre, 5.8 
 5.9, 5.9 devenu 5.10, sur les quatre feuillets — avec les références mises à
 jour. Les autres sont mathématiques : « somme disjointe de » devient « réunion
 de » dans la condition (ii) de 5.11, ce qui n'est pas la même chose ;
-« quasi-compacts » remplace la condition de type fini dans le Lemme 5.12 ; et
+« quasi-compacts » est écrit à l'encre dans la même condition (ii), et tapé à la
+place de la condition de type fini dans le Lemme 5.12 ; et
 l'énoncé du Lemme 5.13 voit ses $R$ changés en $P$ et $Z$ pour distinguer le
 schéma de la partie ouverte et fermée qu'on y considère — distinction que le
 tapuscrit confondait et sans laquelle l'énoncé n'a pas de sens.\footnote{La
