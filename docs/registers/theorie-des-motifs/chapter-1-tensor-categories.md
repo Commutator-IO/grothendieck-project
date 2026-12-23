@@ -691,10 +691,15 @@ $\mathcal{B}$-action, determined by $(\underline{C}_f(G), \varphi^f_G)$. Status:
 formalised*.
 
 **10.103 — p. 112.** $G(A) \to \mathrm{Aut}_\otimes(\varphi^f_G)$ is injective; « sans doute aussi
-surjectif » (« à détailler »). Status: *partial*: for a finite constant group over a domain Mathlib
-proves the bijection (`TannakaDuality.FiniteGroup.equiv`). The general case (injectivity on the
-page, surjectivity « sans doute », « à détailler ») is not formalised; known over a field
-(Deligne–Milne 1982, 2.8).
+surjectif » (« à détailler »). **Lean:** `bialgPointEquiv` (GAP #386), `pointEquiv`,
+`ofPoint_comp_antipode`. Status: *partial*. Over a field, for any bialgebra $H$ and any
+commutative $k$-algebra $R$, the unital ⊗-endomorphisms of $\varphi^f_G \otimes R$ on the
+finite-dimensional comodules are the algebra maps $H \to R$ (`bialgPointEquiv`): bijective on
+finite-rank representations. Over any commutative base ring the same holds with representations of
+any rank (`pointEquiv`), and for a Hopf algebra these endomorphisms are invertible
+(`ofPoint_comp_antipode`); Mathlib has the finite constant groups over a domain
+(`TannakaDuality.FiniteGroup.equiv`). Not formalised: a general base ring with finite-rank
+representations only (known over a field, Deligne–Milne 1982, 2.8).
 
 **10.104 — Question (p. 112).** Which ⊗-categories with ⊗-functor to $\mathrm{Mod}_f(A)$ come from
 an affine group scheme? Status: *conjecture* (question); settled over a field (Saavedra Rivano;
@@ -840,14 +845,21 @@ condition (Deligne 1990, 2002); false in characteristic $p$ without more (Verlin
 $\sigma(\Delta u)\sigma^{-1} = (\Delta u)'$; unit: $(\mathrm{id} \otimes \varepsilon)(\sigma) =
 (\varepsilon \otimes \mathrm{id})(\sigma) = 1$; hexagon « du style » $(\mathrm{id} \hat\otimes
 \Delta)(\sigma) = \sigma^{12}\sigma^{13}$; graded case $\sigma = \pi^+\otimes\pi^+ +
-\pi^+\otimes\pi^- + \pi^-\otimes\pi^+ - \pi^-\otimes\pi^-$. **Lean:** `twist_hom_iff`. Status:
-*partial*. On finite comodules, with $\sigma \in (A \otimes A)^*$ (no topology; #353 B5): the flips
-$\tau \circ \sigma$ are morphisms for all $X$, $Y$ iff $\sigma\Delta(u) = \Delta(u)'\sigma$ for all
-$u$. Not formalised: $\sigma \in (U
-\hat\otimes U)^*$ in the topological setting; the order of the factors in the hexagon is a
-convention (quasi-triangular structures, Drinfeld), which is why he does not guarantee it. The
-graded case is the Koszul sign $(-1)^{ij}$. The unit condition as typed, « $\varepsilon \in 1 + U^+
-\hat\otimes U^+$ », is a slip for $\sigma$ (errata).
+\pi^+\otimes\pi^- + \pi^-\otimes\pi^+ - \pi^-\otimes\pi^-$. **Lean:** `natFlipEquiv`,
+`twist_invol_iff`, `mul_flip_eq_one`, `SymData.conj_inv`, `symmetryEquiv`, `twist_unit_iff`,
+`hexagon_iff`, `hexagon_iff_op` (GAP #385), `twist_hom_iff` (#383). Status: *proved*, on finite
+comodules with $\sigma \in (A \otimes A)^*$ in place of the topological $(U \hat\otimes U)^*$, and
+$F(\psi) = \tau \circ \sigma$: the natural families $\psi$ are the $\sigma$;
+$\psi_{Y,X}\psi_{X,Y} = \mathrm{id}$ iff $\sigma'\sigma = 1$, and then $\sigma\sigma' = 1$ because
+$x \mapsto x'$ is a ring automorphism; $\psi$ is a morphism iff $\sigma\Delta(u) =
+\Delta(u)'\sigma$; (2) is the compatibility with the unit object $k e$. The hexagon $\psi_{X, Y
+\otimes Z} = (\mathrm{id} \otimes \psi_{X,Z})(\psi_{X,Y} \otimes \mathrm{id})$ holds iff
+$(\mathrm{id} \otimes \Delta)(\sigma) = \sigma^{13}\sigma^{12}$, the product of $U$ read as
+composition of operators; the page's $\sigma^{12}\sigma^{13}$ is the same relation in
+$U^{\mathrm{op}}$ — the order he does not guarantee is a convention (quasi-triangular structures,
+Drinfeld). The graded case is the Koszul sign $(-1)^{ij}$ (`twist_theta_tmul`). The unit condition
+as typed, « $\varepsilon \in 1 + U^+ \hat\otimes U^+$ », is a slip for $\sigma$ (errata). Not
+formalised: the other hexagon (struck on the page).
 
 **10.121 — pp. 126–127.** Exact $k$-linear $G : \underline{C} \to \mathrm{Projf}(k')$ ↔ pro-modules
 $L$ flat over the $U_\alpha$ and projective over $k'$; $c$ ↔ $L \hat\otimes L \simeq L \hat\otimes
@@ -1467,7 +1479,7 @@ pp. 115–116).
 | 10.100 | 108 | 2/3 | 5) profinite | char. 0 | — | not formalised | « A prouver »; known |
 | 10.101 | 110 | 2 | Ind | — | — | not formalised | comodules |
 | 10.102 | 110–111 | 2 | $\underline{C}(G_T)$ | — | — | not formalised | |
-| 10.103 | 112 | 2 | $G(A) \to \mathrm{Aut}_\otimes$ | — | `TannakaDuality.FiniteGroup.equiv` (Mathlib, finite groups) | partial | surjectivity « à détailler »; finite groups in Mathlib |
+| 10.103 | 112 | 2 | $G(A) \to \mathrm{Aut}_\otimes$ | — | `bialgPointEquiv`, `pointEquiv`, `ofPoint_comp_antipode` | partial | bijective over a field (finite rank) and over a ring (any rank); a ring with finite rank only not formalised |
 | 10.104 | 112 | 2 | Question | — | — | conjecture | settled over a field [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.105 | 117 | 1 §1–2 | Définition | — | `rightUnitor_eq_leftUnitor_iff`, `braiding_unit_unit` | proved | Mathlib's symmetric monoidal preadditive categories |
 | 10.106 | 117 | 1 §1.3 | unit unique | — | `UnitData.hom_eq_of_compatible`, `UnitData.compatible_unique` | partial | uniqueness only |
@@ -1484,7 +1496,7 @@ pp. 115–116).
 | 10.117 | 123 | 3 | 10) motives | standard conj. C | — | conjecture | [map: S2](conjectures.md#s2-standard-conjecture-of-künneth-type) |
 | 10.118 | 124 | 3 | Koko on motives | motives | — | conjecture | [map: M](conjectures.md#m-the-category-of-pure-motives) |
 | 10.119 | 124 | 5 | 11) gerbes | — | — | conjecture | char. 0 settled [map: Q](conjectures.md#q-questions-on-tensor-categories) |
-| 10.120 | 125 | 2 | symmetry data $\sigma$ | — | `twist_hom_iff` | partial | on finite comodules (#353 B5): $\tau\circ\sigma$ morphisms iff $\sigma\Delta(u) = \Delta(u)'\sigma$; the rest in B4 |
+| 10.120 | 125 | 2 | symmetry data $\sigma$ | — | `symmetryEquiv`, `twist_invol_iff`, `mul_flip_eq_one`, `twist_hom_iff`, `twist_unit_iff`, `hexagon_iff`, `hexagon_iff_op` | proved | on finite comodules, $\sigma \in (A \otimes A)^*$; hexagon $\sigma^{13}\sigma^{12}$ as composition, the page's order in $U^{\mathrm{op}}$ |
 | 10.121 | 126–127 | 2 | base change | — | — | not formalised | torsors |
 | 10.122 | 128 | 2 | Question | — | `twisted_group_algebra_not_comm`, `pauli_not_coboundary` | refuted | answered no on p. 130 |
 | 10.123 | 128 | 2 | $\tau$ invariant | — | — | conjecture | contradicted p. 130 [map: Q](conjectures.md#q-questions-on-tensor-categories) |
