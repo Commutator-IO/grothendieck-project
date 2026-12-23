@@ -1448,7 +1448,7 @@ pp. 115–116).
 | 10.107 | 118 | 1 §4 | ⊗-functors, b) not from a) | — | `not_unit_of_tensor`, `unit_of_tensor_of_isIso` | partial | his corrected guess confirmed; invertible case proved; N.B. on $i$ not formalised |
 | 10.108 | 118–119 | 1 §2, §4 | dissociation | — | — | not formalised | needs a model without the triangle axiom |
 | 10.109 | 119 | 1 §1.3 | $\mathrm{End}(\mathbf 1)$ | — | `endUnit_tensor_eq_comp`, `endUnit_comm` | partial | Eckmann–Hilton; $k$-linear structure not formalised |
-| 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
+| 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv`, `TensorLaw.tensorLawEquiv` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
 | 10.111 | 120–121 | 3 | 7) graded modules | — | — | not formalised | comodules over $k[T,T^{-1}]$ |
 | 10.112 | 121 | 3 | Künneth, Koszul | — | — | not formalised | |
 | 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one`, `two_eq_zero_of_braided` | partial | false in char. 2; in char. $\ne 2$ proved for any braided category with an object of self-symmetry $-1$ (#353 B6); the Koszul category itself not built |
@@ -1499,7 +1499,7 @@ pp. 115–116).
 | 10.158 | 157–158 | 2 | permitted modules | — | — | reading to check | |
 | 10.159 | 159–160 | 2 | morphisms | — | — | not formalised | needs 10.157 in general |
 | 10.160 | 160–161 | 2 | duality | — | `dualAct` | partial | $S \mapsto$ dual module only |
-| 10.161 | 162–164 | 2 | diagonal | — | `diagonal_unique` | partial | reading settled by the second transcription |
+| 10.161 | 162–164 | 2 | diagonal | — | `diagonal_unique`, `TensorLaw.tensorLawEquiv` | proved | reading settled by the second transcription; tensor laws with $F(X \otimes Y) = F(X) \otimes F(Y)$ ≃ coalgebra maps $A \otimes A \to A$ (#353 B1, stated with p. 120) |
 | 10.162 | 165–166 | 2 | axioms | — | `contract_intertwines_iff`, `restrict_tens_iff`, `comm_intertwines_iff` | partial | « 1 » $= \eta\varepsilon$ (convolution unit), as p. 168 uses it; coalgebra part not formalised |
 | 10.163 | 167 | 2 | summary | — | Mathlib `HopfAlgebra`; see 10.110, 10.162 | partial | finite level |
 | 10.164 | 168 | 2 | group $G$ | — | `counit_eq_one_of_isUnit`, `aug_mul_self`, `aug_eq_one_of_isUnit`, `check_mul_self`, `check_eq_inv`, `groupLikeEquiv`; Mathlib `IsGroupLikeElem.antipode_mul_cancel` | proved | on $U = A^*$ (#353 B7): $G = \mathrm{Hom}_{\mathrm{alg}}(A, k)$ for $A$ commutative Hopf |
