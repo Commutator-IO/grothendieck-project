@@ -3,16 +3,23 @@
 Our transcription (`transcripts/74/batch-*.fr.tex` in the edition) and the second, independent
 transcription (Book IV of an independent edition, page by page,
 `raw/clean_book/IV/pages/fr/74/74_scanPPP.tex`, scan number = our page + 1, checked on pp. 5, 10,
-12, 16, 64, 86, 106, 107, 119, 120 and 128) are two machine readings of the same pages, neither
+12, 16, 28, 52, 64, 83, 86, 106, 107, 119, 120 and 128) are two machine readings of the same pages, neither
 checked throughout by a person. Listed: the disagreements found on a symbol, a hypothesis or a
 word that bears on a statement of the [chapter](../chapter-1-cubic-complexes.md). The comparison
 was made for the statements given a verdict (every corrected row and the rows proved as on the
-page); it is not a page-by-page collation of the folder, which is left to the review.
+page); it is not a page-by-page collation of the folder. Rows marked « relu sur le fac-similé »
+were read again on the facsimile (23 December 2026, after the fresh-reader review; view only,
+nothing kept): they correct our transcription for its next revision; `transcripts/74/` is not
+edited from the register.
 [Back to the register](../README.md).
 
 | No. | Page | Ours | Book IV | Kept |
 |---|---|---|---|---|
-| 74.133 | 128 | « Donc dans ce cas, si `ν ≠ 0`, `u` est injectif »; « impair sauf pour `ν = 0` (cas du point) » | « a) Si `ν = 0`, `u` est injectif donc iso »; « (cas du pavé) » | Book IV, confirmed on the facsimile (« Si `ν=0` », « cas du pavé », after a struck « Donc dans ce »), and by p. 129 « b) Si `ν ≠ 0` ». The statement is then true (`page128_injective_iff`). |
+| 74.133 | 128 | « Donc dans ce cas, si `ν ≠ 0`, `u` est injectif »; « impair sauf pour `ν = 0` (cas du point) » | « a) Si `ν = 0`, `u` est injectif donc iso »; « (cas du pavé) » | Book IV, confirmed on the facsimile (« Si `ν=0` », « cas du pavé », after a struck « Donc dans ce »), and by p. 129 « b) Si `ν ≠ 0` ». The statement is then true (`page128_injective_iff`). Relu sur le fac-similé: our transcription should read « a) Si `ν = 0` » and « (cas du pavé) »; the modern reading no longer repeats `ν ≠ 0`. |
+| 74.109 | 106 | « C'est évident… » | « C'est `±` évident… » | Book IV; relu sur le fac-similé, the `±` is plainly written. The hedge bears on the proof; b) stays part of the Proposition, unstruck (74.109 *corrected* stands). |
+| 74.53 | 52 | « qui est d'ordre `3 · 6⁴` » (uncertain), and « `3⁴ 2⁴` » in the margin's NB | « d'ordre `3⁴ 2⁴` » in the line; the NB is on the partition of `S` into the `X_α` | Book IV; relu sur le fac-similé, « `3⁴ 2⁴` » heads the line after « qui est d'ordre ». `3⁴ 2⁴ = 6⁴ = 1296`, the order of `𝔖₃ · 𝔖₃³`: right as written. |
+| 74.20 | 28 | the Proposition not struck (« un long trait courbe … sans biffer »); « vrais 3-bisons » | the whole Proposition struck (`\deleted`); « parties 3-libres » over a struck « 3 bases »; « Si `J` » | Undecided, relu sur le fac-similé: two long pencil strokes run from the top of the leaf through the Proposition, one of them down to the foot, and a third crosses the lower left; they may strike it (pencil, where his strikings are in ink). The column `27, 36, 40, 45` (74.21) lies left of the strokes and is not crossed. 74.20 stays *reading to check*. |
+| 74.82a | 83 | Question: « une "enveloppe" pavée trilatère »; below, « pavés trilatères » | « une "enveloppe" pseudo trialitaire »; « complexes pseudo trialitaires eux-mêmes » | Book IV; relu sur le fac-similé, the word after « enveloppe » is « trialitaire », with a word inserted above it (« pseudo », probable). Unstruck in both. |
 | 74.85 | 86 | the Prop. ends « ou encore un … coproduit de deux triades est un pavé ? » | no question mark; « graphe iso. au produit de deux triangles » | Same claim; proved either way (`page86`). |
 | 74.111 | 107 | margin: `𝒢°` transitive on `S` « mais pas sur `A` » (uncertain) | « mais pas sur `T` » (a struck `A`) | Book IV's reading agrees with the model (`page107_c1`: not transitive on ordered edges, hence not on rows and columns). |
 | 74.114 | 107 | Lemma 2: `s, t` linked to `a` | adds « `s ≠ t` et `s` non lié à `t` » and « (Supposons `c ≠ 1` …) » | Book IV's hypotheses are those the proof uses; not formalised. |

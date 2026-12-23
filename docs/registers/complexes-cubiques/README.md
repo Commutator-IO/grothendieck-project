@@ -23,10 +23,10 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    `batch-07.fr.tex` in [this repository](../../../transcripts/74/) (`\page{P}`).
 2. The second transcription, Book IV of an independent edition, page by page in French
    (`raw/clean_book/IV/pages/fr/74/74_scanPPP.tex`, scan number = our page + 1, checked on
-   pp. 5, 10, 12, 16, 64, 86, 106, 107, 119, 120 and 128). Read only.
+   pp. 5, 10, 12, 16, 28, 52, 64, 83, 86, 106, 107, 119, 120 and 128). Read only.
 3. Our modernised reading, `transcripts/74/74.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile, `archives/batches/74/`, consulted for p. 128.
+4. The facsimile, `archives/batches/74/`, consulted for pp. 28, 52, 83, 106 and 128.
 5. The finding of the edition on folder 74 (`src/content/findings.ts`),
    `74-gq2t-latin-square-reduction`, whose Lean (`Folder74.lean`) predates this register.
 
@@ -56,14 +56,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #348, 23 December 2026, before the fresh-reader
-review); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+Counted from the status table of chapter 1 (GAP #348, and #351, #352 answering the fresh-reader
+review, 23 December 2026); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 74 | 30 | 3 | · | 14 | 89 | · | 5 | · | · | · | 141 |
-| **Total** | **30** | **3** | **·** | **14** | **89** | **·** | **5** | **·** | **·** | **·** | **141** |
+| 74 | 30 | 3 | · | 15 | 90 | · | 4 | · | · | · | 142 |
+| **Total** | **30** | **3** | **·** | **15** | **90** | **·** | **4** | **·** | **·** | **·** | **142** |
 
 ## Errata and review
 
@@ -71,7 +71,8 @@ against the chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and Book IV
   differ on a statement, and which reading was kept.
-- The fresh-reader review of chapter 1 is the next step (#349).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1 (#349), with
+  the answers to it at the end.
 
 ## Checking
 

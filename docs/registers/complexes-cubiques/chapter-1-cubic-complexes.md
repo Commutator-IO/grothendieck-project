@@ -7,7 +7,8 @@ surface (two lines linked when they meet) and the family of graphs it belongs to
 generalised quadrangles of order `(2, c)` for `c = 1, 2, 4` (a name the pages do not use).
 Lean: `Grothendieck/Combinatorics/Folder74.lean` (pp. 92–103, 116, before this register),
 `Grothendieck/Combinatorics/Folder74Loops.lean`, `Grothendieck/Combinatorics/Folder74Symmetries.lean`
-and `Grothendieck/Combinatorics/Folder74Lines.lean` (GAP #348), with the model of the 27 lines of
+and `Grothendieck/Combinatorics/Folder74Lines.lean` (GAP #348; answers to the fresh-reader
+review, #351, #352), with the model of the 27 lines of
 `Grothendieck/Geometry/Folder69.lean` and `Folder69SkewPairs.lean`. Issues #304 (folder 74) and
 #349, method of #203 and #235.
 [Back to the register](README.md).
@@ -78,7 +79,8 @@ square, pp. 101–103), `I` (a three-set; a basis on p. 38; the triangles at a p
 ## 3. Results, in the order of the pages
 
 Every labelled statement of the folder, and every unlabelled claim a later page uses, is a row of
-the status table (§ 4), numbered `74.1` to `74.141`. Pages 5 and 6 are taken in the order of the
+the status table (§ 4), numbered `74.1` to `74.141`, with `74.82a` added after the fresh-reader
+review. Pages 5 and 6 are taken in the order of the
 argument (p. 5 continues p. 6).
 
 ### I. Ternary relations, bitorsors, loops (pp. 1–15): 74.1–74.13
@@ -121,14 +123,15 @@ and the equivalences of categories of pp. 46–58 are not formalised.
 ### VII. Pavés and triads (pp. 61–70): 74.61–74.72
 
 The distribution `ν_τ = 0, 1, 2, 3` on `6, 9, 6, 3` points (74.66, `page64`) is proved on the 27
-lines, with the opposite triad, the six points `ν = 0` forming a hexagon and the nine `ν = 1` each
-with four neighbours among them. The rest (the 120 bitriangles relative to one, pp. 62–63; the
+lines, with the opposite triad, the six points `ν = 0` and the six points `ν = 2` forming
+hexagons, and the nine `ν = 1` a pavé (`page64_bit`, `page64_hbar`). The rest (the 120 bitriangles relative to one, pp. 62–63; the
 shadow map of p. 68) is not formalised.
 
 ### VIII–IX. Coverings, polygons, squares (pp. 72–90): 74.73–74.88
 
 Diagrams of coverings between sets attached to a hexagon or a square, and their stabilisers in
-`D₄`, `D₆ ≃ 𝔖₂ × 𝔖₃`: none is formalised. The Proposition of p. 86, the pavé is self-dual, is
+`D₄`, `D₆ ≃ 𝔖₂ × 𝔖₃`: none is formalised, nor the Question of p. 83 on graphs with an
+« enveloppe » (74.82a). The Proposition of p. 86, the pavé is self-dual, is
 proved (74.85, `page86`).
 
 ### X. Generalised cubic complexes (pp. 92–105): 74.89–74.107
@@ -136,8 +139,10 @@ proved (74.85, `page86`).
 The axioms of p. 92 and the structure around a triangle: Props 1–5, the Scholie, the Latin square
 and its double covers, were proved before this register in `Folder74.lean` (#26, finding
 `74-gq2t-latin-square-reduction`) and are entered here against the page (74.90–74.106). Axiom (C)
-is `axiomC_iff` (74.89). The sentence of p. 97 holds with the margin's condition (Ka), which the
-page braces to (*); without it it fails (`ka_needed`, 74.96). The counts of p. 104 are on a page
+is `axiomC_iff` (74.89). The sentence of p. 97 holds with the bracketed (**) and the margin's
+condition (Ka), which the page braces to (*) and (**) (`page97`); without (Ka) it fails
+(`ka_needed`, 74.96). That axiom 2 for the upper triangles is automatic (p. 100) is `ax2_upper`
+(74.103). The counts of p. 104 are on a page
 barred by strokes, outside the count; they are restated on p. 120 (74.126).
 
 ### XI. Automorphisms (pp. 106–116): 74.108–74.122
@@ -149,7 +154,8 @@ points are a triad), the double transposition `(01)(23)` on the duads (`c = 2`, 
 triangle `01, 23, 45`), and, among the involutions of `W(E₆)` fixing a triangle of the 27 lines,
 540 that are not one of the 45 `σ_t` (`c = 4`, a machine count outside Lean; one is
 `page106b_fails_c4`): each moves a vertex to a vertex not linked to it, which no `σ_t` does. The
-true characterisation is `Config.eq_sym_of_fix_adj`. The Theorem of p. 107 (74.111) is proved for
+true characterisation is `Config.eq_sym_of_fix_adj`. The page hedges the proof (« C'est ± évident »), not the statement.
+The Theorem of p. 107 (74.111) is proved for
 the three graphs: for `c = 2, 4` every ordered edge is reached from one by a word of at most three
 `σ_t` (`page107_c2`, `page107_c4`), and for `c = 1` no word sends a row edge to a column edge
 (`page107_c1`), the exception his margin makes. For `c = 2`, an automorphism fixing a pavé
@@ -191,7 +197,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.5 | 5 | the three maps `u₁, u₂, u₃ : G → G'` with `uᵢ(1) = 1` and `xyz = 1 ⇒ u₁(x)u₂(y)u₃(z) = 1` are one and the same group homomorphism (cqfd) | `G`, `G'` groups | `Grothendieck.Folder74Loops.page5` | proved | His proof (`x = 1`, then `y`, `z`), as on the page. |
 | 74.6 | 5 | Question: is the functor `φ` an equivalence? |  | — | not formalised | A question. The reading answers no (a loop that is not a group gives an object of `𝒞` that is not a group's); a non-associative loop of order 5 is `loop_five_not_assoc`, but the functor is not set up. |
 | 74.7 | 8–10 | admitting `u₁u₂u₃ = id` (boxed), a transitive system of isomorphisms between the `E_i`, identifying them with a pointed set `(G, e)` |  | — | not formalised | The hypothesis is admitted (« Admettons »); the system of isomorphisms is not set up. |
-| 74.8 | 10 | conditions a) (three unique completions), b) `(e, e, e) ∈ Γ`, c) `σ₁, σ₂, σ₃`; « On a » `σ₂σ₁ = σ₃σ₂ = σ₁σ₃ = id`, hence `σ₁ = σ₂ = σ₃ = σ`, `σ² = id`; `(x, y, z) ∈ Γ ⇔ z = σ(x.y)` | the admission of p. 8 | `Grothendieck.Folder74Loops.page10_needs_page8` | partial | The identities are not consequences of a)–c) alone: `x + z = y` on `ℤ/3` satisfies a)–c) with `σ₁ = id`, `σ₂ = −id`. They are the hypothesis `u₁u₂u₃ = id` admitted on p. 8 (the reading); not counted false. A first, struck b) is outside the count. |
+| 74.8 | 10 | conditions a) (three unique completions), b) `(e, e, e) ∈ Γ`, c) `σ₁, σ₂, σ₃`; « On a » `σ₂σ₁ = σ₃σ₂ = σ₁σ₃ = id`, hence `σ₁ = σ₂ = σ₃ = σ`, `σ² = id`; `(x, y, z) ∈ Γ ⇔ z = σ(x.y)` | the admission of p. 8 | `Grothendieck.Folder74Loops.page10_needs_page8`, `Grothendieck.Folder74Loops.page10_needs_page8_sigma` | partial | The identities are not consequences of a)–c) alone: `x + z = y` on `ℤ/3` satisfies a)–c) with `σ₁ = id`, `σ₂ = −id` (`page10_needs_page8_sigma` states it with `Γ` and with every `σ₁, σ₂` defined by c)). They are the hypothesis `u₁u₂u₃ = id` admitted on p. 8 (the reading); not counted false. A first, struck b) is outside the count. |
 | 74.9 | 12 | a) left and right translations bijective; b) `σ⁻¹e = e.e`; c) ⇒ `σe = e`, `e` a two-sided unit, `σx` a right, hence two-sided, inverse | `σ² = id` | `Grothendieck.Folder74Loops.page12` | proved | As on the page. |
 | 74.10 | 12 | `(xy)z = x(yz)` ?? ; `(x, y, z) ∈ Γ ⇒ z = σ(x.y) ⇔ (x.y).z = e ⇔ z.(x.y) = e` |  | — | not formalised | Associativity is the question the next pages pursue; the equivalences are immediate from 74.9 and the Latin property, not stated in Lean. |
 | 74.11 | 13 | (A) group case `Γ = {xyz = 1}`, `(a, b, c) ∈ Γ`: `fᵢ(x) = x⁻¹aᵢ⁻¹`, `g₁g₂g₃ = (f₃f₂f₁)² = id`, `σ₂x = bx⁻¹b`; box `σ(xy) = σy σx`; `(σ₁x, f₁⁻¹z, f₁y)` preserves `Γ` | `G` a group | `Grothendieck.Folder74Loops.page13` | proved | The corner computations of the page are overwritten; the formulas proved are those it reaches. |
@@ -203,8 +209,8 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.17 | 25 | the 720 triads group into 120 hexagons, which group by threes into 40 « trihexagones »; grids `3 × 3` with stabiliser of order 432, 120 of them; systems of 9 bitriades | the cubic graph | — | not formalised | Hexagons of triads and pavés are not counted in Lean (74.40 shows only that every triad is linked to two others). |
 | 74.18 | 26 | `r₆ = η − ξ₁ − ξ₂ − ξ₃`, `r₀ = 2η − ξ`, `(2η − ξ)·ξ_j = 2`; `𝔖₃ × 𝔖₃ × 𝔖₃ ⊂ W` | Picard lattice of the cubic surface | — | not formalised | With the intersection form of folder 69 the product is `1` (the reading); the letters `η`, `ξ` are uncertain. Picard lattices are not set up. |
 | 74.19 | 27 | the hexagon of roots; `r₄₅₆ = 3(r₁ + r₂ + r₃) + 2r₄ + r₅ + r₆`; `r₁, r₂, r₄, r₅, r₀, r₆` generate a subgroup « d'indice 3 » in `W`; the diagram `E₆` |  | — | reading to check | Coefficients read with doubt (the reading has `r₁ + 2r₂ + 3r₃ + 2r₄ + r₅ + r₆`, and index 3 for the lattice, not in `W`); not formalised. |
-| 74.20 | 28 | Prop.: ordered « 3-bisons » are conjugate; a base `I` and exactly one other base `I'`, `K ∪ K'` of cardinal 6, a unique bitriad `I ∪ I'`… |  | — | reading to check | The statement is fragmentary (« vrais 3-bisons » over a struck « bitriades », several uncertain words). |
-| 74.21 | 28–29 | 27 vertices, 45 triangles, 36 bitriads (double-sixes), 40 trihexagons; 72 bases | the cubic graph | `Grothendieck.Folder74Lines.card_triangles` | partial | 45 triangles proved; 72 bases, 36 double-sixes and 40 not in Lean. |
+| 74.20 | 28 | Prop.: ordered « 3-bisons » are conjugate; a base `I` and exactly one other base `I'`, `K ∪ K'` of cardinal 6, a unique bitriad `I ∪ I'`… |  | — | reading to check | The statement is fragmentary (« vrais 3-bisons » over a struck « bitriades », several uncertain words). It may be struck: Book IV strikes the whole Proposition (and reads « parties 3-libres », « Si `J` »); on the facsimile two long pencil strokes cross it from top to bottom, unlike his ink strikings, where ours sees none (`review/transcriptions.md`). |
+| 74.21 | 28–29 | 27 vertices, 45 triangles, 36 bitriads (double-sixes), 40 trihexagons; 72 bases | the cubic graph | `Grothendieck.Folder74Lines.card_triangles` | partial | 45 triangles proved; 72 bases, 36 double-sixes and 40 not in Lean. The pencil strokes of p. 28 (74.20) pass to the right of the column `27, 36, 40, 45`, which they do not cross. |
 | 74.22 | 28 | `A(i)` four-sets, `P(i)` torsors under `𝔽₂^{A(i)}`, `0 → k → V'(i) → V(i) → 0`, `V` of dimension 3 over `𝔽₂` |  | — | not formalised | Scattered notes; no statement can be extracted. |
 | 74.23 | 29 | the number of 3-bases (pairs of neighbours at 60°) is `36 · C(6, 3) = 720`; `A₂`-planes `720/6 = 120`; the frame triads ↔ hexagons, hexagons of triads ↔ bitriangles, `A₂` ↔ blocks of triads |  | — | not formalised | Root-system dictionary of the reading; not set up. |
 | 74.24 | 32 | NB `Σ φᵢ(x) = 0`; exact sequences `0 → V^ω → (V^ω)^I → Γ → 0` and `0 → V^ω → (V^ω)^I → V^I → V → 0` | `V` commutative, `card I = 3` | — | not formalised | Immediate; not stated in Lean. |
@@ -236,7 +242,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.50 | 50 | (12) b) α) `G̃` generated by the `σ_t` (`t ∈ Tri(X̃)`) ≅ the inner automorphisms of `X̃`; β) orbits of size 6 on `X ⊔ X̄`; `G̃ ≃ 𝔖_F × 𝔖_Q`; c) `G̃°` with orbits the six triads of `H` |  | — | not formalised |  |
 | 74.51 | 50–51 | (11) for three disjoint bitriangles: a) `X_α ≃ I_β × I_γ`, `S ≃ ∐_α ∏_{β ≠ α} I_β`; c), d) the adjacency within and between the `X_α` |  | `Grothendieck.Folder74.page52` | partial | The model the rules give is isomorphic to the 27-line graph (74.52); the derivation from three disjoint bitriangles is not in Lean. The numbering repeats (11). |
 | 74.52 | 52 | `S` = pairs `A ⊂ I` with `p` injective on `A`, `A, B` linked iff `p(A) = p(B)`, `A ∩ B = ∅` or `p(A) ≠ p(B)`, `A ∩ B ≠ ∅` | `I → Λ` of type `(3, 3, 3)` | `Grothendieck.Folder74.page52` | proved | The graph is isomorphic to the graph of the 27 lines (`Folder69.C`). |
-| 74.53 | 52 | (12) cubic graphs with three disjoint bitriangles ≃ `(Ens)_{(3,3,3)}`; automorphism group `𝔖₃ · (𝔖₃ × 𝔖₃ × 𝔖₃)` of order « 3 · 6⁴ » (« presque » a Sylow); pairs `(Δ, X)` ≃ `(Ens)₃ × (Ens)_{3,3}` |  | — | reading to check | The order is read with doubt; the group has order `6⁴ = 1296` (the reading). Categories not set up. |
+| 74.53 | 52 | (12) cubic graphs with three disjoint bitriangles ≃ `(Ens)_{(3,3,3)}`; automorphism group `𝔖₃ · (𝔖₃ × 𝔖₃ × 𝔖₃)` of order « 3⁴ 2⁴ » (« presque » a Sylow); pairs `(Δ, X)` ≃ `(Ens)₃ × (Ens)_{3,3}` |  | — | not formalised | The order reads « 3⁴ 2⁴ » after « qui est d'ordre » on the facsimile and in Book IV (ours: « 3 · 6⁴ », doubtful, with « 3⁴ 2⁴ » put in the margin): `6⁴ = 1296`, right as written. Categories not set up. |
 | 74.54 | 53 | (13) the 18 triads in the `X_α` ↔ `(i, α)` with `p(i) ≠ α`; W-linked, linked, « biliées » triads; the hexagons ↔ `Λ` |  | — | not formalised |  |
 | 74.55 | 53, 55 | (14) (pairs bitriangle + coorientation) ↔ ordered pairs of `Λ` (struck end); `H ≃ I_γ × Λ_γ`; triangles of « biliées » triads ↔ frames of `Λ`, `T̄_{αβγ} = T_{βαγ}`; the group of « − » and « ∼ » is `𝔖₃` |  | — | not formalised | The last lines of p. 53 are struck; the middle line of p. 55 is not read. |
 | 74.56 | 56–57 | (15) triangles of `X_α` ↔ bijections `I_β → I_γ`; the symmetry of `t_φ` acts on `Λ` by the transposition `(β γ)` and trivially on `π(X_α)` |  | — | not formalised | The middle of p. 57 is not read closely (transcription). |
@@ -249,14 +255,14 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.63 | 63 | type III: six bitriangles per triangle of `X_α`; « Étudier plus généralement » a), b) |  | — | not formalised | A programme follows. |
 | 74.64 | 63 | (20) the unique bitriangle containing a triad `τ` is `τ` and the 6 points linked to exactly two points of `τ`; the rest is a hexagon; triads ↔ hexagons | the cubic graph | `Grothendieck.Folder74Lines.page64` | partial | The six points with `ν = 2` are counted (74.66); that `τ` with them is a pavé is not checked. |
 | 74.65 | 64 | the inverse bijection (hexagon ↦ the points linked to one of its points); « autre procédé » with `τ̄` |  | — | not formalised |  |
-| 74.66 | 64 | `ν_τ(x) = 0, 1, 2, 3` for 6, 9, 6, 3 points: a hexagon `h(τ)`, a bitriangle `bit(τ)`, a hexagon `h̄(τ)`, the opposite triad `τ̄` | the cubic graph | `Grothendieck.Folder74Lines.page64` | proved | Counts and opposite triad proved; the hexagon `h(τ)` as a 2-regular triangle-free six-set, `bit(τ)` only through its degrees (four neighbours each). |
+| 74.66 | 64 | `ν_τ(x) = 0, 1, 2, 3` for 6, 9, 6, 3 points: a hexagon `h(τ)`, a bitriangle `bit(τ)`, a hexagon `h̄(τ)`, the opposite triad `τ̄` | the cubic graph | `Grothendieck.Folder74Lines.page64`, `Grothendieck.Folder74Lines.page64_bit`, `Grothendieck.Folder74Lines.page64_hbar` | proved | Counts and opposite triad; the hexagons `h(τ)` (`page64`) and `h̄(τ)` (`page64_hbar`) as 2-regular triangle-free six-sets, that is `6`-cycles; `bit(τ)` a pavé `3 × 3`, by an explicit labelling of its nine points by the cells of the grid that carries the adjacency (`page64_bit`, #351). |
 | 74.67 | 65 | `bit(τ) = bit(τ̄) = bit(τ') = bit(τ'') = bit(τ̄') = bit(τ̄'')` |  | — | not formalised | Margin « détailler tout ça ». |
 | 74.68 | 66 | numbers: pinned hexagons `2⁷ · 3³ · 5`, hexagons = bitriads `2⁶ · 3 · 5`; bitriads conjugate; `A₄ ⇔ A₅ ⇔ P₆ ⇔` pinned bitriangle; `27 · 16 · 10 = 6 · 720`; `45 × 16 = 720` = triads; 120 bitriangles | the cubic graph | — | not formalised | Several lines struck; only the triads (74.16) are in Lean. |
 | 74.69 | 68 | 1) for `x ∉ X` (a pavé), the shadow `Omb_X(x)` is a triad of `X`; `φ_X : S ∖ X → Tria(X)` surjective; 2) its fibres are the opposite triads | the cubic graph | — | not formalised |  |
 | 74.70 | 68 | 3) the two triads of `X` parallel to `t`; 4) the six triads of a pavé form a hexagon of linked triads |  | — | not formalised |  |
 | 74.71 | 69 | 5) `X₁`, `X₂` are the only pavés in `S ∖ X`, a partition, ↔ the two families of triads of `X`; 6) `X₁ ≃ I₁ × I₀`, `X₂ ≃ I₂ × I₀` |  | — | not formalised |  |
 | 74.72 | 70 | 7) a) `X ∪ π⁻¹(i)` is a `T₁`, and `I₀` ↔ the `T₁` containing `X`; 8) these are the orbits of the group of the symmetries of `X` |  | — | not formalised |  |
-| 74.73 | 72 | 720 `Hex`, 720 `hex`, 720 `tria`, 40 `triHex`, 360 `Tria'`, 240 `Trtria`; the diagram of coverings of degrees 2 and 3 | the cubic graph | — | not formalised | The reading: `Hex` has 120 elements, not 720. Not formalised. |
+| 74.73 | 72 | 720 `Hex`, 720 `hex`, 720 `tria`, 40 `triHex`, 360 `Tria'`, 240 `Trtria`; the diagram of coverings of degrees 2 and 3 | the cubic graph | — | not formalised | « 720 » for `Hex` is a slip of the list: `Hex` is « ≃ ens. des pavés », and the diagram on the same page gives `Tria' (360) →³ Hex →³ triHex (40)`, so 120 (misprint row in `errata.md`). Not formalised. |
 | 74.74 | 72 | NB the diagram follows from `Tria' → Hex → triHex` (an associated covering) |  | — | not formalised |  |
 | 74.75 | 73 | `hex ≃ tria`: a unique pavé `P ⊃ h`, `t'' = P − h` the third parallel triad, its points ↔ the diagonals of `h` |  | — | not formalised |  |
 | 74.76 | 74–75 | combinatorial hexagons ≃ `(Ens)₃ × (Ens)₂` (diagonals, inscribed triangles), `Or(h)` ↔ orientations of `τ`; for a triad, `h ↔ (I_γ, I_α ∖ {i})`, `H ↔ (I_α, {0, 1})`; no universal relation between `ω(H)` and `ω(h)` |  | — | not formalised |  |
@@ -266,6 +272,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.80 | 79 | `P₆ ≃ P₃ × (Ens)₂ ≃ (Ens)₃ × (Ens)₂` (a hexagon is a bitriad); box `H_d ≃ H_{d*}` |  | — | not formalised |  |
 | 74.81 | 79–80 | the cube of coverings of the hexagon ↔ the subgroups of `D₆ ≃ 𝔖₂ × 𝔖₃` (order 12): classes of index 3, 2, 4, and three classes of order 2 |  | — | not formalised |  |
 | 74.82 | 81–82 | I) squares of a pavé ↔ points (their centre); a pair of non-linked points lies in a unique triad; `Car_d ≃ tria pt`, `Car_s ≃ tria ép`, `Car_{d*}`, `Car_{s*}`; points of `Y` linked iff opposite sides | a pavé | — | not formalised |  |
+| 74.82a | 83 | Question: which finite graphs have an « enveloppe » pseudo-trialitaire? Examples drawn (point, segment, square, hexagon, pentagon, two segments) |  | — | not formalised | A question, unstruck in both transcriptions; « pseudo trialitaire » (Book IV, and the facsimile) for our « pavée trilatère ». Added after the fresh-reader review, numbered with a suffix so that 74.83–74.141 keep their numbers. |
 | 74.83 | 84–85 | squares ↔ anti-squares (bijective); `Pav(C)° ≃ Pav(C*)`; `Pl(Pav(C), 𝒳) ≃ Pl(C, 𝒳)`; a square ↔ a pointed pavé; NB an anti-square lies in four pavés |  | — | not formalised | Several words of p. 84 illegible. |
 | 74.84 | 86 | NB opposition is a fixed-point-free involution on graph structures for `card ≥ 2`; `(∏Γᵢ)° = ∐°Γᵢ°` |  | — | not formalised | Definitions. |
 | 74.85 | 86 | Prop.: a pavé is self-dual (isomorphic to the coproduct of two triads) |  | `Grothendieck.Folder74.page86` | proved | Our transcription ends with « ? », the second transcription without it. |
@@ -279,38 +286,38 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.93 | 95 | Prop. 3: a triangle with a transverse edge has three transverse edges and meets each `Ẽ_α` once |  | `Grothendieck.Folder74.Config.prop3` | proved |  |
 | 74.94 | 95–96 | Prop. 4: `Γ̃ → Ẽ_α × Ẽ_β` injective with image the linked pairs |  | `Grothendieck.Folder74.Config.ut_exists`, `Grothendieck.Folder74.Config.ut_unique` | proved |  |
 | 74.95 | 96 | Scholie: the graph with `t₀` is recovered from a), b), c) satisfying (*), (**) and the margin's condition (Ka) |  | `Grothendieck.Folder74.Config.scholieIso`, `Grothendieck.Folder74.Config.scholie_forward` | proved | The margin is only partly legible; (Ka) is the edition's reconstruction (finding of #26). |
-| 74.96 | 97 | data a), b), c) satisfying (*) give a graph satisfying axiom 1 and axiom 2 for `t₀` | (Ka), braced to (*) in the margin | `Grothendieck.Folder74.Scholie.scholie_converse`, `Grothendieck.Folder74.ka_needed` | proved | With the margin's condition; without it it fails (`ka_needed`, a Latin square of order 2 with trivial covers). |
-| 74.97 | 97 | `T ≃ {t₀} ⊔ ∐ E_α ⊔ Γ̃` (base, vertical, upper triangles), `E_α = Ẽ_α/σ_α` |  | `Grothendieck.Folder74.Scholie.upper_triangle` | partial | The upper triangles of the built graph are the elements of `Γ̃`; the full description of `T` is not stated. |
+| 74.96 | 97 | data a), b), c) satisfying (*) give a graph satisfying axiom 1 and axiom 2 for `t₀` | the bracketed (**) of p. 96 and the margin's (Ka), braced to (*) and (**) | `Grothendieck.Folder74.Scholie.page97`, `Grothendieck.Folder74.Scholie.scholie_converse`, `Grothendieck.Folder74.ka_needed` | proved | `page97` (#352): under (**) and (Ka) (which gives (*)), axiom 1, and axiom 2 for `t₀`, as on the page. `scholie_converse` assumes more, `β_Γ̃` (`Beta`: (**) together with the existence half of Prop. 5, p. 98), and gives axiom 2 for every triangle. Without (Ka) the sentence fails (`ka_needed`, a Latin square of order 2 with trivial covers, which satisfies `β_Γ̃`). |
+| 74.97 | 97 | `T ≃ {t₀} ⊔ ∐ E_α ⊔ Γ̃` (base, vertical, upper triangles), `E_α = Ẽ_α/σ_α` |  | `Grothendieck.Folder74.Scholie.upper_triangle` | partial | The upper triangles of the built graph are the elements of `Γ̃`, under `β_Γ̃` and (Ka) (`β_Γ̃` is more than the page's bracketed conditions, see 74.96); the full description of `T` is not stated. |
 | 74.98 | 98 | Prop. 5: `t ∈ Ẽ_β` is linked to `s` or `σ_α s` (exactly one, with Prop. 2) |  | `Grothendieck.Folder74.Config.prop5` | proved |  |
 | 74.99 | 98 | Cor.: `s, t` linked ⇒ `σ_α s, σ_β t` linked; Cor.: `Γ̃` stable under `σ_P̃` |  | `Grothendieck.Folder74.Config.adj_sig_sig`, `Grothendieck.Folder74.Config.sigUT` | proved |  |
 | 74.100 | 99 | Cor.: `Ẽ_β(s)` is a section of `Ẽ_β → E_β`; « linked » is a bijection `u_s^{γ,β} : Ẽ_β(s) → Ẽ_γ(s)` |  | `Grothendieck.Folder74.Config.E_equiv` | partial | Lean gives `E_β ≃ E_γ` through the Latin square, not the bijection between the two sections. |
 | 74.101 | 99 | Cor.: `Ẽ_α ≠ ∅ ⇒ card E_β = card E_γ`; then all `Ẽ_α` (and `E_α`) have the same cardinal |  | `Grothendieck.Folder74.Config.E_equiv`, `Grothendieck.Folder74.Config.card_Et` | proved |  |
 | 74.102 | 99 | NB the trivial cases (all `Ẽ_α` empty; a star of triangles) satisfy axioms 1 and 2 |  | — | not formalised | Immediate. |
-| 74.103 | 100 | Axiom 3 (the `Ẽ_α` nonempty: at least two triangles through every vertex); axiom 2 for upper triangles « est automatique » |  | — | not formalised | Prop. 6 and its proof are struck (outside the count); the « Résolution » stops. |
+| 74.103 | 100 | Axiom 3 (the `Ẽ_α` nonempty: at least two triangles through every vertex); axiom 2 for upper triangles « est automatique » |  | `Grothendieck.Folder74.Scholie.ax2_upper`, `Grothendieck.Folder74.Scholie.axiom2` | partial | The claim (unstruck) is `ax2_upper`: axiom 2 for every upper triangle of the graph built from data with `β_Γ̃` (axiom 2 for the vertical triangles, Prop. 5) and (Ka) (axiom 1); `axiom2` for all triangles. It does not use Axiom 3, which is a definition. Prop. 6 and its proof are struck (outside the count); the « Résolution » stops. |
 | 74.104 | 101–102 | α) the `Ẽ_α` quotients of `Γ̃`; `Γ̃` is the pull-back of each double cover `Ẽ_α → E_α`; a transitive system of isomorphisms between the pull-backs |  | `Grothendieck.Folder74.Config.pullback`, `Grothendieck.Folder74.Config.transition`, `Grothendieck.Folder74.Config.transition_trans` | proved |  |
 | 74.105 | 102 | `β_Γ̃ ⇔ β_Γ`: `Γ → E_α × E_β` bijective (a Latin square) |  | `Grothendieck.Folder74.Config.latin`, `Grothendieck.Folder74.LatinCover.beta` | proved |  |
 | 74.106 | 102–103 | the classification splits into I) the Latin squares `(Γ → Γ_α)` and II) their double covers satisfying `(γ) = (Ka)` |  | `Grothendieck.Folder74.LatinCover.converse`, `Grothendieck.Folder74.Config.latinCover` | proved | As a reduction; neither problem is solved on the page. |
 | 74.107 | 105 | the degenerate cases a) isolated points, b) a triangle, c) stars and chains of triangles |  | — | not formalised | The page stops. |
 | 74.108 | 106 | Prop. a): `σ_t` is an automorphism and `t` is its set of fixed points | axioms 1, 2 | `Grothendieck.Folder74.Config.page106a`, `Grothendieck.Folder74.Config.symIso` | proved |  |
-| 74.109 | 106 | Prop. b): `t ↦ σ_t` is injective with image the involutive automorphisms `u` with `card S^u = 3` (« C'est évident ») |  | `Grothendieck.Folder74.page106b_fails_c1`, `Grothendieck.Folder74.page106b_fails_c2`, `Grothendieck.Folder74.page106b_fails_c4`, `Grothendieck.Folder74.Config.eq_sym_of_fix_adj` | corrected | False for `c = 1, 2, 4`: the transpose of the pavé, the double transposition `(01)(23)` on duads, 540 involutions of `W(E₆)` fixing a triangle. Injectivity holds (by a)). Corrected: an automorphism fixing `t` pointwise and moving every other vertex to a linked vertex is `σ_t`. Both transcriptions agree; not struck. |
+| 74.109 | 106 | Prop. b): `t ↦ σ_t` is injective with image the involutive automorphisms `u` with `card S^u = 3` (« C'est ± évident ») |  | `Grothendieck.Folder74.page106b_fails_c1`, `Grothendieck.Folder74.page106b_fails_c2`, `Grothendieck.Folder74.page106b_fails_c4`, `Grothendieck.Folder74.Config.eq_sym_of_fix_adj` | corrected | False for `c = 1, 2, 4`: the transpose of the pavé, the double transposition `(01)(23)` on duads, 540 involutions of `W(E₆)` fixing a triangle. Injectivity holds (by a)). Corrected: an automorphism fixing `t` pointwise and moving every other vertex to a linked vertex is `σ_t`. Both transcriptions agree on b); not struck. He hedges the proof (« C'est ± évident », facsimile and Book IV; ours dropped the `±`), but b) stays written as part of the Proposition, so the hedge does not withdraw it. For `c = 1` the pavé satisfies axioms 1 and 2 (`rook_axioms`), and `rookConfig` is a `Config` on it, so the clause on every `Config` is not empty (#351). |
 | 74.110 | 106 | `int(g) σ_t = σ_{g(t)}`, so `G°` (generated by the `σ_t`) is normal |  | — | not formalised | Immediate from the definition; not stated. |
-| 74.111 | 107 | Theorem: `G°` is transitive on ordered edges, vertices, triangles; margin: except `c = 1` (the bitriangle), where `G° ≃ 𝔖₃ × 𝔖₃` has index 2 in `G` and is not transitive on `T` |  | `Grothendieck.Folder74.page107_c1`, `Grothendieck.Folder74.page107_c2`, `Grothendieck.Folder74.page107_c4` | partial | Proved for the three graphs of the folder (`c = 1, 2, 4`) by explicit words of at most three symmetries; not for an abstract `c`. |
+| 74.111 | 107 | Theorem: `G°` is transitive on ordered edges, vertices, triangles; margin: except `c = 1` (the bitriangle), where `G° ≃ 𝔖₃ × 𝔖₃` has index 2 in `G` and is not transitive on `T` |  | `Grothendieck.Folder74.page107_c1`, `Grothendieck.Folder74.page107_c2`, `Grothendieck.Folder74.page107_c4`, `Grothendieck.Folder74.sym_eq_symB9` | partial | Proved for the three graphs of the folder (`c = 1, 2, 4`) by explicit words of at most three symmetries; not for an abstract `c`. The letters `symB` are the page's `σ_t` (`sym_eq_symB9` for the pavé, #351; `sym_eq_symB15`, `sym_eq_symB27`). |
 | 74.112 | 107 | Cor.: the `σ_t` are conjugate and form one conjugacy class of `G°` (or `G`) |  | — | not formalised | Follows from the transitivity on triangles; not stated. |
 | 74.113 | 107 | Lemma 1: a) linked `s, t` ⇒ `t = σ_t s` for some `t`; b) two points are joined by a path of length 2 |  | — | not formalised |  |
 | 74.114 | 107–109 | Lemma 2 (`c ≠ 1`): for `s, t` linked to `a`, `s ≠ t` not linked, a product `σ_τσ_σ` of two commuting symmetries fixes `a, b, c` and sends `s` to `t`; « Recette » |  | — | not formalised | Several passages struck (pp. 108–109). |
 | 74.115 | 110 | Cor.: `ℋ°` (even products of vertical symmetries) transitive on `Γ̃`, by `VU s = t` |  | — | not formalised | The lower half is struck. |
 | 74.116 | 111, 113 | Lemma 1 (`c` finite `≠ 1, 2`): `s₁ ∈ Ẽ_a`, `u, v ∈ Ẽ_b` with `u` linked to `s, s₁`, `v` to `s₁, t` (margin « c'est faux si `c = 1, 2` ») |  | — | not formalised | P. 112 is struck; the proof runs over pp. 111, 113. |
 | 74.117 | 113–114 | Lemma 2: `π = σ_{w₁}σ_{v₂}` exchanges `w₁`, `w₂`; Cor.: `𝒢_b` (an `𝔽₂`-vector space) transitive on `Ẽ_a`, by products of four symmetries |  | — | reading to check | Indices of `π` overwritten. The « corollaire plus fort » of p. 114 is struck (outside the count). |
-| 74.118 | 115 | pinned triangles `trep = 6(1+2c)(1+c)`; pinned bitriangles `bitrep = 12c²(1+2c)(1+c)`; bitriangles `= bitrep/72 = c²(1+2c)(1+c)/6` |  | `Grothendieck.Folder74.page119_120` | partial | The closed values `1, 10, 120` in Lean (arithmetic); the counts in the graphs are not. |
-| 74.119 | 115 | NB `c = 2`: an automorphism inducing the identity on a pinned bitriangle is the identity; `G = G°` simply transitive on pinned bitriangles, of order `720` |  | `Grothendieck.Folder74.page115` | partial | The first half for the duad graph; the order 720 and the transitivity not in Lean. |
+| 74.118 | 115 | pinned triangles `trep = 6(1+2c)(1+c)`; pinned bitriangles `bitrep = 12c²(1+2c)(1+c)`; bitriangles `= bitrep/72 = c²(1+2c)(1+c)/6` |  | `Grothendieck.Folder74.page119_120` | partial | The closed values `1, 10, 120` in Lean (arithmetic, an evaluation of the formulas only); the counts in the graphs are not. |
+| 74.119 | 115 | NB `c = 2`: an automorphism inducing the identity on a pinned bitriangle is the identity; `G = G°` simply transitive on pinned bitriangles, of order `720` |  | `Grothendieck.Folder74.page115` | partial | The first half for the duad graph and one pavé, `pav15` (the duads across `{0, 1, 2} | {3, 4, 5}`); that all pavés are conjugate under `𝔖₆`, the order 720 and the transitivity are not in Lean. |
 | 74.120 | 115 | NB `c = 1`: `G° ≃ 𝔖₃ × 𝔖₃` of index 2 in `G ≃ 𝔖₂.(𝔖₃ × 𝔖₃)` of order 72 |  | — | not formalised | By machine outside Lean (`G°` of order 36). |
 | 74.121 | 116 | `xyz = 1` preserved by `φ_a` for every `a` forces `a² = 1`, so `G` commutative, an `𝔽₂`-vector space, and then the condition holds | `G` a group | `Grothendieck.Folder74.p116`, `Grothendieck.Folder74.p116_comm` | proved | The page is barred by one stroke, which does not seem to cancel the formulas. |
 | 74.122 | 116 | `φ_aφ_b = (x, y+c, z+c)`; `𝒢_a, 𝒢_b, 𝒢_c` normal `𝔽₂`-subspaces; `𝒢` transitive on `Γ̃`; `𝒢_a` ≅ even subsets of `E_a` |  | — | not formalised |  |
 | 74.123 | 117–118 | (1) `c'_{βγ} = N_β c_{βγ}`, (2) `c'_{βγ} = c'_{αγ} ν_{αβγ}`, `N_γ = N_β N_{βγ}`; `c_{−1,γ} = (1+c)(1+2c)`, `c'_{−1,γ} = 6(1+c)(1+2c)` | the tower `T₋₁ ⊂ T₀ ⊂ T₁ ⊂ T₂` | — | not formalised | Orbit-counting identities; the tower is not set up. |
 | 74.124 | 118 | `ν_{−1,0,γ} = 2c²`, `ν_{0,1,γ} = c − 1`, `ν_{1,2,γ} = c − 2`; the table of `c'_{βγ}` |  | — | not formalised | The table agrees with the closed formulas of p. 119 (by hand). |
-| 74.125 | 119 | `c'_{0,γ} = 12c²(1+c)(1+2c)`, `c'_{1,γ}`, `c'_{2,γ}`; `c_{0,γ} = c²(c+1)(c−1)(2c+1)/6`, `c_{1,γ} = c²(c−1)(c+1)(2c+1)/60`; the table `1, 6, 15, 45 / 1, 10, 120 / 1, 36` |  | `Grothendieck.Folder74.page119_120` | corrected | `c_{0,γ}` as written gives `0` and `360` for `c = 1, 4` against the table's `1`, `120`: the factor `(c − 1)` is extra (and `c_{0,γ}` stands for `c'_{0,γ}` on the right). Both transcriptions agree. |
-| 74.126 | 120 | the table for `c = 0, 1, 2, 4`: triangles at a vertex `c+1`, vertices `3(1+2c)`, edges `3(c+1)(1+2c)`, triangles, vertical `3c`, transversal `2c²`, anti-linked `4c`, orders of `Aut` `6, 72, ·, 51840` |  | `Grothendieck.Folder74.Config.card_V`, `Grothendieck.Folder74.Config.card_Et`, `Grothendieck.Folder74.Config.card_UT`, `Grothendieck.Folder74.Config.card_Gam`, `Grothendieck.Folder74Lines.card_triangles` | partial | Vertices, `Ẽ_a` (`2c`), transversal triangles `Γ̃` (`2c²`) and `Γ` (`c²`) in general, the 45 triangles for `c = 4`; edges and triangles in general not; the orders of `Aut` not in Lean (the entry for `c = 2` is overwritten, `720` or `360`). |
-| 74.127 | 120 | closed formulas: embedded `T₀` (bitriangles) `c(c+1)(2c+1)/6`, embedded `T₁` `c(c+1)(2c+1)(c−1)/30`, with the values `0, 1, 10, 120` and `0, 0, 1, 36` |  | `Grothendieck.Folder74.page119_120` | corrected | The formulas give `5, 30` (for `c = 2, 4`) and `18` (for `c = 4`): a factor `c` is missing; corrected `c²(c+1)(2c+1)/6` and `c²(c−1)(c+1)(2c+1)/60` (p. 119's). The second transcription shows a struck `c` before the first formula. The last table (pinned) differs from p. 118's. |
+| 74.125 | 119 | `c'_{0,γ} = 12c²(1+c)(1+2c)`, `c'_{1,γ}`, `c'_{2,γ}`; `c_{0,γ} = c²(c+1)(c−1)(2c+1)/6`, `c_{1,γ} = c²(c−1)(c+1)(2c+1)/60`; the table `1, 6, 15, 45 / 1, 10, 120 / 1, 36` |  | `Grothendieck.Folder74.page119_120` | corrected | `c_{0,γ}` as written gives `0` and `360` for `c = 1, 4` against the table's `1`, `120`: the factor `(c − 1)` is extra (and `c_{0,γ}` stands for `c'_{0,γ}` on the right). Both transcriptions agree. The refutation rests on the page's own derivation (`c'_{0,γ}/72`) and its table, not on a count in a graph (at `c = 1` the formula gives 0 pavés in a pavé, false on its face). |
+| 74.126 | 120 | the table for `c = 0, 1, 2, 4`: triangles at a vertex `c+1`, vertices `3(1+2c)`, edges `3(c+1)(1+2c)`, triangles, vertical `3c`, transversal `2c²`, anti-linked `4c`, orders of `Aut` `6, 72, ·, 51840` |  | `Grothendieck.Folder74.Config.card_V`, `Grothendieck.Folder74.Config.card_Et`, `Grothendieck.Folder74.Config.card_UT`, `Grothendieck.Folder74.Config.card_Gam`, `Grothendieck.Folder74Lines.card_triangles` | partial | Vertices, `Ẽ_a` (`2c`), transversal triangles `Γ̃` (`2c²`) and `Γ` (`c²`) in general, the 45 triangles for `c = 4`; edges and triangles in general not; the orders of `Aut` not in Lean (the entry for `c = 2` is overwritten, `720` or `360`). `Config.card_V` is tagged « 74, 120 » (#351; it was tagged with the struck p. 104). |
+| 74.127 | 120 | closed formulas: embedded `T₀` (bitriangles) `c(c+1)(2c+1)/6`, embedded `T₁` `c(c+1)(2c+1)(c−1)/30`, with the values `0, 1, 10, 120` and `0, 0, 1, 36` |  | `Grothendieck.Folder74.page119_120` | corrected | The formulas give `5, 30` (for `c = 2, 4`) and `18` (for `c = 4`): a factor `c` is missing; corrected `c²(c+1)(2c+1)/6` and `c²(c−1)(c+1)(2c+1)/60` (p. 119's). The second transcription shows a struck `c` before the first formula. As for 74.125, the refutation rests on the table beside the formulas, not on counts in Lean. The last table (pinned) differs from p. 118's. |
 | 74.128 | 121 | diagram `V → Γ → E_i/2 = V`, `Γ̃ → Ẽ_i`, `{±1}`; `τ₂τ₁ = τ₃τ₂ = τ₁τ₃ = id`; `σ_xσ_yσ_x⁻¹σ_y⁻¹ = σ_{σ_x y}σ_y⁻¹` |  | — | not formalised | Scattered notes; the reading of the diagram is uncertain. |
 | 74.129 | 123 | the categories of `τ_α` with a substructure `τ_β`: `(Ens)₃, (Ens)_{3,3}, (Ens)₆, (Ens)₃ × (Ens)₂, (Ens)_{2,2,2}`, « Trialité », …; systems `τ_α ⊂ τ_β ⊂ τ_γ` |  | — | reading to check | Several entries overwritten; the reading takes the `(0, 2)` entry as `(Ens)_{3,3} × (Ens)₃`; the second table was read on a small preview. |
 | 74.130 | 124 | `σ_{t₀}σ_t = σ_tσ_{t'} = σ_{t'}σ_{t₀} = π_a`, `π³ = id`; the commutators equal `π⁻¹`; `𝔖_I` acting on `S ∖ X` | the triangles of the page's figure | — | not formalised | For the page's labelling; the passage is rapid and mostly illegible. |
@@ -329,17 +336,21 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 ## 5. Divergences and doubts
 
 1. **Two transcriptions.** Folder 74 is in Book IV of the second transcription (scan number =
-   our page + 1, checked on pp. 5, 10, 12, 16, 64, 86, 106, 107, 119, 120, 128). The disagreements
-   that bear on a statement are in [review/transcriptions.md](review/transcriptions.md). The
-   facsimile was consulted for p. 128, where it settles the reading `ν = 0`.
+   our page + 1, checked on pp. 5, 10, 12, 16, 28, 52, 64, 83, 86, 106, 107, 119, 120, 128). The
+   disagreements that bear on a statement are in [review/transcriptions.md](review/transcriptions.md).
+   The facsimile was consulted for pp. 28, 52, 83, 106 and 128: it settles the readings `ν = 0`
+   (p. 128), « `3⁴ 2⁴` » (p. 52), « C'est ± évident » (p. 106) and « pseudo trialitaire »
+   (p. 83), and leaves open whether the pencil strokes of p. 28 strike its Proposition.
 2. **What is false, and what is not.** Proposition b) of p. 106 and the closed formulas of
    pp. 119–120 are false as written, read the same in both transcriptions and are not struck;
    each is refuted and corrected in Lean. The identities of p. 10 rest on a hypothesis admitted
-   on p. 8, and the sentence of p. 97 on the margin's condition braced to (*): neither is counted
-   false. Corrections the reading makes without Lean (p. 26 `(2η − ξ)·ξ_j`, p. 27 `r₄₅₆` and
-   « indice 3 », p. 33 the sign of the commutator, p. 52 « 3 · 6⁴ », p. 72 « 720 » for `Hex`,
-   p. 87 the coproduct of two segments) are noted in their rows, not counted false: the readings of
-   pp. 26, 27 and 52 are doubtful, and the others are not checked here.
+   on p. 8, and the sentence of p. 97 on the margin's condition braced to (*) and (**): neither
+   is counted false. Corrections the reading makes without Lean (p. 26 `(2η − ξ)·ξ_j`, p. 27
+   `r₄₅₆` and « indice 3 », p. 33 the sign of the commutator, p. 87 the coproduct of two segments)
+   are noted in their rows, not counted false: the readings of pp. 26 and 27 are doubtful, and the
+   others are not checked here. The « 720 » for `Hex` on p. 72 contradicts the page's own diagram
+   and is a misprint row in [errata.md](errata.md); the order of p. 52, once read « `3⁴ 2⁴` », is
+   right.
 3. **General and particular.** The structure around a triangle (pp. 92–106) is proved for any
    graph satisfying axioms 1 and 2. The statements about `G°` and the counts are proved on the
    three graphs of the folder, by finite computation on explicit models; for an abstract `c` they

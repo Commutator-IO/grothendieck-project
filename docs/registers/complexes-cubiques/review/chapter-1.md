@@ -311,3 +311,37 @@ beyond what the transcriptions give; Book IV beyond the pages named; the modern 
 74.103, 74.109), and one missing row (the Question of p. 83). The register's false statements
 stand (p. 106 b), pp. 119–120), and so do the three « not counted false » (pp. 10, 16, 97). The
 `c = 1` exception of p. 107 is right, and the Theorem is rightly *partial* for an abstract `c`.
+
+## Answers
+
+23 December 2026, GAP [#351](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/351)
+(squash-merged as `c1ec720`) and [#352](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/352)
+(squash-merged as `1b03876`), and the edition commit that adds this section. Each claim was checked
+on the facsimile (pp. 28, 52, 83, 106, 128, viewed only, nothing kept), in both transcriptions and
+in the Lean. Corrections to our transcription are recorded in `review/transcriptions.md` (« relu sur
+le fac-similé ») for the next revision of `transcripts/74/`, which is not edited from the register;
+the modern reading `74.modern.tex` is corrected where it repeated a reading the review settles
+(pp. 52, 83, 106, 128).
+
+| Item | Answer |
+|---|---|
+| 74.109, M1 | Accepted. The `±` before « évident » is plainly written on the facsimile (Book IV has it; ours dropped it). Label quotes « C'est ± évident »; the note, § 3 XI and the errata row say the hedge bears on the proof and does not withdraw b), which stays written, unstruck, as part of the Proposition. *Corrected* stands. Row in `review/transcriptions.md`. |
+| 74.109, 74.111, M2 | Accepted and done in Lean (#351): `rook_ax1`, `rook_ax2`, `rook_axioms` (the pavé satisfies axioms 1 and 2), `rookConfig` (a `Config` with graph `rook`, so the clause « every `Config` on the pavé » of `page106b_fails_c1` is not empty), `rook_spec` and `sym_eq_symB9` (`symB radj` is `Config.sym` on the pavé, so `page107_c1` is about the page's `σ_t`). Cited in 74.109 and 74.111. |
+| 74.96, 74.97, M3 | Accepted, and done in Lean (#352). `axiom1` used `β_Γ̃` only in its forward direction, which is (**); new `Scholie.StarStar` (condition (**), `@[montpellier "74, 96"]`), `Beta.starStar`, `axiom1_of_starStar` and `Scholie.page97` (`@[montpellier "74, 97"]`): under (**) and (Ka) (which gives (*)), axiom 1, and axiom 2 for `t₀` alone, the page's form. 74.96 cites it first and says that `scholie_converse` assumes more (`β_Γ̃` = (**) plus the existence half of Prop. 5) and gives more (axiom 2 for every triangle); « braced to (*) » is now « braced to (*) and (**) », as our transcription has it, in the row, § 3 X, § 5 and the errata. *Proved* and « not counted false » stand. 74.97 says `upper_triangle` assumes `β_Γ̃`. |
+| 74.66, M4 | Accepted, done in Lean (#351), status *proved* kept. `page64_bit`: for each of the 720 triads, `paveCells` lists the nine points with `ν = 1` without repetition by the cells `3i + j` of the grid, two of them linked exactly when their cells share one of row and column (the adjacency of `rook`): the bitriangle `bit(τ)` is a pavé. `page64_hbar`: the six points with `ν = 2` are 2-regular and triangle-free, the test already used for `h(τ)` (a graph on six vertices of degree 2 with no triangle is a `6`-cycle). Both by `decide +kernel`; also checked outside Lean. The module's « Not formalised » no longer lists the pavé. |
+| 74.103, M5 | Accepted: `Scholie.ax2_upper` and `Scholie.axiom2` cited; *not formalised* → *partial* (the Lean is in the setting of the Scholie data, with `β_Γ̃` and (Ka); Axiom 3 is a definition, and `ax2_upper` does not need it). |
+| p. 83, M5 | Accepted: new row 74.82a (*not formalised*, a question), numbered with a suffix so that 74.83–74.141 keep their numbers. On the facsimile the word after « enveloppe » is « trialitaire » with a word inserted above it, which Book IV reads « pseudo »; ours had « pavée trilatère ». Row in `review/transcriptions.md`; the modern reading now reads « pseudo-trialitaire ». Totals +1. |
+| 74.53, M6 | Accepted. On the facsimile « `3⁴ 2⁴` » heads the line after « qui est d'ordre » (Book IV's reading); ours put it in the margin and read « `3 · 6⁴` » in the line. `3⁴ 2⁴ = 6⁴ = 1296` is right. *Reading to check* → *not formalised*; the label quotes « `3⁴ 2⁴` »; p. 52 leaves the list of the reading's corrections in § 5 and in the errata; row in `review/transcriptions.md`; the modern reading's footnote and header comment rewritten. |
+| 74.20, 74.21, M7 | Accepted in part. The facsimile shows not one but two long pencil strokes through the Proposition (one running to the foot of the leaf) and a third across the lower left; they may strike it, as Book IV transcribes, where ours sees none. Disagreement: they do not cross the counts `27, 36, 40, 45` of 74.21, which lie to their left. 74.20 stays *reading to check*, its note says the Proposition may be struck; 74.21 says the counts are not crossed. Row in `review/transcriptions.md`. |
+| 74.8, M8 | Done in Lean (#351): `page10_needs_page8_sigma` (`@[montpellier "74, 10"]`) states the counterexample with `Γ` itself: a relation on `ℤ/3` and a point `e` with a) and b), maps `σ₁, σ₂, σ₃` as c) defines them, and `σ₂ ∘ σ₁ ≠ id` for every `σ₁, σ₂` satisfying c). The old statement is kept; both are cited. *Partial* kept. |
+| 74.118, 74.125, 74.127, M9 | Accepted: one clause each, that the refutation rests on the page's own derivation and the table beside the formulas, not on counts in a graph (at `c = 1` the formula of p. 119 gives 0 pavés in a pavé), and that 74.118's *partial* is an evaluation only. Not checked: the blot after `1/6` on p. 120 (facsimile not viewed for that page). Verdicts unchanged. |
+| 74.73, M10 | Accepted. `Hex` is « ≃ ens. des pavés » and the diagram on the same page gives `Tria' (360) →³ Hex →³ triHex (40)`: 120, not 720. Misprint row in `errata.md`; the note of 74.73 cites the diagram; p. 72 leaves the list of the reading's corrections in § 5. |
+| 74.126, minor | Accepted: `Config.card_V` retagged `@[montpellier "74, 120"]` (#351; the table of p. 120 gives `3(1 + 2c)` vertices), its docstring and the module's updated; nothing renamed. `card_Et`, `card_UT`, `card_Gam` keep « 74, 99, 104 »: p. 99 is in the count. |
+| 74.119, minor | Accepted: the row says « for one pavé, `pav15` », and that the conjugacy of the pavés under `𝔖₆` is not in Lean. |
+| 74.133, minor | Accepted. Confirmed on the facsimile (« a) Si `ν = 0` », « (cas du pavé) »); the existing row of `review/transcriptions.md` now marks it « relu sur le fac-similé » for the revision of our transcription. The modern reading, which still called the page's `ν ≠ 0` a slip and quoted « cas du point », is corrected (footnote and header comment). |
+| `page86` docstring, p. 107 (minor) | Not changed: the question mark is recorded as ours in `review/transcriptions.md` (74.85); the p. 107 readings change nothing for 74.111, as the review says. |
+
+New totals for folder 74: proved 30, corrected 3, partial 15, not formalised 90, reading to check 4;
+142 rows (141 + 74.82a). `python3 scripts/check_register.py --gap` on a detached worktree of GAP
+`origin/main` (`1b03876`, which contains #351 and #352): OK for this register (4 Lean files, 267
+declarations, 81 citations, 142 statements).
