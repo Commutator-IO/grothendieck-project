@@ -317,9 +317,15 @@ on $W$); the products listed; any choice gives an anticommutative law with unit 
 **Lean:** `DonneesHodge`, `DonneesHodge.mul`, `DonneesHodge.produits`,
 `DonneesHodge.produit_force`, `DonneesHodge.one_mul`, `DonneesHodge.mul_one`,
 `DonneesHodge.mul_comm_of_pair`, `DonneesHodge.mul_anticomm_of_impair`,
-`DonneesHodge.mul_self_of_impair` in `Grothendieck/AlgebraicGeometry/Folder16.lean`. Status:
-*proved*, over any commutative ring. `produit_force` adds that the $H^1 \times H^2$ product is
-the only one compatible with associativity and the pairing $H^1 \times H^3$ (the edition's).
+`DonneesHodge.mul_self_of_impair` in `Grothendieck/AlgebraicGeometry/Folder16.lean`;
+`reciproque`, `reciproque_chiAlterne` in `Grothendieck/AlgebraicGeometry/Folder16HodgeAlgebras.lean`.
+Status: *proved*, over any commutative ring. `produit_force` adds that the $H^1 \times H^2$
+product is the only one compatible with associativity and the pairing $H^1 \times H^3$ (the
+edition's). « La connaissance de $V, W, \varphi, \psi, Q$ permet de reconstituer $H^*$ » is made
+precise by `reciproque` (#373): a graded-commutative algebra in degrees $0$–$4$ with $H^0 = k$,
+$H^4 = k\varepsilon$, $H^1$ finite-dimensional, $x^2 = 0$ on $H^1$, $H^1 \times H^3 \to H^4$
+non-degenerate and $\xi^2 = \varepsilon$ is the algebra of the data $(H^2, \tilde Q, \alpha, \xi)$ of
+p. 26 (hypotheses from issue #353, A4).
 
 **16.23 — Associativity (p. 24).** The law is associative iff $\varphi(x,y)\varphi(t,z) +
 Q(\psi(x,y),\psi(t,z)) = \varphi(t,x)\varphi(y,z) + Q(\psi(t,x),\psi(y,z))$.
@@ -351,8 +357,13 @@ $\Lambda^4V$; the data become (a) $V$, (b) $\chi$, (c) $(\tilde W, \tilde Q, \al
 $\chi'$, (d) $\xi$ with $Q(\xi,\xi) = 1$; non-degeneracy: $Q$ and $\varphi(x,y) =
 Q(\alpha(x\wedge y),\xi)$.
 **Lean:** `DonneesHodge.chi_eq`, `DonneesHodge.chi_alt`, `DonneesHodge.identite_iff_chi`,
-`reformulation`, `reformulation_spec`. Status: *proved*. The page says $\chi$ alternating without
-linking it to associativity; Lean proves associativity ⇔ $\chi$ alternating.
+`reformulation`, `reformulation_spec`; in the data of p. 26 themselves ($H^2 = \tilde W$),
+`DonneesHodgeTilde.equivPage24_mul`, `DonneesHodgeTilde.assoc_iff_chiAlterne`,
+`DonneesHodgeTilde.chi_eq`, `DonneesHodgeTilde.lefschetz_iff`, `DonneesHodgeTilde.poincare_iff`
+in `Grothendieck/AlgebraicGeometry/Folder16HodgeAlgebras.lean` (#373). Status: *proved*. The page
+says $\chi$ alternating without linking it to associativity; Lean proves associativity ⇔ $\chi$
+alternating. `equivPage24_mul`: $u \mapsto (\tilde Q(\xi, u), u - \tilde Q(\xi, u)\xi)$ is a
+multiplicative isomorphism from the algebra of p. 26 to that of p. 24 for `reformulation`.
 
 **16.28 — The example $\chi = \varphi^2$, $\alpha = \mathrm{id}$ (p. 28).** $\check\varphi^{(2)}$
 defines an endomorphism $u$ of $\Lambda^2V$; « l'orbite sous $u$ des éléments $\xi$ et
@@ -691,12 +702,12 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.19 | 17 | N.B. | duality $L \leftrightarrow \Lambda$ | — | `Lefschetz.dual`, `dualite` | proved | Reversed grading, no opposite ring. |
 | 16.20 | 21 | — | $\alpha\beta = 1$; $L^n$ a basis | Lefschetz | `Lefschetz.base_degre_max`, `Lefschetz.alpha_beta` | proved | His computation. |
 | 16.21 | 21 | — | algebra of dimension 6 | — | `six_relations`, `six_lefschetz`, `six_pas_lefschetz` | proved | Not Gorenstein. |
-| 16.22 | 24 | Algèbres de Hodge d'ordre 2 | the law | $\varphi, \psi, Q$ | `DonneesHodge`, `DonneesHodge.mul`, `DonneesHodge.produits`, `DonneesHodge.produit_force`, `DonneesHodge.one_mul`, `DonneesHodge.mul_one`, `DonneesHodge.mul_anticomm_of_impair` | proved | |
+| 16.22 | 24 | Algèbres de Hodge d'ordre 2 | the law | $\varphi, \psi, Q$ | `DonneesHodge`, `DonneesHodge.mul`, `DonneesHodge.produits`, `DonneesHodge.produit_force`, `DonneesHodge.one_mul`, `DonneesHodge.mul_one`, `DonneesHodge.mul_anticomm_of_impair`, `reciproque` | proved | Converse: `reciproque` (#373). |
 | 16.23 | 24 | Condition d'associativité | quadrilinear identity | — | `DonneesHodge.assoc_iff` | proved | |
 | 16.24 | 24 | Condition de Lefschetz | ⇔ $\varphi$ non-degenerate | $\dim V < \infty$ | `DonneesHodge.lefschetz_iff` | proved | |
 | 16.25 | 24 | Condition de Poincaré | ⇔ $Q$ non-degenerate | — | `DonneesHodge.poincare_iff` | proved | |
 | 16.26 | 26 | Cas particulier | $(xy)(zt) = 0$ | $k$ alg. closed | `exists_isotrope`, `cas_particulier` | partial | Conclusion trails off. |
-| 16.27 | 26 | — | $\chi$ alternating; reformulation | — | `DonneesHodge.chi_eq`, `DonneesHodge.chi_alt`, `DonneesHodge.identite_iff_chi`, `reformulation`, `reformulation_spec` | proved | |
+| 16.27 | 26 | — | $\chi$ alternating; reformulation | — | `DonneesHodge.chi_eq`, `DonneesHodge.chi_alt`, `DonneesHodge.identite_iff_chi`, `reformulation`, `reformulation_spec`, `DonneesHodgeTilde.equivPage24_mul`, `DonneesHodgeTilde.assoc_iff_chiAlterne`, `DonneesHodgeTilde.chi_eq`, `DonneesHodgeTilde.lefschetz_iff`, `DonneesHodgeTilde.poincare_iff` | proved | Also in the page-26 data (#373). |
 | 16.28 | 28 | Ex. | orbits under $u$ infinite | $\dim V \ge 4$ | — | not formalised | Interrupted sketch. |
 | 16.29 | 32 | Formulaire A) | images, kernels of $L_X$, $\Lambda_X$ | hard Lefschetz | `DecompositionPrimitive.bas_mul_L`, `DecompositionPrimitive.lambda_mul_bas`, `mem_range_L_iff`, `lambda_apply_eq_zero_iff` | proved | From (6.7) and the degree. |
 | 16.30 | 32 | Formulaire B) (4) | $\Lambda_XL_X$, $L_X\Lambda_X$ | — | `mul_pseudoInverse`, `pseudoInverse_mul` | proved | = (6.7). |
