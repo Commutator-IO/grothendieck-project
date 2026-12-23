@@ -4,7 +4,8 @@
 1961 »), folder 11 (57 pages). Lean: `Grothendieck/AlgebraicGeometry/Folder11.lean` (pp. 33,
 37, 41, 50–56), `Grothendieck/AlgebraicGeometry/Folder11GradedPoincare.lean` (pp. 33, 37, 41),
 `Grothendieck/AlgebraicGeometry/Folder11Correspondences.lean` (pp. 2–24, 45–47),
-`Grothendieck/AlgebraicGeometry/Folder11Bivariant.lean` (pp. 26–41, 52).
+`Grothendieck/AlgebraicGeometry/Folder11Bivariant.lean` (pp. 26–41, 52),
+`Grothendieck/AlgebraicGeometry/Folder11Poincare.lean` (pp. 26–30, with signs; GAP #353, part C).
 Issue #235, steps 0, 1 and 3.
 [Back to the register](README.md).
 
@@ -218,10 +219,20 @@ unless `f`, `g` are of even degree; four sign conventions compared; boxed:
 `(f × g)_* = (f_* ⊗^{ord} g_*)(id_A ⊗ [(-1)^B]^{deg f})`, « il n'y a aucun signe dès que `f` est
 pair ».
 **Lean:** `Folder11.Simplicial.poincare_tensor` (tagged « 11, 28, 37, 41 »), `adj_tensor` (tagged
-« 11, 28, 30, 41 »). Status: *partial*. That `k` is initial and `A ⊗ B` the coproduct of
-commutative algebras is Mathlib's `Algebra.TensorProduct.productMap`; no theorem here names it. The commutative case, where no sign occurs: `A ⊗ B` is Poincaré
-and `(h ⊗ h')_* = h_* ⊗ h'_*`. The signs are not formalised, and the box is legible only in part
-(the two transcriptions place `(-1)^B`, `B'` and `deg f` differently).
+« 11, 28, 30, 41 »); with signs, `Folder11.Signed.GAlg.tensor_isPoincare`,
+`Folder11.Signed.GAlg.tensorIsLimit`, `Folder11.Signed.GAlg.unit_isPoincare`,
+`Folder11.Signed.GAlg.unitIsTerminal`, `Folder11.Signed.GAlg.push_prodMap_tm`,
+`Folder11.Signed.GAlg.push_prodMap_tm_even` (GAP #359). Status: *proved*. In the graded
+anticommutative case, with the ordinary `κ_A ⊗ κ_B` that the page finally chooses: `A ⊗ B` is a
+Poincaré algebra of degree `d(A) + d(B)` (the pairing, twisted by `a ⊗ b ↦ (-1)^{|a|(d(B)+|b|)}
+a ⊗ b`, is the tensor product of the pairings), it is the product of `A` and `B` in `𝒫 = 𝒱`
+(among all gauged algebras), and `k` is final there, i.e. initial in `𝒱°`. The sign proved is
+`(f × g)_*(a ⊗ b) = (-1)^{|f|(d(B)+|b|)} f_*(a) ⊗ g_*(b)`, `|f| = d(A') - d(A)`, checked on
+homogeneous elements; it carries no page tag because the box is legible only in part (the two
+transcriptions place `(-1)^B`, `B'` and `deg f` differently), but it is the page's own factor
+`(-1)^{bf + Bf}` once the twisted product of the naive formula is dropped. « Aucun signe dès que
+`f` est pair » is `push_prodMap_tm_even` (tagged). The commutative case: `poincare_tensor`,
+`adj_tensor`.
 
 **11.15 — Even degree, base change (p. 30).** For `f`, `g` of even degree
 `(f × g)_* = f_* ⊗ g_*`; the symmetry `s(x ⊗ y) = (-1)^{xy} y ⊗ x` is compatible; the exchange
@@ -450,7 +461,7 @@ under composition and the boxed generation are not formalised.
 | 11.11 | 22–24 | Type `A'` | | `Folder11.Correspondences.Bivariant.Sub.IsType.comp`, `Folder11.Correspondences.Bivariant.Sub.IsType₂.comp`, `Folder11.Correspondences.Bivariant.box_act` | partial | `⊠` of actions for commutative `A(X)`. |
 | 11.12 | 24 | Application | | `Folder11.Correspondences.Bivariant.pageSet_counterexample`, `Folder11.Correspondences.Bivariant.Sub.gen_spec`, `Folder11.Correspondences.Bivariant.Sub.pageSet_closed` | corrected | Page's set (« `1` ou », no sums) misses `1 + a`; with finite sums, commutative case. |
 | 11.13 | 26 | Poincaré algebras | nondegenerate `κ` | `Folder11.Simplicial.adj`, `Folder11.Simplicial.adj_proj`, `Folder11.Simplicial.adj_gauge`, `Folder11.Bivariant.adj_comp` | partial | Commutative; graded not formalised. |
-| 11.14 | 28 | Signs of `(f×g)_*` | | `Folder11.Simplicial.poincare_tensor`, `adj_tensor` | partial | Commutative case; box partly illegible. |
+| 11.14 | 28 | Signs of `(f×g)_*` | | `Folder11.Signed.GAlg.tensor_isPoincare`, `Folder11.Signed.GAlg.tensorIsLimit`, `Folder11.Signed.GAlg.unitIsTerminal`, `Folder11.Signed.GAlg.push_prodMap_tm`, `Folder11.Signed.GAlg.push_prodMap_tm_even`, `Folder11.Simplicial.poincare_tensor`, `adj_tensor` | proved | Graded, with signs (#359); sign untagged, box partly illegible. |
 | 11.15 | 30 | Even degree, base change | `f`, `g` even | `Folder11.Bivariant.exchange_pull_pr`, `Folder11.Bivariant.exchange_push_pr`, `Folder11.Bivariant.adj_tensor_comm`, `Folder11.Bivariant.graph_exchange` | partial | Commutative case. |
 | 11.16 | 30 | Question | | — | not formalised | Excess intersection: needs intersection theory. |
 | 11.17 | 33 | Bivariant category, isos | | `Folder11.Simplicial.GHom.isIso_iff`, `Folder11.Simplicial.GHom.good_iff` | partial | Commutative, over a field. |
@@ -471,7 +482,7 @@ under composition and the boxed generation are not formalised.
 | 11.32 | 56 | `s + s' ≤ k + 1` | | `Folder11.product_rule`, `product_rule_pointed`, `graph_rule` | partial | `χ` in the case `k = s + s'`; commutative model. |
 | 11.33 | 56 | Stabilities, box | `∫ 1 = 0` | `Folder11.push_old`, `push_point`, `push_diag`, `pull_d` | partial | `δ_{I∖{i}}` (page `δ_I`, perhaps marked); generation not formalised. |
 
-Totals: proved 13, corrected 2, partial 15, not formalised 2, ready 1; 33 statements.
+Totals: proved 14, corrected 2, partial 14, not formalised 2, ready 1; 33 statements.
 
 ## 5. Divergences and doubts
 
