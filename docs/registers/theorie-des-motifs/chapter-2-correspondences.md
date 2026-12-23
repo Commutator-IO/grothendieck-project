@@ -306,8 +306,8 @@ component by component. Anticommutativity is not needed.
 **11.21 — The tensor product is not a product (p. 37).** `A ⊗ B` is a functor on the bivariant
 category `C`, but not a product there (no diagonal `A → A ⊗ A`), except when `A`, `B` are
 Poincaré algebras.
-**Lean:** `Folder11.Simplicial.GHom.proj₁`, `Folder11.Simplicial.GHom.proj₂`, `Folder11.Simplicial.GHom.ofPull`, `Folder11.Simplicial.GHom.eq_of_pull`, `Folder11.Simplicial.GHom.tensor_isProduct`, `Folder11.Bivariant.tensor_not_isProduct`.
-Status: *partial*. With the projections `p^*(a) = a ⊗ 1`, `p_* = id ⊗ κ_B` (and symmetrically): for
+**Lean:** `Folder11.Simplicial.GHom.proj₁`, `Folder11.Simplicial.GHom.proj₂`, `Folder11.Simplicial.GHom.ofPull`, `Folder11.Simplicial.GHom.eq_of_pull`, `Folder11.Simplicial.GHom.tensor_isProduct`, `Folder11.Bivariant.tensor_not_isProduct`; graded, with signs, `Folder11.Signed.GAlg.tensor_prod_bijective` (GAP #363), `Folder11.Signed.GAlg.tensorIsLimit` (#359).
+Status: *proved*. With the projections `p^*(a) = a ⊗ 1`, `p_* = id ⊗ κ_B` (and symmetrically): for
 `k` with the zero form, not a Poincaré algebra, no morphism `k → k ⊗ k` has both projections equal
 to the identity, so `k ⊗ k` is not the product (« pas d'hom. … qui jouerait le rôle d'une
 application diagonale »); for Poincaré algebras `A ⊗ B` is the product, morphisms `T → A ⊗ B` being
@@ -315,7 +315,8 @@ pairs of morphisms (by 11.19 and `Algebra.TensorProduct.productMap`). Both halve
 with its canonical projections, which is what the page means (« jouerait le rôle d'une application
 diagonale »), not every choice of projections. The refuting half is complete: `k` in degree `0`
 with `κ = 0` is an object of the page's category (p. 35 refuses to restrict to Poincaré algebras).
-Only the positive half (the product for Poincaré algebras) is limited to the commutative case.
+The positive half, first proved in the commutative case, now holds for graded anticommutative
+algebras with the Koszul signs (`tensor_prod_bijective`, item C2 of GAP #353).
 
 **11.22 — Simplicial bivariant algebras and Poincaré algebras (p. 37).** Restricted to the
 simplicial bivariant algebras whose value at a point is a Poincaré algebra, evaluation at a
@@ -373,9 +374,15 @@ plus aucune tendance à être spécial »); example 3 (`K(X)` gauged by `χ`).
 **11.26 — Correspondences between powers (p. 43).** `C ∈ A(I ⊔ I')` acts by
 `x ↦ α'_*(C · α^*(x))`; these operations are known from the ring laws and the `α^*`, `α_*` for
 face maps (`card J = card I + 1`).
-**Lean:** `Folder11.Correspondences.Bivariant.act`.
+**Lean:** `Folder11.Correspondences.Bivariant.act`; for Poincaré algebras with signs,
+`Folder11.Signed.GAlg.corr`, `Folder11.Signed.GAlg.corr_tm`, `Folder11.Signed.GAlg.corr_bijective`,
+`Folder11.Signed.GAlg.κ_corr_transpose` (GAP #363).
 Status: *partial*. The operation `C(x) = α'_*(C · α^*(x))` is the action `act` of the first version,
-for `𝒱` the category of the `X^I` (products `X^{I ⊔ I'}`); see 11.27. That it is known from the
+for `𝒱` the category of the `X^I` (products `X^{I ⊔ I'}`); see 11.27. For `A(I ⊔ I') = A ⊗ B`
+graded (item C4 of GAP #353): `corr` is the page's `C(x)`; for `d(A)` even
+`ũ(x) = (-1)^{|b||x|} κ_A(a x) b` on `u = a ⊗ b`; `u ↦ ũ` is a bijection `A ⊗ B → Hom_k(A, B)`
+when `A` is Poincaré; and on `𝒫₀`, for `u ∈ A^i ⊗ B^j`, the transpose satisfies
+`κ_A(ᵗũ(y) x) = (-1)^{j(i+1)} κ_B(y ũ(x))` (signs not on the page). That it is known from the
 `α^*`, `α_*` for the face maps is not formalised. The margin notes the choice `Cy` or `yC`.
 
 **11.27 — Composition and action (p. 45).** `v ∘ u = p_{31*}(p_{21}^* u · p_{32}^* v)` satisfies
@@ -468,12 +475,12 @@ under composition and the boxed generation are not formalised.
 | 11.18 | 33 | Two projection formulas | graded, `f_*` even | `Folder11.Bivariant.two_projection_formulas` | proved | `ℤ`-graded, Koszul sign. |
 | 11.19 | 33 | `f_*` determined by `f^*` | `φ_B` injective | `Folder11.Bivariant.exists_push_iff`, `Folder11.Bivariant.push_unique_of_inj`, `Folder11.Bivariant.exists_push_iff_ring`, `Folder11.Bivariant.graded_push_formulas`, `Folder11.Simplicial.adj_unique` | proved | Any rings, so graded included; second formula for `f_*` even. |
 | 11.20 | 35 | Degree shift | `κ` through `A^{d}` | `Folder11.Bivariant.push_mem_degree` | proved | His argument. |
-| 11.21 | 37 | `⊗` not a product | | `Folder11.Bivariant.tensor_not_isProduct`, `Folder11.Simplicial.GHom.tensor_isProduct` | partial | Canonical projections; counterexample `k`, `κ = 0` complete; product for Poincaré, commutative. |
+| 11.21 | 37 | `⊗` not a product | | `Folder11.Bivariant.tensor_not_isProduct`, `Folder11.Simplicial.GHom.tensor_isProduct`, `Folder11.Signed.GAlg.tensor_prod_bijective` | proved | Canonical projections; counterexample `k`, `κ = 0`; product for Poincaré, graded with signs (#363). |
 | 11.22 | 37 | Equivalence | `A_0` Poincaré | `Folder11.Simplicial.constFun_not_full`, `constFun_not_special`, `evaluation_equivalence`, `faithful`, `full`, `essSurj` | corrected | Fails without « spéciale »; commutative case. |
 | 11.23 | 39 | Proposition | | — | ready | Book II's « ss-vectoriel »; 11.8 for the `X^I`. |
 | 11.24 | 41 | Special, `(A(0), Δ)` | | `Folder11.Simplicial.push_sumPt`, `SFun.pull_sumPt`, `adj_tensor`, `Grothendieck.Folder11.GradedPoincare.gauge_unique` | partial | `β = id_pt` only; axioms on `Δ` not on the page. |
 | 11.25 | 41 | (*) | | `Folder11.Simplicial.GHom.scale_isIso` | proved | |
-| 11.26 | 43 | Formalisme des correspondances | | `Folder11.Correspondences.Bivariant.act` | partial | Faces suffice: not formalised. |
+| 11.26 | 43 | Formalisme des correspondances | | `Folder11.Correspondences.Bivariant.act`, `Folder11.Signed.GAlg.corr`, `Folder11.Signed.GAlg.corr_bijective` | partial | Graded form with signs (#363); faces suffice: not formalised. |
 | 11.27 | 45 | `(v∘u)~ = ṽ∘ũ` | exchange | `Folder11.Correspondences.Bivariant.act_comp_page45`, `Folder11.Correspondences.Bivariant.act_comp` | proved | « mod signes »: page 45's order needs commutativity (rule of § 5, 8); `I = ∅` added. |
 | 11.28 | 47 | `Δ_I` | | `Folder11.Correspondences.Bivariant.act_unit` | proved | Announced items are 11.1, 11.2. |
 | 11.29 | 50 | Tables `X`, `X²`, `X³` | | `Folder11.table_two`, `table_three`, `model`, `model_χ` | partial | Relations in the commutative model; « bases » not formalised. |
@@ -482,7 +489,7 @@ under composition and the boxed generation are not formalised.
 | 11.32 | 56 | `s + s' ≤ k + 1` | | `Folder11.product_rule`, `product_rule_pointed`, `graph_rule` | partial | `χ` in the case `k = s + s'`; commutative model. |
 | 11.33 | 56 | Stabilities, box | `∫ 1 = 0` | `Folder11.push_old`, `push_point`, `push_diag`, `pull_d` | partial | `δ_{I∖{i}}` (page `δ_I`, perhaps marked); generation not formalised. |
 
-Totals: proved 14, corrected 2, partial 14, not formalised 2, ready 1; 33 statements.
+Totals: proved 15, corrected 2, partial 13, not formalised 2, ready 1; 33 statements.
 
 ## 5. Divergences and doubts
 
