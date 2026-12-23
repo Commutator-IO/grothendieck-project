@@ -29,8 +29,6 @@
 % 𝔞, 𝔟 for his 𝒜, T, a, b; his φ_f, Φ_f, Ψ_f, Δ_f kept.
 %
 % Substantive departures from the pages, each footnoted where it occurs:
-%   - page 7: the two formulas for φ_f(t∓0) have their ≤ and < swapped; the
-%     page 26 version is the right way round and is what is given;
 %   - page 28: "Δ(A) < ∞ ⟺ B ∈ a" holds only as ⇐ (counterexample given,
 %     replaced 2026-11-24 by one that satisfies B ∈ b);
 %   - page 30: Prop. 9 is stated with τ(E) ≤ t and one projector; it needs
@@ -110,6 +108,10 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-11 — p. 29: footnote on the reduction
 %   « par raison de continuité »: Delta is not continuous in trace norm (example in
 %   L^infty[0,1], GrothendieckArchivesProofs PR #108); Prop. 8 is not in question.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — pp. 3-20: follows the
+%   retranscription of batch 01 (#273; machine pass, not checked by a reader):
+%   p. 7 formula (4) has its signs the right way round on the page; p. 8 Δ_f is
+%   not said to be increasing; p. 12 continuity for the norm; pp. 16-17, 20.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -369,8 +371,9 @@ $uC \subset C$, et $T \mapsto u$ est un isomorphisme d'algèbres normées de
 l'algèbre de ces endomorphismes sur $\Gamma_g$.\footnote{Ce sont les
 \emph{multiplicateurs à gauche} de $C$. La page dit « permutables aux
 translations à gauche » et écrit $T(xy) = T(x)y$, qui est la commutation aux
-translations à droite ; on suit la formule. La prose de ces trois pages est
-en grande partie perdue, les formules non.} Soit $\Gamma$ l'ensemble des
+translations à droite ; on suit la formule. Elle ajoute que $u$ est « bien
+déterminé et de norme $\|T\|$ » (retranscription de décembre 2026, machine,
+non vérifiée par un lecteur).} Soit $\Gamma$ l'ensemble des
 $u \in C''$ tels que $uC \subset C$ et $Cu \subset C$ : c'est une
 sous-$C^{*}$-algèbre de $C''$, l'algèbre des \emph{multiplicateurs} de $C$,
 $M(C)$ en notation d'aujourd'hui.
@@ -443,13 +446,11 @@ partie mesurable $E$ à sa fonction caractéristique,
   \varphi_f(t{-}0) = \inf_{m(E) < t} \|(1-E)f\|_\infty, \qquad
   \varphi_f(t{+}0) = \inf_{m(E) \leq t} \|(1-E)f\|_\infty .
 \]
-\footnote{La page 7 écrit ces deux formules avec $\leq$ pour la limite à
-gauche et $<$ pour la limite à droite, le premier signe étant surchargé
-d'après la transcription. C'est l'inverse : l'infimum sur les $E$ de mesure
-$< t$ porte sur moins d'ensembles, donc est le plus grand des deux, donc
-est la limite à gauche. La page 26 écrit la formule pour les opérateurs avec
-le signe strict et la limite à gauche, ce qui est cohérent avec ce qu'on
-donne ici.}
+\footnote{C'est la formule (4) de la page 7, dont le premier signe, d'abord
+« $\leq$ », est corrigé en « $<$ » par surcharge. Les lectures antérieures de
+cette édition échangeaient les deux signes et prêtaient l'échange à la page ;
+la retranscription de décembre 2026 (machine, non vérifiée par un lecteur)
+les lit dans le bon ordre, qui est aussi celui de la page 26.}
 De là les règles, pour $f$, $g$ positives admettant un réarrangement :
 $\varphi_f \leq \varphi_g$ si $f \leq g$ ; $\varphi_{\lambda f} =
 \lambda\varphi_f$ pour $\lambda \geq 0$ ; $\varphi_{\alpha(f)} =
@@ -466,8 +467,7 @@ $\varphi_{fg} \leq \varphi_f\varphi_g$. Ponctuellement, $\varphi_{f+g}(t)
 \leq \varphi_f(t) + \varphi_g(t)$ est faux ($f$ et $g$ indicatrices d'ensembles disjoints de même mesure $1$
 donnent $\varphi_{f+g} = 1$ sur $]0,2[$ et $\varphi_f + \varphi_g = 0$ sur
 $]1,2[$), et c'est bien sous forme intégrée que la page 7 les utilise
-ensuite (formules (10) et (11)). Le passage qui les commente est en grande
-partie illisible.} Une bulle marginale note ce qui justifie tout : $\int_M
+ensuite (formules (10) et (11)).} Une bulle marginale note ce qui justifie tout : $\int_M
 f\,dm = \int_0^\infty \varphi_f(t)\,dt$, et de même pour toute fonction
 symétrique de $f$, $N_p(f) = N_p(\varphi_f)$.
 
@@ -481,8 +481,11 @@ $\int^\infty s\,d\mu_f(s) < \infty$, et posons
 $\Phi_f$ est continue, croissante et concave. $\Psi_f$ a un sens dès que
 $\log f$ est sommable sur $\{f \geq 1\}$ ; elle est concave, à valeurs dans
 $[-\infty, +\infty[$, et vaut $-\infty$ à partir de $t_0 = m(\{f \neq 0\})$ si
-celui-ci est fini. $\Delta_f$ est continue, croissante puis nulle à partir de
-$t_0$. Les règles ci-dessus donnent les inégalités correspondantes, dont les
+celui-ci est fini. $\Delta_f$ est continue et positive, et ne s'annule que si
+$t_0$ est fini, à partir de $t_0$.\footnote{Page 8. Au-dessus de « positive »,
+un mot ajouté est biffé d'un trait épais, peut-être « croissante » ; les
+lectures antérieures de cette édition le tenaient pour écrit. $\Delta_f$
+croît tant que $\varphi_f \geq 1$ et décroît ensuite.} Les règles ci-dessus donnent les inégalités correspondantes, dont les
 plus importantes sont
 \[
   \Psi_{fg} \leq \Psi_f + \Psi_g, \qquad \Delta_{fg} \leq \Delta_f\,\Delta_g .
@@ -585,17 +588,15 @@ est $P_2$), et la représentation qui suit donne $W(e^f) = \sup_i (a_i +
   \qquad \text{si } \inf_{0 \leq s \leq \omega} g(s) > 0 ;
 \]
 la connaissance de $W$ sur ces $g$, c'est-à-dire des $\varphi_i$ et des
-$a_i$, détermine $W$ entièrement, par la semi-continuité pour la convergence
-en mesure. Les fonctions de Weyl et les fonctions de Pólya se correspondent
+$a_i$, détermine $W$ entièrement, par la continuité pour la norme : toute
+$g \geq 0$ est limite uniforme des $g + \varepsilon$. Les fonctions de Weyl et les fonctions de Pólya se correspondent
 donc par $W(g) = P(\log g)$ pour $\inf g > 0$, $P(f) = W(e^f)$ ; le cas
 important est celui où $W$ est croissante.\footnote{Page 12. La première
 passe donnait la définition deux fois, sous deux lectures ; la page la porte
-une fois, et la condition $\inf g > 0$ y était une lacune (seconde passe,
-machine, non vérifiée par un lecteur). Le mot de $W_1$ se lit « convexe » ;
-l'éditeur est interrogé, la ligne pouvant porter « de Pólya ». Sous l'une
-ou l'autre lecture $f \mapsto W(e^f)$ est une fonction de Pólya, et rien de
-ce qui suit ne change ; avec « de Pólya » la continuité en norme serait une
-condition de plus, que la suite n'emploie pas.}\footnote{Ces
+une fois, et la condition $\inf g > 0$ y était une lacune. La continuité est
+« pour la norme » dans la définition comme dans la conclusion, où l'on lisait
+« semi-continuité pour la mesure » (retranscription de décembre 2026, machine,
+non vérifiée par un lecteur) ; le mot de $W_1$ est « convexe ».}\footnote{Ces
 deux noms sont les siens et ne sont pas passés dans l'usage. Une fonction de
 Pólya est une fonctionnelle convexe, \emph{invariante par réarrangement} et
 semi-continue ; les fonctions de Weyl sont leurs transformées par le
@@ -652,7 +653,10 @@ W(\varphi_f)$ lorsque $f$ admet un réarrangement décroissant, et pour $f$
 complexe $W(f) = W(\varphi_{|f|})$ si $|f|$ en admet un.\footnote{Page 13,
 dans la lecture de la seconde passe (machine) : « est canoniquement la
 restriction », « mesurables à support compact », et la condition « si $|f|$
-admet un réarrangement décroissant », qui était une lacune.}
+admet un réarrangement décroissant », qui était une lacune. La page finit en
+disant que l'ensemble des $f$ telles que $W(f) < +\infty$ est disqué, et que
+$W$ y est « convexe », dernier mot douteux ; ce serait faux de $W_{\alpha_p}$
+pour $p < 1$, et l'on ne le reprend pas.}
 
 \pagerange{16}{17}
 \section*{Les inégalités de majoration (pages 16 et 17)}
@@ -660,7 +664,7 @@ admet un réarrangement décroissant », qui était une lacune.}
 Le « N° 3 » est court, et il contient la moitié de tout ce qui suit. Soit
 $0 < \omega < \infty$.
 
-\emph{Proposition 4.} Soient $f$, $g$ décroissantes et localement sommables
+\emph{Proposition 4.} Soient $f$, $g$ décroissantes et sommables
 sur $]0,\omega[$ telles que
 \[
   \int_0^t f \leq \int_0^t g \qquad \text{pour } 0 \leq t \leq \omega .
@@ -688,7 +692,7 @@ $\varphi$ positive dans la conclusion. Par la représentation du numéro 2, où
 les $\varphi_i$ positives sont celles des fonctions croissantes, la
 proposition vaut alors pour toute fonction de Pólya, croissante ou non. La
 page ajoute qu'elle ne se servira pas de cette remarque, qui donne des
-inégalités bien connues dans les anneaux munis d'une trace finie.\footnote{Page
+inégalités « bizarres » (mot douteux) dans les anneaux munis d'une trace finie.\footnote{Page
 16, dans la lecture de la seconde passe (machine, non vérifiée par un
 lecteur) : la page dit seulement que « il n'est pas nécessaire de supposer
 $\varphi$ positive dans la conclusion de la prop.~4 » ; la conclusion pour
@@ -701,15 +705,15 @@ symétrique. La page 81 en redonnera la version finie, attribuée à Weyl.}
 
 \emph{Corollaire 1.} Soient $f$, $g$ positives sur deux espaces mesurés
 $M$, $N$ telles que $\Delta_f(t) \leq \Delta_g(t) < \infty$ pour $0 \leq t
-< \omega$. Alors $W(f) \leq W(g)$ pour toute fonction de Weyl croissante $W$
+\leq \omega$. Alors $W(f) \leq W(g)$ pour toute fonction de Weyl croissante $W$
 sur les fonctions positives de $K^\infty(]0,\omega[)$. On se ramène à $f$,
 $g$ décroissantes sur $]0,\omega[$, puis au cas où elles sont de la forme
 $\exp h$, et on applique la proposition 4 à $\log f$, $\log g$ et à la
 fonction de Pólya croissante $h \mapsto W(e^h)$ ; la remarque qui suit la
-proposition 4 a ici son analogue.\footnote{Page 17, dans la lecture de la
-seconde passe (machine) : « sur un espace mesuré $M$, resp.\ $N$ », « $0
-\leq t < \omega$ », et la démonstration, qui était presque entièrement en
-lacunes ; le « CQFD » souligné est biffé.}
+proposition 4 a ici son analogue.\footnote{Page 17, dans la
+retranscription de décembre 2026 (machine, non vérifiée par un lecteur) :
+« sur l'espace mesuré $M$, resp.\ $N$ », « $0 \leq t \leq \omega$ ». La page
+écrit ici $\Delta_t(f)$ pour $\Delta_f(t)$.}
 
 \pagerange{18}{27}
 \section*{Réarrangement spectral d'un opérateur dans une algèbre de von Neumann (pages 18 à 27)}
@@ -731,7 +735,8 @@ trace usuelle, $\mathfrak{a}$ est $\mathcal{S}_1$ et $\mathfrak{b}$ les
 opérateurs compacts : tout ce numéro est la théorie des valeurs singulières,
 écrite sans hypothèse de type.}
 
-\emph{Proposition 1.} Un projecteur de $\mathfrak{b}$ est dans $\mathfrak{a}$.
+\emph{Proposition 5.}\footnote{Le numéro, page 20, est surchargé ; « 5 » suit
+la proposition 4 et précède la proposition 6.} Un projecteur de $\mathfrak{b}$ est dans $\mathfrak{a}$.
 Si $\mathcal{C} = C_0(M)$ est une sous-algèbre commutative involutive de
 $\mathfrak{b}$, alors $K(M) \subset \mathfrak{a}$, où $K(M)$ désigne les
 fonctions continues à support compact.
@@ -777,7 +782,7 @@ la première lisait « continue », et l'éditeur est interrogé. L'énoncé est
 sous la lecture « borélienne » : si $f = 0$ sur $|z| < \varepsilon$, le
 projecteur spectral $E$ de $A$ sur $\{|z| \geq \varepsilon\}$ s'écrit $A\,g(A)$
 avec $g$ borélienne bornée, donc est dans $\mathfrak{b}$, donc dans
-$\mathfrak{a}$ par la proposition 1, et $f(A) = f(A)E \in \mathfrak{a}$. Sous
+$\mathfrak{a}$ par la proposition 5, et $f(A) = f(A)E \in \mathfrak{a}$. Sous
 la lecture « continue », c'en est le cas particulier. La page 19, biffée,
 énonçait déjà la même chose pour $f$ borélienne bornée.}
 
