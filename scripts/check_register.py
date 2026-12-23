@@ -119,6 +119,16 @@ def registers(gap):
             "partial_totals": False,
         },
         {
+            "name": "quadriques-affines",
+            "docs": DOCS / "quadriques-affines",
+            "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder77*.lean")
+                           if re.match(r"Folder77(?![0-9_])", p.name)),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "77",
+            "chapters": 1,
+            "partial_totals": False,
+        },
+        {
             "name": "icosaedres-azumaya",
             "docs": DOCS / "icosaedres-azumaya",
             "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder83*.lean")
