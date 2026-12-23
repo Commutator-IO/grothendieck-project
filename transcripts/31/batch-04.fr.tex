@@ -9,6 +9,7 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — read again on the facsimile (#145, from the drawings pass of #128), not checked by a reader.
 % Applied: p. 67, the sketch is at the lower left; p. 70, n-1, n, n+1 under the p-axis, nothing on
 % the q-axis.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — transcribed again from the facsimile, drafts first, the old text compared afterwards; not checked by a reader. Record: docs/review/revision-145/31.md, « Retranscription, 23 December 2026 », batch 04.
 %
 % The batch holds the end of one run, a long run opened by a cover sheet in his
 % hand, a corrected typescript leaf, and a second long run.
@@ -23,7 +24,7 @@
 %     Cor 1 / Cor 1 bis (criteria for cd_ℓ(X) ≤ n and for the vanishing of
 %     H^i_T), Cor 2 / Cor 2 bis (the same with a function φ in place of the
 %     integer n), the Proposition of page 66 with its conditions a) and b) on
-%     φ, the proof on pages 66-67 by noetherian induction through g_*(G) and
+%     φ (headed « Lemme » in pencil), the proof on pages 66-67 by noetherian induction through g_*(G) and
 %     the spectral sequence H^p(X, R^q g_*(G)), the note of page 68 bounding
 %     φ(x) by φ(y) + 2 deg tr k(x)/k(y), the Corollaire of page 69 with the
 %     boxed φ(x) = sup_{y∈x̄}(cd_ℓ k(y) + 2 dim O_{x̄,y}) and its four
@@ -38,15 +39,16 @@
 %     noetherian ring of dimension n and a sheaf null in codimension < m,
 %     H^i(X,F) = 0 for i > n+1-m; Théorème 2_n, cd_ℓ(X_f) ≤ n; three lemmas
 %     relating 1'_n and 2'_n, the reduction to affine space E^d_k, and the
-%     final Théorème bounding cd_ℓ(X) by Sup[2 dim X_0, 2 dim X' + 1] for X of
+%     final Théorème bounding cd_ℓ(X) by ν = Sup[dim X_0, dim X' + 1] for X affine of
 %     finite type over a strictly local A, closing on the embedding
 %     X ⊂ E = Y[t_1,…,t_r] and the induction on r.
 %
 % Pages 63 and 72 (blank) are absent.
 %
-% The connective prose of pages 73-80 is written at speed and is largely lost;
-% the statements and the formulas carry. The apparatus records that honestly
-% rather than filling it in.
+% What stays unread is mostly struck words. Readings to check first: p. 64
+% « unions » in the margin; p. 69 « Dominant » (example 3); p. 70 the y of
+% k(y); p. 73 the circled condition on A; p. 75 the marginal « Attention »;
+% p. 80 the first word of the marginal note.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -65,16 +67,16 @@
 \note{La page achève la Proposition commencée page 59 (batch 3), dont les
 conditions sont numérotées (i), (i bis), (ii), (ii bis), (iii).}
 
-Reste \struck{\ill{}} \uncertain{(ii)} $\Rightarrow$ (i bis). \ill{} ceci,
-\ill{} \ill{} $F$ dans un \uncertain{injectif} \ill{} $C^{0}$ \ill{}
+Reste \struck{\ill{}} (ii) $\Rightarrow$ (i bis). Pour ceci, on plonge $F$
+dans un injectif, soit $C^{1}$ le coker.\
 \[
-\cdots \longrightarrow F \longrightarrow C^{0} \longrightarrow C^{1}
-\longrightarrow \cdots
+\cdot \longrightarrow F \longrightarrow C^{0} \longrightarrow C^{1}
+\longrightarrow \cdot
 \]
-L'hyp.\ (ii) implique que l'on a une suite exacte de \emph{flasques}, donc
+L'hyp.\ (ii) implique que c'est une suite exacte de \emph{préfaisceaux}, donc
 $C^{0}$ étant flasque, il en est de même de $C^{1}$. Donc la résolution peut
 être utilisée pour calculer la cohomologie, d'où $H^{i}(U,F) = 0$ pour
-$i \geqslant 2$, etc.
+$i \geqslant 2$, OK.
 
 \section*{cd des affines (pages 64 à 70)}
 \note{Le titre est de sa main, porté sur la page 62, feuillet par ailleurs
@@ -84,29 +86,29 @@ de numéro de page.}
 \page{64}
 \textbf{Faisceaux $\ell$-élémentaires sur $X$} \quad [$X$ noeth.]
 
-De la forme $i_{*}(G)_{U,X}$, i.e.
+De la forme $i_{*}(G)_{U,X}$, où
 \begin{itemize}
 \item $i : \operatorname{Spec} k(x) \longrightarrow X$ imm.\ canonique
   ($x \in X$)
 \item $G$ un faisceau fini de $\ell$-torsion sur $X$
-\item $U$ un \add{\uncertain{uniramifié}} ouvert de \struck{$X$} dans
-  $Y = \bar{x}$, \quad $U = X - Z$
+\item $U$ un \add{voisinage} ouvert de $x$ dans $Y = \bar{x}$, \quad
+  $U = X - Z$
 \end{itemize}
-\note{Le mot inséré au-dessus de « ouvert » est d'une lecture douteuse ; le
-$X$ qui suit « de » est barré d'une croix appuyée.}
+\note{$G$ est « sur $X$ » et $U = X - Z$ : ainsi sur la page. Le $x$ qui suit
+« ouvert de » est repassé, non barré.}
 
-\struck{Faisceau strictement élémentaire} \add{tel que} $G$ soit \emph{étale}
-sur $U$, et $U$ est \emph{unibranche}.
+\struck{Faisceau strictement élémentaire : et} \add{tels que} $G$ est
+\emph{étale} sur $U$, et $U$ est \emph{unibranche}.
 
 \textbf{Proposition.} Tout faisceau de $\ell$-torsion noeth.\ sur $X$ a une
-suite de composition finie des faisceaux de $\ell$-torsion élémentaires,
+suite de composition formée de faisceaux de $\ell$-torsion élémentaires,
 stricts.
 
-\textbf{Cor 1.} Soit $n$ un entier. Conditions équivalentes :
+\textbf{Cor 1.} Soit $n$ un entier. Conditions équivalentes
 \begin{enumerate}
 \item[(i)] $\operatorname{cd}_{\ell}(X) \leqslant n$
-\item[(ii)] Pour tout $Y$ intègre fermé dans $X$, \struck{et tout}
-  \add{et pour $x$,} pour tout fermé $Z$ de $Y$, \struck{faisceau} tout
+\item[(ii)] Pour tout $Y$ intègre fermé dans $X$, \struck{\ill{}}
+  \add{pt gén.\ $x$,} tout fermé $Z$ de $Y$, \struck{\ill{}} tout
   $k(x)$-faisceau $G$ fini de $\ell$-torsion, si $i$ désigne l'immersion
   canonique $\operatorname{Spec} k(x) \to Y$, on a
 \end{enumerate}
@@ -119,112 +121,135 @@ stricts.
 
 \struck{De plus, on peut}
 
-(ii bis) Rien ne change à (ii), sauf que $Y \to X$ est fini, \ill{} une
-immersion, $Y$ intègre \emph{unibranche}, $i_{*}(G)$ \ill{} sur $X - Z$.
+(ii bis) Comme (ii), sauf que $Y \to X$ est fini, génériquement une immersion,
+$Y$ intègre \emph{unibranche}, $i_{*}(G)$ \emph{non ramifié} sur $Y - Z$.
+\note{Le $Y$ de $Y - Z$ est écrit par-dessus un $X$.}
 
-\textbf{Cor 1 bis.} Conditions équivalentes :
+\textbf{Cor.\ 1 bis.} Conditions équivalentes
 \begin{enumerate}
 \item[(i)] Pour tout $F$ de $\ell$-torsion, et $T$ fermé,
   $H^{i}_{T}(X,F) = 0$ si $i > n$
-\item[(ii)] \ill{}
+\item[(ii)] \dots
 \end{enumerate}
 
 \begin{itemize}
 \item[a)] $H^{n}_{T}\bigl(Y, i_{*}(G)\bigr) \longrightarrow
-  H^{n}_{T \cap Z}\bigl(Z, i_{*}(G)|Z\bigr)$ surjectif
+  H^{n}_{T \cap Z}\bigl(Z, i_{*}(G)|Z\bigr)$ surj
 \item[b)] $H^{n+1}_{T}\bigl(Y, i_{*}(G)\bigr) = 0$
 \end{itemize}
-\note{Le bloc du Cor 1 bis est traversé d'un long trait courbe.}
+\note{Le Cor.\ 1 bis est annulé par trois longs traits obliques. Les points
+de (ii) sont de lui.}
 
-\marginal{Si \ill{} une famille de $T$, \ill{} contenant $X$, \ill{}}
+\marginal{Se donner une famille de $T$, contenant $X$, stable par
+\uncertain{unions}}
 
 \page{65}
-\textbf{Cor 2.} Soit $\varphi$ une fonction \struck{\uncertain{strictement}}
-\emph{croissante} de \struck{\ill{}} $X$ dans $\mathbf{N}$.
-\struck{Conditions} Pour toute partie fermée $Y$ de $X$, soit
+\textbf{Cor 2.} Soit $\varphi$ une fonction \emph{strictement croissante} de
+\struck{\ill{}} $X$ dans $\mathbf{N}$. \struck{Conditions} Pour toute partie
+fermée $Y$ de $X$, soit
 \[
 \varphi(Y) = \operatorname{Sup}_{x \in Y} \varphi(x)
  = \operatorname{Max}_{x \text{ maximal dans } Y} \varphi(x)
 \]
+\note{« strictement » est souligné deux fois.}
 Conditions équivalentes :
 \begin{enumerate}
 \item[(i)] Pour tout sous-préschéma fermé $Y$ de $X$,
   $\operatorname{cd}_{\ell}(Y) \leqslant \varphi(Y)$
-\item[(ii)] Pour tout sous-préschéma fermé \emph{intègre} $Y$ de $X$, de
-  \ill{} $n$, et tout faisceau $G$ fini de $\ell$-torsion sur
+\item[(ii)] Pour tout sous-préschéma fermé \emph{intègre} $Y$ de $X$, de pt
+  gén.\ $x$, et tout faisceau $G$ fini de $\ell$-torsion sur
   $\operatorname{Spec} k(x)$, on a
   \[
   H^{n+1}\bigl(Y, i_{*}(G)\bigr) = 0 \qquad
-  \text{si } n = \varphi(X) = \varphi(Y).
+  \text{si } n = \varphi(x) = \varphi(Y).
   \]
 \end{enumerate}
 
 (ii bis) Comme (ii), mais avec $Y$ fini sur $X$, intègre et unibranche.
 
-Récurrence noethérienne \ill{} au cor.\ 1.
+Récurrence noethérienne grâce au cor.\ 1
 
-\struck{Cor 3} \textbf{Cor 2 bis.} Conditions équivalentes :
+\struck{Cor.\ 3} \textbf{Cor.\ 2 bis.} Conditions équivalentes
 \begin{enumerate}
-\item[(i)] Pour tout $F$ de $\ell$-torsion sur un sous-préschéma fermé $Y$ de
-  $X$, et pour tout $T$ de $Y$, on a $H^{i}_{T}(Y,F) = 0$ si
-  $i > \varphi(Y)$
-\item[(ii)] \ill{} \quad $H^{n+1}_{T}\bigl(Y, i_{*}(G)\bigr) = 0$, \quad
+\item[(i)] Pour tout $F$ de $\ell$-torsion sur ss-préschéma fermé $Y$ de $X$,
+  et fermé $T$ de $Y$, on a $H^{i}_{T}(Y,F) = 0$ si $i > \varphi(Y)$
+\item[(ii)] \dots \quad $H^{n+1}_{T}\bigl(Y, i_{*}(G)\bigr) = 0$, \quad
   $n = \varphi(Y) = \varphi(x)$
 \end{enumerate}
-\note{Comme au bas de la page précédente, un long trait oblique traverse le
-bloc.}
+\note{Le Cor.\ 2 bis est annulé, comme le Cor.\ 1 bis, par trois longs traits
+obliques. Les points de (ii) sont de lui.}
 
 \page{66}
-\struck{Lemme} \textbf{Prop.} Soit $\varphi$ une fonction sur $X$,
-\add{\ill{}} satisfaisant les conditions suivantes :
+\struck{Prop} \add{\textbf{Lemme.}} Soit $\varphi$ une fonction sur $X$
+\add{noeth.}, satisfaisant les conditions suivantes
+\note{« Lemme » est au crayon, comme le trait qui le souligne et traverse
+« Prop ».}
 \begin{itemize}
 \item[a)] Pour tout $x \in X$, \quad
   $\varphi(x) \geqslant \operatorname{cd}_{\ell}\bigl(k(x)\bigr)$
-\item[b)] Pour \add{$y \ne x$} $y \in \overline{\{x\}}$, \quad
-  $\bar{y}$ \struck{\ill{}} une \ill{} géométrique sur \struck{$X$}
+\item[b)] Pour $y \in \overline{\{x\}}$, \add{$y \ne x$,} si $\bar{y}$ est un
+  pt géométrique sur $y$, on a
   \[
-  \varphi(y) < \varphi(x) - \operatorname{cd}_{\ell}
-  \bigl(\underline{O}_{X,\bar{y}} \otimes k(x)\bigr)
-  \]
-  \note{Sous la formule : « anneau des fonctions de
-  $\underline{O}_{X,\bar y}$, \ill{} hensélisé strict ».}
-\item[c)] Sous ces conditions, pour tout $F$ de $\ell$-torsion, on a
-  \[
-  H^{i}(X,F) = 0 \qquad \text{si } i > \operatorname{Sup}_{x \in
-  \operatorname{Supp} F} \varphi(x) = \varphi(F).
+  \varphi(y) < \varphi(x) - \operatorname{cd}_{\ell}\,
+  \underbrace{\underline{O}_{\bar{x},\bar{y}}
+  \otimes_{\underline{O}_{\bar{x},y}} k(x)}
   \]
 \end{itemize}
+[sous l'accolade :] anneau total des fractions de
+$\underline{O}_{\bar{x},\bar{y}}$, l'anneau strict\supplied{emen}t local.
+\note{« Sous l'accolade » est de l'éditeur. Les lettres $x$ et $y$ de b) sont
+repassées, celles qu'il a d'abord écrites étant recouvertes ; les indices
+$\bar{x},\bar{y}$ et $\bar{x},y$ sont ceux du dernier état : l'anneau local
+est celui de l'adhérence $\bar{x}$, non celui de $X$.}
 
-\marginal{il y a intérêt à inclure le cas \uncertain{$\ell = 0$}, \ill{} du
-faisceau \ill{} sur \ill{} ; dans b), n'y a-t-il \ill{} \ill{} que
-\struck{\ill{}} devient \ill{} ; il y a intérêt à \uncertain{prendre}
+Sous ces conditions, pour tout $F$ de $\ell$-torsion, on a
+\[
+H^{i}(X,F) = 0 \qquad \text{si } i > \operatorname{Sup}_{x \in
+\operatorname{Supp} F} \varphi(x) = \nu(F)
+\]
+
+\marginal{il y a intérêt à inclure le cas $\ell = 0$, i.e.\ des faisceaux de
+vectoriels sur $\mathbf{Q}$ ; alors b) signifie simplement que $\varphi$ est
+\emph{strict}\supplied{emen}t croissante. il y a intérêt à prendre
 $\varphi(x) = \dim$ de \struck{Zariski} \add{Krull} de $\bar{x}$}
 
-\textbf{Dém.} \struck{\ill{}} Récurrence noeth.\ sur $X$. \struck{\ill{}}
-\ill{} $F$ constructible, et comme \ill{}, il y a une \ill{},
-$\varphi(F) = \operatorname{Sup}_{x \in Y} \varphi(x)$. \ill{}
+\textbf{Dém.} \struck{On peut} \struck{\add{grâce au cor 2 précédent,}}
+\struck{supposer $X$ noethérien, et $F$ noethérien, donc supp $F$ est fermé}
+Récurrence noeth.\ sur $X$. On peut \struck{prouver que} supposer $F$
+noethérien. Alors \struck{il y a} $\operatorname{supp} F$ est constructible, et
+comme $\varphi$ est \struck{(décroiss} \add{str.}\ croissante, il s'ensuit,
+\struck{\ill{}} \add{\uncertain{posant} $Y = \overline{\operatorname{supp}
+F}$}, \struck{un fermé $Y \supset \operatorname{supp} F$ tel} que
+$\nu(F) = \operatorname{Sup}_{x \in Y} \varphi(x)$ \add{$= \varphi(Y)$}. Donc
+on est ramené \struck{\ill{}} à prouver que si $\operatorname{Supp} F \subset
+Y$ ($Y$ fermé dans $X$), alors $H^{i}(Y,F) = 0$ si $i > \varphi(Y)$.
+\struck{Par le corollaire} \struck{Récurrence noeth.\ sur $X$.} \struck{Par le
+corollaire} \struck{L'hyp.\ de récurrence nous montre que la conclusion est
+valable \uncertain{en tout cas} si $F$ est nul en au moins un pt maximal de
+$X$.}
 
-Si $\operatorname{Supp} F \subset$ \struck{$\overline{\{x\}}$} \ill{}, alors
-$H^{i}(Y,F) = 0$ si $i > \varphi(Y)$. \struck{\ill{}}
-
-D'ailleurs, le cas \ill{} \ill{} $X$ intègre \ill{} fini. \ill{}, et $F$
+D'ailleurs, le cor.\ 2 précédent nous ramène au cas où $X$ est intègre
+\struck{géom.\ unibranche} de pt gén.\ $x$, et $F$
 \note{la phrase se poursuit page 67}
 
 \page{67}
-de la forme $g_{*}(G)$, i.e.\ $g : \struck{\operatorname{Spec}} \bar{x} \to
-X$, $G$ fini sur \struck{$X$} $\bar{x}$, donc
-$\varphi(F) = \varphi(\bar{X}) = \varphi(x)$
+de la forme $g_{*}(G)$, où $g :$ \struck{$\operatorname{Spec}$} $x \to X$, $G$
+fini sur \struck{\ill{}} $x$, \add{donc $\nu(F) = \varphi(X) = \varphi(x)$}.
+On a
 \[
-H^{*}\bigl(\overline{\{x\}}, G\bigr) \Longleftarrow
+H^{*}\bigl(x, G\bigr) \Longleftarrow
 H^{p}\bigl(X, R^{q} g_{*}(G)\bigr)
 \]
-\struck{Lemme. $R^{q} g_{*}(G)_{\bar{z}}$ \quad $E_{2}^{pq} = 0$ si
-$p+q > \varphi(x)$ et $q > 0$.}
+\note{Dans $H^{*}(x,G)$, ce qui entourait d'abord $x$ (sans doute $k(x)$) est
+recouvert.}
+\struck{Lemme. $R^{q} g_{*}(G)_{z}$ \quad $E_{2}^{pq} = 0$ si
+$p+q > \varphi(X)$ et $q > 0$.}
 
-\add{Rq.} Pour $y \in X$, posons $\underline{O}_{X,\bar{y}} =$ anneau
-strictement local \ill{} au-dessus de $y$ ou $\bar{y}$,
+Or pour $y \in X$, posons $\underline{O}_{X,\bar{y}} =$ Anneau
+strict\supplied{emen}t local au-dessus de $y$ en $\bar{y}$,
 \[
-K_{\bar{y}} = \underline{O}_{X,\bar{y}} \otimes_{X} k(x) = \ill{}
+K_{\bar{y}} = \underline{O}_{X,\bar{y}} \otimes_{X} k(x) =
+\text{anneau total des fractions,}
 \]
 
 \begin{tikzcd}[column sep=small, row sep=small]
@@ -232,137 +257,176 @@ x \arrow[d] & x_{\bar y} \arrow[l] \arrow[d] \\
 X & X_{\bar y} \arrow[l]
 \end{tikzcd}
 
-\textbf{Rq.} \struck{\ill{}} $R^{q} g_{*}(G)_{\bar y} =
-H^{q}\bigl(K_{\bar y}, G|K_{\bar y}\bigr)$, donc \ill{}
-$q \leqslant \operatorname{cd}_{\ell}(K_{\bar y})$, donc \ill{} satisfait
+\struck{$R^{q}$} On aura
+\[
+R^{q} g_{*}(G)_{\bar y} = H^{q}\bigl(K_{\bar y}, G_{K_{\bar y}}\bigr),
+\]
+\struck{donc} qui est nul sauf si $q \leqslant
+\operatorname{cd}_{\ell}(K_{\bar y})$, donc (pour $q$ donné) les pts
+\struck{$y$ en \uncertain{question}} $y \in \operatorname{supp} R^{q} g_{*}(G)$
+satisfont
 \[
 \varphi(y) < \varphi(x) - \operatorname{cd}_{\ell}(K_{\bar y})
  \leqslant \varphi(x) - q
 \]
-d'où
+\add{Condition b)}\note{Écrit sous un trait qui souligne le terme du milieu :
+c'est là que b) sert.} d'où
 \[
-\boxed{\ \varphi\bigl(R^{q} g_{*}(G)\bigr) \leqslant \varphi(x) - q\ }
+\boxed{\ \nu\bigl(R^{q} g_{*}(G)\bigr) < \varphi(x) - q\ }
 \]
-D'autre part, si $q > 0$, \ill{} $R^{q} g_{*}(F)_{x} = 0$, et l'hyp.\ de
-récurrence \ill{} :
+\note{Le signe est un $<$ : la barre inférieure d'un $\leqslant$ est noircie,
+ici comme deux lignes plus bas.}
+\add{D'autre part, si $q > 0$, on a $R^{q} g_{*}(F)_{x} = 0$, et l'hyp.\ de
+récurrence noeth.\ s'applique,} donc
 \[
-H^{p}\bigl(X, R^{q} g_{*}(G)\bigr) = 0
+H^{p}\bigl(X, R^{q} g_{*}(G)\bigr) = 0 \quad \text{sauf pour} \quad
+p < \varphi(x) - q \quad \text{i.e.\ } p+q < \varphi(x),
 \]
-\note{Un croquis du plan $(p,q)$ occupe le bas de la page, à gauche (relu sur le fac-similé, non la marge droite) : des croix
-au-dessous de la diagonale, et la droite $p+q = \varphi(x)$ marquée
-« $\varphi(x)$ » et « $\varphi(x)+1$ » sur l'axe des $p$ ; la région
-$p+q \geqslant \varphi(x)$ ne rencontre aucune croix.}
-\drawing{à gauche, au bas de la page, un croquis du plan $(p,q)$ : les deux axes ; une droite oblique descendant du haut de l'axe des $q$ vers l'axe des $p$, avec des croix le long d'elle et sur l'axe des $q$ ; des croix le long de l'axe des $p$, qui se prolonge en tirets ; sous l'axe, « $\varphi(x)$ » et « $\varphi(x)+1$ », précédés d'une étiquette surchargée}
+donc
+\[
+E_{2}^{pq} = 0 \quad \text{si } p+q \geqslant \varphi(x),\ q > 0
+\]
+La suite spectrale donne alors
+\[
+H^{n}\bigl(X, g_{*}(G)\bigr) \simeq H^{n}(x, G)
+\]
+pour $n \geqslant \varphi(x)+1$. Or, par l'hyp.\ a), le deuxième mb est nul,
+OK.
+\note{Un croquis du plan $(p,q)$ occupe le bas de la page, à gauche : le
+triangle des termes non nuls, dont l'hypoténuse aboutit au pied de
+« $\varphi(x)-1$ », et l'axe des $p$ prolongé en tirets au-delà.}
+\drawing{à gauche, au bas de la page, un croquis du plan $(p,q)$ : les deux axes ; une droite oblique descendant du haut de l'axe des $q$ vers l'axe des $p$, avec des croix le long d'elle et sur l'axe des $q$ ; des croix le long de l'axe des $p$, qui se prolonge en tirets ; sous l'axe, « $\varphi(x)-1$ », « $\varphi(x)$ » et « $\varphi(x)+1$ », précédés d'une étiquette barrée}
 
 \page{68}
-\textbf{N.B.} Si $f : X \to Y$ morphisme de type fini de \ill{} \ill{}, pour
-$x \in X$, $y = f(x)$,
+\textbf{NB} Si $f : X \to Y$ morphisme de type fini de schémas loc.\ noeth.,
+alors avec la fonction $\varphi$ précédente, on a pour $x \in X$, $y = f(x)$
 \[
-\varphi(x) \leqslant \varphi(y) + 2 \deg\!\operatorname{tr}
-\bigl(k(x)/k(y)\bigr)
+\varphi(x) \leqslant \varphi(y) + 2 \deg\!\operatorname{tr}\, k(x)/k(y)
 \]
+\struck{Si p.ex.\ $\varphi$}
 
 \page{69}
-\textbf{Corollaire.} Supposons que pour tout \add{noeth.\ \ill{}} \ill{} $Y$
-de $X$, et tout $y \in X$ \ill{} $\bar{y}$ de $Y$, les anneaux \ill{}
-$K_{x,\bar y}$, $\underline{O}_{X,\bar y}$ \struck{soient de}
-$\operatorname{cd}_{\ell}$ satisfont
+\textbf{Corollaire.} Supposons que pour tout\note{La page a « tte » et
+« fermée », accordés avec le mot barré « partie ».} \struck{partie}
+\add{sous-préschéma} fermé \struck{irréductible} $Y$ de $X$, et tout
+\struck{$y \in Y$} pt \emph{géom} $\bar{y}$ de $Y$, les anneaux totaux des
+fractions \add{$K_{Y,\bar y}$} de $\underline{O}_{Y,\bar y}$ \struck{sont de
+$\operatorname{cd}_{\ell}$} satisfassent
 \[
-\operatorname{cd}_{\ell} K_{x,\bar y} \leqslant \dim \underline{O}_{X,\bar y}
+\operatorname{cd}_{\ell} K_{Y,\bar y} \leqslant \dim \underline{O}_{Y,\bar y}
 \quad \bigl[= \dim \underline{O}_{Y,y}\bigr].
 \]
-\struck{Alors} \ill{} \struck{\ill{}}
+\struck{Alors Soit $\varphi$ satisfaisant à} \add{[N.B.\ C'est probablement}
+toujours le cas, du moins si $X$ est « bon »].
 
-Soit
+Posons pour tout \struck{$x \in X$ partie $Y$} $x \in X$
 \[
 \boxed{\ \varphi(x) = \operatorname{Sup}_{y \in \bar{x}}
 \Bigl(\operatorname{cd}_{\ell}\bigl(k(y)\bigr) + 2 \dim
 \underline{O}_{\bar{x},y}\Bigr)\ }
 \]
-Alors, pour toute partie \ill{},
+\struck{Alors $\operatorname{cd}_{\ell}(X) \leqslant$} et pour toute partie
+\add{fermée} $Y$ de $X$
 \[
-\varphi(Y) = \operatorname{Sup}_{y \in Y}\Bigl(
+\varphi(Y) = \operatorname{Sup}_{y \in Y} \varphi(y) =
+\operatorname{Sup}_{y \in Y}\Bigl(
 \operatorname{cd}_{\ell}\bigl(k(y)\bigr) + 2 \dim
-\underline{O}_{Y,y}\Bigr), \qquad
-\operatorname{cd}_{\ell}(X) \leqslant \varphi(X).
+\underline{O}_{Y,y}\Bigr)
+\]
+Alors
+\[
+\operatorname{cd}_{\ell}(X) \leqslant \varphi(X)
 \]
 
-\marginal{\textbf{Question.} $A$ local noeth.\ hensélien, \add{intègre, de
-\ill{}} \ill{} résidu $k$ de \struck{dimension} \ill{}, tel que
-$\operatorname{cd}_{\ell}(k) < +\infty$. Alors,
+\marginal{$\psi(x) = \operatorname{cd}_{\ell}(x) +$ \struck{\ill{}}
+$\dim \bar{x}$}\note{Cerclé, à l'encre noire. Le terme recouvert avant
+« $\dim$ » portait en indice « $y \in \bar{x}$ » : sans doute un Sup. Une
+lettre est noircie après $\bar{x}$.}
+
+\marginal{\textbf{Question.} $A$ local noeth.\ hens.\ \add{intègre,} de
+\struck{\ill{}} corps résiduel $k$ \struck{de dim finie} tel que
+$\operatorname{cd}_{\ell}(k) < +\infty$. Alors
 $\operatorname{cd}_{\ell} K \geqslant \dim A + \operatorname{cd}_{\ell} k$ ??}
 
 \textbf{Exemples.}
 \begin{enumerate}
-\item[1)] Schémas algébriques, plus généralement \ill{} \ill{} de type fini.
-  [N.B. \ill{} \ill{} du degré de transcendance et du degré de transcendance
-  dans \ill{} de dimension \ill{}]
-\item[2)] Corps de \ill{} \ill{} nombres
-\item[3)] \uncertain{Compactification} \ill{} \quad $A$ strictement local
-  \ill{}, donné le $\operatorname{Spec} A$
-\item[4)] Schémas \ill{} \emph{affine de dim 1}
+\item[1)] Schémas algébriques, plus généralement extensions résiduelles de
+  degré de transcendance finies [N.B.\ le degré de transcendance varie
+  simplement avec la dimension \dots]
+\item[2)] Corps de nombres
+\item[3)] (Conjecturalement) \uncertain{Dominant} de $\operatorname{Spec} A$,
+  $A$ strict\supplied{emen}t local
+\item[4)] Schéma alg.\ \emph{affine} de dim 1
 \end{enumerate}
 
 \page{70}
-\struck{$R^{q} i_{*}(G|F)$}
+\struck{\ill{}} $i_{*} G$ \struck{$(F)$}
 \[
 H^{*}(G) \Longleftarrow E_{2}^{pq} = H^{p}\bigl(X, R^{q} i_{*}(G)\bigr)
 \]
-\note{Un croquis du plan $(p,q)$ suit ; relu sur le fac-similé, « $n-1$ », « $n$ »
+\note{Un croquis du plan $(p,q)$ suit : « $n-1$ », « $n$ »
 et « $n+1$ » sont écrits sous l'axe des $p$, au pied de la diagonale, et rien
 sur l'axe des $q$.}
 \drawing{sous la première formule, à gauche, un croquis du plan $(p,q)$ : les deux axes ; une diagonale du haut de l'axe des $q$ (petit rond) à l'axe des $p$ ; des croix sur l'axe des $q$, sur la diagonale et le long de l'axe des $p$ ; sous l'axe des $p$, « $n-1$ » au pied de la diagonale, « $n$ » sous un point noir, puis « $n+1$ »}
 
-$x \in \operatorname{Supp} R^{q} i_{*}(G)$ \qquad
-$\operatorname{cd}(\bar{x}) + \varphi(x)$ \qquad
-$\varphi$ \quad $\operatorname{cd}(\bar{x}) + q \leqslant$
+$x \in \operatorname{supp} R^{q} i_{*}(G)$ \qquad
+\struck{$\operatorname{cd}(\bar{x}) + \varphi(x)$} \qquad
+\struck{$\varphi$} \quad $\operatorname{cd}(\bar{x}) + q \leqslant$
 \[
-\underline{O}_{X,\bar y} \otimes_{X} k(x), \qquad
-q \leqslant \operatorname{cd}\bigl(\underline{O}_{X,\bar y} \otimes \ill{}
-\bigr), \qquad
-q \leqslant \operatorname{cd}_{p}\operatorname{Frac}
-\underline{O}_{X,\bar y}
+\underline{O}_{X,\bar y} \otimes_{X} k(y)
+\]
+\note{Les deux $y$ sont écrits par-dessus des $x$ ; le second donne $k(y)$,
+là où les pages 66 et 67 ont $k(x)$.}
+
+\struck{$q \leqslant \operatorname{cd}\, \underline{O}_{X,\bar y} \otimes$}
+\[
+q \leqslant \operatorname{cd}_{p}\operatorname{Frac} O_{X,\bar y}
+\]
+\struck{$H^{n}(G) \to H^{n}($}
+\[
+\cdot \longrightarrow H^{n+1}(X) \longrightarrow H^{n+1}(G)
 \]
 \[
-\operatorname{cd}(\bar{y}) + q \ \operatorname{cd}_{p}\operatorname{Frac}
-\underline{O}_{X,\bar y} < n
+\operatorname{cd}(\bar{y}) + \operatorname{cd}_{p}\operatorname{Frac}
+O_{X,\bar y} < n \qquad y \in \bar{x}
 \]
-\struck{$\varphi(y) < \varphi(x) - \operatorname{cd}_{\ell} \ill{}$}
-\[
-H^{*}(G) \longrightarrow H^{*}f' \longrightarrow H^{k+1}(X_{T})
-\longrightarrow H^{k+1}(G)
-\]
+\note{Un $q$ est barré avant $\operatorname{cd}_{p}$. Une accolade sous chacun
+des deux termes. Le signe est un $\leqslant$ corrigé en $<$.}
+
+\struck{$\varphi(y) < \varphi(x) - \operatorname{cd}_{\ell}($}
 
 \marginal{$d'$ \quad ; \quad $2d' + \operatorname{cd}(\ ) < 2d+1$ \quad ;
 \quad $(d - d' + 1)$ \quad ; \quad $d + d' + 1 \leqslant 2d+1$ \quad ; \quad
 $2d+1$ \quad ; \quad \struck{$2d$} $\leqslant d+1$ \quad ; \quad
-$1 + 2d' + (d - d')$ \struck{$2(d-1)$} $= d + d' + 1 \leqslant 2d < 2d+1$}
+$1 + 2d' + (d - d')$ \struck{\ill{}} $= d + d' + 1 \leqslant 2d < 2d+1$}
 \drawing{dans la marge droite, un schéma vertical : en haut un axe vertical avec un point marqué, « $d'$ » à sa gauche et une barre horizontale à son pied ; au-dessous un long trait vertical épais, repassé, coupé de trois barres horizontales, en regard duquel sont écrites les formules de la marge}
-
-$\operatorname{cd}_{\ell}(X) \leqslant n$
 
 \textbf{Lemme.}
 \[
 \boxed{
 \begin{array}{l}
 \operatorname{cd}_{\ell}\bigl(k(x)\bigr) \leqslant n \\[2pt]
-\forall\, Y \ \uncertain{\text{réunion}} \text{ dans } X, \quad
+\forall\, Y \text{ rare dans } X, \quad
 \operatorname{cd}_{\ell}(Y) < n \\[2pt]
 \forall\, y \in X,\ y \ne x, \quad
 \operatorname{cd}_{\ell}(\bar{y}) + \operatorname{cd}_{\ell}
 \operatorname{Frac} \underline{O}_{X,\bar y} < n
 \end{array}}
+\ \Longrightarrow\ \operatorname{cd}_{\ell}(X) \leqslant n
 \]
+\note{« Lemme », les $\ell$ en indice, la double flèche et la conclusion,
+cerclée au-dessus du cadre, sont au crayon.}
 \[
-2 \dim \bar{y} + \dim \underline{O}_{X,\bar y} \quad
-\bigl[\oplus \dim X - \dim \bar{y}\bigr] \qquad
+2 \dim \bar{y} + \underbrace{\dim \underline{O}_{X,\bar y}}_{= \dim X - \dim
+\bar{y}} \qquad
 \dim X + \dim \bar{y} \leqslant 2 \dim X
 \]
 
 \section*{Feuillet de tapuscrit corrigé : quotients par un groupe de type multiplicatif, 2.3 à 2.5 (page 71)}
 \note{Le feuillet est dactylographié ; les références laissées en blanc sont
-complétées à l'encre de sa main, les « VII » corrigés en « VIII », et une
-parenthèse entière est biffée. Insertions dans \texttt{add}, suppressions
+complétées à l'encre de sa main, les « VII » corrigés en « VIII », et deux
+passages déjà biffés à la machine sont rayés à l'encre ; les insertions
+« Exp VIII 5.8. » et « $S' \to S$ » sont tapées dans l'interligne. Insertions dans \texttt{add}, suppressions
 dans \texttt{struck}.}
 
 \page{71}
@@ -378,13 +442,14 @@ quasi-compacts \add{$S' \to S$} sont des morphismes de descente
 i.e.\ pour tout $Y'$ affine sur $S'$, muni d'une donnée de descente
 relativement à $S' \to S$, cette donnée de descente est effective, i.e.\ $Y'$
 provient d'un $Y$ affine sur $S$, cf.\ SGA VIII 2.1. Pour la deuxième
-assertion, on est ramené également au cas diagonalisable\supplied{, Exp VIII
+assertion, on est ramené également au cas diagonalisable \add{Exp VIII
 5.8.}, car les conditions de finitude envisagées se descendent par morphismes
-fidèlement plats et quasi-compacts \struck{(pour le type fini, c'est dans
-dans ce cas, reprenant les notations de Exp VI, 5.1., on aura
-$X = \operatorname{Spec}(A)$, $X = \operatorname{Spec}(A_{0})$, où $A_{0}$
-est l'Algèbre formée \add{la} des composantes de degré 0 de l'Algèbre graduée
-$A$)} (SGA VIII 3.3. et 3.6.).
+fidèlement plats et quasi-compacts \struck{(pour le type fini, c'est dans}
+(SGA VIII 3.3.\ et 3.6.). \struck{Or dans ce cas, reprenant les notations de Exp
+VI 5.1., on aura $X = \operatorname{Spec}(\underline{A})$, $Y =
+\operatorname{Spec}(\underline{A}_{0})$, où $\underline{A}_{0}$ est l'Algèbre
+formée de \add{la} composante de degré $0$ de l'Algèbre graduée
+$\underline{A}$.}
 
 Procédant comme dans Exp \add{VIII}, corollaires 5.5. à 5.7., on tire de 2.3.\ :
 
@@ -410,312 +475,298 @@ $G_{Y}$.
 \section*{Deux théorèmes de finitude pour $\operatorname{cd}_{\ell}$ sur un anneau strictement local (pages 73 à 80)}
 
 \page{73}
-\textbf{Théorème 1.} Soit $A$ anneau str.\ local noeth.\ de dim $n$,
-\marginal{(strictement) str.\ quasi-\ill{} de \ill{} stricte}
-$Y = \operatorname{Spec}(B)$, \struck{alors pour tout} $F$ un faisceau de
-$\ell$-torsion sur $X = \operatorname{Spec} A$ \add{$\ell$ premier à la car.\
-résiduelle} tel que
+\textbf{Théorème} $\mathbf{1_{n}}$. Soit $A$ anneau str.\ local noeth.\ de
+dim $n$, \add{satisfaisant cond.\ \ill{} \uncertain{stricte},}\note{Insertion
+cerclée, en haut à droite ; deux mots abrégés y sont barrés à gauche
+(« str. \ill{} »).} \struck{alors pour tout}
+\add{$Y = \operatorname{Spec}(A)$,}\note{Le $A$ est écrit par-dessus une autre lettre.} $F$ un faisceau de \struck{\ill{}}
+torsion sur $X = \operatorname{Spec} A[t]$, \add{$\ell$ premier à la car.\
+résiduelle,} tel que
 \[
-x \in \operatorname{Supp} F \ \Longrightarrow\ \dim \underline{O}_{X,x}
+x \in \operatorname{Supp} F \Longrightarrow \dim \underline{O}_{X,\bar x}
 \geqslant m
 \]
-(i.e.\ \ill{} ; $F$ est \add{« nul en codim $< m$ »}).
-\struck{Dans le cas où le \ill{} montre \ill{}}
-
-Alors $H^{i}(X,F) = 0$ pour $i > n + 1 - m$ \struck{\ill{} de $X_{0}$.}
-
-[En particulier, $\operatorname{cd}_{\ell}(X) \leqslant n+1$, et pour tout
-fermé $Z$, $\operatorname{cd}_{\ell}(Z) \leqslant n + 1 -
-\operatorname{codim}(Z,X)$.]
-
-\textbf{Théorème 2$_{n}$.} Soit $A$ \ill{} th.\ local noeth.\ de dim $n$, et
-\struck{\ill{}} $f \in A$, $X = \operatorname{Spec}(A)$, \struck{$M$} $=
-X_{f}$, alors
+($m$ un entier ; $F$ est « nul en codim $< m$ »). \struck{Dans le cas où
+$m = n$, on suppose de plus que $\operatorname{Supp} F$ ne contient pas la
+\ill{} de $x_{0}$.} Alors
 \[
-\operatorname{cd}_{\ell}(X_{f}) \leqslant n
+H^{i}(X,F) = 0 \quad \text{pour } i > n+1-m
 \]
-pour tout $\ell$ premier à la car.\ résiduelle.
+[En particulier, $\operatorname{cd}_{\ell}(X) \leqslant n+1$, et pour toute
+partie fermée $Z$ de $X$, \struck{de codim}
+$\operatorname{cd}_{\ell}(Z) \leqslant n+1-\operatorname{codim}(Z,X)$]
 
-[N.B. $1_{n} \Rightarrow 2_{n}$ car \ill{} (cas \ill{} $= 1_{n+1}$ \ill{})]
+\marginal{\emph{Question.} Est-il nécessaire que $F$ soit de torsion ???}
 
-\textbf{Lemme 1.} $2_{n'}$ pour $n' \leqslant n+1$ $\Rightarrow$ $1_{n}$
-\quad \ill{}
-\note{Sous « $n' \leqslant n+1$ », une accolade portant « $2'_{n+1}$ ».}
+\textbf{Théorème} $\mathbf{2_{n}}$. Soit $A$ anneau str.\ local noeth.\ de
+dim $n$, \struck{et $f \in A$} $X = \operatorname{Spec}(A)$, $f \in A$,
+$U = X_{f}$, alors $\operatorname{cd}_{\ell}(U) \leqslant n$ pour tout $\ell$
+premier à la car.\ résiduelle.
 
-\ill{} pour \ill{} $Y \subset X$ \ill{} de codim $\geqslant 1$,
-b) ne \ill{}\note{« b) ne \ill{} » est cerclé.} \ill{} Alors $\operatorname{cd}_{\ell}(S) \leqslant
-n+1-m$.
+[N.B. $1_{n} \Rightarrow 2_{n}$. Car on plonge $U$ comme fermé \add{de codim
+$\geqslant 1$} dans $Y[t]$]
 
-En effet, soit $Y \subset X$ fermé \ill{} de codim $m$, soit
-$\bar{X} = \mathbf{P}^{1}_{Y}$, considérons $\bar{S}$ l'adhérence de $S$,
-considérons $T = \bar{S} - S$, c'est un schéma str.\ local
-($\subset \bar{X} - x$), où $x$ est le pt fermé. Soit $F$ de $\ell$-torsion
-sur $S$ :
+\textbf{Lemme 1.} $2_{n'}$ pour $n' \leqslant n+1$ $\Rightarrow 1_{n}$ \add{(donc $\Rightarrow 1_{n'}$ pour $n' \leqslant n$
+i.e.\ $1'_{n}$)}.
+\note{Sous « $2_{n'}$ pour $n' \leqslant n+1$ », une accolade portant
+« $2'_{n+1}$ » : l'accent réunit les énoncés jusqu'à l'indice donné.}
+
+En effet, on est ramené à prouver que si $S \subset X$ fermé
+est de codim $m$, \add{On peut supposer $S$ irréd.}\note{Cerclé dans la marge, et rattaché par un trait à la fin de cette phrase.} alors
+$\operatorname{cd}_{\ell}(S) \leqslant n+1-m$. Or soit $\bar S$ l'adhérence de
+$S$ dans $\bar X = \mathbf{P}^{1}_{Y}$, considérons $T = \bar S - S$, c'est un
+schéma str.\ local ($\subset \bar X - X$), soit $x$ son pt fermé. On a
+pour $F$ de $\ell$-torsion sur $S$
 \[
-\cdots \longrightarrow H^{i}(\bar{S},F) \longrightarrow H^{i}(S,F)
-\longrightarrow H^{i+1}_{T}(\bar{S},F)
+H^{i}(\bar S,F) \to H^{i}(S,F) \to H^{i+1}_{T}(\bar S,F)
 \]
 Or
 \[
-H^{i}(\bar{S},F) = H^{i}(\bar{S}_{0},F) = H^{i}(\mathbf{P}^{1}_{k}, F_{0}),
+H^{i}(\bar S,F) = H^{i}(\bar S_{0},F) = H^{i}(\mathbf{P}^{1}_{k},F_{0}),
 \quad (\text{nul si } i \geqslant 3)
 \]
 \[
-H^{i+1}_{T}(\bar{S},F) = H^{i}\bigl(\bar{S}_{x} - T_{x}, F_{(x)}\bigr)
-\quad \text{si } i \geqslant 2
+H^{i+1}_{T}(\bar S,F) = H^{i}(\bar S_{x}-T_{x},F_{(x)}) \text{ si }
+i \geqslant 2
 \]
-D'ailleurs $\dim \bar{S}_{x} \leqslant n+1-m$ \add{\ill{}} \ill{}
+\struck{nul par l'hyp.\ \ill{}}
+
+D'ailleurs $\dim \bar S_{x} \leqslant n+1-m$
 
 \page{74}
-\struck{car en localisant en \ill{} géométriques}
+Car \struck{en localisant aux pts génériques}
 \[
-\dim \bar{S}_{x} + \operatorname{codim}\bigl(\bar{S}_{x}, \bar{X}_{x}\bigr)
-\leqslant \dim \bar{X}_{x} = n+1
+\dim \bar S_{x} + \underbrace{\operatorname{codim}(\bar S_{x},\bar
+X_{x})}_{\geqslant m} \leqslant \dim \bar X_{x} = n+1
 \]
-\note{Une accolade sous le terme de codimension porte « $\geqslant m$ ».}
-
-Dans \struck{\ill{}} l'hyp.\ de récurrence $2_{n'}$ pour $n' \leqslant n+1$
-[en particulier $2_{n+1-m}$], on en conclut
+donc par l'hyp.\ \struck{de récurrence} $2_{n'}$ pour $n' \leqslant n+1$ [en
+particulier $2_{n+1-m}$], on conclut
 \[
-H^{i+1}_{T}(\bar{S},F) = 0 \qquad \text{si } i > n+1-m
+H^{i+1}_{T}(\bar S,F) = 0 \text{ si } i > n+1-m
 \]
-Si $n+1-m \geqslant 2$, i.e.\ $m \leqslant n-1$, \ill{} on a
+\emph{Si} $n+1-m \geqslant 2$, \add{i.e.\ $m \leqslant n-1$} on a de même
 \[
-H^{i}(\bar{S},F) = H^{i}(\bar{S}_{0},F_{0}) = 0 \quad \text{si }
-i > n+1-m \geqslant 2
+H^{i}(\bar S,F) = H^{i}(\bar S_{0},F_{0}) = 0 \quad \text{ si } i > n+1-m \geqslant
+2
 \]
-d'où $H^{i}(S,F) = 0$. Reste le cas \ill{} \ill{} ($S$ \ill{} $\ne
-\emptyset$) \ill{} \struck{si $m > n+1$}, \ill{} $m \geqslant n$,
-\struck{si $m = n+1$}, \struck{\ill{}} \ill{} $X_{0}$, $A$ \ill{}
-$H^{i}(S,F) = 0$ \ill{} pour $i > 0 = (n+1)-m$, ok.
-
-Si $m = n$, alors \ill{} de dim $\leqslant 1$. \struck{Par la}
-\add{si $S \ne x_{0}$} \struck{\ill{}} \ill{} $= X_{0}$, \ill{}. $\bar{S}$
-\ill{} de dim 0, donc $H^{i}(\bar{S}_{0},F) = 0$ si $i > 0$ \ill{} et
-$i > n+1-m = 1$. Pour $S = X_{0}$, \ill{} \add{\ill{}} \ill{} sup.\ de
-\ill{}]. \ill{} $k(x)$ \ill{} $\dim$ \ill{} \emph{cd} $<
-\operatorname{cd}_{\ell} \leqslant 1$, \ill{} qui \ill{}
+d'où $H^{i}(S,F) = 0$. Reste le cas $m \geqslant n$, \add{donc ($S$ étant $\ne
+\emptyset$) $m = n$ ou $n+1$} \struck{Si $m > n+1$, $S$ est vide, et}
+\add{Si $m = n+1$,} \struck{alors} $S$ est \struck{une pte} vide ou une
+\struck{pt fermé de} \add{partie finie de} $X_{0}$, et on a bien
+$H^{i}(S,F) = 0$ pour $i > 0 = (n+1)-m$, OK. Si $m = n$, alors \struck{le
+support est} chaque comp.\ \struck{irréductible de} $S$ est de dim $\leqslant
+1$. \struck{Pour les composantes irréductibles qui ne sont pas $= X_{0}$,}
+\add{Si $S \ne X_{0}$} on a $\bar S_{0}$ de dim $0$, donc $H^{i}(\bar
+S_{0},F) = 0$ si $i > 0$, a fortiori si $i > n+1-m = 1$. Pour $S = X_{0}$, on
+est ramené à prouver que \uncertain{sur} un corps sép.\ clos $k$,
+$\operatorname{Spec} k[t]$ est de \struck{dim coh} $\operatorname{cd}_{\ell}
+\leqslant 1$, ce qui est connu.
 
 \page{75}
-\textbf{Lemme 2.} Se borner \add{aux anneaux \ill{} sur un corps}, i.e.\
-\ill{}
+\textbf{Lemme 2.} Se bornant aux anneaux ess.\ de type fini sur un corps, on a
+\struck{$1'^{+}_{n} \Rightarrow 2'_{n+2}$.}
 \[
-\struck{1'_{n} \Rightarrow 2'_{n+2}} \qquad
 1'_{n} + 2'_{n+1} \Longrightarrow 2'_{n+2}
 \]
-[N.B. Et $2'_{n+2} \Rightarrow 1'_{n+1} + 2'_{n+2}$ qui \ill{} 1, OK]
-
-En effet, \ill{} \ill{} (Zariski \ill{}). Et \struck{la dernière \ill{}}
-$f \in \mathfrak{m}_{A}$ \add{$2'_{n+2}$} \ill{} (\ill{} $X_{f} =
-\emptyset$ et \ill{} trivial]. \struck{Alors $f$ de \ill{}} \ill{} les \ill{}
-$A$ intègre \ill{} $f$ \ill{} \ill{} $i > 2$ \ill{}
+[N.B. Et $2'_{n+2} \Rightarrow 1'_{n+1} + 2'_{n+2}$ grâce au lemme 1, OK]
 \note{Deux croquis --- un cube et un parallélogramme --- occupent la marge
 gauche.}
 \drawing{dans la marge gauche, deux croquis au crayon : un cube esquissé, repassé de plusieurs traits intérieurs, et au-dessous un parallélogramme partagé par un trait}
 
-\struck{$A_{1} = k\langle x_{1}, \ldots, x_{m}\rangle \to A$} \quad
-$\to k\langle x_{1}, \ldots, x_{n+2}\rangle \to A$, et $X =
-\struck{\operatorname{Spec}}$ \ill{} \quad $X' = \operatorname{Spec} A'$,
-\struck{$M$} \ill{} \struck{$M'$} $= X'_{f}$. \ill{}
-$\operatorname{cd}_{\ell}(X') \leqslant n$, donc \ill{}
+En effet, on est sur un corps (sép.\ clos $k$). \struck{et la donnée de $f \in
+\mathfrak{r}A$} \add{On peut supposer dans} $2'_{n+2}$ que $f \in
+\mathfrak{r}A$ (sinon $X_{f} = \emptyset$ et tout est trivial] \struck{Alors $f$
+définit}
+
+On peut supposer $A$ intègre si on y tient. Complétons $f$ en un
+système de paramètres $f_{1} = f, f_{2}, \dots f_{n+2}$, \struck{Les $n+1$
+premiers} \add{qui} définissent \struck{$A_{1} = k\langle x_{1},\dots,x_{n+1}
+\rangle \to A$} $A' = k\langle x_{1},\dots,x_{n+2}\rangle \to A$, Et $X$
+\struck{$= \operatorname{Spec}$} est fini sur $X' = \operatorname{Spec} A'$,
+$U$ est l'image inverse de $U' = X'_{f}$. On est ramené à prouver que
+$\operatorname{cd}_{\ell}(U') \leqslant n$.\note{La page porte bien
+$\leqslant n$, là où $2'_{n+2}$ demande $n+2$.} Donc on peut supposer $A =
+k\langle x_{1},\dots,x_{n+2}\rangle$, \add{$f = x_{1}$.} Considérons $B =
+k\langle x_{1},\dots,x_{n+1}\rangle$ qui est de dim $n+1$, et soit $Y =
+\operatorname{Spec} B$, $U = Y_{f}$. Considérons la projection $V \to U$. Par
+l'hyp.\ de $2'_{n+1}$, il suffit de prouver que $R^{q}f_{*}(F)$ est nul en
+codim $i < q-1$, car alors
 \[
-k\langle x_{1}, \ldots, x_{n+2}\rangle, \quad f = x_{1}\ldots \ill{}
-\]
-qui est de dim $n+1$, et $B = k\langle x_{1}, \ldots, x_{n+1}\rangle$ \ill{}
-$Y = \operatorname{Spec} B$, $U = Y_{f}$ \ill{} $V \to U$. Pour l'hyp.\
-\ill{} prouver que $f$ \ill{} $R^{q} f_{*}(F)$ \ill{} codim
-$i \leqslant q-1$, car alors, considérons le \uncertain{prolongement}
-$2'_{n+1}$\note{$2'_{n+1}$ est cerclé.}, il suffit de \ill{} $R^{q} f_{*}(F)$ \ill{} nul en
-\ill{}
-\[
-H^{p}\bigl(U, R^{q} f_{*}(F)\bigr) \ne 0 \ \Longrightarrow\ \struck{\ill{}}
-\ p \leqslant n+1-(q-1), \ \text{i.e.\ } p+q \leqslant n+2,
+H^{p}(U,R^{q}f_{*}(F)) \ne 0 \Longrightarrow p \leqslant n+1-(q-1)
+\text{ i.e. } p+q \leqslant n+2,
 \]
 d'où $H^{i}(V,F) \ne 0 \Rightarrow i \leqslant n+2$.
 
-\marginal{Attention : conditions \ill{} \ill{} ?}
+\marginal{Attention : \ill{} ?}
+\note{Trois mots au plus, au bas de la marge, contre les deux dernières
+lignes. $2'_{n+1}$ est cerclé.}
 
 \page{76}
-On les \ill{} locaux \ill{} de $U$ \ill{} de dim $i \leqslant n$ ! Donc
-\ill{} $=$ les \ill{} stricts locaux $B'$ de $U$, et \struck{de} $V$ \ill{}
-\ill{} $H^{i}$ \ill{} les dim.\ \emph{relatives}
+Or les anneaux locaux des pts de $U$ sont de dim \emph{$i \leqslant n$} ! Donc
+de même les anneaux strict\supplied{emen}t locaux $B'$ de $U$, et \struck{de} $V$ étant affine
+de dim.\ relative $1$ sur $U$, donc $V' = V \otimes_{B} B'$ \add{affine et} de
+dim relative $1$ sur $B'$, on conçoit que l'hyp $1'_{n}$\note{$1'_{n}$ est cerclé.} va impliquer que
+$H^{q}(V',F') = 0$ si $q > i+1$ i.e.\ $i < q-1$, [i.e.\ $R^{q}f_{*}(F)$ est
+nul en codim $i < q-1$]. C'est ce qu'il faut vérifier, grâce au
+
+\textbf{Lemme 3.} $1'_{n}$ \struck{\ill{}} \add{[pour des ess.\ t.f.\ sur
+corps]} implique que pour tout préschéma affine $X$, ess\supplied{entiellemen}t de t.f.\ sur un corps
+sép.\ clos $k$, $X$ de dim de Krull $d \leqslant n+1$, on a
+$\operatorname{cd}_{\ell}(X) \leqslant \dim X$
+
+\textbf{Dém.} Par passage à la limite, on peut supposer que $X$ est de t.f.\
+sur $k$. \add{Récurrence sur $d = \dim X$, $d \leqslant n+1$} \struck{Par
+lemme} Trivial si $d \leqslant 0$. \struck{Par lemme} Soit $d \geqslant 1$. Par
+lemme de normalisation, on peut supposer $X = \mathbf{E}^{d}_{k}$. ($d
+\leqslant n+1$) à prouver $\operatorname{cd}_{d}(\mathbf{E}^{d}_{k}) \leqslant
+d$\note{L'indice de $\operatorname{cd}$ est un $d$ sur la page ; on attend
+$\ell$.} \struck{Récurrence sur $d \leqslant n+1$} Trivial si $d \leqslant 0$. En
+général, $X = \mathbf{E}^{d}_{k} \xrightarrow{f} Y = \mathbf{E}^{d'}$, où $d' =
+d-1 \leqslant n$. En vertu de $1'_{n}$, $R^{q}f_{*}(F)_{\bar y} \ne 0$
 \[
-V' = \struck{V} \otimes_{B} B' \quad \add{\text{Affine}} \ill{}
+\Longrightarrow q \leqslant \dim \underline{O}_{Y,\bar y}+1
 \]
-\ill{} relative 1 sur $U$, donc \ill{} dim relative 1 sur $B'$, \ill{}
-consort par l'hyp.\ $1'_{n}$\note{$1'_{n}$ est cerclé.} \ill{} indiquée car
-\[
-H^{q}(V',F') = 0 \quad \text{si } q > i+1, \ \text{i.e.\ }
-\underline{i < q-1},
-\]
-[i.e.\ $R^{q} f_{*}(F)$ \ill{} nul en codim $i < q-1$].
-
-C'est ce qu'il \ill{} \struck{fallait vérifier}, rien \ill{} (sauf pour les
-cas t.f.\ \ill{} conclus]
-
-\textbf{Lemme 3.} $1'_{n}$ \struck{\ill{}} (implique que \ill{} \ill{} affine
-$X$, \ill{} de t.f.\ sur \ill{} corps sép.\ clos $k$, \ill{} de dim de Krull
-$d \leqslant n+1$, \ill{}
-\[
-\operatorname{cd}_{\ell}(X) \leqslant \dim X
-\]
-
-\textbf{Dém.} \ill{} \ill{} $X$ \ill{}, Trivial si $d \leqslant 0$. \ill{}
-$\operatorname{cd}(n-1)$ \ill{}
-
-\struck{Récurrence sur $d$} \quad Récurrence sur $d = \dim X$, $d \leqslant
-n+1$
-
-\struck{Par le \ill{}} tout $d \geqslant 1$. \ill{} $X = E^{d}_{k}$.
-\[
-\operatorname{cd}_{d}\bigl(E^{d}_{k}\bigr) \leqslant d
-\]
-\struck{$d \leqslant n+1$} \quad Trivial si $d \leqslant 0$.
-
-En \ill{} $X = E^{d}_{k} \xrightarrow{\ f\ } Y = E^{d-1}$, \ill{}
-$d' = d-1 \leqslant n$. En vertu de $1'_{n}$,
-\[
-R^{q} f_{*}(F)_{\bar y} \ne 0 \ \Longrightarrow\
-\dim \underline{O}_{Y,y} + 1 = \struck{i+1} \ \text{i.e.\ }
-R^{q} f_{*}(F)_{\bar y} \ \ill{}
-\]
+\struck{$= i+1$} i.e.\ $R^{q}f_{*}(F)_{\bar y}$ est
 
 \page{77}
-« nul en codim $\leqslant q-1$ ». Par l'hyp.\ de récurrence il s'ensuit que
-\[
-H^{p}\bigl(Y, R^{q} f_{*}(F)\bigr) \ne 0 \ \Longrightarrow\
-p \leqslant n - (q-1), \quad \text{i.e.\ } p+q \leqslant n+1.
-\]
+« nul en codim $< q-1$ ». Par l'hyp.\ de récurrence il s'ensuit que
+$H^{p}(Y,R^{q}f_{*}(F)) \ne 0 \Longrightarrow p \leqslant n-(q-1)$ i.e.\ $p+q
+\leqslant n+1$. Donc $E_{2}^{pq} = 0$ sauf si $p+q \leqslant n+1$, d'où la
+conclusion \dots
+
 \marginal{$n-q+1$}
-Donc $E_{2}^{pq} = 0$ \ill{} $p+q \leqslant n+1$, d'où la conclusion \ill{}
 
-Plus \ill{}, les Th.\ 1 et 2 sont prouvés dans la restriction
-« \struck{$p = $ t.f.\ est} \add{$\mathbf{E}$-ponctuellement} t.f.\ » \ill{}
-pour « \ill{} de t.f.\ ». N.B. Mais, \ill{}
+Par suite, les th.\ 1 et 2 sont prouvés dans la situation \struck{« loc.\
+t.f.\ sur} « \struck{ponct.\ ess.} \add{$\mathbf{E}$-ponctuell\supplied{emen}t} t.f.\ sur $k$ ». Il en
+est donc de même pour le lemme 3, de même pour « ess.\ de t.f.\ sur $k$ ».
 
-Th.\ 1 et 2 sont prouvés « \struck{loc.\ t.f.\ sur} sur $k$ ». Il en est
-ainsi de Lemme 3, \ill{} t.f.\ sur $k$ ».
+Nous allons maintenant le prouver également quand il s'agit de préschémas
+$\mathbf{E}$-ponctuell\supplied{emen}t de t.f.\ sur un anneau \add{noeth.} $\Lambda$ \emph{de dim
+$\leqslant 1$}. Nous le prouvons sous \emph{forme locale} $2_{n}$, par
+\emph{récurrence sur $n$}, trivial si $n = 0$, on peut supposer $n > 0$, et le
+th.\ démontré pour $n' < n$. On peut supposer $\Lambda$ \emph{str.\ local}
+\add{intègre} \emph{de dim 1}, $\Lambda \to A$ \add{local injectif.}
+\struck{intègre dominant $\Lambda$,}
 
-\ill{} maintenant le \ill{} il s'agit de prolongement, \ill{} de t.f.\ \ill{}
-de dim $\leqslant 1$. \ill{} le \struck{\ill{} local $2_{n}$}, \ill{}, bien
-si $n = 0$, \ill{} $n > 0$, et le th.\ \ill{} \ill{} $A$ str.\ local
-$1 \ne A$ local \struck{\ill{}} $A$,
+\marginal{\emph{Canulé}}\note{Au crayon, contre un long trait qui longe le
+texte depuis « dans la situation » et se poursuit pages 78 et 79 ; cf.\ la note
+marginale de la page 79.}
 
-\marginal{\ill{}}
+\marginal{\emph{Arranger la démonstration}}
+
+\marginal{\emph{Récurrence inutile}}
 
 \page{78}
-\note{Un croquis ouvre la page : une sphère dont l'équateur porte $V(f)$ et
-qu'un petit ovale vertical, $V(\pi)$, rencontre ; à gauche, $X \to Y$ et une
-accolade marquée $V$.}
+\note{Un croquis ouvre la page : un cercle, ses deux diamètres $V(f)$
+et $V(\pi)$, et un petit ovale autour de $V(\pi)$, au-dessus de $V(f)$ ; à
+gauche, $X \to Y$ et une accolade marquée $V$.}
 \drawing{en tête de la page, un croquis : un cercle traversé d'une droite horizontale épaisse marquée $V(f)$, un petit ovale vertical épais marqué $V(\pi)$ posé sur elle en un point noir, un trait vertical sous ce point ; à gauche une accolade marquée $V$ ; plus à gauche $X$, une flèche vers le bas et $Y$ ; à la hauteur de $Y$, un trait horizontal portant un point}
 
-Soit $\pi \in \mathfrak{m}_{A}$, $\pi \ne 0$, \ill{} $\pi$ \ill{} div.\ de 0.
-Alors \ill{}, \struck{$H^{i}$ \ill{} $V = X_{f}$} \add{$F$}
+Soit $\pi \in \mathfrak{r}\Lambda$, $\pi \ne 0$ donc $\pi$ non div.\ de $0$,
+\struck{Alors \ill{}} \struck{$H^{i}$ \quad \ill{} $= X_{f}$} $V = X_{f}$, $U = X_{f\pi} =
+V_{\pi}$, $Z = V-U = V \cap V(\pi) = V(\pi)_{f}$ Alors
 \[
-V = X_{f}, \qquad U = X_{f\pi} = V_{\pi}, \qquad
-Z = V - U = V \cap V(\pi) = V(\pi)_{f}
+H^{i}_{Z}(V,F) \to H^{i}(V,F) \to H^{i}(U,F)
 \]
+et il suffit de prouver que les extrêmes sont nuls pour $i \geqslant n+1$. Or
+$U$ est affine de dim $\leqslant n-1$, \add{ponct.\ de t.f.} sur le corps des
+fractions $K$ de $\Lambda$, donc (\uncertain{réf}) $K$ est de dim coh
+$\leqslant 1$, et par suite $U$ est de $\ell$-dim coh.\ $\leqslant (n-1)+1 =
+n$, \struck{D'autre part} ce qui dispose du dernier terme. Pour le premier, on
+a
 \[
-H^{i}_{Z}(V,F) \longrightarrow H^{i}(V,F) \longrightarrow H^{i}(U,F)
+H^{*}_{Z}(V,F) \Longleftarrow H^{p}(Z,\underline{H}^{q}_{Z}(F))
 \]
-et il \ill{} \ill{} pour les extrémités \ill{} \ill{}. On \ill{} corps des
-fractions, $K$ de $A$, \ill{} $K$ est de dim tot.\ $\leqslant 1$, et \ill{}
-de $\ell$-dim ch.\ $\leqslant (n-1)+1 = n$, \ill{} qui \ill{} des dernières.
-\[
-H^{*}_{Z}(V,F) \Longleftarrow H^{p}\bigl(Z, \underline{H}^{q}_{Z}(F)\bigr)
-\]
-comme $Z = V(\pi)_{f}$ \add{\ill{} dim $h(A)$}, \ill{} dim comb.\ de $Z$ qui
-est \ill{} son \ill{}-schéma \ill{}. $E_{2}^{pq} = 0$ pour $q \ne 0,1$ \ill{}
-donne \ill{} $H^{i}_{Z}(V,F)$ pour $i \geqslant n+1$.
+Or \struck{je dis que} comme $Z = V(\pi)_{f}$ \add{est sur $k(\Lambda)$}, on
+dispose de la dim coh.\ de $Z$ (qui est $\leqslant n-1$) et de ses
+sous-schémas fermés. Les termes $E_{2}^{pq}$ pour $q = 0,1$ ne donnent pas de
+contribution aux $H^{i}_{Z}(V,F)$ pour $i \geqslant n+1$. \struck{Reste} Or je
+dis que de façon générale
+\note{la phrase se poursuit page 79}
 
 \page{79}
 \[
-\underline{H}^{q}_{Z}(F)_{\bar x} \ne 0 \ \Longrightarrow\
-\dim \underline{O}_{Z,x} \geqslant q-1
+\underline{H}^{q}_{Z}(F)_{\bar x} \ne 0 \Longrightarrow \dim
+\underline{O}_{Z,x} \geqslant q-1
 \]
-i.e.\ $\underline{H}^{q}_{Z}(F)_{\bar x}$ est nul en codim $< q-1$,
+i.e.\ $\underline{H}^{q}_{Z}(F)_{\bar x}$ est nul en codim $< q-1$, [ce qui
+implique que $H^{p}(Z,\underline{H}^{q}_{Z}(F)) \ne 0 \Longrightarrow p
+\leqslant (n-1)-(q-1) = n-q$ i.e.\ $p+q \leqslant n$, d'où la conclusion
+voulue]. Il faut donc prouver que $q-1 > \dim \underline{O}_{Z,x}$
+\struck{\ill{}} $\Longrightarrow \underline{H}^{q}_{Z}(F)_{\bar x} = 0$.\note{L'implication est tracée comme un « $=$ », sans pointe.}
+Pour $q = 0,1$, c'est évident. Sinon, on a
+\[
+\underline{H}^{q}_{Z}(F)_{\bar x} = H^{q-1}(X_{\bar x} - V(\pi)_{\bar x},F),
+\]
+qui est \add{bien} nul si $q-1 > \dim X_{\bar x}$ [car \add{$X_{\bar x}$}
+c'est un affine ess.\ de t.f.\ sur un corps alg.\ clos $K$] \struck{de dim}
 
-[ce qui indique que
-\[
-H^{p}\bigl(Z, \underline{H}^{q}_{Z}(F)\bigr) \ne 0 \ \Longrightarrow\
-p \leqslant (n-1)-(q-1) = n-q, \quad \text{i.e.\ } p+q \leqslant n,
-\]
-d'où la conclusion voulue]. Il faut donc \ill{} que
-\[
-q-1 > \dim \underline{O}_{Z,x} \ \Longrightarrow\
-\underline{H}^{q}_{Z}(F)_{\bar x} = 0.
-\]
-\ill{} évidemment \ill{}. Or, pour $q = 0,1$,
-\[
-\underline{H}^{q}_{Z}(F)_{\bar x} = H^{q-1}\bigl(X_{\bar x} -
-V(\pi)_{\bar x}, F\bigr)
-\]
-qui est \ill{} \ill{} si $q-1 > \dim X_{\bar x}$ \ill{} [car
-$X_{\bar x}$ \ill{} \ill{} t.f.\ \ill{} un corps sép.\ clos $K$]
+\marginal{\emph{Canulé d'une unité}}\note{Au crayon, contre le trait qui longe le
+haut de la page.}
 
-\textbf{Théorème} \struck{Question}. Soit $A$ str.\ local, $X$ de type fini
-et affine, $Y = \operatorname{Spec} A$, $Y' = Y - \{\text{pt}\}$,
-$X' = X \times_{Y} Y'$, \struck{la dimension de Krull}, soit
-\struck{$X_{0}$}
-\[
-d = \operatorname{Sup}\bigl[\dim X_{0},\ \dim X' + 1\bigr].
-\]
-Alors on \ill{} pour $H$ \ill{} \ill{} de $A$, \ill{}
-$\operatorname{cd}_{\ell}(X) \leqslant d$
-\[
-\operatorname{cd}_{\ell}(X) \leqslant \operatorname{Sup}
-\bigl[2 \dim X_{0},\ 2 \dim X' + 1\bigr]
-\]
-\[
-\operatorname{cd}_{\ell}(X) \leqslant 2 \dim Y - 1 + 2d \qquad
-\bigl(\text{si } \underline{\dim Y \ne 0}\bigr)
-\]
-\marginal{N.B. Si $X$ est intègre et domine $Y = \operatorname{Spec} A$ [ce
-qui n'est pas trop restrictif] on trouve
-$\operatorname{cd}(X) \leqslant \dim Y + d$, « $d = \dim$ de la fibre
-générique » (cerclé), resp.\ ($X$ irréd.\ dominant)}
+\struck{Question} \add{\textbf{Th.}} Soit $A$ \emph{str.} local, \add{$Y =
+\operatorname{Spec} A$, $Y' = Y - \{m\}$} $X$ \add{ess\supplied{entiellemen}t} de type fini et
+affine, \struck{de dim de Krull \ill{}} \add{$X' = X \times_{Y} Y'$} Soit
+\struck{$\nu(X$} $\nu = \operatorname{Sup}[\dim X_{0},\dim X'+1]$. Alors
+est-il vrai que pour tout $\ell$ premier à la car.\ rés.\ de $A$, on a
+\struck{\ill{}} $\operatorname{cd}_{\ell}(X) \leqslant \nu$
+\note{Le titre « Question » a été changé en « Th. », mais la phrase est restée
+interrogative.}
+
+\marginal{Prouvé pour l'instant pour un anneau ess.\ de type fini sur un
+anneau de dim $\leqslant 1$}
+
+\marginal{N.B. Si $X$ est intègre et domine $Y = \operatorname{Spec} A$ (ce qu'on peut
+tjs supposer) on trouve $\operatorname{cd}(X) \leqslant \dim Y + d$ ($d$ = dim
+de la fibre générique)}\note{Une double flèche relie cette note à la
+définition de $\nu$.}
+
+N.B. Si on ne suppose pas $X$ affine, la formule serait
+$\operatorname{cd}_{\ell}(X) \leqslant \operatorname{Sup}[2\dim X_{0}, 2\dim
+X'+1]$ \struck{$\dim Y \geqslant$}
+resp.\ ($X$ irréd.\ dominant)
+$\operatorname{cd}_{\ell}(X) \leqslant 2\dim Y-1+2d$ (si $\dim Y \ne 0$)
 
 \page{80}
 \begin{tikzcd}[row sep=small]
-E = Y[t_{1}, \ldots, t_{r}] \arrow[d] \\
+E = Y[t_{1}, \ldots, t_{r}] \arrow[d, no head] \\
 Y
 \end{tikzcd}
 
-\ill{} \add{de dim $\varphi$)} \ill{} plongeons $Y$ intègre, $X$ \ill{} dans
-$E = Y[t_{1}, \ldots, t_{r}]$, $X$ intègre. Alors \struck{codim} \ill{} pour
+On peut supposer $Y$ intègre, \add{de dim $n$} $X$ plongé dans $E =
+Y[t_{1},\dots,t_{r}]$, $X$ intègre. \struck{Alors codim} Je dis que
 \[
-\operatorname{codim}(X,E) \geqslant n+r-\nu \quad \text{i.e.\ }
-\nu \geqslant \boxed{n+r-\operatorname{codim}(X,E)}
+\operatorname{codim}(X,E) \geqslant n+r-\nu \text{ i.e. } \nu \geqslant n+r -
+\operatorname{codim}(X,E)
 \]
-$E$ \ill{} affine, si $X \ne X_{0}$, alors le premier \ill{} égal à
-\[
-\operatorname{codim}(X',E') = \dim E' - \dim X' = \bigl((n-1)+r\bigr) -
-\dim \ill{}
-\]
-\[
-\dim X' \geqslant (n-1+r) - (\nu-1) = n+r-\nu \qquad \text{ok}
-\]
-Si $X = X_{0}$, alors \struck{\ill{} dim ou $X_{0}$}
-\[
-\operatorname{codim}(X,E) = \operatorname{codim}(X_{0},E_{0}) +
-\operatorname{codim}(E_{0},E) = (r-\nu) + n \qquad \text{ok.}
-\]
-[N.B. On \ill{} \ill{} $\operatorname{codim}(X,E) > n+r-\nu$,
-\struck{est-ce vraiment ?} \ill{} lorsque $\dim X_{0} > \dim X' + 1$ \ill{}
-$X \ne X_{0}$.]
-\[
-\operatorname{cd}_{\ell}(X) \leqslant (n+r) - \operatorname{codim}(X,E)
-\]
-\note{Le membre de droite est raturé et réécrit à plusieurs reprises.}
+En effet, si $X \ne X_{0}$, alors le premier mb est égal à
+$\operatorname{codim}(X',E') = \dim E' - \dim X' = ((n-1)+r) - \dim X'
+\geqslant (n-1+r)-(\nu-1) = n+r-\nu$ OK
 
-On ne \ill{} \ill{} Pour $r = 0$, c'est trivial (alors $X \subset Y$, \ill{}
-$H^{i}(X,F) = 0$ pour $i > 0$ i.e.\ \ill{}
-$n \geqslant \operatorname{codim}(X,Y) = \dim X$. Si
-$\operatorname{cd}(X) = 0 \leqslant$ \struck{\ill{}} \ill{} th.\ $1_{m}$.
-Dans le cas $r = 1$, c'est le th.\ \ill{} \struck{gratuit} \add{$r \geqslant
-2$}, \ill{} \ill{} spéciale \ill{}
+\marginal{\uncertain{tout} sur un « bon » Jacobson $Y'$}
+
+Si $X = X_{0}$, alors $\nu$ \struck{$= \operatorname{Sup}($} \struck{$= \dim
+X_{0} -$} $\operatorname{codim}(X,E) = \operatorname{codim}(X_{0},E_{0}) +
+\operatorname{codim}(E_{0},E) = (r-\nu)+n$ OK.
+
+[NB. On \add{ne} peut avoir $\operatorname{codim}(X,E) > n+r-\nu$,
+\struck{sauf si} \add{que} lorsque $\dim X_{0} > \dim X'+1$, \add{mais} $X \ne
+X_{0}$.] 
+
+\marginal{est-ce possible ? \emph{non}}
+
+\struck{Or je dis que $X_{0} \ne \emptyset$, \ill{} utilisant la formule des
+dimensions,} \add{Nous prouverons en fait} \struck{\ill{}} on a
 \[
-E^{r}_{Y} \longrightarrow E^{r-1}_{Y} \qquad \cdots
+\boxed{\ \operatorname{cd}_{\ell}(X) \leqslant (n+r) -
+\operatorname{codim}(X,E)\ }
 \]
+
+On va procéder par récurrence sur $r$. Pour $r = 0$, c'est trivial \struck{\ill{}} (alors $X \subset Y$, donc $H^{i}(X,F) = 0$ pour $i > 0$ i.e.\
+$\operatorname{cd}(X) = 0 \leqslant n - \operatorname{codim}
+(X,Y) = \dim X$). Si $r = 1$, c'est le th.\ $1_{n}$. Dans le cas
+\struck{général} \add{$r \geqslant 2$}, on utilise la suite spectrale pour
+$E^{r}_{Y} \to E^{r-1}_{Y}$ \dots
+\note{Le texte s'arrête sur ces points.}
 
 \end{document}
