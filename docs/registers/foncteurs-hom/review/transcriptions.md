@@ -1,0 +1,34 @@
+# Where the two transcriptions differ
+
+Our transcription (`transcripts/91/batch-*.fr.tex` in the edition) and the second, independent
+transcription (Book I of an independent edition, page by page,
+`raw/clean_book/I/pages/fr/91/91_scanPPP.tex`, scan number = our page + 1, the missing scans being
+the blank pages; checked on pp. 4, 6, 37, 46, 48, 52, 103, 110, 133 and 134) are two machine
+readings of the same pages, neither checked throughout by a person. Listed: the disagreements
+found on a symbol, a hypothesis or a word that bears on a statement of the
+[chapter](../chapter-1-hom-functors.md). The comparison was made for the statements given a
+verdict; it is not a page-by-page collation of the folder. No place was re-read on the facsimile
+for this register (folder 91 is on the issue-273 list); `transcripts/91/` is not edited from the
+register.
+[Back to the register](../README.md).
+
+| No. | Page | Ours | Book I | Kept |
+|---|---|---|---|---|
+| 91.1 | 4 | « th. de représentabilité par morphismes non \uncertain{nécessairement} séparés » | « par morphismes non ramifiés séparés » | Does not bear on the statement; not formalised either way. |
+| 91.4 | 6 | the strong form of 7° makes the functor « fermé » (last word, conjectural line) | « propre » | Both say what the strong form of 7° is for when `Y` is closed; the Lean (`page6_closed_eq`) is the 7° step itself, not this word. |
+| 91.61 | 46 | `M` « projectif de rang `k` » | « rang `k∣n` » | `k`, as the base `(m_i)_{1 ≤ i ≤ kν}` and `B^k → M` require. |
+| 91.64 | 48 | `f_*(X/T) = Spec(f_*(F))` | `Spec(f_* V F)` | Neither settles the sign; *reading to check*, the reading takes the formula of p. 37. |
+| 91.65 | 48 | struck `T = Spec k[E]/\ill{}` | struck `T = Spec k[ε]/ε²` | Both strike a formula for `T` of the form `k[ε]/(ε²)`; the Lean takes `T = Spec k[ε]`. |
+| 91.69 | 52 | « on se ramène au cas où `T` est local, i.e. `T → S` radiciel et surjectif » | « `T` connexe, i.e. `T → S` géométriquement injectif » | Same reduction (`k` algebraically closed); `page52_finrank` does not use it. |
+| 91.154 | 133 | `a_i = 0`, `b_i = 0` pour `i < -n` | « pour `i < n` » | Ours, as `Spec ℤ[(a_i, b_i)_{i ≥ -n}]` two lines below requires (both). |
+| 91.158 | 134 | inductive system of immersions « ayant \ill{} \ill{} »; margin « isomorphes aux images des `φ_n^i` » | « ayant même top. sous-jacent »; margin « d'ailleurs irréductibles, qui sont les images des `φ_n^i` » | Book I's « même top. sous-jacent » fits the Lean: the field-valued points of `Γ_n` and `Γ_{n'}` agree componentwise (`page134_surjective_field`) and the difference is in nilpotents (`page134_transition_not_iso`). Not formalised either way. |
+
+Agreements checked on the places that carry a verdict: p. 4 (4°–6°: « `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'`
+est injectif », `X_A` flat), p. 6 (`T` schematic closure of `U`, `X_T` flat, `Y_T` closed
+containing `X_U`), p. 37 (the boxed `f_*(V̌(F)) = V̌(f_*(F))`, `V̌` underlined in both), p. 46
+(`det(u_ξ)` invertible), p. 48 (the Remarque, « purement radiciel », `X = T ×_S T`,
+`Hom_S(T, T)` of dimension `> 0`), p. 52 (« ce qui est trivial »), p. 103 (Définition 1, Prop. 1
+(0)–(iii), the proof of (ii) by `U`, `V = X − U`), p. 110 (Th., Cor. 1, Cor. 2 (i)–(iv)),
+pp. 133–134 (`Γ_0 = 𝔾_m × Spec ℤ[(a_i)_{i ≥ 1}]`, `φ_n^ν(Σ a_i tⁱ) = t^ν Σ a_i tⁱ`, (i)–(iii) of
+the Théorème, « pour `ν = ±n` », « `-n < ν < +n` », « même après changement de base quelconque
+`S → Spec ℤ`, `S ≠ ∅` »).

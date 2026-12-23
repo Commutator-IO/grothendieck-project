@@ -207,6 +207,18 @@ def registers(gap):
             "chapters": 1,
             "partial_totals": False,
         },
+        {
+            "name": "foncteurs-hom",
+            "docs": DOCS / "foncteurs-hom",
+            "lean": sorted([p for p in (gap / "Grothendieck").glob("*/Folder91*.lean")
+                            if re.match(r"Folder91(?![0-9_])", p.name)]
+                           + [p for p in (gap / "OpenProblems" / "Findings").glob("Folder91*.lean")
+                              if re.match(r"Folder91(?![0-9_])", p.name)]),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "91",
+            "chapters": 1,
+            "partial_totals": False,
+        },
     ]
 
 

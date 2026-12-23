@@ -23,6 +23,7 @@ false statements found and the fresh-reader reviews.
 | [*Jeux de position*](jeux-de-position/README.md) | 68 | GAP issue [#365](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/365) |
 | [*2-polyèdres réguliers triangulés, et modules libres de rang 2*](polyedres-triangules/README.md) | 79 | GAP issue [#360](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/360) |
 | [*n-cartes cellulaires*](cartes-cellulaires/README.md) | 76 | GAP issue [#356](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/356) |
+| [*Foncteurs Hom (méthodes non-projectives)*](foncteurs-hom/README.md) | 91 | GAP issue [#368](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/368) |
 
 The registers were kept in
 [GrothendieckArchivesProofs](https://github.com/Commutator-IO/GrothendieckArchivesProofs) (GAP)
