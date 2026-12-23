@@ -108,6 +108,7 @@ export function LinePage({
   hover,
   onHover,
   focus,
+  focusBox,
 }: {
   page: LinePageData;
   /** CSS pixels the page is drawn at. */
@@ -116,6 +117,8 @@ export function LinePage({
   onHover?: (n: number | null) => void;
   /** A review question: only its place is drawn, one violet frame around its boxes; no line boxes. */
   focus?: string;
+  /** The question's place as fractions of the page, drawn instead of a frame around its boxes. */
+  focusBox?: [number, number, number, number];
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -156,7 +159,19 @@ export function LinePage({
         </p>
       )}
       <svg viewBox={`0 0 ${page.width} ${page.height}`} className="absolute inset-0 h-full w-full">
-        {focus && <FocusFrame lines={page.lines.filter((l) => l.review?.includes(focus))} />}
+        {focus && focusBox && (
+          <rect
+            x={focusBox[0] * page.width}
+            y={focusBox[1] * page.height}
+            width={(focusBox[2] - focusBox[0]) * page.width}
+            height={(focusBox[3] - focusBox[1]) * page.height}
+            rx={10}
+            fill="none"
+            stroke={REVIEW_COLOUR}
+            strokeWidth={7}
+          />
+        )}
+        {focus && !focusBox && <FocusFrame lines={page.lines.filter((l) => l.review?.includes(focus))} />}
         {!focus &&
           page.lines.map((l) => (
           <g

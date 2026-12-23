@@ -58,6 +58,12 @@ export interface OpenBatch {
    */
   focus?: string;
   /**
+   * Where the question stands on its page (src/content/review-boxes.json), as fractions
+   * [x0, y0, x1, y1] of the PDF page: drawn alone, as the violet frame, when the line
+   * boxes do not place it.
+   */
+  focusBox?: [number, number, number, number];
+  /**
    * Whether the reading open on the left covers the whole folder.
    *
    * The modernised reading does: one file for every page of the shelfmark. Its
@@ -225,7 +231,7 @@ export function FacsimilePane({
 
   // The line boxes of #260, for the pages of this batch that have them: a view in place of the frame.
   const lineData = useLineData();
-  const linePages = open.source ? [] : linePagesOf(lineData, open.cote).filter((p) => p.page >= first && p.page <= last);
+  const batchLinePages = open.source ? [] : linePagesOf(lineData, open.cote).filter((p) => p.page >= first && p.page <= last);
   const [lines, setLines] = useState(() => {
     try {
       return localStorage.getItem(LINES_KEY) === '1';
@@ -244,7 +250,17 @@ export function FacsimilePane({
     });
   };
   // A placed review question shows its frame by default; the button hides it.
-  const focused = !!open.focus && linePages.some((p) => p.lines.some((l) => l.review?.includes(open.focus!)));
+  const placedOn = open.focus ? batchLinePages.find((p) => p.lines.some((l) => l.review?.includes(open.focus!))) : undefined;
+  const boxed = !placedOn && !open.source && !!open.focus && !!open.focusBox && !!open.page;
+  const focused = !!placedOn || boxed;
+  // For a review question, only its own page and its one frame: never the line boxes of the batch.
+  const linePages = !open.focus
+    ? batchLinePages
+    : placedOn
+      ? [placedOn]
+      : boxed
+        ? [batchLinePages.find((p) => p.page === open.page) ?? blankLinePage(open.cote, open.page!)]
+        : [];
   const [hideFocus, setHideFocus] = useState(false);
   const on = focused ? !hideFocus : lines;
   const showLines = on && linePages.length > 0 && open.relay === 'ready';
@@ -433,7 +449,7 @@ export function FacsimilePane({
           start-up page — a stranger's loading screen inside the reading
           workspace, which is worse than saying plainly that we are waiting. */}
       {showLines ? (
-        <PaneLines pages={linePages} page={open.page} focus={focused ? open.focus : undefined} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
+        <PaneLines pages={linePages} page={open.page} focus={focused ? open.focus : undefined} focusBox={boxed ? open.focusBox : undefined} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
       ) : open.source?.images ? (
         <PageImages
           images={open.source.images}
@@ -750,16 +766,48 @@ function NoProxy({ cote }: { cote: string }) {
   );
 }
 
+/** A page without line boxes, to frame a question on it: A4 at 200 dpi, one cover sheet before the folder. */
+const blankLinePage = (cote: string, page: number): ReturnType<typeof linePagesOf>[number] => ({
+  id: `${cote}/${page + 1}`,
+  cote,
+  pdfPage: pdfIndexOf(page),
+  page,
+  width: 1654,
+  height: 2339,
+  aligned: false,
+  lines: [],
+});
+
 /**
  * The batch's pages with their line boxes (#260), in a column scrolled to the page being read.
  * Drawn by pdf.js from Montpellier's PDF through the relay, as on /page-xml/.
  */
-function PaneLines({ pages, page, focus, width }: { pages: ReturnType<typeof linePagesOf>; page?: number; focus?: string; width: number }) {
+function PaneLines({
+  pages,
+  page,
+  focus,
+  focusBox,
+  width,
+}: {
+  pages: ReturnType<typeof linePagesOf>;
+  page?: number;
+  focus?: string;
+  focusBox?: [number, number, number, number];
+  width: number;
+}) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // A review question: its one frame, in the middle of the pane.
+    const frame = focus ? box.current?.querySelector('svg rect') : null;
+    if (box.current && frame) {
+      const b = box.current.getBoundingClientRect();
+      const f = frame.getBoundingClientRect();
+      box.current.scrollTop += f.top + f.height / 2 - (b.top + b.height / 2);
+      return;
+    }
     if (!page) return;
     box.current?.querySelector(`[data-page="${page}"]`)?.scrollIntoView({ block: 'start' });
-  }, [page]);
+  }, [page, focus]);
   return (
     <div ref={box} className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-ink-100 px-5 py-4">
       {pages.map((p) => (
@@ -768,7 +816,7 @@ function PaneLines({ pages, page, focus, width }: { pages: ReturnType<typeof lin
             p. {p.page}
             {focus ? '' : ` · ${p.lines.length} line boxes${p.aligned ? '' : ', not aligned'}`}
           </figcaption>
-          <LinePage page={p} width={width} focus={focus} />
+          <LinePage page={p} width={width} focus={focus} focusBox={focusBox} />
         </figure>
       ))}
     </div>

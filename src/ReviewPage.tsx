@@ -242,6 +242,7 @@ export function ReviewPage() {
     pages,
     page: paneBatch ? batchRange(paneBatch, pages).first : (item.page ?? undefined),
     focus: item.id,
+    ...(item.box ? { focusBox: item.box as [number, number, number, number] } : {}),
     wholeFolder: !paneBatch,
     relay,
   };
@@ -411,6 +412,7 @@ export function ReviewPage() {
                 {cote && <p className="mt-1 text-[12.5px] text-ink-500">{cote.title}</p>}
 
                 {item.entry && <Entry rows={item.entry} />}
+                {item.box && <PageBox box={item.box} page={item.page} />}
                 {item.claim && (
                   <blockquote className="mt-3 rounded-md border-l-4 border-brand-300 bg-ink-50 px-3 py-2 text-[14.5px] leading-relaxed text-ink-800">
                     <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-400">
@@ -802,5 +804,23 @@ function Answering({
         </p>
       )}
     </div>
+  );
+}
+
+/** Where the passage stands on the page: an outline of the leaf with the passage framed (no scan is copied). */
+function PageBox({ box: [x0, y0, x1, y1], page }: { box: [number, number, number, number]; page: number | null }) {
+  return (
+    <figure className="mt-3 flex items-center gap-3 text-[12.5px] text-ink-600">
+      <svg viewBox="0 0 70 100" className="h-28 w-auto shrink-0 rounded-sm border border-ink-300 bg-white" aria-hidden="true">
+        {Array.from({ length: 16 }, (_, i) => (
+          <line key={i} x1="6" x2="64" y1={8 + i * 5.6} y2={8 + i * 5.6} stroke="currentColor" strokeOpacity="0.12" strokeWidth="1.2" />
+        ))}
+        <rect x={x0 * 70} y={y0 * 100} width={(x1 - x0) * 70} height={(y1 - y0) * 100} fill="#f59e0b" fillOpacity="0.25" stroke="#b45309" strokeWidth="1.5" rx="1" />
+      </svg>
+      <figcaption>
+        The passage on {page ? `page ${page}` : 'the page'}: the framed zone, from {Math.round(y0 * 100)} % to {Math.round(y1 * 100)} % of the height
+        {x0 > 0.4 ? ', right side' : x1 < 0.6 ? ', left side' : ''}.
+      </figcaption>
+    </figure>
   );
 }

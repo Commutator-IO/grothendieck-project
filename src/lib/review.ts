@@ -38,6 +38,8 @@ export interface ReviewItem {
   drawing?: string;
   /** A row of the Findings tab to confirm on the facsimile: its id in src/content/findings.ts. */
   finding?: string;
+  /** Where on the page the passage stands, as fractions of the page's width and height: [x0, y0, x1, y1]. */
+  box?: [number, number, number, number];
   /** The reading view at that page, on this site. */
   link: string;
 }

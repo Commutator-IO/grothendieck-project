@@ -320,6 +320,7 @@ function push(it, snip) {
     context: it.context ?? null,
     ...(it.drawing ? { drawing: it.drawing } : {}),
     ...(it.finding ? { finding: it.finding } : {}),
+    ...(BOXES[id] ? { box: BOXES[id] } : {}),
     ...(it.priority != null ? { priority: it.priority } : {}),
     link: `/fonds/#${it.cote}/${batch}/${edition}${page ? `/p${page}` : ''}`,
   });
@@ -472,6 +473,9 @@ const LETTER = {
   choices: [C('Yes, the entry is right', 'right'), C('Not a letter', 'other', 'What it is instead'), C('Something in the entry is wrong', 'other', 'What is wrong: writer, addressee, date or place')],
 };
 const letterHint = (cote, ps) => (ps.length ? `${facsimileAt(ps)} for the heading, the salutation, the signature, and any date or place.` : `Leaf through the facsimile of folder ${cote} for the heading, the salutation and the signature.`);
+
+/** Where each passage to collate stands on its page (src/content/review-boxes.json), set by eye on the facsimile. */
+const BOXES = existsSync(join(ROOT, 'src/content/review-boxes.json')) ? JSON.parse(readFileSync(join(ROOT, 'src/content/review-boxes.json'), 'utf8')).boxes : {};
 
 let section = '';
 let sub = '';
