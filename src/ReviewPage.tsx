@@ -432,9 +432,9 @@ export function ReviewPage() {
                 {SHOW_READINGS && readingClaims?.[item.id] && (
                   <Entry
                     rows={[
-                      ['Place', readingClaims[item.id].where],
-                      ['Our reading', readingClaims[item.id].ours],
-                      ['Alternative', readingClaims[item.id].alternative],
+                      [item.kind === 'argument' ? 'The step' : 'Place', readingClaims[item.id].where],
+                      [item.kind === 'argument' ? 'If it holds' : 'Our reading', readingClaims[item.id].ours],
+                      [item.kind === 'argument' ? 'If it fails' : 'Alternative', readingClaims[item.id].alternative],
                     ]}
                   />
                 )}

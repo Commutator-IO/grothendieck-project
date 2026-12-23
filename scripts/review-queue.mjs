@@ -1039,7 +1039,8 @@ for (const READINGS of readingFiles) {
     // because the most depends on it, P1 decides what a finding or a statement of the edition
     // asserts, P4 is a material detail (ink, accent). Unranked boxes count as P3. The type is
     // « reading » (two readings of the page) or « argument » (an argument of the edition to check).
-    const [type, where, ours, alternative, rank] = rest.split('|').map((x) => x.trim());
+    // A sixth field words the question itself, where the general one says too little.
+    const [type, where, ours, alternative, rank, question] = rest.split('|').map((x) => x.trim());
     const priority = /^P[0-4]$/.test(rank ?? '') ? Number(rank[1]) : 3;
     const batch = Number(bb);
     const file = `transcripts/${cote}/batch-${bb}.fr.tex`;
@@ -1059,8 +1060,10 @@ for (const READINGS of readingFiles) {
       ...(type === 'argument'
         ? {
             kind: 'argument',
-            prompt: 'Does the edition’s argument hold at the step named?',
-            hint: `${facsimileAt(ps)}; the step and what it rests on are named below.`,
+            prompt: question || 'Does the edition’s argument hold at the step named?',
+            hint: question
+              ? `${facsimileAt(ps)} for the passage the argument is about. The step itself is the edition’s, so the page alone cannot settle it.`
+              : `${facsimileAt(ps)}; the step and what it rests on are named below.`,
             choices: [C('It holds', 'right'), C('It fails', 'other', 'Where it fails'), C('It holds with a change', 'other', 'What must change')],
             details: `${file}:${line}. The argument, and what would settle it.`,
             context: 'The answer goes into the finding (src/content/findings.ts), with the date and who checked it.',
