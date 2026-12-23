@@ -5,10 +5,11 @@ every conjecture of folders 10 to 18 on one page, grouped by conjecture rather t
 he states it (folder, page, register number); the implications between conjectures he claims, with
 what is proved in Lean; and what is known today. [Back to the register](README.md).
 
-The page covers the 156 rows of status *conjecture* of the eight status tables (every one is listed
-under exactly one heading, see [Rows covered](#rows-covered)) and 21 rows of other statuses whose
+The page covers the 155 rows of status *conjecture* of the eight status tables (every one is listed
+under exactly one heading, see [Rows covered](#rows-covered)) and 22 rows of other statuses whose
 verdict depends on a named conjecture or that state an implication between conjectures (mostly
-folder 16). The statements are in our words; the exact wording is on the page.
+folder 16), or that answer one of his questions in Lean (10.126). The statements are in our
+words; the exact wording is on the page.
 
 **References.** « Known today » cites only what can be checked. A reference marked *(checked)* was
 read for this page, at the place given; *(checked, register)* was checked by the row that cites it;
@@ -54,7 +55,7 @@ his in each section:
 | [X. Mixed motives over a base](#x-mixed-motives-over-a-base) | 12 pp. 22–47, 139–140 (14 rows) | weights, levels, birational invariants from the six operations | none | No abelian category of mixed motives with six operations is known (**open**); triangulated versions exist (unchecked here). 12.35 settled negatively. |
 | [A. Absolute cohomology and arithmetic](#a-absolute-cohomology-and-arithmetic) | 12 pp. 59–83 (7 rows) | finiteness of Ш(ℓ) ⟺ Brauer form (12.66–12.67) ≈ BSD (12.69) | none | **Open** (Beilinson, Tate, BSD, Artin); function-field cases partly known (unchecked here). |
 | [Z. Integral motives, motivic π₁](#z-integral-motives-and-the-motivic-fundamental-group) | 15 pp. 190–222 (10 rows) | Hodge + Tate ⇒ full faithfulness (15.158, under H1) | none | No theory of integral motives; **his expectations**, open. The realisation statements of 15.152 are theorems (Deligne 1979, checked, register). |
-| [Q. Questions on tensor categories](#q-questions-on-tensor-categories) | 10 pp. 12–154 (13 rows) | — | none | Mostly settled (Saavedra; Deligne–Milne 1982; Deligne 1990, 2002), all unchecked here except Deligne–Milne's table of contents. |
+| [Q. Questions on tensor categories](#q-questions-on-tensor-categories) | 10 pp. 12–154 (13 rows) | — | partial: `stableFunctor_not_faithful` (10.126) | Mostly settled (Saavedra; Deligne–Milne 1982; Deligne 1990, 2002), all unchecked here except Deligne–Milne's table of contents. |
 | [V. Modular varieties](#v-modular-varieties) | 13 pp. 16–19 | Tate + Hodge ⇒ a necessary condition (13.15) | none | His expectation (all $\mathcal{J}/\Gamma$ algebraic) is false for non-classical $\mathcal{J}$ (Griffiths–Robles–Toledo 2014, unchecked here); Shimura varieties are the class that works. |
 
 ## How he links the conjectures
@@ -601,7 +602,8 @@ bialgebras, in the treatise of folder 10; not about motives.
 (p. 112), 10.119 (p. 124), 10.123 (p. 128), 10.124 (pp. 128–129), 10.126 (p. 129), 10.135 (p. 135),
 10.156 (p. 154), 10.190 (p. 131) ([ch. 1](chapter-1-tensor-categories.md)).
 
-**Lean.** None.
+**Lean.** 10.126: `stableFunctor_not_faithful` (a braided ⊗-functor that is not faithful, in
+characteristic 2, on all representations of $\mathbb{Z}/2$; the rigid case not packaged).
 
 **Known today.** As in the rows: 10.104 settled over a field (Saavedra Rivano 1972; Deligne–Milne
 1982, 2.11); 10.119 and 10.124 settled in characteristic 0 (Deligne 1990, 2002) and false in
@@ -628,8 +630,8 @@ contradiction of 13.14 is resolved by Griffiths transversality (1968, register).
 
 ## Rows covered
 
-Every row of status *conjecture* in the eight status tables, under its heading (156 rows); rows of
-other statuses discussed above, in the last column (21 rows).
+Every row of status *conjecture* in the eight status tables, under its heading (155 rows); rows of
+other statuses discussed above, in the last column (22 rows).
 
 | Heading | Rows of status *conjecture* | Rows of other statuses |
 |---|---|---|
@@ -649,7 +651,7 @@ other statuses discussed above, in the last column (21 rows).
 | [X](#x-mixed-motives-over-a-base) | 12.26, 12.27, 12.28, 12.29, 12.30, 12.32, 12.33, 12.34, 12.35, 12.42, 12.43, 12.45, 12.46, 12.104 (14) | — |
 | [A](#a-absolute-cohomology-and-arithmetic) | 12.58, 12.59, 12.62, 12.66, 12.67, 12.69, 12.72 (7) | — |
 | [Z](#z-integral-motives-and-the-motivic-fundamental-group) | 15.146, 15.147, 15.149, 15.150, 15.151, 15.152, 15.157, 15.159, 15.162, 15.164 (10) | — |
-| [Q](#q-questions-on-tensor-categories) | 10.21, 10.28, 10.39, 10.50, 10.99, 10.104, 10.119, 10.123, 10.124, 10.126, 10.135, 10.156, 10.190 (13) | — |
+| [Q](#q-questions-on-tensor-categories) | 10.21, 10.28, 10.39, 10.50, 10.99, 10.104, 10.119, 10.123, 10.124, 10.135, 10.156, 10.190 (12) | 10.126 (1) |
 | [V](#v-modular-varieties) | 13.13, 13.15 (2) | 13.14 (1) |
 | **Total** | **156** | **21** |
 
