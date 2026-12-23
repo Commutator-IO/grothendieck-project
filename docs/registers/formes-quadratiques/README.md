@@ -64,13 +64,15 @@ For statements nobody has started: **ready**, **gap**, **suspect** (none here).
 Counted from the chapter's status table (GAP #332 and #344, after the answers to the
 fresh-reader review, 23 December 2026: 84.73, 84.114, 84.116, 84.117, 84.118 went from proved to
 partial; GAP #364, step 4, 23 December 2026: 84.1, 84.2, 84.163 not formalised → proved,
-84.27, 84.172 partial → proved, 84.8, 84.25, 84.136, 84.162, 84.164 not formalised → partial; GAP #396, step 4, 23 December 2026: 84.137 not formalised → partial); [`scripts/check_register.py`](../../../scripts/check_register.py) checks
+84.27, 84.172 partial → proved, 84.8, 84.25, 84.136, 84.162, 84.164 not formalised → partial; GAP #396, step 4, 23 December 2026: 84.137 not formalised → partial;
+GAP #401 and #402, step 4, 23 December 2026: 84.165, 84.167, 84.168, 84.169 not formalised → proved,
+84.161, 84.164 partial → proved); [`scripts/check_register.py`](../../../scripts/check_register.py) checks
 each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 84 | 50 | 3 | · | 28 | 87 | 2 | 8 | · | · | · | 178 |
-| **Total** | **50** | **3** | **·** | **28** | **87** | **2** | **8** | **·** | **·** | **·** | **178** |
+| 84 | 56 | 3 | · | 26 | 83 | 2 | 8 | · | · | · | 178 |
+| **Total** | **56** | **3** | **·** | **26** | **83** | **2** | **8** | **·** | **·** | **·** | **178** |
 
 ## Errata and review
 
