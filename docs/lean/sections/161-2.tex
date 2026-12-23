@@ -89,9 +89,33 @@ Soient $V$, $W$, $o'$, $o''$ des éléments d'un treillis distributif, $Z = V \v
 Elles entraînent $Z \wedge o' = Z'$, $Z \wedge o'' = Z''$, et la forme de la page, $V = Z' \vee (Z'' \wedge V)$ et $W = Z'' \vee (Z' \wedge W)$.
 \end{enonce}
 \end{encadre}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, lab/.style={font=\small, inner sep=1pt}]
+\def\zp{(0,0) ellipse [x radius=1.7, y radius=1.05]}
+\def\zs{(1.9,0.3) [rotate around={18:(1.9,0.3)}] ellipse [x radius=1.7, y radius=1.05]}
+\begin{scope} \clip \zp; \fill[blue!15] \zs; \end{scope}
+\draw[line width=1pt] \zp; \draw[line width=1pt] \zs;
+\node[lab] at (-0.75,0.1) {$Z'$}; \node[lab] at (2.55,0.5) {$Z''$}; \node[lab] at (0.95,0.08) {$I$};
+\node[lab] at (0.95,-1.75) {(a)};
+\begin{scope}[shift={(6.6,0)}]
+\fill[red!12] \zp;
+\begin{scope} \clip \zs; \fill[red!12] (-1,-2) rectangle (2.35,2.5); \end{scope}
+\begin{scope} \clip \zs; \draw[line width=1pt, densely dashed, red!65!black] (2.35,-2) -- (2.35,2.5); \end{scope}
+\draw[line width=1pt] \zp; \draw[line width=1pt] \zs;
+\node[lab] at (-0.75,0.1) {$Z'$}; \node[lab] at (2.95,0.6) {$Z''$};
+\node[lab, red!65!black] at (1.35,1.75) {$Z'' \wedge V$};
+\draw[red!65!black] (1.38,1.53) -- (1.75,0.75);
+\node[lab] at (0.95,-1.75) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) D'après le croquis de la page~47, sous les mots \q{Topos non cohérent} (\lot{161-2}{3}{47}) : $Z'$ et $Z''$ se recouvrent, et la page~48 obtient $Z$ en les recollant le long de leur partie commune $I$. Les lettres $V$ et $W$, que la page inscrit autour des ovales, ne sont pas reprises ; la couleur est de l'édition. (b) Figure de l'édition : en rouge, $V$, réunion de $Z'$ et de $Z'' \wedge V$ ; symétriquement, $W$ est la réunion de $Z''$ et de $Z' \wedge W$. Le dessin représente le lemme dans un treillis de parties d'un ensemble. Il ne décrit pas les anneaux de caractéristique définie, où les conditions~(iii) ne sont pas satisfaites.}
+\label{fig:161-2-recollement}
+\end{figure}
 {\small \emph{Démonstration.} De (ii), $V \vee W \leq o' \vee o''$, et $W \wedge o' \leq Z \wedge o' \leq V$, de même pour $o''$. Réciproquement, sous (iii), $Z \wedge (o' \vee o'') = Z$ se distribue en $(Z \wedge o') \vee (Z \wedge o'')$, et $Z \wedge o' = (V \wedge o') \vee (W \wedge o') \leq V$, de même pour $o''$. Enfin $V = V \wedge (o' \vee o'') = (V \wedge o') \vee (V \wedge o'')$, et $V \wedge o'' \leq W$ donne $V \wedge o'' = Z'' \wedge V$ ; de même pour $W$. Voir \texttt{recollement\_iff}, \texttt{recollement}, \texttt{recollement\_left}, \texttt{recollement\_right}, \texttt{inf\_left\_eq\_of\_recollement} et \texttt{inf\_right\_eq\_of\_recollement} dans \href{\leanblobmain/Order/Folder161_2Join.lean}{\texttt{Order/\allowbreak{}Folder161\_2Join.\allowbreak{}lean}}, avec mathlib seule.
 
-L'énoncé s'applique au treillis des sous-topos d'un topos, qui est une co-algèbre de Heyting, donc distributif, avec $o' = o(U')$ et $o'' = o(U'')$ les sous-topos ouverts de deux sous-terminaux : (iii) est alors la condition sous laquelle la réunion $V \vee W$ résout le problème de recollement de la page. Le caractère ouvert de $o'$ et $o''$ ne sert pas, et la distributivité ne sert qu'à scinder les traces. Ne sont pas formalisés : l'instance sur les sous-topos, mathlib n'ayant ni la distributivité du treillis des topologies d'un site, ni le sous-topos ouvert $o(U)$ d'un sous-terminal, ni l'égalité $o(U') \vee o(U'') = o(U' \vee U'')$ ; l'équivalence de (iii) avec l'existence d'une solution du problème de recollement, qui demande que la factorisation par un sous-topos soit locale ; la réfutation du cas de la caractéristique.\par}
+L'énoncé s'applique au treillis des sous-topos d'un topos, qui est une co-algèbre de Heyting, donc distributif, avec $o' = o(U')$ et $o'' = o(U'')$ les sous-topos ouverts de deux sous-terminaux : (iii) est alors la condition sous laquelle la réunion $V \vee W$ résout le problème de recollement de la page (figure~\ref{fig:161-2-recollement}). Le caractère ouvert de $o'$ et $o''$ ne sert pas, et la distributivité ne sert qu'à scinder les traces. Ne sont pas formalisés : l'instance sur les sous-topos, mathlib n'ayant ni la distributivité du treillis des topologies d'un site, ni le sous-topos ouvert $o(U)$ d'un sous-terminal, ni l'égalité $o(U') \vee o(U'') = o(U' \vee U'')$ ; l'équivalence de (iii) avec l'existence d'une solution du problème de recollement, qui demande que la factorisation par un sous-topos soit locale ; la réfutation du cas de la caractéristique.\par}
 
 \begin{encadre}
 \begin{theoreme*}[D'après les pages 92 à 95, le corps universel, forme complétée par l'édition\pisteresolue{161-2-field-classifier-absolutely-flat-site}]\nonverifie
