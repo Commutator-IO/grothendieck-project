@@ -282,7 +282,7 @@ const DRAFTS: ArticleItem[] = [
     pdf: '/article/grothendieck-lemma9.pdf',
     src: 'docs/lemma9/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2612.02550v2' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/pdf/2612.02550v3' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-lemma9-note-fr.pdf' },
     ],
   },

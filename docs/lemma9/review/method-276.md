@@ -2,7 +2,7 @@
 
 Reviewer: Claude Opus 5.5, by machine, under the method of issue #276. Severity: A = a claim the article cannot support as it stands; B = an overstatement or missing hypothesis; C = wording or clarity. Point 3 was run with `node scripts/check-lean-names.mjs` against GrothendieckArchivesProofs `origin/main` (46bf140), lean-pool and Mathlib as pinned. Point 5 is an adversarial pass done before reading the article's own review files, which were compared afterwards.
 
-Article: `docs/lemma9/article.tex` (hexagon:2612.02550v2). Posted on Hexagon; the second article of the Built page in posting order, after Part I.
+Article: `docs/lemma9/article.tex` (hexagon:2612.02550v3). Posted on Hexagon; the second article of the Built page in posting order, after Part I.
 
 ## Point 3: claims → theorems → Lean
 - Abstract « the relation holds exactly for p ∈ {0, 1} » → Proposition 1 → `rel14_iff_zero_or_one` (odd case `rel14_iff`, `rel14_unit_iff`, `dihedral_witness`; even case `rel14_iff_of_even`, `dihedral_witness_even`). All 13 names exist.
