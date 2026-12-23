@@ -275,3 +275,33 @@ transcriptions give; the modern reading beyond the places cited.
 77.142, 77.146), and one *to correct* on the list outside the count (the Lemma of p. 81). The four
 corrections of the register (pp. 10, 18, 81, 116) stand; p. 3 is rightly not counted false, and so
 is p. 155, for another reason than the register gives (M4); p. 149 should be counted (M3).
+
+## Answers
+
+23 December 2026, GAP [#345](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/345)
+(squash-merged as `d06cde2`) and the edition commit that adds this section. Each claim was checked
+on the facsimile (pp. 10, 15, 81, 100, 119, 149, 154, viewed only, nothing kept), in both
+transcriptions and in the Lean. Corrections to our transcription are recorded in
+`review/transcriptions.md` (« relu sur le fac-similé ») for the next revision of `transcripts/77/`,
+which is not edited from the register; the modern reading `77.modern.tex` is corrected where it
+repeated a reading the review settles (pp. 10, 100, 119, 123, 154).
+
+| Item | Answer |
+|---|---|
+| 77.11, M2 | Accepted. The exponent of `ζ` is a `4` with a `2` written over it, and the factor `4` before `(α² − 4)` is inked out: « `ζ² − 1` est inv. i.e. `(α² − 4)` inv. », as Book IV reads. Label and note rewritten (`(ζ² − 1)² = ζ²(α² − 4)`; with the square case the condition suffices); the remark on `α(α² − 4)` is gone. Row in `review/transcriptions.md`. |
+| 77.12, M6 | Accepted: the note names the folder's convention (`δ` the plain determinant of the polar matrix, `det_q0` p. 13, `det_std_odd` p. 128) and why the signed discriminant, which would give `2ab²`, is not the page's. *Corrected* kept. |
+| 77.18, M1 | Accepted. The bold `2`, `3` overwrite the labels in the three definitions and in the line of `e₁` only; the lines of `e₂` and `e₃` keep the first labelling (`e₃ = f₂`, last index of `e₂` read `2`), and in either labelling the coefficient `(1 − ζ⁻¹)` should be `ζ⁻¹ − 1`. One reservation: our transcription is not quite silent (its note says the indices are given in their final reading), but these two lines are not overwritten, so the note is wrong for them. The inserted plane reads `(e₁, e₂)` (Book IV), which is right; ours has `(e₁, e₃)`. *Reading to check* → *not formalised* (a three-line change of basis, nothing depends on it); misprint row in `errata.md`; transcriptions row « Kept: Book IV ». |
+| 77.102, M7 | Accepted. In (9) the hatching strikes the first description of `E` around the condition; `π(x) = φ(a, x)` stays, `π(x)` written over in thick ink, and p. 120 draws (10) from it; only (11) of p. 120 is struck. The note no longer says (9) is struck or that « the reading adopts it ». `piForm_self` is now tagged « 77, 119 » (#345; its docstring and that of `piForm` say p. 119). The modern reading's footnote is corrected. |
+| 77.142, M3 | Accepted, and counted. Corollary 1 reads « de même rg » on the facsimile (Book IV; ours « même type »); Corollary 2, « On en conclut … Il existe loc. (ét) un isom. », drops `q_θ ≃ q_θ'` and is unstruck in both. New `page149_fails` (`@[montpellier "77, 149"]`, #345): over `𝔽₂(t)` the regular rank-3 forms `xy + z²` and `xy + tz²` (`e₁` isotropic in both) have no isometry over any separable extension; `sq_of_isometry` (an isometry keeps the radical of the polar form, so `t` becomes a square) and `not_sq_of_isSeparable`. *Not formalised* → *refuted* (the corrected form, fppf-locally, or étale-locally when `2` is invertible or `N` even, is not formalised); errata row; § 3 VI and § 5.3 recount. Corollary 3 is fine for one `E`, as the review says, up to the same « (ét) ». |
+| 77.146, M4 | Accepted. « Supposons `E` de rg impair `N = 2n` » (facsimile: « impair » legible), p. 153's `N = 2n + 1`, the proof's `Q` of rank 1 and the Corollary's `× μ₂`: the Theorem is in odd rank and the slip is `N = 2n`. Row restated (Conrad, App. C, C.2.11), « withdrawn » removed from § 3 VI and § 5.4; the errata row for p. 154 now reads « `N = 2n` for `2n + 1` »; the modern reading's paragraph « Rang pair, première tentative » is rewritten as the odd-rank theorem. *Not formalised* kept. |
+| p. 81 Lemma, M5 | Accepted in substance. « Lemme » is underlined, not struck; only the box `A_Δ*` and what follows are struck. On the facsimile the exponent of `Δ` is struck with nothing legible in its place (ours reads `ν` over it, Book IV deletes it), and the `ν` of « `ν ∈ ℕ` » looks crossed. New row 77.77a (*reading to check*), numbered with a suffix so that 77.78–77.152 keep their numbers. Read as `Δu²`, « if » holds (`page81_U`); read as `Δ^ν u²` with `ν` free it fails for `ν` even (`ℤ`, `Δ = 3`, `T² + T`), as the review says; « only if » needs a trivialisation of `B_Δ` (hypothesis (e) of p. 79), so it is not called false. « Outside the count » corrected. |
+| 77.92, p. 100, M5 | Accepted: only the top of p. 100 is framed; the « Remarque » below is open. Its normalisation is off (`−2²` for `−2^{−2}`, so `μ = ½` where `μ = 2` is needed): one sentence in 77.92 and a misprint row in `errata.md`; not counted (unlabelled, unused later). The modern reading said `μ = ½` solves the condition; corrected. |
+| 77.107 | The modern reading's footnote now gives the page's reason, « `π(a) = 2` ». |
+| 77.80, M7 | Accepted. In `Folder77.lean` the module comment before `extension_across_two_counterexample` and the docstring of `B3_not_etale` no longer say « étale » is struck (#35 has it underlined). New `extension_across_two_counterexample_algEquiv` (`@[montpellier "77, 85"]`, #345) states the isomorphism `(B₃)₂ ≃ₐ[ℤ[1/3]] C₆` that c) asks; the old statement is kept under its name. |
+| 77.108, M6 | Accepted: the note says that `eq_of_isometry_fix` already rederives (19) for isometries, and that the missing step is from a reflection of `P` to an isometry (`λ = 1`, 77.106). |
+| 77.15, 77.44, 77.49, 77.60, 77.66, 77.73, 77.91, 77.133 | One clause each: vanishing on all vertices by iterating the rotation, by hand; the sign `ε` in (73); the « only if » of 77.49 by hand; `iso_unique` carries the content of 77.60, `exists_c_iff` restates the image; 77.66 *partial* is generous, the `H¹` content not in Lean; the Lemma of p. 73 assembled by hand; `c² + d² ≠ 0` in `hors_de_U`; `ω_F²` by hand from `det_std_even`. |
+
+New totals for folder 77: proved 34, corrected 4, refuted 1, partial 28, not formalised 82, reading to
+check 4; 153 rows (152 + 77.77a). `python3 scripts/check_register.py --gap` on a detached worktree
+of GAP `origin/main` (`d06cde2`, which contains #345): OK for this register (4 Lean files, 212
+declarations, 117 citations, 153 statements).

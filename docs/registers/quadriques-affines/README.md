@@ -29,7 +29,8 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    `77-discriminant-extension-across-2`.
 
 The page decides what a statement is; sources 1 and 2 are two machine readings of it, neither
-checked throughout by a person (pp. 85 and 89 were checked on the facsimile by a reader, #35).
+checked throughout by a person (pp. 85 and 89 were checked on the facsimile by a reader, #35;
+pp. 10, 15, 81, 100, 119, 149 and 154 were viewed for the answers to the fresh-reader review).
 The statements are summarised in our words; the exact wording is on the page.
 
 ## Chapter
@@ -54,14 +55,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #334, 23 December 2026, before the fresh-reader
-review); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+Counted from the status table of chapter 1 (GAP #334, and #345 with the answers to the
+fresh-reader review, 23 December 2026); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 77 | 34 | 4 | · | 28 | 82 | · | 4 | · | · | · | 152 |
-| **Total** | **34** | **4** | **·** | **28** | **82** | **·** | **4** | **·** | **·** | **·** | **152** |
+| 77 | 34 | 4 | 1 | 28 | 82 | · | 4 | · | · | · | 153 |
+| **Total** | **34** | **4** | **1** | **28** | **82** | **·** | **4** | **·** | **·** | **·** | **153** |
 
 ## Errata and review
 
@@ -69,7 +70,8 @@ against the chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and Book IV
   differ on a statement, and which reading was kept.
-- The fresh-reader review of chapter 1 is the next step (#335).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1, with its
+  answers (#335, GAP #345).
 
 ## Checking
 
