@@ -245,8 +245,14 @@ formulas for `X × S → X` with `p_* = id ⊗ κ_R` (the page's « O.K. »), an
 Γ_{gf}^*(u)` for the square of graphs, between Poincaré algebras. His computations, on pure tensors.
 `graph_exchange` is p. 30's check of the square drawn on p. 10, not something p. 10 requires: there
 it is used only at `1` (11.3).
-The graded anticommutative case with `f`, `g` even is not formalised; « et formule symétrique » is
-not either.
+In the graded anticommutative case (GAP #359, #372, issue 353 C1 and C3), on `𝒫₀` (Poincaré algebras
+of even degree, so every `f` even): `(f × g)_* = f_* ⊗ g_*` (`Folder11.Signed.GAlg.push_prodMap_tm_even`);
+the symmetry, the associativities and what they generate respect the gauges, so `s_* = (s⁻¹)^*`
+(`Folder11.Signed.GAlg.P0.gauge_of_canonical`; `d` even is what the page's « comme il convient »
+uses); base change along `X × S → X` (`Folder11.Signed.GAlg.P0.theory_exch`, which also says that
+`A ↦ A` is a bivariant theory on `𝒫₀` satisfying `Exch`, `Folder11.Signed.GAlg.P0.theory`). The square
+of graphs `λ'^* λ_*(u) = Γ_{f*} Γ_{gf}^*(u)` in the graded case, and « et formule symétrique », are not
+formalised.
 
 **11.16 — Question (p. 30).** Find a common general case where the exchange formula holds: is it
 enough that the fibre product exists in `𝒱` and the dimensions are right?
@@ -469,7 +475,7 @@ under composition and the boxed generation are not formalised.
 | 11.12 | 24 | Application | | `Folder11.Correspondences.Bivariant.pageSet_counterexample`, `Folder11.Correspondences.Bivariant.Sub.gen_spec`, `Folder11.Correspondences.Bivariant.Sub.pageSet_closed` | corrected | Page's set (« `1` ou », no sums) misses `1 + a`; with finite sums, commutative case. |
 | 11.13 | 26 | Poincaré algebras | nondegenerate `κ` | `Folder11.Simplicial.adj`, `Folder11.Simplicial.adj_proj`, `Folder11.Simplicial.adj_gauge`, `Folder11.Bivariant.adj_comp` | partial | Commutative; graded not formalised. |
 | 11.14 | 28 | Signs of `(f×g)_*` | | `Folder11.Signed.GAlg.tensor_isPoincare`, `Folder11.Signed.GAlg.tensorIsLimit`, `Folder11.Signed.GAlg.unitIsTerminal`, `Folder11.Signed.GAlg.push_prodMap_tm`, `Folder11.Signed.GAlg.push_prodMap_tm_even`, `Folder11.Simplicial.poincare_tensor`, `adj_tensor` | proved | Graded, with signs (#359); sign untagged, box partly illegible. |
-| 11.15 | 30 | Even degree, base change | `f`, `g` even | `Folder11.Bivariant.exchange_pull_pr`, `Folder11.Bivariant.exchange_push_pr`, `Folder11.Bivariant.adj_tensor_comm`, `Folder11.Bivariant.graph_exchange` | partial | Commutative case. |
+| 11.15 | 30 | Even degree, base change | `f`, `g` even | `Folder11.Bivariant.exchange_pull_pr`, `Folder11.Bivariant.exchange_push_pr`, `Folder11.Bivariant.adj_tensor_comm`, `Folder11.Bivariant.graph_exchange`, `Folder11.Signed.GAlg.P0.theory_exch` | partial | Graded on `𝒫₀` (#372) except the graph square. |
 | 11.16 | 30 | Question | | — | not formalised | Excess intersection: needs intersection theory. |
 | 11.17 | 33 | Bivariant category, isos | | `Folder11.Simplicial.GHom.isIso_iff`, `Folder11.Simplicial.GHom.good_iff` | partial | Commutative, over a field. |
 | 11.18 | 33 | Two projection formulas | graded, `f_*` even | `Folder11.Bivariant.two_projection_formulas` | proved | `ℤ`-graded, Koszul sign. |
