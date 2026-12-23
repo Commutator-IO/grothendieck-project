@@ -418,10 +418,21 @@ for non-empty `I` only, with no final object (GAP #374, issue 353 C5): `Folder11
 `y² = 0`; on `X²`, `y_1 δ = y_2 δ = y_1 y_2`, `δ² = χ y_1 y_2` (`χ` the Euler characteristic);
 on `X³`, `δ_{12} δ_{23} = δ_{12} δ_{31} = δ_{23} δ_{31} = δ`, `δ² = 0`,
 `δ_{ij} δ = χ y_1 y_2 y_3`, and the rest.
-**Lean:** `Folder11.DiagData`, `model`, `model_χ`, `table_two`, `table_three`. Status: *partial*.
+**Lean:** `Folder11.DiagData`, `model`, `model_χ`, `table_two`, `table_three`;
+`Folder11.Signed.GAlg.P0.table_two`, `Folder11.Signed.GAlg.P0.ptClass_mul_self`,
+`Folder11.Signed.GAlg.P0.pull_fst_mul_Δ`, `Folder11.Signed.GAlg.P0.pull_snd_mul_Δ`,
+`Folder11.Signed.GAlg.P0.Δ_mul_Δ`, `Folder11.Signed.GAlg.P0.pull_diag_Δ`,
+`Folder11.Signed.GAlg.P0.tr_Δ`, `Folder11.Signed.GAlg.trace_signOp` (GAP #379). Status: *partial*.
 The relations hold in any commutative algebra with a diagonal class satisfying the axioms of
 `DiagData` (the commutative case: cohomology in even degrees; Koszul signs not covered), and the
-model `model` realises the axioms for a local Frobenius algebra with `χ = dim A`. The « bases »
+model `model` realises the axioms for a local Frobenius algebra with `χ = dim A`. The tables of
+`X` and `X²` are now derived, not assumed, from the bivariant theory on `𝒫₀` (Poincaré algebras of
+even degree, graded with Koszul signs; item C8 of GAP #353): for a point `x : pt → X`,
+`y = x_*(1)`, `δ = δ_*(1)`, `y² = 0`, `y₁δ = y₂δ = y₁y₂`, `y₁² = y₂² = 0` and `δ² = χ y₁y₂`, with
+`χ = Σ (-1)^i dim H^i` (the supertrace of the identity), and the `DiagData` axioms `δ` symmetric and
+`δ^*(δ) = χ y`. Lean adds `n ≠ 0` (at `n = 0`, `X = pt` has `y = 1`, `ptClass_mul_self_pt`) and
+`H⁰(X) = k` for the relations with `χ`, both implicit in the page's « base » `1`, `y` of `H^*(X)`.
+The table of `X³` is in the commutative model only. The « bases »
 are not formalised; by the modern reading they are spanning families, free only generically. Both
 transcriptions write `δ ∈ H^n(X)` (for `H^n(X × X)`) and `y_1 y_2 y_3` in degree `2n` of `X²`.
 
@@ -494,7 +505,7 @@ under composition and the boxed generation are not formalised.
 | 11.26 | 43 | Formalisme des correspondances | | `Folder11.Correspondences.Bivariant.act`, `Folder11.Signed.GAlg.corr`, `Folder11.Signed.GAlg.corr_bijective` | partial | Graded form with signs (#363); faces suffice: not formalised. |
 | 11.27 | 45 | `(v∘u)~ = ṽ∘ũ` | exchange | `Folder11.Correspondences.Bivariant.act_comp_page45`, `Folder11.Correspondences.Bivariant.act_comp`, `Folder11.Signed.pow_act_comp`, `Folder11.Signed.comp_page45` | proved | « mod signes »: page 45's order needs commutativity (rule of § 5, 8); non-empty `I`, no final object (#374). |
 | 11.28 | 47 | `Δ_I` | | `Folder11.Correspondences.Bivariant.act_unit`, `Folder11.Signed.powCategory`, `Folder11.Signed.pow_act_unit` | proved | Announced items are 11.1, 11.2; non-empty `I` (#374). |
-| 11.29 | 50 | Tables `X`, `X²`, `X³` | | `Folder11.table_two`, `table_three`, `model`, `model_χ` | partial | Relations in the commutative model; « bases » not formalised. |
+| 11.29 | 50 | Tables `X`, `X²`, `X³` | | `Folder11.table_two`, `table_three`, `model`, `model_χ`, `Folder11.Signed.GAlg.P0.table_two`, `Folder11.Signed.GAlg.P0.ptClass_mul_self` | partial | `X`, `X²` derived from the theory on `𝒫₀`, with signs (#379; `n ≠ 0`, `H⁰ = k`); `X³` in the commutative model; « bases » not formalised. |
 | 11.30 | 52 | Generators of `T(X^k)` | | `Folder11.adjoin_small_diagonals` | partial | Commutative model; redundant but generating. |
 | 11.31 | 54 | `ε_{R,J} ε_{R',J'}` | | `Folder11.join_rule`, `join_rule_marked`, `join_rule_two_marks` | partial | Commutative model. |
 | 11.32 | 56 | `s + s' ≤ k + 1` | | `Folder11.product_rule`, `product_rule_pointed`, `graph_rule` | partial | `χ` in the case `k = s + s'`; commutative model. |
