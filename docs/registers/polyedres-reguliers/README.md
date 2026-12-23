@@ -23,12 +23,13 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    `batch-06.fr.tex` in [this repository](../../../transcripts/72/) (`\page{P}`).
 2. The second transcription, Book IV of an independent edition, page by page in French
    (`raw/clean_book/IV/pages/fr/72/72_scanPPP.tex`, scan number = our page + 1, checked on
-   pp. 13, 16, 17, 18, 35, 49, 56, 80, 81, 82, 85, 109, 111 and 112). An AI-produced reading: a
+   pp. 13, 16, 17, 18, 23, 35, 49, 56, 80, 81, 82, 85, 109, 111 and 112). An AI-produced reading: a
    check, not evidence. Read only.
 3. Our modernised reading, `transcripts/72/72.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile `archives/batches/72/` for disputed places (p. 82 viewed for this register; pp. 91,
-   93, 101, 102 checked by a reader before, #35; no crop is kept).
+4. The facsimile `archives/batches/72/` for disputed places (p. 82 viewed for this register,
+   pp. 16, 23 and 66 for the answers to the review; pp. 91, 93, 101, 102 checked by a reader
+   before, #35; no crop is kept).
 
 The page decides what a statement is; sources 1 and 2 are two machine readings of it, neither
 checked throughout by a person. The statements are summarised in our words; the exact wording is
@@ -56,14 +57,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #346, 23 December 2026, before the fresh-reader
-review); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+Counted from the status table of chapter 1 (GAP #346 and #350, 23 December 2026, after the
+answers to the fresh-reader review); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 72 | 33 | 5 | 1 | 69 | 79 | 3 | 1 | · | · | · | 191 |
-| **Total** | **33** | **5** | **1** | **69** | **79** | **3** | **1** | **·** | **·** | **·** | **191** |
+| 72 | 33 | 5 | 1 | 70 | 79 | 3 | 0 | · | · | · | 191 |
+| **Total** | **33** | **5** | **1** | **70** | **79** | **3** | **0** | **·** | **·** | **·** | **191** |
 
 ## Errata and review
 
@@ -71,7 +72,8 @@ against the chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and Book IV
   differ on a statement, and which reading was kept.
-- The fresh-reader review of chapter 1 is the next step (#347).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1 (23 December
+  2026) and the answers to it (GAP #350).
 
 ## Checking
 

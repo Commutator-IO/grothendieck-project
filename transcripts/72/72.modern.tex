@@ -77,8 +77,9 @@
 %
 % Substantive departures from the pages, each footnoted where it occurs:
 %   p. 13 margin: 2n-1 parameters read 2n+1 (the list he gives has 2n+1);
-%   p. 16: « si n >= 2 (mais non si n = 2) » — the equivalence holds for n >= 2
-%     and fails for n = 1 (lifting lemma of p. 94 needs rank >= 3);
+%   p. 16: « si n >= 2 (mais non si n = 2) » (both transcriptions and the facsimile)
+%     — the equivalence holds for n >= 2 and fails for n = 1 (lifting lemma of p. 94
+%     needs rank >= 3); the parenthesis is probably a slip for n = 1;
 %   p. 17: cross terms of f_V carry a minus sign (pp. 44, 60 agree);
 %   p. 18: c') is (tau_i tau_{i+1})^2 != id, the page writes = id;
 %   p. 18: b) => b') is not true in general (theorem of pp. 79-82);
@@ -87,7 +88,8 @@
 %   p. 73: 3°) reads L_i not-in H_{i+1};
 %   p. 81: Z_i ⊂ Z'_i iff h_{i+1} IN H_i (page: not-in); p. 82 c): irreducibility
 %     on C needs rho != 0 as well, and the characteristic condition goes with
-%     n EVEN; p. 80 (c): the two statements disagree, not settled;
+%     n EVEN; p. 80 (c): the « il faut et s. » condition fails for n = 2
+%     (register 72.146, page80c_fails);
 %   p. 85: s_{i+1} NOT in X_i; p. 96 (14): E_i = k(s_0..s_i);
 %   p. 101: the commutator formula lacks the (1 - r) term, and the unit marked
 %     under <a_{i+1}, a'_i> = beta_i is not given and not needed; the page's
@@ -603,8 +605,10 @@ relève de façon unique en une pseudo-réflexion de $V$ dès que $\operatorname
 V \geqslant 3$ ; $V$ n'est déterminé qu'à un $\otimes L$ près, et la
 rigidification lève l'indétermination. D'où la \emph{Rescholie} : pour $n
 \geqslant 2$, $C_0 \simeq C'_0 \simeq C''_0$\footnote{La page écrit « si $n
-\geqslant 2$ (mais non si $n = 2$) », l'un des deux portant peut-être un $1$.
-La restriction juste est $n \geqslant 2$ : le relèvement unique est le lemme
+\geqslant 2$ (mais non si $n = 2$) » : les deux transcriptions et le fac-similé
+ont la parenthèse, qui contredit le « $n \geqslant 2$ » qu'elle précise et la
+marge « (car $n \geqslant 2$ !) » ; c'est sans doute un lapsus pour $n = 1$
+(marge de la page 75). La restriction juste est $n \geqslant 2$ : le relèvement unique est le lemme
 de la page 94 (rang $\geqslant 3$), et il échoue sur la droite projective, où
 une involution à deux points fixes se relève en deux pseudo-réflexions
 différentes, selon le point fixe qu'on déclare « hyperplan ».}.
@@ -741,8 +745,12 @@ $\tilde\rho$ et $2$ soient inversibles, et $\lambda = -2/\rho$. Dans les deux
 cas $u = \mathrm{id} - \pi \otimes c'$ est \emph{l'antipodisme}\footnote{Les
 équations (3), (4), (6), (7) de la page sont celles-ci, à la notation près
 ($\tilde\sigma$ y désigne le vecteur centre, et $\rho', \sigma'$ les moitiés).
-Le cas c) de la page 23, sur la caractéristique $2$, est trop surchargé pour
-être lu ; la condition « $u$ réflexion » de l'équation (5), $\lambda\rho = -2$,
+Le cas c) de la page 23 ($n$ impair, caractéristique $2$), très surchargé,
+se lit dans la seconde transcription, en accord avec les fragments de la nôtre
+et avec le fac-similé : pour qu'un tel $u$ existe, il faut que $\rho$ soit
+nilpotent, et il suffit que $\rho = 0$ ; alors toute pseudo-réflexion qui est
+l'identité sur $V$ et commute à $\mathfrak{G}_n$ est orthogonale ; une marge
+précise que la condition est $\rho = 0$ lorsque $S$ est réduit. La condition « $u$ réflexion » de l'équation (5), $\lambda\rho = -2$,
 est la même que celle de l'antipodisme.}.
 
 \emph{Corollaire} (page 23). Supposons $\tilde\sigma\tilde\rho$ inversible,
@@ -1496,9 +1504,14 @@ comptes de (b) et les coïncidences ne le sont pas.}\footnote{La page
     non vérifiée par un lecteur (lecture antérieure : $0 \leqslant i < n-1$). Les
     deux énoncés se suivent sans que le premier soit barré. Tel que le théorème
     est écrit, $\beta_{n-1} = 0$ fournit l'espace invariant $Z'_{n-1}$, droite
-    passant par $c$, qui n'est aucun des quatre dès que $n \geqslant 2$ ; la
-    condition faible ne suit donc pas de l'énoncé, et cette lecture ne la
-    tranche pas.}.
+    passant par $c$, qui n'est aucun des quatre dès que $n \geqslant 2$. La
+    condition faible est donc fausse pour $n \geqslant 2$, sous l'une ou l'autre
+    lecture des bornes : pour $n = 2$ sur $\mathbb{F}_2$, avec des réflexions et
+    $\beta = (1, 0)$, $Z'_1 = H_0 \cap H_1$ est un cinquième sous-espace
+    invariant (lean/Grothendieck/Geometry/Folder72Continuants.lean,
+    \texttt{page80c\_fails}). La page, sous $\beta_0 = \mu_0 = 0$, compte
+    $Z'_0 = C$ et oublie $Z^*_0$ ; sous $\beta_{n-1} = \mu_n = 0$, elle compte
+    $Z^*_{n-1} = \{c\}$ et oublie $Z'_{n-1}$. Elle est juste pour $n = 1$.}.
 \end{enumerate}
 
 \emph{Irréductibilité sur $C$} (pages 80 à 82). Les sous-espaces invariants
@@ -1509,8 +1522,12 @@ et $\rho \neq 0$}, c'est-à-dire si et seulement si la forme bilinéaire $\varph
 est non dégénérée, puisque $\det \varphi_V = B\rho$ ; pour $n$ pair cela exige la
 caractéristique $\neq 2$, $\rho = 2\tilde\rho$ étant alors nul\footnote{Le d)
 barré de la page 80 dit exactement cela (« il faut et suffit que $\rho \neq 0$ et
-les $\beta_i \neq 0$ ») ; le c) de la page 82 omet $\rho \neq 0$, et attache la
-condition de caractéristique à $n$ impair. Le d) repris page 80, qui décrit les
+les $\beta_i \neq 0$ »), et le critère de la page 82 aussi : étiqueté e) sur le
+fac-similé, il demande « que $\rho$ et les $\beta_i$ » soient non nuls (notre
+transcription, qui lit c) et omet $\rho$, est à corriger ; la seconde
+transcription a la bonne lecture). Sa glose « i.e. » attache la condition de
+caractéristique à $n$ impair, dans les deux transcriptions ; c'est $n$ pair,
+$V$ étant alors de rang impair. Le d) repris page 80, qui décrit les
 sous-espaces stables de $C$ comme les $Z^*_i$ pour $\beta_i = 0$, porte en marge
 « si $c \notin C$ i.e.\ $\rho \neq 0$ », et s'arrête au bas de la page sur
 « Ces sous- », que le premier mot de la page 82 achève : « espaces forment un

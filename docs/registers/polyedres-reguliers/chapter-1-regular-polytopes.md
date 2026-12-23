@@ -4,7 +4,8 @@
 hand, undated (the inventory gives « à partir de 1978 »; the typed university documents filed
 among the leaves are of May–July 1978); folder 72, 112 facsimile pages, of which 93 carry his
 mathematics. Lean: `Grothendieck/Geometry/Folder72.lean` (pp. 37–41, 79–105, before this register)
-and `Grothendieck/Geometry/Folder72Continuants.lean` (GAP #346). Issue #304 (folder 72) and
+and `Grothendieck/Geometry/Folder72Continuants.lean` (GAP #346; `page81_fails` added by #350,
+answering the fresh-reader review). Issue #304 (folder 72) and
 #347, method of #203 and #235.
 [Back to the register](README.md).
 
@@ -88,7 +89,7 @@ result, is a row of the status table (§ 4), numbered `72.1` to `72.191` in the 
 pages (the reading's order 80, 82, 81 for the proof of p. 79 is not followed: the rows keep the
 page order). Outside the count: the covers (pp. 1, 26, 31, 36, 43, 55, 71, 78, 83, 95, 106), the
 blank p. 21, the typed documents pp. 59, 61, 63, 65, 67, 69 (not his), p. 30 (no transcription),
-the struck passages (top of p. 8, the bracketed calculation of pp. 7–9, p. 57 under its cross,
+the struck passages (top of p. 8, the bracketed case `β = ρ = 0` of p. 7, p. 57 under its cross,
 the struck first d) of p. 80, p. 92, the bottom of pp. 54 and 62), and the programme « Dégager »
 of p. 94.
 
@@ -105,14 +106,19 @@ invariant form of p. 17 is written with `+` before the cross terms, against the 
 (`fV_invariant`; 72.28, *corrected*). « `(τᵢτ_{i+1})² = id` » of p. 18 is a lapsus for `≠`, as
 his gloss in the same line says (72.31, not counted false). The equivalence b) ⇔ b′)
 (irreducibility) of p. 18, which he marks « ? », needs `ρ ≠ 0` as well (72.32, decided by
-`irreducible_on_C_iff`). On p. 16 our transcription reads « si `n ≥ 2` (mais non si `n = 2`) »
-and the second one « si `n ≥ 2` » only (72.24, *reading to check*).
+`irreducible_on_C_iff`). On p. 16 both transcriptions and the facsimile read « si `n ≥ 2`
+(mais non si `n = 2`) »: the parenthesis contradicts the `n ≥ 2` it qualifies and the margin « (car `n ≥ 2` !) », and is most
+likely a slip for `n = 1` (the margin of p. 75 says the lifting fails for `n = 1`; pp. 75–76
+write « `n ≠ 2` » for `n ≥ 2`); not counted false (72.24, *not formalised*).
 
 ### II. The antipodism (pp. 22–25), hermitian forms (pp. 27–29), rotations (pp. 32–35): 72.37–72.60
 
 The orthogonality equation `λ(σ + λσ̃ρ̃) = 0` for `u_λ = id + λπ ⊗ c̃` and its solutions
 `λ = −1/ρ̃` (`n` even), `−2/ρ` (`n` odd) are `antipode_even`, `antipode_odd` (scalar step;
-72.38–72.41). The hermitian sheets (72.45–72.51) are not formalised. The Proposition of p. 33,
+72.38–72.42). The case c) of p. 23 (`n` odd, characteristic `2`), heavily overwritten, is read
+in full by the second transcription and agrees with the fragments of ours and with the facsimile;
+the Corollaire of p. 23 is complete in both (72.42). The hermitian sheets (72.45–72.51) are not
+formalised. The Proposition of p. 33,
 marked « ?? » and « (?) », and its sequel on p. 34 are *conjecture* (72.56, 72.57). The last line
 of p. 35, `βᵢ = αᵢ + 2 = 2(2cos²θᵢ + 1) = 4cos 2θᵢ`, is false (`page35_fails`; p. 33 has the right
 `αᵢ = 2cos 2θᵢ`, `page35_corrected`; 72.60).
@@ -155,7 +161,8 @@ squares of the mid- and circumradius (`cube_check`, the reading's check).
 
 The Théorème of p. 79 is proved over any field for any `μᵢ`, characteristic `2` included,
 following his proof (`invariant_iff`), with the margin's `βᵢ = 0 ⇔ Z*ᵢ ⊂ Z'ᵢ` (`Zs_le_Zp_iff`);
-p. 81 writes `h_{i+1} ∉ Hᵢ` for `∈` (72.148, *corrected*). Corollary (c) of p. 80 states first the
+p. 81 writes `h_{i+1} ∉ Hᵢ` for `∈` (`page81_fails`; 72.148, *corrected*). Corollary (c) of p. 80
+states first the
 sufficient condition « tous les `βᵢ ≠ 0` » (proved, `invariant_iff_of_ne_zero`), then « Il faut
 et s. » a weaker condition, which fails for `n = 2` under either reading of its bound
 (`page80c_fails`: over `𝔽₂`, reflections, `β = (1, 0)`, the line `Z'₁ = H₀ ∩ H₁` through `c` is a
@@ -218,13 +225,13 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.15 | 10 | the dual polytope: keep `(C, Q_C)`, reverse `τᵢ ↦ τ_{n−i}`; no pinning needed since `β₀`, `βₙ` inv. | | — | not formalised | `βₙ` for `β_{n−1}` (misprint). |
 | 72.16 | 11–12 | realisations of a combinatorial `Π` = full subcategory of `C_pr` factoring through `𝔊_Π`, twisting `R_Π ∧^{𝔊_Π} X`; for type `𝔊₀`, product with `𝔊₀`-torsors | | — | not formalised | « commutant », « `𝔊_S` » read with doubt. |
 | 72.17 | 13 | `C₀` = groupoid of non-degenerate projective realisations ≃ triples `(X, (τᵢ), s₀)` with 1)–5); NB 1′) follows from 1)–5) | | `Folder72.condA_iff_condB` | partial | The vector form of the conditions is (A) ⇔ (B) of p. 96. |
-| 72.18 | 13 | margin: `C₀` is rigid, its isomorphism classes ↔ `Γ(S, 𝒪_S)^{2n−1}` via `(λ₀, α₀, λ₁, …, α_{n−1}, λₙ)` | | `Folder72.pinned_classification`, `Folder72.pinned_rigid`, `Folder72.model_condB`, `Folder72.model_isUnit_iff`, `Folder72.invariants_eq` | partial | Proved on the vector side over any commutative ring (`λᵢ` units). The exponent: ours `2n − 1` (uncertain), the second transcription `2n + 1`; the list has `2n + 1` terms (review/transcriptions.md). |
+| 72.18 | 13 | margin: `C₀` is rigid, its isomorphism classes ↔ `Γ(S, 𝒪_S)^{2n−1}` via `(λ₀, α₀, λ₁, …, α_{n−1}, λₙ)` | | `Folder72.pinned_classification`, `Folder72.pinned_rigid`, `Folder72.model_condB`, `Folder72.model_isUnit_iff`, `Folder72.invariants_eq` | partial | Proved on the vector side over any commutative ring (`λᵢ` units). The exponent: ours `2n − 1` (uncertain), the second transcription `2n + 1`; the list has `2n + 1` terms (review/transcriptions.md). The margin's count is loose: the `λᵢ` must be units for `τᵢ` to be an automorphism (`model_isUnit_iff`), so the parameters are `(𝒪*)^{n+1} × 𝒪ⁿ`, not `Γ(S, 𝒪_S)^{2n+1}`; a quick NB, not counted false. |
 | 72.19 | 13–14 | `C''`: triples `(V, φ^V, L₀)` with 1)–4); NB 1), 2) ⇒ `Lᵢ ⊂ Hⱼ` for `i, j` non consecutive | | — | not formalised | |
 | 72.20 | 14 | from 4) and 1): `Lᵢ ≃ L'^∨_{i+1}`, `L'ᵢ ≃ Lᵢ^∨`, the chain to `L`, `V ≃ L ⊗ 𝒪ⁿ⁺¹`; `C'₀` = rigidified triples | | — | not formalised | Invertible modules. |
 | 72.21 | 15 | canonical basis `(a₀, …, aₙ)`, `τᵢ = id + aᵢ^∨ ⊗ aᵢ`, `⟨aᵢ, a_{i+1}^∨⟩ = 1`, and `aᵢ^∨ = a*_{i−1} + (λᵢ − 1)a*ᵢ + βᵢa*_{i+1}` (ends adjusted) | `V` free | `Folder72.F`, `Folder72.pinned_classification` | partial | The coordinate model of `Folder72.lean` is this basis. The coefficient of `a*_{i−1}` is a doubtful sign on the page; it is `1`. |
 | 72.22 | 15 | margin: `a₀^∨ = 0` iff `λ₀ = 1`, `β₀ = 0`; `τ₀` strict iff `(λ₀ − 1)𝒪 + β₀𝒪 = 𝒪` | | — | not formalised | Immediate. |
 | 72.23 | 15 | Scholie: `C → C'₀` is an equivalence | | — | not formalised | |
-| 72.24 | 16 | `C'₀ → C''₀` is an equivalence « si `n ≥ 2` (mais non si `n = 2`) »: unique lifting of the pseudo-reflections | | — | reading to check | The second transcription reads « si `n ≥ 2` » only. The right restriction is `n ≥ 2` (the lemma of p. 94). |
+| 72.24 | 16 | `C'₀ → C''₀` is an equivalence « si `n ≥ 2` (mais non si `n = 2`) »: unique lifting of the pseudo-reflections | | — | not formalised | Lifting of pseudo-reflections over a base (the lemma of p. 94, rank `≥ 3`). Both transcriptions and the facsimile have the parenthesis; it contradicts the `n ≥ 2` it qualifies and the margin « (car `n ≥ 2` !) ». Probably a slip for `n = 1` (margin of p. 75); not counted false. |
 | 72.25 | 16 | Rescholie: `n ≥ 2` ⇒ `C₀ ≈ C'₀ ≈ C''₀` | | — | not formalised | |
 | 72.26 | 16 | invariant forms `≠ 0` on fibres ↔ invariant hyperquadrics; `λᵢ = −1` necessary for an invariant `f` with `f(aᵢ)` inv.; invariance ⇔ `f_V(aᵢ)aᵢ^∨ + ψ_V(aᵢ) = 0` ⇔ `φ(aᵢ, aⱼ) = −cᵢ⟨aⱼ, aᵢ^∨⟩`, so `φ(aᵢ, aⱼ) = 0` for `i, j` non consecutive | | `Folder72Continuants.fV_invariant` | partial | Lean proves the invariance of the resulting form, not the criterion. |
 | 72.27 | 17 | b), c): `φ(aᵢ, aᵢ) = 2cᵢ`, `φ(aᵢ, a_{i+1}) = −c_{i+1}`, `c_{i+1} = βᵢcᵢ`, `cᵢ = β₀⋯β_{i−1}c₀` | | `Folder72Continuants.fV_invariant`, `Folder72Continuants.c_succ`, `Folder72Continuants.gramV` | proved | |
@@ -232,7 +239,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.29 | 17 | hence a unique invariant hyperquadric `Q_C`, `G → Aut(C, Q_C)` | | — | not formalised | Over a field, from 72.26 by hand. |
 | 72.30 | 18 | `C'''₀`: quadruples `(C, Q_C, φ^C, h₀)` with a)–c); margin: `τ₀^C` strictly orthogonal iff `β₀(s) ≠ 0` or char. `k(s) ≠ 2` | | — | not formalised | |
 | 72.31 | 18 | NB: for strict orthogonal `τᵢ` (`βᵢ` inv.), c) ⇔ c′) « `(τᵢτ_{i+1})² = id` dans chaque fibre, i.e. `τᵢ` ne commute pas à `τ_{i+1}` » | | — | not formalised | `= id` is a lapsus for `≠` (his gloss in the same line, p. 3); both transcriptions. Not counted false. |
-| 72.32 | 18 | b) ⇔ b′) irreducibility of `C_s` for all `s`; « suffisance claire, pour la nécessité il faut travailler un peu », margin « ? » | | `Folder72.irreducible_on_C_iff`, `Folder72.invariant_le_Vh_iff` | partial | Irreducible iff all `βᵢ ≠ 0` and `ρ ≠ 0`: b) ⇒ b′) fails when `ρ = 0`. His « ? » is justified; not counted false. |
+| 72.32 | 18 | b) ⇔ b′) irreducibility of `C_s` for all `s`; « suffisance claire, pour la nécessité il faut travailler un peu », margin « ? » | | `Folder72.irreducible_on_C_iff`, `Folder72.invariant_le_Vh_iff` | partial | Irreducible iff all `βᵢ ≠ 0` and `ρ ≠ 0`: b) ⇒ b′) fails when `ρ = 0`. His « ? » is justified; not counted false. Witness: `{4,4}` over `ℝ`, `β = (2, 2)`, `ρ = L₃(2, 2) = 0` with both `βᵢ` units. |
 | 72.33 | 19 | A) `n` even: `O(f_V) ⊃ SO(f_V) × μ₂`, `SO ↪ Aut(C, Q_C)`, the action factors through `SO(f_V)` by `ψ(τᵢ) = −τᵢ^V` | | — | not formalised | Orthogonal group schemes. |
 | 72.34 | 19 | Ex `n = 2`: `f_V` smooth iff `β₀`, `β₁` and `β₀ + β₁ − 4 = α₀ + α₁` inv. | | `Folder72Continuants.disc_V`, `Folder72Continuants.L_three` | partial | `δ(f_V) = β₀²β₁ρ`, `ρ = 8 − 2(β₀ + β₁)`; smoothness via the half-discriminant `β₀²β₁ρ̃` (by hand). |
 | 72.35 | 19 | `SO(f_V) ≃ Aut(Q_C)`; the data = a conic bundle `Y` with the action of `τ₀^Y, τ₁^Y, τ₂^Y` | | — | not formalised | `SO₃ ≃ PGL₂` over a base. |
@@ -241,9 +248,9 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.38 | 22 | (3)–(4): `u` orthogonal ⇔ `λ(λσ̃ρ̃ + σ) = 0`, i.e. `λσ̃(λρ̃ + 1) = 0` (`n` even), `λσ̃(λρ̃ + 2) = 0` (`n` odd) | | `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | partial | The derivation uses `f(c̃) = −σ̃ρ̃`, `ψ(c̃) = −σπ` (p. 52), not in Lean. |
 | 72.39 | 22 | (5): `u` a reflection ⇔ `λρ = −2` | | `Folder72.det_u` | partial | `det u_λ = 1 + ρλ`. |
 | 72.40 | 22–23 | Proposition 1) `σ̃ = 0` ⇒ all such pseudo-reflections are orthogonal; 2) `σ̃` inv. ⇒ orthogonal iff `λρ̃ + 1 = 0` (`n` even), `λρ + 2 = 0` (`n` odd) | | `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | partial | « nulles » read with doubt at the end of 1). |
-| 72.41 | 23 | a) `n` even: a `u ≠ id` on fibres exists iff `ρ̃` inv., then `u = id − π ⊗ c'` (6), the antipodism; b) `n` odd: iff `ρ̃` inv., `λ = −2/ρ` (7); c) (char. 2) illegible | | `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | partial | |
-| 72.42 | 23 | Corollaire: `σ̃ρ̃` inv. (`c ∉ Q_X`) and `2` inv. if `n` odd ⇒ (statement cut off) | | — | not formalised | The sentence stops at « Alo[rs] »; the reading completes it. |
-| 72.43 | 24 | NB: the antipodism is defined intrinsically as soon as `ρ̃` is invertible | | — | not formalised | |
+| 72.41 | 23 | a) `n` even: a `u ≠ id` on fibres exists iff `ρ̃` inv., then `u = id − π ⊗ c'` (6), the antipodism; b) `n` odd: iff `ρ̃` inv., `λ = −2/ρ` (7); c) `n` odd, `S` of characteristic `2`: for such a `u` to exist `ρ (= ρ′ = ρ̃)` must be nilpotent, and `ρ = 0` suffices; then every pseudo-reflection that is the identity on `V` and commutes with `G` is orthogonal; margin: the condition is `ρ′ = 0` when `S` is reduced | | `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | partial | a), b): scalar step. c) is the second transcription's reading of a heavily overwritten passage; ours has fragments that agree (« faut que ρ (= ρ′) », « pseudo-réflexion », « commute », « orthogonale »), and so does the facsimile; c) is not formalised. |
+| 72.42 | 23 | Corollaire: `σ̃ρ̃` inv. (the page's `σ′ρ′`; `c ∉ Q_X` on every fibre) and `2` inv. on `S` if `n` odd ⇒ then and only then there is a unique `G`-automorphism, `≠ id` on every fibre, inducing the identity on `C` and preserving `Q_C`: the antipodism | | `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | partial | The scalar step, as in 72.72; the automorphisms of `X` over a base are not in Lean. Complete in both transcriptions. |
+| 72.43 | 24 | NB: the antipodism is defined intrinsically as soon as `ρ̃` is invertible; it is the identity iff `n` odd and `S` of characteristic `2`, hence `≠ id` on every fibre iff `n` even or `2` inv. on `S` | | — | not formalised | |
 | 72.44 | 24–25 | reconstruction of the bases from `s₀` (`⟨aᵢ, a'_{i+1}⟩ = 1`, `a₋₁ = s₀`); `F = ⋂_{i≥1} Hᵢ ⊄ H₀`, `⟨s, a'₀⟩ = 1` an affine line in `F` parallel to `Δ_c` | | `Folder72.mem_D0_iff`, `Folder72.mem_startPoints_iff` | partial | |
 | 72.45 | 27 | invariance of a hermitian form under unitary pseudo-reflections (boxed): `cᵢ⟨aⱼ, a'ᵢ⟩ − μᵢφ(aⱼ, aᵢ) = 0`, `λᵢλ̄ᵢ = 1`; `dᵢ = cᵢ/μᵢ = φ(a_{i−1}, aᵢ)` | | — | not formalised | Hermitian forms not set up. |
 | 72.46 | 27 | `d_{i+1} = β̄ᵢd̄ᵢ` and the alternating products `d₂ᵢ`, `d₂ᵢ₊₁`, `dₙ`; `f(a₁), f(a₂), …` | | — | not formalised | Line `d₃` has `d₀` for `d̄₀` (misprint). |
@@ -299,7 +306,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.96 | 51 | `L'_{2m} = 4L'_{2m−1}(B₂, …) − B₁L_{2m−2}(B₃, …)`, `L'_{2m+1} = L_{2m}(B₂, …) − B₁L'_{2m−1}(B₃, …)` | | — | not formalised | Halves. |
 | 72.97 | 51 | `c̃`: `ξₙ = 1`, `ξ_{n−1} = 2`, `ξ_{i−1} = 2ξᵢ − βᵢξ_{i+1}`; `ξ_{n−2} = 4 − β_{n−1}`, `ξ_{n−3} = 8 − 2(β_{n−1} + β_{n−2})`; boxed `ξ_{n−i} = Lᵢ(β_{n−1}, …, β_{n−i+1})` | reflections | `Folder72Continuants.ξ_eq_L`, `Folder72.y_rec`, `Folder72Continuants.L_succ_succ'` | proved | In the coordinates of `Folder72.lean` (index `k` there is `ξ_{k−1}`). |
 | 72.98 | 51 | `ρ = ξ₋₁ = π(c̃) = L_{n+1}(β_{n−1}, …, β₀) = L_{n+1}(β₀, …, β_{n−1})`; `σ = ξ₀ = −φ(c̃, a₋₁) = Lₙ(β₁, …, β_{n−1})` | reflections | `Folder72Continuants.ρ_eq_L`, `Folder72Continuants.σ_eq_L`, `Folder72Continuants.L_symm` | proved | |
-| 72.99 | 52 | `δ_ε = Bσ`, `δ_V = Bρ`, `δ'_ε = Bσ'`, `δ'_V = Bρ'` | | `Folder72Continuants.disc_V`, `Folder72Continuants.disc_E` | proved | `δ(f_E) = −Bσ` (p. 45); the page drops the sign of the even-rank discriminant. Halves not in Lean. |
+| 72.99 | 52 | `δ_ε = Bσ`, `δ_V = Bρ`, `δ'_ε = Bσ'`, `δ'_V = Bρ'` | | `Folder72Continuants.disc_V`, `Folder72Continuants.disc_E` | proved | `δ(f_E) = −Bσ` (p. 45); p. 52 drops the minus sign that p. 45 writes (`δ(f) = −Fₙ`). Not a convention: the signed discriminant of a form of rank `n + 2` would carry `(−1)^{(n+2)(n+1)/2}`, which depends on `n` mod 4. A misprint (errata); what the folder uses, that `δ_ε` is a unit iff `Bσ` is, does not see the sign. Halves not in Lean. |
 | 72.100 | 52 | `c' = 2c = c̃/ρ'` (`n` even), `2c̃/ρ` (`n` odd); `ψ(c̃) = −σπ`; `f(c̃) = −½σρ = −σ'ρ'`; `f(c') = −σ'/ρ'` | | — | not formalised | |
 | 72.101 | 52 | `f_ε` smooth ⇔ `βᵢ` and `σ'` inv. (⇔, if 2 inv. or `n` even, `ψ(c̃) ≠ 0`); `f_V` smooth ⇔ `βᵢ` and `ρ'` inv. (⇔ `π(c̃) ≠ 0` …); birégulier ⇔ `βᵢ` and `f(c̃)` inv. | | `Folder72Continuants.disc_V`, `Folder72Continuants.disc_E` | partial | Smoothness through half-discriminants, not in Mathlib. « birégulier » read with doubt. |
 | 72.102 | 53 | antipodism `a = −id + π ⊗ c'`, defined iff `ρ'` inv.; `⟨c', π⟩ = 2`, so `−a` a reflection except char. 2 with `n` odd; commutes with the `τᵢ`, fixes `c'`; `a(s₀) = c' − s₀ = s̃₀` | | — | not formalised | |
@@ -311,7 +318,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.108 | 58 | the pairings `⟨aᵢ, a'ⱼ⟩` as a two-row graph; `V ≃ 𝒪ⁿ⁺¹ ≃ V'` | | `Folder72.box_self`, `Folder72.box_succ`, `Folder72.box_pred` | partial | Pencilled half-sheet. |
 | 72.109 | 60 | `ρᵢⱼ = L_{j−i+2}(βᵢ, …, βⱼ) = L_{j−i+1}(βⱼ, …, βᵢ)`; `ρ = ρ_{0,n−1}`, `σ = ρ_{1,n−1}`, `σ' = ρ_{0,n−2}`, `γ = ρ_{1,n−2}`; `ρ_{i,i−1} = 2`, `ρ_{i,i−2} = 1` | | `Folder72Continuants.L_symm` | partial | `L_{j−i+1}` for `L_{j−i+2}` (index slip). |
 | 72.110 | 60 | boxed `a*ᵢ = a'_{i+1} + 2a'_{i+2} + ⋯ + ρ_{i+1,n−1}a'_{n+1}`; `π = a*₋₁`, `a*₀ = −ψ(s₀)` | | `Folder72Continuants.L_succ_succ'` | partial | Checked by evaluation on the `aₖ` (the coefficient is `L_{k+1} − 2Lₖ + β L_{k−1} = 0`, by hand); two index slips in the lines of `a*₁`, `a'*₂`. |
-| 72.111 | 60 | boxed `a'*ⱼ = a_{j−1} + 2a_{j−2} + ⋯`; `a'*_{n+1} = c̃ = aₙ + 2a_{n−1} + ⋯ + σa₀ + ρa₋₁`; boxed `⟨π, π'⟩ = ρ` | reflections | `Folder72Continuants.ξ_eq_L`, `Folder72Continuants.ρ_eq_L`, `Folder72Continuants.σ_eq_L` | proved | The coordinates of `c̃`. |
+| 72.111 | 60 | boxed `a'*ⱼ = a_{j−1} + 2a_{j−2} + ⋯`; `a'*_{n+1} = c̃ = aₙ + 2a_{n−1} + ⋯ + σa₀ + ρa₋₁`; boxed `⟨π, π'⟩ = ρ` | reflections | `Folder72Continuants.ξ_eq_L`, `Folder72Continuants.ρ_eq_L`, `Folder72Continuants.σ_eq_L` | proved | The coordinates of `c̃`. The boxed `a′*ⱼ` follows from the same lemma with top index `j` (`y` does not depend on `n`); identifying `vec j` with the dual basis vector `a′*ⱼ` is by hand. |
 | 72.112 | 60 | `ψ(aᵢ) = −(β₀⋯β_{i−1})a'ᵢ`, `f(aᵢ)`, `f(a₋₁) = 0`, `φ(aᵢ, a_{i+1}) = −β₀⋯βᵢ`, `ψ'(π) = −σπ'`, `f(π) = −σ̃ρ̃` | | `Folder72Continuants.fV_invariant`, `Folder72Continuants.gramE` | partial | `f(π)` (= `f(c̃)`) not in Lean. |
 | 72.113 | 62 | dual system: `ψ'(a'ⱼ) = −(β_{n−1}⋯βⱼ)aⱼ`, `f'(a'ⱼ) = β_{n−1}⋯βⱼ`, `f'(a'_{n+1}) = 0`, `ψ'(π') = −σ'π`, `f'(π') = −σ̃ρ̃`; `ψ'ψ(aᵢ) = βaᵢ`, `ψ'ψ(π) = σσ'π`, `ψ'ψ = β id + γπ' ⊗ π` | | — | not formalised | |
 | 72.114 | 62 | boxed `σσ' = β + γρ` | | `Folder72Continuants.desnanot_jacobi` | proved | Every `n`, any commutative ring; it is also the identity used on p. 6. |
@@ -320,7 +327,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.117 | 64 | `⟨sᵢ, s'ⱼ⟩ = 0` (`i < j`), `1` (`i = j`); `tᵢ = Θ(s'ᵢ)`, `⟨tᵢ, π⟩ = −β`, `tᵢ = τᵢt_{i+1}`; boxed `t_{n+1} = ⋯ + 0·a₀ − βa₋₁`; boxed `Θ(a'ⱼ) = −σ(β_{n−1}⋯βⱼ)aⱼ`; `tᵢ = t_{n+1} − σ[…]` | | — | not formalised | |
 | 72.118 | 64 | NB: `tᵢ = 0` iff `σ = γ = 0` (and then `β = 0`); `β` inv. ⇒ `−tᵢ/β ∈ E` | | `Folder72Continuants.desnanot_jacobi` | partial | `σ = γ = 0 ⇒ β = 0` is `σσ' = β + γρ`. |
 | 72.119 | 64 | `φ(t_{n+1}, sᵢ) = 0` (`i ≤ n`), `φ(t_{n+1}, aₙ) = βσ`; `f(t_{n+1}) = βσγ/2 = βσ̃γ̃` | | — | not formalised | |
-| 72.120 | 66 | `σσ' − β = (2 − α₁)ρ` (a first case) and boxed `σσ' − β = L_{n−1}(β₁, …, β_{n−2})ρ` | | `Folder72Continuants.desnanot_jacobi` | proved | |
+| 72.120 | 66 | `σσ' − β = (2 − α₁)ρ` (a first case) and boxed `σσ' − β = L_{n−1}(β₁, …, β_{n−2})ρ` | | `Folder72Continuants.desnanot_jacobi` | proved | The exponent of `ρ` in the box is overwritten in our transcription; on the facsimile it is a « ? » (the second transcription reads `ρ^?`); `desnanot_jacobi` takes `ρ` to the power `1`, as the case `n = 2` of p. 68 and the box of p. 62 (72.114). The top of the page, box included, is crossed by two long pencil diagonals (facsimile, both transcriptions); kept in the count since the identity is that of p. 62, unstruck. |
 | 72.121 | 66 | `ψ'ψ = β id + γσ̃' ⊗ σ̃`, `γ = L_{n−1}(β₁, …)` « ? »; `⟨t_{n+1}, π'⟩ = −β`; `u = s₀ + s₁`, `v = t_n + t_{n+1}`: `f(u) = −1`, `f(v) = βσ(2γ − σ)` | | — | not formalised | Values checked by hand (the reading). |
 | 72.122 | 68 | Ex `n = 1`: `ρ = 4 − β`, `σ = σ' = 2`, `γ = 1`, `2βψ⁻¹ = 2ψ' + π ⊗ π`, `t₂ = a₁ − βa₋₁`, `f(t₂) = β` | | `Folder72Continuants.L_two`, `Folder72Continuants.desnanot_jacobi` | partial | |
 | 72.123 | 68 | Ex `n = 2`: `ρ = −2(α₀ + α₁)`, `σ = 2 − α₁`, `σ' = 2 − α₀`, `Θ = (2 − α₁)ψ' + 2π ⊗ π`, `t₃ = 2a₂ + β₁a₁ + 0·a₀ − β₀β₁a₋₁`, `f(t₃) = (4 − α₁²)(2 + α₀)` | | `Folder72Continuants.L_two`, `Folder72Continuants.L_three`, `Folder72Continuants.desnanot_jacobi` | partial | |
@@ -346,12 +353,12 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.143 | 79–80 | in each dimension `0 ≤ d ≤ n` exactly two of the spaces, `Z'_{n−d}` and `Z*_{n−d−1}`, equal iff `μᵢ = 0` and `βᵢ = β_{i−1} = 0` (`i = n − d`, one condition dropping at the ends); margin: `ρ ≠ 0` ⇒ all distinct | | — | not formalised | |
 | 72.144 | 80 | Cor (b): at most `2(n + 2)` invariant subspaces; exactly `2(n + 2)` iff all `βᵢ = 0` and all `μᵢ ≠ 0` | | `Folder72.invariant_iff` | partial | The count from the theorem and 72.143, by hand. |
 | 72.145 | 80 | Cor (c): always `∅, X, {c}, C`; only these if all `βᵢ ≠ 0` | | `Folder72.invariant_iff_of_ne_zero` | proved | |
-| 72.146 | 80 | Cor (c), continued: « Il faut et s. » `βᵢ ≠ 0` (`0 < i < n − 1`), `β₀ = 0 ⇒ μ₀ = 0`, `β_{n−1} = 0 ⇒ μₙ = 0`; for reflections, `β ≠ 0` (char. `≠ 2`), `βᵢ ≠ 0` for `0 < i < n − 1` (char. 2) | | `Folder72Continuants.page80c_fails` | refuted | Fails for `n = 2` under either reading of the bound (`<` or `≤`): over `𝔽₂`, `β = (1, 0)`, `Z'₁ = H₀ ∩ H₁` is a fifth invariant subspace. Right for `n = 1`; for `n ≥ 2` the theorem gives « all `βᵢ ≠ 0` » (by hand). The first clause (72.145) is not struck. Both transcriptions. |
-| 72.147 | 80 | d) the stable subspaces of `C` other than `C`, `∅` ↔ the `i` with `βᵢ = 0`, `Z*ᵢ`; margin « si `c ∉ C` i.e. `ρ ≠ 0` »; « Ces sous-[espaces] forment un drapeau » (p. 82) | field | `Folder72.invariant_le_Vh_iff`, `Folder72.invariant_le_Vh_iff_of_ne_zero` | proved | With the margin's `ρ ≠ 0`. The first d), struck, is outside the count. |
-| 72.148 | 81 | `Zᵢ ⊂ Z ⊂ Z'ᵢ`; `Zᵢ ⊂ Z'ᵢ` « équivaut aussi à `h_{i+1} ∉ Hᵢ` i.e. `βᵢ = 0` » | | `Folder72.Zs_le_Zp_iff` | corrected | `∈`, not `∉` (`βᵢ = ⟨a_{i+1}, a'ᵢ⟩`); the margin of p. 79 is right. Both transcriptions. |
+| 72.146 | 80 | Cor (c), continued: « Il faut et s. » `βᵢ ≠ 0` (`0 < i < n − 1`), `β₀ = 0 ⇒ μ₀ = 0`, `β_{n−1} = 0 ⇒ μₙ = 0`; for reflections, `β ≠ 0` (char. `≠ 2`), `βᵢ ≠ 0` for `0 < i < n − 1` (char. 2) | | `Folder72Continuants.page80c_fails` | refuted | Fails for `n = 2` under either reading of the bound (`<` or `≤`): over `𝔽₂`, `β = (1, 0)`, `Z'₁ = H₀ ∩ H₁` is a fifth invariant subspace. Right for `n = 1`; for `n ≥ 2` the theorem gives « all `βᵢ ≠ 0` » (by hand). The conjunct `β₀ = 0 ⇒ μ₀ = 0`, vacuous for `β₀ = 1`, is left out of the Lean statement. Why the page fails: under `β₀ = μ₀ = 0` (resp. `β_{n−1} = μₙ = 0`) it accounts for `Z′₀ = C` (resp. `Z*_{n−1} = {c}`) and forgets `Z*₀` (resp. `Z′_{n−1}`), still invariant and new once `n ≥ 2`. The first clause (72.145) is not struck. Both transcriptions. |
+| 72.147 | 80 | d) the stable subspaces of `C` other than `C`, `∅` ↔ the `i` with `βᵢ = 0`, `Z*ᵢ`; margin « si `c ∉ C` i.e. `ρ ≠ 0` »; « Ces sous-[espaces] forment un drapeau » (p. 82) | field | `Folder72.invariant_le_Vh_iff`, `Folder72.invariant_le_Vh_iff_of_ne_zero` | proved | With the margin's `ρ ≠ 0`: `invariant_le_Vh_iff` also lists the `Z′ᵢ ⊂ C`, which drop out because `c̃ ∈ Z′ᵢ ∖ C` when `ρ ≠ 0` (by hand). The first d), struck, is outside the count. |
+| 72.148 | 81 | `Zᵢ ⊂ Z ⊂ Z'ᵢ`; `Zᵢ ⊂ Z'ᵢ` « équivaut aussi à `h_{i+1} ∉ Hᵢ` i.e. `βᵢ = 0` » | | `Folder72.page81_fails`, `Folder72.Zs_le_Zp_iff` | corrected | The `∉` form refuted (`page81_fails`: `n = 1`, `μ = β = 0` over `ℚ`); `∈`, not `∉` (`βᵢ = ⟨a_{i+1}, a'ᵢ⟩`, `F_e_succ_succ`); the margin of p. 79 is right. Both transcriptions. |
 | 72.149 | 81 | margin: for fixed `i`, equivalent a) `Zᵢ ⊂ Z'ᵢ`; b) `Zᵢ` invariant; c) `Z'ᵢ` invariant; d) `βᵢ = 0` | field | `Folder72.Zs_le_Zp_iff`, `Folder72.Zp_invariant`, `Folder72.Zs_invariant`, `Folder72.invariant_iff` | partial | d) ⇒ b), c) and a) ⇔ d) in Lean; b), c) ⇒ d) from `invariant_iff` by hand. |
-| 72.150 | 81 | Remarque (`n ≥ 2`): no invariant hyperplane of `C` ⇔ `β₀ ≠ 0` and not (`β₁ = 0` and `μ₁μ₀ − β₀ = 0`) (if `β₀` or `μ₀ ≠ 0`) | | — | not formalised | |
-| 72.151 | 82 | e) `G` acts irreducibly on `C` ⇔ `ρ` and the `βᵢ` are `≠ 0`, i.e. `φ_V` non-degenerate (`f_V` smooth, `2` inv., if `n` even) | field | `Folder72.irreducible_on_C_iff` | proved | Our transcription (« c) … tous les `βᵢ` ») drops `ρ`; the second transcription and the facsimile have « `ρ` et les `βᵢ` » and the label e). |
+| 72.150 | 81 | Remarque (`n ≥ 2`): no invariant hyperplane of `C` ⇔ `β₀ ≠ 0` and not (`β₁ = 0` and `μ₁μ₀ − β₀ = 0`) (if `β₀` or `μ₀ ≠ 0`) | | — | not formalised | Route, by hand: `invariant_le_Vh_iff` gives the invariant hyperplanes of `C` (`Z*₀` when `β₀ = 0`, `Z′₁ ⊂ C` when `β₁ = 0`), and `ρ_one` the vector of `H₀ ∩ H₁` with `π = μ₀μ₁ − β₀`. Kept *not formalised*: neither step is stated in Lean. |
+| 72.151 | 82 | e) `G` acts irreducibly on `C` ⇔ `ρ` and the `βᵢ` are `≠ 0`, i.e. `φ_V` non-degenerate (`f_V` smooth, `2` inv., if `n` even) | field | `Folder72.irreducible_on_C_iff` | proved | Our transcription (« c) … tous les `βᵢ` ») drops `ρ`; the second transcription and the facsimile have « `ρ` et les `βᵢ` » and the label e). `irreducible_on_C_iff` reads « `n = 0` or `ρ ≠ 0` »; the folder has `n ≥ 1` (p. 2), so nothing changes. The « i.e. » clause (`φ_V` non-degenerate) is `disc_V` by hand, for reflections only. Its inner parenthesis attaches « car. `≠ 2` » to `n` impair in both transcriptions; for `φ_V` it is `n` even (`V` of odd rank `n + 1`, where `φ_V` is alternating in characteristic `2`); the row gives the corrected parity (errata, misprint). |
 | 72.152 | 82 | Dém.: `Z` invariant by `τᵢ` ⇔ `hᵢ ∈ Z` or `Z ⊂ Hᵢ`; `Z ⊂ Hᵢ ⇒ Z ⊂ H_{i−1}`; `hⱼ ∈ Z ⇒ h_{j+1} ∈ Z`; cases a), a′), b) | field | `Folder72.invariant_iff`, `Folder72.stable_iff_of_field` | proved | |
 | 72.153 | 84 | a realisation of a regular `n`-carte: `φ_X : G → Aut X`, a flag with `τᵢXⱼ = Xⱼ` (`i ≠ j`), the `τᵢ` reflections; `R → Drapeaux(X)` | | — | not formalised | |
 | 72.154 | 84–85, 87 | Prop. (A, p. 87): over a field, equivalent a), a′), b), c), d), e), e′), f) (α, α′, β, δ) | field | `Folder72.condA_iff_condB`, `Folder72.pinned_classification` | partial | c) ⇔ e) ⇔ f) in vector form is the theorem of p. 96; b), d) (faces) and the projective form not. |
@@ -369,7 +376,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.166 | 93 | `τᵢτ_{i+1} = id + a'ᵢ ⊗ aᵢ + a'_{i+1} ⊗ a_{i+1} + ⟨a_{i+1}, a'ᵢ⟩a'_{i+1} ⊗ aᵢ`, underbrace « `αᵢ − λᵢ` »; the `2 × 2` matrix with `1 + αᵢ − λᵢ` | | `Folder72.box_matrix`, `Folder72.box_ne_underbrace`, `Folder72.box_alt_reading` | corrected | The underbrace is off by one (`1 + αᵢ − λᵢ`, as the matrix); with the coefficient read `αᵢ` alone the box and the matrix would disagree (`box_alt_reading`). |
 | 72.167 | 94 | Lemme a): `rk ℰ ≥ 3`: every pseudo-reflection of `P(ℰ)` comes from a unique one of `ℰ`, proper if it is; b) centre in `C = P(V)`: identity on `ℰ/V`; the action on `X ∖ C` is that on `π⁻¹(1)` | | — | not formalised | No proof on the page; the programme « Dégager » that follows is outside the count. |
 | 72.168 | 96 | Théorème 1°): (5) `sᵢ ∈ ℰᵢ`; (6) `sᵢ ≡ λ_{i−1}a_{i−1}` mod `ℰ_{i−1}` if `a'ᵢ∣ℰ_{i−1} = 0` | | `Folder72.sv_eq_sum`, `Folder72.d_eq_ν` | proved | His proof (p. 97). |
-| 72.169 | 96 | 2°) (A) [(7), (8), (9)] ⇔ (B) [(10), (11), (12), (13) `λₙ ∈ k*`] | `k` a ring | `Folder72.condAs_iff_condBs`, `Folder72.condA_iff_condB`, `Folder72.not_condAw_imp` | proved | In the strict sense of « libre » (p. 103), any module; with bases for `ℰ` free of rank `n + 2`; the weak sense fails (`not_condAw_imp`). His induction (pp. 98–99) followed. |
+| 72.169 | 96 | 2°) (A) [(7), (8), (9)] ⇔ (B) [(10), (11), (12), (13) `λₙ ∈ k*`] | `k` a ring | `Folder72.condAs_iff_condBs`, `Folder72.condA_iff_condB`, `Folder72.not_condAw_imp` | proved | In the strict sense of « libre »: p. 98 passes from « `s_{n+1}` libre mod `ℰₙ` » to « `aₙ` libre mod `ℰₙ` » and `λₙ ∈ k*`, which holds only in that sense, and p. 103 corrects « libre » to « strictement libre »; any module; with bases for `ℰ` free of rank `n + 2`; the weak sense fails (`not_condAw_imp`). His induction (pp. 98–99) followed. |
 | 72.170 | 96 | 3°) (14) `ℰᵢ = k(s₀, …, s_{i−1})`, (15) `τⱼℰᵢ = ℰᵢ` (`j ≠ i`), (16) `τᵢℰᵢ ≠ ℰᵢ` (`k ≠ 0`) | | — | not formalised | (14): `k(s₀, …, sᵢ)` (index slip; p. 98 has it right). (15), (16) proved on p. 100, not in Lean. |
 | 72.171 | 97 | Corollaire: (A′) [(15), (15′)] ⇔ (B′) [(17), (18), (19)], implying (14) | | `Folder72.condB_iff_condB'`, `Folder72.condB'_iff_of_basis` | partial | Number (15) used twice on the page. |
 | 72.172 | 97–99 | Dém. of 2°): (A″) ⇔ (B″) by induction on `n`, « cqfd » | | `Folder72.condA_iff_condB` | proved | |
@@ -381,16 +388,16 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.178 | 103–105 | Dém.: necessity of a′) by the triangular matrix of diagonal `c₋₁, …, cₙ`, `Δ = λₙcₙ ∈ k*`; sufficiency: `F` of rank 2, the lines `D` and `Δ = Ker(F → L)`, « il en existe toujours localement, ok » | | `Folder72.exists_condB'_iff`, `Folder72.condB'_iff_of_basis` | proved | |
 | 72.179 | 107 | `f_V` smooth and `2` inv. ⇔ `δ(f_V) = (β₀ⁿ⋯β_{n−1})ρ` and `2` inv.; margin: `f∣𝒪(a₁, …, aₙ)` smooth needed | | `Folder72Continuants.disc_V` | partial | The margin's « `σ = βₙ` » is a slip of letters. |
 | 72.180 | 107 | the orthogonal of `𝒪(a₁, …, aₙ)` = that of `a'₁, …, a'ₙ`; `s̃₀ = −(1/ρ)Σξᵢaᵢ`, `ξᵢ = L_{n−i}(β_{i+1}, …) = ρ_{i+1,n−1}`, `ξ₀ = σ`; `f_V(s̃₀) = σ̃ρ̃/ρ²`, `∂(f_V(s̃₀)) = ∂(ρ̃σ̃)` | | `Folder72Continuants.ξ_eq_L`, `Folder72Continuants.circumsphere` | partial | `ξ₀ = Lₙ(β₁, …, βₙ)` for `β_{n−1}` (slip). |
-| 72.181 | 108 | `w_*(f_{V_{n+1}}(β₀, …)) = [1 + ∂(ρ̃_{0,n−1}ρ̃_{1,n−1})] w_*(f_{V_n}(β₁, …))`, iterated if all `ρ̃_{i,n−1}` inv. | `2`, `βᵢ`, `δ` inv. | `Folder72Continuants.page109_counterexample`, `Folder72Continuants.page110_diagonal` | partial | False as written: the induced form is `β₀ · f_{V_n}(β₁, …)`, the factor `β₀` is dropped (same counterexample as 72.183). Stiefel-Whitney classes are not in Mathlib; the arithmetic is in Lean. |
+| 72.181 | 108 | `w_*(f_{V_{n+1}}(β₀, …)) = [1 + ∂(ρ̃_{0,n−1}ρ̃_{1,n−1})] w_*(f_{V_n}(β₁, …))`, iterated if all `ρ̃_{i,n−1}` inv. | `2`, `βᵢ`, `δ` inv. | `Folder72Continuants.page109_counterexample`, `Folder72Continuants.page110_diagonal` | partial | False as written: the induced form is `β₀ · f_{V_n}(β₁, …)`, the factor `β₀` is dropped (same counterexample as 72.183). Stiefel-Whitney classes are not in Mathlib; the arithmetic is in Lean. Lean: evidence against, not a partial proof. |
 | 72.182 | 108 | `n = 1`: `a₀^⊥ = k(βa₀ + 2a₁)`, `f(βa₀ + 2a₁) = β(4 − β)`, `w_*(f_V(β)) = 1 + ∂(β(4 − β))` | | `Folder72Continuants.page108` | partial | The diagonalisation `⟨1, β(4 − β)⟩` is proved; the step to `w_*` (product formula for diagonal forms) by hand. Right. |
-| 72.183 | 109 | `w_*(f_V) = ∏_{i≤n−2}(1 + ∂(ρ̃_{i,n−1}ρ̃_{i+1,n−1}))(1 + ∂(β_{n−1}(4 − β_{n−1})))` = `∏(1 + ηᵢ + η_{i+1})` | `ρ̃_{i,n−1}`, `βᵢ` inv. | `Folder72Continuants.page109_counterexample`, `Folder72Continuants.page110_diagonal` | partial | False as written (the reading): `n = 2`, `β = (−1, 1)` over `ℝ`, the formula gives `1`, but `f_V ≃ ⟨1, −1, −4⟩`, `w₂ = ∂(−1)² ≠ 0`. Lean checks the arithmetic (`ρ̃ = 4`, `σ̃ = 3`, `β₁ = 1`, `f_V(a₁) = −1`, the diagonal form); the step to `w₂` is by hand. Both transcriptions. |
+| 72.183 | 109 | `w_*(f_V) = ∏_{i≤n−2}(1 + ∂(ρ̃_{i,n−1}ρ̃_{i+1,n−1}))(1 + ∂(β_{n−1}(4 − β_{n−1})))` = `∏(1 + ηᵢ + η_{i+1})` | `ρ̃_{i,n−1}`, `βᵢ` inv. | `Folder72Continuants.page109_counterexample`, `Folder72Continuants.page110_diagonal` | partial | False as written (the reading): `n = 2`, `β = (−1, 1)` over `ℝ`, the formula gives `1`, but `f_V ≃ ⟨1, −1, −4⟩`, `w₂ = ∂(−1)² ≠ 0`. Lean checks the arithmetic (`ρ̃ = 4`, `σ̃ = 3`, `β₁ = 1`, `f_V(a₁) = −1`, the diagonal form); the step to `w₂` is by hand, by the product formula for diagonal forms (A. Delzant, C. R. Acad. Sci. Paris 255 (1962), 1366–1368). Lean: evidence against, not a partial proof. Both transcriptions. |
 | 72.184 | 109 | margin NB: `w_{n+1}(f_V) = 0` | | — | not formalised | Right: `f_V(a₀) = 1` splits off `⟨1⟩` (by hand). |
 | 72.185 | 109 | `w_*(f_E) = (1 + ε + η₀ + η₁) w_*(f_V)` (`V^⊥ = 𝒪c̃`, `f(c̃) = −ρ̃σ̃`) | | — | not formalised | The extra factor is right; `w_*(f_V)` inherits 72.183. |
-| 72.186 | 110 | `n = 2`, first: `w_*f_V = (1 + η₀ + η₁)(1 + η₁ + η₂)` (`η₀ = ∂ρ̃`, `η₁ = ∂σ̃`, `η₂ = ∂β₁`), « hyp. parasite » `σ̃` inv. | | `Folder72Continuants.page109_counterexample` | partial | False as written, the case `n = 2` of 72.183 (same counterexample). |
+| 72.186 | 110 | `n = 2`, first: `w_*f_V = (1 + η₀ + η₁)(1 + η₁ + η₂)` (`η₀ = ∂ρ̃`, `η₁ = ∂σ̃`, `η₂ = ∂β₁`), « hyp. parasite » `σ̃` inv. | | `Folder72Continuants.page109_counterexample` | partial | False as written, the case `n = 2` of 72.183 (same counterexample). Lean: evidence against, not a partial proof. |
 | 72.187 | 110 | `n = 2`, second (orthogonal basis `a₀`, `a₂`, `u`): `w_*(f_V) = (1 + η₀ + η₂)(1 + η₀ + η₁)`, `w₁ = η₁ + η₂`, `w₂ = η₀² + (η₀η₁ + η₁η₂ + η₂η₀)` (`η₀ = ∂β₀`, `η₁ = ∂β₁`, `η₂ = ∂[−(α₀ + α₁)]`) | | `Folder72Continuants.page110_diagonal` | partial | The diagonalisation `⟨1, β₀β₁, β₀ρ̃⟩` is proved; the classes follow by the product formula (by hand). Right. |
 | 72.188 | 111 | `c(f_V) = w₂ + w₁²`, n. and s. for the conic to be that of `x² + y² + z²`; `Br(f_V) = c(f_V) − c(X² + YZ) = (ε + η₀ + η₁ + η₂)² + (η₀η₁ + η₁η₂ + η₂η₀)`, the Brauer class of the conic bundle | | — | not formalised | Brauer groups of schemes, Clifford invariants: not in Mathlib. |
-| 72.189 | 111 | on `S₀ = Spec ℤ[β₀, β₁]_{2β₀β₁(4−β₀−β₁)}`, `ε, η₀, η₁, η₂` form a basis of `H¹(S₀, ℤ/2)` | | — | not formalised | False as written (the reading, by hand): `∂2` is missing, `H¹` has dimension 5 (units `±2^a β₀^b β₁^c ρ̃^d`, Picard group zero). Étale cohomology not in Mathlib. |
-| 72.190 | 111–112 | « Il est plausible » that the ten products `ε², ηᵢ², εηᵢ, ηᵢηⱼ` are independent in `H²(S₀, ℤ/2)` « ? » | | — | conjecture | Settled negatively (the reading): `ηᵢ² = εηᵢ`. The « ? » is ours only. |
+| 72.189 | 111 | on `S₀ = Spec ℤ[β₀, β₁]_{2β₀β₁(4−β₀−β₁)}`, `ε, η₀, η₁, η₂` form a basis of `H¹(S₀, ℤ/2)` | | — | not formalised | False as written (the reading, by hand): `∂2` is missing, `H¹` has dimension 5 (units `±2^a β₀^b β₁^c ρ̃^d`, Picard group zero). By the Kummer sequence and `H¹(S₀, 𝔾_m) = Pic S₀ = 0` (`ℤ[β₀, β₁]` localised is factorial; Milne, *Étale cohomology*, Princeton 1980, III.4), `H¹(S₀, ℤ/2) = 𝒪*(S₀)/2`. He has `∂2` himself on p. 112. Étale cohomology not in Mathlib. |
+| 72.190 | 111–112 | « Il est plausible » that the ten products `ε², ηᵢ², εηᵢ, ηᵢηⱼ` are independent in `H²(S₀, ℤ/2)` « ? » | | — | conjecture | Settled negatively (the reading): `ηᵢ² = εηᵢ`, the identity `(a)(a) = (a)(−1)` (Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), Lemma 1.2, for fields; on `S₀` the same identity for Kummer classes, by hand). The « ? » is ours only. |
 | 72.191 | 112 | Pb.: compute the total Stiefel-Whitney classes of the generic smooth form over `ℤ[(cᵢⱼ)]_{2δ'}`; NB: `H¹` generated by `ε`, `∂2`, `η = w₁(f)`, the first two vanish over `ℚ(√−1, √2)`, so no multiplicative expression of `w₂, w₃, …` | | — | not formalised | A problem; the conclusion assumes `w₂` not a multiple of `w₁²` over `ℂ` (the reading). |
 
 ## 5. Divergences and doubts
@@ -398,11 +405,13 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 1. **Two transcriptions.** Folder 72 is in Book IV of the second transcription (scan number =
    our page + 1, checked on pp. 13, 16, 17, 18, 35, 49, 56, 80, 81, 82, 85, 109, 111, 112). The
    disagreements that bear on a statement are in [review/transcriptions.md](review/transcriptions.md).
-   The facsimile was viewed for p. 82 (`ρ` present in the irreducibility criterion); pp. 91, 93,
-   101 and 102 were checked on it by a reader before (#35).
+   The facsimile was viewed for p. 82 (`ρ` present in the irreducibility criterion) and, for the
+   answers to the review, pp. 16, 23 and 66; pp. 91, 93, 101 and 102 were checked on it by a
+   reader before (#35).
 2. **False as written, Lean.** p. 17 (sign of the cross terms, 72.28), p. 35 (trigonometry,
    72.60), p. 56 (sign of the determinant, 72.106), p. 80 (c) second clause (72.146, refuted),
-   p. 81 (`∉`, 72.148), p. 93 (underbrace, 72.166). Each is a slip in an argument that is right on
+   p. 81 (`∉`, 72.148, `page81_fails`), p. 93 (underbrace, 72.166). Each is a slip in an argument
+   that is right on
    the same page or the next.
 3. **False as written, by hand.** The Stiefel-Whitney recursion and product formula of
    pp. 108–110 (72.181, 72.183, 72.186): Lean checks the arithmetic of the counterexample, not
@@ -415,7 +424,8 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
    `schlafli_four`: positive for the five Platonic solids and the 4-dimensional `{3,3,3}`,
    `{4,3,3}`, `{3,4,3}`, `{5,3,3}`, zero for `{4,4}`, `{3,6}`, `{6,3}`, `{4,3,4}`, negative for
    the hyperbolic `{3,5,3}`), the cube checks, the names continuant, Desnanot–Jacobi, midsphere,
-   Stiefel-Whitney (Delzant), Sekiguchi–Oort–Suwa are the reading's or the edition's, not the
-   page's: no `@[montpellier]` attribute on them.
+   Sekiguchi–Oort–Suwa, and the attribution of the Stiefel-Whitney classes of quadratic forms to Delzant (1962) are the
+   reading's or the edition's, not the page's: no `@[montpellier]` attribute on them. The name
+   « Stiefel-Whitney » itself is his (cover p. 106, p. 107).
 6. **Earlier Lean.** The declarations of `Folder72.lean` were written before this register, from
    the modern reading; they are entered with the statement they prove, compared with the page.

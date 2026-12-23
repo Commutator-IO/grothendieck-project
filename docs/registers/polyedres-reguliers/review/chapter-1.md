@@ -368,3 +368,38 @@ Counts: 168 *faithful*, 20 *faithful with remarks*, 3 *to correct* (72.24, 72.41
   The steps are easy, and the verdicts stand.
 - Evidence: Lean read.
 - Action: name the step in each note, as the register already does elsewhere (« by hand »).
+
+## Answers
+
+23 December 2026, GAP [#350](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/350)
+(squash-merged as `98a3c02`) and the edition commit that adds this section. Each claim was checked
+in both transcriptions, in the Lean, and on the facsimile for pp. 16, 23 and 66 (viewed only,
+nothing kept). Transcription points are in `review/transcriptions.md` for the next revision of
+`transcripts/72/`, which is not edited from the register; the modern reading `72.modern.tex` is
+corrected where it repeated a reading the review settles (pp. 16, 23, 80 (c), 82).
+
+| Item | Answer |
+|---|---|
+| 72.24, M1 | Accepted. On the facsimile the parenthesis « (mais non si `n = 2`) » is on its own line under the doubly underlined « si `n ≥ 2` », and the margin reads « (car `n ≥ 2` !) ». *Reading to check* → *not formalised* (lifting over a base, lemma of p. 94), with « probably a slip for `n = 1` (margin of p. 75); not counted false ». Supporting the slip: pp. 75–76 write « `n ≠ 2` » for `n ≥ 2` (errata). The row of `review/transcriptions.md`, § 3.I, a misprint row in `errata.md` and the modern reading's footnote are corrected. This settles the p. 16 item of step 3 in #347. |
+| 72.41, M2 | Accepted. Read on the facsimile: c) begins « Si (`S` de car. 2, », with « `n` impair » and « Pour qu'il existe » added above; « faut que `ρ (= ρ′)` soit nilpotent », « suffit que `ρ = ρ′` soit nul », « Dans ce dernier cas » and « orthogonale » are legible, and the slanted margin ends with « `ρ′ = 0` … `S` réduit) ». c) is entered in the row as the second transcription's reading; not formalised. Status *partial* unchanged (a), b)). |
+| 72.42, M2 | Accepted. The Corollaire is complete in both transcriptions and on the facsimile (« Alors, et alors seulement, ∃ unique `G`-automorphisme … Ce dernier est l'antipodisme »; ours has « dans ce seulement »). Row restated from the page; *not formalised* → *partial* with `antipode_even`, `antipode_odd` (scalar step, as 72.72). |
+| 72.43 | Accepted: the second clause of the NB (identity iff `n` odd and characteristic `2`; `≠ id` on every fibre iff `n` even or `2` invertible) is in the row. |
+| 72.146, M3 | Accepted: the note says the conjunct `β₀ = 0 ⇒ μ₀ = 0`, vacuous for `β₀ = 1`, is left out of `page80c_fails`, and why the page fails: it counts `Z′₀ = C` and `Z*_{n−1} = {c}` and forgets `Z*₀` and `Z′_{n−1}`. The modern reading's footnote, which left (c) unsettled, now gives the counterexample. |
+| 72.148, M4 | Accepted, by a Lean statement. New `page81_fails` (`@[montpellier "72, 81"]`, #350): the « `∉` » form, `Z*ᵢ ⊂ Z′ᵢ ⇔ h_{i+1} ∉ Hᵢ`, fails for `n = 1`, `μ = β = 0` over `ℚ`, from `Zs_le_Zp_iff` and `F_e_succ_succ`. Cited in the row and the errata; *corrected* now has its refutation in Lean. |
+| 72.181, 72.183, 72.186, 72.189, 72.190, M5 | Accepted, with one correction. References checked on zbMATH (title, venue) before entering them: A. Delzant, *Définition des classes de Stiefel-Whitney d'un module quadratique sur un corps de caractéristique différente de 2*, C. R. Acad. Sci. Paris 255 (1962), 1366–1368 (72.183); J. S. Milne, *Étale cohomology*, Princeton 1980, III.4 (`H¹(X, 𝔾_m) = Pic X`) with the Kummer sequence (72.189); J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344 (72.190). Disagreement: in Milnor's paper `l(a)² = l(a)l(−1)` is **Lemma 1.2**; Lemma 1.1 is graded commutativity. The row cites Lemma 1.2. The three rows marked *partial* say « Lean: evidence against, not a partial proof ». |
+| § 5.5, M5 | Accepted: « Stiefel-Whitney » is his (cover p. 106, p. 107); only the attribution to Delzant (1962) is listed as the reading's. |
+| 72.151, M6 | Accepted, with an addition. The note says `irreducible_on_C_iff` reads « `n = 0` or `ρ ≠ 0` », which changes nothing since the folder has `n ≥ 1` (p. 2); the « i.e. » clause is `disc_V` by hand. Found while checking: the gloss attaches « car. `≠ 2` » to `n` impair in both transcriptions, but `φ_V` is degenerate in characteristic `2` exactly when `V` has odd rank `n + 1`, i.e. `n` even; the row already had the corrected parity silently. Now said in the note, with a misprint row in `errata.md` (not counted). The modern reading's footnote is corrected (label e), `ρ`, parity). Our transcription of p. 82 (label, `ρ`) is recorded in `review/transcriptions.md` for its next revision. |
+| 72.99, M11 | Counted as a misprint, not a convention: p. 45 writes `δ(f) = −Fₙ`, and a signed discriminant of a form of rank `n + 2` would carry `(−1)^{(n+2)(n+1)/2}`, depending on `n` mod 4, never a uniform `+`. Errata row (p. 52); *proved* kept, since what the folder uses (a unit iff `Bσ` is one) does not see the sign. |
+| 72.111, 72.147, M11 | Accepted: the hand step is named in each note (`vec j` is `a′*ⱼ`; the `Z′ᵢ ⊂ C` drop out because `c̃ ∈ Z′ᵢ ∖ C` when `ρ ≠ 0`). |
+| 72.169, M8 | Accepted: p. 98 cited (« `s_{n+1}` libre mod `ℰₙ` » ⇒ « `aₙ` libre mod `ℰₙ` » and `λₙ ∈ k*`), with the « strictement libre » of p. 103. |
+| 72.12, 72.13, M9 | Accepted. Both transcriptions close the bracket of p. 7 on p. 7 (the second has no `]` at the end of p. 9). « Outside the count » now reads « the bracketed case `β = ρ = 0` of p. 7 ». |
+| 72.18, M10 | Accepted: one sentence in the row and in the p. 13 errata row (`λᵢ` units, parameters `(𝒪*)^{n+1} × 𝒪ⁿ`). |
+| 72.120 | Accepted, with an addition. On the facsimile the exponent of `ρ` in the box is a « ? » (the second transcription reads `ρ^?`), and the top of p. 66, box included, is crossed by two long pencil diagonals, which both transcriptions record. The note says so; the row stays in the count and *proved*, since the same identity is boxed, unstruck, on p. 62 (72.114). |
+| 72.150 | Not taken. The route is now in the note (`invariant_le_Vh_iff`, `ρ_one`), but neither step is a Lean statement, and the Remarque's condition `μ₀μ₁ − β₀ = 0` would rest on hand work only; *not formalised* kept. |
+| 72.32 | Accepted: the witness `{4,4}`, `β = (2, 2)`, `ρ = 0` is in the note. |
+| 72.60, M7 | No action asked; none taken. |
+
+New totals for folder 72: proved 33, corrected 5, refuted 1, partial 70, not formalised 79,
+conjecture 3, reading to check 0; 191 rows. `python3 scripts/check_register.py --gap` on a detached
+worktree of GAP `origin/main` (`98a3c02`, which contains #350): OK for this register (2 Lean
+files, 238 declarations, 216 citations, 191 statements).
