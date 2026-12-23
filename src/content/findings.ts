@@ -3648,9 +3648,9 @@ export const FINDINGS: Finding[] = [
     claim:
       'For the family of conics xy = tz² over k[t], which degenerates into two lines at t = 0, the Picard functor is represented by a scheme locally of finite type but not separated. That scheme is ∐ₙ S_{I_n}, the line with its origin repeated once for each bidegree (p, q) with p + q = n.',
     basis:
-      'Page 215 computes Pic(X) ≅ Pic(X₀) ≅ ℤ × ℤ through Lemma c) and the two sections (1, t) and (t, 1). Page 218 builds 𝔓 = ∐ S_{I_n} and says it represents the functor. The « Lemme f » of p. 216 claims non-representability, but its proof is struck through.',
+      'Page 215 computes Pic(X) ≅ Pic(X₀) ≅ ℤ × ℤ through Lemma c) and the two sections (1, t) and (t, 1). Page 218 builds 𝔓 = ∐ S_{I_n} and says it represents the functor. The « Lemme f » of p. 216 first denied representability; on the machine re-reading of 23 December 2026, not checked by a reader, « n’ » and « pas » appear struck in its statement, so the lemma as corrected says the functor is representable, and its first proof is struck through.',
     ours:
-      'The reading corrects the degree of L_{D₁}|Y₁ to −1 (p. 214). It also keeps p. 218 over the unstruck statement of Lemme f, as the pages’ own later word.',
+      'The reading corrects the degree of L_{D₁}|Y₁ to −1 (p. 214). It also follows p. 218 for the representing object; the earlier reading took the statement of Lemme f as unstruck.',
     literature: [
       'S. L. Kleiman, « The Picard scheme », in Fundamental Algebraic Geometry: Grothendieck’s FGA Explained (AMS, 2005), arXiv:math/0504020, Example 4.14 (Mumford’s example), read on ar5iv 2026-10-10',
     ],
