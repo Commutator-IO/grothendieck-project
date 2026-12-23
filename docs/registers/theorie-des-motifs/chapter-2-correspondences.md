@@ -336,8 +336,12 @@ which the page does not write) evaluation is faithful, full and essentially surj
 Graded case with Koszul signs (GAP #382, item C7 of #353): `Folder11.Signed.GAlg.P0.Special`
 (for `F : NEFinᵒᵖ ⥤ 𝒫₀`, the Künneth maps `F(I ⊔ J) → F(I) ⊗ F(J)` isomorphisms, i.e. `F` preserves
 the products, `⊗` being the product of `𝒫₀`) and `Folder11.Signed.GAlg.P0.eq_of_app_pt`
-(evaluation at a point is faithful); fullness and essential surjectivity in the graded case are not
-formalised.
+(evaluation at a point is faithful); GAP #384: `exists_natTrans` (full), `exists_special`
+(essentially surjective, `I ↦ P^{⊗I}`), `evaluation_equivalence` (equivalence from the special
+functors onto `𝒫₀`), by a sign-free argument valid in any category with binary products
+(`isPowCone_proj`: `F(I)` is the `I`-th power of `F(pt)`; `powFunctor`; `evalPt_isEquivalence`).
+That `A(I)` is Poincaré once `A(pt)` is holds here by definition (the functors land in `𝒫₀`); it
+is not derived among all gauged algebras, which would need the push condition of p. 41.
 
 **11.23 — Proposition (p. 39).** For subspaces `A_n ⊂ H^*(X^n)` stable under the symmetric group,
 equivalent: (i) a) `u(x) ∈ H^*(X^m)` for `u ∈ A_{n+m}`, `x ∈ A_n`; b) `x ⊠ y ∈ A_{n+m}`,
@@ -514,7 +518,7 @@ under composition and the boxed generation are not formalised.
 | 11.19 | 33 | `f_*` determined by `f^*` | `φ_B` injective | `Folder11.Bivariant.exists_push_iff`, `Folder11.Bivariant.push_unique_of_inj`, `Folder11.Bivariant.exists_push_iff_ring`, `Folder11.Bivariant.graded_push_formulas`, `Folder11.Simplicial.adj_unique` | proved | Any rings, so graded included; second formula for `f_*` even. |
 | 11.20 | 35 | Degree shift | `κ` through `A^{d}` | `Folder11.Bivariant.push_mem_degree` | proved | His argument. |
 | 11.21 | 37 | `⊗` not a product | | `Folder11.Bivariant.tensor_not_isProduct`, `Folder11.Simplicial.GHom.tensor_isProduct`, `Folder11.Signed.GAlg.tensor_prod_bijective` | proved | Canonical projections; counterexample `k`, `κ = 0`; product for Poincaré, graded with signs (#363). |
-| 11.22 | 37 | Equivalence | `A_0` Poincaré | `Folder11.Simplicial.constFun_not_full`, `constFun_not_special`, `evaluation_equivalence`, `faithful`, `full`, `essSurj`, `Folder11.Signed.GAlg.P0.eq_of_app_pt` | corrected | Fails without « spéciale »; commutative case; graded: faithful only (#382). |
+| 11.22 | 37 | Equivalence | `A_0` Poincaré | `Folder11.Simplicial.constFun_not_full`, `constFun_not_special`, `evaluation_equivalence`, `faithful`, `full`, `essSurj`, `Folder11.Signed.GAlg.P0.eq_of_app_pt`, `exists_natTrans`, `exists_special`, `evaluation_equivalence` | corrected | Fails without « spéciale »; commutative case; graded with signs in `𝒫₀` (#382, #384). |
 | 11.23 | 39 | Proposition | `S` stable under `σ^*`, `σ_*` | `Folder11.Signed.stable_iff_condI`, `Folder11.Signed.stable_iff_condII`, `Folder11.Signed.stable_iff_condIII` | proved | Book II's « ss-vectoriel »; no final object (#381); (iii) with its cases `n, m = 0` (`condIIIPos_not_stable`). |
 | 11.24 | 41 | Special, `(A(0), Δ)` | | `Folder11.Simplicial.push_sumPt`, `SFun.pull_sumPt`, `adj_tensor`, `Grothendieck.Folder11.GradedPoincare.gauge_unique` | partial | `β = id_pt` only; axioms on `Δ` not on the page. |
 | 11.25 | 41 | (*) | | `Folder11.Simplicial.GHom.scale_isIso` | proved | |
@@ -533,7 +537,8 @@ Totals: proved 16, corrected 2, partial 13, not formalised 2; 33 statements.
 
 1. **Missing hypothesis** (11.22, p. 37). The equivalence needs « spéciale », which page 37 defines
    but does not put in the statement; without it the constant object is a counterexample
-   (`constFun_not_full`). Proved with it in the commutative case (`evaluation_equivalence`).
+   (`constFun_not_full`). Proved with it in the commutative case (`evaluation_equivalence`), and
+   graded with the Koszul signs on `𝒫₀` (`GAlg.P0.evaluation_equivalence`, GAP #384).
 2. **Hypotheses Lean adds** (11.1–11.12, 11.19, 11.24, 11.26–11.28). The setting of pp. 2–24 and
    45–47 has a final object, which the page does not ask (« pas néc. objet final », § 2); only
    11.7 and the unlabelled claim of p. 16 use it. `IsPoincare` asks finite dimension and
