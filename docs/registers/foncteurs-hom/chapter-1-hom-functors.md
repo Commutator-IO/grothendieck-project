@@ -104,19 +104,27 @@ injectivity of `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'` for `X_A` flat and `A → A'
 conclusion `X_{A'} = Y_{A'} ⇒ X_A = Y_A` (91.3, `page4_injective`, `page4_closed_eq`); 7° of
 p. 6, the schematic closure argument, for `U = D(s)` (91.4, `page6_closed_eq`, *partial*: the page
 takes any `U`). Condition R (p. 8) and the corollary of p. 9 for centralisers are stated in
-`OpenProblems.Findings.Folder91` (`SatisfiesConditionR`, `CentraliserRepresentable`), not
-proved. In Cor. 3 of p. 11 the reading replaces « `f'` imm. » by « monomorphism » and gives the
-example `𝔾_m ⊔ {0} → 𝔸¹`, which satisfies (ii) and admits no factorisation (i) with `f'` an
-immersion; not refuted in Lean, not counted false.
+`OpenProblems.Findings.Folder91` (`SatisfiesConditionR`, and `CentraliserRepresentablePage9` with
+`G` locally noetherian as on the page; the earlier `CentraliserRepresentable` asks `S` locally
+noetherian instead, a stronger claim), not proved. In Cor. 3 of p. 11 the reading replaces
+« `f'` imm. » by « monomorphism » and gives the example `𝔾_m ⊔ {0} → 𝔸¹`, which satisfies (ii)
+and admits no factorisation (i) with `f'` an immersion; not refuted in Lean, not counted false.
+The first corollary of p. 13 already says « un mono de préschémas » (facsimile; our transcription
+first read « sous-préschéma »). The corollaries of pp. 8 and 13 do not ask `X` (resp. `G`) flat
+and seem to need it (a non-flat `G = ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, by hand, not in Lean);
+not counted false (§ 5.2).
 
 ### II. `Hom_S(X, Y; φ)` (pp. 15–31): 91.22–91.43
 
 The Theorem of p. 16 is *partial* through the earlier `Folder91HomUnramified.lean`: the rigidity
 form of p. 21 (formal unramifiedness on the affine core, `eq_of_comp_eq_of_rigid`, 91.29), the
 cartesian square (2) of pp. 18–19 under the added hypothesis `J → J_η` injective
-(`exists_unique_lift_of_surjective`, 91.25), and the vanishing of the obstruction with the two
-steps « admis » taken as hypotheses (`obstruction_vanishes_of_admitted`, 91.28). The Theorem of
-p. 25 is stated as `ResRepresentableByScheme` (conclusion (i)), not proved; its Corollaries 1–9
+(`exists_unique_lift_of_surjective`, 91.25), while 91.28 is *not formalised*: in
+`obstruction_vanishes_of_admitted` every step of pp. 19–20 is a hypothesis (the two « admis »,
+the relation `ξ'' = δ ξ'''` from the Ext sequence and `η'' = 0`), and the proof is a
+substitution. The Theorem of p. 25 is stated as `ResRepresentableBySchemePage25` (conclusion
+(i), with the page's hypotheses; the earlier `ResRepresentableByScheme` differs in three of
+them), not proved; its Corollaries 1–9
 and the letter are *not formalised* (representability of `Hom`, Matsumura's theorem).
 
 ### III. Weil restriction along a finite morphism (pp. 33–58): 91.44–91.74
@@ -125,13 +133,15 @@ Proved on points: the Proposition of p. 37, `Res(V̌(F)) = V̌(f_* F)` (91.47, `
 with `V̌(F)` the bundle of sections); the determinant criterion of p. 46 (91.61,
 `page46_bijective_iff_isUnit_det`); the Remarque of p. 48 — for `T = Spec k[ε]`,
 `Res_{T/S}(T ×_S T) = Hom_S(T, T)` has, over every reduced ring, exactly the points `ε ↦ sε`, a
-line, while `T ×_S T → T` is finite and `ν = 1` (91.65, `page48_line`, `page48_points_reduced`);
+line, while `T ×_S T → T` is finite, of fibre dimension `0` (91.65, `page48_line`,
+`page48_points_reduced`);
 the « trivial » step of p. 52, `Res(𝔸^d_T)` has the points of `𝔸^{nd}` (91.69,
 `page52_finrank`). Through the earlier `Folder91WeilRestrictionEtale.lean`: for `T → U` finite
 locally free, `Res_{T/U}(T')` is an algebraic space, étale over `U` when `T'` is étale, and
 `Res(g)` is étale for `g` étale (Stacks 05YF, 05XR, 05YD); this is (ii) of p. 49 for `T/S`
 finite locally free (91.66, *partial*) and the étale half of Corollary 3 of p. 53 (91.71,
-*partial*, the equivalence itself stated as `WeilRestrictionFiniteEtaleTFAE`). Corollary 2 of
+*partial*, the equivalence itself stated as `WeilRestrictionFiniteEtaleTFAE`). Corollary 1 of pp. 50–51 bounds numbers of connected
+components (`≤ n^ν`), not dimensions (our transcription corrected on the facsimile). Corollary 2 of
 p. 51 reads `D(s) = n D'(s)` where its own conclusion asks `D'(s) = n D(s)` (a slip, errata).
 
 ### IV. « Set up »: a functor of local nature and its adjoint (pp. 60–79): 91.75–91.98
@@ -163,7 +173,7 @@ formalised); (ii): for `ν = ±n` the image of `φ_n^ν` is exactly the basic op
 (resp. `F`) is invertible, bijectively on points over every ring (`page134_open_end_right`,
 `page134_open_end_left`), and for `-n < ν < n` the point `t^ν (1 + ε t⁻¹)`, over any ring with
 `ε ≠ 0 = ε²`, lies in `Γ_n` over `t^ν` and is not in the image of `φ_n` (`page134_not_open`) —
-the page's dichotomy, which needs exactly `ν - 1 ≥ -n` and `-ν - 1 ≥ -n` (91.157); (iii): for
+the page's dichotomy, which needs exactly `ν - 1 ≥ -n` and `-ν - 1 ≥ -n` (91.157); (iii), written `n' ≥ n` (for `n' = n` the map is the identity): for
 `n' > n` the point `t^ν (1 + ε t^{-(n' - ∣ν∣)})` of `Γ_{n'}` over `t^ν` is not in `Γ_n`
 (91.158, `page134_transition_not_iso`). The two transcriptions add « ayant même top. sous-jacent »
 (Book I) to the inductive system: on field-valued points `Γ_n` and `Γ_{n'}` have the same
@@ -177,7 +187,7 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 |---|---|---|---|---|---|---|
 | 91.1 | 4 | Th.: `f : X → S` flat of finite type, `S` loc. noetherian, `Y → X` of finite type; `Π_{X/S} Y/X` representable iff it commutes with adic limits of Artin rings; by a (closed) subscheme of `S` if `Y → X` is a (closed) immersion | | — | not formalised | Representability (criterion not on the pages). The reading: the representing object is a monomorphism of finite type; « fermé » for `Y` closed by EGA IV 18.12.6. |
 | 91.2 | 4 | margin: it suffices that `Y → X` be a monomorphism | 91.1 | — | not formalised | |
-| 91.3 | 4 | Dém. 4°–6°: for `A → A'` injective (Artin rings), `X_{A'} = Y_{A'}` implies `X_A = Y_A`, since `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'` is injective (`X_A` flat) | `X` flat | `page4_injective`, `page4_closed_eq` | proved | On `X_A = Spec B`, `Y_A = Spec B/I`, any `A → A'` injective (the page's Artin rings not needed). |
+| 91.3 | 4 | Dém. 4°–6°: for `A → A'` injective (Artin rings), `X_{A'} = Y_{A'}` implies `X_A = Y_A`, since `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'` is injective (`X_A` flat) | `X` flat | `page4_injective`, `page4_closed_eq` | proved | For `Y` closed in `X`: on `X_A = Spec B`, `Y_A = Spec B/I`, any `A → A'` injective (the page's Artin rings not needed). The Theorem takes any monomorphism `Y → X` of finite type; the page's argument (the injectivity of `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'`) is the closed case. |
 | 91.4 | 4, 6 | 7°: the square `F(T) → F(T₀)`, `F(U) → F(U₀)` is cartesian; `X_U = Y_U ⇒ X = Y` when `T` is the schematic closure of `U` and `X_T` flat (`F(U) ≠ ∅` suffices for `Y` closed) | `X` flat | `page6_closed_eq` | partial | Proved for `U = D(s)` (`A → A_s` injective), on `Spec B`; a general `U` not. Book I ends 7° with « propre » where ours reads « fermé » (review/transcriptions.md). |
 | 91.5 | 6 | 8°: for `T` irreducible with `J² = 0` and `F(T₀) ≠ ∅`, a dense open `U` with `F_U` representable (generic freeness, EGA IV 11) | | — | not formalised | |
 | 91.6 | 7 | (L): commutation with adic limits ⇔ for `T` local noetherian (complete, alg. closed residue field) with `Y_T` containing an open neighbourhood of the special fibre of `X_T`, `X_T = Y_T` | 91.1 | — | not formalised | |
@@ -185,8 +195,8 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 | 91.8 | 7 | `X` a group, `Y` a subgroup: `Y_T` contains a neighbourhood of the unit section, so `Y_T → X_T` is an étale monomorphism, an open immersion; reduction to discrete valuation rings | 91.6 | — | not formalised | |
 | 91.9 | 7 | Cor.: the condition ⇔ for `T` a DVR and `Y_T` an open and closed subgroup containing the special fibre, `Y_T = X_T`; true if a) fibres connected, b) finite subschemes `G_i` with `⋃ G_{i,s̄} G⁰_{s̄} = G_{s̄}` | 91.8 | — | not formalised | In b) the group is called `G`. |
 | 91.10 | 8 | Définition: condition R; for `G` of finite type over `S` loc. noetherian, test on DVRs | | `SatisfiesConditionR` | not formalised | Definition, stated in Lean (nothing to prove); the DVR reduction not formalised. |
-| 91.11 | 8 | Cor.: `X` of finite type over `S` loc. noetherian satisfying R, `Y` a closed subgroup: `Π_{X/S} Y/X` is a closed subscheme of `S` | 91.10 | — | not formalised | |
-| 91.12 | 9 | Cor.: `u : H → G`, `H` flat of finite type satisfying R: `Cent_G(u)` representable (closed if `G` separated); `Transp_G(u, K)`; `Transp_G(H, K)`, `Norm_G(H)` | 91.10 | `CentraliserRepresentable` | not formalised | The centraliser part stated in Lean, not proved (finding `91-centraliser-condition-R`); « de t.f. sur `S` » for `K` uncertain. |
+| 91.11 | 8 | Cor.: `X` of finite type over `S` loc. noetherian satisfying R, `Y` a closed subgroup: `Π_{X/S} Y/X` is a closed subscheme of `S` | 91.10 | — | not formalised | The Theorem of p. 4 asks `X` flat, the corollary does not; without it the conclusion seems to fail (`X = ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, `Y` the unit section: the locus is `D(t)`, by hand). An implicit hypothesis, not counted false (§ 5.2). |
+| 91.12 | 9 | Cor.: `u : H → G`, `H` flat of finite type satisfying R: `Cent_G(u)` representable (closed if `G` separated); `Transp_G(u, K)`; `Transp_G(H, K)`, `Norm_G(H)` | 91.10 | `CentraliserRepresentablePage9` | not formalised | The centraliser part stated in Lean with `G` loc. noetherian as on the page, not proved (finding `91-centraliser-condition-R`). The earlier `CentraliserRepresentable` asks `S` loc. noetherian and nothing of `G`, a stronger claim (`G` loc. noetherian makes `S` so). The insertion for `K` reads « de t.f. sur `K` » on the facsimile (transcription corrected); « `u` un monom. » / « une imm » not settled (review/transcriptions.md). |
 | 91.13 | 10 | Th.: `E` coherent on `X` of finite type over `S` loc. noetherian; the subfunctor « `E_{S'}` flat » is representable iff it commutes with adic limits | | — | not formalised | He writes `F` for `E` (note on the page). |
 | 91.14 | 10 | 4°–6°: `A → A'` injective, `A'` finite over `A` local Artin: `E_{A'}` flat ⇒ `E_A` flat (EGA IV 11) | 91.13 | — | not formalised | |
 | 91.15 | 10 | 7°: `E_{T₀}` and `E_U` flat ⇒ `E_T` flat (EGA IV 11) | 91.13 | — | not formalised | |
@@ -194,19 +204,19 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 | 91.17 | 11 | Cor. 1: O.K. if `f` proper | 91.13 | — | not formalised | |
 | 91.18 | 11 | Cor. 2: O.K. for `E = 𝒪_X`, `X` a group satisfying R | 91.10 | — | not formalised | |
 | 91.19 | 11–12 | Cor. 3: `f` of finite presentation; (i) `f = f' f''`, `f''` faithfully flat, `f'` imm.; (i bis) `f''` flat; (ii) `pr₁ : X ×_S X → X` flat — equivalent; the factorisation unique, `S'` of finite presentation | | — | not formalised | The reading replaces « imm. » by « monomorphism » and gives `𝔾_m ⊔ {0} → 𝔸¹` against (ii) ⇒ (i) as written; not refuted in Lean, not counted false. |
-| 91.20 | 13 | Cor.: `P` formally principal homogeneous under `G`: `P → S` factors through `S' ↪ S` with `P → S'` faithfully flat, `S'` unique, of finite presentation | 91.19 | — | not formalised | Same remark as 91.19 (« sous-préschéma » → monomorphism, the reading). |
+| 91.20 | 13 | Cor.: `P` formally principal homogeneous under `G`: `P → S` factors through a monomorphism `S' ↪ S` with `P → S'` faithfully flat, `S'` unique, of finite presentation | 91.19 | — | not formalised | The page says « un mono de préschémas » (facsimile and Book I; our transcription first read « sous-préschéma », corrected): nothing to correct. `G` flat seems needed and is not asked (`P = G = ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, by hand); not counted false (§ 5.2). |
 | 91.21 | 13 | Cor.: `u : G → H` of finite presentation with `N = Ker u` flat: `G/N` exists | 91.19 | — | not formalised | |
 | 91.22 | 15 | a) the subfunctor of `Hom_S(X, Y)` where it is unramified over `Hom_S(Z, Y)` is open: `M_v ⊗ k(s) → M_u ⊗ k(s)` surjective, open by Nakayama | `f, h` flat proper, `g` of finite type | — | not formalised | `M_u`, `M_v` of EGA III 7.7.6 are not in Mathlib. |
-| 91.23 | 16 | Théorème: `Hom_S(X, Y; φ) → Hom_S(Z, Y)` is representable (by unramified morphisms) | 91.22 | — | partial | Through 91.25, 91.28, 91.29 (the affine core); representability not formalised (finding `91-hom-unramified-rigidification`). |
+| 91.23 | 16 | Théorème: `Hom_S(X, Y; φ) → Hom_S(Z, Y)` is representable (by unramified morphisms) | 91.22 | — | partial | Through 91.25 and 91.29 (the affine core; 91.28 adds no mathematics); representability not formalised (finding `91-hom-unramified-rigidification`). |
 | 91.24 | 16 | Cor.: if `Hom_S(Z, Y)` is representable, so is `Hom_S(X, Y; φ)`, unramified over it | 91.23 | — | not formalised | |
 | 91.25 | 17–19 | the diagram (2) of `Hom(M_{u₀}, J)`, … is cartesian, since `M_{v₀} → M_{u₀}` is surjective | | `exists_unique_lift_of_surjective` | partial | Proved with `J → J_η` injective added (the reading's « `J` torsion-free »), which the existence half needs. The Lean tag says p. 19; the claim is on p. 18. |
 | 91.26 | 18 | the obstruction `∂(u₀) ∈ Ext¹_{𝒪_{P₀}}(I_{Γ₀}, 𝒪_{Γ₀} ⊗ J)`, killed by `π^{n+1}`, comes from `Hom(I_{Γ₀}, 𝒪_{Γ₀} ⊗ J_n)` | | — | not formalised | |
 | 91.27 | 19 | `ξ'' ∈ Ext¹_{A₀}(M_{u₀}, J)`, vanishing iff `u₀` extends; « nous admettrons » that `η''` is the image of `ξ''` | 91.26 | — | not formalised | The admitted step. |
-| 91.28 | 19–20 | with « nous admettrons que `η' = ξ'''` », `η' = 0` gives `ξ''' = 0`, « OK » | 91.27 | `obstruction_vanishes_of_admitted` | partial | The two admitted steps are hypotheses of the Lean, as on the page; they are not proved. |
-| 91.29 | 21 | Pb: drop properness and the modules `M` by the rigidity hypothesis `Hom(…, 𝒪_{X₀} ⊗ G) → Hom(…, 𝒪_{Z₀} ⊗ G)` injective for all `G` | | `eq_of_comp_eq_of_rigid` | partial | Formal unramifiedness under the rigidity hypothesis, on the affine core; the rest of p. 21 is struck. |
+| 91.28 | 19–20 | with « nous admettrons que `η' = ξ'''` », `η' = 0` gives `ξ''' = 0`, « OK » | 91.27 | — | not formalised | `obstruction_vanishes_of_admitted` takes every step as a hypothesis: the two admitted steps, `ξ'' = δ ξ'''` (which the page derives from the Ext sequence of `0 → N → M_{v₀} → M_{u₀} → 0`) and `η'' = 0` (« car `v₀` se prolonge »), with `δ`, `ρ` arbitrary additive maps; its proof is a substitution. Nothing of pp. 19–20 is proved. |
+| 91.29 | 21 | Pb: drop properness and the modules `M` by the rigidity hypothesis `Hom(…, 𝒪_{X₀} ⊗ G) → Hom(…, 𝒪_{Z₀} ⊗ G)` injective for all `G` | | `eq_of_comp_eq_of_rigid` | partial | Formal unramifiedness under the rigidity hypothesis, on the affine core; the rest of p. 21 is struck. The page has `u₀^*(Ω¹_{Y₀/S₀})`, `v₀^*(Ω¹_{X₀/S₀})` (facsimile; our transcription first read `ω°`, corrected), the Lean's form; `X₀` in the target, presumably `Y₀`. A « Pb », a programme. |
 | 91.30 | 22–24 | liftings ↔ splittings of `0 → 𝒪_{Γ₀} ⊗ J → E → I_{Γ₀} → 0`; conditions 1°), 2°): `λ` vanishes on `R = R₁ + R₂`; `Coker ρ` represents, commutes with flat base change; hence 7° and 8° | | — | not formalised | SGA 3 III 4.2 in the margin. |
 | 91.31 | 24 | Cor. 1: `k` alg. closed, `X` proper, `P/X` loc. of finite type: `Π_{X/k} P/X` representable, loc. of finite type; ess. quasi-projective if `P/X` (fibres) quasi-projective | | — | not formalised | « (déjà … difficile !) » in the margin. |
-| 91.32 | 25 | Théorème: `X` proper flat of f.p., `Z₁, …, Zₙ` closed, flat of f.p., with (a) `Π_{Z_i/S}` representable, (b) `X` normally flat along `Z_i`, (c) associated points of geometric fibres meet `⋃ Z_i`: (i) `Π_{X/S} P/X` representable, loc. of f.p.; (ii) quasi-affine over `∏ Π_{Z_i/S}`; (iii) quasi-projective | | `ResRepresentableByScheme` | not formalised | (i) stated in Lean, not proved; no proof on the pages (finding `91-res-representable-by-scheme`). « ouverte » in (ii) uncertain. |
+| 91.32 | 25 | Théorème: `X` proper flat of f.p., `Z₁, …, Zₙ` closed, flat of f.p., with (a) `Π_{Z_i/S}` representable, (b) `X` normally flat along `Z_i`, (c) the closure `x̄` of every associated point of a geometric fibre meets `⋃ Z_i`: (i) `Π_{X/S} P/X` representable, loc. of f.p.; (ii) quasi-affine over `∏ Π_{Z_i/S}`; (iii) quasi-projective | | `ResRepresentableBySchemePage25` | not formalised | (i) stated in Lean with the page's hypotheses, not proved; no proof on the pages (finding `91-res-representable-by-scheme`). The earlier `ResRepresentableByScheme` asks `x` itself over some `Z_i` in (c), drops « plats et de présentation finie » for the `Z_i` and adds `P` separated: neither stronger nor weaker than the page. « ouverte » in (ii) uncertain; « séparé » in (i) and the circled addition of (ii) differ between the transcriptions (review/transcriptions.md). |
 | 91.33 | 26 | Pb: are the connected components of `Π_{X/k} P/X` of finite type over `k`? | | — | not formalised | A question. |
 | 91.34 | 26 | Cor. 2: `X` proper over a field `k`, a point `x'_i ∈ x̄_i` radicial over `k` for each `x_i ∈ Ass 𝒪_X`: `Π_{X/k} P/X` representable; e.g. `X` « irrédondant » with a rational point | 91.32 | — | not formalised | |
 | 91.35 | 26 | Cor. 3: representable after a finite separable extension `k'/k` | 91.34 | — | not formalised | |
@@ -221,7 +231,7 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 | 91.44 | 34 | `f_*(X/T) = Hom_{T/S}(T/S, X/S)` and the other formulas; for `X` with descent data and `f_*(X)` existing, `X₀ = f_*(X) ×_{g_*(X ×_S T)} f_*(X)` | | — | not formalised | |
 | 91.45 | 34–35 | Nagata's example: `X` smooth with `ℤ/2` acting freely, `X/G` not existing; the Galois descent datum on `X ⊗_k L / L` is not effective | | — | not formalised | Prose barely legible. |
 | 91.46 | 35 | Cor.: `Hom_{/K}(Spec L, X_{(L)})` does not exist | 91.45 | — | not formalised | |
-| 91.47 | 37 | Proposition: `f : T → S` finite locally free, `F` locally free: `f_*(V̌(F)) = V̌(f_*(F))`, compatible with base change | | `page37_points` | proved | On points, `T = Spec B`, `S = Spec A`, with `V̌(F)` the bundle of sections of `F` (the reading's choice); with EGA's `V(F) = Spec Sym F` the formula would not hold (the reading), so the sign is read this way. |
+| 91.47 | 37 | Proposition: `f : T → S` finite locally free, `F` locally free: `f_*(V̌(F)) = V̌(f_*(F))`, compatible with base change | | `page37_points` | proved | The identity holds on points with no hypothesis (any `A → B`, any `B`-module; « finite locally free » not used, functoriality by construction, not stated). On points, `T = Spec B`, `S = Spec A`, with `V̌(F)` the bundle of sections of `F` (the reading's choice); with EGA's `V(F) = Spec Sym F` the formula would not hold (the reading), so the sign is read this way. |
 | 91.48 | 38 | question: a smallest coherent `F₁ ⊂ F` with `f^*(F₁) ⊃ F'₁`? « est-il vrai que `⋂ f^*(F_i) = 0` ? » | `f` flat proper, `Y` local noetherian | — | not formalised | A question; the sketch is nearly illegible. |
 | 91.49 | 39 | Prop. 2: `f_*(X/T)` exists and every realisation of `X_s/T_s` over a finite extension lies in some `U_i`: `f_*(X/T)` is the union of the `f_{i*}(U_i/T)` | | — | not formalised | « remplace prop. 2 » beside 2 bis. |
 | 91.50 | 39–41 | Prop. 2 bis: the realisations over finite extensions lie in the `U_i` and the `f_{i*}(U_i/T)` exist: `f_*(X/T)` exists (gluing) | | — | not formalised | |
@@ -239,9 +249,9 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 | 91.62 | 46–47 | `M_x` free over `B_x` iff some `ξ ∈ M^k` has `det(u_ξ)` invertible at `x`; the open `U = ⋃ U_ξ`; local freeness is a pointwise condition | 91.61 | — | not formalised | |
 | 91.63 | 47–48 | `g : X/T → Y/T` of finite type ⇒ `f_*(g)` of finite type (`S` loc. noetherian), by finitely many `U_i` with `⋃ U_i^ν = ⋃ U^ν` | | — | not formalised | |
 | 91.64 | 48 | `X = Spec(F)`, `F` locally free: `f_*(X/T) = Spec(f_*(F))` | | — | reading to check | The reading takes it as 91.47 (`V̌`); Book I reads « `Spec(f_* V F)` ». |
-| 91.65 | 48 | Remarque: the dimension of the fibres of `f_*(X/T)/S` is not in general `≤ ν` times that of `X/T`; Ex.: `T` radicial, `X = T ×_S T`, `Hom_S(T, T)` of dimension `> 0` | | `page48_line`, `page48_points_reduced` | proved | For `T = Spec k[ε]` (the struck formula on the page, both transcriptions): over every reduced `R` the points of `Hom_S(T, T)` are exactly `ε ↦ sε`, `s ∈ R` (a line), while `X → T` is finite and `ν = 1`. |
-| 91.66 | 49 | Proposition (Théorème ?): (i) `g` smooth ⇒ `f_*(g)` smooth; (ii) `T/S` of finite type, `g` étale ⇒ `f_*(g)` étale | `f_*(X/T)`, `f_*(Y/T)` exist | `isEtale_weilRestrictionMap` | partial | (ii) for `T/S` finite locally free, on algebraic spaces (Stacks 05YD); (i) not formalised. |
-| 91.67 | 50–51 | Cor. 1: the fibres of `f_*(X/T) → f_*(Y/T)` have dimension `≤ n ν` | 91.66 | — | not formalised | The struck first Cor. 1 of p. 51 is outside the count. |
+| 91.65 | 48 | Remarque: the dimension of the fibres of `f_*(X/T)/S` is not in general `≤ ν` times that of `X/T`; Ex.: `T` radicial, `X = T ×_S T`, `Hom_S(T, T)` of dimension `> 0` | | `page48_line`, `page48_points_reduced` | proved | For `T = Spec k[ε]` (the struck formula on the page, both transcriptions): over every reduced `R` the points of `Hom_S(T, T)` are exactly `ε ↦ sε`, `s ∈ R` (a line), while `X → T` is finite, so that `ν` times its fibre dimension is `0` (on pp. 44–48 `ν` is the rank of `T/S`, here 2). |
+| 91.66 | 49 | Proposition (Théorème ?): (i) `g` smooth ⇒ `f_*(g)` smooth; (ii) `T/S` of finite type, `g` étale ⇒ `f_*(g)` étale | `f_*(X/T)`, `f_*(Y/T)` exist | `isEtale_weilRestrictionMap` | partial | (ii) for `T/S` finite locally free, on algebraic spaces (Stacks 05YD); the page asks `T/S` of finite type with `f_*(X/T)`, `f_*(Y/T)` existing; (i) not formalised. The declaration is tagged « 91, 53 » (91.71), where the same statement is the étale half of (ii); cited here under that tag. |
+| 91.67 | 50–51 | Cor. 1: `ν` the largest number of « composantes connexes absolues » of the `T_s`, `n` the analogous maximum for `X/Y`; the analogous maximum for `f_*(X/T) → f_*(Y/T)` is `≤ n^ν` | 91.66 | — | not formalised | Read on the facsimile (as Book I); our transcription first read « rangs des anneaux locaux artiniens », « dimension relative », « `≤ nν` », corrected, with the modern reading. A bound on numbers of geometric points in the étale case (ii), refined by Cor. 1 bis. The struck passage of p. 51 (`d' ≤ nd`, `n = deg(T/S)`) is outside the count. |
 | 91.68 | 51–52 | Cor. 2: `T/S` of constant degree `n`: `D(s) = n D'(s)`; if all components of fibres of `g` have dimension `d`, those of `f_*(g)` have dimension `nd` | 91.66 | — | not formalised | `D(s) = n D'(s)` as written; the conclusion asks `D'(s) = n D(s)` (errata). |
 | 91.69 | 52 | Dém.: the fibres of `f_*(T[t₁, …, t_d]/T)` have dimension `nd`, « ce qui est trivial » | `T/S` of degree `n` | `page52_finrank` | proved | On points: `(R ⊗_A B)^d` is free of rank `nd` over `R` for `B` free of rank `n`. |
 | 91.70 | 53 | Cor. 1 bis: `g` étale, proper of degree `λ`: `f_*(g)_s` proper of degree `λ^{ν_s}` | 91.67 | — | not formalised | |
@@ -285,7 +295,7 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 | 91.108 | 90 | Proposition: `f` constructible map ⇒ `f⁻¹(E)` constructible for `E` constructible | 91.107 | — | not formalised | |
 | 91.109 | 90 | Cor.: the notion of constructible part is invariant | 91.108 | — | not formalised | |
 | 91.110 | 90–92 | Proposition: `f` an isomorphism of ensembles schématiques ⇔ partitions `X_i`, `Y_i` with `f : X_i ≅ Y_i` | 91.107 | — | not formalised | |
-| 91.111 | 92 | Cor. 0: `X` noetherian ⇒ `Y` noetherian | 91.110 | — | not formalised | |
+| 91.111 | 92 | Cor. 0: `X` noetherian ⇒ `Y` noetherian | 91.110 | — | not formalised | The modern reading notes that it holds for the underlying space, not for the scheme (`Spec k` is isomorphic, as ensemble schématique, to a non-noetherian local scheme with residue field `k`). |
 | 91.112 | 92 | Cor. 1: every ensemble schématique is isomorphic to `∣X∣`, `X` affine | 91.110 | — | not formalised | |
 | 91.113 | 92 | Cor. 2: every morphism is isomorphic to a morphism of ensembles schématiques | 91.110 | — | not formalised | |
 | 91.114 | 94 | morphisms of finite type; transitivity; fibre products exist and commute with qcqs schemes `→` ens. schématiques | | — | not formalised | |
@@ -332,7 +342,7 @@ Greenberg schemes, pro-schemes and jet groups are *not formalised*.
 | 91.155 | 133 | `Γ₀ : A ↦ A[[t]]^*` is represented by `𝔾_m × Spec ℤ[(a_i)_{i ≥ 1}]` | | `isUnit_iff_isUnit_coeff_zero`, `gammaN_zero` | proved | On points: a series is a unit iff its constant term is. |
 | 91.156 | 134 | Th. (i): `φ_n : 𝒢'_n → 𝒢_n` is a surjective closed immersion | | `phi_mem`, `phi_injective`, `page134_surjective_field` | partial | Lands in `Γ_n`; injective on points over every non-zero ring; surjective on field-valued points. « immersion fermée » not formalised. |
 | 91.157 | 134 | Th. (ii): an open immersion on `𝒢₀ × {ν}` for `ν = ±n`, not for `-n < ν < n`, even after any base change `S ≠ ∅` | | `page134_open_end_right`, `page134_open_end_left`, `page134_not_open` | proved | On points: for `ν = ±n` a bijection onto the basic open where `G` (resp. `F`) is a unit, over every ring; for `-n < ν < n` the point `t^ν (1 + ε t⁻¹)` over a ring with `ε ≠ 0 = ε²` (`R[ε]`, any `R ≠ 0`) lies over `t^ν` and is not in the image. The step from points to « open immersion » is the standard one, not formalised. |
-| 91.158 | 134 | Th. (iii): `𝒢_n^i → 𝒢_{n'}^i` (`n' ≥ n ≥ ∣i∣`) is not an isomorphism, after any base change `S ≠ ∅`; margin: `𝒢_n` is the disjoint union of the open `𝒢_n^i` | | `page134_transition_not_iso` | proved | For `n' > n`, the point `t^ν (1 + ε t^{-(n' - ∣ν∣)})` of `Γ_{n'}` over `t^ν` is not in `Γ_n`; the margin not formalised. |
+| 91.158 | 134 | Th. (iii): `𝒢_n^i → 𝒢_{n'}^i` (`n' ≥ n ≥ ∣i∣`) is not an isomorphism, after any base change `S ≠ ∅`; margin: `𝒢_n` is the disjoint union of the open `𝒢_n^i` | | `page134_transition_not_iso` | proved | The page writes `n' ≥ n` (both transcriptions); for `n' = n` the map is the identity, and `n' > n` is meant (errata, misprint). « il suffit de regarder sur les corps premiers » means base change to a prime field, not field-valued points (on those `Γ_n`, `Γ_{n'}` agree). For `n' > n`, the point `t^ν (1 + ε t^{-(n' - ∣ν∣)})` of `Γ_{n'}` over `t^ν` is not in `Γ_n`; the margin not formalised. |
 | 91.159 | 135 | `Hom_{Pro}(𝒴, 𝔛) ≅ Hom_S(lim 𝒴, lim 𝔛)` for `𝔛 ∈ Pro″`, `𝒴 ∈ Pro′` | | — | not formalised | |
 | 91.160 | 135 | Remarque: the projective systems of Serre and Néron are in `Pro″` and are better read as schemes | 91.159 | — | not formalised | |
 | 91.161 | 137 | `λ_f` is known from `f mod (t)^{N+1}` when `𝔪^{N+1} = 0` (the boxed formula) | | — | not formalised | |
@@ -344,7 +354,8 @@ the chapter; p. 2 (a list of subjects); the struck p. 5; the struck corollary of
 on p. 7); the struck definition and corollary of p. 8 (taken up on p. 9); p. 10 « Variantes »
 and « Variante » (headings); the struck Prop. of p. 21; the plans of pp. 33 and 36; the struck
 first Cor. 1 of p. 51; the struck Prop. of p. 54; the struck corollaries of p. 68; the struck
-start of p. 88; the struck p. 115; the plans of pp. 117 and 119 (with the adjunction formulas
+start of p. 88; the struck Corollaire 1 of p. 108 with its proof (the first half of
+the page) and the struck marginal Cor. at its foot; the struck p. 115; the plans of pp. 117 and 119 (with the adjunction formulas
 written as a programme); the title p. 123; the unfinished computation of p. 139.
 
 ## 5. Divergences and doubts
@@ -353,12 +364,15 @@ written as a programme); the title p. 123; the unfinished computation of p. 139.
    page + 1, the missing scans being the blank pages; checked on pp. 4, 6, 37, 46, 48, 52, 103,
    110, 133 and 134). The disagreements that bear on a statement are in
    [review/transcriptions.md](review/transcriptions.md). Folder 91 is on the issue-273 list of
-   dense folders whose doubtful readings were not re-read on the facsimile; no row here turns on
-   such a reading, and none was re-read for this register.
+   dense folders whose doubtful readings were not re-read on the facsimile. After the review, the
+   places that bear on 91.12, 91.20, 91.29, 91.32 and 91.67 (pp. 9, 13, 21, 25, 50–51) were read
+   on the facsimile; pp. 9, 13, 21 and 50–51 are corrected in the transcription.
 2. **What is false, and what is not.** No statement is refuted. The Remarque of p. 48 is his own
-   negative statement, and the Lean confirms his example. Not counted false: Cor. 3 of p. 11 and
-   the corollaries of p. 13 (« imm. », « sous-préschéma », where the reading puts
-   « monomorphism » and gives a counterexample, not formalised); `D(s) = n D'(s)` of p. 51, a
+   negative statement, and the Lean confirms his example. Not counted false: Cor. 3 (i) of p. 11
+   (« `f'` imm. », where the reading puts « monomorphism » and gives a counterexample, not
+   formalised; the first corollary of p. 13 already says « mono »); the flatness that the
+   corollaries of p. 8 (`X`) and p. 13 (`G`) leave implicit (counterexamples by hand with
+   `ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, not in Lean; on p. 9 he adds « plat » for `H`); `D(s) = n D'(s)` of p. 51, a
    slip that its own conclusion corrects (errata); the « (2) est cartésien » of p. 18, proved
    with an added hypothesis and not refuted without it.
 3. **Points, not schemes.** The rows proved « on points » (91.47, 91.65, 91.69, 91.155–91.158)
@@ -374,5 +388,7 @@ written as a programme); the title p. 123; the unfinished computation of p. 139.
    `91-weil-restriction-finite-etale-criterion`, `91-centraliser-condition-R`,
    `91-res-representable-by-scheme`); their eleven `@[montpellier "91, …"]` declarations are
    entered with the statement they prove or state (91.10, 91.12, 91.25, 91.28, 91.29, 91.32,
-   91.71, 91.74), compared with the page. `Solution/Folder91.lean` restates
+   91.66, 91.71, 91.74), compared with the page; after the review, 91.12 and 91.32 cite the
+   page-faithful `CentraliserRepresentablePage9` and `ResRepresentableBySchemePage25` (GAP #392)
+   and 91.28 names `obstruction_vanishes_of_admitted` in its Notes only. `Solution/Folder91.lean` restates
    `exists_unique_lift_of_surjective` for the challenge and is not cited.

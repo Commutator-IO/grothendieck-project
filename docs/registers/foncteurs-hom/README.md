@@ -10,7 +10,7 @@ finite morphism (pp. 33–58), a functor « de nature locale » and its right ad
 restriction and the Greenberg functor (pp. 60–79) — then constructible maps and the
 constructible topology (pp. 80–121) and Greenberg–Néron: thick points, rational maps on
 Greenberg schemes, the ind-scheme `A((t))^*`, jet groups (pp. 123–141). The work is tracked in
-[issue #368](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/359) (folder 91
+[issue #368](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/368) (folder 91
 of the list of [#304](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/304));
 the method is that of [#203](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/203)
 and [#235](https://github.com/Commutator-IO/GrothendieckArchivesProofs/issues/235). The Lean files
@@ -27,9 +27,10 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    AI-produced reading: a check, not evidence. Read only.
 3. Our modernised reading, `transcripts/91/91.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile was not consulted for this register. Folder 91 is on the issue-273 list of
-   dense folders whose doubtful readings were not re-read on the facsimile; no verdict here
-   rests on such a reading.
+4. The facsimile (`archives/raw/91.pdf`, PDF page = our page + 1), consulted after the review
+   for the places that bear on 91.12, 91.20, 91.29, 91.32 and 91.67 (pp. 9, 13, 21, 25, 50–51);
+   folder 91 is otherwise on the issue-273 list of dense folders whose doubtful readings were not
+   re-read on the facsimile.
 5. The findings of the edition on folder 91 (`src/content/findings.ts`, ids `91-…`), whose Lean
    (`Folder91HomUnramified.lean`, `Folder91WeilRestrictionEtale.lean`, and the statements in
    `OpenProblems/Findings/Folder91*.lean`) predates this register.
@@ -62,14 +63,15 @@ scheme is not formalised (chapter, § 5.3).
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #367, 23 December 2026);
+Counted from the status table of chapter 1 (GAP #367 and, after the review, #392,
+23 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 91 | 13 | · | · | 11 | 137 | · | 2 | · | · | · | 163 |
-| **Total** | **13** | **·** | **·** | **11** | **137** | **·** | **2** | **·** | **·** | **·** | **163** |
+| 91 | 13 | · | · | 10 | 138 | · | 2 | · | · | · | 163 |
+| **Total** | **13** | **·** | **·** | **10** | **138** | **·** | **2** | **·** | **·** | **·** | **163** |
 
 ## Errata and review
 
@@ -77,7 +79,8 @@ chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and Book I
   differ on a statement, and which reading was kept.
-- The fresh-reader review of chapter 1 is step 2 of #368, not yet done.
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1 (step 2 of
+  #368), with its « Answers » section (step 3).
 
 ## Checking
 

@@ -334,3 +334,39 @@ Totals: 149 *faithful*, 9 *faithful with remarks*, 5 *to correct* (91.12, 91.20,
   struck Corollaire 1 of p. 108 (with its proof, the first half of the page).
 - Evidence: our transcription, every page; Book I where cited.
 - Action: add p. 108 to the list outside the count; nothing else.
+
+## Answers
+
+23 December 2026, GAP [#392](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/392)
+(squash-merged as `3d901c1`) and the edition commit that adds this section. Each point was checked
+against both transcriptions, the Lean on GAP `origin/main` and, for pp. 9, 13, 21, 25 and 50–51,
+the facsimile (`archives/raw/91.pdf`, PDF page = our page + 1; viewed only, nothing kept). The
+transcription is corrected on pp. 9, 13, 21 and 50–51 (`batch-01` to `batch-03`, a `% Revised:`
+line each, line numbers kept, no queued or reader-checked place touched), and the modern reading
+`91.modern.tex` on pp. 50–51.
+
+| Item | Answer |
+|---|---|
+| 91.12, M3 | Accepted, by a Lean statement. New `CentraliserRepresentablePage9` (`91, 9`) asks `G` locally noetherian, as on the page (confirmed on the facsimile), and nothing of `S`; `CentraliserRepresentable` is kept, its docstring now saying it asks `S` locally noetherian, a stronger claim. The Lean column cites the new name; *not formalised* kept (a statement, not proved). The two divergences of p. 9 are in review/transcriptions.md: on the facsimile the insertion ends « sur `K` », as Book I reads (transcription corrected; whether « de t.f. » is struck is not settled); « `u` un monom. » / « une imm » is a short underlined word the facsimile does not settle. |
+| 91.20, M4 (a) | Accepted. The facsimile has a short word followed by « de préschémas »: « un mono de préschémas », as Book I reads. Our transcription is corrected; the row, § 3 I, § 5.2 and the errata « Not counted false » no longer say the reading turns « sous-préschéma » into « monomorphism » here. Only Cor. 3 (i) of p. 11 (« `f'` imm. », both transcriptions) keeps that remark. |
+| 91.20, 91.11, M4 (b), (c) | Accepted as remarks. The implicit flatness of `G` (p. 13) and of `X` (p. 8) is in the Notes of both rows, in § 5.2 and in the errata « Not counted false », with the hand counterexample `ker(t : 𝔾_a → 𝔾_a)` over `k[t]`. Read as implicit hypotheses (the Theorem of p. 4 he applies asks `X` flat, and on p. 9 he adds « plat » for `H`), not counted false; the counterexamples are by hand and not added in Lean. |
+| 91.28, M5 | Accepted. *Partial* → *not formalised*; the Lean column is « — » and the Notes say that `obstruction_vanishes_of_admitted` takes every step as a hypothesis (the two « admis », `ξ'' = δ ξ'''`, `η'' = 0`, with `δ`, `ρ` arbitrary) and is proved by substitution. § 3 II says the same. The derived hypotheses (the Ext sequence of `0 → N → M_{v₀} → M_{u₀} → 0`) are not small in Mathlib and are not proved. |
+| 91.23 | Accepted: *partial* now rests on 91.25 and 91.29 only, said in the Notes. |
+| 91.29, M7 | Accepted. On the facsimile the rigidity map reads `u₀^*(Ω¹_{Y₀/S₀})`, `v₀^*(Ω¹_{X₀/S₀})` (Book I), the form of `eq_of_comp_eq_of_rigid`; our `ω°` is corrected in the transcription and recorded. `X₀` in the second term is as written (presumably `Y₀`). |
+| 91.32, M2 | Accepted, by a Lean statement. New `ResRepresentableBySchemePage25` (`91, 25`) has the page's hypotheses: in (c) a specialisation of each associated point of a geometric fibre lies over some `Z_i` (`x̄ ∩ Z_{i s̄} ≠ ∅`), the `Z_i` are flat and locally of finite presentation over `S`, and `P` is not assumed separated. `ResRepresentableByScheme` is kept, with a note on the three differences. The row's paraphrase of (c) now follows the page. On the facsimile, « séparé » in (i) carries dark marks over its first letters and the circled addition of (ii) starts with struck words: neither is settled, both recorded in review/transcriptions.md; neither bears on the new statement (it concludes « représentable » only, as the earlier one did). |
+| 91.67, M1 | Accepted. On the facsimile (PDF pp. 51–52): « Soit `ν` le maximum des nbs [struck word] de composantes connexes absolues des `T_s` », « le maximum analogue pour `X/Y` », « le maximum analogue pour `f_*(X/T) → f_*(Y/T)` est `≤ n^ν` », the exponent clear. Transcription (`batch-03`, pp. 50–51), modern reading (a new paragraph « Corollaire 1 (pages 50–51) » with the argument of (ii), and the header note), row (statement rewritten, *not formalised*) and review/transcriptions.md corrected. |
+| 91.3, M8 (a) | Accepted: the Notes say « for `Y` closed in `X` » and that the page's argument is the closed case. *Proved* kept. |
+| 91.47, M8 (b) | Accepted: the Notes say the identity holds on points with no hypothesis. |
+| 91.65 | Accepted: « `ν = 1` » replaced by « fibre dimension `0`, so `ν` times it is `0` » (`ν` the rank of `T/S` on pp. 44–48), in the row and § 3 III. |
+| 91.66, M8 (c) | Accepted as a Notes line: `isEtale_weilRestrictionMap` keeps its tag « 91, 53 » (the same statement is the étale half of (ii) of Cor. 3, 91.71) and is cited for p. 49 under it; the page's « `T/S` de type fini » with `f_*` existing is named. Not retagged. `exists_unique_lift_of_surjective` (« 91, 19 », claim on p. 18) was already said in its row. |
+| 91.111 | Accepted: a Notes line (underlying space, not scheme, after the modern reading). |
+| 91.158, M6 | Accepted: Notes say the page writes `n' ≥ n` and `n' > n` is meant, and that « corps premiers » means base change to a prime field; a misprint row (`—`, p. 134) in the errata; § 3 VI says it too. |
+| M7 | Accepted: rows for pp. 9 (two), 13, 21, 25 (two) and 50–51 added to review/transcriptions.md, with the facsimile verdict for each. |
+| M8 (d) | Accepted: § 5.5 now lists 91.66, and names the two new statements and the change of 91.28. |
+| M8 (e) | Accepted: the README link « issue #368 » points to `/issues/368`. |
+| M9 | Accepted: the struck Corollaire 1 of p. 108 with its proof, and the struck marginal Cor. at the foot of the page, are in the list outside the count. Nothing else missing. |
+
+New totals for folder 91: proved 13, partial 10, not formalised 138, reading to check 2; 163 rows.
+`python3 scripts/check_register.py --gap` on a detached worktree of GAP `origin/main` (`7d0297d`,
+which contains #392): OK for this register (7 Lean files, 66 declarations, 39 citations, 163
+statements).
