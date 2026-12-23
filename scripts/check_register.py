@@ -171,6 +171,21 @@ def registers(gap):
             "partial_totals": False,
         },
         {
+            "name": "polyedres-triangules",
+            "docs": DOCS / "polyedres-triangules",
+            "lean": sorted([p for p in (gap / "Grothendieck").glob("*/Folder79*.lean")
+                            if re.match(r"Folder79(?![0-9_])", p.name)]
+                           + [gap / "Grothendieck" / "GroupTheory" / "Folder83SL2.lean"]
+                           + list((gap / "Literature" / "Combinatorics")
+                                  .glob("Alderliefste2612_00009*.lean"))
+                           + list((gap / "Literature" / "Combinatorics")
+                                  .glob("Alderliefste2612_00481*.lean"))),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: f"79, ch. {num}",
+            "chapters": 4,
+            "partial_totals": False,
+        },
+        {
             "name": "formes-quadratiques",
             "docs": DOCS / "formes-quadratiques",
             "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder84*.lean")
