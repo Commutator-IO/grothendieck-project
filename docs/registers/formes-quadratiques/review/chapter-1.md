@@ -345,3 +345,36 @@ precomposition, the inverse of the page's convention (84.153, 84.154).
 *Evidence:* the attributes and docstrings at GAP `3e2d901`.
 *Action:* in GAP, retag (a) and (b) (or drop the attribute of (b)), update the two docstrings, and
 cite or attach (c) in the register where they belong (84.73, 84.78).
+
+## Answers
+
+23 December 2026, GAP [#344](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/344)
+(squash-merged as `22983ff`) and the edition commit that adds this section. Each claim was checked
+in our transcription, in the second transcription where it bears on a reading, and in the Lean;
+the facsimile was viewed (view only, nothing cropped into the edition) for p. 54 (400 and 600 dpi)
+and p. 91 (300 dpi). Transcription points are recorded in `review/transcriptions.md` (« relu sur
+le fac-similé ») for the next revision of `transcripts/84/`, which is not edited from the register.
+
+| Item | Answer |
+|---|---|
+| 84.11, M9 | Accepted. The note now says: true over a field (separable or not) and for $k \times k$; false for $k[\varepsilon]/(\varepsilon^2)$, with $v = -1$ when $\mathrm{char}\,k \ne 2$ and also $v = 1 + \varepsilon$ when $\mathrm{char}\,k = 2$ (the conjugation is then the identity). The modern reading, which stated Hilbert 90 without hypothesis, has a footnote saying the same. *Not formalised* kept. |
+| 84.67, M8 | Accepted. `disc_u_eq_neg` is the box of p. 18 and no longer cited. New `phiN_gram` (#344): the Gram matrix of $\varphi_N$ in the basis $(1, U)$ is $\begin{pmatrix}2 & -b\\ -b & 2c\end{pmatrix}$, of determinant $4c - b^2 = -\delta$; cited with `phiN_coords`. *Partial* kept: étaleness and the final step (invertible iff determinant a unit) are not restated. |
+| 84.73, M7 | Accepted: *proved* → *partial*. The note names what is missing: the dictionary « cover = $(L, P_1, Q)$ » of p. 45 (84.64) and the passage from affine pieces to $X$. The uncited page-tagged lemmas of the theorem (`isCoverHom_iff`, `isCoverHom_triplet`, `translates_unique`, `exists_of_congr` and the four `*_baseChange`) are now cited here (M12 c). |
+| 84.74, M8 | Accepted. `recon_injective` belongs to 84.77 and is no longer cited here. New `sections_iff` and `sections_injective` (#344) state the row in the free case on an affine base, with « 2 regular » for « $X - X_0$ schematically dense » (the same condition): $z = 2r + b$ determines the section $r$, and $z$ comes from a section iff $z^2 = \delta$ and $z \equiv b$ (2). *Partial* kept ($L$ not trivial and the reduction to the free case are not in Lean). |
+| 84.76, M8 | Accepted: the note says the cited lemmas are the analogues of pp. 51–52, that « $N$ is a section » restates $T_0^2 \equiv \delta$ (4), and cites `four_qE` for $Q(T + z) = z^2 - \delta$. |
+| 84.98, M8 | Accepted: `identity_page64` and `star_add` cited (the identity checked by hand as in the review), `c_two_forms` and `box63_corrected` kept for the constant terms. |
+| 84.114, 84.116, 84.117, 84.118, M6 | Accepted: the four rows go from *proved* to *partial*. Checked on pp. 82–86: p. 82 takes $L_i$ of finite presentation, the Proposition of p. 85 « localement libres de type fini », and the rank count of p. 85 has $L_2$ of rank $n$; Lean has $L_1 = L_2 = \mathcal{O}$. New `starMap_surjective_iff` (#344) states a) $\Leftrightarrow$ (a′) on its own in rank 1, so in rank 1 b) follows from a) as 84.116 says. The NB of p. 84 ($T_1 = T_2 = 0$) is named as not stated. The finding `84-product-coinvariants-one-etale` already says « in coordinates ». |
+| 84.52, M1 | Accepted: the row and the errata say the correction is proved stalkwise (`eq_conj_of_local` at the points of $X_0$, `eq_conj_of_two_regular` elsewhere). |
+| 84.149, M4 | Accepted. Our transcription of p. 120 and the second one both repeat « $\Gamma(X_J, \mathcal{O}_{X_J}) \simeq k^J$ » in the proof. Row, errata and § 5 item 2 now say that the slip recurs and that the argument, not the words, needs the ring of $\mathcal{X}$; a row for p. 120 is added to `review/transcriptions.md`. *Corrected* stands. |
+| 84.82, M2 | Accepted in part. Viewed at 400 and 600 dpi: in the parenthesis, an overwritten group (« N.B. »), a word in « p » (« pas ») struck through, a short word written above it, then « 2 inv. sur $X$. ». The short word is « si » or an abbreviation « m̄ »; the second transcription reads « m̄ si » or « si ». Disagreement: the reader's third reading, « N.B. pas si 2 inv. » (true), needs the stroke through « pas » to be discounted, and that stroke is visible; it is recorded, not preferred. Both other readings make the parenthesis false (`oub_iso_of_two_unit`). The human facsimile check recorded in our batch header (« même » as his insertion) does not say which of the two places it concerns; it is not overridden, and which place it is stays open. *Reading to check* kept; row, § 5 item 3 and `review/transcriptions.md` record the readings. The modern reading no longer asserts « même si 2 est inversible »; a footnote gives the uncertain parenthesis and the isomorphism when 2 is invertible. |
+| M5 (p. 91) | Confirmed on the facsimile (300 dpi): « $X_1 \wedge X_2$ est étale ssi $X_1$ & $X_2$ le sont », and « fid. plat, sauf » at the foot of the sheet. Our transcription already carries the proof sketch of the Th. of p. 89 at the top of p. 91 (« il suffit de le faire localement »), which fits *partial* for 84.120. No change. |
+| 84.8, M10 | Accepted: the errata and the row now say the gloss « i.e. étales » holds when 2 is invertible, which the diagonal form $u_i^2 + e_i = 0$ presupposes, and fails in characteristic 2. |
+| M11 | Accepted: pp. 62, 143, 145, 181, 183 and 187 added to « Not counted » in § 3, with what each holds. Checked: they are the only transcribed pages besides the struck p. 92 with no row. |
+| M12 | (a) `disc_mul` retagged « 84, 90 » (#344). (b) `int_disc_iff` and `int_qalg_iso_iff` lost their « 84, 53 » attribute: p. 53 says nothing about $\mathbb{Z}$; their docstrings call them illustrations of the theorem of p. 48. (c) cited under 84.73. (d) the two section docstrings corrected. (e) the convention is stated in the `ChiSplit` docstring and in those of `push_pull` and `push_pull_square`: `transv w` is the page's $T_{-w}$, the page's $T_{-\gamma b}$ is `transv (γ • b)`. Nothing renamed or deleted. |
+| 84.153, 84.154 | Accepted: one clause each on the convention (M12 e). Checked: `piOf_comp_transv` makes `transv w` a morphism from the scindage $b' + \chi w$ to $b'$, and both sides of the page's square are `transv (γb + u)`. |
+| 84.10, 84.33, 84.68, 84.75, 84.77, 84.104, 84.108, 84.122, 84.124, 84.133, 84.135 | One clause each in the row, as the review proposes (the sign slip of p. 5; an application of `qalg_iso_iff_moves`; `four_qE` for $Q(z + T)$; `eCoord_injective`; $L = \mathcal{O}$; splittings via `splittingOf`; « in coordinates »; the new tag; « étale » as « $\delta$ a unit » used; base change of the hypothesis; « $x_1 * e_2 = \mathrm{Tr}_1(x_1)$ » not in Lean). Statuses unchanged. |
+| 84.55, 84.96, M3 | No action asked; none taken. |
+
+New totals for folder 84: proved 45, corrected 3, partial 24, not formalised 96, conjecture 2,
+reading to check 8; 178 rows. `python3 scripts/check_register.py --gap` on a detached worktree of
+GAP `origin/main` (`22983ff`, which contains #344): OK.

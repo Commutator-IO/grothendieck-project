@@ -21,8 +21,8 @@ or pull request number is one of GAP.
    reading, a check and not evidence.
 3. Our modernised reading, `transcripts/84/84.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile `archives/batches/84/` for disputed places (pp. 35 and 91 viewed for this
-   register; nothing cropped or committed).
+4. The facsimile `archives/batches/84/` for disputed places (pp. 35, 54 and 91 viewed for this
+   register, pp. 35, 54, 63 and 119 for its review; nothing cropped or committed).
 5. The findings of the edition on folder 84 (`src/content/findings.ts`):
    `84-product-quadratic-algebras-formula`, `84-product-coinvariants-one-etale`,
    `84-two-regular-triplet-classification`, `84-chi-trivialised-extension-product`,
@@ -61,14 +61,15 @@ For statements nobody has started: **ready**, **gap**, **suspect** (none here).
 
 ### Totals
 
-Counted from the chapter's status table (GAP #332, edition commit of 23 December 2026, before
-the fresh-reader review); [`scripts/check_register.py`](../../../scripts/check_register.py) checks
+Counted from the chapter's status table (GAP #332 and #344, after the answers to the
+fresh-reader review, 23 December 2026: 84.73, 84.114, 84.116, 84.117, 84.118 went from proved to
+partial); [`scripts/check_register.py`](../../../scripts/check_register.py) checks
 each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 84 | 50 | 3 | · | 19 | 96 | 2 | 8 | · | · | · | 178 |
-| **Total** | **50** | **3** | **·** | **19** | **96** | **2** | **8** | **·** | **·** | **·** | **178** |
+| 84 | 45 | 3 | · | 24 | 96 | 2 | 8 | · | · | · | 178 |
+| **Total** | **45** | **3** | **·** | **24** | **96** | **2** | **8** | **·** | **·** | **·** | **178** |
 
 ## Errata and review
 
@@ -76,7 +77,8 @@ each row and the Total.
   statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and the second
   one differ, and which reading was kept.
-- The fresh-reader review is the next step (`review/chapter-1.md`, not yet written).
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1 (edition
+  `2f453ba`) and, at its end, the answers to it (GAP #344).
 
 ## Checking
 
