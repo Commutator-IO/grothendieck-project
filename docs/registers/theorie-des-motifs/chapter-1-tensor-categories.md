@@ -762,8 +762,11 @@ $U$ acting on modules (no topology, so the case $U$ finite-dimensional): any alg
 augmentation $e$) and the flip of vector spaces are $U$-linear for all modules iff $\Delta$ is
 coassociative, resp. $e$ is a counit, resp. $\Delta$ is cocommutative, and the counit is unique; the
 margin: $g$ acts on all $V \otimes W$ as $g \otimes g$ iff $\Delta g = g \otimes g$, and respects
-the unit iff $e(g) = 1$. Not formalised: the identification of $\underline{C}$ with modules over a
-profinite $U$, functors ↔ $U' \to U$ (see 10.162 for the ⊗-compatibility), the affine monoid scheme.
+the unit iff $e(g) = 1$. On the finite comodules (#353 B2): the functors strictly over $F$, $F'$
+are the coalgebra maps $A \to A'$ (`FunctorOver.functorOverEquiv`), and such a functor is a
+⊗-functor with $c = \mathrm{id}$ iff its map is multiplicative (`FunctorOver.isTensor_iff`). Not
+formalised: the identification of $\underline{C}$ with modules over a profinite $U$, the affine
+monoid scheme.
 Known (Saavedra Rivano 1972 II; Deligne–Milne 1982 §2).
 
 **10.111 — 7) (pp. 120–121).** Graded modules with the usual symmetry: group $\mathbb{G}_m$,
@@ -1084,9 +1087,11 @@ representatives $A_i$, the coherent families and the linear topology on $U$.
 Status: *reading to check* (heavily struck; ours leaves the box incomplete).
 
 **10.159 — pp. 159–160.** Continuous $V \to U$ ↔ permitted functors over $\underline{C}^k$;
-augmentation-compatible ↔ preserving the trivial module. Status: *not formalised*: continuous $V \to
-U$ ↔ functors over $\underline{C}^k$; one direction is restriction, the other needs the
-reconstruction of 10.157 for arbitrary permitted modules. Known (Saavedra Rivano 1972 II).
+augmentation-compatible ↔ preserving the trivial module. **Lean:** `FunctorOver.functorOverEquiv`.
+Status: *partial*. Proved on the finite comodules over coalgebras $A$, $A'$ (the dual side, no
+topology): the functors strictly over the fibre functors ($F'(GX) = F(X)$, $F'(Gf) = F(f)$) are
+the coalgebra maps $A \to A'$, through the reconstruction lemma (#353 B2, stated with p. 120).
+Not formalised: the augmentations and the trivial module. Known (Saavedra Rivano 1972 II).
 
 **10.160 — pp. 160–161.** Duality $F^\vee$ with $F^\vee F^\vee = \mathrm{id}$ ↔ continuous
 involutive anti-automorphism $x \mapsto \check x$; $\varepsilon(\check x) = \varepsilon(x)$;
@@ -1115,7 +1120,9 @@ $U$-linear for all $V$ iff $\mu(\vee \otimes 1)\Delta = \eta\varepsilon$, the an
 The page's « $P(\vee \otimes 1)\Delta = 1$ » (both transcriptions) is that axiom in convolution
 notation: « 1 » is the unit $\eta\varepsilon$ of the convolution algebra, which is how p. 168 uses
 it to get $\check s s = 1$ for $s \in G$ (with $1 = \mathrm{id}_U$ it would give $\check s s = s$).
-And (p. 166) $\varphi : V \to U$ is compatible with ⊗ iff it is compatible with $\Delta$. Not
+And (p. 166) $\varphi : V \to U$ is compatible with ⊗ iff it is compatible with $\Delta$; on the
+dual side, a functor over the fibre functors is a ⊗-functor with $c = \mathrm{id}$ iff its
+coalgebra map $A \to A'$ is multiplicative (`FunctorOver.isTensor_iff`, #353 B2). Not
 formalised: $\vee$ a coalgebra isomorphism (p. 165), the right-hand evaluation.
 
 **10.163 — p. 167.** Summary: $U$ a topological Hopf algebra (continuous coassociative $\Delta$,
@@ -1448,7 +1455,7 @@ pp. 115–116).
 | 10.107 | 118 | 1 §4 | ⊗-functors, b) not from a) | — | `not_unit_of_tensor`, `unit_of_tensor_of_isIso` | partial | his corrected guess confirmed; invertible case proved; N.B. on $i$ not formalised |
 | 10.108 | 118–119 | 1 §2, §4 | dissociation | — | — | not formalised | needs a model without the triangle axiom |
 | 10.109 | 119 | 1 §1.3 | $\mathrm{End}(\mathbf 1)$ | — | `endUnit_tensor_eq_comp`, `endUnit_comm` | partial | Eckmann–Hilton; $k$-linear structure not formalised |
-| 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv`, `TensorLaw.tensorLawEquiv` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
+| 10.110 | 120 | 1 §5–6, 2 | 6) dictionary | — | `assoc_intertwines_iff`, `unit_intertwines_iff`, `counit_unique`, `comm_intertwines_iff`, `acts_monoidally_iff`, `unitAct_eq_one_iff`, `natMapEquiv`, `natMap₂Equiv`, `TensorLaw.tensorLawEquiv`, `FunctorOver.functorOverEquiv`, `FunctorOver.isTensor_iff` | partial | algebra level, no topology; the underlying reconstruction (natural maps $F \to F \otimes R$ are $\mathrm{Hom}(A, R)$, likewise for $A \otimes A$) proved on finite comodules (#353 B0) |
 | 10.111 | 120–121 | 3 | 7) graded modules | — | — | not formalised | comodules over $k[T,T^{-1}]$ |
 | 10.112 | 121 | 3 | Künneth, Koszul | — | — | not formalised | |
 | 10.113 | 121 | 3 | « A prouver » ??? | — | `two_eq_zero_of_koszul_line`, `comm_eq_id_of_finrank_one`, `two_eq_zero_of_braided` | partial | false in char. 2; in char. $\ne 2$ proved for any braided category with an object of self-symmetry $-1$ (#353 B6); the Koszul category itself not built |
@@ -1497,10 +1504,10 @@ pp. 115–116).
 | 10.156 | 154 | 3 | (5), (5 bis) | — | — | conjecture | Borel [map: Q](conjectures.md#q-questions-on-tensor-categories) |
 | 10.157 | 156 | 1 §6, 2 | Lemme I | — | Mathlib `ModuleCat.ringEquivEndForget₂` | partial | case $\underline{C} = \mathrm{Mod}(R)$ |
 | 10.158 | 157–158 | 2 | permitted modules | — | — | reading to check | |
-| 10.159 | 159–160 | 2 | morphisms | — | — | not formalised | needs 10.157 in general |
+| 10.159 | 159–160 | 2 | morphisms | — | `FunctorOver.functorOverEquiv` | partial | on finite comodules: functors strictly over $F$, $F'$ ≃ coalgebra maps $A \to A'$ (#353 B2); augmentations not formalised |
 | 10.160 | 160–161 | 2 | duality | — | `dualAct` | partial | $S \mapsto$ dual module only |
 | 10.161 | 162–164 | 2 | diagonal | — | `diagonal_unique`, `TensorLaw.tensorLawEquiv` | proved | reading settled by the second transcription; tensor laws with $F(X \otimes Y) = F(X) \otimes F(Y)$ ≃ coalgebra maps $A \otimes A \to A$ (#353 B1, stated with p. 120) |
-| 10.162 | 165–166 | 2 | axioms | — | `contract_intertwines_iff`, `restrict_tens_iff`, `comm_intertwines_iff` | partial | « 1 » $= \eta\varepsilon$ (convolution unit), as p. 168 uses it; coalgebra part not formalised |
+| 10.162 | 165–166 | 2 | axioms | — | `contract_intertwines_iff`, `restrict_tens_iff`, `comm_intertwines_iff`, `FunctorOver.isTensor_iff` | partial | « 1 » $= \eta\varepsilon$ (convolution unit), as p. 168 uses it; coalgebra part not formalised |
 | 10.163 | 167 | 2 | summary | — | Mathlib `HopfAlgebra`; see 10.110, 10.162 | partial | finite level |
 | 10.164 | 168 | 2 | group $G$ | — | `counit_eq_one_of_isUnit`, `aug_mul_self`, `aug_eq_one_of_isUnit`, `check_mul_self`, `check_eq_inv`, `groupLikeEquiv`; Mathlib `IsGroupLikeElem.antipode_mul_cancel` | proved | on $U = A^*$ (#353 B7): $G = \mathrm{Hom}_{\mathrm{alg}}(A, k)$ for $A$ commutative Hopf |
 | 10.165 | 169 | 2 | coefficients | — | `exists_coef_eq`, `IsPrimitive.lie`; Mathlib `IsPrimitiveElem.commutator` | proved | every element of $A$ is a coefficient (#353 B0); primitives of $U = A^*$ form a Lie algebra (#353 B7) |
