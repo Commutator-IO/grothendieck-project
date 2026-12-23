@@ -9,6 +9,7 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-20 — dates checked on the facsimile by Michel Hua (#74–76): pp. 3 and 14, the typed notices are dated « Montpellier, 19 avril 1977 », as recorded.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-12 — \drawing marks added for the figures of pp. 2, 5 and 13 described only in notes, so that they can be vectorised (issue 128); the notes are kept, the text is unchanged.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — read again on the facsimile (#145, from the drawings pass of #128), not checked by a reader.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — p. 10: the pencil diagrams on the right are set in tikz-cd, every label read; « f_! f^*(E) → E » and « f^* f_! f^*(E) → f^*E » with their arrows back; read again on the facsimile (#273, the places of #128 left open), not checked by a reader; see docs/review/revision-145/71.md.
 % Applied: p. 2, two lobes bounded by three arcs Gamma'_1..3, not two secant circles.
 %
 % Eleven of the twenty pages carry a \page marker. Absent: pages 1, 4, 15, 17
@@ -359,11 +360,18 @@ t^3(\lambda_2) &= t(\lambda_1) = \lambda_1 \lambda_2 \lambda_1^{-1} = \struck{\o
 sont barrés d'un trait oblique, simplifiés ; le texte porte
 « $\operatorname{int}$ » en abrégé}
 
-\note{à droite, au crayon, pâle : un diagramme
-$G/H \leftarrow E = G \times_H E \leftarrow G \times_H E$, avec des flèches
-verticales vers $E$ et $E'$, puis $B_H \to B_G$ (flèche $f$),
-$f^{*}(E) \to E$, $f^{*} f_{!}(\ill{}) \to \ill{}$ et « $\tilde{E} \simeq$ » ;
-lecture incertaine dans le détail}
+\begin{tikzcd}
+G/H \arrow[d, no head] & E = G \times_H E \arrow[l] \arrow[d] & G \times_H E \arrow[l] \arrow[d] \\
+e & E \arrow[l, no head] \arrow[ul] & E' \arrow[l]
+\end{tikzcd}
+
+\begin{tikzcd}
+B_H \arrow[d, no head, "f"'] & E_H & f_{!} f^{*}(E) \arrow[r] & E \arrow[l, dashed, bend right=30] \\
+B_G \arrow[r, no head] & E & f^{*} f_{!} f^{*}(E) \arrow[r] & f^{*}E \arrow[l, bend left=30]
+\end{tikzcd}
+
+« $\tilde{E} \simeq$ »
+\note{ces deux diagrammes et ce début de formule sont à droite, au crayon, pâles ; une lettre biffée précède $G/H$ ; les traits sans pointe sont donnés tels quels ; dans le second diagramme, un trait vertical sépare les deux premières colonnes des deux autres. Relu sur le fac-similé}
 
 \page{11}
 3) Supposons $\dot{K} \cap C = \emptyset$, et posons \struck{\ill{}}

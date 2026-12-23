@@ -12,7 +12,7 @@
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-27 — read again on the facsimile, not checked by a reader. Pp. 4, 5, 8, 9, 10, 14, 16 read a second time (#145); see docs/review/revision-145/121.md.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-29 — readings checked on the facsimile by Michel Hua (#253): p. 4, the interior ring sits on the whole complement, confirmed; p. 8, « l'intersection » confirmed.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — read again on the facsimile, not checked by a reader. Pp. 3, 6, 7, 13, 15 read a second time (#145); see docs/review/revision-145/121.md.
-%
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — p. 1: the pencil diagrams of the cover set in tikz-cd (Fl I and Ob I under the coproducts, |X|×|Z| ⊃ Γ(|u|) over |Y'|×|Z| ⊃ Γ(V), z = u(x)); a) ends « pour tt i »; read again on the facsimile (#273, the places of #128 left open), not checked by a reader; see docs/review/revision-145/121.md.
 % Numbering. The pencilled numbers bottom-left read 1 on page 1, 4 on page 2
 % and then run two ahead (page 9 is pencilled 11, page 20 is pencilled 22):
 % pencil 2 and 3 have no scan in this copy. \page{} follows the PDF, as the
@@ -108,14 +108,14 @@
 \note{« Topologie Modérée » est inscrit à l'encre en haut à droite du
 feuillet de garde ; ces mots sont de sa main et servent ici de titre. Le bas
 du même feuillet porte, au crayon, des esquisses de diagrammes sans texte
-suivi, dont on ne donne que ce qui se lit : des cubes $I^{n-1} \to I^n
-\leftarrow I^{n+1}$ et des inclusions $X \hookrightarrow I^n$, $Y
-\hookrightarrow X$ ; un système $\coprod_{\alpha \in F \subset I} X(\alpha)
-\rightrightarrows \coprod_{i \in I} X_i \to X$, avec des flèches $X_i
-\xrightarrow{\alpha} X_j$, des $p_i$ vers $X$ et une flèche $X \to Z$ ; une
-relation $R \simeq X \times_Y X \subset X \times X$, $R \rightrightarrows X
-\to Y$ ; en bas, $|X| \times |Z| \to \Gamma(|g|)$, marqué « cont »,
-$(x,z) \mapsto (g(x),z)$, et « $z = \ill{}\, x$ ($= V g(x)$) ».}
+suivi, dont plusieurs sont repassées ; on donne celles qui se lisent. En haut à gauche, un premier essai récrit ($X \hookrightarrow I^n$, un $Z$, $I^n \leftarrow I^{n+1}$, des flèches descendantes) n'est pas démêlé}
+\begin{tikzcd} Y \arrow[r, hook] \arrow[d] & X \arrow[d] \\ e \arrow[r, hook] & I^1 \end{tikzcd}
+\begin{tikzcd} Y \arrow[r, hook] \arrow[d, hook] & X \arrow[d, hook] \\ I^{n-1} \arrow[r, hook] & I^n \end{tikzcd} \quad \begin{tikzcd} I \arrow[r, no head] \arrow[d, no head] & I^2 \arrow[d, no head] \\ e \arrow[r, no head] & I \end{tikzcd}
+\begin{tikzcd} \coprod_{\alpha \in \mathrm{Fl}\, I} X(\alpha) \arrow[r, shift left=1] \arrow[r, shift right=1] & \coprod_{i \in \mathrm{Ob}\, I} X_i \arrow[r] & X \end{tikzcd}
+\begin{tikzcd} X_i \arrow[r, "\alpha"] \arrow[dr, no head] \arrow[rr, bend left=40, "p_i"] & X_j \arrow[r, "p_j"] \arrow[d, no head] & X \arrow[dl] \\ & Z & \end{tikzcd} \quad \begin{tikzcd} R \simeq X \times_Y X \arrow[r, shift left=1] \arrow[r, shift right=1] & X \arrow[r] & Y \end{tikzcd}
+\begin{tikzcd} X \times_{Y'} X = X \arrow[r, "g"] \arrow[dr, "u"'] & Y' & Y \arrow[l, hook'] \\ & Z & \end{tikzcd} \quad \begin{tikzcd} {|X| \times_{|Y'|} |X| = |X|} \arrow[r, "|g|"] \arrow[dr, no head, "\text{mod}"'] & {|Y'|} \arrow[d, "\text{mod ?}"] & {|Y|} \arrow[l, hook'] \\ & {|Z|} & \end{tikzcd}
+\begin{tikzcd} {|X| \times |Z| \supset \Gamma(|u|)} \arrow[d, "\text{cont, épi}"] & {(x, z)} \arrow[d] & z = u(x)\ (= V g(x)) \\ {|Y'| \times |Z| \supset \Gamma(V)} & {(g(x), z)} & z = V g(x) \end{tikzcd}
+\note{lu $\mathrm{Fl}\, I$ et $\mathrm{Ob}\, I$, ce dernier surchargé ; l'indice de $p_j$ est peu net ; à droite des deux coproduits, au crayon pâle, $\coprod_{ij} X_i \times_X X_j$ et $X_i \times X_j$, joints par un signe d'inclusion ; sous $X \times_Y X$, de même, $X \times X$, d'où partent deux flèches vers $X$. Dans le diagramme en $|X|$, des lettres biffées près de $|Z|$ ; dans le dernier, $u$ surcharge une autre lettre, « cont » est écrit entre deux flèches verticales, « épi » près de chacune}
 
 \note{au crayon, dans un cadre, en bas à droite du feuillet}
 \[
@@ -123,8 +123,8 @@ $(x,z) \mapsto (g(x),z)$, et « $z = \ill{}\, x$ ($= V g(x)$) ».}
 \]
 \begin{itemize}
   \item[a)] $\beta \circ p_i$ modulaires\note{lecture douteuse :
-  \uncertain{modulaires} ou \uncertain{modérées} ; suivi de deux mots
-  illisibles, \ill{}}
+  \uncertain{modulaires} ou
+  \uncertain{modérées}} pour t\supplied{ou}t $i$
   \item[b)] $\beta$ injectif
 \end{itemize}
 

@@ -10,6 +10,7 @@
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-12 — \drawing mark added for the three drawings of p. 41 described only in a note, so that they can be vectorised (issue 128); the note is kept, the text is unchanged. The faint pencil traces of p. 45 get no mark (they look like set-off from the drawings of p. 44); the arrow diagrams of pp. 41, 42 and 46 described in notes are relations to be set as text.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — \drawing mark added for the boxed tower of p. 42 (the cases $[\Phi_i]$ and the arrows marked by small circles carry meaning: a figure, not a relation to set as text), so that it can be vectorised (issue 128); the note is kept, the text is unchanged.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — read again on the facsimile (#145, from the drawings pass of #128), not checked by a reader.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-23 — p. 42: the three schemas of level 2 set in tikz-cd, every label read, and no arrow between F_1 and ∂F_1; p. 46: the decomposition of ∂(∂_j V_i°) read to its end (one letter of an exponent left) and the two staircases set; read again on the facsimile (#273, the places of #128 left open), not checked by a reader; see docs/review/revision-145/121.md.
 % Applied: p. 41, the schema of the right (d V_1 = V_10 -> V_0, down to V_1) set as tikzcd (class t).
 %
 % Numbering. \page{} follows the PDF count (the Montpellier footer), as
@@ -134,19 +135,34 @@ $\partial_0 \Phi_2 \in \Pi_0 F$ \qquad $\Psi_0 =$ ens fini, \quad $\Psi_1 =
 \lbrace \Psi_1^{\circ} ; \Psi_1^{b} \rbrace$
 
 \begin{tikzcd}[column sep=small, row sep=small]
-F_1 & \partial F_1 = F_1|\partial\Phi_1 \arrow[l] \\
+F_1 & \partial F_1 = F_1|\partial\Phi_1 \\
 \Phi_1 & \partial\Phi_1 \arrow[l, "\pi_1"'] \arrow[d, "\overline{\pi}_1"] \\
  & \Phi_0
 \end{tikzcd}
 
-\note{à côté, des schémas analogues pour le niveau 2 : $F_2$, $\partial F_2 =
-F_2|\partial\Phi_2$, $\Phi_2 \xleftarrow{\partial_2} \partial\Phi_2$, avec
-les composantes $\partial_0\Phi_2$, $\partial_1\Phi_2$,
-$(\partial_1\Phi_2)_0$, $(\partial_1\Phi_2)_1$, les flèches $\alpha_0$,
-$\alpha_1$, $\beta_0$, $\beta_1$, $\pi'_1$, $(\pi_2)_0$, $(\pi_2)_{1,0}$,
-$\pi_{2,1,1}$ vers $\Phi_0$, $\Phi_1$, $\partial\Phi_1$ ; en bas, une tour
-$X_0 \to X_1 \to X_2$ figurée par des cases $[\Phi_0]$, $[\Phi_1]$,
-$[\Phi_2]$. Ces schémas ne sont pas redessinés.}
+\note{à gauche de ce schéma, $F_0$ au-dessus de $\Phi_0$ ; à droite, une flèche courbe marquée $\varphi$ monte de $F_0$ vers $\partial F_1$ ; l'étiquette de la flèche vers $\Phi_1$ est surchargée. À côté, les schémas du niveau 2, relus sur le fac-similé}
+
+\begin{tikzcd}[column sep=small, row sep=small]
+F_2 & \partial F_2 = F_2|\partial\Phi_2 & & \\
+\Phi_2 & \partial\Phi_2 \arrow[l, "\partial_2"'] & & \\
+ & \partial_0\Phi_2 \arrow[u, "\alpha_0"] & \partial_1\Phi_2 \arrow[ul, "\alpha_1"'] & \\
+ & & (\partial_1\Phi_2)_0 \arrow[u, "\beta_0"] & (\partial_1\Phi_2)_1 \arrow[ul, "\beta_1"']
+\end{tikzcd}
+\note{au-dessous, à la place de ces quatre derniers termes, $(\partial_0 F_2)$, $\partial_1 F_2$, $(\partial_1 F_2)_0$, $(\partial_1 F_2)_1$}
+
+\begin{tikzcd}[column sep=small]
+\partial_0\Phi_2 \arrow[d, "(\pi_2)_0"'] & (\partial_1\Phi_2)_0 \arrow[dl, "(\pi_2)_{1,0}"] & (\partial_1\Phi_2)_1 \arrow[d, "\pi_{2,1,1}"'] & \partial(\partial_1\Phi_2)_1 \arrow[d, "\partial\pi_{2,1,1}"] \arrow[ll, bend right=30, "\pi'_1"'] \\
+\Phi_0 & & \Phi_1 & \partial\Phi_1 \arrow[lll, no head, bend left=30, "\overline{\pi}_1"]
+\end{tikzcd}
+\note{l'arc $\overline{\pi}_1$ n'a pas de pointe visible ; devant $\partial\pi_{2,1,1}$, une première étiquette est biffée}
+
+\begin{tikzcd}[column sep=small]
+\Phi_0 & \Phi_1 & \Phi_2 & & \\
+ & \partial\Phi_1 \arrow[u] \arrow[ul] & & & \\
+ & & \partial_0\Phi_2 \arrow[uu] \arrow[uull, bend left=20] & (\partial_1\Phi_2)_0 \arrow[uul] \arrow[uulll, no head, bend left=40] & (\partial_1\Phi_2)_1 \arrow[uull] \arrow[uulll, bend right=60] \\
+ & & & & \partial(\partial_1\Phi_2)_1 \arrow[u] \arrow[ul] \arrow[uulll, bend left=40]
+\end{tikzcd}
+\note{ce troisième schéma est à droite, au milieu de la page ; il répète celui de la tour encadrée, sans les cases ; l'arc entre $\Phi_0$ et $(\partial_1\Phi_2)_0$ n'a pas de pointe visible}
 \drawing{au milieu à gauche, la tour encadrée : « $X_0 =$ » devant les cases $[\Phi_0]$, $[\Phi_1]$, $[\Phi_2]$, des flèches montant vers $X_1$ et $X_2$ ; au-dessous $\partial\Phi_1$ et $\partial\Phi_2$, la case $[(\partial_0\Phi_2)]$, $(\partial_1\Phi_2)$ et les cases $[(\partial_1\Phi_2)_0]$, $[(\partial_1\Phi_2)_1]$, avec $\Psi_0$, $\Psi_1$ et $\partial(\partial_1\Phi_2)_1$ ; de longues flèches courbes, chacune marquée d'un petit cercle, vont vers $[\Phi_0]$ et $[\Phi_1]$.}
 
 \page{43}
@@ -225,16 +241,29 @@ genre que la page 44 (haltères, bandes), sans texte lisible}
 \page{46}
 \[
   \partial_j V_i^{\circ} \to V_j^{\circ} ; \qquad
-  \partial(\partial_j V_i^{\circ}) = \bigcup_{k} \partial_j
-  V_i^{\circ}|\partial_k V_j^{\circ} \ \cup \ \cdots
+  \partial(\partial_j V_i^{\circ}) = \bigcup_{k \in \uncertain{\Phi_j}}
+  \underbrace{\partial_j V_i^{\circ}|\partial_k V_j^{\circ}}_{\downarrow\, V_k^{\circ}}
+  \ \cup \ \underbrace{\partial^{\ill{}/j} \partial_j V_i^{\circ}}_{\downarrow\, V_j^{\circ}}
 \]
-\note{l'indice de la réunion et le dernier terme, rendu ici par des points, sont illisibles (\ill{}). La page
-porte ensuite deux grands tableaux de flèches : le premier part de
-$V_i^{\circ}$ et de $\partial V_i^{\circ}$ et descend en dimension ($n_i$,
-$n_i - 1$, \ldots) ; le second est une suite $V_i^{\circ} \leftarrow
-V_{ij}^{\circ} \leftarrow V_{ijk}^{\circ} \leftarrow V_{ijkl}^{\circ}
-\leftarrow \cdots \leftarrow V_{ijkl\ldots p}^{\circ}$, avec des croix
-marquant des carrés cartésiens. Ils ne sont pas redessinés.}
+\note{relu sur le fac-similé : sous chacun des deux termes, une accolade et une flèche descendante, vers $V_k^{\circ}$ et vers $V_j^{\circ}$ ; l'exposant de $\partial$ dans le dernier commence par une lettre empâtée}
+
+\begin{tikzcd}[column sep=small]
+V_i^{\circ} \arrow[r, no head, "\supset" description] & \partial V_i^{\circ} \arrow[r, no head, "\supset" description] & V_{ij}^{\circ} \arrow[r, no head, "\supset" description] \arrow[d] & V_{ij}^{\circ}|\partial V_j^{\circ} \arrow[r, no head, "\supset" description] \arrow[d] & V_{ijk}^{\circ} \arrow[d] & & V_{ijk}^{\circ}|\partial V_k^{\circ} \arrow[ll] \arrow[d] & V_{ijkl}^{\circ} \arrow[l] \arrow[d] \\
+ & & V_j^{\circ} \arrow[r, no head, "\supset" description] & \partial V_j^{\circ} \arrow[r, no head, "\supset" description] & V_{jk}^{\circ} \arrow[r, no head, "\supset" description] \arrow[d] & \partial V_{jk}^{\circ} & V_{jk}^{\circ}|\partial V_k^{\circ} \arrow[l] \arrow[d] & V_{jkl}^{\circ} \arrow[l] \arrow[d] \\
+ & & & & V_k^{\circ} & & \partial V_k^{\circ} \arrow[ll] & V_{kl}^{\circ} \arrow[l] \arrow[d] \\
+ & & & & & & & V_l^{\circ}
+\end{tikzcd}
+\note{premier tableau. Entre $V_{ij}^{\circ}$ et $V_{ij}^{\circ}|\partial V_j^{\circ}$, un terme $\partial V_{ij}^{\circ}$ serré, avec un signe surchargé ; l'indice de $\partial V_k^{\circ}$, à la troisième ligne, est surchargé. Sous les termes, les dimensions : $n_i$, $n_i - 1$, $n_i - 1$, $n_i - 2$, $n_i - 2$, …, $n_i - 3$ à la première ligne ; $n_j$, $n_j - 1$, $n_j - 1$, $n_j - 2$ à la deuxième. Des croix marquent les carrés cartésiens : tous ceux de la première rangée et les deux de la seconde}
+
+\begin{tikzcd}[column sep=small, row sep=small]
+V_i^{\circ} & V_{ij}^{\circ} \arrow[l] \arrow[d] & V_{ijk}^{\circ} \arrow[l] \arrow[d] & V_{ijkl}^{\circ} \arrow[l] \arrow[d] & \cdots \arrow[l] & V_{ijkl \ldots p}^{\circ} \arrow[l] \arrow[d] \\
+ & V_j^{\circ} & V_{jk}^{\circ} \arrow[l] \arrow[d] & V_{jkl}^{\circ} \arrow[l] \arrow[d] & \cdots \arrow[l] & V_{jkl \ldots p}^{\circ} \arrow[l] \arrow[d] \\
+ & & V_k^{\circ} & V_{kl}^{\circ} \arrow[l] \arrow[d] & \cdots \arrow[l] & V_{kl \ldots p} \arrow[l] \arrow[d] \\
+ & & & V_l^{\circ} & \cdots \arrow[l] & V_{l \ldots p} \arrow[l] \arrow[d] \\
+ & & & & & \vdots \arrow[d] \\
+ & & & & & V_p^{\circ}
+\end{tikzcd}
+\note{second tableau ; des croix marquent les carrés cartésiens, tous ceux du tableau}
 
 \section*{Équisingularité. Cellules}
 \note{titre pris sur le feuillet de garde rose (page 47), où il est écrit à
