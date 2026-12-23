@@ -159,6 +159,18 @@ def registers(gap):
             "partial_totals": False,
         },
         {
+            "name": "cartes-cellulaires",
+            "docs": DOCS / "cartes-cellulaires",
+            "lean": sorted([p for p in (gap / "Grothendieck").glob("*/Folder76*.lean")
+                            if re.match(r"Folder76(?![0-9_])", p.name)]
+                           + list((gap / "Literature" / "Combinatorics")
+                                  .glob("Alderliefste2612_00478*.lean"))),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: "76",
+            "chapters": 1,
+            "partial_totals": False,
+        },
+        {
             "name": "formes-quadratiques",
             "docs": DOCS / "formes-quadratiques",
             "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder84*.lean")
