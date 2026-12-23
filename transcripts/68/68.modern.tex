@@ -43,6 +43,14 @@
 % No literature (the finding is unsearched); no facsimile change since.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 49, 51: follows the revised transcription (#145).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-06 — readings checked by Michel Hua (#35): p. 49, « (Ens) » without index and the underlined « Cor. » checked by the reader.
+% Revised: Opus 5.5 (claude-opus-5-5), 2026-12-23 — answers to the fresh-reader review of the
+%   register (docs/registers/jeux-de-position/review/chapter-1.md), the facsimile viewed on
+%   pp. 3, 9, 35, 44, 45, 49: p. 3, 2° as written has the right side over Cbar(j) = C \ C(j)
+%   (footnote); p. 35, « mais avec J nilpotent » is inserted into Exemple 2, so the example
+%   carries its hypothesis (the departure withdrawn, the footnote rewritten); p. 44, the
+%   top-right NB on gr_J(A) is struck; p. 45, the first Cor. extends (i)-(iv) as written and
+%   is false with (iv) (footnote; checked in Lean, Folder68Exponentials.lean,
+%   page44_cor_fails, page45_cor_fails, GAP #393); p. 49, « Existence de phi ? » (footnote).
 %
 % Spine. Five subjects on loose leaves; no link between them is written.
 %  (1) Positional games, in three moutures kept distinct:
@@ -113,8 +121,9 @@
 %          (counterexample ours).
 %  p. 21   a) f = eps_t * f read fcheck = eps_t * f.
 %  p. 35   « exp 1 = 0 » read log 1 = 0; the margin's « réciproque ? »
-%          answered (ours). Ex. 2 needs J nilpotent or M of finite type
-%          (counterexample ours).
+%          answered (ours). Ex. 2: the page inserts « J nilpotent », which
+%          the example needs (with J only nil, M of finite type would do;
+%          counterexample ours).
 %  p. 38   (**) for M not of finite type: Hom(G_a, Aut_K(M)) corresponds to
 %          locally nilpotent endomorphisms, not N(End_K(M)); « u_n nuls sauf
 %          un nombre fini » fails (counterexample ours).
@@ -126,7 +135,8 @@
 %  p. 44   Cor: (i)-(iii) do not imply (iv); exp maps nilpotent derivations
 %          onto unipotent automorphisms, a strictly smaller set
 %          (counterexample ours; cf. the page's own « est-il nécessaire ? »).
-%  p. 45   last Cor: a), b) false as stated; true with Theta(I) in I^2 and
+%  p. 45   first Cor: (v) is equivalent to (i)-(iii), not to (iv) (same
+%          counterexample); last Cor: a), b) false as stated; true with Theta(I) in I^2 and
 %          u = id on gr_I(A) (the struck margin (iii')); counterexample ours.
 %  p. 49   St_V read St_{V'}; Omega(V,W) wedge Omega(W) read ... Omega(V).
 %  p. 53   the sign « (-1)^? » fixed in p. 51's normalisation (ours).
@@ -441,7 +451,14 @@ Le théorème est vrai tel quel, sans hypothèse. La démonstration de la page n
 l'établit pourtant qu'en partie.\footnote{La marge de la page 3 porte « S'il
 n'y a pas de partie infinie », la négation étant d'une lecture incertaine :
 c'est l'hypothèse sous laquelle la démonstration de 2°, $\Leftarrow$, est
-correcte.} Elle repose sur un lemme : si $\Sigma$ est gagnante pour $x$, elle
+correcte. Telle qu'elle est écrite, l'égalité 2°) a à gauche
+$(\overline{C}(j) \smallsetminus \overline{C}_0(j)) \cap G(j)$ et à droite
+les $x \in \overline{C}(j)$ tels que $R(x) \subset G(j)$, avec
+$\overline{C}(j) = C \smallsetminus C(j)$ (page 2) : le membre de droite
+contient alors toutes les positions terminales, la clause sur
+$R(x) = \emptyset$ étant biffée. Le « $\smallsetminus \overline{C}_0(j)$ »
+de gauche montre que les positions non terminales sont visées ; on lit les
+deux membres sur elles.} Elle repose sur un lemme : si $\Sigma$ est gagnante pour $x$, elle
 l'est pour toute position d'une partie issue de $x$ et compatible avec
 $\Sigma$ ; en particulier $\Sigma(x) \subset G(j)$ quand $x \in C(j)$.
 
@@ -1328,17 +1345,18 @@ L = \{u \in \mathcal{U} \mid u(M) \subset JM\},
 \qquad
 1 + L = \{u \in \mathcal{U} \mid u \otimes_K K_0 = \mathrm{id}_{M_0}\}.
 \]
-Si $J$ est \emph{nilpotent}, ou si $M$ est de type fini, $L$ vérifie les
-conditions de la remarque et $\exp : L \to 1 + L$ est une
-bijection.\footnote{L'hypothèse n'est pas sur la page, qui dit que « les
-conditions de la remarque sont satisfaites » pour un nilidéal. Une ligne
-illisible de l'exemple 1 commence « mais avec $J$ nilpotent ». Si $J$ est
-seulement nil et $M$ quelconque, un $u \in L$ peut ne pas être nilpotent
-(exemple nôtre) : $K = \mathbb{Q}[t_1, t_2, \ldots]/(t_1^2, t_2^2, \ldots)$,
+Si $J$ est \emph{nilpotent}, $L$ vérifie les conditions de la remarque et
+$\exp : L \to 1 + L$ est une bijection.\footnote{L'hypothèse est sur la
+page : « mais avec $J$ nilpotent » est écrit en interligne et inséré dans
+l'exemple 2 après « comme dans Exemple 1 » (relu sur le fac-similé ; la
+transcription la plaçait d'abord à la fin du NB de l'exemple 1). Elle est
+nécessaire : si $J$ est seulement nil et $M$ quelconque, un $u \in L$ peut
+ne pas être nilpotent (exemple nôtre) : $K = \mathbb{Q}[t_1, t_2, \ldots]/(t_1^2, t_2^2, \ldots)$,
 $J = (t_1, t_2, \ldots)$, $M = K^{(\mathbb{N})}$ de base $(e_k)$, et
 $u(e_k) = t_k e_{k+1}$ ; alors $u^n(e_1) = t_1 \cdots t_n e_{n+1} \neq 0$.
-Pour $M$ de type fini, les coefficients de $u$ sur des générateurs engendrent
-un idéal de type fini formé de nilpotents, donc nilpotent.}
+Pour $M$ de type fini, $J$ nil suffit : les coefficients de $u$ sur des
+générateurs engendrent un idéal de type fini formé de nilpotents, donc
+nilpotent.}
 
 \pagerange{36}{37}
 \subsection*{Groupes formels à un paramètre (pages 36 et 37)}
@@ -1608,7 +1626,10 @@ n'est l'exponentielle d'aucune dérivation nilpotente.\footnote{Exemple nôtre.
 L'interligne au-dessus de (iv) dit « Pour ceci, il suffit que
 $(u - \mathrm{id})^{n+1} = 0$ » : c'est la condition de 2), qui est la bonne.
 Deux conditions (ii') et (iii') de la marge gauche, portant sur
-$\mathrm{gr}_I(A)$, sont biffées et encadrées ; on les retrouve plus bas.}
+$\mathrm{gr}_I(A)$, sont biffées et encadrées ; on les retrouve plus bas.
+Une note en haut à droite, « NB $u$ induit l'identité sur
+$\mathrm{gr}_J(A)$ », est barrée d'un long trait oblique (fac-similé) ;
+elle serait fausse pour le même $u$, puisque $u(e) - e = e \notin J^2 = 0$.}
 
 \textbf{Corollaire} (page 44). Pour un automorphisme $u$ de $A$, les
 conditions (i) $u$ est un opérateur différentiel, (ii) $J$ est nilpotent,
@@ -1619,12 +1640,19 @@ forte ; et $\Theta \mapsto \exp \Theta$ est une bijection des dérivations
 nilpotentes sur les automorphismes unipotents.\footnote{La page énonce
 (i) à (iv) comme équivalentes, et la bijection comme allant sur les
 automorphismes qui sont des opérateurs différentiels. L'exemple ci-dessus
-montre que ces deux énoncés sont faux ; on donne ce qui est vrai.}
+montre que ces deux énoncés sont faux ; on donne ce qui est vrai. Vérifié en
+Lean sur $\mathbb{Q}[e]/(e^2)$ (lean/Grothendieck/RingTheory/Folder68Exponentials.lean,
+\texttt{page44\_cor\_fails}).}
 
 \textbf{Corollaire} (page 45). Si le nilradical $N(A)$ est nilpotent (par
 exemple si $A$ est noethérien), les conditions (i) à (iii) équivalent à : (v)
 $u$ induit l'identité sur $A_{\mathrm{red}}$ ; et si $N(A)^{N+1} = 0$, $u$ est
-alors un opérateur différentiel d'ordre $\leqslant N$.
+alors un opérateur différentiel d'ordre $\leqslant N$.\footnote{La page dit
+« les conditions précédentes », c'est-à-dire (i) à (iv) du corollaire de la
+page 44 ; avec (iv), l'énoncé est faux : l'automorphisme $e \mapsto 2e$ de
+$\mathbb{Q}[e]/(e^2)$, anneau noethérien, induit l'identité sur
+$A_{\mathrm{red}} = \mathbb{Q}$ sans être unipotent (vérifié en Lean,
+\texttt{page45\_cor\_fails}). On l'énonce pour (i) à (iii).}
 
 \textbf{Corollaire} (page 45). Si $A$ est une $K$-algèbre, $K$ une
 $\mathbb{Q}$-algèbre, et $\Theta$ une dérivation nilpotente, $\exp \Theta$
@@ -1746,7 +1774,11 @@ dans b). Sans lui, remarque de l'édition non formalisée, la théorie où
 $\Omega(V) = \{\pm 1\}$, avec action triviale et applications de Stokes
 identiques, vérifierait les autres axiomes sans être isomorphe aux
 orientations usuelles.} L'existence dans b) et c)
-passe par une description des théories en termes de groupes.
+passe par une description des théories en termes de groupes.\footnote{La
+démonstration de la page s'arrête sur deux questions : après l'unicité de
+$\varphi$, « Existence » suivi d'un ajout serré au bord, lu « de $\varphi$ ? »
+(lecture incertaine, fac-similé), puis « Existence d'une théorie de
+l'orientation ? ».}
 
 \pagerange{49}{51}
 \subsection*{Réduction au signe du déterminant (pages 49 et 51)}

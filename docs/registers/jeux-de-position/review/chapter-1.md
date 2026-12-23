@@ -254,3 +254,29 @@ Counts: 75 *faithful*, 10 *faithful with remarks*, 1 *to correct* (68.9).
   alors ce sont des hom. de groupes] » after Th. 2 (p. 36, 68.56).
 - Evidence: our transcription, every page; Book W and Book I where cited above.
 - Action: M4; optionally the three notes.
+
+## Answers
+
+23 December 2026, GAP [#393](https://github.com/Commutator-IO/GrothendieckArchivesProofs/pull/393)
+(squash-merged as `7d0297d`) and the edition commit that adds this section. Each point was checked
+against both transcriptions, the Lean on GAP `origin/main` and, for pp. 3, 9, 35, 44, 45 and 49,
+the facsimile (`archives/raw/68.pdf`, PDF page = our page + 1, the first being the archive's
+cover; viewed only, nothing kept). Our transcription is corrected where the facsimile settles a
+reading (pp. 3, 9, 35, 44, 49; `% Revised:` lines in `batch-01` to `batch-03`), and so is the
+modern reading (pp. 3, 35, 44, 45, 49). Totals: refuted 1 → 3, not formalised 53 → 51.
+
+| Item | Answer |
+|---|---|
+| 68.9, M1 | Accepted. As finally written, the right side of 2° ranges over the `C̄(j) = C ∖ C(j)` of p. 2, which contains `C₀`, and the clause on `R(x) = ∅` is struck: the right side holds every terminal position and the left side none, so the equality fails as soon as `C₀ ≠ ∅` (at every terminal position, not only those outside `G₀(j)`, since the left side excludes `C̄₀(j)` altogether). The left side's « `∖ C̄₀(j)` » shows the non-terminal positions are meant. Recorded in the row, § 3 I and the errata paragraph as a slip, not counted false; *proved* kept. The docstring of `page3` now quotes the page (right side `{x ∈ C̄(j) ∣ R(x) ⊆ G(j)}`) and says how it is read; that of `opp` and the § 2 line say that `Game.opp` is the `C̄(j)` of p. 23. Nothing renamed. On the facsimile, the blue « `∖ C₀(j)` » of 1° is on the right side, as Book W reads (M5 a). |
+| 68.54, M3 | Accepted, settled by the facsimile. « mais avec `J` nilpotent, » is written in the interline above « `M` un `K`-module », ends with a comma, and a stroke inserts it after « comme dans Exemple 1, »: it belongs to Exemple 2 (Book I's placement; the word « avec » is ours, uncertain). The example is stated with its hypothesis and is right (`J^n = 0` gives `L^n = 0`). Row: assumption « `J` nilpotent » and the note; *not formalised* kept. Our transcription moves the words into Exemple 2; the modern reading withdraws its departure (the hypothesis is the page's) and keeps its example as the reason it is needed. |
+| 68.70, M2 | Accepted; *not formalised* → *refuted*. The first Corollary of p. 45 extends « les conditions précédentes », (i)–(iv) of p. 44, unstruck on the facsimile and in both transcriptions. `page45_cor_fails` (`68, 45`): on `ℚ[ε]` (noetherian, `N(A)² = 0`), `u(a + bε) = a + 2bε` is a ring automorphism, `u(a) − a` is nilpotent for all `a` (v), and `u` is not `exp Θ` for any nilpotent derivation (`not_exists_exp_eq_twice`: `exp Θ − 1` would be nilpotent, `u − 1` fixes `ε`). The same `u` refutes 68.69 (`page44_cor_fails`, `68, 44`: `J² = 0`), *not formalised* → *refuted*; the errata list both, and its paragraph no longer names p. 44. The modern reading states the p. 45 Corollary for (i)–(iii) and now says so in a footnote. |
+| 68.67 | Accepted. The interline above (iv) makes it a sufficient condition (his answer to « est-il nécessaire ? »), now in the Notes, with the struck top-right NB (M4). |
+| 68.47 | Accepted, by a Lean statement. `page33_union` (`68, 33`): under the hypotheses of the second part, `G ∪ P = C` and `G₀(j) ∪ G₀(j') = C₀`. Added to the Lean column and § 3 III. |
+| 68.13 | Settled by the facsimile: the margin reads « Si `x ∈ C₀`, », as Book W. Note on the row; our transcription corrected. |
+| 68.22, 68.27, 68.56, M8 | Accepted: the three forms of `f ∼ f'` (68.22), the symmetry of « prétassé » for commutative `G` (68.27) and the NB that the maps of Th. 2 are homomorphisms for commutative `𝒰` (68.56) are in the Notes. No row added: each is a clause of a statement already counted. |
+| 68.32, M6 | Accepted. The note on `superlevel_mem` moves to 68.22, the row of p. 18 that it is tagged for (it answers no statement there either). The Literature file is called « AI-produced and checked by no person » in the chapter header, § 3 II, § 5 item 5, the notes and the README. |
+| 68.74 | Accepted: the Notes say that the first case of the NB is a case of `page47` given 1), which the NB presupposes. |
+| 68.77, M7 | Accepted: the Notes and § 3 VI–VII say that the « Cor. » makes `Theory` equivalent to the page's notion, and that the theorems are not empty because the usual orientations satisfy every axiom (classical; no `Theory` is built in Lean). Proving the « Cor. » and building the standard model are left open (#365, step 3). *Partial* kept. |
+| 68.81 | Settled by the facsimile: after « Existence » a short addition at the edge, read « de `φ` » (uncertain), and a « ? », as Book W. The Notes say it is his own question on the existence half of b), which `canonical` proves; our transcription and the modern reading corrected. |
+| M4 | Settled by the facsimile: the top-right NB « `u` induit l'identité sur `gr_J(A)` » is crossed by a long oblique line. It is struck, as ours reads (Book I reads it unstruck). Added to the struck list of § 4; no row. Unstruck it would be false (`u(ε) − ε = ε ∉ J² = 0`). |
+| M5 | Accepted: (a) p. 3, (b) p. 9, (c) p. 35, (d) p. 44, (e) p. 49 and the p. 45 « `∀` / `u` » are rows of review/transcriptions.md, each with the facsimile's verdict where it was viewed. (a) Book W; (b) Book W; (c) Book I's placement; (d) ours; (e) Book W. |

@@ -25,7 +25,8 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    33, 45. Read only.
 3. Our modernised reading, `transcripts/68/68.modern.tex`: it explains and corrects, and never
    replaces the statement.
-4. The facsimile, `archives/batches/68/`, consulted for pp. 12, 33 and 45.
+4. The facsimile, `archives/batches/68/`, consulted for pp. 12, 33 and 45, and for the review's
+   answers on pp. 3, 9, 35, 44, 45 and 49 (view only).
 5. The findings of the edition on folder 68 (`src/content/findings.ts`):
    `68-orientation-stokes-axioms`, whose Lean (`Folder68.lean`) predates this register, and
    `68-games-redactions-order`.
@@ -38,7 +39,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Games of position, and the other subjects | 68 | [chapter-1-position-games.md](chapter-1-position-games.md) | [`Grothendieck/Combinatorics/Folder68Games.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder68Games.lean), [`Grothendieck/RingTheory/Folder68Exponentials.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder68Exponentials.lean), [`Grothendieck/AlgebraicTopology/Folder68.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicTopology/Folder68.lean), and the Literature check [`Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean) |
+| 1. Games of position, and the other subjects | 68 | [chapter-1-position-games.md](chapter-1-position-games.md) | [`Grothendieck/Combinatorics/Folder68Games.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder68Games.lean), [`Grothendieck/RingTheory/Folder68Exponentials.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder68Exponentials.lean), [`Grothendieck/AlgebraicTopology/Folder68.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicTopology/Folder68.lean), and the Literature check [`Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean), on a paper that is AI-produced and checked by no person (a check, never evidence) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -56,14 +57,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #362, 23 December 2026);
+Counted from the status table of chapter 1 (GAP #362, #393, 23 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 68 | 28 | 1 | 1 | 3 | 53 | · | · | · | · | · | 86 |
-| **Total** | **28** | **1** | **1** | **3** | **53** | **·** | **·** | **·** | **·** | **·** | **86** |
+| 68 | 28 | 1 | 3 | 3 | 51 | · | · | · | · | · | 86 |
+| **Total** | **28** | **1** | **3** | **3** | **51** | **·** | **·** | **·** | **·** | **·** | **86** |
 
 ## Errata and review
 
@@ -71,7 +72,8 @@ chapter.
   change a statement.
 - [review/transcriptions.md](review/transcriptions.md): where our transcription and the second
   differ on a statement, and which reading was kept.
-- The fresh-reader review of chapter 1 (#365, step 2) is not yet done.
+- [review/chapter-1.md](review/chapter-1.md): the fresh-reader review of chapter 1 (#365,
+  step 2) and its answers (step 3).
 
 ## Checking
 
