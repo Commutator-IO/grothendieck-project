@@ -7,7 +7,7 @@ second, independent transcription (Book IV of an independent edition,
 neither checked throughout by a person; the second is AI-produced and is a check, not evidence.
 Listed: disagreements on a symbol, a word or a passage that bears on a statement of
 [chapter 1](../chapter-1-folder-84.md), on the pages compared for this register (pp. 3, 18, 35,
-38, 54, 63, 91, 119, 120, 171). Where the facsimile was viewed (view only, nothing cropped into the
+38, 54, 63, 91, 119, 120, 171; p. 104 against the facsimile only). Where the facsimile was viewed (view only, nothing cropped into the
 edition) the row says so; a correction of our transcription found that way is noted here for its
 next revision, the transcription itself being revised only through its own review queue.
 [Back to the register](../README.md).
@@ -24,6 +24,7 @@ next revision, the transcription itself being revised only through its own revie
 | 84, 63 (84.95) | boxed « $4c_1c_1$ » | boxed « $4c_1c_1$ » | Both: a slip (errata). |
 | 84, 91 (84.124) | « $X_1 \wedge X_2$ est étale ssi $X_1 \star X_2$ l'est » | « … ssi $X_1$ et $X_2$ le sont » | Second. Facsimile viewed (200 dpi): « $X_1 \,\&\, X_2$ le sont ». Our line to revise at the next revision of `batch-05.fr.tex`. |
 | 84, 91 (84.125) | « est fid.\ plat, \ill{} » | « est fid. plat, sauf » | Second. Facsimile viewed: « sauf » ends the sheet; the sentence goes on to p. 92, which he struck. *Reading to check* for what the exception is. |
+| 84, 104 (84.136) | margin NB « $\mathrm{Tr}\, \sigma_1 \otimes \mathrm{id}_{A_2}(\xi) = \mathrm{Tr}(\bar{\xi})$ » | not compared | Facsimile viewed (220 dpi, 23 December 2026): a bar stands over « $\mathrm{Tr}(\xi)$ », followed by « $= \sigma_A \mathrm{Tr}(\xi)$ »; then « $\mathrm{Tr}(\bar\xi) = \mathrm{Tr}(\xi)$ ». Read $\mathrm{Tr}((\sigma_1 \otimes \mathrm{id})\xi) = \overline{\mathrm{Tr}(\xi)}$, which holds (`relTrace_sig1`); with $\mathrm{Tr}(\bar\xi)$ it would not. Relu sur le fac-similé: our line to revise at the next revision of `batch-06.fr.tex`. |
 | 84, 119 (84.149) | b) « $k \to \Gamma(X_J, \mathcal{O}_{X_J})$ ($\simeq k^J$) est injectif » | the same | Both: the slip of b) is his (errata). |
 | 84, 120 (84.149) | « le noyau de $k \to \Gamma(X_J, \mathcal{O}_{X_J}) \simeq k^J$ » | the same | Both: the slip of b) recurs in the proof (errata). |
 | 84, 171 (84.172) | margin « injectif sauf si car. 2 et $b_1 = b_2 = 0$ » (in the text) | the same, as a margin beside $A \to A_1 \otimes A_2$ | Same reading. |
