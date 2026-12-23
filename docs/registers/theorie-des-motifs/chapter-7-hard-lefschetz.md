@@ -384,9 +384,8 @@ $L^{n-i}$ satisfies it; hard Lefschetz for $X$ is the hypothesis (6.3).
 \sum_{0 \le i \le 2n}p^X_i = (\Lambda_XL_X + L_X\Lambda_X) - \mathrm{id}_X + p^X_n$;
 $T_X = \mathrm{id}_X + \varphi_*\Lambda_Y\varphi^*$; $L_X^2\Lambda_X + 2L_X\Lambda_XL_X +
 \Lambda_XL_X^2 = L_XT_X + T_XL_X$.
-**Lean:** `sommeExtremites`, `formule_cinq`, `formule_sept` in `Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`. Status: *partial*. The second
-equality of (5) and the deduction of (7) from (5) and (3) are proved; the first equality of (5)
-is 16.37.
+**Lean:** `sommeExtremites`, `formule_cinq`, `formule_sept` in `Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`; `SectionHyperplane.formule_cinq_section`, `SectionHyperplane.formule_q`, `SectionHyperplane.formule_T`, `SectionHyperplane.formule_sept_section` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *proved*, from the hypotheses (H1) hard Lefschetz for $X$ and $Y$, (H2) $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$, (H3) weak Lefschetz ($\varphi^*$ bijective in degrees $\le n - 2$), the setting of the page; that a smooth hyperplane section satisfies them is not formalised (GAP #353, A1–A3, #366). The
+first equality of (5) is `formule_cinq_section`; (7) follows with $T_X = \mathrm{id}_X + \varphi_*\Lambda_Y\varphi^*$ as defined in (6).
 
 **16.32 — Corollaire (p. 32).** $(A(X \times X)$ and $C(Y))$ implies $C(X)$; margin: $A^0(X
 \times X)$ suffices.
@@ -395,14 +394,14 @@ the identity (7) it rests on is `formule_sept`.
 
 **16.33 — Prop. (p. 33).** $P^i(X) \xrightarrow{\sim} P^i(Y)$ for $i \le n - 2$,
 $P^{n-1}(X) \hookrightarrow P^{n-1}(Y)$, $P^i(X) = \operatorname{Ker}\varphi^i$ for $i \ge n$.
-**Lean:** none. Status: *not formalised: it needs a smooth hyperplane section, weak Lefschetz and the decomposition of $H^*(Y)$, which Mathlib does not have*. From weak and hard Lefschetz (his diagrams).
+**Lean:** `SectionHyperplane.primitifs_section`, `SectionHyperplane.φl_bijOn`, `SectionHyperplane.noyaux_images` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *proved*, from the hypotheses (H1) hard Lefschetz for $X$ and $Y$, (H2) $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$, (H3) weak Lefschetz ($\varphi^*$ bijective in degrees $\le n - 2$), the setting of the page; that a smooth hyperplane section satisfies them is not formalised (GAP #353, A1–A3, #366). $P^i(N) = \varphi^*P^i(M)$ for $i \le n - 2$ and $\varphi^*$ injective on each $L^\beta P^i(M)$, $i + \beta \le n - 1$; $P^{n-1}(N) = \varphi^*P^{n-1}(M) \oplus E$; $\operatorname{Ker}\varphi^* = \operatorname{Ker}L_X$ is the sum of the tops ($P^i(X)$, $i \ge n$, in the page's indexing); $\varphi_* : H^j(Y) \to H^{j+2}(X)$ bijective for $j \ge n$ (his second diagram).
 
 **16.34 — The decomposition of $H^*(Y)$ (pp. 33–35).** $\varphi^*$ is an isomorphism on the
 bihomogeneous pieces except $P^{n-1}$; the cokernel is $E^{n-1} = P^{n-1}(Y)/\operatorname{Im}
 P^{n-1}(X) \simeq \operatorname{Ker}(\varphi_* : H^{n-1}(Y) \to H^{n+1}(X))$; $H^*(Y) \simeq
 \bigoplus_{i+j \le n-1}L^j_XP^i(X) \oplus E^{n-1}$, on which $\varphi_*$ is $L_X$ on the first part
 and zero on $E^{n-1}$.
-**Lean:** none. Status: *not formalised: it needs a smooth hyperplane section, weak Lefschetz and the decomposition of $H^*(Y)$, which Mathlib does not have*. Book II reads three « Cor » where ours reads « Car »
+**Lean:** `SectionHyperplane.primitifs_section`, `SectionHyperplane.decomposition_milieu`, `SectionHyperplane.projE_spec` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *proved*, from the hypotheses (H1) hard Lefschetz for $X$ and $Y$, (H2) $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$, (H3) weak Lefschetz ($\varphi^*$ bijective in degrees $\le n - 2$), the setting of the page; that a smooth hyperplane section satisfies them is not formalised (GAP #353, A1–A3, #366). $E$ is taken as $\operatorname{Ker}(\varphi_* \mid H^{n-1}(Y))$, the complement of $\operatorname{Im}\varphi^*$ in degree $n - 1$; it is the whole of $\operatorname{Ker}\varphi_*$, and $H^*(Y) = \operatorname{Im}\varphi^* \oplus E$. Book II reads three « Cor » where ours reads « Car »
 (Divergence 10).
 
 **16.35 — Corollaire and projection formulas (p. 35).** $\operatorname{Ker}\varphi_* \simeq
@@ -410,26 +409,24 @@ E^{n-1}$, $\operatorname{Im}\varphi_* = \operatorname{Im}L_X = \bigcap_{i \le n}
 \operatorname{Ker}p^X_i$; $p^X_i\varphi_* = 0$ ($i \le n$), $p^X_j\varphi_* =
 \varphi_*p^Y_{j-2}$ ($j \ge n+1$); $\varphi^*L_X = L_Y\varphi^*$, $L_X\varphi_* = \varphi_*L_Y$,
 $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$.
-**Lean:** none. Status: *not formalised: it needs a smooth hyperplane section, weak Lefschetz and the decomposition of $H^*(Y)$, which Mathlib does not have*. The projection formula and $\gamma(Y) = \xi_X$ are hypotheses
-in `Folder16Problem5.lean`; $\varphi_*\varphi^* = L_X$, $L_X\varphi_* = \varphi_*L_Y$ and
-$p^X_n\varphi_* = 0$ are hypotheses of `formule_encadree_q` and `formule_page_41`.
+**Lean:** `SectionHyperplane.noyaux_images`, `SectionHyperplane.bas_φl_apply`, `SectionHyperplane.φs_L_apply`, `SectionHyperplane.L_φl_apply`, `SectionHyperplane.projE_spec` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *partial*, from the hypotheses (H1) hard Lefschetz for $X$ and $Y$, (H2) $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$, (H3) weak Lefschetz ($\varphi^*$ bijective in degrees $\le n - 2$), the setting of the page; that a smooth hyperplane section satisfies them is not formalised (GAP #353, A1–A3, #366). $\operatorname{Ker}\varphi_* = E$, $\operatorname{Im}\varphi_* = \operatorname{Im}L_X = \bigcap_{i \le n}\operatorname{Ker}p^X_i$, $p^X_i\varphi_* = 0$ ($i \le n$) and the commutations are proved; $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$ are (H2); $p^X_j\varphi_* = \varphi_*p^Y_{j-2}$ ($j \ge n + 1$) is not formalised. The projection formula and $\gamma(Y) = \xi_X$ are hypotheses
+in `Folder16Problem5.lean`.
 
 **16.36 — $L_Y$, $\Lambda_Y$ through the identification (p. 37).** $\Lambda_Y$ vanishes on
 $E^{n-1}$ and agrees with $\Lambda_X$ elsewhere; $\varphi_*\Lambda_Y = \Lambda_X\varphi_*$, then
 refined to $\varphi_*\Lambda_Y = (\mathrm{id} - \sum_{i \le n-1}p^i_X)\Lambda_X\varphi_*$;
 $\Lambda_Y\varphi^* = \varphi^*\Lambda_X(\mathrm{id} - \sum_{j \ge n+1}p^j_X)$.
-**Lean:** none. Status: *not formalised: it needs a smooth hyperplane section, weak Lefschetz and the decomposition of $H^*(Y)$, which Mathlib does not have*. The last formula is the hypothesis named h37 in
-`formule_encadree_q` and `formule_encadree`. The first line of the list is partly illegible.
+**Lean:** `SectionHyperplane.lambda'_projE`, `SectionHyperplane.lambda'_comp_φs`, `SectionHyperplane.φl_comp_lambda'` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *proved*, from the hypotheses (H1) hard Lefschetz for $X$ and $Y$, (H2) $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$, (H3) weak Lefschetz ($\varphi^*$ bijective in degrees $\le n - 2$), the setting of the page; that a smooth hyperplane section satisfies them is not formalised (GAP #353, A1–A3, #366), for the refined formulas: $\Lambda_Y$ and $L_Y$ vanish on $E$, $\Lambda_Y\varphi^* = \varphi^*\Lambda_X(\mathrm{id} - \sum_{j \ge n+1}p^j_X)$ (the hypothesis h37 of `formule_encadree_q`, now derived) and $\varphi_*\Lambda_Y = (\mathrm{id} - \sum_{i \le n-1}p^i_X)\Lambda_X\varphi_*$, which refines his first $\varphi_*\Lambda_Y = \Lambda_X\varphi_*$. The other formulas of p. 37 ($\varphi^*\Lambda_Xp^j_X = p^{j-2}_Y\varphi^*\Lambda_X$, $p^i_X\Lambda_X\varphi^* = \Lambda_X\varphi^*p^i_Y$) are not formalised. The first line of the list is partly illegible.
 
 **16.37 — The boxed formula (p. 39).** $\varphi_*\Lambda_Y\varphi^* = q = \mathrm{id}_X -
 \sum_{j}p^j_X$, $\varphi_*\Lambda^m_Y\varphi^* = q\Lambda^{m-1}_Xq$, $\varphi^*\Lambda_X\varphi_* =
 \mathrm{id}_Y - p_E$, hence $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$.
-**Lean:** `formule_encadree_q`, `formule_encadree` in `Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`. Status: *partial*. His derivation is
+**Lean:** `formule_encadree_q`, `formule_encadree` in `Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`; `SectionHyperplane.lambda_eq`, `SectionHyperplane.formule_q`, `SectionHyperplane.formule_pow`, `SectionHyperplane.formule_projE` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *proved*, from the hypotheses (H1) hard Lefschetz for $X$ and $Y$, (H2) $\varphi_*\varphi^* = L_X$, $\varphi^*\varphi_* = L_Y$, (H3) weak Lefschetz ($\varphi^*$ bijective in degrees $\le n - 2$), the setting of the page; that a smooth hyperplane section satisfies them is not formalised (GAP #353, A1–A3, #366): $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$ by uniqueness of the system of $L_Y$, $\varphi_*\Lambda^{k+1}_Y\varphi^* = q\Lambda^k_Xq$ for all $k$, $\varphi^*\Lambda_X\varphi_* = \mathrm{id}_Y - p_E$ with $p_E$ the projector onto $E$ along $\operatorname{Im}\varphi^*$. Before #366, his derivation was
 proved: from $\varphi_*\varphi^* = L_X$ and the formula of p. 37, $\varphi_*\Lambda_Y\varphi^* = q$;
 from it, $\varphi^*\Lambda_X\varphi_* = \mathrm{id}_Y - p_E$ and $\Lambda_Yp_E = 0$ (hypotheses),
 $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$, using $p^X_j\Lambda_X = 0$ ($j \ge n$). The formulas
 of p. 37 and $\varphi^*\Lambda_X\varphi_* = \mathrm{id}_Y - p_E$ rest on the decomposition of
-$H^*(Y)$ (16.34, 16.36); the formula for $\Lambda^m_Y$ is not formalised.
+$H^*(Y)$ (16.34, 16.36), now derived.
 
 **16.38 — « Donc $C(X)$ implique $C(Y)$ » (p. 39).** « équivaut à » struck, « implique » written.
 **Lean:** `C_X_implique_C_Y` in `Grothendieck/AlgebraicGeometry/Folder16Formulaire.lean`. Status: *partial*. With « algebraic » a class of maps stable
@@ -438,7 +435,7 @@ $\Lambda_Y$ algebraic; the hypotheses are those of 16.37.
 
 **16.39 — $\varphi_*p^{i,j}_Y\varphi^* = p^{i,j+1}_X$ (p. 39).** Hence $D(Y)$ makes the
 $p^{i,j}_X$ with $j \ge 1$ algebraic; only the $p^i_X$ remain; « Mais ».
-**Lean:** none. Status: *reading to check*. As written the left side maps $L^j_XP^i$ to
+**Lean:** `SectionHyperplane.section_projecteur` (as written, the left side is $L_Xp^{i,j}_X$), `SectionHyperplane.section_projecteur_page` ($\Lambda_Y$ inserted, $i + j < n - 1$: $p^{i,j+1}_X$), `SectionHyperplane.section_projecteur_page_sommet` ($i + j = n - 1$: $0$), `SectionHyperplane.section_projecteur_lambda` in `Grothendieck/AlgebraicGeometry/Folder16HyperplaneSection.lean`. Status: *reading to check*. As written the left side maps $L^j_XP^i$ to
 $L^{j+1}_XP^i$ and is not a projector; both transcriptions mark an insertion « $L$ ? » (Book II « $L$ »
 or « $\Lambda$ ») between $p^{i,j}_Y$ and $\varphi^*$; Book II reads the range $i + j < n - 1$, ours
 $\le n - 1$. With $\Lambda_Y$ inserted, $\varphi_*p^{i,j}_Y\Lambda_Y\varphi^* = p^{i,j+1}_X$ (checked
@@ -703,15 +700,15 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.28 | 28 | Ex. | orbits under $u$ infinite | $\dim V \ge 4$ | — | not formalised | Interrupted sketch. |
 | 16.29 | 32 | Formulaire A) | images, kernels of $L_X$, $\Lambda_X$ | hard Lefschetz | `DecompositionPrimitive.bas_mul_L`, `DecompositionPrimitive.lambda_mul_bas`, `mem_range_L_iff`, `lambda_apply_eq_zero_iff` | proved | From (6.7) and the degree. |
 | 16.30 | 32 | Formulaire B) (4) | $\Lambda_XL_X$, $L_X\Lambda_X$ | — | `mul_pseudoInverse`, `pseudoInverse_mul` | proved | = (6.7). |
-| 16.31 | 32 | Formulaire C) (5)–(7) | $\varphi_*\Lambda_Y\varphi^*$, $T_X$ | — | `formule_cinq`, `formule_sept` | partial | First equality of (5) is 16.37. |
+| 16.31 | 32 | Formulaire C) (5)–(7) | $\varphi_*\Lambda_Y\varphi^*$, $T_X$ | (H1)–(H3) | `formule_cinq`, `formule_sept`, `SectionHyperplane.formule_cinq_section`, `SectionHyperplane.formule_T`, `SectionHyperplane.formule_sept_section` | proved | From (H1)–(H3) (#366). |
 | 16.32 | 32 | Corollaire | $A(X\times X) \wedge C(Y) ⇒ C(X)$ | — | — | not formalised | Hyperplane sections, cycles on $X \times X$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
-| 16.33 | 33 | Prop. | $P^i(X)$ vs $P^i(Y)$ | weak, hard Lefschetz | — | not formalised | Weak Lefschetz not in Mathlib. |
-| 16.34 | 33–35 | (Cor., Book II) | $H^*(Y)$ and $E^{n-1}$ | — | — | not formalised | « Cor » / « Car »; decomposition of $H^*(Y)$. |
-| 16.35 | 35 | Corollaire | $\operatorname{Ker}\varphi_*$, $\operatorname{Im}\varphi_*$, projection formulas | — | — | not formalised | Used as hypotheses on pp. 37–41. |
-| 16.36 | 37 | A) | $L_Y$, $\Lambda_Y$ via the identification | — | — | not formalised | A hypothesis of 16.37. |
-| 16.37 | 39 | boxed | $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$ | — | `formule_encadree_q`, `formule_encadree` | partial | From the formulas of p. 37. |
+| 16.33 | 33 | Prop. | $P^i(X)$ vs $P^i(Y)$ | weak, hard Lefschetz | `SectionHyperplane.primitifs_section`, `SectionHyperplane.φl_bijOn`, `SectionHyperplane.noyaux_images` | proved | (H1)–(H3) as hypotheses; geometry not formalised (#366). |
+| 16.34 | 33–35 | (Cor., Book II) | $H^*(Y)$ and $E^{n-1}$ | (H1)–(H3) | `SectionHyperplane.primitifs_section`, `SectionHyperplane.decomposition_milieu`, `SectionHyperplane.projE_spec` | proved | « Cor » / « Car »; $E$ as $\operatorname{Ker}\varphi_*$ (#366). |
+| 16.35 | 35 | Corollaire | $\operatorname{Ker}\varphi_*$, $\operatorname{Im}\varphi_*$, projection formulas | (H1)–(H3) | `SectionHyperplane.noyaux_images`, `SectionHyperplane.bas_φl_apply`, `SectionHyperplane.projE_spec` | partial | $p^X_j\varphi_* = \varphi_*p^Y_{j-2}$ not formalised (#366). |
+| 16.36 | 37 | A) | $L_Y$, $\Lambda_Y$ via the identification | (H1)–(H3) | `SectionHyperplane.lambda'_projE`, `SectionHyperplane.lambda'_comp_φs`, `SectionHyperplane.φl_comp_lambda'` | proved | Refined formulas; two formulas of the list not formalised (#366). |
+| 16.37 | 39 | boxed | $\Lambda_Y = \varphi^*\Lambda_X^2\varphi_*$ | (H1)–(H3) | `formule_encadree_q`, `formule_encadree`, `SectionHyperplane.lambda_eq`, `SectionHyperplane.formule_pow`, `SectionHyperplane.formule_projE` | proved | By `Systeme.unique` (#366). |
 | 16.38 | 39 | — | $C(X) ⇒ C(Y)$ | — | `C_X_implique_C_Y` | partial | « implique » over « équivaut à ». [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
-| 16.39 | 39 | — | $\varphi_*p^{i,j}_Y\varphi^* = p^{i,j+1}_X$ | $D(Y)$ | — | reading to check | True with $\Lambda_Y$ inserted and $i + j < n - 1$ (Book II); false for $i + j = n - 1$ or with $L_Y$. |
+| 16.39 | 39 | — | $\varphi_*p^{i,j}_Y\varphi^* = p^{i,j+1}_X$ | $D(Y)$ | `SectionHyperplane.section_projecteur`, `SectionHyperplane.section_projecteur_page`, `SectionHyperplane.section_projecteur_page_sommet` | reading to check | True with $\Lambda_Y$ inserted and $i + j < n - 1$ (Book II); false for $i + j = n - 1$ or with $L_Y$. |
 | 16.40 | 41 | — | $C(X) \iff C(Y) \wedge A^0(X \times Y)$; descent | — | `formule_page_41` | partial | Identity proved; equivalences not. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.41 | 44 | Proposition | (i)–(iv bis) | $X$ polarised | — | not formalised | Cycles on products. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.42 | 44–45 | Corollaire | (v), (vi) | — | — | not formalised | Rests on 16.41. |
