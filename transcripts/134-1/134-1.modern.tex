@@ -35,7 +35,8 @@
 %    object undefined, so a definition is supplied: E'(M,N) is the truncated
 %    mapping spectrum computed over the sphere rather than over Z. That
 %    definition is ours, it is flagged as ours, and everything the letter
-%    asserts about E' is then a theorem rather than a heuristic.
+%    asserts about E' is then a theorem rather than a heuristic, except the
+%    exactness of (*) on the right (revision of 2026-12-24 below).
 %
 % 2. Page 4 says E'(M,N) has "les invariants H^i ... ceux de E(M,N) en degré
 %    i ≠ 2" (the first transcription read "i+2", which would have been false).
@@ -61,6 +62,9 @@
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-24 — p. 5, footnote on the « argument universel »: the
 %   construction stops at M free; the passage to general M by a resolution, false, is removed, with the
 %   counterexample and the letter to Breen of 5 February 1975 (#35).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-24 — the résumé says that the « argument universel » was
+%   withdrawn; p. 4, the exactness on the right is no longer said to follow from the truncation: the
+%   sequence goes on to Ext^3(M, N), and pp. 3-4 say so where (T) is derived.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -115,7 +119,12 @@ coefficients universels, et elle joue le même rôle : elle mesure d'un seul
 coup ce qu'on perd en travaillant dans le monde plus rigide.
 
 Grothendieck dit ensuite savoir démontrer que tout signe se réalise
-effectivement, ce qui n'a rien d'évident : l'obstruction vit a priori dans un groupe de cohomologie de degré $3$, et un argument « universel » la tue. Il termine par
+effectivement, ce qui n'a rien d'évident : l'obstruction vit a priori dans un
+groupe de cohomologie de degré $3$, et un argument « universel », qu'il ne donne
+pas, prouverait qu'elle est nulle. Il retire cet argument cinq mois plus tard,
+dans une lettre à Breen du 5 février 1975, et l'énoncé est faux en général :
+certains signes ne se réalisent pas, et la suite $(*)$ perd alors son
+exactitude à droite. Il termine par
 un exemple qui est la raison d'être de tout le reste : lorsque $M$ et $N$ sont
 les groupes $K^{0}$ et $K^{1}$ d'un anneau, le signe est l'échange de deux
 copies d'un même module, c'est-à-dire une matrice de permutation de
@@ -280,8 +289,8 @@ exprimer, à savoir le $2$-champ de Picard strict formé des $1$-champs de
 Picard non nécessairement stricts, « en admettant que la théorie pour les
 $1$-champs de Picard stricts s'étend aux $2$-champs de Picard stricts (ce qui
 pour moi ne fait guère de doute) ». Cette lecture en donne une définition,
-qui est la nôtre, et sous laquelle tout ce que la lettre affirme devient
-démontrable :
+qui est la nôtre, et sous laquelle ce que la lettre affirme se démontre, à
+l'exception de l'exactitude à droite de $(*)$ :
 \[ E'(M,N) \;=\; \tau_{\leq 2} \, R\underline{\mathrm{Hom}}_{\mathbb{S}}(HM, HN), \]
 le complexe de morphismes calculé dans les faisceaux de spectres sur $X$,
 c'est-à-dire au-dessus de la sphère $\mathbb{S}$ et non plus au-dessus de
@@ -319,7 +328,7 @@ ce que la page écrit et qui ne dit pas ce que la page veut dire. La page
 dessine le triangle sans indiquer le décalage sur la flèche de retour ; le
 « $[1]$ » porté ci-dessus est le nôtre.}
 
-\subsection*{Pourquoi il est vrai}
+\subsection*{D'où il vient}
 
 Le calcul, dans le langage de la définition adoptée, tient en trois lignes.
 Comme $HN$ est un module sur $H\mathbb{Z}$, l'adjonction donne
@@ -339,7 +348,10 @@ terme du triangle devient
 \[ \tau_{\leq 2} \, R\underline{\mathrm{Hom}}(M/2M, N)[-2] \;=\;
    \underline{\mathrm{Hom}}(M/2M, N)[-2] \;=\;
    \underline{\mathrm{Hom}}(M, {}_2 N)[-2] . \]
-C'est $(T)$.\footnote{On notera au passage pourquoi $(*)$ n'est pas
+C'est le triangle $(T)$ de la lettre, à une réserve près : tronquer les trois
+termes d'un triangle distingué ne donne pas toujours un triangle distingué. Ici
+le défaut porte sur l'exactitude à droite, et la section suivante le
+précise.\footnote{On notera au passage pourquoi $(*)$ n'est pas
 manifestement scindée. Le morphisme d'unité $HM \to H\mathbb{Z} \wedge HM$
 scinde $\mu$, mais il n'est pas $H\mathbb{Z}$-linéaire : la structure de
 module de la source est celle de $HM$, celle du but celle du facteur de
@@ -363,20 +375,26 @@ et en degré $2$ la suite exacte
    \longrightarrow \underbrace{\underline{H}^2\bigl(E'(M,N)\bigr)}_{P(M,N)}
    \xrightarrow{\ \sigma\ } \underline{\mathrm{Hom}}(M, {}_2 N)
    \longrightarrow 0 . \]
-L'exactitude à droite est gratuite, et c'est la troncature qui la donne :
-$\underline{H}^3(E) = 0$ parce que $E$ est tronqué en degré
-$2$.\footnote{La page 4 dit que
+L'exactitude à droite suppose que $(T)$ soit un triangle distingué, et le calcul
+de la section précédente ne le donne pas. Avant troncature, la suite exacte
+longue est
+\[ 0 \longrightarrow \underline{\mathrm{Ext}}^2(M,N) \longrightarrow P(M,N)
+   \xrightarrow{\ \sigma\ } \underline{\mathrm{Hom}}(M, {}_2N)
+   \longrightarrow \underline{\mathrm{Ext}}^3(M,N) , \]
+de sorte que $\sigma$ n'est surjectif que si la dernière flèche est nulle. C'est
+le cas sur le topos ponctuel, où $\mathrm{Ext}^3 = 0$ ; ce ne l'est pas en
+général, comme le montre le contre-exemple cité à la page 5.\footnote{La page 4 dit que
 $E'(M,N)$ « est un complexe dont les invariants $\underline{H}^i$ sont ceux de
 $E(M,N)$ en degré $i \neq 2$, et qui en degré 2 donne lieu à une suite
-exacte » : c'est exactement l'énoncé ci-dessus. La première transcription
+exacte » : c'est la suite $(*)$ ci-dessus. La première transcription
 lisait « en degré $i+2$ », ce qui aurait été faux ; le signe est un signe
 d'égalité barré (révision du 5 décembre 2026 sur le fac-similé, passe machine
 non vérifiée par un lecteur).}
 
 La lecture est celle-ci, et c'est tout le contenu de la lettre : classer un
 champ de Picard épinglé par $M$ et $N$, c'est classer un champ strict --- une
-classe dans $\underline{\mathrm{Ext}}^2(M,N)$ --- et choisir un signe. Rien
-d'autre ne se cache entre les deux.
+classe dans $\underline{\mathrm{Ext}}^2(M,N)$ --- et choisir un signe parmi ceux
+qui se réalisent.
 
 Grothendieck ajoute que $(*)$ « se construit en tout cas canoniquement à la
 main », indépendamment de $(T)$ : le terme médian est le faisceau des champs
