@@ -32,6 +32,13 @@ interface Check {
   exact?: boolean;
   ctx?: { before: string; after: string };
   heard?: { who: string; text: string }[];
+  /** For a pointed question on a journal page: where to look, the two readings, and the frame of the
+   * words (left, top, right, bottom, as fractions of the page) on the image of that page. */
+  where?: string;
+  ours?: string;
+  alternative?: string;
+  box?: [number, number, number, number];
+  image?: string;
 }
 interface Doc {
   id: string;
@@ -290,6 +297,109 @@ function Hearing({
   );
 }
 
+/** The page image with the words in question framed: zoomed on them, or whole. */
+function Framed({ src, box, zoomed }: { src: string; box: [number, number, number, number]; zoomed: boolean }) {
+  const [ratio, setRatio] = useState(1.41);
+  const [x0, y0, x1, y1] = box;
+  // The view spans the frame and some context: at least two fifths of the page's width.
+  const w = zoomed ? Math.min(1, Math.max(0.4, x1 - x0 + 0.2)) : 1;
+  const left = Math.min(1 - w, Math.max(0, (x0 + x1) / 2 - w / 2));
+  const h = zoomed ? Math.min(1, Math.max((w / ratio) * 0.4, y1 - y0 + 0.05)) : 1;
+  const top = Math.min(1 - h, Math.max(0, (y0 + y1) / 2 - h / 2));
+  const pct = (v: number) => `${v * 100}%`;
+  return (
+    <div className="relative w-full overflow-hidden rounded-md border border-ink-200 bg-white" style={{ aspectRatio: `${w} / ${h * ratio}` }}>
+      <img
+        src={src}
+        alt="Page du journal"
+        className="absolute max-w-none"
+        style={{ width: pct(1 / w), left: pct(-left / w), top: pct(-top / h) }}
+        onLoad={(e) => setRatio(e.currentTarget.naturalHeight / e.currentTarget.naturalWidth)}
+      />
+      <div
+        className="absolute rounded-sm border-2 border-violet-600"
+        style={{ left: pct((x0 - 0.004 - left) / w), top: pct((y0 - 0.003 - top) / h), width: pct((x1 - x0 + 0.008) / w), height: pct((y1 - y0 + 0.006) / h) }}
+      />
+    </div>
+  );
+}
+
+/** One pointed question on a page of the journal: the words framed, two readings, one click to answer
+ * and move on. « Ni l'une ni l'autre » waits for the reading to be typed. */
+function Pointed({ check, ans, onAnswer, onNext }: { check: Check; ans?: Ans; onAnswer: (a: Ans) => void; onNext: () => void }) {
+  const [whole, setWhole] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const other = `autre lecture : ${check.alternative}`;
+  const options: [string, Ans, boolean][] = [
+    ['Notre lecture est bonne', { mark: 'yes', note: '' }, true],
+    ["L'autre lecture est bonne", { mark: 'no', note: other }, true],
+    ["Ni l'une ni l'autre", { mark: 'no', note: ans?.note === other ? '' : (ans?.note ?? '') }, false],
+    ['Je ne peux pas dire', { mark: 'unsure', note: '' }, true],
+  ];
+  const chosen = [ans?.mark === 'yes', ans?.mark === 'no' && ans.note === other, ans?.mark === 'no' && ans.note !== other, ans?.mark === 'unsure'];
+  const pick = (i: number) => {
+    onAnswer(options[i][1]);
+    if (options[i][2]) onNext();
+    else field.current?.focus();
+  };
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (/^(TEXTAREA|INPUT)$/.test((e.target as HTMLElement)?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/^[1-4]$/.test(e.key)) {
+        e.preventDefault();
+        pick(Number(e.key) - 1);
+      } else if (e.key === 'ArrowRight') onNext();
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  });
+  return (
+    <div className="max-w-[60rem]">
+      <p className="text-[17px] font-semibold leading-relaxed text-ink-900">{check.q}</p>
+      <p className="mt-1 text-[13px] text-ink-600">
+        Page {check.page} · {check.where}
+      </p>
+      <div className="mt-3">{check.image && check.box && <Framed src={check.image} box={check.box} zoomed={!whole} />}</div>
+      <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[14.5px]">
+        <dt className="text-ink-500">Notre lecture</dt>
+        <dd className="font-semibold text-ink-900">{check.ours}</dd>
+        <dt className="text-ink-500">Autre lecture</dt>
+        <dd className="text-ink-900">{check.alternative}</dd>
+      </dl>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map(([label], i) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => pick(i)}
+            className={`rounded-md border px-3 py-1.5 text-[13.5px] font-medium ${
+              chosen[i] ? 'border-brand-700 bg-brand-700 text-white' : 'border-ink-300 bg-white text-ink-800 hover:border-brand-500'
+            }`}
+          >
+            <span className={`mr-1.5 ${chosen[i] ? 'text-white/70' : 'text-ink-400'}`}>{i + 1}</span>
+            {label}
+          </button>
+        ))}
+        <button type="button" onClick={onNext} className="rounded-md px-3 py-1.5 text-[13.5px] text-ink-600 hover:text-ink-900">
+          Passer →
+        </button>
+        <button type="button" onClick={() => setWhole(!whole)} className="rounded-md px-3 py-1.5 text-[13.5px] text-brand-700 underline">
+          {whole ? 'Revenir au cadre' : 'Voir la page entière'}
+        </button>
+      </div>
+      <textarea
+        ref={field}
+        className="mt-2 w-full rounded-md border border-ink-300 p-2 text-[13px]"
+        rows={1}
+        placeholder="Autre chose : recopiez ce que vous lisez dans le cadre"
+        value={ans?.note === other ? '' : (ans?.note ?? '')}
+        onChange={(e) => onAnswer({ mark: ans?.mark ?? 'no', note: e.target.value })}
+      />
+      <p className="mt-1 text-[12px] text-ink-500">Clavier : 1 à 4 pour répondre et passer à la suivante, → pour passer.</p>
+    </div>
+  );
+}
+
 export function BourbakiReview() {
   const [r, setR] = useState<Review | null>(null);
   const [err, setErr] = useState(false);
@@ -305,8 +415,12 @@ export function BourbakiReview() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((j: Review) => {
         setR(j);
-        setDocId(j.docs[0]?.id ?? '');
-        setCheckId(j.docs[0]?.checks[0]?.id ?? '');
+        // Open on the first question still to answer.
+        const saved = load();
+        const open = (c: Check) => !c.minor && !saved[c.id]?.mark;
+        const d = j.docs.find((x) => x.checks.some(open)) ?? j.docs[0];
+        setDocId(d?.id ?? '');
+        setCheckId((d?.checks.find(open) ?? d?.checks[0])?.id ?? '');
       })
       .catch(() => setErr(true));
   }, []);
@@ -339,12 +453,18 @@ export function BourbakiReview() {
     const i = doc.checks.findIndex((c) => c.id === check.id);
     const inDoc = doc.checks.slice(i + 1).find((c) => !s[c.id]?.mark);
     if (inDoc) return setCheckId(inDoc.id);
-    const d = rv.docs.slice(rv.docs.indexOf(doc) + 1).find((x) => x.checks.some((c) => !s[c.id]?.mark));
+    // The journal is a list of its own: its last question does not lead into the recordings; what was
+    // passed over earlier comes back.
+    const d = [...rv.docs.slice(rv.docs.indexOf(doc) + 1), ...rv.docs.slice(0, rv.docs.indexOf(doc) + 1)].find(
+      (x) => Boolean(x.dir) === Boolean(doc.dir) && x.checks.some((c) => c.id !== check.id && !s[c.id]?.mark),
+    );
     if (!d) return;
     setDocId(d.id);
-    setCheckId(d.checks.find((c) => !s[c.id]?.mark)?.id ?? d.checks[0].id);
+    setCheckId(d.checks.find((c) => c.id !== check.id && !s[c.id]?.mark)?.id ?? d.checks[0].id);
   };
   const fr = Boolean(doc.dir);
+  const journal = rv.docs.filter((d) => d.dir).flatMap((d) => d.checks);
+  const journalDone = journal.filter((c) => s[c.id]?.mark).length;
   const total = rv.docs.reduce((n, d) => n + d.checks.length, 0);
   const answered = rv.docs.reduce((n, d) => n + d.checks.filter((c) => s[c.id]?.mark).length, 0);
   const copy = async () => {
@@ -365,13 +485,13 @@ export function BourbakiReview() {
     <div className="mt-6">
       <p className="max-w-[48em] text-[14px] leading-relaxed text-ink-700">
         {fr
-          ? 'Pour chaque page : lisez le journal à gauche et la transcription à droite, puis répondez. « Non » attend votre correction ; les autres réponses passent à la question suivante. À la fin, copiez les réponses dans la conversation. Rien ne quitte cette machine.'
+          ? 'Lisez les mots du cadre violet et choisissez une lecture : la question suivante arrive aussitôt. À la fin, copiez les réponses dans la conversation. Rien ne quitte cette machine.'
           : `The doubtful readings of the local transcriptions: the journal Survivre et vivre, Bourbaki rédactions, Buffalo lectures, Quillen notebooks and IHÉS items of the Illusie fonds. Each check shows the facsimile at its page, or plays the recording from its second, beside the transcription; answer, add a word if needed, then copy the answers into the chat. This tab exists only on the dev server.`}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
         <span className="text-ink-500">
           {fr
-            ? `${doc.checks.filter((c) => s[c.id]?.mark).length} réponses sur ${doc.checks.length} pour ce numéro`
+            ? `${journalDone} réponses sur ${journal.length}${journalDone === journal.length ? ' : c’est fini, copiez les réponses' : ''}`
             : `${answered} of ${total} answered`}
         </span>
         <button type="button" className={btn(false)} onClick={copy}>
@@ -379,12 +499,14 @@ export function BourbakiReview() {
         </button>
         {minorCount > 0 && (
           <button type="button" className={btn(showMinor)} onClick={() => setShowMinor(!showMinor)}>
-            {showMinor ? 'Hide' : 'Show'} minor doubts ({minorCount})
+            {fr
+              ? `${showMinor ? 'Masquer' : 'Afficher'} les relectures facultatives (${r.docs.filter((d) => d.dir).reduce((n, d) => n + d.checks.filter((c) => c.minor).length, 0)})`
+              : `${showMinor ? 'Hide' : 'Show'} minor doubts (${minorCount})`}
           </button>
         )}
       </div>
 
-      <div className="relative left-1/2 mt-4 grid w-[min(96vw,110rem)] -translate-x-1/2 gap-4 xl:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="relative left-1/2 mt-4 grid w-[min(92vw,110rem)] -translate-x-1/2 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <nav aria-label="Rédactions" className="grid content-start gap-3">
           {rv.docs.map((d) => (
             <div key={d.id}>
@@ -419,7 +541,7 @@ export function BourbakiReview() {
           ))}
         </nav>
 
-        <section>
+        <section className="order-first lg:order-none">
           {doc.video && check.ctx ? (
             <Hearing
               key={check.id}
@@ -434,6 +556,8 @@ export function BourbakiReview() {
                 if (nxt) setCheckId(nxt.id);
               }}
             />
+          ) : check.box && check.image ? (
+            <Pointed key={check.id} check={check} ans={s[check.id]} onAnswer={(a) => set(check.id, a)} onNext={next} />
           ) : (
             <>
           <p className="text-[15px] leading-relaxed text-ink-900">

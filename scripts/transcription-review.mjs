@@ -10,7 +10,13 @@
  * before they are deposited), and merges them as documents into public/transcripts-bourbaki/review.json (git-ignored,
  * the file BourbakiReview reads), replacing the documents of the same kind it wrote before. The scans are copied
  * into public/csg-scans/ (git-ignored) so that the tab can show the page beside the rendered transcription.
+ *
+ * transcripts-survivre/questions.json (local, like the transcripts) turns a check into a pointed question: where to
+ * look, our reading, the other one, and the frame of the words as fractions of the page. It can add questions of
+ * its own (`extra`). A batch whose words were compared with an independent machine reading no longer asks for whole
+ * pages: they become `minor`, hidden unless asked for, as do the checks listed in `optional`.
  */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -100,6 +106,22 @@ const reviewed = new Set(
   }),
 );
 const docs = [];
+const ASKED = resolve(ROOT, 'transcripts-survivre/questions.json');
+const asked = existsSync(ASKED) ? JSON.parse(readFileSync(ASKED, 'utf8')) : { checks: {}, extra: [], optional: [] };
+// The page of a framed question as an image, made once from the scan.
+const pageImage = (scan, page) => {
+  const name = `${scan.replace(/\.pdf$/, '')}-p${page}`;
+  if (!existsSync(resolve(SCANS, `${name}.jpg`)))
+    execFileSync('pdftoppm', ['-r', '200', '-gray', '-jpeg', '-singlefile', '-f', String(page), '-l', String(page), resolve(SCANS, scan), resolve(SCANS, name)]);
+  return `/csg-scans/${name}.jpg`;
+};
+const pointed = (list, issue, batch, scan) => {
+  if (!existsSync(ASKED)) return list;
+  const extra = asked.extra.filter((c) => c.issue === issue && c.batch === batch).map(({ issue: _, ...c }) => c);
+  return [...list.map((c) => ({ ...c, ...asked.checks[c.id], ...(/-page-\d+$/.test(c.id) || asked.optional.includes(c.id) ? { minor: true } : {}) })), ...extra]
+    .map((c) => (c.box && !reviewed.has(c.id) ? { ...c, image: pageImage(scan, c.page) } : c))
+    .sort((a, b) => a.page - b.page);
+};
 // Survivre
 const SV = resolve(ROOT, 'transcripts-survivre');
 if (existsSync(SV)) {
@@ -113,7 +135,7 @@ if (existsSync(SV)) {
       const head = /^% Transcription.*?pieces? (?:of|signed(?: by)?) (.*?), PDF pages?/m.exec(readFileSync(resolve(SV, d.name, f), 'utf8'))?.[1] ?? '';
       const his = /^A\. Grothendieck$/.test(head) || (batch === 1 && !/^(6|16)$/.test(d.name));
       const who = his ? 'A. Grothendieck' : head.replace('the editorial committee', 'comité de rédaction').replace(/,? and (?:of |by )?/g, ' et ');
-      docs.push({ id: `survivre-${d.name}${batch > 1 ? `-lot${batch}` : ''}`, dir: d.name, fresh: !his, title: `Survivre et vivre, ${TITLE[d.name]} (${who})`, base: 'transcripts-survivre', lang: 'fr', pdf: `/csg-scans/${scan}`, item: `/csg-scans/${scan}`, notice: 'Numéro numérisé', checks: checks(resolve(SV, d.name, f), batch, `sv${d.name}`, { fr: true, pages: !his }) });
+      docs.push({ id: `survivre-${d.name}${batch > 1 ? `-lot${batch}` : ''}`, dir: d.name, fresh: !his, title: `Survivre et vivre, ${TITLE[d.name]} (${who})`, base: 'transcripts-survivre', lang: 'fr', pdf: `/csg-scans/${scan}`, item: `/csg-scans/${scan}`, notice: 'Numéro numérisé', checks: pointed(checks(resolve(SV, d.name, f), batch, `sv${d.name}`, { fr: true, pages: !his }), d.name, batch, scan) });
     }
   }
 }
