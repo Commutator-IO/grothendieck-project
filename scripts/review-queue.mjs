@@ -50,6 +50,7 @@
  * neither is a question about one spot of a page. They are listed on stderr.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { inFrench } from './review-fr.mjs';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -1155,6 +1156,10 @@ for (const r of findingRows) {
     context: `Row ${r.id} of the Findings tab. A « yes » lets it be set to confirmed (only a person may); the answer is applied in src/content/findings.ts.`,
   }, null);
 }
+
+// The wording put to the reader is French (src/content/review-fr.json); a check not yet worded keeps its English.
+const noFrench = inFrench(items, readingClaims);
+if (noFrench.length) console.warn(`${noFrench.length} checks have no French wording in src/content/review-fr.json: ${noFrench.slice(0, 12).join(', ')}`);
 
 writeFileSync(
   join(ROOT, 'src/content/review-queue.json'),

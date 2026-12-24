@@ -73,10 +73,10 @@ export interface Answer {
 }
 
 export const VERDICT_NAME: Record<Verdict, string> = {
-  right: 'Reading is right',
-  other: 'I read something else',
-  illegible: "Can't tell / illegible",
-  skip: 'Skipped',
+  right: 'La lecture est bonne',
+  other: 'Je lis autre chose',
+  illegible: 'Je ne peux pas dire, ou illisible',
+  skip: 'Passée',
 };
 
 /** Questions about the mathematics rather than the ink: a section of their own. */
@@ -86,7 +86,7 @@ export const isMaths = (k: ReviewKind) => k === 'argument' || k === 'reference' 
 export function answerName(it: ReviewItem, a: Answer): string {
   if (a.choice) return a.choice;
   if (a.verdict === 'skip') return VERDICT_NAME.skip;
-  return it.choices.find((c) => c.verdict === a.verdict)?.value ?? (a.verdict === 'illegible' ? "Can't tell" : VERDICT_NAME[a.verdict]);
+  return it.choices.find((c) => c.verdict === a.verdict)?.value ?? (a.verdict === 'illegible' ? 'Je ne peux pas dire' : VERDICT_NAME[a.verdict]);
 }
 
 const KEY = 'gn-review:35';

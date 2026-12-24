@@ -40,8 +40,8 @@ const rankOf = (it: ReviewItem) => it.priority ?? 3;
 const ITEMS = [...(QUEUE.items as ReviewItem[])].sort(
   (a, b) => rankOf(a) - rankOf(b) || Number(isMaths(a.kind)) - Number(isMaths(b.kind)),
 );
-const RANK_NAME: Record<number, string> = { 0: 'Check first', 1: 'Decides a statement', 2: 'In a quoted statement', 3: 'Prose or margin', 4: 'Material detail' };
-const AUDIENCE = { readers: 'Reading the hand', maths: 'For mathematicians' } as const;
+const RANK_NAME: Record<number, string> = { 0: 'À voir d’abord', 1: 'Décide d’un énoncé', 2: 'Dans un énoncé cité', 3: 'Prose ou marge', 4: 'Détail matériel' };
+const AUDIENCE = { readers: 'Lire la page', maths: 'Pour mathématiciens' } as const;
 const EMPTY_ITEM: ReviewItem = {
   id: '',
   section: '',
@@ -65,22 +65,22 @@ const isAnswered = (a: Answer | undefined) => !!a && a.verdict !== 'skip';
 const ORDER = new Map(ITEMS.map((i, n) => [i.id, n]));
 
 const KIND_NAME: Record<ReviewKind, string> = {
-  ill: 'Unread word',
-  uncertain: 'Doubtful reading',
-  add: 'His insertion?',
-  supplied: 'Our supply?',
-  date: 'Date on a leaf',
-  letter: 'Letter',
-  argument: 'Edition’s argument',
-  reference: 'Reference',
-  hypothesis: 'Hypothesis behind a counterexample',
-  imprecise: 'Statement too imprecise to fix',
-  unproved: 'Stated without proof?',
-  paper: 'Printed side of reused paper',
-  quoted: 'Words quoted outside the edition',
-  drawing: 'Doubtful drawing',
-  finding: 'Finding to confirm',
-  note: 'Draft note to check',
+  ill: 'Mot non lu',
+  uncertain: 'Lecture douteuse',
+  add: 'Ajout de sa main ?',
+  supplied: 'Mot suppléé ?',
+  date: 'Date sur un feuillet',
+  letter: 'Lettre',
+  argument: 'Argument de l’édition',
+  reference: 'Référence',
+  hypothesis: 'Hypothèse d’un contre-exemple',
+  imprecise: 'Énoncé trop imprécis',
+  unproved: 'Énoncé sans preuve ?',
+  paper: 'Face imprimée d’un papier réemployé',
+  quoted: 'Mots cités hors de l’édition',
+  drawing: 'Dessin douteux',
+  finding: 'Constat à confirmer',
+  note: 'Note à vérifier',
 };
 
 /**
@@ -115,7 +115,7 @@ export function ReviewPage() {
   const lineData = useLineData();
   const snippets = useHeld<Record<string, Snippet>>(loadSnippets);
   const drawingClaims = useHeld<Record<string, string>>(loadDrawingClaims);
-  const readingClaims = useHeld<Record<string, { where: string; ours: string; alternative: string }>>(loadReadingClaims);
+  const readingClaims = useHeld<Record<string, { where: string; ours: string; alternative: string; q?: string }>>(loadReadingClaims);
   const relay = useFacsimileProxy();
   // Answers to checks no longer in the queue were sent and applied (review-answered.json):
   // drop them from this browser so they are neither counted nor sent again.
@@ -254,16 +254,16 @@ export function ReviewPage() {
         <Header path="/review/" />
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-5">
           <header className="max-w-[48em]">
-            <h1 className="titre text-[30px] leading-tight text-ink-900">Review against the facsimile</h1>
+            <h1 className="titre text-[30px] leading-tight text-ink-900">Relecture sur le fac-similé</h1>
             <p className="mt-2 text-[13px] text-ink-500">
-              {done} of {ITEMS.length} answered · built from #35 on {QUEUE.built}
+              {done} réponses sur {ITEMS.length} · liste établie depuis #35 le {QUEUE.built}
             </p>
           </header>
 
           <div role="tablist" aria-label="Questions" className="mt-5 flex gap-1 border-b border-ink-200">
             {(
               [
-                ['montpellier', `Montpellier fonds (${listed.length})`],
+                ['montpellier', `Fonds de Montpellier (${listed.length})`],
                 ...(import.meta.env.DEV ? ([['bourbaki', 'Local: Bourbaki, Buffalo, Quillen, Illusie']] as const) : []),
               ] as const
             ).map(([k, label]) => (
@@ -289,7 +289,7 @@ export function ReviewPage() {
           <div hidden={source !== 'montpellier'} className="mt-6 grid gap-6 2xl:grid-cols-[14rem_minmax(0,1fr)]">
             <nav aria-label="Checks" className="order-2 2xl:order-1">
               <label className="block text-[11px] font-semibold uppercase tracking-wider text-ink-400" htmlFor="kind">
-                Show
+                Afficher
               </label>
               <select
                 id="kind"
@@ -297,11 +297,11 @@ export function ReviewPage() {
                 onChange={(e) => setKind(e.target.value as Filter)}
                 className="mt-1 w-full rounded-md border border-ink-200 bg-white px-2 py-1.5 text-[13px]"
               >
-                <option value="all">All checks ({listed.length})</option>
+                <option value="all">Toutes les questions ({listed.length})</option>
                 {(Object.keys(AUDIENCE) as (keyof typeof AUDIENCE)[]).map((au) => (
                   <optgroup key={au} label={AUDIENCE[au]}>
                     <option value={au}>
-                      All: {AUDIENCE[au].toLowerCase()} ({listed.filter((i) => audienceOf(i.kind) === au).length})
+                      Toutes : {AUDIENCE[au].toLowerCase()} ({listed.filter((i) => audienceOf(i.kind) === au).length})
                     </option>
                     {(Object.keys(KIND_NAME) as ReviewKind[])
                       .filter((k) => audienceOf(k) === au)
@@ -323,7 +323,7 @@ export function ReviewPage() {
                   onChange={(e) => setShowAnswered(e.target.checked)}
                   className="h-4 w-4 accent-brand-700"
                 />
-                Show answered ({answeredHere})
+                Montrer les réponses données ({answeredHere})
               </label>
               <label className="mt-2 flex items-center gap-2 text-[12.5px] text-ink-600">
                 <input
@@ -332,11 +332,11 @@ export function ReviewPage() {
                   onChange={(e) => setShowMinor(e.target.checked)}
                   className="h-4 w-4 accent-brand-700"
                 />
-                Show lower-priority checks ({ITEMS.filter((i) => rankOf(i) > 1).length}: quoted statements, prose, margins)
+                Montrer les questions moins prioritaires ({ITEMS.filter((i) => rankOf(i) > 1).length} : énoncés cités, prose, marges)
               </label>
               {!shown.length && (
                 <p className="mt-2 rounded-md border border-ink-200 px-2 py-2 text-[12.5px] text-ink-500">
-                  {answeredHere ? 'Every check in this view is answered.' : 'No checks in this view.'}
+                  {answeredHere ? 'Toutes les questions de cette liste ont une réponse.' : 'Aucune question dans cette liste.'}
                 </p>
               )}
               <ol hidden={!shown.length} className="mt-2 max-h-[40vh] overflow-y-auto 2xl:max-h-[70vh] rounded-md border border-ink-200 text-[12.5px]">
@@ -360,7 +360,7 @@ export function ReviewPage() {
                         }`}
                       >
                         <span
-                          aria-label={a ? answerName(i, a) : 'Not answered'}
+                          aria-label={a ? answerName(i, a) : 'Sans réponse'}
                           className={`h-2 w-2 shrink-0 rounded-full ${
                             !a
                               ? 'border border-ink-300'
@@ -395,20 +395,20 @@ export function ReviewPage() {
                   {item.priority != null && (
                     <span
                       className={`rounded px-1.5 py-0.5 ${item.priority <= 1 ? 'bg-brand-100 text-brand-800' : 'bg-ink-100 text-ink-600'}`}
-                      title="Importance of the answer for the edition, 1 (most) to 4"
+                      title="Importance de la réponse pour l’édition, de 0 (la plus grande) à 4"
                     >
                       P{item.priority} · {RANK_NAME[item.priority]}
                     </span>
                   )}
                   <span>
-                    Folder {item.cote} · batch {item.batch}
-                    {item.page ? ` · page ${item.page}` : ''}
+                    Dossier {item.cote}
+                    {item.page ? ` · page ${item.page}` : ` · lot ${item.batch}`}
                   </span>
                   <span className="ml-auto normal-case tracking-normal">
                     {index >= 0 ? index + 1 : '–'} / {shown.length}
                   </span>
                 </p>
-                <h2 className="mt-2 text-[17px] font-semibold leading-snug text-ink-900">{item.prompt}</h2>
+                <h2 className="mt-2 text-[17px] font-semibold leading-snug text-ink-900">{(SHOW_READINGS && readingClaims?.[item.id]?.q) || item.prompt}</h2>
                 {cote && <p className="mt-1 text-[12.5px] text-ink-500">{cote.title}</p>}
 
                 {item.entry && <Entry rows={item.entry} />}
@@ -416,14 +416,14 @@ export function ReviewPage() {
                 {item.claim && (
                   <blockquote className="mt-3 rounded-md border-l-4 border-brand-300 bg-ink-50 px-3 py-2 text-[14.5px] leading-relaxed text-ink-800">
                     <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-400">
-                      {item.kind === 'reference' ? 'The references' : item.kind === 'hypothesis' ? 'The statement as read' : 'The edition’s claim'}
+                      {item.kind === 'reference' ? 'Les références' : item.kind === 'hypothesis' ? 'L’énoncé tel que lu' : 'Ce que nous affirmons'}
                     </span>
                     {item.claim}
                   </blockquote>
                 )}
                 {SHOW_READINGS && drawingClaims?.[item.id] && (
                   <blockquote className="mt-3 rounded-md border-l-4 border-brand-300 bg-ink-50 px-3 py-2 text-[14.5px] leading-relaxed text-ink-800">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-400">The two readings</span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-400">Les deux lectures</span>
                     <InlineMath text={drawingClaims[item.id]} />
                   </blockquote>
                 )}
@@ -432,33 +432,33 @@ export function ReviewPage() {
                 {SHOW_READINGS && readingClaims?.[item.id] && (
                   <Entry
                     rows={[
-                      [item.kind === 'argument' ? 'The step' : 'Place', readingClaims[item.id].where],
-                      [item.kind === 'argument' ? 'If it holds' : 'Our reading', readingClaims[item.id].ours],
-                      [item.kind === 'argument' ? 'If it fails' : 'Alternative', readingClaims[item.id].alternative],
+                      [item.kind === 'argument' ? 'L’étape' : 'Où', readingClaims[item.id].where],
+                      [item.kind === 'argument' ? 'Si elle est juste' : 'Notre lecture', readingClaims[item.id].ours],
+                      [item.kind === 'argument' ? 'Si elle est fausse' : 'Autre lecture', readingClaims[item.id].alternative],
                     ]}
                   />
                 )}
                 {reviewPageOf(lineData, item.id) && (
                   <p className="mt-3 flex items-center gap-2 text-[13px] text-ink-600">
                     <span className="inline-block h-3 w-3 shrink-0 rounded-sm border-2" style={{ borderColor: REVIEW_COLOUR }} />
-                    The place is framed in violet on the facsimile (placed by eye, unchecked).
+                    L’endroit est encadré en violet sur le fac-similé (cadre posé à l’œil, non vérifié).
                   </p>
                 )}
                 {!SHOW_READINGS && ['ill', 'uncertain', 'add', 'supplied', 'drawing'].includes(item.kind) && (
                   <p className="mt-3 rounded-md bg-ink-50 px-3 py-2 text-[13px] text-ink-600">
                     {item.drawing
-                      ? 'The transcriptions and the redrawn figures are not shown on the site at the moment, so neither is shown here: compare the facsimile with the question.'
-                      : 'The transcriptions are not shown on the site at the moment, so the passage is not quoted here.'}
+                      ? 'Les transcriptions et les dessins refaits ne sont pas montrés sur le site en ce moment : comparer le fac-similé avec la question.'
+                      : 'Les transcriptions ne sont pas montrées sur le site en ce moment : le passage n’est pas cité ici.'}
                   </p>
                 )}
                 <p className="mt-3 text-[13.5px] text-ink-700">
-                  <span className="font-semibold text-ink-900">Where to look: </span>
+                  <span className="font-semibold text-ink-900">Où regarder : </span>
                   {item.hint}
                 </p>
                 <details className="mt-2 text-[12.5px] text-ink-500">
-                  <summary className="cursor-pointer select-none">Details</summary>
+                  <summary className="cursor-pointer select-none">Détails</summary>
                   <p className="mt-1">
-                    From {item.drawing || /\(#\d+\)/.test(item.section) ? '' : '#35, '}« {item.section} »{item.details ? ':' : '.'}
+                    Source : {item.drawing || /\(#\d+\)/.test(item.section) ? '' : '#35, '}« {item.section} »{item.details ? ':' : '.'}
                   </p>
                   {item.details && <p className="mt-1 text-ink-600">{item.details}</p>}
                   {item.context && <p className="mt-1">{item.context}</p>}
@@ -467,7 +467,7 @@ export function ReviewPage() {
                 <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
                   {SHOW_READINGS && (
                     <a className="text-brand-700 underline" href={item.link}>
-                      {isMaths(item.kind) && item.kind !== 'hypothesis' ? 'Open the modernised reading' : 'Open the reading at this page'}
+                      {isMaths(item.kind) && item.kind !== 'hypothesis' ? 'Ouvrir la lecture modernisée' : 'Ouvrir la transcription à cette page'}
                     </a>
                   )}
                   <a
@@ -476,11 +476,11 @@ export function ReviewPage() {
                     target="_blank"
                     rel="noopener"
                   >
-                    Facsimile at Montpellier ↗
+                    Fac-similé à Montpellier ↗
                   </a>
                   {!pane && (
                     <button type="button" className="hidden text-brand-700 underline lg:inline" onClick={() => setPane(true)}>
-                      Show the facsimile beside
+                      Montrer le fac-similé à côté
                     </button>
                   )}
                 </p>
@@ -489,25 +489,25 @@ export function ReviewPage() {
 
                 <div className="mt-4 flex justify-between text-[13px]">
                   <button type="button" className="rounded-md px-2 py-1 text-ink-600 hover:bg-ink-50" onClick={() => step(-1)}>
-                    ← Previous
+                    ← Précédente
                   </button>
                   <button type="button" className="rounded-md px-2 py-1 text-ink-600 hover:bg-ink-50" onClick={() => step(1)}>
-                    Next →
+                    Suivante →
                   </button>
                 </div>
               </div>
 
               <div className="mt-6 rounded-xl border border-ink-200 bg-ink-50 p-4 sm:p-5">
-                <h2 className="text-[15px] font-semibold text-ink-900">Send my answers</h2>
+                <h2 className="text-[15px] font-semibold text-ink-900">Envoyer mes réponses</h2>
                 <p className="mt-1 text-[13px] text-ink-600">
                   {sendable.length
-                    ? `${sendable.length} answer${sendable.length === 1 ? '' : 's'} to send (skipped checks are left out). `
-                    : 'No answers yet. '}
-                  Sending opens GitHub’s new-issue form, prefilled and referencing #35; nothing is published until you
-                  submit it, and it needs a GitHub account. The issue carries only your verdict, your reading (fifteen
-                  words at most) and your note, and no transcription text.
+                    ? `${sendable.length} réponse${sendable.length === 1 ? '' : 's'} à envoyer (sans les questions passées). `
+                    : 'Aucune réponse pour l’instant. '}
+                  L’envoi ouvre le formulaire d’issue de GitHub, déjà rempli, avec un renvoi à #35 ; rien n’est publié avant
+                  votre validation, et il faut un compte GitHub. L’issue ne contient que votre verdict, votre lecture
+                  (quinze mots au plus) et votre note, sans texte de la transcription.
                   {issues.length > 1 &&
-                    ` There are too many answers for one link, so they go in ${issues.length} issues, one per part; you can also copy them as Markdown into a single issue.`}
+                    ` Les réponses sont trop nombreuses pour un seul lien : elles partent en ${issues.length} issues ; on peut aussi les copier en Markdown dans une seule.`}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
@@ -516,7 +516,7 @@ export function ReviewPage() {
                     onClick={send}
                     className="rounded-md bg-brand-700 px-3 py-1.5 text-[13px] font-semibold text-white disabled:opacity-40"
                   >
-                    Send my answers{issues.length > 1 ? ` (${issues.length} issues)` : ''}
+                    Envoyer mes réponses{issues.length > 1 ? ` (${issues.length} issues)` : ''}
                   </button>
                   <button
                     type="button"
@@ -524,19 +524,19 @@ export function ReviewPage() {
                     onClick={copy}
                     className="rounded-md border border-ink-300 bg-white px-3 py-1.5 text-[13px] disabled:opacity-40"
                   >
-                    {copied ? 'Copied' : 'Copy as Markdown'}
+                    {copied ? 'Copié' : 'Copier en Markdown'}
                   </button>
                   <button
                     type="button"
                     disabled={!done}
                     onClick={() => {
-                      if (!confirm('Forget all your answers in this browser?')) return;
+                      if (!confirm('Effacer toutes vos réponses dans ce navigateur ?')) return;
                       setAnswers({});
                       saveAnswers({});
                     }}
                     className="rounded-md px-3 py-1.5 text-[13px] text-ink-500 hover:bg-white disabled:opacity-40"
                   >
-                    Clear my answers
+                    Effacer mes réponses
                   </button>
                 </div>
                 {parts && issues.length > 1 && (
@@ -744,7 +744,7 @@ function Answering({
               onRecord('illegible', { note });
             }}
           >
-            Can’t tell
+            Je ne peux pas dire
           </button>
         )}
         <button
@@ -755,7 +755,7 @@ function Answering({
             onRecord('skip', { note });
           }}
         >
-          Skip
+          Passer
         </button>
       </div>
       {asking && (
@@ -767,7 +767,7 @@ function Answering({
           }}
         >
           <label className="block text-[12.5px] text-ink-600" htmlFor="reading">
-            {asking.ask} (fifteen words at most)
+            {asking.ask} (quinze mots au plus)
           </label>
           <div className="mt-1 flex gap-2">
             <input
@@ -778,13 +778,13 @@ function Answering({
               className="min-w-0 flex-1 rounded-md border border-ink-300 px-2 py-1.5 text-[14px]"
             />
             <button type="submit" disabled={!reading.trim()} className="rounded-md bg-brand-700 px-3 py-1.5 text-[13px] font-semibold text-white disabled:opacity-40">
-              Save
+              Enregistrer
             </button>
           </div>
         </form>
       )}
       <label className="mt-3 block text-[12.5px] text-ink-600" htmlFor="note">
-        Note (optional): what makes you sure or unsure
+        Note (facultative) : ce qui fait pencher ou douter
       </label>
       <textarea
         id="note"
@@ -796,10 +796,10 @@ function Answering({
       />
       {answer && (
         <p className="mt-1 text-[12px] text-ink-500">
-          Your answer: {answerName(item, answer)}
+          Votre réponse : {answerName(item, answer)}
           {answer.reading ? `, « ${answer.reading} »` : ''}.{' '}
           <button type="button" className="underline" onClick={onClear}>
-            Clear
+            Effacer
           </button>
         </p>
       )}
@@ -818,8 +818,8 @@ function PageBox({ box: [x0, y0, x1, y1], page }: { box: [number, number, number
         <rect x={x0 * 70} y={y0 * 100} width={(x1 - x0) * 70} height={(y1 - y0) * 100} fill="#f59e0b" fillOpacity="0.25" stroke="#b45309" strokeWidth="1.5" rx="1" />
       </svg>
       <figcaption>
-        The passage on {page ? `page ${page}` : 'the page'}: the framed zone, from {Math.round(y0 * 100)} % to {Math.round(y1 * 100)} % of the height
-        {x0 > 0.4 ? ', right side' : x1 < 0.6 ? ', left side' : ''}.
+        Le passage, {page ? `page ${page}` : 'sur la page'} : la zone encadrée, de {Math.round(y0 * 100)} % à {Math.round(y1 * 100)} % de la hauteur
+        {x0 > 0.4 ? ', à droite' : x1 < 0.6 ? ', à gauche' : ''}.
       </figcaption>
     </figure>
   );
