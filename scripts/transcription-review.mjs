@@ -13,12 +13,13 @@
  *
  * transcripts-survivre/questions.json (local, like the transcripts) turns a check into a pointed question: where to
  * look, our reading, the other one, and the frame of the words as fractions of the page. It can add questions of
- * its own (`extra`). A batch whose words were compared with an independent machine reading no longer asks for whole
- * pages: they become `minor`, hidden unless asked for, as do the checks listed in `optional`.
+ * its own (`extra`). With that file, no batch asks for whole pages any more: their words were compared with an
+ * independent machine reading, and the places worth a look are among the questions. The page images are made for the
+ * open questions only, and removed once these are answered.
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -107,7 +108,7 @@ const reviewed = new Set(
 );
 const docs = [];
 const ASKED = resolve(ROOT, 'transcripts-survivre/questions.json');
-const asked = existsSync(ASKED) ? JSON.parse(readFileSync(ASKED, 'utf8')) : { checks: {}, extra: [], optional: [] };
+const asked = existsSync(ASKED) ? JSON.parse(readFileSync(ASKED, 'utf8')) : { checks: {}, extra: [] };
 // The page of a framed question as an image, made once from the scan.
 const pageImage = (scan, page) => {
   const name = `${scan.replace(/\.pdf$/, '')}-p${page}`;
@@ -118,7 +119,7 @@ const pageImage = (scan, page) => {
 const pointed = (list, issue, batch, scan) => {
   if (!existsSync(ASKED)) return list;
   const extra = asked.extra.filter((c) => c.issue === issue && c.batch === batch).map(({ issue: _, ...c }) => c);
-  return [...list.map((c) => ({ ...c, ...asked.checks[c.id], ...(/-page-\d+$/.test(c.id) || asked.optional.includes(c.id) ? { minor: true } : {}) })), ...extra]
+  return [...list.filter((c) => !/-page-\d+$/.test(c.id)).map((c) => ({ ...c, ...asked.checks[c.id] })), ...extra]
     .map((c) => (c.box && !reviewed.has(c.id) ? { ...c, image: pageImage(scan, c.page) } : c))
     .sort((a, b) => a.page - b.page);
 };
@@ -155,6 +156,9 @@ if (existsSync(GA)) {
 const review = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { built: '', docs: [] };
 // Survivre and Gaeta first in the list.
 for (const d of docs) d.checks = d.checks.filter((c) => !reviewed.has(c.id));
+const shown = new Set(docs.flatMap((d) => d.checks.map((c) => c.image?.split('/').pop())));
+if (existsSync(SCANS))
+  for (const f of readdirSync(SCANS)) if (/-p\d+\.jpg$/.test(f) && !shown.has(f)) rmSync(resolve(SCANS, f));
 review.docs = [...docs.filter((d) => d.checks.length).sort((a, b) => Number(b.fresh ?? false) - Number(a.fresh ?? false) || parseInt(a.id.replace(/\D*/, ''), 10) - parseInt(b.id.replace(/\D*/, ''), 10) || a.id.localeCompare(b.id)), ...review.docs.filter((d) => !/^(survivre|gaeta)-/.test(d.id))];
 review.built = new Date().toISOString().slice(0, 10);
 writeFileSync(FILE, `${JSON.stringify(review, null, 1)}\n`);

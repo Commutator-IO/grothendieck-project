@@ -497,11 +497,9 @@ export function BourbakiReview() {
         <button type="button" className={btn(false)} onClick={copy}>
           {copied ? (fr ? 'Copié' : 'Copied') : fr ? 'Copier les réponses' : 'Copy all answers as Markdown'}
         </button>
-        {minorCount > 0 && (
+        {minorCount > 0 && !fr && (
           <button type="button" className={btn(showMinor)} onClick={() => setShowMinor(!showMinor)}>
-            {fr
-              ? `${showMinor ? 'Masquer' : 'Afficher'} les relectures facultatives (${r.docs.filter((d) => d.dir).reduce((n, d) => n + d.checks.filter((c) => c.minor).length, 0)})`
-              : `${showMinor ? 'Hide' : 'Show'} minor doubts (${minorCount})`}
+            {showMinor ? 'Hide' : 'Show'} minor doubts ({minorCount})
           </button>
         )}
       </div>
