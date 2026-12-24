@@ -249,8 +249,9 @@ export function FacsimilePane({
       return !v;
     });
   };
-  // A placed review question shows its frame by default; the button hides it.
-  const placedOn = open.focus ? batchLinePages.find((p) => p.lines.some((l) => l.review?.includes(open.focus!))) : undefined;
+  // A placed review question shows its frame by default; the button hides it. A frame set by hand
+  // around the words (review-boxes.json) wins over the boxes of whole lines.
+  const placedOn = open.focus && !open.focusBox ? batchLinePages.find((p) => p.lines.some((l) => l.review?.includes(open.focus!))) : undefined;
   const boxed = !placedOn && !open.source && !!open.focus && !!open.focusBox && !!open.page;
   const focused = !!placedOn || boxed;
   // For a review question, only its own page and its one frame: never the line boxes of the batch.
