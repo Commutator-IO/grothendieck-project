@@ -91,6 +91,27 @@ export const colourOf = (l: Line) => COLOUR[l.box ?? 'none'];
 /** The frame drawn around a box that holds an open review question. */
 export const REVIEW_COLOUR = '#8a2be2';
 
+/** Where a review question stands, in the page's own units: its frame set by eye, else the union of its line boxes. */
+export function focusRect(page: LinePageData, focus: string, focusBox?: [number, number, number, number]) {
+  if (focusBox) {
+    const [x0, y0, x1, y1] = focusBox;
+    return { x: x0 * page.width, y: y0 * page.height, w: (x1 - x0) * page.width, h: (y1 - y0) * page.height };
+  }
+  const lines = page.lines.filter((l) => l.review?.includes(focus));
+  if (!lines.length) return null;
+  const x = Math.min(...lines.map((l) => l.x)) - 12;
+  const y = Math.min(...lines.map((l) => l.y)) - 12;
+  return {
+    x,
+    y,
+    w: Math.max(...lines.map((l) => l.x + l.w)) + 12 - x,
+    h: Math.max(...lines.map((l) => l.y + l.h)) + 12 - y,
+  };
+}
+
+/** Beyond this the scan has no more detail to give, and a zoomed page would hold a needlessly large canvas. */
+const MAX_CANVAS_WIDTH = 2600;
+
 // One document per folder, shared by every page drawn from it.
 const docs = new Map<string, ReturnType<typeof pdfjs.getDocument>>();
 const docOf = (cote: string) => {
@@ -131,7 +152,7 @@ export function LinePage({
         const doc = await docOf(page.cote).promise;
         const p = await doc.getPage(page.pdfPage);
         const base = p.getViewport({ scale: 1 });
-        const viewport = p.getViewport({ scale: (width / base.width) * (window.devicePixelRatio || 1) });
+        const viewport = p.getViewport({ scale: Math.min(width * (window.devicePixelRatio || 1), MAX_CANVAS_WIDTH) / base.width });
         const c = canvas.current;
         if (!c || cancelled) return;
         c.width = viewport.width;
@@ -150,6 +171,8 @@ export function LinePage({
     };
   }, [page.cote, page.pdfPage, width]);
 
+  const frame = focus ? focusRect(page, focus, focusBox) : null;
+
   return (
     <div className="relative w-full border border-ink-200 bg-white" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-label={`Folder ${page.cote}, page ${page.page}, from Montpellier`} />
@@ -159,19 +182,8 @@ export function LinePage({
         </p>
       )}
       <svg viewBox={`0 0 ${page.width} ${page.height}`} className="absolute inset-0 h-full w-full">
-        {focus && focusBox && (
-          <rect
-            x={focusBox[0] * page.width}
-            y={focusBox[1] * page.height}
-            width={(focusBox[2] - focusBox[0]) * page.width}
-            height={(focusBox[3] - focusBox[1]) * page.height}
-            rx={10}
-            fill="none"
-            stroke={REVIEW_COLOUR}
-            strokeWidth={7}
-          />
-        )}
-        {focus && !focusBox && <FocusFrame lines={page.lines.filter((l) => l.review?.includes(focus))} />}
+        {/* The place of a review question: one violet frame. */}
+        {frame && <rect x={frame.x} y={frame.y} width={frame.w} height={frame.h} rx={10} fill="none" stroke={REVIEW_COLOUR} strokeWidth={5} />}
         {!focus &&
           page.lines.map((l) => (
           <g
@@ -214,14 +226,4 @@ export function LinePage({
       </svg>
     </div>
   );
-}
-
-/** The place of a review question: one violet frame around the union of its boxes. */
-function FocusFrame({ lines }: { lines: Line[] }) {
-  if (!lines.length) return null;
-  const x = Math.min(...lines.map((l) => l.x));
-  const y = Math.min(...lines.map((l) => l.y));
-  const w = Math.max(...lines.map((l) => l.x + l.w)) - x;
-  const h = Math.max(...lines.map((l) => l.y + l.h)) - y;
-  return <rect x={x - 12} y={y - 12} width={w + 24} height={h + 24} rx={10} fill="none" stroke={REVIEW_COLOUR} strokeWidth={7} />;
 }

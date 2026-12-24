@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { LinePage, linePagesOf, useLineData } from './LinePage.tsx';
+import { focusRect, LinePage, linePagesOf, useLineData } from './LinePage.tsx';
 import {
   batchCount,
   batchRange,
@@ -262,6 +262,7 @@ export function FacsimilePane({
         ? [batchLinePages.find((p) => p.page === open.page) ?? blankLinePage(open.cote, open.page!)]
         : [];
   const [hideFocus, setHideFocus] = useState(false);
+  const [zoomed, setZoomed] = useState(true);
   const on = focused ? !hideFocus : lines;
   const showLines = on && linePages.length > 0 && open.relay === 'ready';
 
@@ -393,6 +394,19 @@ export function FacsimilePane({
             {open.title}
           </p>
         </div>
+        {focused && on && (
+          <button
+            type="button"
+            onClick={() => setZoomed((v) => !v)}
+            aria-pressed={zoomed}
+            title="Agrandir l’endroit de la question, ou voir la page entière"
+            className={`mt-0.5 shrink-0 rounded-lg border px-2.5 py-1 text-[12px] font-medium transition ${
+              zoomed ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 text-ink-600 hover:border-brand-500 hover:text-brand-700'
+            }`}
+          >
+            Zoom
+          </button>
+        )}
         {linePages.length > 0 && (
           <button
             type="button"
@@ -449,7 +463,7 @@ export function FacsimilePane({
           start-up page — a stranger's loading screen inside the reading
           workspace, which is worse than saying plainly that we are waiting. */}
       {showLines ? (
-        <PaneLines pages={linePages} page={open.page} focus={focused ? open.focus : undefined} focusBox={boxed ? open.focusBox : undefined} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
+        <PaneLines pages={linePages} page={open.page} focus={focused ? open.focus : undefined} focusBox={boxed ? open.focusBox : undefined} zoomed={zoomed} width={Math.min(width, window.innerWidth * MAX_SHARE) - 40} />
       ) : open.source?.images ? (
         <PageImages
           images={open.source.images}
@@ -766,6 +780,9 @@ function NoProxy({ cote }: { cote: string }) {
   );
 }
 
+/** How far a review question's place is enlarged: a word framed alone keeps its line around it. */
+const MAX_ZOOM = 3;
+
 /** A page without line boxes, to frame a question on it: A4 at 200 dpi, one cover sheet before the folder. */
 const blankLinePage = (cote: string, page: number): ReturnType<typeof linePagesOf>[number] => ({
   id: `${cote}/${page + 1}`,
@@ -787,15 +804,27 @@ function PaneLines({
   page,
   focus,
   focusBox,
+  zoomed = false,
   width,
 }: {
   pages: ReturnType<typeof linePagesOf>;
   page?: number;
   focus?: string;
   focusBox?: [number, number, number, number];
+  /** Enlarge the page until the frame of the question fills the pane. */
+  zoomed?: boolean;
   width: number;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  const place = focus && zoomed && pages[0] ? focusRect(pages[0], focus, focusBox) : null;
+  // The frame takes 88 % of the pane's width, and never more than two thirds of the window's height.
+  const scale = place
+    ? Math.min(
+        MAX_ZOOM,
+        Math.max(1, Math.min((0.88 * pages[0].width) / place.w, ((window.innerHeight * 0.66) / place.h) * (pages[0].width / width))),
+      )
+    : 1;
+  const drawn = Math.round(width * scale);
   useEffect(() => {
     // A review question: its one frame, in the middle of the pane.
     const frame = focus ? box.current?.querySelector('svg rect') : null;
@@ -803,20 +832,21 @@ function PaneLines({
       const b = box.current.getBoundingClientRect();
       const f = frame.getBoundingClientRect();
       box.current.scrollTop += f.top + f.height / 2 - (b.top + b.height / 2);
+      box.current.scrollLeft += f.left + f.width / 2 - (b.left + b.width / 2);
       return;
     }
     if (!page) return;
     box.current?.querySelector(`[data-page="${page}"]`)?.scrollIntoView({ block: 'start' });
-  }, [page, focus]);
+  }, [page, focus, drawn]);
   return (
-    <div ref={box} className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-ink-100 px-5 py-4">
+    <div ref={box} className="min-h-0 flex-1 space-y-4 overflow-auto bg-ink-100 px-5 py-4">
       {pages.map((p) => (
-        <figure key={p.id} data-page={p.page}>
+        <figure key={p.id} data-page={p.page} style={scale > 1 ? { width: drawn } : undefined}>
           <figcaption className="mb-1 text-[11.5px] text-ink-500">
             p. {p.page}
             {focus ? '' : ` · ${p.lines.length} line boxes${p.aligned ? '' : ', not aligned'}`}
           </figcaption>
-          <LinePage page={p} width={width} focus={focus} focusBox={focusBox} />
+          <LinePage page={p} width={drawn} focus={focus} focusBox={focusBox} />
         </figure>
       ))}
     </div>

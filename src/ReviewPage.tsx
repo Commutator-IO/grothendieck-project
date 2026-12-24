@@ -134,7 +134,10 @@ export function ReviewPage() {
   const [showAnswered, setShowAnswered] = useState(false);
   // 782 checks are too many for one reader: by default the list holds only the checks that decide what a
   // finding or a Lean proof asserts (ranks 0 and 1); the rest is shown on request.
-  const [showMinor, setShowMinor] = useState(false);
+  const [minorAsked, setShowMinor] = useState(false);
+  // Once every priority check has an answer, the others are the list: there is nothing else to go to.
+  const priorityDone = !ITEMS.some((i) => rankOf(i) <= 1 && !answers[i.id]);
+  const showMinor = minorAsked || priorityDone;
   // The Montpellier checks of #35, and on the dev server the local transcriptions.
   // A third, the Bourbaki transcriptions (#50), on the dev server only: their questions sit in an ignored file.
   const [source, setSource] = useState<'montpellier' | 'bourbaki'>(() =>
@@ -191,8 +194,12 @@ export function ReviewPage() {
     if (advance) {
       // The next item with no answer at all, in the order of the list and after this one.
       const at = ORDER.get(item.id) ?? 0;
-      const list = ITEMS.filter((x) => x.id !== item.id && inKind(x) && !next[x.id] && (showMinor || rankOf(x) <= 1));
-      const after = list.find((x) => ORDER.get(x.id)! > at) ?? list[0];
+      const left = ITEMS.filter((x) => x.id !== item.id && !next[x.id]);
+      const nextIn = (list: ReviewItem[]) => list.find((x) => ORDER.get(x.id)! > at) ?? list[0];
+      // In the list as filtered first, then among the lower-priority checks of the same kind, then anywhere.
+      const same = nextIn(left.filter((x) => inKind(x) && (showMinor || rankOf(x) <= 1))) ?? nextIn(left.filter(inKind));
+      const after = same ?? nextIn(left);
+      if (!same) setKind('all');
       if (after) go(after.id);
     }
   };
@@ -329,6 +336,7 @@ export function ReviewPage() {
                 <input
                   type="checkbox"
                   checked={showMinor}
+                  disabled={priorityDone}
                   onChange={(e) => setShowMinor(e.target.checked)}
                   className="h-4 w-4 accent-brand-700"
                 />
