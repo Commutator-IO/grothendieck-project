@@ -100,6 +100,7 @@ around it are classing covering families and that is the word that occurs there.
 When a stroke will not resolve, read the argument, not the letters.
 
 ---
+- **« opp »** at the head of « opposé(es) » runs together into a capital W or V; folder 74, pp. 46–56, was read « W-liées » for a whole batch.
 
 ## 4. Ambiguous glyphs
 

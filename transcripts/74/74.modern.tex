@@ -61,7 +61,7 @@
 %               dim V = 2 over F_2.
 %   pp. 41-44   scratch on pentagons and the dodecahedron (720 = 6!).
 %   pp. 46-60   the cubic graph: discrete and bi-discrete parts, triads
-%               (linked, W-linked, bilinked), hexagons of triads, bitriangles,
+%               (linked, opposite, bilinked), hexagons of triads, bitriangles,
 %               the decomposition into three bitriangles (pp. 51-52), the
 %               15-vertex graph T_1(B) (p. 59), the four types of triads.
 %   pp. 61-70   bitriangles renamed « pavés »; the 120 pavés relative to one;
@@ -170,6 +170,7 @@
 % The folder's findings are unsearched (no literature cited). No facsimile
 % check since 2026-10-10.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 93, 98, 99: follows the revised transcription (#145).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-24 — « W-liées » replaced by « opposées » and the definition of « biliées » put right, after the corrected transcription of pp. 46–56; the torsor of (14) added; not checked by a reader.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -942,15 +943,11 @@ six sommets, c'est-à-dire un hexagone (un 6-cycle), et la note marginale le dit
 
 Deux triades $\tau$, $\tau'$ sont dites \emph{liées} si elles sont disjointes
 et que leur réunion est discrète, c'est-à-dire une base. Deux parties
-discrètes sont dites « W-liées » si elles sont disjointes et que leur réunion,
-avec sa décomposition naturelle, est un graphe bi-discret\footnote{Le mot est
-une capitale en forme de \emph{W} (ou \emph{V}) suivie de « -liées » ; « W-liées »
-n'est qu'une approximation du tracé, gardée telle quelle par la transcription
-et ici. La définition, telle qu'elle se lit, ne s'accorde pas avec l'usage qui
-suit : deux triades dont la réunion est un hexagone sont, dans la proposition
-ci-dessous, « biliées », et les triades « W-liées » sont les triades
-\emph{opposées} (tout élément de l'une est lié à tout élément de l'autre),
-comme le confirment les pages 49 et 53. On suit l'usage.}.
+discrètes sont dites \emph{biliées} si elles sont disjointes et que leur
+réunion, avec sa décomposition naturelle, est un graphe bi-discret ; elles sont
+dites \emph{opposées} si tout élément de l'une est lié à tout élément de
+l'autre (elles sont donc disjointes)\footnote{La définition de « opposées » est
+dans la marge de la page 46.}.
 
 \textbf{Proposition} (pages 46 à 49). Soit $\Delta = (S, A)$ le graphe cubique
 et $\mathrm{Tri}$ l'ensemble de ses 720 triades.
@@ -959,12 +956,10 @@ et $\mathrm{Tri}$ l'ensemble de ses 720 triades.
 \item[(1)] Pour la relation « liées », $\mathrm{Tri}$ est une somme disjointe de
   120 hexagones.
 \item[(2)--(3)] Deux triades distinctes d'un même hexagone sont liées
-  (consécutives), W-liées (opposées) ou \emph{biliées} (à distance 2) ; deux
+  (consécutives), opposées ou \emph{biliées} (à distance 2) ; deux
   triades sont biliées si et seulement si elles ne sont ni égales, ni liées,
-  ni W-liées et qu'une troisième triade est liée aux deux\footnote{La page
-  numérote deux points (3), et la phrase sur les triades « opposées » est en
-  partie couverte de ratures ; on donne l'énoncé que les points (4) à (7)
-  utilisent.}.
+  ni opposées et qu'une troisième triade est liée aux deux. Chaque triade a une
+  opposée et une seule, et appartient à un seul hexagone.
 \item[(4)] Si $\tau'$, $\tau''$ sont les deux triades liées à $\tau$, alors
   $\tau' \amalg \tau'' = L(\tau)$, l'ensemble des sommets liés à aucun élément
   de $\tau$ ; c'est un hexagone (une bitriade), dont $\tau'$, $\tau''$ sont les
@@ -977,7 +972,7 @@ et $\mathrm{Tri}$ l'ensemble de ses 720 triades.
   l'ordre circulaire, $\tau, \tau'', \overline{\tau'}, \bar\tau,
   \overline{\tau''}, \tau'$.
 \item[(7)] Pour la relation « biliées », $\mathrm{Tri}$ est une somme de 240
-  triangles (« Tritria ») ; la relation « W-liés » entre triangles est une
+  triangles (« Tritria ») ; le passage au triangle opposé est une
   involution sans point fixe, dont les orbites correspondent aux hexagones.
 \item[(8)] La réunion des triades d'un hexagone a 18 éléments, et son
   complémentaire (9 éléments) est un bitriangle ; l'application hexagone
@@ -1007,7 +1002,7 @@ le choix de l'une de ses deux familles de triades (une « coorientation »).
 (11) Deux triades sont biliées si et seulement si elles sont disjointes et
 contenues dans un même bitriangle, et celui-ci est unique. (12) Le
 complémentaire $\widetilde X = S \smallsetminus X \smallsetminus \overline X$
-du bitriangle et de son « W-lié » est encore un bitriangle ; le groupe
+du bitriangle et de son opposé est encore un bitriangle ; le groupe
 $\widetilde G$ engendré par les symétries $\sigma_t$ attachées aux triangles $t$
 de $\widetilde X$ (voir la section 21) s'envoie isomorphiquement sur le groupe
 des automorphismes « intérieurs » de $\widetilde X$, et ses orbites sur $S
@@ -1085,7 +1080,7 @@ avec sa partition naturelle (ordre $6 \cdot 72 = 432$, et $51\,840 / 432 =
 contenues dans l'un des $X_\alpha$ correspondent aux couples $(i, \alpha) \in I
 \times \Lambda$ avec $p(i) \neq \alpha$ : à $(i, \alpha)$ la triade
 $\tau_{i,\alpha}$ des $A$ avec $p(A) = \Lambda \smallsetminus \lbrace
-\alpha\rbrace$ et $A \ni i$. La triade W-liée à $\tau_{i\alpha}$ est
+\alpha\rbrace$ et $A \ni i$. La triade opposée à $\tau_{i\alpha}$ est
 $\tau_{i\beta}$, $\beta$ l'autre élément de $\Lambda \smallsetminus \lbrace
 p(i)\rbrace$ ; les deux triades liées sont les $\tau_{j\beta}$, $\tau_{k\beta}$,
 $j, k$ les deux autres éléments de la fibre de $i$. Ces 18 triades forment
@@ -1096,10 +1091,12 @@ complémentaire de sa réunion, l'un des $X_\alpha$).
 \section*{12. Triangles de triades, la tour, et les types de triades (pages 53 à 60)}
 
 (14) Les triangles de triades biliées correspondent aux repères $(\alpha,
-\beta, \gamma)$ de $\Lambda$, l'hexagone $H \simeq I_\gamma \times \Lambda_\gamma$
+\beta, \gamma)$ de $\Lambda$ --- ceux dont les triades sont dans l'un des
+$X_\alpha$ : leur ensemble est donc un torseur à droite sous $\mathfrak{S}_3$ ---,
+l'hexagone $H \simeq I_\gamma \times \Lambda_\gamma$
 ($\Lambda_\gamma = \lbrace \alpha, \beta\rbrace$), $\tau_{i\alpha}$ et
 $\tau_{j\beta}$ étant liées si et seulement si $i \neq j$ et $\alpha \neq
-\beta$. Les deux opérations « passer au triangle W-lié » ($-$) et « passer à
+\beta$. Les deux opérations « passer au triangle opposé » ($-$) et « passer à
 l'autre triangle du même bitriangle » ($\sim$) vérifient $\overline{T_{\alpha
 \beta\gamma}} = T_{\beta\alpha\gamma}$ et $\widetilde{T_{\alpha\beta\gamma}} =
 T_{\alpha\gamma\beta}$, et engendrent sur les triangles de triades un groupe
