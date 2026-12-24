@@ -93,6 +93,7 @@ Read the right-hand column as a candidate to test, never as a key.
 | `vt. un` | *sur un* | folder 29 p. 161 |
 | `pui. le ss` | *privé de sa* | folder 29 p. 161, before *p-composante* |
 | a long squiggle ending `-ion` | *injection*, *réunion*, *intersection* | folder 29 pp. 164, 169 |
+| `W-liées`, `V-lié` | *opposées*, *opposé* (« opp » run together) | folder 74 pp. 46–56 |
 
 **The lesson these have in common is not palaeographic.** Every one was settled
 by the surrounding mathematics, not by the ink: *principaux* because the lines
@@ -100,7 +101,6 @@ around it are classing covering families and that is the word that occurs there.
 When a stroke will not resolve, read the argument, not the letters.
 
 ---
-- **« opp »** at the head of « opposé(es) » runs together into a capital W or V; folder 74, pp. 46–56, was read « W-liées » for a whole batch.
 
 ## 4. Ambiguous glyphs
 
