@@ -156,9 +156,10 @@ if (existsSync(GA)) {
 const review = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { built: '', docs: [] };
 // Survivre and Gaeta first in the list.
 for (const d of docs) d.checks = d.checks.filter((c) => !reviewed.has(c.id));
-const shown = new Set(docs.flatMap((d) => d.checks.map((c) => c.image?.split('/').pop())));
+// Nothing stays in public/csg-scans/ but what an open question shows; the scans themselves are in archives/csg/.
+const shown = new Set(docs.flatMap((d) => (d.checks.length ? [d.pdf, ...d.checks.map((c) => c.image)] : [])).map((u) => u?.split('/').pop()));
 if (existsSync(SCANS))
-  for (const f of readdirSync(SCANS)) if (/-p\d+\.jpg$/.test(f) && !shown.has(f)) rmSync(resolve(SCANS, f));
+  for (const f of readdirSync(SCANS)) if (/\.(jpg|pdf)$/.test(f) && !shown.has(f)) rmSync(resolve(SCANS, f));
 review.docs = [...docs.filter((d) => d.checks.length).sort((a, b) => Number(b.fresh ?? false) - Number(a.fresh ?? false) || parseInt(a.id.replace(/\D*/, ''), 10) - parseInt(b.id.replace(/\D*/, ''), 10) || a.id.localeCompare(b.id)), ...review.docs.filter((d) => !/^(survivre|gaeta)-/.test(d.id))];
 review.built = new Date().toISOString().slice(0, 10);
 writeFileSync(FILE, `${JSON.stringify(review, null, 1)}\n`);
