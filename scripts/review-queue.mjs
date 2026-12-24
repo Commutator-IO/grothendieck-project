@@ -1039,8 +1039,9 @@ for (const READINGS of readingFiles) {
     // because the most depends on it, P1 decides what a finding or a statement of the edition
     // asserts, P4 is a material detail (ink, accent). Unranked boxes count as P3. The type is
     // « reading » (two readings of the page) or « argument » (an argument of the edition to check).
-    // A sixth field words the question itself, where the general one says too little.
-    const [type, where, ours, alternative, rank, question] = rest.split('|').map((x) => x.trim());
+    // A sixth field words the question itself, where the general one says too little; for a
+    // « reading », a seventh says where to look and an eighth lists the answers (« a = ask / b »).
+    const [type, where, ours, alternative, rank, question, look, answers] = rest.split('|').map((x) => x.trim());
     const priority = /^P[0-4]$/.test(rank ?? '') ? Number(rank[1]) : 3;
     const batch = Number(bb);
     const file = `transcripts/${cote}/batch-${bb}.fr.tex`;
@@ -1070,9 +1071,11 @@ for (const READINGS of readingFiles) {
           }
         : {
             kind: 'uncertain',
-            prompt: ps.length > 1 ? `Which of the two readings do the pages have (${pagesText(ps)})?` : 'Which of the two readings does the page have at this place?',
-            hint: `${facsimileAt(ps)}, at the place named with the two readings.`,
-            choices: [C('Our reading is right', 'right'), C('The alternative is right', 'other'), C('Neither', 'other', 'What the page has')],
+            prompt: question ? question : ps.length > 1 ? `Which of the two readings do the pages have (${pagesText(ps)})?` : 'Which of the two readings does the page have at this place?',
+            hint: look || `${facsimileAt(ps)}, at the place named with the two readings.`,
+            choices: answers
+              ? answers.split(' / ').map((a, i) => C(a.split(' = ')[0], i ? 'other' : 'right', a.split(' = ')[1]))
+              : [C('Our reading is right', 'right'), C('The alternative is right', 'other'), C('Neither', 'other', 'What the page has')],
             details: `${file}:${line}. Our reading, and another possible reading to check on the facsimile.`,
             context: 'The answer is applied in the transcription, with a % Revised line naming the issue that carried it.',
           }),
