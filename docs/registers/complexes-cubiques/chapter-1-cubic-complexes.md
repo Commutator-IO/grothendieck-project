@@ -77,7 +77,7 @@ categories of finite sets with structure, which fill most of pp. 46–60, two ar
 | `ξᵢ, ξ'ᵢ, ξᵢⱼ` | Schläfli's `aᵢ, bᵢ, cᵢⱼ` | — |
 | `ω(I)` | the two circular orders on a three-set | — |
 
-Homonymies: « bitriade » (p. 28: double-sixes; p. 46: a hexagon), « triades liées » (p. 46;
+Homonymies: « bibase » (p. 28: a double-six) and « bitriade » (p. 46: a hexagon), close in his hand, « triades liées » (p. 46;
 p. 68 « parallèles »), `Γ` (a ternary relation, pp. 1–16; `Ker(V^I → V)`, pp. 32–39; the Latin
 square, pp. 101–103), `I` (a three-set; a basis on p. 38; the triangles at a point on p. 127).
 
@@ -197,8 +197,8 @@ The counts `c'_{β,γ}` of p. 119 divided by `72` and `720` give the table of pp
 ### XIII. Last leaves (pp. 124–135): 74.130–74.141
 
 The map `u(x) = x + δη(x)` of p. 128 is injective exactly when `card I = 1 + 2^ν` is even, i.e.
-`ν = 0`, as the page says (74.133, `page128_injective_iff`): our transcription reads `ν ≠ 0`, the
-facsimile `ν = 0`. The axioms in terms of triangles (p. 130), the diagrams `A_n` and the prisms
+`ν = 0`, as the page says (74.133, `page128_injective_iff`): our transcription read
+`ν ≠ 0` until 24 December 2026. The axioms in terms of triangles (p. 130), the diagrams `A_n` and the prisms
 (pp. 132–135) are not formalised.
 
 ### Outside the count
@@ -206,7 +206,11 @@ facsimile `ν = 0`. The axioms in terms of triangles (p. 130), the diagrams `A_n
 Not his mathematics: pp. 2, 4, 7, 9, 11, 17, 19, 24, 31, 34, 36, 40, 42, 45 (blank or covers with a
 pencilled number), 67 (a typed seminar programme), 71 (blank separator), 91 (cover « (33 p) »), 126
 (cover « (9p) »), 122 (a printed examination cover; only his arithmetic `128 × 405 = 51840`), the
-upper half of p. 41. Struck: the whole of p. 16 (checked anyway, `loop_three_assoc`), the first
+upper half of p. 41. Struck: the whole of p. 16 (checked anyway, `loop_three_assoc`), the
+whole of p. 28 (barred in pencil, settled by Michel on the facsimile, 24 December 2026), with its
+Proposition, once 74.20: the ordered triads (« parties 3-libres ») are conjugate; a triad `J` lies in
+exactly two bases `I`, `I'` (proved, `page28_two_bases`, GAP #398), and one bibase contains
+`(I ∖ J) ∪ (I' ∖ J)`; the first
 b) of p. 10, the end of (8) on p. 47, the first (9) of p. 48, the NB of p. 49, the end of (14) on
 p. 53, the bracket of p. 61, p. 104 (the counts in `c`, restated on p. 120), Prop. 6 of p. 100,
 passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
@@ -234,8 +238,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.17 | 25 | the 720 triads group into 120 hexagons, which group by threes into 40 « trihexagones »; grids `3 × 3` with stabiliser of order 432, 120 of them; systems of 9 bitriades | the cubic graph | `Grothendieck.Folder74Counts.card_paves`, `Grothendieck.Folder74Hexagons.card_hexagons`, `Grothendieck.Folder74Hexagons.card_trihexagons`, `Grothendieck.Folder74Orders.page25_pave` | partial | The 120 grids `3 × 3`, the 120 hexagons, the 40 trihexagons (each pavé, hence each hexagon, in exactly one; GAP #403) and the order 432 of the stabiliser of a grid (GAP #407). The structure of the stabiliser and the systems of 9 bitriades are not in Lean. |
 | 74.18 | 26 | `r₆ = η − ξ₁ − ξ₂ − ξ₃`, `r₀ = 2η − ξ`, `(2η − ξ)·ξ_j = 2`; `𝔖₃ × 𝔖₃ × 𝔖₃ ⊂ W` | Picard lattice of the cubic surface | — | not formalised | With the intersection form of folder 69 the product is `1` (the reading); the letters `η`, `ξ` are uncertain. Picard lattices are not set up. |
 | 74.19 | 27 | the hexagon of roots; `r₄₅₆ = 3(r₁ + r₂ + r₃) + 2r₄ + r₅ + r₆`; `r₁, r₂, r₄, r₅, r₀, r₆` generate a subgroup « d'indice 3 » in `W`; the diagram `E₆` |  | — | reading to check | Coefficients read with doubt (the reading has `r₁ + 2r₂ + 3r₃ + 2r₄ + r₅ + r₆`, and index 3 for the lattice, not in `W`); not formalised. |
-| 74.20 | 28 | Prop.: ordered « 3-bisons » are conjugate; a base `I` and exactly one other base `I'`, `K ∪ K'` of cardinal 6, a unique bitriad `I ∪ I'`… |  | `Grothendieck.Folder74Counts.page28_two_bases` | reading to check | The statement is fragmentary (« vrais 3-bisons » over a struck « bitriades », several uncertain words). It may be struck: Book IV strikes the whole Proposition (and reads « parties 3-libres », « Si `J` »); on the facsimile two long pencil strokes cross it from top to bottom, unlike his ink strikings, where ours sees none (`review/transcriptions.md`). That a triad lies in exactly two bases is proved (`page28_two_bases`, GAP #398); the status stays until the strokes are settled. |
-| 74.21 | 28–29 | 27 vertices, 45 triangles, 36 bitriads (double-sixes), 40 trihexagons; 72 bases | the cubic graph | `Grothendieck.Folder74Lines.card_triangles`, `Grothendieck.Folder74Counts.card_bases`, `Grothendieck.Folder74Hexagons.card_bibases`, `Grothendieck.Folder74Hexagons.card_trihexagons` | proved | All five numbers: 45 triangles, 72 bases, 36 bibases (every base lies in exactly one, with its opposite), 40 trihexagons (GAP #398, #403). The pencil strokes of p. 28 (74.20) pass to the right of the column `27, 36, 40, 45`, which they do not cross. |
+| 74.21 | 28–29 | 27 vertices, 45 triangles, 36 bitriads (double-sixes), 40 trihexagons; 72 bases | the cubic graph | `Grothendieck.Folder74Lines.card_triangles`, `Grothendieck.Folder74Counts.card_bases`, `Grothendieck.Folder74Hexagons.card_bibases`, `Grothendieck.Folder74Hexagons.card_trihexagons` | proved | All five numbers: 45 triangles, 72 bases, 36 bibases (every base lies in exactly one, with its opposite), 40 trihexagons (GAP #398, #403). P. 28 is barred in pencil; the strokes pass to the right of the column `27, 36, 40, 45`. |
 | 74.22 | 28 | `A(i)` four-sets, `P(i)` torsors under `𝔽₂^{A(i)}`, `0 → k → V'(i) → V(i) → 0`, `V` of dimension 3 over `𝔽₂` |  | — | not formalised | Scattered notes; no statement can be extracted. |
 | 74.23 | 29 | the number of 3-bases (pairs of neighbours at 60°) is `36 · C(6, 3) = 720`; `A₂`-planes `720/6 = 120`; the frame triads ↔ hexagons, hexagons of triads ↔ bitriangles, `A₂` ↔ blocks of triads |  | — | not formalised | Root-system dictionary of the reading; not set up. |
 | 74.24 | 32 | NB `Σ φᵢ(x) = 0`; exact sequences `0 → V^ω → (V^ω)^I → Γ → 0` and `0 → V^ω → (V^ω)^I → V^I → V → 0` | `V` commutative, `card I = 3` | — | not formalised | Immediate; not stated in Lean. |
@@ -348,7 +351,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.130 | 124 | `σ_{t₀}σ_t = σ_tσ_{t'} = σ_{t'}σ_{t₀} = π_a`, `π³ = id`; the commutators equal `π⁻¹`; `𝔖_I` acting on `S ∖ X` | the triangles of the page's figure | — | not formalised | For the page's labelling; the passage is rapid and mostly illegible. |
 | 74.131 | 125 | box `σ_tσ_sσ_u = σ_{t₀}` on `Ẽ_a ∖ {s, s'}`; `σ_uσ_tσ_s = σ_t`; « short-cut !! »; `σ_tσ_y ≠ σ_yσ_t`, `σ_uσ_z = σ_zσ_u` |  | — | not formalised |  |
 | 74.132 | 127–128 | `T_ν` (`c = 2^ν`), `I` the triangles at `a`, `V = 𝔽₂^I` acting through the `σ_t`; `φ : Y → E = ∏ Xᵢ`; `(σ_g)_E = ρ(g + δη(g))` |  | — | not formalised |  |
-| 74.133 | 128 | `u(x) = x + δη(x)`: its kernel contains `z` iff `card I` is odd; `card I = 1 + 2^ν` is odd except for `ν = 0`; « Si `ν = 0`, `u` est injectif donc iso » |  | `Grothendieck.Folder74Loops.page128_injective_iff` | proved | `u` injective iff `card I` even. Our transcription reads « si `ν ≠ 0` » and « cas du point »; the facsimile and the second transcription read « Si `ν = 0` » and « cas du pavé », which p. 129 (« b) Si `ν ≠ 0` ») confirms. |
+| 74.133 | 128 | `u(x) = x + δη(x)`: its kernel contains `z` iff `card I` is odd; `card I = 1 + 2^ν` is odd except for `ν = 0`; « Si `ν = 0`, `u` est injectif donc iso » |  | `Grothendieck.Folder74Loops.page128_injective_iff` | proved | `u` injective iff `card I` even. The facsimile and both transcriptions read « Si `ν = 0` » and « cas du pavé », which p. 129 (« b) Si `ν ≠ 0` ») confirms. |
 | 74.134 | 129 | a) `φ` bijective (`card E = 4`); b) `ν ≠ 0` (stops) |  | — | not formalised | The argument breaks off. |
 | 74.135 | 130 | axioms a)–d) for `(X, T)` in terms of triangles; a configuration iff d) |  | — | not formalised |  |
 | 74.136 | 130–131 | for a configuration, `X ⊂ 𝔓₃(X')` (the dual) satisfies a)–d) |  | — | not formalised |  |
@@ -366,7 +369,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
    The facsimile was consulted for pp. 28, 46–47, 52, 57–58, 68–70, 83, 106, 110, 113 and 128: it
    settles the readings `ν = 0`
    (p. 128), « `3⁴ 2⁴` » (p. 52), « C'est ± évident » (p. 106) and « pseudo trialitaire »
-   (p. 83), and leaves open whether the pencil strokes of p. 28 strike its Proposition.
+   (p. 83). P. 28 is barred in pencil (Michel, on the facsimile, 24 December 2026).
 2. **What is false, and what is not.** Point 3) of p. 68, the shorter criterion of 6)
    (pp. 69–70) and the Corollary of p. 110 for `c = 2` are false as the facsimile reads, and not
    struck; each is refuted and corrected in Lean. Proposition b) of p. 106 and the closed formulas of
