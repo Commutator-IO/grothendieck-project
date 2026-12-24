@@ -5,8 +5,9 @@
  *
  *   node scripts/transcription-review.mjs
  *
- * Reads transcripts-survivre/<issue>/batch-01.fr.tex and transcripts-gaeta/ag/batch-NN.en.tex, one check per
- * \ill{} and \uncertain{}, and merges them as documents into public/transcripts-bourbaki/review.json (git-ignored,
+ * Reads transcripts-survivre/<issue>/batch-NN.fr.tex and transcripts-gaeta/ag/batch-NN.en.tex, one check per
+ * \ill{} and \uncertain{} (and, for the Survivre pieces not by Grothendieck, one check per page: to read whole
+ * before they are deposited), and merges them as documents into public/transcripts-bourbaki/review.json (git-ignored,
  * the file BourbakiReview reads), replacing the documents of the same kind it wrote before. The scans are copied
  * into public/csg-scans/ (git-ignored) so that the tab can show the page beside the rendered transcription.
  */
@@ -21,11 +22,11 @@ const ARCH = resolve(ROOT, 'archives/csg');
 mkdirSync(SCANS, { recursive: true });
 
 // Survivre issue (folder of transcripts-survivre) → scan.
-const SCAN = { 1: 'U22.1', '2-3': 'U22.2_3', 4: 'U22.4', 5: 'U22.5', 7: 'U22.7', 8: 'U22.8', 9: 'U22.9', 10: 'U22.10', 12: 'U22.12', 14: 'U22.14', 15: 'U22.15' };
+const SCAN = { 1: 'U22.1', '2-3': 'U22.2_3', 4: 'U22.4', 5: 'U22.5', 6: 'U22.6', 7: 'U22.7', 8: 'U22.8', 9: 'U22.9', 10: 'U22.10', 12: 'U22.12', 14: 'U22.14', 15: 'U22.15', 16: 'U22.16' };
 const TITLE = {
-  1: 'n° 1, août 1970', '2-3': 'n° 2/3, sept.-oct. 1970', 4: 'n° 4, novembre 1970', 5: 'n° 5, décembre 1970', 7: 'n° 7, février-mai 1971',
+  1: 'n° 1, août 1970', '2-3': 'n° 2/3, sept.-oct. 1970', 4: 'n° 4, novembre 1970', 5: 'n° 5, décembre 1970', 6: 'n° 6, janvier 1971', 7: 'n° 7, février-mai 1971',
   8: 'n° 8, juin-juillet 1971', 9: 'n° 9, août-septembre 1971', 10: 'n° 10, octobre 1971-janvier 1972', 12: 'n° 12, juin 1972',
-  14: 'n° 14, octobre-novembre 1972', 15: 'n° 15, janvier-février 1973',
+  14: 'n° 14, octobre-novembre 1972', 15: 'n° 15, janvier-février 1973', 16: 'n° 16, 2ᵉ trimestre 1973',
 };
 
 const plain = (s) =>
@@ -37,10 +38,11 @@ const plain = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-function checks(file, batch, prefix) {
+function checks(file, batch, prefix, { fr = false, pages = false } = {}) {
   const src = readFileSync(file, 'utf8');
   const body = src.slice(src.indexOf('\\begin{document}'));
   let page = 1;
+  let begun = false;
   let piece = '';
   const out = [];
   let n = 0;
@@ -50,7 +52,19 @@ function checks(file, batch, prefix) {
     const sec = /\\(?:sub)?section\*?\{(.*)\}\s*$/.exec(raw);
     if (sec) piece = plain(sec[1]).replace(/\s+/g, ' ').slice(0, 60);
     const pg = /\\page\{(\d+)\}/.exec(raw);
-    if (pg) page = Number(pg[1]);
+    if (pg) {
+      page = Number(pg[1]);
+      begun = true;
+    }
+    // A page to read whole: asked at its first line of text, when the piece's title is known.
+    if (pages && begun && plain(raw) && !raw.startsWith('%') && !sec && !out.some((c) => c.id === `${prefix}-b${batch}-page-${page}`))
+      out.push({
+        id: `${prefix}-b${batch}-page-${page}`,
+        label: `à lire en entier · ${piece}`,
+        page,
+        batch,
+        q: `Lisez la page ${page} du journal à côté de la transcription. Le texte est-il complet et exact ? S'il manque ou change un mot, recopiez-le tel qu'imprimé.`,
+      });
     const re = /\\(ill|uncertain)\{((?:[^{}]|\{[^{}]*\})*)\}/g;
     let m;
     while ((m = re.exec(raw))) {
@@ -68,7 +82,9 @@ function checks(file, batch, prefix) {
         label: `${piece ? `${piece} · ` : ''}« ${before.split(' ').slice(-3).join(' ')} [${word}] ${after.split(' ').slice(0, 3).join(' ')} »`.replace(/\s+/g, ' '),
         page,
         batch,
-        q: `${m[1] === 'ill' ? 'Illegible in the transcription' : 'Doubtful reading'}: « … ${before} [${word}] ${after} … ». ${m[1] === 'ill' ? 'Can the page be read here? What does it say?' : `Does the page read « ${word} »?`}`,
+        q: fr
+          ? `Page ${page}, cherchez : « … ${before} [${word}] ${after} … ». ${m[1] === 'ill' ? 'Pouvez-vous lire le passage entre crochets ? Recopiez-le.' : `Lit-on bien « ${word} » ?`}`
+          : `${m[1] === 'ill' ? 'Illegible in the transcription' : 'Doubtful reading'}: « … ${before} [${word}] ${after} … ». ${m[1] === 'ill' ? 'Can the page be read here? What does it say?' : `Does the page read « ${word} »?`}`,
       });
     }
   }
@@ -89,11 +105,16 @@ const SV = resolve(ROOT, 'transcripts-survivre');
 if (existsSync(SV)) {
   for (const d of readdirSync(SV, { withFileTypes: true })) {
     if (!d.isDirectory() || d.name === 'preamble') continue;
-    const f = resolve(SV, d.name, 'batch-01.fr.tex');
-    if (!existsSync(f) || !SCAN[d.name]) continue;
+    if (!SCAN[d.name]) continue;
     const scan = `${SCAN[d.name]}.pdf`;
     if (existsSync(resolve(ARCH, scan))) copyFileSync(resolve(ARCH, scan), resolve(SCANS, scan));
-    docs.push({ id: `survivre-${d.name}`, title: `Survivre et vivre, ${TITLE[d.name]} (pieces of A. Grothendieck)`, base: 'transcripts-survivre', lang: 'fr', pdf: `/csg-scans/${scan}`, item: `/csg-scans/${scan}`, notice: 'Scan', checks: checks(f, 1, `sv${d.name}`) });
+    for (const f of readdirSync(resolve(SV, d.name)).filter((x) => /^batch-\d+\.fr\.tex$/.test(x)).sort()) {
+      const batch = Number(/\d+/.exec(f)[0]);
+      const head = /^% Transcription.*?pieces? (?:of|signed(?: by)?) (.*?), PDF pages?/m.exec(readFileSync(resolve(SV, d.name, f), 'utf8'))?.[1] ?? '';
+      const his = /^A\. Grothendieck$/.test(head) || (batch === 1 && !/^(6|16)$/.test(d.name));
+      const who = his ? 'A. Grothendieck' : head.replace('the editorial committee', 'comité de rédaction').replace(/,? and (?:of |by )?/g, ' et ');
+      docs.push({ id: `survivre-${d.name}${batch > 1 ? `-lot${batch}` : ''}`, dir: d.name, fresh: !his, title: `Survivre et vivre, ${TITLE[d.name]} (${who})`, base: 'transcripts-survivre', lang: 'fr', pdf: `/csg-scans/${scan}`, item: `/csg-scans/${scan}`, notice: 'Numéro numérisé', checks: checks(resolve(SV, d.name, f), batch, `sv${d.name}`, { fr: true, pages: !his }) });
+    }
   }
 }
 // Gaeta
@@ -112,7 +133,7 @@ if (existsSync(GA)) {
 const review = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { built: '', docs: [] };
 // Survivre and Gaeta first in the list.
 for (const d of docs) d.checks = d.checks.filter((c) => !reviewed.has(c.id));
-review.docs = [...docs.filter((d) => d.checks.length).sort((a, b) => parseInt(a.id.replace(/\D*/, ''), 10) - parseInt(b.id.replace(/\D*/, ''), 10) || a.id.localeCompare(b.id)), ...review.docs.filter((d) => !/^(survivre|gaeta)-/.test(d.id))];
+review.docs = [...docs.filter((d) => d.checks.length).sort((a, b) => Number(b.fresh ?? false) - Number(a.fresh ?? false) || parseInt(a.id.replace(/\D*/, ''), 10) - parseInt(b.id.replace(/\D*/, ''), 10) || a.id.localeCompare(b.id)), ...review.docs.filter((d) => !/^(survivre|gaeta)-/.test(d.id))];
 review.built = new Date().toISOString().slice(0, 10);
 writeFileSync(FILE, `${JSON.stringify(review, null, 1)}\n`);
 console.error(`${docs.map((d) => `${d.id}: ${d.checks.length}`).join(', ')}`);

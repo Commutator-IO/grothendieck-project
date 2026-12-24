@@ -271,7 +271,7 @@ export function ReviewPage() {
             {(
               [
                 ['montpellier', `Fonds de Montpellier (${listed.length})`],
-                ...(import.meta.env.DEV ? ([['bourbaki', 'Local: Bourbaki, Buffalo, Quillen, Illusie']] as const) : []),
+                ...(import.meta.env.DEV ? ([['bourbaki', 'Local: Survivre, Bourbaki, Buffalo, Quillen, Illusie']] as const) : []),
               ] as const
             ).map(([k, label]) => (
               <button

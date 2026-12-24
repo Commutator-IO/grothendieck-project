@@ -43,6 +43,8 @@ interface Doc {
   audio?: { src: string; start: number; end: number }[];
   /** For a Quillen notebook: the folder of its rendered transcriptions, and their language. */
   base?: string;
+  /** The folder under `base`, when the id does not name it (several batches of a journal issue). */
+  dir?: string;
   lang?: string;
   /** For an IHÉS item: its page views, page N at index N-1, shown in place of the PDF. */
   images?: string[];
@@ -62,6 +64,12 @@ const MARKS: [Mark, string][] = [
   ['yes', 'Yes'],
   ['no', 'No'],
   ['unsure', 'Unsure'],
+];
+// The journal's pieces are read in French.
+const MARKS_FR: [Mark, string][] = [
+  ['yes', 'Oui, exact'],
+  ['no', 'Non, à corriger'],
+  ['unsure', 'Je ne sais pas'],
 ];
 
 function load(): Store {
@@ -126,7 +134,7 @@ function Question({ text }: { text: string }) {
 const one = (s?: string) => (s ?? '').trim().replace(/\s*\n\s*/g, ' ');
 // Bourbaki rédactions by default; a Quillen notebook names its own folder and language.
 const html = (d: Doc, c: Check) =>
-  `/${d.base ?? 'transcripts-bourbaki'}/${d.base ? d.id.replace(/^(quillen|illusie|survivre|gaeta)-/, '') : d.id}/batch-${String(c.batch).padStart(2, '0')}.${d.lang ?? 'fr'}.html`;
+  `/${d.base ?? 'transcripts-bourbaki'}/${d.dir ?? (d.base ? d.id.replace(/^(quillen|illusie|survivre|gaeta)-/, '') : d.id)}/batch-${String(c.batch).padStart(2, '0')}.${d.lang ?? 'fr'}.html${d.dir ? `#page-${c.page}` : ''}`;
 
 function markdown(r: Review, s: Store): string {
   const out = ['Answers from the local review tab (Bourbaki, Buffalo, Quillen, Illusie); readings only, nothing quoted beyond a few words.', ''];
@@ -326,6 +334,17 @@ export function BourbakiReview() {
     setS(next);
     save(next);
   };
+  // The next unanswered check of the document, else the next document's first.
+  const next = () => {
+    const i = doc.checks.findIndex((c) => c.id === check.id);
+    const inDoc = doc.checks.slice(i + 1).find((c) => !s[c.id]?.mark);
+    if (inDoc) return setCheckId(inDoc.id);
+    const d = rv.docs.slice(rv.docs.indexOf(doc) + 1).find((x) => x.checks.some((c) => !s[c.id]?.mark));
+    if (!d) return;
+    setDocId(d.id);
+    setCheckId(d.checks.find((c) => !s[c.id]?.mark)?.id ?? d.checks[0].id);
+  };
+  const fr = Boolean(doc.dir);
   const total = rv.docs.reduce((n, d) => n + d.checks.length, 0);
   const answered = rv.docs.reduce((n, d) => n + d.checks.filter((c) => s[c.id]?.mark).length, 0);
   const copy = async () => {
@@ -345,16 +364,18 @@ export function BourbakiReview() {
   return (
     <div className="mt-6">
       <p className="max-w-[48em] text-[14px] leading-relaxed text-ink-700">
-        The doubtful readings of the local transcriptions: Bourbaki rédactions, Buffalo lectures, Quillen notebooks and IHÉS items of the Illusie fonds. Each check shows
-        the facsimile at its page, or plays the recording from its second, beside the transcription; answer, add a word if needed, then
-        copy the answers into the chat. This tab exists only on the dev server.
+        {fr
+          ? 'Pour chaque page : lisez le journal à gauche et la transcription à droite, puis répondez. « Non » attend votre correction ; les autres réponses passent à la question suivante. À la fin, copiez les réponses dans la conversation. Rien ne quitte cette machine.'
+          : `The doubtful readings of the local transcriptions: the journal Survivre et vivre, Bourbaki rédactions, Buffalo lectures, Quillen notebooks and IHÉS items of the Illusie fonds. Each check shows the facsimile at its page, or plays the recording from its second, beside the transcription; answer, add a word if needed, then copy the answers into the chat. This tab exists only on the dev server.`}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
         <span className="text-ink-500">
-          {answered} of {total} answered
+          {fr
+            ? `${doc.checks.filter((c) => s[c.id]?.mark).length} réponses sur ${doc.checks.length} pour ce numéro`
+            : `${answered} of ${total} answered`}
         </span>
         <button type="button" className={btn(false)} onClick={copy}>
-          {copied ? 'Copied' : 'Copy all answers as Markdown'}
+          {copied ? (fr ? 'Copié' : 'Copied') : fr ? 'Copier les réponses' : 'Copy all answers as Markdown'}
         </button>
         {minorCount > 0 && (
           <button type="button" className={btn(showMinor)} onClick={() => setShowMinor(!showMinor)}>
@@ -363,7 +384,7 @@ export function BourbakiReview() {
         )}
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="relative left-1/2 mt-4 grid w-[min(96vw,110rem)] -translate-x-1/2 gap-4 xl:grid-cols-[16rem_minmax(0,1fr)]">
         <nav aria-label="Rédactions" className="grid content-start gap-3">
           {rv.docs.map((d) => (
             <div key={d.id}>
@@ -425,16 +446,28 @@ export function BourbakiReview() {
             <Question text={check.q} />
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {MARKS.map(([m, label]) => (
-              <button key={m} type="button" className={btn(s[check.id]?.mark === m)} onClick={() => set(check.id, { mark: m })}>
+            {(fr ? MARKS_FR : MARKS).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                className={btn(s[check.id]?.mark === m)}
+                onClick={() => {
+                  set(check.id, { mark: m });
+                  // « No » waits for the correction to be typed.
+                  if (m !== 'no') next();
+                }}
+              >
                 {label}
               </button>
             ))}
+            <button type="button" className={btn(false)} onClick={next}>
+              {fr ? 'Suivant →' : 'Next →'}
+            </button>
           </div>
           <textarea
             className="mt-2 w-full rounded-md border border-ink-300 p-2 text-[13px]"
             rows={2}
-            placeholder="What you read (a few words)"
+            placeholder={fr ? 'Ce que vous lisez sur la page' : 'What you read (a few words)'}
             value={s[check.id]?.note ?? ''}
             onChange={(e) => set(check.id, { note: e.target.value })}
           />
@@ -496,11 +529,11 @@ export function BourbakiReview() {
                   Transcription, batch {check.batch}
                 </a>
               </p>
-              {!doc.images && <p className="mt-1 text-[12px] text-ink-500">
+              {!doc.images && !doc.dir && <p className="mt-1 text-[12px] text-ink-500">
                 p. {check.page} is the PDF page, the number the archive pencils top right. Some viewers ignore the page in the link and open
                 at p. 1, which shows the start of the rédaction: go to p. {check.page} by hand.
               </p>}
-              <div className="mt-3 grid gap-3 2xl:grid-cols-2">
+              <div className="mt-3 grid gap-3 xl:grid-cols-2">
                 {doc.images?.[check.page - 1] ? (
                   <div className="h-[80vh] overflow-auto rounded-md border border-ink-200 bg-white">
                     <img key={`i-${doc.id}-${check.page}`} src={doc.images[check.page - 1]} alt={`Facsimile, view ${check.page}`} className="w-full" />
@@ -509,12 +542,12 @@ export function BourbakiReview() {
                   <iframe
                     key={`f-${doc.id}-${check.page}`}
                     title="Facsimile"
-                    src={`${doc.pdf}#page=${check.page}`}
+                    src={`${doc.pdf}#page=${check.page}${doc.dir ? '&navpanes=0&view=FitH' : ''}`}
                     className="h-[80vh] w-full rounded-md border border-ink-200 bg-white"
                   />
                 )}
                 <iframe
-                  key={`t-${doc.id}-${check.batch}`}
+                  key={`t-${doc.id}-${check.batch}-${doc.dir ? check.page : ''}`}
                   title="Transcription"
                   src={html(doc, check)}
                   className="h-[80vh] w-full rounded-md border border-ink-200 bg-white"
