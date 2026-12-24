@@ -7,6 +7,7 @@ import { FacsimilePane, type OpenBatch } from './components/FacsimilePane.tsx';
 import { REVIEW_COLOUR, reviewPageOf, useLineData } from './components/LinePage.tsx';
 import { BY_ID } from './content/catalogue.ts';
 import QUEUE from './content/review-queue.json';
+import REVIEW_ORDER from './content/review-order.json';
 import { batchRange, pdfIndexOf, sourceUrl, useFacsimileProxy } from './lib/batches.ts';
 import {
   answerIssues,
@@ -35,10 +36,12 @@ import {
 const SHOW_READINGS = import.meta.env.VITE_RENDER_TRANSCRIPTS !== 'false';
 
 // The most important first (priority 0 is the few checks put first, 1 decides what a finding or a statement asserts, 4 is a
-// material detail); within a rank, readers of the hand first, then the questions for mathematicians.
+// material detail). Ranks 0 and 1 stay in front; the others follow review-order.json, what changes a statement first.
 const rankOf = (it: ReviewItem) => it.priority ?? 3;
+const PLACE = new Map(REVIEW_ORDER.ids.map((id, i) => [id, i]));
+const placeOf = (it: ReviewItem) => (rankOf(it) <= 1 ? -1 : (PLACE.get(it.id) ?? REVIEW_ORDER.ids.length));
 const ITEMS = [...(QUEUE.items as ReviewItem[])].sort(
-  (a, b) => rankOf(a) - rankOf(b) || Number(isMaths(a.kind)) - Number(isMaths(b.kind)),
+  (a, b) => placeOf(a) - placeOf(b) || rankOf(a) - rankOf(b) || Number(isMaths(a.kind)) - Number(isMaths(b.kind)),
 );
 const RANK_NAME: Record<number, string> = { 0: 'À voir d’abord', 1: 'Décide d’un énoncé', 2: 'Dans un énoncé cité', 3: 'Prose ou marge', 4: 'Détail matériel' };
 const AUDIENCE = { readers: 'Lire la page', maths: 'Pour mathématiciens' } as const;
