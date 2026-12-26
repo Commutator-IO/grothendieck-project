@@ -343,7 +343,7 @@ export function BuiltPage() {
         <header className="max-w-[46em]">
           <h1 className="titre text-[34px] leading-tight text-ink-900">Built with Lean</h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-ink-700">
-            Lean proofs of statements from the archives, built on Mathlib and the Stacks library.
+            Lean proofs of statements from the archives, built on Mathlib, the Stacks library, Lean Pool and Tau Ceti.
           </p>
         </header>
 
@@ -353,7 +353,7 @@ export function BuiltPage() {
               src="/built/city.webp"
               width={1000}
               height={520}
-              alt="The declarations of GrothendieckArchivesProofs as a city, with the Stacks modules they import in a grey district and a line for each import"
+              alt="The declarations of GrothendieckArchivesProofs as a city, with the modules of the Stacks library, Lean Pool and Tau Ceti they import in three grey districts and a line for each import"
               className="w-full rounded-lg border border-ink-200"
             />
           </a>
@@ -365,7 +365,8 @@ export function BuiltPage() {
               the open problems of both stated as propositions.
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-ink-500">
-              About 185,000 lines of Lean in 479 files, drawing on 133 modules of the Stacks library.
+              About 291,000 lines of Lean in 688 files, drawing on 148 modules of the Stacks library, 42 of
+              Lean Pool and 5 of Tau Ceti.
             </p>
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13.5px]">
               <a href="/built/map/?layout=city&links=1" className={link}>See it in the city &rarr;</a>

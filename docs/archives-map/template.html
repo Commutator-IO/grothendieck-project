@@ -86,8 +86,8 @@ th{color:var(--ink2);font-weight:600}
     <option value="decl">Size: declarations</option>
     <option value="lines">Size: lines</option>
   </select>
-  <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer"><input type="checkbox" id="onlyS">Files importing Stacks</label>
-  <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer" title="City only"><input type="checkbox" id="links">Links to the Stacks library (city)</label>
+  <select id="only" aria-label="Files by library imported"><option value="">Importing: any file</option></select>
+  <label style="display:inline-flex;gap:6px;align-items:center;color:var(--ink2);cursor:pointer" title="City only"><input type="checkbox" id="links">Libraries imported (city)</label>
   <input id="q" type="search" placeholder="Search a declaration" aria-label="Search a declaration">
   <button class="seg" id="theme" style="all:unset;cursor:pointer;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink2)" aria-label="Toggle theme">◐</button>
 </div>
@@ -96,7 +96,7 @@ th{color:var(--ink2);font-weight:600}
 <div id="stage"><canvas id="cv"></canvas><div id="gl"></div></div>
 <div class="note" id="note"></div>
 <header style="padding-top:6px"><p class="sub">Every Lean file of <a href="https://github.com/Commutator-IO/GrothendieckArchivesProofs" style="color:inherit">Commutator-IO/GrothendieckArchivesProofs</a> and each declaration in it, laid out as a treemap or a city, to set beside the Stacks project's own graph at stacks.axiommath.ai/graph.</p><div class="hero" id="hero"></div></header>
-<section class="scale" id="scale" aria-label="Size compared with the Stacks library in Lean"></section>
+<section class="scale" id="scale" aria-label="Size compared with other Lean libraries"></section>
 
 <details><summary>Table view</summary><table id="tbl"></table></details>
 <div id="tip"></div>
@@ -117,13 +117,16 @@ const on=Object.fromEntries(KINDS.map(k=>[k[0],true]));
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt=n=>n.toLocaleString('en-US');
-const state={layout:'treemap',proj:'ALL',metric:'decl',zoom:[],q:'',onlyS:false,links:false};
+const state={layout:'treemap',proj:'ALL',metric:'decl',zoom:[],q:'',only:'',links:false};
 
 // ---- data: tree of folders → files → declarations
 const files=DATA.files.map(f=>({...f,top:f.path.includes('/')?f.path.split('/')[0]:'(root)',
   decls:f.decls.map(d=>({...d,kc:KMAP[d.k]||'other',file:f.path}))}));
+const libOf=new Map(DATA.libs.flatMap((l,i)=>Object.keys(l.mods).map(m=>[m,i])));
 const projects=[...new Set(files.map(f=>f.top))].sort();
 $('proj').innerHTML='<option value="ALL">All projects</option>'+projects.map(p=>`<option>${p}</option>`).join('');
+
+$('only').innerHTML+=DATA.libs.map((l,i)=>`<option value="${i}">Importing: ${l.name} (${(n=>`${fmt(n)} file${n>1?'s':''}`)(files.filter(f=>f.st.some(m=>libOf.get(m)===i)).length)})</option>`).join('');
 
 $('hero').innerHTML=[['Lean files',files.length],['Declarations',files.reduce((a,f)=>a+f.decls.length,0)],['Lines of Lean',files.reduce((a,f)=>a+f.lines,0)]]
   .map(([l,n])=>`<div><b>${fmt(n)}</b><span>${l}</span></div>`).join('')+`<div><b>${DATA.commit}</b><span>commit</span></div>`;
@@ -137,7 +140,7 @@ function buildTree(){
   const root={name:'GrothendieckArchivesProofs',children:[]};
   for(const f of files){
     if(state.proj!=='ALL'&&f.top!==state.proj) continue;
-    if(state.onlyS&&!f.st.length) continue;
+    if(state.only!==''&&!f.st.some(m=>libOf.get(m)===+state.only)) continue;
     const ds=visibleDecls(f); if(!ds.length) continue;
     const parts=f.path.split('/'); const fn=parts.pop();
     let node=root;
@@ -211,7 +214,7 @@ function tip(e,d){
 }
 function tipS(e,s){
   const l=s.imp.slice(0,6).map(f=>f.replace(/\.lean$/,'')).join('<br>');
-  tipEl.innerHTML=`<b>${s.mod.replace('StacksFrontier.','').replace('StacksCore.','core: ')}</b><br>Stacks library · ${fmt(s.bytes)} bytes<br>imported by ${s.imp.length} file${s.imp.length>1?'s':''}:<br><code>${l}${s.imp.length>6?'<br>…':''}</code>`;
+  tipEl.innerHTML=`<b>${s.mod.replace(/^(StacksFrontier|LeanPool|TauCeti)\./,'').replace('StacksCore.','core: ')}</b><br>${s.lib} · ${fmt(s.bytes)} bytes<br>imported by ${s.imp.length} file${s.imp.length>1?'s':''}:<br><code>${l}${s.imp.length>6?'<br>…':''}</code>`;
   tipEl.style.display='block';tipEl.style.left=Math.min(e.clientX+14,innerWidth-380)+'px';tipEl.style.top=(e.clientY+14)+'px';
 }
 function hideTip(){tipEl.style.display='none'}
@@ -230,11 +233,20 @@ function initThree(){
   renderer.domElement.addEventListener('mousemove',e=>{
     if(!three.mesh)return;const r=renderer.domElement.getBoundingClientRect();
     const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-    three.ray.setFromCamera(m,cam);const hs=three.sgroup?three.ray.intersectObject(three.smesh)[0]:null,h=three.ray.intersectObject(three.mesh)[0];
-    if(hs&&(!h||hs.distance<h.distance))tipS(e,three.sitems[hs.instanceId]);
+    three.ray.setFromCamera(m,cam);const hs=three.sgroup?three.ray.intersectObjects(three.smesh)[0]:null,h=three.ray.intersectObject(three.mesh)[0];
+    if(hs&&(!h||hs.distance<h.distance))tipS(e,hs.object.userData.items[hs.instanceId]);
     else if(h&&h.instanceId!=null)tip(e,three.items[h.instanceId]);else hideTip();
   });
   renderer.domElement.addEventListener('mouseleave',hideTip);
+}
+// the name of a district, above it and facing the reader
+function label(text,x,y,z){
+  const c=document.createElement('canvas'),px=64,k=c.getContext('2d'),font=`600 ${px}px system-ui,sans-serif`;
+  k.font=font;c.width=Math.ceil(k.measureText(text).width)+8;c.height=px*1.3;
+  k.font=font;k.fillStyle=css('--ink');k.textBaseline='middle';k.fillText(text,4,c.height/2);
+  const h=40,t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;
+  const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));
+  m.scale.set(h*c.width/c.height,h,1);m.position.set(x,y,z);m.renderOrder=2;return m;
 }
 function drawCity(){
   if(!three)initThree();
@@ -261,43 +273,56 @@ function drawCity(){
   const gm=new THREE.Mesh(new THREE.PlaneGeometry(S+20,S+20),new THREE.MeshBasicMaterial({color:new THREE.Color(css('--folder'))}));
   gm.rotation.x=-Math.PI/2;three.scene.add(gm);three.ground=gm;
   three.scene.background=new THREE.Color(css('--panel'));
-  if(three.sgroup){three.scene.remove(three.sgroup);three.sgroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});three.sgroup=null;three.smesh=null}
-  let nEdges=0,nMods=0;
+  if(three.sgroup){three.scene.remove(three.sgroup);three.sgroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});three.sgroup=null;three.smesh=null}
+  let nEdges=0,nVia=0;const nMods=DATA.libs.map(()=>0);
   if(state.links){
     const byFile=new Map();leaves.forEach((n,i)=>{const d=n.data.d;let c=byFile.get(d.file);if(!c){c={x:0,z:0,n:0,h:0};byFile.set(d.file,c)}
       c.x+=(n.x0+n.x1)/2-S/2;c.z+=(n.y0+n.y1)/2-S/2;c.n++;c.h=Math.max(c.h,Math.max(.6,Math.sqrt(d.len)*2.4))});
-    const imp=new Map();
-    for(const f of files){if(!byFile.has(f.path))continue;for(const m of f.st){(imp.get(m)||imp.set(m,[]).get(m)).push(f.path)}}
-    const tree={name:'Stacks',children:[]};
-    for(const m of imp.keys()){let node=tree;const parts=m.split('.');const last=parts.pop();
-      for(const p of parts){let c=node.children.find(x=>x.name===p&&x.children);if(!c){c={name:p,children:[]};node.children.push(c)}node=c}
-      node.children.push({name:last,mod:m,value:Math.max(DATA.stacks[m]||1,1)})}
-    nMods=imp.size;
-    if(nMods){
-      const S2=Math.round(S*.55),ox=S/2+90+S2/2;
+    const imp=new Map();const add=(m,p)=>(imp.get(m)||imp.set(m,[]).get(m)).push(p);
+    for(const f of files){if(byFile.has(f.path))for(const m of f.st)add(m,f.path)}
+    const via=DATA.via.filter(([a])=>imp.has(a));
+    for(const [a,b] of via)add(b,a.replaceAll('.','/'));
+    nVia=via.length;
+    // one district per library, all at the same scale: area = bytes of the modules drawn
+    const S2=S*.55,unit=S2/Math.sqrt(d3.sum(Object.values(DATA.libs[0].mods)));
+    const g=new THREE.Group(),pos=new Map(),meshes=[];
+    const x0=S/2+90;let lx=x0;const zs=[-S*.43,S*.2];
+    DATA.libs.forEach((lib,li)=>{
+      const mods=[...imp.keys()].filter(m=>libOf.get(m)===li);nMods[li]=mods.length;if(!mods.length)return;
+      const tree={name:lib.name,children:[]};
+      for(const m of mods){let node=tree;const parts=m.split('.');const last=parts.pop();
+        for(const p of parts){let c=node.children.find(x=>x.name===p&&x.children);if(!c){c={name:p,children:[]};node.children.push(c)}node=c}
+        node.children.push({name:last,mod:m,value:Math.max(lib.mods[m]||1,1)})}
+      const D=Math.max(24,unit*Math.sqrt(d3.sum(mods,m=>lib.mods[m]))),z0=li?zs[1]:zs[0],ax=li?lx:x0;
+      if(li)lx+=D+130;
       const sh=d3.hierarchy(tree).sum(d=>d.value||0).sort((a,b)=>b.value-a.value);
-      d3.treemap().size([S2,S2]).paddingInner(.8).paddingOuter(1.5).tile(d3.treemapSquarify)(sh);
-      const sl=sh.leaves();const sm=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff}),sl.length);
-      const pos=new Map();const sit=[];
+      d3.treemap().size([D,D]).paddingInner(.8).paddingOuter(1.5).tile(d3.treemapSquarify)(sh);
+      const sl=sh.leaves(),sm=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff}),sl.length);
+      sm.userData.items=[];
       sl.forEach((n,i)=>{const w=Math.max(.5,n.x1-n.x0),dp=Math.max(.5,n.y1-n.y0),ht=Math.max(.8,Math.sqrt((n.data.value||1)/49)*2.4);
-        const x=ox+(n.x0+w/2-S2/2),z=n.y0+dp/2-S2/2;dum.position.set(x,ht/2,z);dum.scale.set(w,ht,dp);dum.updateMatrix();sm.setMatrixAt(i,dum.matrix);
-        sm.setColorAt(i,col.set(css('--k-other')));pos.set(n.data.mod,{x,z,h:ht});sit.push({mod:n.data.mod,bytes:n.data.value,imp:imp.get(n.data.mod)})});
+        const x=ax+n.x0+w/2,z=z0+n.y0+dp/2;dum.position.set(x,ht/2,z);dum.scale.set(w,ht,dp);dum.updateMatrix();sm.setMatrixAt(i,dum.matrix);
+        sm.setColorAt(i,col.set(css('--k-other')));pos.set(n.data.mod,{x,z,h:ht});sm.userData.items.push({mod:n.data.mod,lib:lib.name,bytes:n.data.value,imp:imp.get(n.data.mod)})});
       sm.instanceMatrix.needsUpdate=true;if(sm.instanceColor)sm.instanceColor.needsUpdate=true;
-      const g=new THREE.Group();g.add(sm);
-      const gp=new THREE.Mesh(new THREE.PlaneGeometry(S2+16,S2+16),new THREE.MeshBasicMaterial({color:new THREE.Color(css('--folder-edge'))}));gp.rotation.x=-Math.PI/2;gp.position.set(ox,-.2,0);g.add(gp);
+      g.add(sm);meshes.push(sm);
+      const gp=new THREE.Mesh(new THREE.PlaneGeometry(D+16,D+16),new THREE.MeshBasicMaterial({color:new THREE.Color(css('--folder-edge'))}));gp.rotation.x=-Math.PI/2;gp.position.set(ax+D/2,-.2,z0+D/2);g.add(gp);
+      g.add(label(lib.name,ax+D/2,d3.max(sl,n=>Math.sqrt((n.data.value||1)/49)*2.4)+30,z0+(li?D:D/2)));
+    });
+    if(meshes.length){
       const P=[];const N=18;
-      for(const f of files){const c=byFile.get(f.path);if(!c)continue;const ax=c.x/c.n,az=c.z/c.n;
-        for(const m of f.st){const q=pos.get(m);if(!q)continue;nEdges++;
-          const mid={x:(ax+q.x)/2,y:Math.max(c.h,q.h)+90+Math.abs(q.x-ax)*.18,z:(az+q.z)/2};
-          let px=ax,py=c.h,pz=az;
-          for(let k=1;k<=N;k++){const u=k/N,v=1-u;const nx=v*v*ax+2*u*v*mid.x+u*u*q.x,ny=v*v*c.h+2*u*v*mid.y+u*u*q.h,nz=v*v*az+2*u*v*mid.z+u*u*q.z;P.push(px,py,pz,nx,ny,nz);px=nx;py=ny;pz=nz}}}
+      const arc=(ax,ah,az,q)=>{
+        const mid={x:(ax+q.x)/2,y:Math.max(ah,q.h)+90+Math.hypot(q.x-ax,q.z-az)*.18,z:(az+q.z)/2};
+        let px=ax,py=ah,pz=az;
+        for(let k=1;k<=N;k++){const u=k/N,v=1-u;const nx=v*v*ax+2*u*v*mid.x+u*u*q.x,ny=v*v*ah+2*u*v*mid.y+u*u*q.h,nz=v*v*az+2*u*v*mid.z+u*u*q.z;P.push(px,py,pz,nx,ny,nz);px=nx;py=ny;pz=nz}};
+      for(const f of files){const c=byFile.get(f.path);if(!c)continue;
+        for(const m of f.st){const q=pos.get(m);if(!q)continue;nEdges++;arc(c.x/c.n,c.h,c.z/c.n,q)}}
+      for(const [a,b] of via){const p=pos.get(a);arc(p.x,p.h,p.z,pos.get(b))}
       const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
       g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:new THREE.Color(css('--ink')),transparent:true,opacity:.28})));
-      three.scene.add(g);three.sgroup=g;three.smesh=sm;three.sitems=sit;
+      three.scene.add(g);three.sgroup=g;three.smesh=meshes;
     }
   }
-  three.cam.position.set(state.links?-S*.2:-S*.55,S*.75,S*(state.links?1.15:.9));three.ctl.target.set(state.links?S*.18:0,0,0);three.ctl.update();
-  $('note').textContent=(state.links?`${fmt(nMods)} Stacks modules (grey, on the right) are imported by the files drawn, through ${fmt(nEdges)} import links (a line leaves the middle of a file's block). `:'')+`${fmt(leaves.length)} declarations; footprint = size share, height = √(lines of the declaration). Drag to orbit, scroll to zoom, hover for details.`;
+  three.cam.position.set(state.links?-S*.12:-S*.55,S*(state.links?.85:.75),S*(state.links?1.25:.9));three.ctl.target.set(state.links?S*.27:0,0,state.links?S*.08:0);three.ctl.update();
+  $('note').textContent=(state.links?`On the right, in grey, the modules of other libraries that the files drawn import: ${DATA.libs.map((l,i)=>nMods[i]?`${fmt(nMods[i])} of ${l.name}`:'').filter(Boolean).join(', ')||'none'}, through ${fmt(nEdges)} import links${nVia?`, and ${nVia} from Lean Pool to Tau Ceti`:''} (a line leaves the middle of a file's block). `:'')+`${fmt(leaves.length)} declarations; footprint = size share, height = √(lines of the declaration). Drag to orbit, scroll to zoom, hover for details.`;
 }
 
 // ---- table
@@ -318,7 +343,7 @@ $('crumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 function setLayout(l){state.layout=l;$('bT').setAttribute('aria-pressed',l==='treemap');$('bC').setAttribute('aria-pressed',l==='city');
   $('cv').style.display=l==='treemap'?'block':'none';$('gl').style.display=l==='city'?'block':'none';hideTip();render()}
 $('bT').onclick=()=>setLayout('treemap');$('bC').onclick=()=>setLayout('city');
-$('onlyS').onchange=e=>{state.onlyS=e.target.checked;state.zoom=[];render()};
+$('only').onchange=e=>{state.only=e.target.value;state.zoom=[];render()};
 $('links').onchange=e=>{state.links=e.target.checked;if(state.links&&state.layout!=='city')setLayout('city');else render()};
 $('proj').onchange=e=>{state.proj=e.target.value;state.zoom=[];render()};
 $('metric').onchange=e=>{state.metric=e.target.value;render()};
@@ -326,7 +351,7 @@ $('q').oninput=e=>{state.q=e.target.value.trim();render()};
 $('legend').addEventListener('change',e=>{on[e.target.dataset.k]=e.target.checked;render()});
 $('theme').onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);d.dataset.theme=dark?'light':'dark';render()};
 addEventListener('resize',()=>render());
-{ // ?layout=city&links=1 opens the city, with the Stacks links
+{ // ?layout=city&links=1 opens the city, with the libraries imported
   const q=new URLSearchParams(location.search);
   if(q.get('links')==='1'){state.links=true;$('links').checked=true}
   if(q.get('layout')==='city'||state.links)state.layout='city';
@@ -334,18 +359,20 @@ addEventListener('resize',()=>render());
   $('cv').style.display=state.layout==='treemap'?'block':'none';$('gl').style.display=state.layout==='city'?'block':'none';
 }
 
-// ---- scale: this repository beside the Stacks library and its sister projects (figures from stacks.axiommath.ai, 23 Nov 2026)
+// ---- scale: this repository beside the Stacks library and its sister projects (figures from stacks.axiommath.ai, 23 Nov 2026), Lean Pool and Tau Ceti (counted on their main branches, 26 Dec 2026)
 const REF=[
  {n:'Stacks library',files:62975,decl:663090,lines:15800000},
  {n:'Minimal model program',files:2268,lines:2054275},
  {n:'Weil conjectures',files:979,lines:213157},
- {n:"Faltings' theorem",files:431,lines:124108}];
+ {n:"Faltings' theorem",files:431,lines:124108},
+ {n:'Lean Pool',files:122140,decl:2810661,lines:55785863},
+ {n:'Tau Ceti',files:92412,decl:1249557,lines:22154523}];
 (function(){
   const me={n:'This repository',files:files.length,decl:files.reduce((a,f)=>a+f.decls.length,0),lines:files.reduce((a,f)=>a+f.lines,0)};
   const rows=(key,label,list)=>{const max=Math.max(...list.map(x=>x[key]));
     return `<div class="grp">${label}</div>`+list.sort((a,b)=>b[key]-a[key]).map(x=>`<div class="sr"><span class="lab">${x.n}</span><span class="trk"><span class="b${x===me?' me':''}" style="width:${Math.max(0.4,100*x[key]/max*0.7)}%"></span><span class="v">${key==='lines'&&x[key]>=1e6?(x[key]/1e6).toFixed(1)+'M':fmt(x[key])}${x===me?` <i>· ${(100*x[key]/max).toFixed(x[key]/max<0.1?1:0)}% of the largest</i>`:''}</span></span></div>`).join('')};
-  $('scale').innerHTML='<h2>Scale</h2><p>On one linear axis per measure, against the Stacks project formalised in Lean and three projects built on it. The Stacks figures are those on its home page; its “declarations” are counted by its own tooling, mine by a keyword scan of top-level <code>theorem</code>, <code>def</code>, <code>structure</code> and the like, so the two counts are of the same order of idea, not the same quantity.</p>'
-   +rows('files','Lean files',[me,...REF])+rows('decl','Declarations',[me,REF[0]])+rows('lines','Lines of Lean',[me,...REF]);
+  $('scale').innerHTML='<h2>Scale</h2><p>On one linear axis per measure, against the Stacks project formalised in Lean, three projects built on it, Lean Pool and Tau Ceti. The Stacks figures are those on its home page; its “declarations” are counted by its own tooling, those of this repository, Lean Pool and Tau Ceti by a keyword scan of top-level <code>theorem</code>, <code>def</code>, <code>structure</code> and the like, so the two counts are of the same order of idea, not the same quantity.</p>'
+   +rows('files','Lean files',[me,...REF])+rows('decl','Declarations',[me,...REF.filter(x=>x.decl)])+rows('lines','Lines of Lean',[me,...REF]);
 })();
 drawTable();render();
 </script>
