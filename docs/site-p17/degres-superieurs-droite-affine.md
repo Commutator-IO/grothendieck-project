@@ -142,3 +142,66 @@ Il y a peut-être un contre-exemple : une section naturelle qui ne soit pas donn
 | analyticité le long de toute courbe-objet, avec le développement de Taylor imposé à la diagonale | établi |
 | analyticité conjointe sur le tube, condition (A) | **ouvert** : il manque une borne uniforme en $\gamma$ |
 | objets non réduits hors de la diagonale | **ouvert** |
+
+## 7. Recherche d'un contre-exemple à l'analyticité
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **Aucun contre-exemple n'a été trouvé.** On montre d'abord qu'il ne peut pas être du type le plus simple : une section invisible au voisinage de la diagonale (théorème U). On en déduit l'analyticité quand les coefficients ne dépendent pas de $t$. On décrit enfin la seule forme qui reste possible.*
+
+### 7.1 Théorème U : une section naturelle est déterminée par son développement à la diagonale
+
+**Énoncé.** Soit $\chi\in\Gamma(h_P^2,\mathcal O_K)$, nulle sur tous les $D_m$. Alors $\chi=0$. Autrement dit, l'application $\Gamma(h_P^2,\mathcal O_K)\to K\langle t\rangle^\dagger[[\varepsilon]]$ qui envoie $\psi$ sur son développement $\Phi$ est injective.
+
+Le premier candidat naturel, une section nulle près de la diagonale mais non nulle loin d'elle, n'existe donc pas. Ce théorème n'utilise pas la condition de cocycle, contrairement au § 4 de `calcul-droite-affine.md`.
+
+*Preuve.* On procède en quatre étapes.
+
+1. **Courbes épaissies.** Soient $a\in W$, $M\ge1$, $n\ge1$, et
+   $$\Gamma=W\langle t,y\rangle^\dagger/(y^M-p(t-a))\,[v]/(v^n),\qquad b_0=t,\quad b_1=t+y+v.$$
+   - *C'est un objet :* modulo $p$, on obtient $k[t,y,v]/(y^M,v^n)$.
+   - *L'élément $y+v$ :* $\Gamma_K=A[v]/(v^n)$, où $A$ est l'algèbre dague du disque $|y|\le|p|^{1/M}$. L'anneau $A$ est intègre et $y$ n'y est pas inversible. Le seul premier associé de $\Gamma_K$ est $(v)$. Donc $1+(y+v)\beta$ n'est jamais diviseur de zéro, puisque modulo $v$ il vaudrait $1+y\beta_0\neq0$.
+   - *Conclusion :* le théorème d'intersection de Krull donne $\bigcap_m(y+v)^m\Gamma_K=0$. Le § 3 de `calcul-droite-affine.md` (quotients par $u^m$, $u=y+v$) donne $\chi_\Gamma\in\bigcap_m u^m\Gamma_K$. Donc $\chi_\Gamma=0$.
+
+2. **Lignes épaissies.** Soient $c\in\mathfrak m_{\bar K}$ et $\mu$ son polynôme minimal. On a $\mu\equiv y^d\bmod p$, donc $W[c]$ est local, de corps résiduel $k$, et $c^d\in pW[c]$. Ainsi $R_{c,N}=W[c]\langle t\rangle^\dagger[v]/(v^N)$, avec $b_0=t$ et $b_1=t+c+v$, est un objet. On écrit $\chi_{R_{c,N}}=\sum_{i<N}\chi_i(t)v^i$, avec $\chi_i\in K(c)\langle t\rangle^\dagger$.
+
+3. **Les $\chi_i$ sont nuls.** On fixe $M$ tel que $|c|^M\le|p|$. Pour $a\in W$, on pose $t_a=a+c^M/p$ : le point $(t_a,y=c)$ est sur la courbe $\Gamma$ de paramètre $a$.
+   - On forme le produit fibré $S=R_{c,N}\times_{h_P^2}\Gamma$. Son anneau rationnel est $A\otimes_KK(c)\,[v]/(v^N,(c+v-y)^n)$.
+   - Le développement de Taylor en $y=c$ ($y\mapsto c+w$), suivi du quotient par $w$, donne un morphisme de $K$-algèbres $S_K\to\bar K[v]/(v^{\min(N,n)})$. Il envoie $t$ sur $t_a$ et $v$ sur $v$.
+   - Par naturalité, $\sum_i\chi_i(t_a)v^i$ est l'image de $\chi_\Gamma=0$.
+   - Donc chaque $\chi_i$ s'annule aux points $t_a$, $a\in W$. Ces points sont en nombre infini dans le disque fermé, et un élément non nul de $K(c)\langle t\rangle$ n'y a qu'un nombre fini de zéros (préparation de Weierstrass). Donc $\chi_i=0$.
+
+4. **Un objet quelconque.** Soient $T$ un objet, $x$ un point de $\operatorname{Sp}B_K$ et $\Lambda_n=B_K/\mathfrak m_x^n$. On pose $J_n=\ker(B\to\Lambda_n)$, et l'objet $T_{x,n}=(U_0,B/pJ_n)$ a pour fibre générique $\Lambda_n$ (§ 6.1).
+   - On pose $c=x(b_1-b_0)$ et l'on note $\hat c\in\Lambda_n$ son relèvement hensélien.
+   - L'application $f\otimes g\mapsto$ ($t\mapsto b_0$, $c\mapsto\hat c$, $v\mapsto b_1-b_0-\hat c$) définit $\bigl(T_{x,n}\times_{h_P^2}R_{c,N}\bigr)_K\to\Lambda_n$, pour $N$ grand. Elle est bien définie : $b_0$ est de norme spectrale $\le1$, et $b_1-b_0-\hat c$ est nilpotent.
+   - Par naturalité, l'image de $\chi_T$ dans $\Lambda_n$ est celle de $\chi_{R_{c,N}}=0$.
+   - Ceci vaut pour tous $x$ et $n$, et $B_K$ est noethérien. Donc $\chi_T=0$. $\square$
+
+### 7.2 Conséquence : l'analyticité quand les coefficients ne dépendent pas de $t$
+
+**Énoncé.** Si $\psi$ est naturelle et si son développement $\Phi=\sum a_ku^k$ a des coefficients $a_k\in K$ constants, alors (A) est vraie.
+
+*Preuve.*
+
+- *Convergence.* Sur la courbe $y^M=p(t-a)$, la fonction $\psi$ est dague sur le disque $|y|\le|p|^{1/M}$. Son développement de Taylor en $0$ est $\sum a_ny^n$, car les dérivées en $t$ des constantes sont nulles. Donc $\sum|a_n||p|^{n/M}<\infty$ pour tout $M$ : la série $\sum a_ku^k$ converge sur le disque unité ouvert.
+- *Bonne définition.* Pour tout objet, on a $u^N=ph$, et $\sum a_ku^k$ se récrit $\sum_{r<N}u^r\sum_ma_{r+Nm}p^mh^m$. C'est une section naturelle bien définie dans $B_K$.
+- *Égalité.* Elle a le même développement que $\psi$, donc lui est égale par le théorème U. $\square$
+
+### 7.3 Où pourrait se trouver un contre-exemple
+
+D'après le théorème U, un contre-exemple à (A) est nécessairement une section naturelle $\psi$ dont le développement formel $\Phi(t,u)=\sum a_k(t)u^k$ **ne converge pas** sur le tube, alors que $\psi$ existe.
+
+**La condition à satisfaire.** Le long de chaque courbe $y^M=p\gamma(t-a)$, la série regroupée
+$$\sum_n\Bigl(\sum_{k+Mj=n}\tfrac{a_k^{(j)}(a)}{j!}(p\gamma)^{-j}\Bigr)y^n$$
+doit converger, alors que les termes $a_k(a)c^k$ ne tendent pas vers $0$. Il faut donc des compensations entre $a_n$ et les dérivées des $a_{n-Mj}$ divisées par $p^j$. Ces compensations doivent valoir pour tout $M$ et tout $\gamma$, et plus généralement pour toutes les courbes $y^M=pH(t,y)$, $H\in W[t,y]$.
+
+**Si $k$ est infini.** Le coefficient $c_n$ est un polynôme en $\gamma^{-1}$ de degré $\lfloor n/M\rfloor$, et $\gamma$ parcourt $W^\times$, qui est complet. Un argument de Baire sur $\gamma$, suivi de la norme de Gauss sur une boule, borne les termes séparément. Mais la boule fournie par Baire a un rayon $|p|^s$ non contrôlé, et l'on n'obtient que la convergence pour $|u|<|p|^{(1+s)/M}$, avec $s$ dépendant de $M$. Les compensations semblent donc difficiles quand $k$ est infini, sans que ce soit démontré.
+
+**Si $k$ est fini**, par exemple $\mathbb F_p$, l'argument de Gauss tombe. Il existe en effet des polynômes en $\gamma^{-1}$ de grande norme de Gauss qui restent petits sur tout $W^\times$, par exemple $\bigl((\gamma^{-(p-1)}-1)/p\bigr)^m$. C'est la seule voie de contre-exemple que cette recherche laisse ouverte. Il faudrait des $a_k(t)$ dont les compensations, le long de toutes les courbes $y^M=pH(t,y)$, soient de ce type arithmétique. Nous n'en avons pas construit, et nous ne savons pas si c'est possible.
+
+| | état |
+|---|---|
+| théorème U : $\Gamma(h_P^2,\mathcal O_K)\hookrightarrow K\langle t\rangle^\dagger[[\varepsilon]]$ | établi ici |
+| pas de contre-exemple invisible à la diagonale | établi (conséquence de U) |
+| (A) quand les $a_k$ sont constants | établi |
+| (A) en général | **ouvert** |
+| contre-exemple | **non trouvé** ; seule piste restante : $k$ fini, compensations arithmétiques en $\gamma$ |
+| U pour $h_P^{n+1}$, $n\ge2$ (cocycles de degré 2) | **non fait** : il faudrait des courbes reliant la petite diagonale à un point $(t_0,c_1,c_2)$ |
