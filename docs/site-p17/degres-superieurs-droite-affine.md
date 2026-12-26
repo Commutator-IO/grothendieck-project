@@ -122,7 +122,7 @@ On s'attend à $H^q=0$ pour $q\ge2$. Ce sont les valeurs de Monsky–Washnitzer,
 $$G_{a,\gamma}(y)=\psi^{\mathrm{pt}}\bigl(a+y^M/(p\gamma),\,y\bigr)$$
 est dague sur ce disque. Le § 3 de `calcul-droite-affine.md`, appliqué au quotient par $y^m$, fixe son développement de Taylor en $y=0$ :
 $$G_{a,\gamma}(y)=\sum_n c_n(a,\gamma)\,y^n,\qquad c_n(a,\gamma)=\sum_{k+Mj=n}\frac{a_k^{(j)}(a)}{j!}\,(p\gamma)^{-j}.$$
-La série converge pour $|y|\le|p|^{1/M}$. Tout point $(a',c)$ de $Q$ tel que $|c|^M\le|p|$ est sur une telle courbe : on prend $a=a'-c^M/(p\gamma)$, quand $a$ est dans $W$, ou sur une variante sur un ordre. On a alors
+La série converge pour $|y|\le|p|^{1/M}$. Le point $(a',c)$ est sur une telle courbe quand $a=a'-c^M/(p\gamma)$ est dans $W$ (ou dans un ordre de corps résiduel $k$) ; ce n'est pas le cas de tout point (corrigé au § 20, point 4). On a alors
 $$\psi^{\mathrm{pt}}(a',c)=\sum_n c_n(a,\gamma)\,c^n.$$
 
 ### 6.3 Où l'argument s'arrête
@@ -139,7 +139,7 @@ Il y a peut-être un contre-exemple : une section naturelle qui ne soit pas donn
 |---|---|
 | $\psi$ est une fonction ponctuelle $\psi^{\mathrm{pt}}$ sur le tube (lemmes 1, 2) | établi ici |
 | $\psi^{\mathrm{pt}}(\cdot,c)\in K(c)\langle t\rangle^\dagger$ | établi |
-| analyticité le long de toute courbe-objet, avec le développement de Taylor imposé à la diagonale | établi |
+| analyticité le long des courbes $y^M=p\gamma(t-a)$, $a$ et $\gamma$ dans des ordres de corps résiduel $k$, avec le développement de Taylor imposé à la diagonale | établi (« toute courbe-objet » était trop fort : § 20, point 4) |
 | analyticité conjointe sur le tube, condition (A) | **ouvert** : il manque une borne uniforme en $\gamma$ |
 | objets non réduits hors de la diagonale | **ouvert** |
 
@@ -204,7 +204,7 @@ doit converger, alors que les termes $a_k(a)c^k$ ne tendent pas vers $0$. Il fau
 | (A) quand les $a_k$ sont constants | établi |
 | (A) en général | **ouvert** |
 | contre-exemple | **non trouvé** ; seule piste restante : $k$ fini, compensations arithmétiques en $\gamma$ |
-| U pour $h_P^{n+1}$, $n\ge2$ (cocycles de degré 2) | **non fait** : il faudrait des courbes reliant la petite diagonale à un point $(t_0,c_1,c_2)$ |
+| U pour $h_P^{n+1}$, $n\ge2$ (cocycles de degré 2) | fait au § 8 |
 
 ## 8. Le théorème U pour $h_P^{n+1}$
 
@@ -351,7 +351,7 @@ $$\Gamma(\mathcal D,\mathcal O_K)=K\langle t\rangle^\dagger[[\varepsilon]],\qqua
 - (2) Deux prolongements diffèrent d'une section globale de $\mathcal O_K$ sur $C'$, c'est-à-dire d'un élément de $\Gamma(h_P^2,\mathcal O_K)$, nul sur les $D_m$. Le théorème U (§ 7.1) dit qu'il est nul.
 - (3) Une section globale se restreint à $\mathcal D$ en une section formelle, de la forme $\sigma+\Theta$. $\square$
 
-C'est l'analogue de U pour les classes de degré 1 : **une classe est déterminée par l'obstruction à prolonger sa trivialisation formelle, et un prolongement, s'il existe, est unique.**
+C'est l'analogue de U pour les classes de degré 1 : **un prolongement de la trivialisation formelle, s'il existe, est unique, et la classe est triviale si et seulement si un tel prolongement existe** (critère (3) ; ramené à ce qui est démontré au § 20, point 3).
 
 ### 10.3 Où l'existence bloque
 
@@ -365,7 +365,7 @@ $$d_T\in\widehat{B_K}=\lim_mB_K/u^mB_K.$$
 - C'est la même condition de convergence que dans l'analyticité (a) (§§ 6–7), transportée de la section $\psi$ au cocycle de recollement.
 - Le théorème U donnait une **annulation**, qui passe des courbes aux lignes, puis aux points, par des zéros en nombre infini. Ici il faut une **existence**, et aucun argument de zéros ne la produit.
 
-**Bilan.** Le terme $E_1^{1,1}$ est nul si et seulement si, pour chaque torseur, il existe un $\Theta$ formel universel tel que les obstructions $d_T-\Theta(b_0,u)$ soient toutes convergentes. Les deux conditions qui restent pour $H^2$ sur $\mathbb A^1$ :
+**Bilan.** Si $E_1^{1,1}=0$, alors, pour chaque torseur, il existe un $\Theta$ formel universel tel que les obstructions $d_T-\Theta(b_0,u)$ soient toutes convergentes. La réciproque n'est pas démontrée (§ 20, point 3). Les deux conditions qui restent pour $H^2$ sur $\mathbb A^1$ :
 - (a) : la primitive formelle d'un cocycle naturel est-elle naturelle ?
 - (ii), via $E_1^{1,1}$ : la trivialisation formelle d'un torseur se prolonge-t-elle ?
 
@@ -375,7 +375,7 @@ sont donc deux formes d'une même question : **une donnée formelle à la diagon
 |---|---|
 | $H^1(\mathcal D,\mathcal O_K)=0$, $\Gamma(\mathcal D,\mathcal O_K)=K\langle t\rangle^\dagger[[\varepsilon]]$ | établi |
 | toute classe de $H^1(h_P^2)$ est formellement triviale ; prolongement unique (analogue de U) | établi |
-| $E_1^{1,1}=0$ ($\iff$ prolongement des trivialisations formelles) | **ouvert** ; même type d'obstacle que (a) : convergence sur le tube |
+| $E_1^{1,1}=0$ ($\iff$ prolongement des trivialisations formelles, critère (3) ; la traduction en convergence n'est démontrée que dans un sens) | **ouvert** ; obstacle analogue à (a) |
 
 ## 11. Recherche d'un contre-exemple quand $k$ est fini
 
@@ -419,12 +419,12 @@ C'est la complétude faible, et non une propriété de $k$, qui écarte ce type 
 
 | | état |
 |---|---|
-| compensations arithmétiques en $\gamma$ lorsque $k$ est fini | **exclues** : avec des paramètres ramifiés, le sup sur les paramètres permis est la norme de Gauss |
+| compensations arithmétiques en $\gamma$ lorsque $k$ est fini | **non exclues** : le sup sur tous les paramètres permis est la norme de Gauss, mais cela ne sert qu'avec une borne uniforme en $\gamma$ ; la piste revient aux §§ 14.3 et 15.3 (§ 20, point 5) |
 | candidat de Frobenius $F(b_1)-F(b_0)$, $F$ sur le disque ouvert | **échoue** : il n'est pas surconvergent |
 | obstacle restant à l'analyticité (a) | non-uniformité des constantes de convergence d'une courbe à l'autre, **indépendante de $k$** |
 | contre-exemple | **non trouvé** |
 
-**Correction au § 7.3.** La dernière ligne de son tableau (« seule piste restante : $k$ fini ») est caduque. Il ne reste aucune piste propre à $k$ fini.
+**Correction au § 7.3, retirée.** Ce paragraphe déclarait caduque la piste « $k$ fini ». C'était faux : voir le § 20, point 5.
 
 ## 12. Rendre les constantes uniformes : réduction à une borne locale
 
@@ -450,10 +450,10 @@ On sépare l'énoncé (A) du § 6 en deux :
 2. **Séparation des termes.** On a $c_n(a,\gamma)=\sum_j\frac{a_{n-Mj}^{(j)}(a)}{j!}(p\gamma)^{-j}$, qui est un polynôme en $\gamma^{-1}$. Le paramètre $\gamma$ parcourt toutes les unités algébriques de résidu dans $k^\times$, c'est-à-dire une réunion de disques résiduels ouverts. Le sup d'un polynôme sur un tel disque est sa norme de Gauss (§ 11.1). Chaque terme est donc borné séparément. Pour $j=0$, on obtient $|a_n(a)|\le C_{r_M}r_M^{-n}$.
 
 3. **Passage aux normes de Gauss.** Le paramètre $a$ parcourt un disque résiduel ouvert, et le sup d'une fonction de $K\langle t\rangle$ sur un tel disque est sa norme de Gauss (translation entière). Donc $\|a_n\|_{\mathrm{Gauss}}\le C_{r_M}r_M^{-n}$.
-   - Les points $t$ dont le résidu n'est pas dans $k$ se traitent avec les courbes $y^M=p\gamma\mu(t)$, où $\mu$ est un polynôme minimal. Nous ne l'avons pas écrit en détail.
+   - Il suffit d'un disque résiduel ouvert : le sup sur un tel disque vaut déjà la norme de Gauss (§ 20, point 7).
    - Conclusion : $\Phi$ converge sur $\{|t|\le1\}\times\{|u|<r_M\}$. Comme $r_M\to1$ quand $M$ croît, elle converge sur $\{|t|\le1\}\times\{|u|<1\}$.
 
-4. **Identification.** La série double converge maintenant absolument, on peut donc la réordonner. Sur chaque courbe, $G_E$ et $\Phi$ restreinte ont la même série de Taylor, qui converge sur le disque : elles coïncident. Tout point est sur une courbe (lemme 2 du § 6.1, ou les courbes du § 8). Donc $\psi^{\mathrm{pt}}=\Phi$. $\square$
+4. **Identification.** La série double converge maintenant absolument, on peut donc la réordonner. Sur chaque courbe, $G_E$ et $\Phi$ restreinte ont la même série de Taylor, qui converge sur le disque : elles coïncident. Pour les points de résidu hors de $k$, on passe par les lignes du § 6.2, comme expliqué au § 20, point 7 (la version antérieure invoquait que tout point est sur une courbe, ce qui ne couvre que les résidus dans $k$ ; voir aussi le § 8). Donc $\psi^{\mathrm{pt}}=\Phi$. $\square$
 
 *Preuve de (A) ⟹ (B).* Si (A) vaut, $\Phi$ est bornée sur chaque polydisque compact $\{|t|\le1,\ |u|\le r\}$. $\square$
 
@@ -474,7 +474,7 @@ Mais l'étape (a) du § 4 construit la primitive $\Theta$ à partir de $\Phi$, p
 | | état |
 |---|---|
 | (B) ⟹ (A1) ; (A) ⟹ (B) | établi (points de résidu hors de $k$ : esquissé) |
-| uniformité des constantes ⟺ borne locale (B) | établi |
+| (B) ⟹ (A1) ; (A) ⟹ (B) (« uniformité ⟺ (B) » n'avait pas de sens précis : § 20, point 7) | établi |
 | (B) | **ouvert** : pas d'objet de dimension 2, pas de cible commune, pas de Baire |
 | (A2), surconvergence en $t$, nécessaire pour la primitive $\Theta$ | **ouvert**, même type d'obstacle |
 
@@ -497,7 +497,7 @@ par l'homomorphisme $h\mapsto h$.
 **Mais $Q_N$ n'est pas un objet du site de la page.** On a $Q_N/p=k[t,u,h]/(u^N)$, et le noyau vers $k[t]$ contient $h-g(t)$, qui n'est pas nilpotent. Tenter de forcer cette nilpotence relance la régression en $h$ (§ 9.3). Elle ne se ferme que par une relation finale, qui redonne les objets standard du § 5 de `calcul-droite-affine.md`, de dimension $1$.
 
 **En revanche, $Q_N$ est un objet du site de Zhang.**
-- C'est un « élargissement absolument affine » au sens de ses déf. 3.1 et 3.7, que nous avons lues : $Q_N$ est faiblement complet, de type fini et plat sur $W$. En effet $u^N-ph$ est irréductible, si bien que $Q_N$ est intègre, donc sans $p$-torsion.
+- C'est un « élargissement absolument affine » au sens de ses déf. 3.1 et 3.7, que nous avons lues : $Q_N$ est faiblement complet, de type fini et plat sur $W$. En effet, si $pf=g(u^N-ph)$, alors $gu^N=0$ modulo $p$ dans $k[t,u,h]$, donc $p\mid g$ : $Q_N$ est sans $p$-torsion. Il est intègre, car il se plonge dans l'algèbre du polydisque. (Une version antérieure invoquait une factorialité non justifiée : § 20, point 9.)
 - Il y suffit d'un $k$-morphisme quelconque $\operatorname{Spec}(Q_N/p)\to\mathbb A^1$, et $t\mapsto t$ en est un.
 
 **Reformulation (établie, à la surconvergence près).** Les conditions suivantes sont équivalentes :
@@ -589,7 +589,7 @@ Ce sont les coefficients de Taylor de $a_k$ au point $a$. On a donc $\sup_{D(a,\
 $$\Phi\ \text{converge sur}\ D(a_0,\theta^-)\times\{|u|<R\}.$$
 De plus, $\psi^{\mathrm{pt}}=\Phi$ aux points de ce polydisque qui sont sur des courbes, en particulier aux points algébriques avec $|u|$ assez petit.
 
-Autrement dit, $\psi$ **se prolonge aux petits polydisques** $W\langle (t-a_0)/\varpi^{s'},u/\varpi^{s''}\rangle$. Ce sont des objets du site de Zhang, pas du site de la page. Ils sont centrés en un ensemble dense de points.
+Autrement dit, $\psi^{\mathrm{pt}}$ **est donnée, aux points algébriques de petits polydisques qui sont sur des courbes, par une série convergente** ; ce n'est pas un prolongement au sens du § 13.2, qui n'est pas démontré (§ 20, point 6). Ces polydisques sont $W\langle (t-a_0)/\varpi^{s'},u/\varpi^{s''}\rangle$. Ce sont des objets du site de Zhang, pas du site de la page. Ils sont centrés en un ensemble dense de points.
 
 *Preuve.* La convergence vient des §§ 14.1–14.3, appliqués à des boules contenues dans une boule arbitraire de $O_L$. L'identification se fait comme à l'étape 4 du § 12 : sur une courbe, $\psi_E$ et $\Phi$ ont la même série de Taylor, qui converge. $\square$
 
@@ -610,7 +610,7 @@ Il suffit donc de la condition :
 
 > **(Z)** Il existe une classe résiduelle $\alpha\in k$ et une constante $c$ telles que $w(a_k,\alpha)\le c\,k$ pour tout $k$.
 
-**Sous (Z).** On a $\|a_k\|\le C(R\theta^c)^{-k}$. Donc $\Phi$ converge sur $\{|t|\le1\}\times\{|u|<R_*\}$, avec $R_*=\sup_MR_M\theta_M^{\,c}>0$, et $\psi^{\mathrm{pt}}=\Phi$ dans ce domaine (§ 12, étape 4). Autrement dit, $\psi$ se prolonge aux **complétés $p$-adiques** $\widehat{Q}_N$, pour les $N$ tels que $|p|^{1/N}<R_*$.
+**Sous (Z).** On a $\|a_k\|\le C(R\theta^c)^{-k}$. Donc $\Phi$ converge sur $\{|t|\le1\}\times\{|u|<R_*\}$, avec $R_*=\sup_MR_M\theta_M^{\,c}>0$, et $\psi^{\mathrm{pt}}=\Phi$ dans ce domaine (§ 12, étape 4). L'identification ne vaut que pour $|y|<\min(R_*,r_M)$. Ce n'est pas un prolongement : $\widehat{Q}_N$ n'est objet d'aucun des deux sites (§ 20, point 6).
 
 **Ce que (Z) ne donne pas.**
 - *Tous les $N$.* Il faudrait $R_*=1$. Or $\theta_M$, fourni par Baire au niveau $M$, n'est pas contrôlé quand $M$ croît.
@@ -625,10 +625,10 @@ Il suffit donc de la condition :
 |---|---|
 | $\{N\le C\}$ fermés ; Baire sur $O_L\times O_L^\times$ ($L$ totalement ramifié) | établi |
 | interpolation sur $O_L$, $k$ fini : perte $\le|\varpi|^{-2d}$ | établi |
-| prolongement de $\psi$ aux petits polydisques $D(a_0,\theta^-)\times\{|u|<R\}$, centres denses (type Osgood) | établi |
+| $\psi^{\mathrm{pt}}=\Phi$ aux points algébriques de petits polydisques $D(a_0,\theta^-)\times\{|u|<R\}$ qui sont sur des courbes, centres denses (type Osgood) | établi ; ce n'est pas un prolongement au sens du § 13.2 |
 | du local au global : $\|a_k\|\le CR^{-k}\theta^{-w(a_k,\alpha)}$ (polygone de Newton) | établi |
 | (Z) : degrés de Weierstrass linéaires en $k$ en un point résiduel | **ouvert** |
-| sous (Z) : prolongement à $\widehat Q_N$ pour $N$ petit | conditionnel |
+| sous (Z) : convergence de $\Phi$ sur $\{|t|\le1\}\times\{|u|<R_*\}$ | conditionnel (pas un prolongement) |
 | prolongement à $Q_N$ pour tout $N$, c'est-à-dire (A) | **ouvert** : rayon $R_*<1$ possible ; surconvergence (A2) |
 
 ## 15. Tentative sur la condition (Z)
@@ -667,13 +667,14 @@ En effet, (Z$_F$) donne $\|a_k\|\le C_F(R_F\theta_F^{\,c})^{-k}$. Elle échoue s
 
 ### 15.3 Le motif qui échappe
 
-Soit $X_s\subset O_{L_0}$ un système de représentants de $O_{L_0}/\varpi_0^{\,s}$ dans une classe résiduelle. On pose
+*Corrigé après relecture (§ 20, point 1).* Soit $X_s\subset O_{L_0}$ un système de représentants de $O_{L_0}/\varpi_0^{\,s}$, pris dans **chaque** classe résiduelle de $k$. Avec des zéros dans une seule classe, le motif serait grand dans les autres classes de $k$ et serait exclu par le § 15.1. On pose
 $$P_s(t)=\prod_{x\in X_s}(t-x),\qquad a_k=\lambda_kP_{s_k}(t).$$
 
 **Sa norme de Gauss est $|\lambda_k|$**, puisque $P_s$ est unitaire et entier.
 
-**Il est petit en tout point.** Pour tout point $a$ de la classe, à distance $\eta_a<1$ de $X_1$, on a $|a_k(a)|\le|\lambda_k|\,\eta_a^{\,q^{s_k-1}}$. Sur tout disque $D(a,r)$ avec $r<1$, on a même
-$$\sup_{D(a,r)}|a_k|\le|\lambda_k|\max(r,\eta_a)^{q^{s_k-1}}.$$
+**Il est petit en tout point.** Pour tout point $a$ de la classe, à distance $\eta_a<1$ de $X_1$, on a $|a_k(a)|\le|\lambda_k|\max(\eta_a,|\varpi_0|)^{q^{s_k-1}}$. Sur tout disque $D(a,r)$ avec $r<1$, on a même
+$$\sup_{D(a,r)}|a_k|\le|\lambda_k|\max(r,\eta_a,|\varpi_0|)^{q^{s_k-1}}.$$
+Ce motif échappe aux bornes du § 15.1 sur $O_L$. Il reste visible aux classes résiduelles hors de $k$, que seules les courbes en $\mu$, esquissées au § 15.2, atteignent.
 
 **Il satisfait donc les bornes locales.** Si par exemple $|\lambda_k|=e^{k^2}$ et $q^{s_k}\ge k^3$, les bornes locales des §§ 14–15.1 sont satisfaites **pour tout $L$ et tout rayon $<1$**, alors que $\|a_k\|$ croît plus vite que toute exponentielle.
 
@@ -750,7 +751,7 @@ où les termes sont énormes alors que la somme vérifie $|g_n|r_M^n$ borné.
 
 | | état |
 |---|---|
-| réaliser le motif ⟺ contre-exemple à (A) et à (B) | établi |
+| réaliser le motif ⟹ contre-exemple à (A) et à (B) (la réciproque n'a pas de sens : un contre-exemple n'a pas forcément cette forme) | établi |
 | test d'une seule courbe : $\sup_n|g_n(a,\gamma)|r_M^n<\infty$ | établi |
 | sans compensation entre termes de même degré en $y$, la borne de Gauss suit, sans Baire | établi |
 | motif creux $\lambda_k(t^{q^{F_k}}-t)^{m_k}$, $m_{k+1}>m_kq^{F_k}$ | **non réalisable** (une courbe suffit) |
@@ -762,7 +763,9 @@ où les termes sont énormes alors que la somme vérifie $|g_n|r_M^n$ borné.
 
 On garde les notations des §§ 14–16 : $P_n(x)=g_n(a,x^{-1})$, polynôme en $x=\gamma^{-1}$ de degré $d_n\le n/M$, et $L$ totalement ramifiée de degré $e$ sur $K$. Le corps $K$ est de degré $f$ sur $\mathbb Q_p$, si bien que $q=p^f$.
 
-### 17.1 Constructions par des fonctions analytiques sur un polydisque : exclues
+### 17.1 Constructions par des fonctions analytiques sur un polydisque (retiré)
+
+**Retiré après relecture (§ 20, point 2).** L'hypothèse de la conséquence ci-dessous est contradictoire, le lemme est faux tel qu'énoncé (la courbe sort de $\Delta_r$), et l'alternative omet une condition. Le texte est gardé pour mémoire et ne prouve rien.
 
 **Lemme (maximum atteint sur une courbe).** Soit $\Delta_r=\{|t|\le1,\ |u|\le r\}$ avec $r<1$, et soit $h$ analytique sur $\Delta_r$. Il existe une courbe-objet $E$ dont l'image est dans $\Delta_r$ et telle que $\sup_E|h|=\sup_{\Delta_r}|h|$.
 
@@ -815,7 +818,7 @@ Nous n'avons trouvé aucune famille de ce type, et aucun argument ne l'exclut. O
 
 | | état |
 |---|---|
-| séries $\sum\lambda_mh^{N_m}$, $h$ analytique sur un polydisque (et variantes à maximum commun) | **exclues** (maximum atteint sur une courbe) |
+| séries $\sum\lambda_mh^{N_m}$, $h$ analytique sur un polydisque | **retiré** : lemme faux tel qu'énoncé (§ 20, point 2) |
 | compensations venant d'une identité entre séries en $(t,u)$ | **circulaire** (redonne la borne de Gauss) |
 | contrainte de mesure : $\|a_k\|r_M^k\le C((W_k+k)q/m_0)^{(W_k+k/M)/ef}$ en tout point | établi |
 | motif dense | **non trouvé, non exclu** |
@@ -842,7 +845,7 @@ Un seul objet relie ainsi les jets en **tous** les zéros de $H$ par une même f
 
 ### 18.2 Développement $H$-adique et identité des chiffres
 
-On suppose que les $N$ zéros de $H$ sont dans une même classe résiduelle $\alpha$, si bien que $\bar H=(t-\bar\alpha)^N$. Ils peuvent être distincts ou confondus, par exemple $H=(t-a)^N$.
+On suppose $H$ **unitaire de degré $N$** (ajouté après relecture : § 20, point 10), avec ses $N$ zéros dans une même classe résiduelle $\alpha$, si bien que $\bar H=(t-\bar\alpha)^N$. Ils peuvent être distincts ou confondus, par exemple $H=(t-a)^N$.
 
 **Le développement $H$-adique est isométrique.** Tout $f\in L\langle t\rangle$ s'écrit de façon unique
 $$f=\sum_iR_iH^i,\qquad\deg R_i<N,$$
@@ -854,7 +857,7 @@ par divisions de Weierstrass successives, et $\|f\|=\max_i\|R_i\|$. En effet, ap
 $$R^{(r)}_s(\gamma)=\sum_{l=0}^{s}(p\gamma)^l\,R_{r+Ml,\,s-l}.$$
 C'est un polynôme en $\gamma$ de degré $\le s$, à valeurs dans $L[t]_{<N}$. Comme $c_r$ est dague, on a $\sup_s\|R^{(r)}_s(\gamma)\|<\infty$ pour tout $\gamma$.
 
-C'est la version vectorielle des $g_n$ du § 16. Pour $N=1$, on retrouve exactement les $g_n$.
+C'est la version vectorielle des $g_n$ du § 16. Pour $N=1$, on retrouve les $g_n$ à un facteur près : $R^{(r)}_s=(p\gamma)^sg_{r+Ms}$.
 
 ### 18.3 La borne
 
@@ -867,7 +870,7 @@ On en tire $|p|^l\|R_{r+Ml,s-l}\|\le C(sq/m_0)^{s/(ef)}$. On prend $k=r+Ml$ et l
 **Proposition.** Pour tout $N\ge1$, il existe $C_N$ et $c_N$, dépendant de l'objet (donc de $H$, $M$ et $L$), tels que
 $$\|a_k\|\,r_M^{\,k}\ \le\ C_N\Bigl(c_N\bigl(\tfrac kM+\tfrac{W_k}{N}\bigr)\Bigr)^{(k/M+W_k/N)/(ef)}\qquad\text{pour tout }k.$$
 
-**Ce qui exclurait le motif.** Supposons $C_N\le C$ et $c_N\le c$ uniformément en $N$. On choisit $N\approx W_k/k$. La borne devient $\|a_k\|\le C'(c'k)^{2k/(Mef)}r_M^{-k}=e^{O(k\log k)}$, ce qui exclut le motif en $e^{k^2}$ et toute croissance plus rapide que $e^{O(k\log k)}$.
+**Ce qui exclurait le motif.** Supposons $C_N\le C$ et $c_N\le c$ uniformément en $N$. On choisit $N\approx MW_k/k$ (corrigé : § 20, point 11). La borne devient $\|a_k\|\le C'(c'k)^{2k/(Mef)}r_M^{-k}=e^{O(k\log k)}$, ce qui exclut le motif en $e^{k^2}$ et toute croissance plus rapide que $e^{O(k\log k)}$.
 
 **Pourquoi l'uniformité manque.** $C_N$ et $m_0(N)$ viennent d'un argument de mesure sur l'objet $E_H$, et rien ne les relie d'un $H$ à l'autre. Un argument de mesure conjoint sur $(\gamma,H)$ fait croître la dimension du paramètre avec $N$, et la perte croît en conséquence. La même difficulté interdit de tirer parti d'une ramification $e\to\infty$ (§ 17.3).
 
@@ -941,3 +944,81 @@ Ce n'est pas un objet : dans $X/p$, le noyau vers $k[t]$ contient $v-g(t)$, qui 
 | (B) ⟹ (U$_N$) ⟹ croissance $\le e^{O(k\log k)}$ | établi |
 | (U$_N$) | **ouverte** ; c'est une forme de (B) en mesure, le long des cusps |
 | cible commune, flèches entre cusps, mesure conjointe | échouent (non-objet, comme au § 13 ; aucune flèche ; poids qui tendent vers $0$) |
+
+## 20. Relecture adverse des §§ 1–19, et corrections
+
+*Ajout du même jour. Deux relectures adverses indépendantes, faites par la même machine dans un contexte neuf : l'une sur les §§ 1–10, l'autre sur les §§ 11–19. Chaque relecteur n'avait que le texte, sans les conclusions de l'auteur. Personne n'a encore vérifié ni la note ni les relectures.*
+
+**Ce qui a été confirmé.**
+- *Sur le site et le théorème U :*
+  - les produits fibrés, les égalisateurs et le caractère cofiltrant du site (§ 1) ;
+  - $H^q=R^q\lim$ (§ 2) et la suite spectrale (§ 3, avec $E_1^{0,b}=0$) ;
+  - le théorème U pour $h_P^2$ et $h_P^{n+1}$ (§§ 7–8) : les courbes et les lignes épaissies sont des objets, le seul premier associé est $(v)$, et les zéros et le relèvement de Hensel sont corrects.
+- *Sur les §§ 9–10 :* (R2) au § 9.1, la suite de Milnor au § 9.3, et le § 10.1 et le § 10.2 (1)–(3).
+- *Sur les §§ 11–14 :*
+  - les objets à paramètres ramifiés et le sup égal à la norme de Gauss sur un disque résiduel (§ 11.1) ;
+  - l'échec du candidat de Frobenius (§ 11.2) ;
+  - les étapes 1–2 du § 12 et l'implication (A) ⟹ (B) ;
+  - $Q_N$ n'est pas un objet du site de la page, et (A) ⟺ prolongement à $Q_N$ (§ 13.2) ;
+  - la semi-continuité de $N(a,\gamma)$, Baire, le lemme d'interpolation (l'exposant vrai est même $\le d/(q-1)$) et le passage aux disques de $\mathbb C_p$ (§ 14).
+- *Sur les §§ 15–19 :*
+  - Baire en $\gamma$ seul et la compacité (§ 15.1) ;
+  - le lemme du § 16.2 et la non-réalisabilité du motif creux (§ 16.3) ;
+  - le lemme de mesure et la proposition du § 17.3 ;
+  - les objets $E_H$, l'isométrie $H$-adique, l'identité des chiffres et $i=\lfloor W/N\rfloor$ (§ 18) ;
+  - la normalisation des cusps et (B) ⟹ (U$_N$) (§ 19) ;
+  - la correction du degré de Weierstrass (§ 18.4).
+
+**Erreurs, corrigées dans le texte.**
+1. **§ 15.3 : le motif tel qu'il était écrit est exclu par le § 15.1.**
+   - Tous les zéros de $P_s$ étaient dans **une** classe résiduelle. En un point $a\in O_L$ d'une autre classe de $k$, on a $|a_k(a)|=|\lambda_k|$, alors que le § 15.1 borne $a_k$ sur un voisinage de **tout** $O_L$.
+   - Le motif doit donc avoir des zéros dans **chaque** classe de $k$. C'est le cas de la forme $(t^{q^F}-t)^m$ utilisée à partir du § 16. Le § 15.3 est corrigé en ce sens.
+   - La majoration ponctuelle omettait aussi le facteur $|\varpi_0|$ : la base correcte est $\max(r,\eta_a,|\varpi_0|)$.
+2. **§ 17.1 : le lemme du maximum et sa conséquence sont retirés.**
+   - L'hypothèse « $|h|<1$ sur le tube et $\sup_{\Delta_r}|h|=1$ » est contradictoire, puisque $\Delta_r$ est un affinoïde contenu dans le tube.
+   - Une courbe passant par un point où $|u|=r$ sort de $\Delta_r$.
+   - Pour $k$ fini, le lieu du maximum peut ne contenir aucun point de résidu dans $k$.
+   - L'alternative « sinon (A) vaut » omettait la condition $|\lambda_m|s_r^{N_m}\to0$.
+
+**Énoncés qui disaient plus que les preuves, ramenés à ce qui est démontré.**
+
+3. **§ 10.3.** « $E_1^{1,1}=0$ si et seulement si les obstructions sont convergentes » : seul le sens « seulement si » est démontré. Pour la réciproque, trois points manquent :
+   - $B_K\to\widehat{B_K}$ n'est pas injectif en général (il peut être nul, comme au § 4) ;
+   - les sections corrigées doivent former une famille naturelle ;
+   - « convergent » (une propriété sur les courbes) ne vaut pas « dans l'image de $B_K$ » (une propriété sur chaque objet).
+
+   Le slogan du § 10.2 est ramené à l'unicité. La phrase « (a) et (ii) sont deux formes d'une même question » devient une analogie, pas une équivalence.
+4. **§ 6.2.** « Tout point $(a',c)$ est sur une telle courbe, ou sur une variante sur un ordre » est faux tel quel. Les courbes $y^M=p\gamma(t-a)$, avec $a\in W$ et $\gamma\in W^\times$, n'atteignent que $a'\in W+c^M/(p\gamma)$, et la « variante » peut demander un résidu hors de $k$. L'analyticité n'est établie que le long de cette famille. Le lemme 2 du § 6.1 (courbes $y^M=pH(t,y)$ par tout point) reste vrai, mais ces courbes ne sont pas des disques.
+5. **§ 11.3.** « Compensations arithmétiques exclues » et « plus aucune piste propre à $k$ fini » sont faux.
+   - Le § 11.1 montre seulement que le sup sur **tous** les paramètres est la norme de Gauss. Cela ne sert qu'avec une borne uniforme en $\gamma$, que l'on n'a pas.
+   - $k$ fini revient au § 14.3 (interpolation) et au § 15.3.
+   - La « correction au § 7.3 » est elle-même retirée.
+6. **§§ 14.4–14.6.** « $\psi$ se prolonge aux petits polydisques », puis « aux complétés $\widehat Q_N$ » : ce qui est démontré, c'est seulement $\psi^{\mathrm{pt}}=\Phi$ aux points algébriques de ces polydisques qui sont sur des courbes. Le prolongement au sens du § 13.2 (naturalité pour toutes les flèches) n'est pas montré. $\widehat Q_N$ n'est objet d'aucun des deux sites. Enfin, sous (Z), l'identification ne vaut que pour $|y|<\min(R_*,r_M)$.
+7. **§ 12, étapes 3–4.** La réserve de l'étape 3 (points de résidu hors de $k$) était inutile, car le sup sur **un** disque résiduel ouvert vaut déjà la norme de Gauss. La vraie lacune était à l'étape 4 : « tout point est sur une courbe » ne couvre que les résidus dans $k$, et les courbes du lemme 2 ne sont pas des disques. On la comble avec les lignes du § 6.2.
+   - À $c$ fixé, $\psi^{\mathrm{pt}}(\cdot,c)$ et $\Phi(\cdot,c)$ sont dans $K(c)\langle t\rangle^\dagger$, la seconde sous (A1).
+   - Elles coïncident aux points algébriques d'un disque résiduel de classe dans $k$, qui sont tous sur des courbes $E_{a,\gamma}$ avec $a,\gamma$ dans des ordres de corps résiduel $k$ (§ 11.1).
+   - Elles sont donc égales partout.
+
+   Le tableau du § 12 : « uniformité ⟺ (B) » n'avait pas de sens précis, et il est remplacé par « (B) ⟹ (A1), (A) ⟹ (B) ».
+8. **§ 16.5.** « Réaliser le motif ⟺ contre-exemple à (A) » : seul le sens ⟹ est démontré.
+9. **§ 13.2.** L'argument de platitude invoquait la factorialité de $W\langle t,u,h\rangle^\dagger$, qui n'est pas justifiée. On le remplace par l'argument suivant.
+   - Si $pf=g\,(u^N-ph)$, alors, modulo $p$, $g\,u^N=0$ dans $k[t,u,h]$. Donc $p\mid g$, puis $f=(g/p)(u^N-ph)$, et $f$ est nul dans $Q_N$.
+   - $Q_N$ est donc sans $p$-torsion. Il est intègre, car il se plonge dans $Q_{N,K}$, l'algèbre du polydisque.
+   - Le § 13.2 couvre aussi (A2), alors qu'il disait « à la surconvergence près ».
+10. **§ 18.2.** Il faut supposer $H$ unitaire de degré $N$ : par exemple $H=\varpi(t-a)^N$ a une réduction nulle. Pour $N=1$, on a $R^{(r)}_s=(p\gamma)^sg_{r+Ms}$, et non exactement les $g_n$. La lettre $L$ désigne à la fois le corps et l'exposant de $H^L$.
+11. **§ 18.3.** Pour obtenir l'exposant $2k/(Mef)$, il faut $N\approx MW_k/k$, et non $W_k/k$ (qui donne $(1+1/M)k/(ef)$). La conclusion $e^{O(k\log k)}$ ne change pas.
+
+**Lacunes et imprécisions signalées, non comblées.**
+
+12. **§§ 4 et 8.1(2) : la comparaison avec De Rham est citée hors de ses hypothèses.** « Ce complexe calcule la cohomologie de De Rham de $K\langle t\rangle^\dagger$ » renvoie à une comparaison démontrée pour les algèbres lisses **de type fini**. Pour $K\langle t\rangle^\dagger$, il faut vérifier directement que le complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_n]]$ est acyclique en tout degré. C'est probablement facile en une variable, mais ce n'est pas fait. La trivialité formelle $\varphi=\delta\Theta$ (§ 4) et la ligne « $K,0,0,\dots$ » du § 8.1(2) en dépendent.
+13. **§ 9.3.** « $J_0$ n'est pas ind-représentable, car $C/h_P^2$ est cofiltrante et non filtrante » mélange deux choses : le critère d'ind-représentabilité porte sur le caractère filtrant, et « non filtrante » n'est pas démontré. De même, « sans objet faiblement final » (§ 9.4) n'est pas démontré. Un argument de degré le donnerait : un objet faiblement final serait fini sur $R$, alors que les objets du lemme 2 atteignent des $c$ de degré arbitraire.
+14. **§ 3, § 9.** $d_1$ est la somme alternée des trois faces, pas une seule restriction.
+15. **§ 4(b).** « L'idéal $(\lambda_2a,\lambda_1b)$ n'est contenu dans aucun idéal propre » est faux pour $a=b=u$. L'énoncé voulu est : « contenu dans aucun $g_i^mB_K$ ». De plus, l'échec n'est montré que pour cette subdivision. Cela n'a plus d'incidence depuis le § 8.
+16. **§ 7.3.** Un contre-exemple à (A) n'a pas forcément une série $\Phi$ divergente : $\Phi$ pourrait converger point par point sans fournir de section. **§ 7.2** : l'indépendance vis-à-vis de $N$ n'a pas été vérifiée, ni le traitement de la $p$-torsion de $h$.
+17. **§ 1.** Le « complété faible de $B_1\otimes_WB_2$ » n'est pas défini tel quel. Il faut présenter $B_i=W\langle x\rangle^\dagger/I_i$ et prendre $W\langle x,y\rangle^\dagger/(I_1,I_2,\dots)$.
+18. **Renvois.**
+    - Le tableau du § 7 disait « U pour $h_P^{n+1}$ : non fait », alors que c'est fait au § 8.
+    - Le renvoi du § 8.1(3) au « § 8 (a) de ce fichier » vise `calcul-droite-affine.md`.
+    - Au § 9.1, la notation $J_0^n$ désigne le produit $n$-uple et entre en conflit avec les puissances d'idéaux. De plus, (R1) n'utilise pas que $P$ soit final.
+
+**Ce qui ne change pas.** Aucune erreur ne touche le théorème U, ni la réduction de $H^2=0$ aux conditions (i) et (ii). Le statut de la trouvaille reste `candidate`. Chacune des corrections ci-dessus est elle-même vérifiée par personne.
