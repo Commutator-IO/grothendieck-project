@@ -17,3 +17,5 @@ To do:
 3. Prop. 7.1 reuses γ, δ, u, v, z, a.
 4. Lemma 6.3: add the sentence on the value at ∞.
 5. Literature: check that Herman's paper says the result was announced by Mather; cite Thurston (1974) or Banyaga's book, since Question 8.3 points to the perfection of diffeomorphism groups; consider Jennings (1954) and Monsky–Washnitzer; check the contents of Johnson's Lemma 2 and the arXiv identifiers 2606.11461 and 2603.21074.
+
+All five points were applied the same day, see `peer-review-2026-12-26.md`. Proposition 7.1 was then removed: Theorem C contains what it was used for.
