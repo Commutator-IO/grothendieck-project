@@ -1986,7 +1986,7 @@ Rappel de la preuve.
 **Théorème.** Pour tout corps parfait $k$ et tout $a\in W$ :
 1. la famille $f_0=(f,0,0,\dots)$, où $f\in K[[w]]$ est de rayon de convergence nul (par exemple $f=\sum_np^{-n^2}w^n$), n'est pas dans l'image de $\mathrm{res}_a$ ;
 2. donc $E_1^{1,1}[t-a]\neq0$ ;
-3. plus précisément, $E_1^{1,1}[t-a]$ se surjecte sur $K[[w]]/K[[w]]_{>0}$, le quotient de $K[[w]]$ par les séries de rayon de convergence $>0$. Ce quotient est de dimension infinie sur $K$ : les $f_e=\sum_np^{-n^e}w^n$, $e>1$, y sont indépendants, car dans une combinaison finie à coefficients non nuls le terme d'exposant $e$ maximal domine à partir d'un certain rang. *(Corrigé au § 39, point 3.)*
+3. plus précisément, $E_1^{1,1}[t-a]$ se surjecte sur $K[[w]]/K[[w]]_{>0}$, le quotient de $K[[w]]$ par les séries de rayon de convergence $>0$. Ce quotient est de dimension infinie sur $K$ : les $f_e=\sum_np^{-n^e}w^n$, $e\in\mathbb Z_{\ge2}$, y sont indépendants, car dans une combinaison finie à coefficients non nuls le terme d'exposant $e$ maximal domine à partir d'un certain rang. *(Corrigé au § 39, point 3.)*
 
 En particulier, **$E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$, sans hypothèse sur (A).**
 
@@ -2117,7 +2117,7 @@ Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ da
 
 ## 40. La partie sans torsion de $E_1^{1,1}$
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur les §§ 37–38 ; la relecture adverse du § 38 est en cours.* **La partie sans torsion de $E_1^{1,1}$ est non nulle, et même de dimension infinie sur $K(t)$, pour tout corps parfait $k$.** Ses éléments s'obtiennent en appliquant l'échange $\sigma$ des deux points aux classes de torsion du § 37. Ces classes ne sont pas dans $\ker d_1$. En revanche, leurs antisymétrisées échappent au test du § 38, et leur sort reste ouvert.
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur les §§ 37–38, relus aux §§ 39 et 41.* **Le quotient de $E_1^{1,1}$ par sa $K[t]$-torsion est non nul, et même de rang infini sur $K[t]$, pour tout corps parfait $k$.** On en obtient des éléments en appliquant l'échange $\sigma$ des deux points aux classes de torsion du § 37. Ces classes ne sont pas dans $\ker d_1$, et leurs antisymétrisées non plus (§ 40.3, proposition ajoutée au § 42). *(Corrigé au § 42, point 2.)*
 
 Ici, « torsion » s'entend pour la structure de $K[t]$-module donnée par $t=b_0$ (§ 38.1). On note $E=E_1^{1,1}$, $E_{\mathrm{tors}}=\{\xi:\exists\pi\in K[t]\smallsetminus\{0\},\ \pi(b_0)\xi=0\}$, et $\xi_f=\delta_a(f,0,0,\dots)$ comme au § 37.
 
@@ -2145,21 +2145,21 @@ Ici, « torsion » s'entend pour la structure de $K[t]$-module donnée par $t=b_
 - $\sigma^*$ est une involution, donc injective.
 - Par le lemme 10, $\pi(a+w)f$ est de rayon nul. Donc $\lambda(\xi_{\pi(a+w)f})\neq0$, et $\xi_{\pi(a+w)f}\neq0$ (§ 38.4). $\square$
 
-**Corollaire (dimension).** Soient $f_1,\dots,f_r$ des séries dont aucune combinaison $\sum P_if_i$, $P_i\in K[w]$ non tous nuls, ne converge. C'est le cas, par exemple, de $f_e=\sum_np^{-n^e}w^n$ pour des $e>1$ distincts, puisque le terme d'exposant maximal domine. Alors les images des $\eta_{f_i}$ dans $E/E_{\mathrm{tors}}$ sont $K(t)$-linéairement indépendantes.
+**Corollaire (dimension).** Soient $f_1,\dots,f_r$ des séries dont aucune combinaison $\sum P_if_i$, $P_i\in K[w]$ non tous nuls, ne converge. C'est le cas, par exemple, de $f_e=\sum_np^{-n^e}w^n$ pour des $e\in\mathbb Z_{\ge2}$ distincts (pour que $p^{-n^e}\in K$) *(Corrigé au § 42, point 3.)*, puisque le terme d'exposant maximal domine. Alors les images des $\eta_{f_i}$ dans $E/E_{\mathrm{tors}}$ sont $K(t)$-linéairement indépendantes.
 
 *Preuve.*
 - Si $\pi\sum_i\pi_i(b_0)\eta_{f_i}=0$, on applique $\sigma^*$ et le lemme 9 : $\xi_{\sum_i(\pi\pi_i)(a+w)f_i}=0$.
 - Donc $\sum_i(\pi\pi_i)(a+w)f_i$ converge.
 - Par hypothèse, $(\pi\pi_i)(a+w)=0$ pour tout $i$, donc $\pi_i=0$. $\square$
 
-En particulier, **$E/E_{\mathrm{tors}}$ est de dimension infinie sur $K(t)$**.
+En particulier, **$E/E_{\mathrm{tors}}$ est de rang infini sur $K[t]$** : $(E/E_{\mathrm{tors}})\otimes_{K[t]}K(t)$ est de dimension infinie. *(Corrigé au § 42, point 2.)*
 
 **$E/E_{\mathrm{tors}}$ est-il un $K(t)$-espace vectoriel ?** Il faudrait que $E$ soit divisible par tout $\pi\in K[t]$ non nul. *Esquisse, non écrite en détail :*
 - pour $\pi=t-a$, $a\in W$, c'est le § 34.3 ;
 - pour $\pi$ dont toutes les racines sont de valeur absolue $>1$, $\pi$ est une unité de $K\langle t\rangle^\dagger$ ;
 - pour les autres $\pi$ irréductibles, il faudrait refaire les §§ 33–34 avec $K$ remplacé par $L=K[t]/(\pi)$. C'est plausible, mais ce n'est pas fait.
 
-Si c'est le cas, $E\simeq E_{\mathrm{tors}}\oplus E_{\mathrm{tf}}$, avec $E_{\mathrm{tf}}$ un $K(t)$-espace vectoriel, puisqu'un module divisible sur un anneau principal est injectif.
+Si c'est le cas, $E\simeq E_{\mathrm{tors}}\oplus E_{\mathrm{tf}}$, avec $E_{\mathrm{tf}}$ un $K(t)$-espace vectoriel : $E_{\mathrm{tors}}$ est alors divisible, donc injectif sur l'anneau principal $K[t]$, et il se scinde.
 
 ### 40.3 $d_1$ sur ces classes, et ce qui échappe
 
@@ -2167,18 +2167,36 @@ Si c'est le cas, $E\simeq E_{\mathrm{tors}}\oplus E_{\mathrm{tf}}$, avec $E_{\ma
 - **Les antisymétrisées échappent au test.**
   - Soit $\alpha_f=\xi_f-\sigma^*\xi_f$. Elle est antisymétrique, et elle n'est pas de torsion : $(b_0-a)\pi(b_0)\alpha_f=-(b_0-a)\pi(b_0)\eta_f$. Or $(b_0-a)\pi$ est non nul, donc ce produit est non nul par le théorème.
   - Mais $\tau^*d_1\alpha_f=\alpha_f+\sigma^*\alpha_f=0$ : le test du § 38 ne dit rien.
-  - **Savoir si $d_1\alpha_f=0$ est la question suivante pour (ii).** Il faut un autre test, par exemple une application vers $h_P^3$ qui ne se factorise pas par $h_P^2$, ou un calcul de $H^1(h_P^3)$ par des objets principaux à deux variables $w_1,w_2$ (§ 31.5, non fait).
-- **La remarque des cochaînes alternées.** Sur $K$, le complexe $E_1^{\bullet,1}$ porte une action des groupes symétriques. On s'attend à ce que le sous-complexe alterné calcule la même cohomologie, comme pour les complexes de Čech ; c'est cité de mémoire, non vérifié. Le lemme 7 en est le cas le plus simple. $E_2^{1,1}$ est donc le noyau de $d_1$ sur les classes alternées.
+  - **$d_1\alpha_f\neq0$.** *(Corrigé au § 42, point 1.)* *Preuve de la relecture du § 42, reprise ici ; Opus 5.5, vérifié par personne.*
+    - *Un test tordu.* $h_P^n(T)$ est l'ensemble des $n$-uplets de relèvements de $t$, et $u$ est dans le noyau nilpotent. Donc, pour $c\in W$, $\mu_c:(b_0,b_1)\mapsto(b_0,b_0+cu)$ est un morphisme $h_P^2\to h_P^2$, et $\tau_c=(b_0,b_1,b_0+cu)$ un morphisme $h_P^2\to h_P^3$. On a $\partial_0\tau_c=\mu_{1-c}\circ\sigma$, $\partial_1\tau_c=\mu_c$ et $\partial_2\tau_c=\mathrm{id}$, d'où
+$$\tau_c^*d_1\xi=\sigma^*\mu_{1-c}^*\xi-\mu_c^*\xi+\xi.$$
+      Pour $c=0$, on retrouve le lemme 7. Les huit applications « coordonnées » $\{b_0,b_1\}^3$ ne donnent que ce test-là.
+    - **Proposition.** On pose $\ell_0=b_0-a$, $\ell_1=b_1-a$, $\ell_c=b_0+cu-a$. Soient $x_0\in E[\ell_0]$ et $x_1\in E[\ell_1]$. Si $d_1(x_0+x_1)=0$, alors $\lambda(x_0)=0$ et $\lambda(\sigma^*x_1)=0$.
+    - *Preuve.*
+      - $\mu_c^*$ fixe $b_0$, donc préserve $E[\ell_0]$. De plus, $\mu_c^*x_1$ et $\sigma^*\mu_{1-c}^*x_1$ sont tués par $\ell_c$, et $\sigma^*\mu_{1-c}^*x_0$ par $\ell_1$.
+      - La relation $\tau_c^*d_1(x_0+x_1)=0$, multipliée par $\ell_1\ell_c$, donne $\ell_1\ell_c(x_0-\mu_c^*x_0)=0$.
+      - Sur $E[\ell_0]$, $g\in\Gamma$ agit par $\mathrm{res}_a(g)$, puisque $\delta_a$ est $\Gamma$-linéaire. Or $\mathrm{res}_a(\ell_1\ell_c)=cw^2$.
+      - Pour $c\in W^\times$, $\mu_c$ est un automorphisme qui fixe $b_0$. Il envoie $(V,F)$ sur $(V,c^NF(t,w/c))$, et $\mu_c^*\xi_\varphi=\xi_{\varphi'}$ avec $\varphi'_0(w)=\varphi_0(cw)$.
+      - Donc, si $x_0=\xi_\varphi$, la série $cw^2\bigl(\varphi_0(w)-\varphi_0(cw)\bigr)$ converge.
+      - On prend $c=1+2p$. On a $|1-c^n|\ge1/(pn)$ (lemme « lifting the exponent »). Les coefficients de $\varphi_0$ sont donc ceux d'une série convergente divisés par des facteurs de taille au plus polynomiale, et $\varphi_0$ converge : $\lambda(x_0)=0$.
+      - Pour $x_1$, on applique le même argument à $\sigma^*$ de la relation. $\square$
+    - Avec $x_0=\xi_f$ et $x_1=-\eta_f$, on obtient $d_1\alpha_f\neq0$ pour toute $f$ de rayon nul, pour tout $k$. Le § 38 est le cas $x_1=0$.
+  - **La question suivante pour (ii)** porte donc sur la partie de $E$ hors de $\sum_a\bigl(E[\ell_0]+E[\ell_1]\bigr)$, et sur les classes de $\ker\lambda$.
+- **Les cochaînes alternées.** *(Corrigé au § 42, point 4.)*
+  - $S\mapsto H^1(h_P^S,\mathcal O_K)$ est un foncteur sur les ensembles finis non vides et toutes les applications, à valeurs dans les $K$-espaces vectoriels. Dans ce cas, le sous-complexe alterné calcule la même cohomologie.
+  - *Preuve.* Le complexe plein est $\mathrm{Hom}(K[S^{\bullet+1}],F)$, et $K[S^{\bullet+1}]\to K$ est une résolution projective de $K$ dans la catégorie des foncteurs. Le complexe alterné est $\mathrm{Hom}(\Lambda^{\bullet+1}K[S],F)$ ; le complexe de Koszul est exact, et ses termes sont projectifs comme facteurs directs, en caractéristique $0$. La projection relève l'identité de $K$, donc c'est un quasi-isomorphisme. *Opus 5.5, vérifié par personne.*
+  - Le lemme 7 en est le cas le plus simple. $E_2^{1,1}$ est le noyau de $d_1$ sur les classes alternées.
 
 ### 40.4 Bilan
 
 | | état |
 |---|---|
-| lemme 9 : $\pi(b_1)\xi_\varphi=\xi_{\pi(a+w)\varphi}$ | établi (sous la linéarité du § 38.4, en relecture) |
-| **$\eta_f=\sigma^*\xi_f$ sans torsion ; $E/E_{\mathrm{tors}}$ de dimension infinie sur $K(t)$, pour tout $k$** | établi, sous les §§ 37–38 |
+| lemme 9 : $\pi(b_1)\xi_\varphi=\xi_{\pi(a+w)\varphi}$ | établi (linéarité du § 38.4, confirmée au § 41) |
+| **$\eta_f=\sigma^*\xi_f$ sans torsion ; $E/E_{\mathrm{tors}}$ de rang infini sur $K[t]$, pour tout $k$** | établi, sous les §§ 37–38 |
 | $E$ divisible par tout $\pi\in K[t]$ ; $E_{\mathrm{tf}}$ espace vectoriel sur $K(t)$ | esquisse ($t-a$, $a\in W$ : établi ; irréductibles de degré $>1$ comme $t^2-p$ : non fait, § 41, point 3) |
 | $d_1\eta_f\neq0$ | établi |
-| $d_1\alpha_f$, $\alpha_f=\xi_f-\sigma^*\xi_f$ (antisymétrique, sans torsion) | **ouvert** : c'est la question suivante pour (ii) |
+| $d_1\alpha_f\neq0$, et plus généralement $\ker d_1\cap(E[\ell_0]+E[\ell_1])\subset\{\lambda(x_0)=\lambda(\sigma^*x_1)=0\}$ | établi (test $\tau_c$, § 42, point 1) |
+| $E_2^{1,1}$ hors de $\sum_a(E[\ell_0]+E[\ell_1])$ et sur $\ker\lambda$ | **ouvert** |
 | $E_2^{1,1}$, $d_2$, condition (ii) | **ouvert** |
 
 ## 41. Relecture adverse du § 38
@@ -2221,3 +2239,28 @@ Si c'est le cas, $E\simeq E_{\mathrm{tors}}\oplus E_{\mathrm{tf}}$, avec $E_{\ma
 - L'identification $R^1\lim\Pi\simeq H^1(h_P^2)$ est compatible aux multiplications.
 - $\lambda$ est bien défini, et $d_1\xi_f\neq0$.
 - La conclusion « (ii) n'est pas réfutée » est correcte.
+
+## 42. Relecture adverse du § 40
+
+*Même jour. La relecture est faite par une autre instance de la même machine. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide les lemmes 9 et 10, ni le théorème du § 40.2 et son corollaire.** La relecture tranche la question laissée ouverte. Les corrections sont faites sur place (« Corrigé au § 42, point n »).
+
+1. **La question ouverte est tranchée : $d_1\alpha_f\neq0$.** La relecture introduit les morphismes tordus $\mu_c:(b_0,b_1)\mapsto(b_0,b_0+cu)$ et $\tau_c=(b_0,b_1,b_0+cu)$. Les applications « coordonnées » vers $h_P^3$ ne donnaient que le test $\tau$. La proposition, écrite au § 40.3, montre que $\ker d_1\cap(E[\ell_0]+E[\ell_1])$ ne contient aucune classe dont la composante $x_0$ ou $\sigma^*x_1$ a un jet divergent. L'argument utilise $c=1+2p$ et la minoration $|1-c^n|\ge1/(pn)$, et il vaut pour tout $k$.
+2. **Surénoncé.** « Dimension infinie sur $K(t)$ » devient « rang infini sur $K[t]$ », puisque la divisibilité n'est pas démontrée (§ 41, point 3). Le chapeau disait « ses éléments s'obtiennent » ; il dit maintenant « on en obtient des éléments ».
+3. **Mineur.** $p^{-n^e}$ n'est dans $K$ que si $n^e$ est entier. On prend donc $e\in\mathbb Z_{\ge2}$, aux §§ 37.3 et 40.2. La domination du terme d'exposant maximal a été vérifiée.
+4. **Une citation remplacée par une preuve : les cochaînes alternées.** Le foncteur $S\mapsto H^1(h_P^S,\mathcal O_K)$ est défini sur les ensembles finis et toutes les applications, à valeurs dans des espaces sur $K$, de caractéristique nulle. Le sous-complexe alterné calcule alors la même cohomologie, par la comparaison des résolutions $K[S^{\bullet+1}]$ et $\Lambda^{\bullet+1}K[S]$. La relecture a fait un contrôle numérique sur de petits foncteurs libres.
+5. **Mentions périmées.** « Relecture en cours » est remplacé par un renvoi au § 41.
+6. **Simplifications possibles, signalées.**
+   - Le lemme 9 découle directement de $\mathrm{res}_a(b_1)=a+w$.
+   - $d_1\eta_f\neq0$ se voit sans le lemme 8 : sinon $\eta_f=-\xi_f$ serait de torsion.
+   - Le théorème vaut pour tout $\xi\in E[t-a]$ avec $\lambda(\xi)\neq0$.
+7. **Cohérence avec le § 41.** L'injection $E_2^{1,1}[t-a]\hookrightarrow M/(t-a)M$ ne dit rien de $\eta_f$ ni de $\alpha_f$. En revanche, $\alpha_f$ est tuée par l'élément symétrique $(b_0-a)(b_1-a)$, ce qui rend possible le point 1.
+8. **La trouvaille.** Elle dit maintenant « rang infini », et la question de $d_1\alpha_f$ y est tranchée.
+
+**Confirmé par la relecture.**
+- Le lemme 9, y compris quand $\pi(a+w)$ n'est pas une unité.
+- Le lemme 10.
+- Le théorème du § 40.2 : la semi-linéarité, l'injectivité de $\sigma^*$, et $\lambda\neq0\Rightarrow\xi\neq0$.
+- Le corollaire.
+- L'antisymétrie de $\alpha_f$, le fait qu'elle ne soit pas de torsion, et $\tau^*d_1\alpha_f=0$.
+- L'esquisse de divisibilité, qui garde son statut.
+- Les morphismes $\mu_c$ et $\tau_c$ sont bien définis.
