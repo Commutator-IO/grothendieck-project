@@ -1942,3 +1942,73 @@ d'où les points 1 et 2, sans passer par la naturalité des connectants. Le poin
 - Le (A) visé est bien celui du § 6.
 - (ii) n'est pas réfutée.
 - La preuve par dualité du § 35, point 5.
+
+## 37. La torsion de $E_1^{1,1}$ en un point $a$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.* **Quand $k$ est fini, $E_1^{1,1}[t-a]\neq0$ pour tout $a\in W$, sans hypothèse sur (A).** Donc $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$, et la condition suffisante « $E_1^{1,1}=0$ » pour (ii) est fausse. La condition (ii) n'est pas réfutée : elle se décide au niveau de $E_2^{1,1}=\ker d_1$. Le cas où $k$ est infini reste ouvert.
+
+L'argument assemble deux résultats déjà écrits.
+- La formule de torsion des §§ 34.3 et 36.
+- La convergence locale du § 15.1, qui demande $k$ fini et que la relecture du § 20 a confirmée.
+
+### 37.1 La torsion en un point est un problème de relèvement de jets
+
+Par le § 34.3, point 2 (avec la preuve du § 36, point 4) :
+$$E_1^{1,1}[t-a]\simeq\operatorname{coker}\Bigl(\Gamma(h_P^2,\mathcal O_K)\xrightarrow{\ \mathrm{res}_a\ }\lim_{P\in\mathcal D}K[w]/(P)\Bigr).$$
+
+**Lemme 6.** $\lim_{P\in\mathcal D}K[w]/(P)=\prod_z\widehat{\mathcal O}_z$. Le produit porte sur les orbites galoisiennes $z$ de points de $\bar K$ du disque ouvert $|w|<1$, et $\widehat{\mathcal O}_z$ est le complété de $K[w]$ en l'idéal maximal de $z$.
+
+*Preuve.*
+- Un $P\in\mathcal D$ se factorise en $\prod_z\mu_z^{m_z}$, où $\mu_z$ est le polynôme minimal de $z$.
+- Le lemme chinois donne $K[w]/(P)=\prod_zK[w]/(\mu_z^{m_z})$.
+- Les $\prod_{z\in S}\mu_z^{m}$, pour $S$ fini et $m$ entier, sont cofinaux dans $\mathcal D$. Les $\mu_z$ sont bien dans $\mathcal D$, puisque $|z|<1$ et que $K$ est absolument non ramifié (§ 34.2).
+- On passe à la limite. $\square$
+
+**La composante en $z=0$.** Pour $P=w^m$, l'objet $(\mathbb A^1,w^m)$ est le $m$-ième voisinage infinitésimal de la diagonale. La composante de $\mathrm{res}_a(s)$ dans $\widehat{\mathcal O}_0=K[[w]]$ est donc $S(a,w)=\sum_ka_k(a)w^k$, où $S=\sum_ka_k(t)w^k$ est la série formelle de $s$ à la diagonale (§§ 7.1, 12).
+
+Conséquence : **si $E_1^{1,1}[t-a]=0$, toute série formelle $f\in K[[w]]$ est la fibre en $a$ d'une section.** On prend la famille qui vaut $f$ en $0$ et $0$ ailleurs, et on la relève.
+
+### 37.2 Quand $k$ est fini, les fibres des sections convergent
+
+On suppose $k$ fini et l'on prend $L=K$ au § 14 ($\varpi=p$, $O_L=W$). Le § 15.1 donne, pour toute section $s$ et tout $a\in W$, des constantes $C_a>0$ et $R_a>0$ avec
+$$\sup_{D(a,\theta_a^-)}|a_k|\le C_aR_a^{-k}\qquad\text{pour tout }k.$$
+En particulier, $|a_k(a)|\le C_aR_a^{-k}$ : **la série $S(a,w)$ a un rayon de convergence $\ge R_a>0$.**
+
+Rappel de la preuve.
+- On utilise les courbes $E_{a,\gamma}=W\langle t,y\rangle^\dagger/(y^M-p\gamma(t-a))$, avec $\gamma\in W^\times$, qui sont des objets principaux.
+- La section y est dague sur $|y|\le|p|^{1/M}$.
+- Baire en $\gamma$ fournit une boule où ces normes sont uniformément bornées.
+- L'interpolation de Newton aux représentants de Teichmüller, qui demande $k$ fini, sépare les termes. Le terme $j=0$ donne la borne sur $a_k(a)$.
+
+### 37.3 Le théorème
+
+**Théorème.** Si $k$ est fini, alors pour tout $a\in W$ :
+1. la famille $f_0=(f,0,0,\dots)$, où $f\in K[[w]]$ est de rayon de convergence nul (par exemple $f=\sum_np^{-n^2}w^n$), n'est pas dans l'image de $\mathrm{res}_a$ ;
+2. donc $E_1^{1,1}[t-a]\neq0$ ;
+3. plus précisément, $E_1^{1,1}[t-a]$ se surjecte sur $K[[w]]/K[[w]]_{>0}$, le quotient de $K[[w]]$ par les séries de rayon de convergence $>0$. Ce quotient est de dimension infinie sur $K$.
+
+En particulier, **$E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$, sans hypothèse sur (A).**
+
+*Preuve.*
+- Les points 1 et 2 découlent des §§ 37.1 et 37.2.
+- Pour le point 3, on compose $\lim_{\mathcal D}\to K[[w]]$ (la composante en $0$) avec le quotient par $K[[w]]_{>0}$. L'image de $\Gamma$ y est nulle, par le § 37.2.
+- La composante en $0$ est surjective, puisque le produit est direct. $\square$
+
+La même preuve vaut pour $C'_U$, en remplaçant $\Gamma(h_P^2)$ par $\Gamma(C'_U)$ ; les courbes $E_{a,\gamma}$ sont au-dessus de tout ouvert contenant $\bar a$.
+
+### 37.4 Ce que cela change
+
+- **La dichotomie des §§ 33–34 est dépassée quand $k$ est fini.** Sa branche « $E_1^{1,1}=0$, donc (A) fausse » est vide. (A) reste ouverte.
+- **La voie « $E_1^{1,1}=0$ » vers (ii) est fermée quand $k$ est fini, sans condition.** (ii) demande que $d_2$ soit injective sur $E_2^{1,1}=\ker\bigl(d_1:E_1^{1,1}\to H^1(h_P^3,\mathcal O_K)\bigr)$. La question suivante est donc : **les classes de torsion construites ici sont-elles tuées par $d_1$ ?** Si $d_1$ est injective sur elles, elles ne gênent pas (ii). Sinon, il faut regarder $d_2$.
+- **Ce que ces classes représentent.** Un $1$-cocycle sur les flèches (§ 9.1, (R2)), qui mesure l'impossibilité de choisir, de façon naturelle, une fonction sur chaque objet dont la fibre en $a$ ait en $0$ le développement divergent $f$.
+- **$k$ infini.** Le § 14.3 utilise la finitude de $k$ : l'interpolation se fait aux représentants de Teichmüller, avec une perte $|\varpi|^{-2d}$. Pour $k$ infini, la question est ouverte. On pourrait essayer un sous-corps fini de $k$, mais cela n'est pas fait.
+
+### 37.5 Bilan
+
+| | état |
+|---|---|
+| $E_1^{1,1}[t-a]=\operatorname{coker}(\Gamma\to\prod_z\widehat{\mathcal O}_z)$ ; la composante en $0$ est $S(a,\cdot)$ | établi |
+| $k$ fini : $S(a,\cdot)$ de rayon $>0$ pour toute section (§ 15.1) | établi au § 15.1, confirmé au § 20, vérifié par personne |
+| **$k$ fini : $E_1^{1,1}[t-a]\neq0$, de dimension infinie, pour tout $a\in W$ ; donc $E_1^{1,1}\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) et § 15.1 |
+| $k$ infini | **ouvert** |
+| $d_1$ sur ces classes ; $E_2^{1,1}$ ; condition (ii) | **ouvert** |
