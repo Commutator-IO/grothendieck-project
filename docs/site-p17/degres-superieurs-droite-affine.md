@@ -1751,7 +1751,7 @@ En degré supérieur, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal O_K
 - **Ce que cela suggère sur $U$.** Le théorème montre que, sur un ouvert fixé, la stratégie « (A), puis ${\lim}^2=0$ » est impossible.
   - Le modèle du point **ne transpose pas** : au-dessus d'un point, (A) échoue à cause de fonctions-germes comme $\Phi$, dont la série de Taylor en $0$ est triviale. Sur $U$, le théorème U (§§ 7.1, 8) interdit ce mécanisme, car $\Gamma$ s'injecte dans $R[[w]]$. *(Corrigé au § 35, point 3.)*
   - Un défaut de (A) sur $U$ devrait donc venir de séries formelles naturelles hors de $A_\tau$, ce que les §§ 6–19 ont cherché sans en trouver.
-  - Aucune des deux branches n'est donc favorisée par ce qui précède.
+  - Aucune des deux branches n'est donc favorisée par ce qui précède. *(Le § 37 tranche : $E_1^{1,1}\neq0$, et la branche « $H^1=0$ » est vide.)*
 - **Portée exacte.** Le théorème porte sur $C'_U$, et non sur $C'$ tout entier.
   - Pour $C'$, la coupure par $t-a$ fonctionne aussi. Le système quotient est porté par la partie $\mathcal P^{\bar a}$ des $(V,F)$ avec $\bar a\in V$, qui est stable vers le haut, et son $R\lim$ se calcule sur $\mathcal P^{\bar a}$ (l'extension par zéro est adjointe à droite de la restriction, qui est exacte).
   - Mais $\mathcal P^{\bar a}$ n'est pas filtrant (§ 22), et la compacité linéaire ne s'applique plus telle quelle. Il faudrait que $\mathcal P^{\bar a}\to\mathcal D$, vers les diviseurs finis du disque ouvert, soit cofinal. *(Fait au § 34.)*
@@ -1851,7 +1851,7 @@ d'où les points 1 et 2, sans passer par la naturalité des connectants. Le poin
 - **(ii) n'est pas réfutée.** Elle demande l'injectivité de $d_2$ sur $E_2^{1,1}$. Comme $E_1^{0,1}=0$, on a $E_2^{1,1}=\ker\bigl(d_1:E_1^{1,1}\to H^1(h_P^3,\mathcal O_K)\bigr)$, un sous-objet de $E_1^{1,1}$ ; (ii) demande donc aussi $H^1(h_P^3)$. *(Corrigé au § 36, point 7.)* Si (A) vaut, $E_1^{1,1}\neq0$, et (ii) doit alors s'établir au niveau de $E_2$.
 - **La voie analytique de (i).** La condition (a) (§ 4) portait sur des fonctions du tube. Si $E_1^{1,1}=0$, (A) est fausse : les sections de $\mathcal O_K$ sur $h_P^2$ ne sont pas toutes des fonctions du tube. Par le théorème U, ces sections restent déterminées par leur série de Taylor à la diagonale : il y aurait des séries formelles naturelles, non convergentes sur le tube, que les §§ 6–19 n'ont pas trouvées. Plus précisément, la section $s$ qui relève l'indicatrice a une série $S$ avec $S(a,w)=1$ exactement (sa composante sur les $(\mathbb A^1,w^m)$), alors que $s$ vaut $0$ en $(a,\pm p^{1/2})$ sur $(\mathbb A^1,w^2-p)$. Par le théorème U sur $C'_U$, $S\notin A_\tau(U)$ pour aucun $U\ni\bar a$, bien que sa fibre en $a$ converge : le défaut serait une non-uniformité en $t$ (cf. § 20, point 16). *(Corrigé au § 36, point 6.)* Le modèle du point ne s'applique pas ici (§ 35, point 3).
 - **Ce qui reste ouvert.**
-  - Laquelle des deux branches a lieu.
+  - Laquelle des deux branches a lieu. *(Tranché au § 37 : $E_1^{1,1}\neq0$ ; (A) reste ouverte.)*
   - Le calcul de $E_1^{1,1}$ et de $E_2^{1,1}$.
   - La condition (ii).
   - La condition (i), réexaminée dans l'une ou l'autre branche.
@@ -1865,7 +1865,8 @@ d'où les points 1 et 2, sans passer par la naturalité des connectants. Le poin
 | $\mathcal P^{\bar a}$ et les $Q_P$ contractiles, malgré la non-filtrance | établi (zigzag $\alpha,\beta,\gamma$) |
 | $\lim^1\mathfrak G\neq0$, $\lim^{\ge2}\mathfrak G=0$ | établi (§ 35, point 5 ; § 36, point 1) |
 | **(A) $\Rightarrow E_1^{1,1}\neq0$ ; $E_1^{1,1}=0\Rightarrow$ (A) fausse** | établi, sous (MW) et Grosse-Klönne 1.3 (i), avec le lemme 4 et le § 31 ; ni le lemme 5 ni la compacité linéaire n'y servent *(Corrigé au § 36, point 3.)* |
-| laquelle des branches ; (ii) ; (i) | **ouvert** |
+| laquelle des branches | tranché au § 37 ($E_1^{1,1}\neq0$) |
+| (ii) ; (i) | **ouvert** |
 
 ## 35. Relecture adverse du § 33
 
@@ -1945,11 +1946,11 @@ d'où les points 1 et 2, sans passer par la naturalité des connectants. Le poin
 
 ## 37. La torsion de $E_1^{1,1}$ en un point $a$
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.* **Quand $k$ est fini, $E_1^{1,1}[t-a]\neq0$ pour tout $a\in W$, sans hypothèse sur (A).** Donc $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$, et la condition suffisante « $E_1^{1,1}=0$ » pour (ii) est fausse. La condition (ii) n'est pas réfutée : elle se décide au niveau de $E_2^{1,1}=\ker d_1$. Le cas où $k$ est infini reste ouvert.
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.* **Pour tout corps parfait $k$, $E_1^{1,1}[t-a]\neq0$ pour tout $a\in W$, sans hypothèse sur (A).** Donc $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$, et la condition suffisante « $E_1^{1,1}=0$ » pour (ii) n'est pas satisfaite. La condition (ii) n'est pas réfutée : elle se décide au niveau de $E_2^{1,1}=\ker d_1$. *(Corrigé au § 39, point 1.)* *Dans ce paragraphe, $S=\sum_ka_k(t)w^k$ désigne la série formelle notée $\Phi$ au § 12 ; $\Phi$ désigne l'indicatrice aux §§ 33–34.*
 
 L'argument assemble deux résultats déjà écrits.
 - La formule de torsion des §§ 34.3 et 36.
-- La convergence locale du § 15.1, qui demande $k$ fini et que la relecture du § 20 a confirmée.
+- La convergence locale en un point : § 15.1 si $k$ est fini, § 7.3 (norme de Gauss) si $k$ est infini.
 
 ### 37.1 La torsion en un point est un problème de relèvement de jets
 
@@ -1961,16 +1962,16 @@ $$E_1^{1,1}[t-a]\simeq\operatorname{coker}\Bigl(\Gamma(h_P^2,\mathcal O_K)\xrigh
 *Preuve.*
 - Un $P\in\mathcal D$ se factorise en $\prod_z\mu_z^{m_z}$, où $\mu_z$ est le polynôme minimal de $z$.
 - Le lemme chinois donne $K[w]/(P)=\prod_zK[w]/(\mu_z^{m_z})$.
-- Les $\prod_{z\in S}\mu_z^{m}$, pour $S$ fini et $m$ entier, sont cofinaux dans $\mathcal D$. Les $\mu_z$ sont bien dans $\mathcal D$, puisque $|z|<1$ et que $K$ est absolument non ramifié (§ 34.2).
+- Les $\prod_{z\in S}\mu_z^{m}$, pour $S$ fini et $m$ entier, sont cofinaux dans $\mathcal D$. Les $\mu_z$ sont dans $\mathcal D$ par définition (unitaires, racines dans le disque ouvert). La non-ramification de $K$ sert seulement à faire de $(\mathbb A^1,P)$ un objet. *(Corrigé au § 39, point 4.)*
 - On passe à la limite. $\square$
 
 **La composante en $z=0$.** Pour $P=w^m$, l'objet $(\mathbb A^1,w^m)$ est le $m$-ième voisinage infinitésimal de la diagonale. La composante de $\mathrm{res}_a(s)$ dans $\widehat{\mathcal O}_0=K[[w]]$ est donc $S(a,w)=\sum_ka_k(a)w^k$, où $S=\sum_ka_k(t)w^k$ est la série formelle de $s$ à la diagonale (§§ 7.1, 12).
 
 Conséquence : **si $E_1^{1,1}[t-a]=0$, toute série formelle $f\in K[[w]]$ est la fibre en $a$ d'une section.** On prend la famille qui vaut $f$ en $0$ et $0$ ailleurs, et on la relève.
 
-### 37.2 Quand $k$ est fini, les fibres des sections convergent
+### 37.2 Les fibres des sections convergent, pour tout $k$
 
-On suppose $k$ fini et l'on prend $L=K$ au § 14 ($\varpi=p$, $O_L=W$). Le § 15.1 donne, pour toute section $s$ et tout $a\in W$, des constantes $C_a>0$ et $R_a>0$ avec
+*Si $k$ est infini* (corrigé au § 39, point 1), on n'a pas besoin d'interpolation. Pour $Q\in K[z]$, $\sup_{z\in W}|Q(z)|=\|Q\|_{\mathrm{Gauss}}$ : on normalise $Q$, sa réduction est un polynôme non nul sur un corps infini, qui a un non-zéro, et on relève. Baire en $\gamma$ (§ 15.1) vaut tel quel, et l'on applique la norme de Gauss à $Q(z)=g_n(w_0+p^sz)$, de degré $\le n/M$. Le terme $j=0$ donne $|a_n(a)|\le Cr_M^{-n}\rho^{-n/M}$, sans perte, comme au § 7.3. *Si $k$ est fini*, on prend $L=K$ au § 14 ($\varpi=p$, $O_L=W$). Dans les deux cas, le § 15.1 (ou sa variante) donne, pour toute section $s$ et tout $a\in W$, des constantes $C_a>0$ et $R_a>0$ avec
 $$\sup_{D(a,\theta_a^-)}|a_k|\le C_aR_a^{-k}\qquad\text{pour tout }k.$$
 En particulier, $|a_k(a)|\le C_aR_a^{-k}$ : **la série $S(a,w)$ a un rayon de convergence $\ge R_a>0$.**
 
@@ -1978,14 +1979,14 @@ Rappel de la preuve.
 - On utilise les courbes $E_{a,\gamma}=W\langle t,y\rangle^\dagger/(y^M-p\gamma(t-a))$, avec $\gamma\in W^\times$, qui sont des objets principaux.
 - La section y est dague sur $|y|\le|p|^{1/M}$.
 - Baire en $\gamma$ fournit une boule où ces normes sont uniformément bornées.
-- L'interpolation de Newton aux représentants de Teichmüller, qui demande $k$ fini, sépare les termes. Le terme $j=0$ donne la borne sur $a_k(a)$.
+- L'interpolation de Newton aux représentants de Teichmüller ($k$ fini), ou la norme de Gauss ($k$ infini), sépare les termes. Le terme $j=0$ donne la borne sur $a_k(a)$.
 
 ### 37.3 Le théorème
 
-**Théorème.** Si $k$ est fini, alors pour tout $a\in W$ :
+**Théorème.** Pour tout corps parfait $k$ et tout $a\in W$ :
 1. la famille $f_0=(f,0,0,\dots)$, où $f\in K[[w]]$ est de rayon de convergence nul (par exemple $f=\sum_np^{-n^2}w^n$), n'est pas dans l'image de $\mathrm{res}_a$ ;
 2. donc $E_1^{1,1}[t-a]\neq0$ ;
-3. plus précisément, $E_1^{1,1}[t-a]$ se surjecte sur $K[[w]]/K[[w]]_{>0}$, le quotient de $K[[w]]$ par les séries de rayon de convergence $>0$. Ce quotient est de dimension infinie sur $K$.
+3. plus précisément, $E_1^{1,1}[t-a]$ se surjecte sur $K[[w]]/K[[w]]_{>0}$, le quotient de $K[[w]]$ par les séries de rayon de convergence $>0$. Ce quotient est de dimension infinie sur $K$ : les $f_e=\sum_np^{-n^e}w^n$, $e>1$, y sont indépendants, car dans une combinaison finie à coefficients non nuls le terme d'exposant $e$ maximal domine à partir d'un certain rang. *(Corrigé au § 39, point 3.)*
 
 En particulier, **$E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$, sans hypothèse sur (A).**
 
@@ -1998,24 +1999,22 @@ La même preuve vaut pour $C'_U$, en remplaçant $\Gamma(h_P^2)$ par $\Gamma(C'_
 
 ### 37.4 Ce que cela change
 
-- **La dichotomie des §§ 33–34 est dépassée quand $k$ est fini.** Sa branche « $E_1^{1,1}=0$, donc (A) fausse » est vide. (A) reste ouverte.
-- **La voie « $E_1^{1,1}=0$ » vers (ii) est fermée quand $k$ est fini, sans condition.** (ii) demande que $d_2$ soit injective sur $E_2^{1,1}=\ker\bigl(d_1:E_1^{1,1}\to H^1(h_P^3,\mathcal O_K)\bigr)$. La question suivante est donc : **les classes de torsion construites ici sont-elles tuées par $d_1$ ?** Si $d_1$ est injective sur elles, elles ne gênent pas (ii). Sinon, il faut regarder $d_2$.
-- **Ce que ces classes représentent.** Un $1$-cocycle sur les flèches (§ 9.1, (R2)), qui mesure l'impossibilité de choisir, de façon naturelle, une fonction sur chaque objet dont la fibre en $a$ ait en $0$ le développement divergent $f$.
-- **$k$ infini.** Le § 14.3 utilise la finitude de $k$ : l'interpolation se fait aux représentants de Teichmüller, avec une perte $|\varpi|^{-2d}$. Pour $k$ infini, la question est ouverte. On pourrait essayer un sous-corps fini de $k$, mais cela n'est pas fait.
+- **La dichotomie des §§ 33–34 est dépassée, pour tout $k$, sur $C'$ comme sur $C'_U$.** Sa branche « $E_1^{1,1}=0$, donc (A) fausse » est vide. (A) reste ouverte.
+- **La voie « $E_1^{1,1}=0$ » vers (ii) est fermée, sans condition.** (ii) demande que $d_2$ soit injective sur $E_2^{1,1}=\ker\bigl(d_1:E_1^{1,1}\to H^1(h_P^3,\mathcal O_K)\bigr)$. La question suivante est donc : **les classes de torsion construites ici sont-elles tuées par $d_1$ ?** Attention : $d_1$ n'est pas linéaire pour l'action de $t$ par $b_0$, puisque la face $\partial_0$ change $b_0$ en $b_1$ (§ 39, point 6). *(Traité au § 38 : non.)*
+- **Ce que ces classes représentent.** Un $1$-cocycle sur les flèches (§ 9.1, (R2)), $g(f)=(t-a)^{-1}(f^*\eta_T-\eta_{T'})$, où $\eta_T$ relève sur chaque objet la famille entière ($f$ en $0$, $0$ aux autres points). Il mesure l'impossibilité de choisir ces relèvements de façon naturelle. *(Corrigé au § 39, point 5.)*
 
 ### 37.5 Bilan
 
 | | état |
 |---|---|
 | $E_1^{1,1}[t-a]=\operatorname{coker}(\Gamma\to\prod_z\widehat{\mathcal O}_z)$ ; la composante en $0$ est $S(a,\cdot)$ | établi |
-| $k$ fini : $S(a,\cdot)$ de rayon $>0$ pour toute section (§ 15.1) | établi au § 15.1, confirmé au § 20, vérifié par personne |
-| **$k$ fini : $E_1^{1,1}[t-a]\neq0$, de dimension infinie, pour tout $a\in W$ ; donc $E_1^{1,1}\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) et § 15.1 |
-| $k$ infini | **ouvert** |
+| $S(a,\cdot)$ de rayon $>0$ pour toute section, tout $k$ (§ 15.1 ; § 7.3 pour $k$ infini) | établi, confirmé aux §§ 20 et 39, vérifié par personne |
+| **$E_1^{1,1}[t-a]\neq0$, de dimension infinie, pour tout $a\in W$ et tout $k$ ; donc $E_1^{1,1}\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) (§ 29), l'acyclicité de Tate dague (§ 2 ; Grosse-Klönne, prop. 2.6), la cofinalité de $\mathcal P$ (§§ 31.2, 36), le lemme 4, le développement sur les courbes (§ 6.2) et le § 15.1 ; ni le lemme 5 ni la compacité linéaire n'y servent *(Corrigé au § 39, point 2.)* |
 | $d_1$ sur ces classes ; $E_2^{1,1}$ ; condition (ii) | **ouvert** |
 
 ## 38. $d_1$ sur les classes de torsion du § 37
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur le § 37, dont la relecture adverse est en cours.* **Les classes de torsion du § 37 ne survivent pas à $E_2$ : $d_1$ ne les annule pas.** L'argument repose sur une observation générale, valable pour tout $k$ : **une classe de $\ker d_1$ est antisymétrique pour l'échange des deux points**. Une classe de $(t-a)$-torsion antisymétrique est alors tuée par $u=b_1-b_0$, ce qui exclut un jet divergent en $0$.
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur le § 37, relu au § 39.* **Les classes de torsion du § 37 ne survivent pas à $E_2$ : $d_1$ ne les annule pas.** L'argument repose sur une observation générale, valable pour tout $k$ : **une classe de $\ker d_1$ est antisymétrique pour l'échange des deux points**. Une classe de $(t-a)$-torsion antisymétrique est alors tuée par $u=b_1-b_0$, ce qui exclut un jet divergent en $0$.
 
 ### 38.1 Notations
 
@@ -2050,7 +2049,7 @@ En combinant les lemmes 7 et 8 : **$\ker d_1\cap E_1^{1,1}[t-a]$ est tué par l'
 
 ### 38.4 Application aux classes du § 37
 
-On reprend les notations des §§ 37.1–37.3, avec $k$ fini.
+On reprend les notations des §§ 37.1–37.3, pour tout $k$ (§ 39, point 1).
 
 - Soit $\delta_a:\prod_z\widehat{\mathcal O}_z\to E_1^{1,1}[t-a]$ le connectant, surjectif, de noyau $\mathrm{res}_a(\Gamma)$. On pose $\xi_\varphi=\delta_a(\varphi)$.
 - **$\delta_a$ est $A_\tau(\mathbb A^1)$-linéaire.** La suite $0\to\Pi\to\Pi\to j_!\Pi_a\to0$ du § 36, point 4, est une suite de systèmes de $A_\tau(\mathbb A^1)$-modules. La structure de module qu'elle induit sur $E_1^{1,1}=R^1\lim\Pi$ est la restriction de celle de $\Gamma(h_P^2,\mathcal O_K)$ par la substitution, puisque $w$ agit sur $\Pi_F$ comme $u$. En particulier, $u\,\xi_\varphi=\xi_{w\varphi}$.
@@ -2061,7 +2060,7 @@ On reprend les notations des §§ 37.1–37.3, avec $k$ fini.
   - Par les lemmes 7 et 8, $u\xi=0$, donc $w\lambda(\xi)=0$.
   - Or si $wg$ a un rayon de convergence $>0$, $g$ aussi.
 
-**Théorème.** Soit $k$ fini et $a\in W$.
+**Théorème.** Soit $k$ parfait quelconque et $a\in W$.
 1. Pour toute $f\in K[[w]]$ de rayon de convergence nul, la classe $\xi_f$ du § 37.3 vérifie $d_1\xi_f\neq0$.
 2. Plus précisément, $d_1$ induit une injection de $E_1^{1,1}[t-a]/\ker\lambda$ dans $E_1^{2,1}$, et $E_2^{1,1}\cap E_1^{1,1}[t-a]\subset\ker\lambda$.
 3. Les classes du § 37 ne sont donc pas dans $E_2^{1,1}$. Elles ne gênent pas la condition (ii).
@@ -2075,7 +2074,7 @@ Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ da
   - Les classes de torsion de $\ker\lambda$. Ce sont les $\xi_\varphi$ dont la composante en $0$ converge mais que $\Gamma$ ne relève pas, par exemple à cause des composantes en $z\neq0$.
   - Les classes sans torsion de $E_1^{1,1}$. Comme $t-a$ y est surjectif pour tout $a$ (§ 34.3), $E_1^{1,1}$ est un module divisible.
   - Le noyau de $d_1$ sur ces classes, puis $d_2$ sur ce noyau.
-- **$k$ infini.** Les lemmes 7 et 8 valent toujours, mais l'invariant $\lambda$ demande le § 15.1.
+- **Tout $k$.** Depuis le § 39, point 1, l'invariant $\lambda$ est défini pour tout $k$.
 
 ### 38.6 Bilan
 
@@ -2084,5 +2083,33 @@ Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ da
 | lemme 7 : $\ker d_1\subset\{\sigma^*\xi=-\xi\}$ (tout $k$) | établi |
 | lemme 8 : torsion antisymétrique tuée par $(b_0-a,b_1-a)$ (tout $k$) | établi |
 | $\delta_a$ linéaire sur $A_\tau(\mathbb A^1)$ ; $u\xi_\varphi=\xi_{w\varphi}$ | établi |
-| **$k$ fini : $d_1\xi_f\neq0$ pour $f$ divergente ; les classes du § 37 ne sont pas dans $E_2^{1,1}$** | établi, sous le § 37 (en relecture) |
+| **$d_1\xi_f\neq0$ pour $f$ divergente, tout $k$ ; les classes du § 37 ne sont pas dans $E_2^{1,1}$** | établi, sous le § 37 (relu au § 39) |
 | $E_2^{1,1}$ : torsion dans $\ker\lambda$, partie sans torsion, $d_2$ ; condition (ii) | **ouvert** |
+
+## 39. Relecture adverse du § 37
+
+*Même jour. La relecture est faite par une autre instance de la même machine, lancée avant le § 38. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide le théorème du § 37. Il vaut pour tout corps parfait $k$, et pas seulement pour $k$ fini.** Les corrections sont faites sur place (« Corrigé au § 39, point n »), aux §§ 37 et 38.
+
+1. **Erreur par défaut : « $k$ infini : ouvert » était faux.**
+   - Si $k$ est infini, la norme de Gauss d'un polynôme de $K[z]$ est atteinte sur $W$, et l'interpolation n'est pas nécessaire. Baire en $\gamma$ et la norme de Gauss donnent $|a_n(a)|\le Cr_M^{-n}\rho^{-n/M}$, comme le disait déjà le § 7.3.
+   - Le texte se contredisait donc. Le théorème du § 37, et celui du § 38 à sa suite, valent pour tout $k$.
+   - Les §§ 14.3 et 15.1 valent aussi pour $k$ infini, avec $\theta=\rho$.
+2. **Dépendances.**
+   - Il manquait l'acyclicité de Tate dague (§ 2), la cofinalité de $\mathcal P$ (§§ 31.2, 36), le lemme 4 et le développement sur les courbes (§ 6.2).
+   - En revanche, ni le lemme 5 ni la compacité linéaire ne servent à la non-annulation : on peut prendre la limite sur $\mathcal P^{\bar a}$ et tirer la famille par $\varphi$, ce qui est injectif. Le lemme 5 ne sert qu'à l'identification exacte avec $\prod_z\widehat{\mathcal O}_z$.
+3. **Lacune mineure.** La dimension infinie du quotient $K[[w]]/K[[w]]_{>0}$ est maintenant démontrée par les séries $f_e$.
+4. **Lemme 6.** La justification de $\mu_z\in\mathcal D$ était inversée. C'est corrigé.
+5. **Interprétation.** Le $1$-cocycle porte sur le relèvement de la famille entière, et pas seulement du jet en $0$.
+6. **Remarque.** $d_1$ n'est pas linéaire pour l'action de $t$ par $b_0$. Le § 38 contourne ce point : il tire $d_1$ par $\tau$ et n'utilise la structure de module que face par face.
+7. **Rédaction et cohérence.**
+   - « n'est pas satisfaite » remplace « est fausse ».
+   - $S$ remplace $\Phi$ pour la série formelle.
+   - Les questions « laquelle des branches » des §§ 33.5, 34.4 et 34.5 renvoient maintenant au § 37.
+
+**Confirmé par la relecture.**
+- Le lemme 6 et la légitimité de la famille $(f,0,0,\dots)$.
+- La composante en $0$ est $S(a,w)$, avec la même variable qu'au § 12.
+- Le § 15.1 avec $L=K$ : la section est arbitraire, les $E_{a,\gamma}$ sont des objets du site de la page, et la formule de $g_n$ et le terme $j=0$ sont justes.
+- Le point 3 du théorème, et le cas de $C'_U$.
+- Le dépassement de la dichotomie, et $E_2^{1,1}=\ker d_1$.
+- La cohérence avec le modèle du point (pas de courbes au-dessus d'un point), avec $H^1=0$, et avec le site de Zhang.
