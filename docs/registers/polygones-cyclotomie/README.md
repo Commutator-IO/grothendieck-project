@@ -36,7 +36,7 @@ statements are summarised in our words.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Regular polygons and cyclotomic polynomials | 78 | [chapter-1-regular-polygons.md](chapter-1-regular-polygons.md) | [`Grothendieck/NumberTheory/Folder78.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78.lean), [`Folder78Polygons.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Polygons.lean), [`Folder78Faithful.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Faithful.lean), [`Folder78Cyclotomic.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Cyclotomic.lean), [`Folder78Flags.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Flags.lean), [`Folder78Invariants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Invariants.lean), [`Grothendieck/Geometry/Folder85Factorisation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder85Factorisation.lean), [`Literature/Geometry/Alderliefste2612_00011RotationOrders.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean), [`Literature/Geometry/Alderliefste2612_00011ParameterRings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011ParameterRings.lean) |
+| 1. Regular polygons and cyclotomic polynomials | 78 | [chapter-1-regular-polygons.md](chapter-1-regular-polygons.md) | [`Grothendieck/NumberTheory/Folder78.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78.lean), [`Folder78Polygons.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Polygons.lean), [`Folder78Faithful.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Faithful.lean), [`Folder78Cyclotomic.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Cyclotomic.lean), [`Folder78Flags.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Flags.lean), [`Folder78Invariants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Invariants.lean), [`Folder78Contours.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Contours.lean), [`Grothendieck/Geometry/Folder85Factorisation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder85Factorisation.lean), [`Literature/Geometry/Alderliefste2612_00011RotationOrders.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean), [`Literature/Geometry/Alderliefste2612_00011ParameterRings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011ParameterRings.lean) |
 
 The folder has one chapter: the two drafts (« Chap. I », pp. 1–48, and « Cours Polygones
 réguliers II », pp. 49–80), the universal coordinates (pp. 81–100), faithfulness (pp. 101–107),
@@ -59,14 +59,15 @@ statements not started in Lean, **ready**, **gap**, **suspect**.
 Counted from the status table of chapter 1 after the answers to the fresh-reader review
 (22 December 2026; GAP #419, 26 December 2026: 78.13, 78.14, 78.66, 78.70, 78.120,
 78.121 ready → proved, 78.73, 78.132 ready → partial; GAP #423: 78.5 partial → proved,
-78.15, 78.16 ready → proved, 78.68 not formalised → proved);
+78.15, 78.16 ready → proved, 78.68 not formalised → proved; GAP #431: 78.58, 78.59, 78.60,
+78.62 ready → proved, 78.57 ready → partial);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 78 | 40 | 6 | 3 | 36 | 21 | · | 4 | 21 | 2 | · | 133 |
-| **Total** | **40** | **6** | **3** | **36** | **21** | **·** | **4** | **21** | **2** | **·** | **133** |
+| 78 | 44 | 6 | 3 | 37 | 21 | · | 4 | 16 | 2 | · | 133 |
+| **Total** | **44** | **6** | **3** | **37** | **21** | **·** | **4** | **16** | **2** | **·** | **133** |
 
 ## Errata and review
 

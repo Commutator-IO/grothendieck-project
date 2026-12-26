@@ -8,7 +8,8 @@ of 1977–1978 on the « géométrie arithmétique des polygones réguliers » a
 Lean: `Grothendieck/NumberTheory/Folder78.lean` (pp. 84–113, before this register),
 `Folder78Polygons.lean` (pp. 7–100, GAP #312), `Folder78Faithful.lean` (pp. 22–31, 97–106,
 GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Folder78Flags.lean` (pp. 2–11, GAP #419,
-#423), `Folder78Invariants.lean` (pp. 65–73, GAP #419, #423); `Grothendieck/Geometry/
+#423), `Folder78Invariants.lean` (pp. 65–73, GAP #419, #423), `Folder78Contours.lean` (pp. 54–59,
+GAP #431); `Grothendieck/Geometry/
 Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -314,28 +315,28 @@ Status: *not formalised*. Classical Euclidean geometry.
 Status: *ready*. Triangles: `α = −1`; parallelograms: `α = 0`; degenerate metric: `α = ±2` (rows 78.96–78.97).
 
 **78.57 — Prop (p. 55).** Contours ≃ `𝔊₁`-sets on which `σ₀`, `σ₁` act without fixed point and `σ₀x ≠ σ₁x` (« tautologie »).
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Contours.admissible_iff`.
+Status: *partial*. The contours are taken on the `𝔊₁`-set side (#431): `𝔊₁ = D_∞` is mathlib's `DihedralGroup 0`, `σ = σ₁`, `u = σ₁σ₀`, a contour an admissible `𝔊₁`-set (`Admissible`); the page's transcription of the conditions as `Card {x, σx, ux} = 3` is proved (`admissible_iff`). Not formalised: the equivalence of categories itself (contours `(S, A, R)` ⟶ admissible `𝔊₁`-sets), « une tautologie ».
 
 **78.58 — Cor (p. 56).** Combinatorial polygons = homogeneous spaces of `D_∞` with no stabiliser containing `σ₀`, `σ₁` or `u`; the stabilisers are the `nℤ`, `2 ≤ n ≤ ∞`.
-**Lean:** none.
-Status: *ready*. His proof (conjugates of `u^mσ`).
+**Lean:** `Grothendieck.Folder78Contours.subgroup_iff`, `Grothendieck.Folder78Contours.stabilizer_eq`, `Grothendieck.Folder78Contours.admissible_Pi`.
+Status: *proved*. His proof (conjugates of `u^mσ`). In Lean (#431): the subgroups of `D_∞` no conjugate of which contains `σ`, `u` or `σu` are the `⟨uⁿ⟩`, `n ≠ 1`, `n = 0` standing for `n = ∞` (`subgroup_iff`); every stabiliser of an admissible `𝔊₁`-set is one of them (`stabilizer_eq`), and `Π_n = D_∞/⟨uⁿ⟩` is admissible (`admissible_Pi`).
 
 **78.59 — Cor 2 (p. 57).** `Isom(Π, Π') → Rep(Π')` bijective.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Contours.cor2`, `Grothendieck.Folder78Contours.existsUnique_iso`, `Grothendieck.Folder78Contours.stabilizer_normal`.
+Status: *proved*. For transitive admissible `𝔊₁`-sets `Π ≅ Π'` and a flag `r` of `Π` (#431): `φ ↦ φ(r)` is a bijection from the equivariant bijections onto the flags of `Π'` (`cor2`). The « théorème sur les espaces homogènes réguliers »: two flags with the same stabiliser are exchanged by a unique isomorphism (`existsUnique_iso`), and the stabilisers are normal (`stabilizer_normal`).
 
 **78.60 — Cor 3 (p. 58).** An `n`-gon with a flag is defined up to unique isomorphism, canonically `≅ Π_n`.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Contours.cor3`.
+Status: *proved*. A polygon with a flag whose stabiliser is `⟨uⁿ⟩` is isomorphic to `Π_n = D_∞/⟨uⁿ⟩` by a unique isomorphism sending the class of `1` to the flag (#431); the `n` of a polygon is read on the stabiliser (78.58).
 
 **78.61 — Cor 4 (p. 58).** `Aut(Π_n) ≅ D_n` canonically; `Aut(Π) ≅ D_n` non-canonically.
 **Lean:** none.
 Status: *ready*.
 
 **78.62 — § 6 orientations (p. 59–60).** Orientations `R⁺`; a combinatorial polygon has exactly two, the two orbits of the rotations.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Contours.orientation_iff`, `Grothendieck.Folder78Contours.orientation_ne`, `Grothendieck.Folder78Contours.IsOrientation.eq`.
+Status: *proved*. An orientation is `R⁺` with `σ₀R⁺ = σ₁R⁺ = R⁻` (`IsOrientation`). For a polygon (#431), the orientations are exactly the two orbits of the rotations `⟨u⟩` (`orientation_iff`), which are distinct (`orientation_ne`), as on p. 60. The equivalent form b) (`R⁺ ≃ S`, `R⁺ ≃ A`) and the product formula b) for disjoint unions are not stated.
 
 **78.63 — Prop (7.) (p. 60–61).** `1 → G⁺ → G → {±1} → 1` split by any element of `G⁻` (all of order 2); a) `G⁺` cyclic of order `n`, inverted by `G⁻`; b) `R` a `G`-torsor, `S`, `A` `G⁺`-torsors; c) `u_ω`; d) equivalence with triples (cyclic group, pair of inverse generators, torsor). *Assumes:* `3 ≤ n ≤ ∞`.
 **Lean:** none.
@@ -685,12 +686,12 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.54 | 50 | réalisation fidèle |  | — | ready |  |
 | 78.55 | 51 | metric viewpoint |  | — | not formalised | Classical Euclidean geometry. |
 | 78.56 | 52 | choice of definition |  | — | ready | Triangles: `α = −1`; parallelograms: `α = 0`; degenerate metric: `α = ±2` (rows 78.96–78.97). |
-| 78.57 | 55 | Prop |  | — | ready |  |
-| 78.58 | 56 | Cor |  | — | ready | His proof (conjugates of `u^mσ`). |
-| 78.59 | 57 | Cor 2 |  | — | ready |  |
-| 78.60 | 58 | Cor 3 |  | — | ready |  |
+| 78.57 | 55 | Prop |  | `Grothendieck.Folder78Contours.admissible_iff` | partial | The contours are taken on the `𝔊₁`-set side (#431): `𝔊₁ = D_∞` is mathlib's `DihedralGroup 0`, `σ = σ₁`, `u = σ₁σ₀`, a contour an admissible `𝔊₁`-set (`Admissible`); the page's transcription of the conditions as `Card {x, σx, ux} = 3` is proved (`admissible_iff`). Not formalised: the equivalence of categories itself (contours `(S, A, R)` ⟶ admissible `𝔊₁`-sets), « une tautologie ». |
+| 78.58 | 56 | Cor |  | `Grothendieck.Folder78Contours.subgroup_iff`, `Grothendieck.Folder78Contours.stabilizer_eq`, `Grothendieck.Folder78Contours.admissible_Pi` | proved | His proof (conjugates of `u^mσ`). In Lean (#431): the subgroups of `D_∞` no conjugate of which contains `σ`, `u` or `σu` are the `⟨uⁿ⟩`, `n ≠ 1`, `n = 0` standing for `n = ∞` (`subgroup_iff`); every stabiliser of an admissible `𝔊₁`-set is one of them (`stabilizer_eq`), and `Π_n = D_∞/⟨uⁿ⟩` is admissible (`admissible_Pi`). |
+| 78.59 | 57 | Cor 2 |  | `Grothendieck.Folder78Contours.cor2`, `Grothendieck.Folder78Contours.existsUnique_iso`, `Grothendieck.Folder78Contours.stabilizer_normal` | proved | For transitive admissible `𝔊₁`-sets `Π ≅ Π'` and a flag `r` of `Π` (#431): `φ ↦ φ(r)` is a bijection from the equivariant bijections onto the flags of `Π'` (`cor2`). The « théorème sur les espaces homogènes réguliers »: two flags with the same stabiliser are exchanged by a unique isomorphism (`existsUnique_iso`), and the stabilisers are normal (`stabilizer_normal`). |
+| 78.60 | 58 | Cor 3 |  | `Grothendieck.Folder78Contours.cor3` | proved | A polygon with a flag whose stabiliser is `⟨uⁿ⟩` is isomorphic to `Π_n = D_∞/⟨uⁿ⟩` by a unique isomorphism sending the class of `1` to the flag (#431); the `n` of a polygon is read on the stabiliser (78.58). |
 | 78.61 | 58 | Cor 4 |  | — | ready |  |
-| 78.62 | 59–60 | § 6 orientations |  | — | ready |  |
+| 78.62 | 59–60 | § 6 orientations |  | `Grothendieck.Folder78Contours.orientation_iff`, `Grothendieck.Folder78Contours.orientation_ne`, `Grothendieck.Folder78Contours.IsOrientation.eq` | proved | An orientation is `R⁺` with `σ₀R⁺ = σ₁R⁺ = R⁻` (`IsOrientation`). For a polygon (#431), the orientations are exactly the two orbits of the rotations `⟨u⟩` (`orientation_iff`), which are distinct (`orientation_ne`), as on p. 60. The equivalent form b) (`R⁺ ≃ S`, `R⁺ ≃ A`) and the product formula b) for disjoint unions are not stated. |
 | 78.63 | 60–61 | Prop (7.) | `3 ≤ n ≤ ∞` | — | ready | The Exercise of p. |
 | 78.64 | 62–63 | normal form |  | — | not formalised | His argument is complete (the reading adds the excluded case `{1, −1}`). |
 | 78.65 | 64–65 | Proposition | alg. closed, `p ∤ n`, `3 ≤ n < ∞` | `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff` | partial | In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `N_n ≠ 0` (`N_n ∣ n`), which under `p ∤ n` is `Ψ_n(α) = 0` (Literature check of hexagon:2612.00011). |
