@@ -1094,14 +1094,15 @@ $$Q(X)=X^d+c_1(t)X^{d-1}+\dots+c_d(t),\qquad c_i\in W\langle t\rangle^\dagger_g.
 ### 22.2 Un objet qui n'a de flèche vers aucun objet au-dessus d'un ouvert contenant $0$
 
 On pose
-$$T_1=\Bigl(D(t),\ B_1=W\langle t,t^{-1}\rangle^\dagger[w]/(w^2-p\,t^{-1}),\ b_0=t,\ u=w\Bigr).$$
+$$T_1=\Bigl(D(t),\ B_1=W\langle t,s,w\rangle^\dagger/(ts-1,\ w^2-ps),\ b_0=t,\ u=w\Bigr),$$
+c'est-à-dire $W\langle t,t^{-1}\rangle^\dagger[w]/(w^2-p\,t^{-1})$ ; sous la première forme, c'est un quotient d'une algèbre w.c.f.g., et la liberté de base $1,w$ résulte de la division du § 24.2. *(Corrigé au § 26, point 9.)*
 
 **C'est un objet.** Modulo $p$, on obtient $k[t,t^{-1}][w]/(w^2)$, et le noyau $(w)$ est nilpotent. De plus, $B_1$ est libre de base $1,w$ sur $W\langle t,t^{-1}\rangle^\dagger$.
 
 **Proposition.** Il n'existe aucune flèche $T_1\to S$ dans $C/h_P^2$ avec $0\in U_{0,S}$.
 
 *Preuve.*
-- *Hypothèses.* On suppose qu'il existe une telle flèche. On a $U_{0,S}=D(g)$ avec $g(0)\neq0$, et le morphisme $B_S\to B_1$ envoie $t\mapsto t$ et $u_S\mapsto w$. Par le § 22.1, $Q(w)=0$ dans $B_1$.
+- *Hypothèses.* On suppose qu'il existe une telle flèche. Comme $D(t)\subset U_{0,S}\ni0$, on a nécessairement $U_{0,S}=\mathbb A^1$, donc $W\langle t\rangle^\dagger_g=W\langle t\rangle^\dagger$, qui s'injecte dans $W\langle t,t^{-1}\rangle^\dagger$ par le développement de Laurent. *(Corrigé au § 26, point 8.)* Le morphisme $B_S\to B_1$ envoie $b_{0,S}\mapsto t$ et $u_S\mapsto w$, et il commute à l'évaluation des séries surconvergentes en $b_0$ : la queue $\sum_{i\ge N}a_it^i$ est dans $p^{m(N)}W\langle t\rangle^\dagger$ avec $m(N)\to\infty$, et $\bigcap_m p^mB_1=0$ (Krull : $B_1$ est noethérien et $p$ est dans son radical de Jacobson). *(Corrigé au § 26, point 7.)* Par le § 22.1, $Q(w)=0$ dans $B_1$.
 - *Séparation des parties paire et impaire.* On écrit $Q(w)=A(t)+wB(t)$ dans la base $1,w$, en utilisant $w^2=p/t$. Le terme dominant $w^d$ tombe :
   - dans $A$ si $d$ est pair, avec la contribution $(p/t)^{d/2}$ ;
   - dans $B$ si $d$ est impair, avec la contribution $(p/t)^{(d-1)/2}$.
@@ -1125,7 +1126,7 @@ On note $T_2=(\mathbb A^1,W\langle t\rangle^\dagger,b_0=t,u=0)$, la diagonale.
 **Sur toute la catégorie.** Un objet faiblement final $S$ de $C/h_P^2$ recevrait des flèches de $T_1$ et de $T_2$. Il n'en existe donc pas (§ 22.3).
 
 **Au-dessus d'un ouvert fixé.** On restreint aux objets au-dessus de $\mathbb A^1$, et l'on suppose que $S$ y est faiblement final.
-- Soit $d$ le degré de $Q$ (§ 22.1). On prend $c$ algébrique sur $K$, de degré $>d$, dans un ordre de corps résiduel $k$ (§ 11.1). On note $T_c=(\mathbb A^1,W[c]\langle t\rangle^\dagger,b_0=t,u=c)$, la ligne du § 6.2.
+- Soit $d$ le degré de $Q$ (§ 22.1). On prend $c$ algébrique sur $K$, de degré $>d$, **dans l'idéal maximal** de $\mathcal O_{K(c)}$, par exemple $c=p^{1/(d+1)}$ (Eisenstein) ; il faut $\bar c=0$ pour que $b_1=t+c$ relève $t$ (§ 6.2). *(Corrigé au § 26, point 1.)* On note $T_c=(\mathbb A^1,W[c]\langle t\rangle^\dagger,b_0=t,u=c)$, la ligne du § 6.2.
 - Une flèche $T_c\to S$ envoie $u_S\mapsto c$. On a donc $Q(c)=\sum_ic_i(t)c^{d-i}=0$ dans $K(c)\langle t\rangle^\dagger$.
 - En évaluant en $t=0$, on trouve que $c$ annule un polynôme unitaire de degré $d$ à coefficients dans $W$. C'est absurde.
 
@@ -1174,9 +1175,9 @@ Pour mémoire, la non-filtrance vient du changement d'ouvert, et pas seulement d
 Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^\dagger/(sg-1)$.
 
 **Ce qu'on utilise :**
-- (N) : les algèbres w.c.f.g. sont noethériennes (van der Put (2.2) ; Lazda, th. 3.2) ;
+- (N) : les algèbres w.c.f.g. sont noethériennes (van der Put (2.2), sur un anneau de valuation discrète complet quelconque ; Lazda, th. 3.2). Lazda suppose $k$ fini, mais la preuve de son lemme 5.2 n'utilise que la division de Weierstrass et vaut pour $k$ parfait quelconque. *(Corrigé au § 26, point 6.)* ;
 - (S) : le lemme 5.2 de Lazda ;
-- (D) : la division de Weierstrass dans $T\langle y\rangle^\dagger$, avec $T$ un $R\langle x_1,\dots,x_n\rangle^\dagger$, par un élément $y$-distingué. On entend « $y$-distingué » au sens usuel : le coefficient de $y^d$ est une unité de norme maximale, et ceux de $y^\nu$, $\nu>d$, sont de norme strictement plus petite. C'est la forme que nous prêtons à van der Put (2.2), qui ne la précise pas. Le cas complet est classique. *(Vérifié au § 24 : la forme n'est pas chez van der Put ; elle est chez Grosse-Klönne, § 1.3 (i), sur un corps, et le passage à $W$ est démontré au § 24.2.)*
+- (D) : la division de Weierstrass dans $T\langle y\rangle^\dagger$, avec $T$ un $W\langle x_1,\dots,x_n\rangle^\dagger$ (ici $R=W$), par un élément $y$-distingué. On entend « $y$-distingué » au sens usuel : le coefficient de $y^d$ est une unité de norme maximale, et ceux de $y^\nu$, $\nu>d$, sont de norme strictement plus petite. C'est la forme que nous prêtons à van der Put (2.2), qui ne la précise pas. *(Vérifié au § 24 : la forme n'est pas chez van der Put ; elle est chez Grosse-Klönne, § 1.3 (i), sur un corps, et le passage à $W$ est démontré au § 24.2.)*
 - Artin–Rees.
 
 *Preuve.*
@@ -1199,9 +1200,9 @@ Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^
 | | état |
 |---|---|
 | numéro de (MW) dans *Formal cohomology I* | **non localisé** (article non lu) |
-| (MW) lui-même | **démontré** (§ 23.2) à partir de (N), (S), (D) et Artin–Rees, localisés chez van der Put (2.2) et Lazda (th. 3.2, lemme 5.2) ; la forme exacte de (D) est supposée |
-| unités $1+pB$ (§ 22.1) | même argument que dans la preuve du lemme 1 de la prépublication arXiv math/0510316 (« A w.c.f.g. algebra over R is a Zariski ring ») |
-| conclusions du § 22 | ne dépendent plus d'un énoncé non localisé, mais de (D) sous la forme ci-dessus, et de SGA 4 I 8.3.3, vérifié depuis (§ 22.3) |
+| (MW) lui-même | **démontré** (§ 23.2) à partir de (N), (S), (D) et Artin–Rees, localisés chez van der Put (2.2) et Lazda (th. 3.2, lemme 5.2) ; (D) est démontrée sur $W$ au § 24.2 |
+| unités $1+pB$ (§ 22.1) | $1+pz$ est inversible dans $W\langle z\rangle^\dagger$, d'inverse $\sum(-pz)^n$ ; on applique $z\mapsto x$ (même argument que le lemme 1 d'arXiv math/0510316) |
+| conclusions du § 22 | ne dépendent plus d'un énoncé non localisé ; voir § 24.3 et § 26 |
 
 ## 24. La division de Weierstrass (D) du § 23 : vérifiée
 
@@ -1236,7 +1237,7 @@ $\tilde F$ étant unitaire de degré $d$ modulo $p$.
   - On a $|g_m|\le1$ pour tout $m$, et $|g_m|\le|p|<1$ pour $m>d$.
   - Donc $|\tilde F|=|g_d|>|g_m|$ pour $m>d$.
 - *Division sur $K$.* Par 1.3 (i), on a $f=\tilde F q+r$ avec $q\in K\langle x,y\rangle^\dagger$, $r\in K\langle x\rangle^\dagger[y]$ et $\deg r<d$. Comme $K\langle x,y\rangle^\dagger=W\langle x,y\rangle^\dagger[1/p]$, il existe un plus petit $c\ge0$ tel que $p^cq$ et $p^cr$ soient entiers.
-- *Les dénominateurs disparaissent.* Si $c>0$, on réduit $p^cf=\tilde F\,(p^cq)+p^cr$ modulo $p$, dans $W\langle x,y\rangle^\dagger/p=k[x,y]$. On obtient $0=\bar P\,\overline{p^cq}+\overline{p^cr}$, avec $\bar P$ unitaire de degré $d$ en $y$ et $\deg\overline{p^cr}<d$. L'unicité de la division euclidienne par un polynôme unitaire dans $k[x][y]$ donne $\overline{p^cq}=\overline{p^cr}=0$. Il faut aussi qu'un élément de $W\langle x,y\rangle^\dagger$ nul modulo $p$ soit dans $p\,W\langle x,y\rangle^\dagger$, ce qui se lit sur les coefficients. Donc $p^{c-1}q$ et $p^{c-1}r$ sont entiers, ce qui contredit la minimalité de $c$.
+- *Les dénominateurs disparaissent.* Si $c>0$, on réduit $p^cf=\tilde F\,(p^cq)+p^cr$ modulo $p$, dans $W\langle x,y\rangle^\dagger/p=k[x,y]$. On obtient $0=\bar P\,\overline{p^cq}+\overline{p^cr}$, avec $\bar P$ unitaire de degré $d$ en $y$ et $\deg\overline{p^cr}<d$. L'unicité de la division euclidienne par un polynôme unitaire dans $k[x][y]$ donne $\overline{p^cq}=\overline{p^cr}=0$. On utilise que la réduction $W\langle x,y\rangle^\dagger\to k[x,y]$ se fait coefficient par coefficient, avec pour noyau $p\,W\langle x,y\rangle^\dagger$ : si $p$ divise tous les coefficients, $f/p$ reste surconvergente. On utilise aussi $K\langle x,y\rangle^\dagger=W\langle x,y\rangle^\dagger[1/p]$, car les coefficients d'une série surconvergente sont bornés. *(Corrigé au § 26, point 11.)* Donc $p^{c-1}q$ et $p^{c-1}r$ sont entiers, ce qui contredit la minimalité de $c$.
 - *Conclusion.* $c=0$, et $q$ et $r$ sont entiers : ce sont des séries surconvergentes à coefficients dans $W$, c'est-à-dire des éléments de $W\langle x,y\rangle^\dagger$, resp. de $T[y]$. $\square$
 
 C'est exactement ce dont le § 23.2 a besoin : $T\langle y\rangle^\dagger/(\tilde F)$ est engendré sur $T$ par $1,y,\dots,y^{d-1}$. Le § 23 s'appuyait sur le texte de van der Put pour la noethérianité (N), et c'est le seul usage de (2.2) que nous gardons.
@@ -1248,19 +1249,19 @@ C'est exactement ce dont le § 23.2 a besoin : $T\langle y\rangle^\dagger/(\tild
 | forme précise de (D) chez van der Put (2.2) | **absente** : l'énoncé y est nu |
 | (D) sur un corps | localisée : Grosse-Klönne, § 1.3 (i), qui l'attribue à Güntzer (non lu) |
 | (D) sur $W$, sous la forme utilisée au § 23.2 | **démontrée** (§ 24.2) à partir de la précédente |
-| (MW), donc § 22 | ne reposent plus que sur des énoncés localisés et lus : van der Put (2.2) pour (N), Lazda (lemme 5.2), Grosse-Klönne (§ 1.3 (i)), Artin–Rees et SGA 4 I 8.3.3 |
+| (MW), donc § 22 | ne reposent plus que sur des énoncés localisés et lus : van der Put (2.2) pour (N), Lazda (lemme 5.2), Grosse-Klönne (§ 1.3 (i)), Artin–Rees et SGA 4 I 8.3.3. Les preuves de (N) (Fulton) et de la division (Güntzer) n'ont pas été lues. *(Corrigé au § 26, point 5.)* |
 
 ## 25. Le théorème de finitude et le lemme de Poincaré surconvergent de `calcul-droite-affine.md` : localisés, ou démontrés
 
 *Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.*
 
-`calcul-droite-affine.md` (§§ 5, 7 et 10.2) s'appuie sur trois énoncés attribués à Monsky–Washnitzer, *Formal cohomology I*. Nous n'avons pas pu lire cet article (§ 23.1). Voici où en est chacun.
+`calcul-droite-affine.md` (§§ 5, 7 et 10.2) s'appuie sur deux énoncés attribués à Monsky–Washnitzer, *Formal cohomology I*, et sur l'acyclicité de Tate, attribuée à Grosse-Klönne. *(Corrigé au § 26, point 10.)* Nous n'avons pas pu lire cet article (§ 23.1). Voici où en est chacun.
 
 ### 25.1 Le « théorème de finitude » (§ 5, étape 1)
 
 **C'est le lemme (MW)**, démontré au § 23 (avec la division du § 24). Le § 5 en tire de plus que $B''$ est engendré sur $R$ par les monômes $y^\alpha$, $\alpha_i<M$. Il y a deux façons de le voir :
 - par (MW), $B''$ est un $R$-module fini. Ces monômes engendrent $B''/p=A_0[y]/(y^M)$, et $p$ est dans le radical de Jacobson de $R$, puisque $1+pR$ est formé d'unités. Nakayama conclut ;
-- ou directement : on applique $r$ fois le § 24.2, aux éléments $y_i^M-pH_i$, qui sont $y_i$-distingués de degré $M$ sur $R\langle y_j : j\ne i\rangle^\dagger$.
+- ~~ou directement, en appliquant $r$ fois le § 24.2~~ : retiré, car $H_i$ dépend de toutes les $y_j$ et l'itération ne se fait pas telle quelle. *(Corrigé au § 26, point 2.)*
 
 ### 25.2 Le lemme de Poincaré surconvergent sur $\mathbb A^n$ (§ 7)
 
@@ -1274,14 +1275,14 @@ C'est exactement ce dont le § 23.2 a besoin : $T\langle y\rangle^\dagger/(\tild
 - *Le cas homogène.* Soit $\omega$ une $k$-forme, $k\ge1$, à coefficients polynomiaux homogènes de degré $m$. Soit $E=\sum x_i\partial_i$ le champ d'Euler. Sa dérivée de Lie vérifie $L_E\,\omega=(m+k)\,\omega$, et la formule de Cartan donne $L_E=d\,\iota_E+\iota_E\,d$. Si $d\omega=0$, alors $\omega=d\bigl(\iota_E\omega/(m+k)\bigr)$.
 - *Le cas général.* Une forme fermée $\omega$ à coefficients dans $K\langle x\rangle^\dagger$ est la somme de ses composantes homogènes $\omega_m$. Chacune est fermée, car $d$ préserve le degré total en $x$ augmenté du degré de la forme. On pose
 $$\eta=\sum_m\frac{\iota_E\,\omega_m}{m+k}.$$
-- *Surconvergence.* Si les coefficients de $\omega$ vérifient $|c_\alpha|\le C\rho^{|\alpha|}$ avec $\rho<1$, ceux de $\eta$ vérifient $|c'_\beta|\le C\,|\beta|\,\rho^{|\beta|-1}$, puisque $|1/N|_p\le N$. On a $|\beta|\rho^{|\beta|}\le C'\rho'^{|\beta|}$ pour tout $\rho'\in(\rho,1)$. Donc $\eta$ est surconvergente, et $d\eta=\omega$.
+- *Surconvergence.* Si les coefficients de $\omega$ vérifient $|c_\alpha|\le C\rho^{|\alpha|}$ avec $\rho<1$, ceux de $\eta$ vérifient $|c'_\beta|\le C\,(|\beta|+k)\,\rho^{|\beta|-1}$, puisque le dénominateur est $m+k=|\beta|+k-1$ et $|1/N|_p\le N$. *(Corrigé au § 26, point 3.)* On a $(|\beta|+k)\rho^{|\beta|}\le C'\rho'^{|\beta|}$ pour tout $\rho'\in(\rho,1)$. Donc $\eta$ est surconvergente, et $d\eta=\omega$.
 - *Degré $0$.* $df=0$ force $m\,f_m=0$ pour $m\ge1$, donc $f$ est constante. $\square$
 
 Le cas $n=1$ est celui du § 2 de `calcul-droite-affine.md` et du § 21 : une série surconvergente a une primitive surconvergente.
 
 ### 25.3 L'acyclicité de Tate pour les algèbres dagger (§ 1)
 
-`settle` (i) la citait de Grosse-Klönne « cité, non lu ». Elle est maintenant lue : c'est la **proposition 2.6** de Grosse-Klönne (arXiv:1408.3329) :
+Le champ `settle` (i) de la trouvaille `7-noninfinitesimal-site` la citait de Grosse-Klönne « cité, non lu ». Elle est maintenant lue : c'est la **proposition 2.6** de Grosse-Klönne (arXiv:1408.3329) :
 
 > « Let A be a dagger algebra and M an A-module. Every finite covering $X=\mathrm{Sp}(A)=\cup_{i=1}^n U_i$ by affinoid subdomains […] is acyclic for the presheaf $U\mapsto\mathcal O_X(U)\otimes_A M$. »
 
@@ -1292,3 +1293,38 @@ Le cas $n=1$ est celui du § 2 de `calcul-droite-affine.md` et du § 21 : une s�
 | finitude (§ 5) | démontrée (§§ 23–24, 25.1) ; numéro dans Monsky–Washnitzer non localisé |
 | lemme de Poincaré surconvergent sur $\mathbb A^n$ (§ 7) | démontré (§ 25.2) ; esquissé chez Kedlaya (preuve du th. 13.1.11) ; numéro dans Monsky–Washnitzer non localisé |
 | acyclicité de Tate dagger (§ 1) | localisée et lue : Grosse-Klönne, prop. 2.6 |
+
+## 26. Relecture adverse des §§ 22–25
+
+*Même jour. La relecture est faite par une autre instance de la même machine. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide un résultat annoncé.** Les corrections ont été faites sur place, chacune marquée « Corrigé au § 26, point n ».
+
+1. **§ 22.4, lacune réelle.**
+   - Pour que la ligne $T_c$ soit dans $C/h_P^2$, il faut $\bar c=0$. Le renvoi au § 11.1, qui porte sur des unités, donnait des $c$ qui ne conviennent pas.
+   - On prend maintenant $c$ dans l'idéal maximal, par exemple $c=p^{1/(d+1)}$, avec renvoi au § 6.2.
+   - L'argument de degré reste valable.
+2. **§ 25.1, seconde voie : retirée.**
+   - Les $H_i$ dépendent de toutes les variables, donc l'itération du § 24.2 ne se fait pas telle quelle.
+   - Il faudrait de plus le relèvement du § 23.2, puisque $R$ est un quotient.
+   - La première voie, par (MW) puis Nakayama, suffit.
+3. **§ 25.2.** Le dénominateur est $|\beta|+k-1$, pas $|\beta|$ : l'estimation devient $C(|\beta|+k)\rho^{|\beta|-1}$. La conclusion ne change pas.
+4. **§ 23.3.** Le bilan disait la forme de (D) supposée ; elle est démontrée au § 24.2.
+5. **§§ 23.3, 24.3.** « Localisés et lus » vaut pour les énoncés. Les preuves de la noethérianité (Fulton) et de la division (Güntzer) n'ont pas été lues.
+6. **§ 23.2.** Lazda suppose $k$ fini. Le lemme 5.2 n'en dépend pas, et van der Put travaille sur un anneau de valuation discrète complet quelconque.
+7. **§ 22.2.** Que $B_S\to B_1$ commute à l'évaluation des séries surconvergentes en $b_0$ est maintenant justifié par Krull. On écrit $b_{0,S}\mapsto t$. Le même fait sert à la coégalisation du § 22.5.
+8. **§ 22.2.** $U_{0,S}$ est nécessairement $\mathbb A^1$, ce qui simplifie l'injection utilisée.
+9. **§ 22.2.** $T_1$ est présenté comme quotient $W\langle t,s,w\rangle^\dagger/(ts-1,w^2-ps)$, ce qui rend la faible complétude évidente. Sa base $1,w$ vient du § 24.2.
+10. **§ 25.** L'acyclicité de Tate est attribuée à Grosse-Klönne, pas à Monsky–Washnitzer. On précise aussi le renvoi à `settle` (i).
+11. **§ 24.2.** On précise ce qui est utilisé : la réduction coefficient par coefficient, et $K\langle x,y\rangle^\dagger=W\langle x,y\rangle^\dagger[1/p]$.
+12. **§ 23.3.** Les unités $1+pB$ sont justifiées directement par $\sum(-pz)^n$.
+13. **§ 23.2.** Notation : $R=W$. On supprime la phrase vague « le cas complet est classique ».
+
+**Ce que la relecture confirme.**
+- § 22.1 : l'astuce du déterminant.
+- § 22.2 : la séparation paire et impaire, et l'évaluation en $0$, cas $d=0$ compris.
+- § 22.3 : la conformité de SGA 4 I 8.3.3 et de la convention de 8.3.2, et l'identification $(C/P)/J_0\simeq C/h_P^2$.
+- § 22.5 : l'esquisse.
+- § 23.2 : la récurrence, y compris quand $r$ contient $y_m$, et l'étape d'Artin–Rees.
+- § 24 : la citation de Grosse-Klönne 1.3, et l'argument du $c$ minimal.
+- § 25.1 : la première voie.
+- § 25.2 : l'argument d'Euler–Cartan.
+- Les citations de Kedlaya (th. 13.1.11), de Grosse-Klönne (lemme 4.7 et prop. 2.6) et de van der Put (2.2).
