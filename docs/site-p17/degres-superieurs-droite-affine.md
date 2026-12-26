@@ -714,8 +714,8 @@ $$\sup_n|g_n(a,\gamma)|\,r_M^{\,n}<\infty,\qquad g_n(a,\gamma)=\sum_{k+Mj=n}\fra
 - *Conclusion.* $\psi_E$ est dague sur le disque $|y|\le r_M$. Ses coefficients vérifient donc $|g_n|r_M^n\to0$. $\square$
 
 **Corollaire (absence de compensation).** Soit $k$ fixé et soit $w$ un indice tel que $|a_k^{(w)}(a)/w!|=\|a_k\|$ (degré de Weierstrass au point $a$, § 14.5). On suppose que le terme $(k,w)$ est **seul** de son degré $n=k+Mw$, c'est-à-dire que les autres $a_{k'}^{(j)}(a)$ avec $k'+Mj=n$ sont nuls. Alors
-$$\|a_k\|\,r_M^{\,k}=|g_n|\,|p|^{w}\,r_M^{-Mw}\,r_M^{\,n}\cdot r_M^{\,k-n+Mw}=|g_n|\,r_M^{\,n}\le C_{a,\gamma,M}.$$
-On a utilisé $|p\gamma|^{-w}=r_M^{-Mw}$.
+$$\|a_k\|\,r_M^{\,k}=|g_n|\,|p|^{w}\,r_M^{\,k}=|g_n|\,r_M^{\,Mw+k}=|g_n|\,r_M^{\,n}\le C_{a,\gamma,M}.$$
+On a utilisé $g_n=\frac{a_k^{(w)}(a)}{w!}(p\gamma)^{-w}$ et $|p|=r_M^{M}$.
 
 Si cette hypothèse vaut pour tout $k$ (en un même point $a$, pour un $\gamma$ et un $M$), on obtient la borne de Gauss $\|a_k\|\le Cr_M^{-k}$, **sans Baire**.
 
