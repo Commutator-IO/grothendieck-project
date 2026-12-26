@@ -1215,7 +1215,7 @@ Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^
 
 Il ne donne ni définition d'élément distingué, ni énoncé de la division. **La forme que le § 23 lui prêtait ne s'y trouve pas.** On ne peut donc pas le citer pour (D) sous cette forme.
 
-**Énoncé précis localisé.** On le trouve chez E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf* (J. reine angew. Math. 519, 2000 ; lu sur arXiv:1408.3329, § 1.3). L'auteur l'attribue à U. Güntzer, *Modellringe in der nichtarchimedischen Funktionentheorie*, Indag. Math., que nous n'avons pas lu. Grosse-Klönne se place sur un corps valué complet $k$, avec $W_n=k\langle Y_1,\dots,Y_n\rangle^\dagger$ muni de la norme de Gauss :
+**Énoncé précis localisé.** On le trouve chez E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf* (J. reine angew. Math. 519, 2000 ; lu sur arXiv:1408.3329, § 1.3). L'auteur l'attribue à U. Güntzer, *Modellringe in der nichtarchimedischen Funktionentheorie*, Indag. Math. 29 (1967), p. 334–342 (= Proc. KNAW, sér. A, 70 ; DOI 10.1016/S1385-7258(67)50047-1 ; Zbl 0146.31502). La notice a été localisée le 26 décembre 2026 ; le texte, dans l'archive libre d'Elsevier, n'a pas pu être téléchargé d'ici, et nous ne l'avons pas lu. Grosse-Klönne se place sur un corps valué complet $k$, avec $W_n=k\langle Y_1,\dots,Y_n\rangle^\dagger$ muni de la norme de Gauss :
 
 > « A power series $g=\sum_m g_m(Y_1,\dots,Y_{n-1})Y_n^m\in W_n$ is called $Y_n$-distinguished of degree $k$ if $g_k$ is a unit in $W_{n-1}$ and $|g|=|g_k|>|g_m|$ for all $m>k$. […] (i) Let $g\in W_n$ be $Y_n$-distinguished of degree $k$. For all $f\in W_n$ there exist unique elements $q\in W_n$, $r\in W_{n-1}[Y_n]$ with $\deg(r)<k$ and $f=gq+r$. »
 
