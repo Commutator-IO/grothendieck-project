@@ -1176,7 +1176,7 @@ Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^
 **Ce qu'on utilise :**
 - (N) : les algèbres w.c.f.g. sont noethériennes (van der Put (2.2) ; Lazda, th. 3.2) ;
 - (S) : le lemme 5.2 de Lazda ;
-- (D) : la division de Weierstrass dans $T\langle y\rangle^\dagger$, avec $T$ un $R\langle x_1,\dots,x_n\rangle^\dagger$, par un élément $y$-distingué. On entend « $y$-distingué » au sens usuel : le coefficient de $y^d$ est une unité de norme maximale, et ceux de $y^\nu$, $\nu>d$, sont de norme strictement plus petite. C'est la forme que nous prêtons à van der Put (2.2), qui ne la précise pas. Le cas complet est classique.
+- (D) : la division de Weierstrass dans $T\langle y\rangle^\dagger$, avec $T$ un $R\langle x_1,\dots,x_n\rangle^\dagger$, par un élément $y$-distingué. On entend « $y$-distingué » au sens usuel : le coefficient de $y^d$ est une unité de norme maximale, et ceux de $y^\nu$, $\nu>d$, sont de norme strictement plus petite. C'est la forme que nous prêtons à van der Put (2.2), qui ne la précise pas. Le cas complet est classique. *(Vérifié au § 24 : la forme n'est pas chez van der Put ; elle est chez Grosse-Klönne, § 1.3 (i), sur un corps, et le passage à $W$ est démontré au § 24.2.)*
 - Artin–Rees.
 
 *Preuve.*
@@ -1202,3 +1202,50 @@ Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^
 | (MW) lui-même | **démontré** (§ 23.2) à partir de (N), (S), (D) et Artin–Rees, localisés chez van der Put (2.2) et Lazda (th. 3.2, lemme 5.2) ; la forme exacte de (D) est supposée |
 | unités $1+pB$ (§ 22.1) | même argument que dans la preuve du lemme 1 de la prépublication arXiv math/0510316 (« A w.c.f.g. algebra over R is a Zariski ring ») |
 | conclusions du § 22 | ne dépendent plus d'un énoncé non localisé, mais de (D) sous la forme ci-dessus, et de SGA 4 I 8.3.3, vérifié depuis (§ 22.3) |
+
+## 24. La division de Weierstrass (D) du § 23 : vérifiée
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.*
+
+### 24.1 Ce que dit van der Put, et ce qu'il ne dit pas
+
+**Chez van der Put.** Le texte de (2.2), relu dans le scan de numdam, se réduit à :
+
+> « (2.2) Proposition. $R\langle x_1,\dots,x_n\rangle^\dagger$ satisfies Weierstrass' preparation and division. The proof of (2.2) contains no surprises. »
+
+Il ne donne ni définition d'élément distingué, ni énoncé de la division. **La forme que le § 23 lui prêtait ne s'y trouve pas.** On ne peut donc pas le citer pour (D) sous cette forme.
+
+**Énoncé précis localisé.** On le trouve chez E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf* (J. reine angew. Math. 519, 2000 ; lu sur arXiv:1408.3329, § 1.3). L'auteur l'attribue à U. Güntzer, *Modellringe in der nichtarchimedischen Funktionentheorie*, Indag. Math., que nous n'avons pas lu. Grosse-Klönne se place sur un corps valué complet $k$, avec $W_n=k\langle Y_1,\dots,Y_n\rangle^\dagger$ muni de la norme de Gauss :
+
+> « A power series $g=\sum_m g_m(Y_1,\dots,Y_{n-1})Y_n^m\in W_n$ is called $Y_n$-distinguished of degree $k$ if $g_k$ is a unit in $W_{n-1}$ and $|g|=|g_k|>|g_m|$ for all $m>k$. […] (i) Let $g\in W_n$ be $Y_n$-distinguished of degree $k$. For all $f\in W_n$ there exist unique elements $q\in W_n$, $r\in W_{n-1}[Y_n]$ with $\deg(r)<k$ and $f=gq+r$. »
+
+**Le cadre diffère.** L'énoncé est sur le corps $K$, alors que le § 23 utilise la division sur $T=W\langle x\rangle^\dagger$. Il faut passer de l'un à l'autre (§ 24.2).
+
+### 24.2 De $K$ à $W$
+
+On garde les notations du § 23.2 : $T=W\langle x_1,\dots,x_N\rangle^\dagger$, et
+$$\tilde F=\sum_m g_m\,y^m\in T\langle y\rangle^\dagger,\qquad g_d=1-p\,r_d,\qquad g_m\in pT\ (m>d),$$
+$\tilde F$ étant unitaire de degré $d$ modulo $p$.
+
+**Énoncé.** Tout $f\in T\langle y\rangle^\dagger$ s'écrit $f=\tilde F q+r$, avec $q\in T\langle y\rangle^\dagger$ et $r\in T[y]$ de degré $<d$.
+
+*Preuve.*
+- *$\tilde F$ est distingué au sens de Grosse-Klönne dans $K\langle x,y\rangle^\dagger$.*
+  - $g_d$ est une unité de $T$, car $1+pT$ est formé d'unités (§ 22.1), donc une unité de $K\langle x\rangle^\dagger$.
+  - On a $|g_d|=1$, puisque $g_d\equiv1\pmod p$.
+  - On a $|g_m|\le1$ pour tout $m$, et $|g_m|\le|p|<1$ pour $m>d$.
+  - Donc $|\tilde F|=|g_d|>|g_m|$ pour $m>d$.
+- *Division sur $K$.* Par 1.3 (i), on a $f=\tilde F q+r$ avec $q\in K\langle x,y\rangle^\dagger$, $r\in K\langle x\rangle^\dagger[y]$ et $\deg r<d$. Comme $K\langle x,y\rangle^\dagger=W\langle x,y\rangle^\dagger[1/p]$, il existe un plus petit $c\ge0$ tel que $p^cq$ et $p^cr$ soient entiers.
+- *Les dénominateurs disparaissent.* Si $c>0$, on réduit $p^cf=\tilde F\,(p^cq)+p^cr$ modulo $p$, dans $W\langle x,y\rangle^\dagger/p=k[x,y]$. On obtient $0=\bar P\,\overline{p^cq}+\overline{p^cr}$, avec $\bar P$ unitaire de degré $d$ en $y$ et $\deg\overline{p^cr}<d$. L'unicité de la division euclidienne par un polynôme unitaire dans $k[x][y]$ donne $\overline{p^cq}=\overline{p^cr}=0$. Il faut aussi qu'un élément de $W\langle x,y\rangle^\dagger$ nul modulo $p$ soit dans $p\,W\langle x,y\rangle^\dagger$, ce qui se lit sur les coefficients. Donc $p^{c-1}q$ et $p^{c-1}r$ sont entiers, ce qui contredit la minimalité de $c$.
+- *Conclusion.* $c=0$, et $q$ et $r$ sont entiers : ce sont des séries surconvergentes à coefficients dans $W$, c'est-à-dire des éléments de $W\langle x,y\rangle^\dagger$, resp. de $T[y]$. $\square$
+
+C'est exactement ce dont le § 23.2 a besoin : $T\langle y\rangle^\dagger/(\tilde F)$ est engendré sur $T$ par $1,y,\dots,y^{d-1}$. Le § 23 s'appuyait sur le texte de van der Put pour la noethérianité (N), et c'est le seul usage de (2.2) que nous gardons.
+
+### 24.3 Bilan
+
+| | état |
+|---|---|
+| forme précise de (D) chez van der Put (2.2) | **absente** : l'énoncé y est nu |
+| (D) sur un corps | localisée : Grosse-Klönne, § 1.3 (i), qui l'attribue à Güntzer (non lu) |
+| (D) sur $W$, sous la forme utilisée au § 23.2 | **démontrée** (§ 24.2) à partir de la précédente |
+| (MW), donc § 22 | ne reposent plus que sur des énoncés localisés et lus : van der Put (2.2) pour (N), Lazda (lemme 5.2), Grosse-Klönne (§ 1.3 (i)), Artin–Rees et SGA 4 I 8.3.3 |
