@@ -755,3 +755,67 @@ où les termes sont énormes alors que la somme vérifie $|g_n|r_M^n$ borné.
 | sans compensation entre termes de même degré en $y$, la borne de Gauss suit, sans Baire | établi |
 | motif creux $\lambda_k(t^{q^{F_k}}-t)^{m_k}$, $m_{k+1}>m_kq^{F_k}$ | **non réalisable** (une courbe suffit) |
 | motif dense, à compensations sur toutes les courbes | **ni construit, ni exclu** |
+
+## 17. Recherche d'un motif dense
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **Aucun motif dense n'a été trouvé.** On exclut trois familles de constructions et l'on obtient une contrainte quantitative nouvelle. Pour aller au-delà de l'exponentielle, la croissance de $\|a_k\|$ doit être payée par un degré de Weierstrass $W_k$ au moins de l'ordre de $\log\|a_k\|/\log\log\|a_k\|$, et cela en **tout** point. Cette contrainte ne suffit pas à exclure le motif.*
+
+On garde les notations des §§ 14–16 : $P_n(x)=g_n(a,x^{-1})$, polynôme en $x=\gamma^{-1}$ de degré $d_n\le n/M$, et $L$ totalement ramifiée de degré $e$ sur $K$. Le corps $K$ est de degré $f$ sur $\mathbb Q_p$, si bien que $q=p^f$.
+
+### 17.1 Constructions par des fonctions analytiques sur un polydisque : exclues
+
+**Lemme (maximum atteint sur une courbe).** Soit $\Delta_r=\{|t|\le1,\ |u|\le r\}$ avec $r<1$, et soit $h$ analytique sur $\Delta_r$. Il existe une courbe-objet $E$ dont l'image est dans $\Delta_r$ et telle que $\sup_E|h|=\sup_{\Delta_r}|h|$.
+
+*Preuve.*
+- *Le maximum est atteint en un point algébrique.* Le maximum de $|h|$ sur l'affinoïde $\Delta_r$ est atteint sur un ouvert de la réduction. Cet ouvert contient des points algébriques $x$, et l'on peut prendre la classe résiduelle de $t(x)$ dans $k$ (les autres classes passent par les courbes en $\mu$ du § 15.2).
+- *Ce point est sur une courbe.* On choisit $M$ tel que $|u(x)|^M<|p|$, puis $\gamma$ de résidu dans $k$, et l'on pose $a=t(x)-u(x)^M/(p\gamma)$. Le point $x$ est alors sur $E_{a,\gamma}$ : c'est le lemme 2 du § 6.1. $\square$
+
+**Conséquence.** On cherche $\psi^{\mathrm{pt}}=\sum_m\lambda_mh^{N_m}$, avec $h$ analytique sur un $\Delta_r$, $|h|<1$ en tout point du tube et $\sup_{\Delta_r}|h|=1$. Sur la courbe du lemme, $\sup_E|\lambda_mh^{N_m}|=|\lambda_m|$, et la série diverge. Si au contraire $\sup_{\Delta_r}|h|<1$ pour tout $r<1$, la série est analytique sur le tube, et (A) vaut. Il en va de même pour les produits d'un nombre fini de fonctions qui atteignent leur maximum en un même point.
+
+### 17.2 Compensations venant d'une identité formelle : circulaire
+
+On pourrait chercher les compensations dans une identité $\sum_m T_m=G$ entre séries formelles en $(t,u)$, avec $G$ « gentille ». Mais alors les $a_k$ sont les coefficients de $G$, et ils vérifient la borne de Gauss.
+
+Les compensations d'un motif dense ne peuvent donc pas venir d'une identité entre séries en $(t,u)$. Elles doivent venir de la substitution $t=a+u^M/(p\gamma)$ elle-même, pour tout $(a,\gamma,M)$. Autrement dit, $\Phi_a(z,u)=\sum_{k,j}b_{k,j}(a)z^ju^k$, où $b_{k,j}(a)=a_k^{(j)}(a)/j!$, doit être petite modulo $z-u^M/(p\gamma)$ pour tout $\gamma$, sans l'être comme série.
+
+### 17.3 Une contrainte de mesure
+
+À $a$ et $M$ fixés, on note $A_C=\{\gamma\in O_L^\times : \sup_n|g_n(a,\gamma)|r_M^n\le C\}$.
+- Les $A_C$ sont fermés (§ 14.1) et recouvrent $O_L^\times$ (§ 16.2).
+- La mesure de Haar normalisée de $O_L^\times$ étant non nulle, il existe $C$ tel que $m_0=\mu(A_C)>0$.
+- **Pour tout $n$**, l'ensemble $\{x : |P_n(x)|\le Cr_M^{-n}\}$ contient le même ensemble $A_C^{-1}$, de mesure $m_0$.
+
+C'est plus que Baire : la même partie de mesure fixe convient pour tous les $n$.
+
+**Lemme (ensembles de sous-niveau).** Soit $P\in L[x]$ de degré $d$ et de norme de Gauss $G$, et soit $S\le G$. Alors
+$$\mu\{x\in O_L : |P(x)|\le S\}\ \le\ d\,q\,(S/G)^{ef/d}.$$
+
+*Preuve.*
+- *Factorisation.* Par le lemme de Gauss, pour $|x|\le1$ on a $|P(x)|=G\prod_{|\rho_i|\le1}|x-\rho_i|$, où les $\rho_i$ sont les racines de $P$. Le sous-niveau est donc contenu dans la réunion des boules $B(\rho_i,(S/G)^{1/d})$.
+- *Mesure d'une boule.* Une boule de $O_L$ de rayon $\rho$ a une mesure au plus $q\rho^{\kappa}$, avec $\kappa=\log q/\log|\varpi|^{-1}=ef$. $\square$
+
+On applique ce lemme à $P_{n_k}$, avec $n_k=k+MW_k$, où $W_k=w(a_k,\bar a)$ est le degré de Weierstrass. Le coefficient de $x^{W_k}$ a pour norme $\|a_k\||p|^{-W_k}$, donc $G\ge\|a_k\|r_M^{-MW_k}$. On obtient :
+
+**Proposition.** Pour tout $a\in O_L$ et tout $M$, il existe $C,m_0>0$ tels que, pour tout $k$,
+$$\|a_k\|\,r_M^{\,k}\ \le\ C\Bigl(\frac{(W_k+k)\,q}{m_0}\Bigr)^{(W_k+k/M)/(ef)}.$$
+
+En particulier, une croissance surexponentielle de $\|a_k\|$ exige $W_k\log W_k\gtrsim\log\|a_k\|$ en **tout** point $a$, ce qui revient à dire en toute classe résiduelle de $k$.
+
+**Ce que cela ne donne pas.**
+- La contrainte se situe entre (Z) ($W_k\le ck$) et rien. Le motif avec $W_k\approx k^2$ et $\|a_k\|\approx e^{k^2}$ la satisfait.
+- On peut augmenter la ramification $e$, mais $m_0$ dépend de $L$ sans contrôle.
+
+### 17.4 Ce qu'un motif dense devrait faire
+
+Pour chaque centre $a$ et chaque niveau $M$, il faudrait une partie $A\subset O_L^\times$ de mesure $m_0>0$, **indépendante de $n$**, telle que les $d_n$ racines de chaque $P_n$ forment des grappes recouvrant $A^{-1}$ à l'échelle $(S_n/G_n)^{1/d_n}$. Ces racines devraient en outre provenir des coefficients de Taylor de **mêmes** fonctions $a_k$ en tous les centres.
+
+Nous n'avons trouvé aucune famille de ce type, et aucun argument ne l'exclut. On remarque toutefois que la condition pèse en tout point, avec une seule famille $(a_k)$, et que le lemme du § 17.1 interdit à ces fonctions de provenir d'un nombre fini de fonctions analytiques sur un polydisque.
+
+### 17.5 Bilan
+
+| | état |
+|---|---|
+| séries $\sum\lambda_mh^{N_m}$, $h$ analytique sur un polydisque (et variantes à maximum commun) | **exclues** (maximum atteint sur une courbe) |
+| compensations venant d'une identité entre séries en $(t,u)$ | **circulaire** (redonne la borne de Gauss) |
+| contrainte de mesure : $\|a_k\|r_M^k\le C((W_k+k)q/m_0)^{(W_k+k/M)/ef}$ en tout point | établi |
+| motif dense | **non trouvé, non exclu** |
