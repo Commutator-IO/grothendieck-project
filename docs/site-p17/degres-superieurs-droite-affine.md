@@ -1678,3 +1678,92 @@ En particulier,
 - $R\lim_{\mathcal O^{\mathrm{op}}}G=G(\mathbb A^1)$.
 - La suite exacte longue, $\Gamma(C')=\Gamma(h_P^2)$ et $H^b(C')=E_1^{1,b}$.
 - $A_\tau(\mathbb A^1)$ est l'algèbre de (A) au § 6, et l'application est la substitution, y compris sur les objets à pôles.
+
+## 33. Attaque de ${\lim}^2\mathfrak F=0$ : une dichotomie sur un ouvert fixé
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.* **La nullité de ${\lim}^2\mathfrak F$ n'est pas démontrée, et elle n'est pas réfutée.** On obtient en revanche, sur un ouvert fixé $U$, un résultat qui change la stratégie : **(A) sur $U$ et $H^1(C'_U,\mathcal O_K)=0$ sont incompatibles.** L'argument coupe le système $\mathfrak F$ par $t-a$, puis compare avec la fibre en $a$, où la compacité linéaire tue les $\lim^n$ supérieurs mais pas le $\lim^1$. Le passage à $C'$ tout entier n'est pas fait (§ 33.5).
+
+### 33.1 Le cadre
+
+- $U=D(f)$ est fixé, $R=K\langle t\rangle^\dagger_f$, et $\mathcal P_U$ est le préordre filtrant des objets principaux au-dessus de $U$ (§ 27.2).
+- Sur $\mathcal P_U^{\mathrm{op}}$, on a le système $\mathfrak F_U=(F\,A_\tau)_F$ et la suite exacte $0\to\mathfrak F_U\to A_\tau\to\Pi\to0$ (§ 29.3).
+- On a $\Gamma(C'_U,\mathcal O_K)/A_\tau\simeq{\lim}^1\mathfrak F_U$ et $H^1(C'_U,\mathcal O_K)\simeq{\lim}^1\Pi\simeq{\lim}^2\mathfrak F_U$.
+- On fixe $a\in W$ dont la réduction est dans $U$, et l'on pose $\pi=t-a\in R$.
+
+### 33.2 La coupure par $t-a$
+
+**Lemme 1.** On a $A_\tau/\pi A_\tau\simeq\mathcal O_a$, l'algèbre des séries à coefficients dans $K$ qui convergent sur le disque ouvert $|w|<1$.
+
+*Preuve.*
+- *Surjectivité.* Une série de $\mathcal O_a$, constante en $t$, est dans $A_\tau$.
+- *Noyau.* Si $G=\sum a_n(t)w^n\in A_\tau$ vérifie $G(a,w)=0$, alors chaque $a_n$ s'écrit $(t-a)a'_n$ avec $a'_n\in R$.
+  - Sur un voisinage affinoïde $X$ du tube, le principe du maximum sur le disque $|t-a|\le|p|$ donne $|a'_n|_X\le|p|^{-1}|a_n|_X$.
+  - Cette borne est uniforme en $n$, donc $G'=\sum a'_nw^n$ est dans chaque $A_r$, puis dans $A_\tau$. $\square$
+
+**Lemme 2.** Pour tout $F\in\mathcal P_U$, $F\,A_\tau/\pi F\,A_\tau\simeq F(a,w)\,\mathcal O_a$. On a donc une suite exacte de systèmes sur $\mathcal P_U^{\mathrm{op}}$ :
+$$0\to\mathfrak F_U\xrightarrow{\ \pi\ }\mathfrak F_U\to\mathfrak F_a\to0,\qquad\mathfrak F_a(F)=F(a,w)\,\mathcal O_a.$$
+
+*Preuve.*
+- $\pi$ est injectif sur $F\,A_\tau$, car $A_\tau$ est intègre.
+- Le quotient s'envoie sur $F(a,w)\,\mathcal O_a$. Cette application est injective, car $F(a,w)=w^N-ph(a,w)$ est non nul dans l'anneau intègre $\mathcal O_a$. $\square$
+
+### 33.3 La fibre : $\lim^1$ non nul, $\lim^{\ge2}$ nuls
+
+- Pour chaque $F$, $F(a,w)$ a ses $N$ zéros dans $|w|\le|p|^{1/N}$ (polygone de Newton). Hors de ces zéros, il est inversible sur le disque ouvert.
+- Donc $\Pi_a(F):=\mathcal O_a/F(a,w)\mathcal O_a=K[w]/(P_F)$, où $P_F$ est le polynôme distingué associé. C'est un espace de dimension finie.
+- On a la suite exacte $0\to\mathfrak F_a\to\mathcal O_a\to\Pi_a\to0$.
+  - $\mathcal O_a$ est constant sur un préordre filtrant : son $R\lim$ est $\mathcal O_a$, en degré $0$.
+  - $\Pi_a$ est un système d'espaces de dimension finie, à transitions surjectives, sur un préordre filtrant : ses $\lim^n$, $n\ge1$, sont nuls (compacité linéaire ; Jensen, LNM 254, cité de mémoire, comme au § 27.4).
+- D'où :
+$$\lim\mathfrak F_a=0,\qquad{\lim}^1\mathfrak F_a=\operatorname{coker}\bigl(\mathcal O_a\to\lim_F\Pi_a(F)\bigr),\qquad{\lim}^n\mathfrak F_a=0\ (n\ge2).$$
+
+**Lemme 3.** ${\lim}^1\mathfrak F_a\neq0$.
+
+*Preuve.*
+- *Construction.* Soit $\Phi$ l'indicatrice du disque fermé $|w|\le|p|$ sur les points de $\bar K$ du disque ouvert. Elle est localement constante, puisqu'un disque fermé est ouvert, et invariante par Galois.
+  - Pour chaque $F$, on prend en chaque zéro $z$ de $P_F$, de multiplicité $m_z$, le germe de $\Phi$ modulo $(w-z)^{m_z}$.
+  - Le lemme chinois et la descente galoisienne donnent un élément $\varphi_F\in K[w]/(P_F)$.
+  - Si $F'=FE$, alors $P_F\mid P_{F'}$ et $\varphi_{F'}\mapsto\varphi_F$. La famille $(\varphi_F)$ est donc dans $\lim\Pi_a$.
+- *Elle ne vient pas de $\mathcal O_a$.*
+  - Les $F=w-p\lambda$, $\lambda\in W$, sont dans $\mathcal P_U$. Une série $g\in\mathcal O_a$ qui relève $(\varphi_F)$ vaut donc $1$ aux points $p\lambda$, en nombre infini dans $|w|\le|p|$. Par Strassman sur ce disque, $g=1$.
+  - Or $F=w^2-p$ est aussi dans $\mathcal P_U$, et ses zéros $\pm p^{1/2}$ sont hors de $|w|\le|p|$. On devrait donc avoir $g(\pm p^{1/2})=0$. Contradiction. $\square$
+
+*Remarque.* Le même argument, avec toutes les indicatrices de disques fermés, montre que ${\lim}^1\mathfrak F_a$ est de dimension infinie.
+
+### 33.4 La dichotomie
+
+La suite exacte longue de $R\lim$ appliquée au lemme 2 donne, avec ${\lim}^2\mathfrak F_a=0$ :
+$${\lim}^1\mathfrak F_U\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F_U\xrightarrow{\ \mathrm{res}_a\ }{\lim}^1\mathfrak F_a\to{\lim}^2\mathfrak F_U\xrightarrow{\ \pi\ }{\lim}^2\mathfrak F_U\to0.$$
+
+**Théorème.** Soit $a\in W$ dont la réduction est dans $U$.
+1. $t-a$ agit surjectivement sur $H^1(C'_U,\mathcal O_K)$.
+2. On a $H^1(C'_U,\mathcal O_K)[t-a]\simeq\operatorname{coker}\bigl(\Gamma(C'_U,\mathcal O_K)\to\lim_F\Pi_{F,K}/(t-a)\bigr)$. C'est le défaut de relèvement, en sections globales, des familles compatibles de la fibre en $a$.
+3. **(A) sur $U$ entraîne $H^1(C'_U,\mathcal O_K)\neq0$.** En effet, si ${\lim}^1\mathfrak F_U=0$, alors ${\lim}^1\mathfrak F_a$, non nul par le lemme 3, s'injecte dans ${\lim}^2\mathfrak F_U$.
+4. De façon équivalente, si $H^1(C'_U,\mathcal O_K)=0$, alors $\mathrm{res}_a$ est surjective et ${\lim}^1\mathfrak F_U\neq0$ : (A) est fausse sur $U$. Toute famille compatible de la fibre en $a$, par exemple l'indicatrice $\Phi$, est alors la restriction d'une section globale sur $C'_U$.
+
+*Preuve.* Le point 1 est le dernier terme de la suite. Pour le point 2, on combine la suite avec ${\lim}^1\mathfrak F_a=\lim\Pi_a/\mathcal O_a$ et $\Gamma/A_\tau={\lim}^1\mathfrak F_U$. Les points 3 et 4 en découlent directement. $\square$
+
+En dimension supérieure, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal O_K)={\lim}^{b+1}\mathfrak F_U$ pour $b\ge2$, puisque ${\lim}^{b}\mathfrak F_a={\lim}^{b+1}\mathfrak F_a=0$.
+
+### 33.5 Lecture, et ce qui reste
+
+- **Le test du point.** Au-dessus d'un point ($A_0=k$), les objets sont finis sur $W$ par (MW), et les $\Pi$ sont de dimension finie sur $K$. Les $\lim^n$, $n\ge1$, sont donc nuls, tandis que $\Gamma(h_P^2,\mathcal O_K)$ est formé de « fonctions-germes » sur les points du disque ouvert, comme $\Phi$, et non de fonctions analytiques. Le complexe des $\Gamma(h_P^{n+1})$ est alors un complexe de Čech de fonctions sur les puissances d'un ensemble non vide, qui est acyclique en degré $>0$, et l'on retrouve bien $K$. Au-dessus d'un point, (A) est donc fausse et sans conséquence. *Esquisse, non vérifiée.*
+- **Ce que cela suggère sur $U$.** Le théorème montre que, sur un ouvert fixé, la stratégie « (A), puis ${\lim}^2=0$ » est impossible. Le modèle du point suggère plutôt l'issue « (A) fausse, $H^1=0$ ». La condition (i) devrait alors être attaquée avec des sections globales plus grosses que les fonctions du tube. *Heuristique.*
+- **Portée exacte.** Le théorème porte sur $C'_U$, et non sur $C'$ tout entier.
+  - Pour $C'$, la coupure par $t-a$ fonctionne aussi. Le système quotient est porté par la partie $\mathcal P^{\bar a}$ des $(V,F)$ avec $\bar a\in V$, qui est stable vers le haut, et son $R\lim$ se calcule sur $\mathcal P^{\bar a}$ (l'extension par zéro est adjointe à droite de la restriction, qui est exacte).
+  - Mais $\mathcal P^{\bar a}$ n'est pas filtrant (§ 22), et la compacité linéaire ne s'applique plus telle quelle. Il faudrait que $\mathcal P^{\bar a}\to\mathcal D$, vers les diviseurs finis du disque ouvert, soit cofinal. Ce n'est pas fait.
+  - Le lien entre (A) au sens global du § 6 et (A) sur $U$ n'est pas fait non plus.
+- **Ouvert.** La nullité de ${\lim}^2\mathfrak F$ (sur $U$ et sur $\mathcal P$), et donc la condition (ii), ainsi que la question de savoir laquelle des deux branches de la dichotomie a lieu.
+
+### 33.6 Bilan
+
+| | état |
+|---|---|
+| coupure $0\to\mathfrak F_U\xrightarrow{t-a}\mathfrak F_U\to\mathfrak F_a\to0$ | établi |
+| ${\lim}^{\ge2}\mathfrak F_a=0$ | établi, modulo Jensen (compacité linéaire, cité de mémoire) |
+| ${\lim}^1\mathfrak F_a\neq0$ (indicatrice d'un disque fermé) | établi |
+| $t-a$ surjectif sur $H^1(C'_U)$, bijectif sur $H^{\ge2}(C'_U)$ | établi |
+| **(A) sur $U$ $\Rightarrow H^1(C'_U,\mathcal O_K)\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) et Jensen |
+| au-dessus d'un point : (A) fausse, $H^{\ge1}=0$ | esquisse |
+| même dichotomie pour $C'$ tout entier | **non fait** ($\mathcal P^{\bar a}$ non filtrant) |
+| ${\lim}^2\mathfrak F=0$, condition (ii) | **ouvert** |
