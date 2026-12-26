@@ -369,7 +369,7 @@ $$d_T\in\widehat{B_K}=\lim_mB_K/u^mB_K.$$
 - (a) : la primitive formelle d'un cocycle naturel est-elle naturelle ?
 - (ii), via $E_1^{1,1}$ : la trivialisation formelle d'un torseur se prolonge-t-elle ?
 
-sont donc deux formes d'une même question : **une donnée formelle à la diagonale, compatible à tous les objets, est-elle convergente sur le tube ?** Le théorème U en donne l'unicité, pas l'existence.
+sont donc deux formes d'une même question : **une donnée formelle à la diagonale, compatible à tous les objets, est-elle convergente sur le tube ?** *(Voir §§ 33–34 : la convergence des sections sur $h_P^2$, c'est-à-dire (A), et $E_1^{1,1}=0$ s'excluent ; § 35, point 2.)* Le théorème U en donne l'unicité, pas l'existence.
 
 | | état |
 |---|---|
@@ -1642,7 +1642,7 @@ En particulier,
 ### 31.5 Ce que cela change, et ce qui reste
 
 - **Ce que le système $\mathfrak F=(F\,A_\tau(V))_{(V,F)}$ contrôle.** *(Corrigé au § 32, point 1.)*
-  - (ii) est ramenée à ${\lim}^2\mathfrak F=0$, condition suffisante, pas nécessaire.
+  - (ii) est ramenée à ${\lim}^2\mathfrak F=0$, condition suffisante, pas nécessaire. *Les §§ 33–34 montrent que ${\lim}^1\mathfrak F=0$ et ${\lim}^2\mathfrak F=0$ s'excluent : la route « (A), puis $E_1^{1,1}=0$ » est fermée (§ 35, point 2).*
   - ${\lim}^1\mathfrak F=0$ équivaut à (A) pour $h_P^2$. C'est une étape vers (i), pas (i) : $E_2^{2,0}$ demande aussi l'analogue de (A) pour $h_P^3$, puis l'analyticité (a) de la primitive formelle (§ 4). Et ${\lim}^1\mathfrak F=0$ n'est pas connu comme nécessaire pour $H^2=0$. Les §§ 27–29 en étaient la restriction aux $\mathcal P_U$.
 - **Les objets à pôles** du § 22 entrent dans $\mathcal P$ au-dessus des petits ouverts. Ils n'empêchent pas la réduction, car l'algèbre du tube vit au-dessus de $\mathbb A^1$ grâce à la cofinalité de $\pi$.
 - **Ce qui reste ouvert.** La nullité de ${\lim}^1$ et ${\lim}^2$ de $\mathfrak F$. Ni Mittag-Leffler ni la filtrance ne s'appliquent : $\mathcal P$ n'est pas filtrant, et même ses fibres $\mathcal P_V$ n'ont pas de partie dénombrable cofinale (§ 27.4).
@@ -1681,7 +1681,7 @@ En particulier,
 
 ## 33. Attaque de ${\lim}^2\mathfrak F=0$ : une dichotomie sur un ouvert fixé
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.* **La nullité de ${\lim}^2\mathfrak F$ n'est pas démontrée, et elle n'est pas réfutée.** On obtient en revanche, sur un ouvert fixé $U$, un résultat qui change la stratégie : **(A) sur $U$ et $H^1(C'_U,\mathcal O_K)=0$ sont incompatibles.** L'argument coupe le système $\mathfrak F$ par $t-a$, puis compare avec la fibre en $a$, où la compacité linéaire tue les $\lim^n$ supérieurs mais pas le $\lim^1$. Le passage à $C'$ tout entier n'est pas fait (§ 33.5).
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.* **La nullité de ${\lim}^2\mathfrak F$ n'est pas démontrée, et elle n'est pas réfutée.** On obtient en revanche, sur un ouvert fixé $U$, un résultat qui change la stratégie : **(A) sur $U$ et $H^1(C'_U,\mathcal O_K)=0$ sont incompatibles.** L'argument coupe le système $\mathfrak F$ par $t-a$, puis compare avec la fibre en $a$, où la compacité linéaire tue les $\lim^n$ supérieurs mais pas le $\lim^1$. Le passage à $C'$ tout entier est fait au § 34. *(Corrigé au § 35, point 1.)*
 
 ### 33.1 Le cadre
 
@@ -1705,11 +1705,11 @@ $$0\to\mathfrak F_U\xrightarrow{\ \pi\ }\mathfrak F_U\to\mathfrak F_a\to0,\qquad
 
 *Preuve.*
 - $\pi$ est injectif sur $F\,A_\tau$, car $A_\tau$ est intègre.
-- Le quotient s'envoie sur $F(a,w)\,\mathcal O_a$. Cette application est injective, car $F(a,w)=w^N-ph(a,w)$ est non nul dans l'anneau intègre $\mathcal O_a$. $\square$
+- Le quotient s'envoie sur $F(a,w)\,\mathcal O_a$. Cette application est injective. Si $F(a,w)G(a,w)=0$, alors $G(a,w)=0$, puisque $F(a,w)$, de réduction $w^N$, est non nul dans l'anneau intègre $\mathcal O_a$. Donc $G\in\pi A_\tau$ par le lemme 1, et $FG\in\pi F\,A_\tau$. C'est l'égalité $F\,A_\tau\cap\pi A_\tau=\pi F\,A_\tau$. *(Corrigé au § 35, point 6.)* $\square$
 
 ### 33.3 La fibre : $\lim^1$ non nul, $\lim^{\ge2}$ nuls
 
-- Pour chaque $F$, $F(a,w)$ a ses $N$ zéros dans $|w|\le|p|^{1/N}$ (polygone de Newton). Hors de ces zéros, il est inversible sur le disque ouvert.
+- Pour chaque $F$, $F(a,w)$ a ses $N$ zéros dans $|w|\le|p|^{1/N}$ (polygone de Newton). On a $F(a,w)=P_F\cdot E$, avec $P_F\in W[w]$ distingué et $E\in\mathcal O_a^\times$ : préparation de Weierstrass sur chaque $|w|\le r$, puis unicité et recollement. *(Corrigé au § 35, point 9.)*
 - Donc $\Pi_a(F):=\mathcal O_a/F(a,w)\mathcal O_a=K[w]/(P_F)$, où $P_F$ est le polynôme distingué associé. C'est un espace de dimension finie.
 - On a la suite exacte $0\to\mathfrak F_a\to\mathcal O_a\to\Pi_a\to0$.
   - $\mathcal O_a$ est constant sur un préordre filtrant : son $R\lim$ est $\mathcal O_a$, en degré $0$.
@@ -1737,18 +1737,21 @@ $${\lim}^1\mathfrak F_U\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F_U\xrightarrow{\ 
 
 **Théorème.** Soit $a\in W$ dont la réduction est dans $U$.
 1. $t-a$ agit surjectivement sur $H^1(C'_U,\mathcal O_K)$.
-2. On a $H^1(C'_U,\mathcal O_K)[t-a]\simeq\operatorname{coker}\bigl(\Gamma(C'_U,\mathcal O_K)\to\lim_F\Pi_{F,K}/(t-a)\bigr)$. C'est le défaut de relèvement, en sections globales, des familles compatibles de la fibre en $a$.
+2. On a $H^1(C'_U,\mathcal O_K)[t-a]\simeq\operatorname{coker}\bigl(\Gamma(C'_U,\mathcal O_K)\to\lim_F(\Pi_{F,K}/(t-a))\bigr)$, où $\lim_F(\Pi_{F,K}/(t-a))=\lim_F\Pi_a(F)$ diffère de $\Gamma/(t-a)$. *(Corrigé au § 35, point 8.)* C'est le défaut de relèvement, en sections globales, des familles compatibles de la fibre en $a$.
 3. **(A) sur $U$ entraîne $H^1(C'_U,\mathcal O_K)\neq0$.** En effet, si ${\lim}^1\mathfrak F_U=0$, alors ${\lim}^1\mathfrak F_a$, non nul par le lemme 3, s'injecte dans ${\lim}^2\mathfrak F_U$.
-4. De façon équivalente, si $H^1(C'_U,\mathcal O_K)=0$, alors $\mathrm{res}_a$ est surjective et ${\lim}^1\mathfrak F_U\neq0$ : (A) est fausse sur $U$. Toute famille compatible de la fibre en $a$, par exemple l'indicatrice $\Phi$, est alors la restriction d'une section globale sur $C'_U$.
+4. Par contraposée, et avec en plus la surjectivité de $\mathrm{res}_a$, si $H^1(C'_U,\mathcal O_K)=0$, alors $\mathrm{res}_a$ est surjective et ${\lim}^1\mathfrak F_U\neq0$ : (A) est fausse sur $U$. Toute famille compatible de la fibre en $a$, par exemple l'indicatrice $\Phi$, est alors la restriction d'une section globale sur $C'_U$.
 
 *Preuve.* Le point 1 est le dernier terme de la suite. Pour le point 2, on combine la suite avec ${\lim}^1\mathfrak F_a=\lim\Pi_a/\mathcal O_a$ et $\Gamma/A_\tau={\lim}^1\mathfrak F_U$. Les points 3 et 4 en découlent directement. $\square$
 
-En dimension supérieure, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal O_K)={\lim}^{b+1}\mathfrak F_U$ pour $b\ge2$, puisque ${\lim}^{b}\mathfrak F_a={\lim}^{b+1}\mathfrak F_a=0$.
+En degré supérieur, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal O_K)={\lim}^{b+1}\mathfrak F_U$ pour $b\ge2$, puisque ${\lim}^{b}\mathfrak F_a={\lim}^{b+1}\mathfrak F_a=0$.
 
 ### 33.5 Lecture, et ce qui reste
 
-- **Le test du point.** Au-dessus d'un point ($A_0=k$), les objets sont finis sur $W$ par (MW), et les $\Pi$ sont de dimension finie sur $K$. Les $\lim^n$, $n\ge1$, sont donc nuls, tandis que $\Gamma(h_P^2,\mathcal O_K)$ est formé de « fonctions-germes » sur les points du disque ouvert, comme $\Phi$, et non de fonctions analytiques. Le complexe des $\Gamma(h_P^{n+1})$ est alors un complexe de Čech de fonctions sur les puissances d'un ensemble non vide, qui est acyclique en degré $>0$, et l'on retrouve bien $K$. Au-dessus d'un point, (A) est donc fausse et sans conséquence. *Esquisse, non vérifiée.*
-- **Ce que cela suggère sur $U$.** Le théorème montre que, sur un ouvert fixé, la stratégie « (A), puis ${\lim}^2=0$ » est impossible. Le modèle du point suggère plutôt l'issue « (A) fausse, $H^1=0$ ». La condition (i) devrait alors être attaquée avec des sections globales plus grosses que les fonctions du tube. *Heuristique.*
+- **Le test du point.** *Le cadre n'est pas encore précisé : avec $X_0=\operatorname{Spec}k$ et $P=(\operatorname{Spec}k,W)$, $h_P^2$ est final et il n'y a pas de disque. Il faut viser les $(B,b_0,u)$ avec $B/p\to k$ à noyau nilpotent, $b_0\equiv a$ et $u$ nilpotent modulo $p$, dont le tube est un bidisque ouvert, et une version de (MW) sans variable.* *(Corrigé au § 35, point 4.)* Au-dessus d'un point ($A_0=k$), les objets sont finis sur $W$ par (MW), et les $\Pi$ sont de dimension finie sur $K$. Les $\lim^n$, $n\ge1$, sont donc nuls, tandis que $\Gamma(h_P^2,\mathcal O_K)$ est formé de « fonctions-germes » sur les points du disque ouvert, comme $\Phi$, et non de fonctions analytiques. Le complexe des $\Gamma(h_P^{n+1})$ est alors un complexe de Čech de fonctions sur les puissances d'un ensemble non vide, qui est acyclique en degré $>0$, et l'on retrouve bien $K$. Au-dessus d'un point, (A) est donc fausse et sans conséquence. *Esquisse, non vérifiée.*
+- **Ce que cela suggère sur $U$.** Le théorème montre que, sur un ouvert fixé, la stratégie « (A), puis ${\lim}^2=0$ » est impossible.
+  - Le modèle du point **ne transpose pas** : au-dessus d'un point, (A) échoue à cause de fonctions-germes comme $\Phi$, dont la série de Taylor en $0$ est triviale. Sur $U$, le théorème U (§§ 7.1, 8) interdit ce mécanisme, car $\Gamma$ s'injecte dans $R[[w]]$. *(Corrigé au § 35, point 3.)*
+  - Un défaut de (A) sur $U$ devrait donc venir de séries formelles naturelles hors de $A_\tau$, ce que les §§ 6–19 ont cherché sans en trouver.
+  - Aucune des deux branches n'est donc favorisée par ce qui précède.
 - **Portée exacte.** Le théorème porte sur $C'_U$, et non sur $C'$ tout entier.
   - Pour $C'$, la coupure par $t-a$ fonctionne aussi. Le système quotient est porté par la partie $\mathcal P^{\bar a}$ des $(V,F)$ avec $\bar a\in V$, qui est stable vers le haut, et son $R\lim$ se calcule sur $\mathcal P^{\bar a}$ (l'extension par zéro est adjointe à droite de la restriction, qui est exacte).
   - Mais $\mathcal P^{\bar a}$ n'est pas filtrant (§ 22), et la compacité linéaire ne s'applique plus telle quelle. Il faudrait que $\mathcal P^{\bar a}\to\mathcal D$, vers les diviseurs finis du disque ouvert, soit cofinal. *(Fait au § 34.)*
@@ -1762,8 +1765,8 @@ En dimension supérieure, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal
 | coupure $0\to\mathfrak F_U\xrightarrow{t-a}\mathfrak F_U\to\mathfrak F_a\to0$ | établi |
 | ${\lim}^{\ge2}\mathfrak F_a=0$ | établi, modulo Jensen (compacité linéaire, cité de mémoire) |
 | ${\lim}^1\mathfrak F_a\neq0$ (indicatrice d'un disque fermé) | établi |
-| $t-a$ surjectif sur $H^1(C'_U)$, bijectif sur $H^{\ge2}(C'_U)$ | établi |
-| **(A) sur $U$ $\Rightarrow H^1(C'_U,\mathcal O_K)\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) et Jensen |
+| $t-a$ surjectif sur $H^1(C'_U)$, bijectif sur $H^{\ge2}(C'_U)$ | établi, avec ${\lim}^{\ge1}$ nul pour les espaces de dimension finie (preuve par dualité au § 35, point 5) |
+| **(A) sur $U$ $\Rightarrow H^1(C'_U,\mathcal O_K)\neq0$** | établi, sous (MW) et Grosse-Klönne 1.3 (i) ; Jensen n'y sert pas *(Corrigé au § 35, point 5.)* |
 | au-dessus d'un point : (A) fausse, $H^{\ge1}=0$ | esquisse |
 | même dichotomie pour $C'$ tout entier | fait au § 34 (cofinalité vers les diviseurs, par un zigzag) |
 | ${\lim}^2\mathfrak F=0$, condition (ii) | **ouvert** |
@@ -1835,7 +1838,7 @@ $${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfra
 1. Pour tout $a\in W$, $t-a$ agit surjectivement sur $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)$, et bijectivement sur $H^b(h_P^2,\mathcal O_K)$ pour $b\ge2$.
 2. On a $E_1^{1,1}[t-a]\simeq\operatorname{coker}\bigl(\Gamma(h_P^2,\mathcal O_K)\to\lim_{\mathcal D}K[w]/(P)\bigr)$, où la flèche est la restriction à la fibre $t=a$.
 3. **(A) (§ 6, sous la forme du § 31.4) entraîne $E_1^{1,1}\neq0$.**
-4. De façon équivalente, si $E_1^{1,1}=0$, alors (A) est fausse. Toute famille compatible de germes sur les points du disque ouvert de la fibre en $a$, par exemple l'indicatrice d'un disque fermé, est alors la restriction d'une section de $\mathcal O_K$ sur $h_P^2$.
+4. Par contraposée, et avec en plus la surjectivité de la restriction, si $E_1^{1,1}=0$, alors (A) est fausse. Toute famille compatible de germes sur les points du disque ouvert de la fibre en $a$, par exemple l'indicatrice d'un disque fermé, est alors la restriction d'une section de $\mathcal O_K$ sur $h_P^2$.
 
 *Preuve.* Identique au § 33.4, avec les lemmes 4 et 5 à la place de la filtrance de $\mathcal P_U$. $\square$
 
@@ -1843,7 +1846,7 @@ $${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfra
 
 - **La condition suffisante $E_1^{1,1}=0$ pour (ii) et la condition (A) s'excluent.** On ne peut pas avoir les deux.
 - **(ii) n'est pas réfutée.** Elle demande l'injectivité de $d_2$ sur $E_2^{1,1}$, qui est un sous-quotient de $E_1^{1,1}$. Si (A) vaut, $E_1^{1,1}\neq0$, et (ii) doit alors s'établir au niveau de $E_2$.
-- **La voie analytique de (i).** La condition (a) (§ 4) portait sur des fonctions du tube. Si $E_1^{1,1}=0$, (A) est fausse : les sections de $\mathcal O_K$ sur $h_P^2$ ne sont pas toutes des fonctions du tube. Le calcul de $E_2^{2,0}$ doit alors se faire avec ces sections plus grosses, comme au-dessus d'un point (§ 33.5). *C'est l'issue que suggère le modèle du point. Heuristique.*
+- **La voie analytique de (i).** La condition (a) (§ 4) portait sur des fonctions du tube. Si $E_1^{1,1}=0$, (A) est fausse : les sections de $\mathcal O_K$ sur $h_P^2$ ne sont pas toutes des fonctions du tube. Par le théorème U, ces sections restent déterminées par leur série de Taylor à la diagonale : il y aurait des séries formelles naturelles, non convergentes sur le tube, que les §§ 6–19 n'ont pas trouvées. Le modèle du point ne s'applique pas ici (§ 35, point 3).
 - **Ce qui reste ouvert.**
   - Laquelle des deux branches a lieu.
   - Le calcul de $E_1^{1,1}$ et de $E_2^{1,1}$.
@@ -1860,3 +1863,38 @@ $${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfra
 | $\lim^1\mathfrak G\neq0$, $\lim^{\ge2}\mathfrak G=0$ | établi, modulo Jensen et Bousfield–Kan (cités de mémoire) |
 | **(A) $\Rightarrow E_1^{1,1}\neq0$ ; $E_1^{1,1}=0\Rightarrow$ (A) fausse** | établi, sous (MW), Grosse-Klönne 1.3 (i), Jensen, Bousfield–Kan |
 | laquelle des branches ; (ii) ; (i) | **ouvert** |
+
+## 35. Relecture adverse du § 33
+
+*Même jour. La relecture est faite par une autre instance de la même machine, lancée avant le § 34. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide un énoncé du § 33.** Les corrections sont faites sur place (« Corrigé au § 35, point n »).
+
+1. **Surénoncé négatif.** Le § 33 déclarait non fait le passage à $C'$ tout entier. Le § 34 l'a fait entre-temps. La relecture en donne aussi une preuve plus courte, qui passe directement par $0\to\Pi\xrightarrow{t-a}\Pi\to\Pi/(t-a)\to0$ sur $\mathcal P$.
+   - Les points 2 à 4 du théorème ne demandent ni la filtrance ni la compacité linéaire.
+   - La famille $\Phi$ est dans $\lim_{\mathcal P^{\bar a}}\Pi_a$.
+   - Sous (A), l'image de $\Gamma$ est celle de $\mathcal O_a$, et Strassman conclut.
+   - Le zigzag du § 34 ne sert donc qu'au point 1 : la surjectivité de $t-a$ sur $E_1^{1,1}$.
+2. **Surénoncé, conséquence du point 1.** Plusieurs passages traitaient les deux annulations comme deux étapes compatibles : le § 10.3, les §§ 31.4–31.6 et la trouvaille. Elles s'excluent. Des renvois sont ajoutés.
+3. **Surénoncé : l'heuristique du point.**
+   - Au-dessus d'un point, (A) échoue par des fonctions-germes dont la série de Taylor est triviale.
+   - Sur $U$ et sur $\mathbb A^1$, le théorème U interdit ce mécanisme, car $\Gamma$ s'injecte dans $R[[w]]$.
+   - L'heuristique « (A) fausse, $H^1=0$ » est retirée des §§ 33.5 et 34.4, et de la trouvaille. Aucune des deux branches n'est favorisée.
+4. **Lacune : le « test du point ».** Son cadre n'est pas défini : pour $X_0=\operatorname{Spec}k$, $h_P^2$ est final. Le cadre à viser est indiqué, et le statut reste « esquisse ».
+5. **Citation : Jensen.**
+   - L'énoncé est vrai pour tout ensemble ordonné filtrant, même sans surjectivité des transitions. Le complexe de Roos du système $(M_i)$ est le dual du complexe bar du système direct $(M_i^*)$. Comme la colimite filtrante est exacte et que $\operatorname{Hom}_K(-,K)$ l'est aussi, ${\lim}^nM=(L_n\operatorname{colim}M^*)^*=0$ pour $n\ge1$.
+   - La référence chez Jensen (LNM 254, théorème sur les modules linéairement compacts) reste à vérifier.
+   - Les points 2 à 4 du théorème n'en dépendent pas : seul le point 1 (surjectivité, bijectivité en degré $\ge2$) l'utilise.
+6. **Lacune mineure : le lemme 2.** L'injectivité demandait le lemme 1. C'est corrigé.
+7. **Lacune mineure : la preuve du point 2.** Elle demandait la naturalité des connectants. La suite $0\to\Pi\to\Pi\to\Pi_a\to0$ donne le point 2 directement, et, avec ${\lim}^{\ge1}\Pi_a=0$, le point 1.
+8. **Notation.** $\lim_F(\Pi_{F,K}/(t-a))$ diffère de $\Gamma/(t-a)$.
+9. **§ 33.3.** La factorisation $F(a,w)=P_F\cdot E$ est maintenant justifiée par la préparation de Weierstrass sur chaque disque.
+10. **Rédaction.** « En degré supérieur ». Le point 4 est une contraposée, pas une équivalence.
+11. **Cohérence.** Les §§ 27.4 et 28, point 3, sont compatibles avec le § 33 : celui-ci rend précise l'heuristique « l'obstruction est globale en $t$ ».
+
+**Confirmé par la relecture.**
+- Lemme 1 : le disque $|t-a|\le|p|$ est dans $X$, la borne est uniforme, et la surconvergence conjointe passe.
+- Lemme 2 (après le point 6), et $F(a,w)\neq0$.
+- § 33.3 : les zéros, le quotient $K[w]/(P_F)$, le $R\lim$ du système constant, $\lim\mathfrak F_a=0$.
+- Lemme 3 : la compatibilité pour les $F$ qui dépendent de $t$, et Strassman.
+- § 33.4 : le sens de la suite longue et les points 1 à 4.
+- § 33.5 : l'adjonction de l'extension par zéro et le support du quotient.
+- Pas de contradiction avec le théorème U ni avec les §§ 7–10.
