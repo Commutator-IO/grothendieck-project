@@ -27,7 +27,9 @@ no moduli stack, no level structures, no quasi-periods, no de Rham cohomology of
 (GAP #317): the pencil notes (proved); the periods on the period lattice, where the page's
 `4ρσ = 1 − αᾱ` and `0 ≤ αᾱ ≤ 1` are refuted and corrected (`4ρσ = |c|²(αᾱ − 1)`), and where p. 70
 loses a factor 3 and a sign; the modular site in the universal Weierstrass chart (multiplicities,
-regularity at 2 and 3, the classification of the twists); the group orders of pp. 98–99.
+regularity at 2 and 3, the classification of the twists); the group orders of pp. 98–99. The
+second pass (GAP #426) added `dy = (3x² + γ₄)ω` after division by `2y` and, on p. 65, `x = ℘`,
+`y = ℘'/2` with the curve `y² = x³ − (g₂/4)x − g₃/4`.
 
 ### Not his text (outside the count)
 
@@ -105,12 +107,12 @@ Questions.
 **Lean:** `p65_normalisation`. Status: *proved*.
 
 **63.11 — boxed (p. 65).** $dx = 2y\omega$ gives $dy = (3x^2 + \gamma_4)\omega$. Assumes: $y^2 = x^3 + \gamma_4x + \gamma_6$.
-**Lean:** `p65_dy`. Status: *partial*.
-Proved for any derivation up to the factor $2y$; dividing by it (a non-zero-divisor of the function field) is not formalised.
+**Lean:** `p65_dy`, `p65_dy_div`. Status: *proved*.
+For any derivation up to the factor $2y$ (`p65_dy`); dividing by it, for $2y$ a non-zero-divisor (`p65_dy_div`, GAP #426).
 
 **63.12 (p. 65).** $\omega = dx/2y$, $\eta = x\omega$, periods $\omega_i$, $X^{an} \simeq \mathbb{C}/E(\omega_1,\omega_2)$, $x = \wp$, $y = -z^{-3} - \sum (z-a)^{-3}$, $\eta_i = \int x\,dz$.
-**Lean:** none. Status: *not formalised*.
-$y = \wp'/2$ agrees with Mathlib's `derivWeierstrassP`; the uniformisation is not in Mathlib. The sign before the second sum is read « $-$ » without certainty; it is right. The second sum should be $\sum'$ ($a = 0$ is already the $-z^{-3}$): a slip of the pen, in both transcriptions (the second shows a struck « 2 » before it).
+**Lean:** `p65_x_y`, `p65_curve`. Status: *partial*.
+With $x = \wp$, $y = -z^{-3} - \sum'(z-a)^{-3} = \wp'/2$ (`p65_x_y`) and $y^2 = x^3 - \frac{g_2}4x - \frac{g_3}4$ (`p65_curve`), GAP #426; $\omega$, $\eta$, the periods and the uniformisation are not in Mathlib. The sign before the second sum is read « $-$ » without certainty; it is right. The second sum should be $\sum'$ ($a = 0$ is already the $-z^{-3}$): a slip of the pen, in both transcriptions (the second shows a struck « 2 » before it).
 
 **63.13 (p. 66).** $\eta + \alpha\omega = \beta\bar\omega$ and $\alpha = -(\bar\omega_1\eta_2 - \bar\omega_2\eta_1)/(\bar\omega_1\omega_2 - \bar\omega_2\omega_1)$. Assumes: periods.
 **Lean:** `p66_alpha`. Status: *proved*.
@@ -252,8 +254,8 @@ $G' \simeq \mathrm{Aut}(E_a)$ is not formalised; the paragraph before is struck.
 | 63.8 | 32 | pencil, twice | the divisor of $a_1$ is smooth over $\mathbb{F}_2$; that of $b_2$ « sur $\mathbb{F}_2$ » (sic, for $\mathbb{F}_3$) | — | — | not formalised | In the Weierstrass chart $a_1$ is a coordinate; the stack is not in Mathlib. |
 | 63.9 | 33 | five pencil questions | $a_1$, $b_2$ as Hasse–Witt forms; modular forms over any field or a DVR; Hasse–Witt in characteristic $p$; Serre's canonical lifting by universal formulas; explicit formal group law | — | — | not formalised | Questions. |
 | 63.10 | 65 | boxed normalisation | $x = \omega^{-2}x_2$, $y = \omega^{-3}y_3$, $\gamma_4 = \omega^{-4}g_4$, $\gamma_6 = \omega^{-6}g_6$ turn $y_3^2 = x_2^3 + g_4x_2 + g_6$ into $y^2 = x^3 + \gamma_4x + \gamma_6$ | — | `p65_normalisation` | proved |  |
-| 63.11 | 65 | boxed | $dx = 2y\omega$ gives $dy = (3x^2 + \gamma_4)\omega$ | $y^2 = x^3 + \gamma_4x + \gamma_6$ | `p65_dy` | partial | Proved for any derivation up to the factor $2y$; dividing by it (a non-zero-divisor of the function field) is not formalised. |
-| 63.12 | 65 | — | $\omega = dx/2y$, $\eta = x\omega$, periods $\omega_i$, $X^{an} \simeq \mathbb{C}/E(\omega_1,\omega_2)$, $x = \wp$, $y = -z^{-3} - \sum (z-a)^{-3}$, $\eta_i = \int x\,dz$ | — | — | not formalised | $y = \wp'/2$ agrees with Mathlib's `derivWeierstrassP`; the uniformisation is not in Mathlib. The sign before the second sum is read « $-$ » without certainty; it is right. The second sum should be $\sum'$ ($a = 0$ is already the $-z^{-3}$): a slip of the pen, in both transcriptions (the second shows a struck « 2 » before it). |
+| 63.11 | 65 | boxed | $dx = 2y\omega$ gives $dy = (3x^2 + \gamma_4)\omega$ | $y^2 = x^3 + \gamma_4x + \gamma_6$ | `p65_dy`, `p65_dy_div` | proved | For any derivation up to the factor $2y$ (`p65_dy`); dividing by it, for $2y$ a non-zero-divisor (`p65_dy_div`, GAP #426). |
+| 63.12 | 65 | — | $\omega = dx/2y$, $\eta = x\omega$, periods $\omega_i$, $X^{an} \simeq \mathbb{C}/E(\omega_1,\omega_2)$, $x = \wp$, $y = -z^{-3} - \sum (z-a)^{-3}$, $\eta_i = \int x\,dz$ | — | `p65_x_y`, `p65_curve` | partial | With $x = \wp$, $y = -z^{-3} - \sum'(z-a)^{-3} = \wp'/2$ (`p65_x_y`) and $y^2 = x^3 - \frac{g_2}4x - \frac{g_3}4$ (`p65_curve`), GAP #426; $\omega$, $\eta$, the periods and the uniformisation are not in Mathlib. The sign before the second sum is read « $-$ » without certainty; it is right. The second sum should be $\sum'$ ($a = 0$ is already the $-z^{-3}$): a slip of the pen, in both transcriptions (the second shows a struck « 2 » before it). |
 | 63.13 | 66 | — | $\eta + \alpha\omega = \beta\bar\omega$ and $\alpha = -(\bar\omega_1\eta_2 - \bar\omega_2\eta_1)/(\bar\omega_1\omega_2 - \bar\omega_2\omega_1)$ | periods | `p66_alpha` | proved | Cramer's rule on the two periods. |
 | 63.14 | 66 | margin NB | the denominator is $2i\vert \omega_1\vert ^2\,\mathrm{Im}\,\tau \neq 0$ | — | `p66_denominator` | proved |  |
 | 63.15 | 66 | NB | $\varpi = \alpha\omega^2$ is a canonical section of $\underline{\omega}^{2}$ | — | `p66_alpha_scale` | proved | Under $\omega \mapsto \lambda\omega$, $\eta \mapsto \lambda^{-1}\eta$ and $\alpha \mapsto \lambda^{-2}\alpha$. |

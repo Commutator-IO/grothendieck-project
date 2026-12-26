@@ -35,8 +35,9 @@ are already found and checked in the modernised reading.
 | 62.99 | 62, 72 | (5) `sn(z + 2ω₂) = sn z`, against the next sentence. | — | `−sn z`. *Suspect*. |
 | 62.113 | 62, 80 | (8) `ζ = u⁻¹ − (c₂/3)u³ − ⋯`. | — | `c₁/3`. |
 | 62.116 | 62, 82 | (16) `e^{2ηᵢ(u+ωᵢ)+2iπ}`. | — | `+iπ`, as (26). *Suspect*. |
-| 62.127 | 62, 86 | (8) without the factor `t`. | — | `Θ'_v(0\|t)/(t Θ'_v(0\|−1/t))` (the reading, numerically). *Suspect*. |
-| 62.131 | 62, 88 | The cosine form of `Θ₂` without `(−1)ⁿ`. | — | `1 + 2Σ(−1)ⁿ e^{n²iπt} cos 2nπv`. *Suspect*. |
+| 62.127 | 62, 86 | (8) without the factor `t`, read with a product before the ratio (the sign looks like a `+`): the formula as read fails at `t = i`, where the ratio is 1 and (10) gives `i`, with `Θ(½\|i) > 0`. | `p86_eq8_fails` (= `p86_eq8_false`) | The ratio times `t` (`p86_eq8_corrected`, from (10) and (11)). |
+| 62.130 | 62, 88 | « si donc `Re T ≯ 1`, alors on a `Re 1/T > 1` [ou `Re T > 1`] » (« on a » uncertain, the alternative added): as written it fails for complex `T`, e.g. `T = ½ + 10i`. | `p88_reduction_fails` (= `p88_reduction_false`) | True for real `T > 0` (`p88_reduction_real`). |
+| 62.131 | 62, 88 | The cosine form of `Θ₂` without `(−1)ⁿ` (so on the page, per the transcription): false at `v = 0`, `t = i`. | `p88_Θ₂_page_false` | `1 + 2Σ(−1)ⁿ e^{n²iπt} cos 2nπv` (`p88_Θ₂_cos`). |
 | 62.132 | 62, 89 | (15) `½` before `e₃`. | — | `⅓`. *Suspect*. |
 | 62.133 | 62, 90 | `eᵢ = ℘ωᵢ = ωᵢ⁻² + Σ(ωᵢ + 2ω)⁻²` without the `−(2ω)⁻²` terms. | — | Mittag-Leffler's sum. |
 | 62.134 | 62, 90 | `g₂ = 4(e₂e₃ + e₃e₁ + e₁e₂)`. | `p90_page_false` | `−4(…)` (`p90_g`). |

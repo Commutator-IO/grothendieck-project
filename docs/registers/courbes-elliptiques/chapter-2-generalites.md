@@ -30,9 +30,13 @@ the cubic and its invariant, the cross-ratio, the full table of `𝔖₃`, `σ`,
 `f`, `g` and `σ' = 1/s`); of the classical part, Théorème I, the differential equation (Mathlib),
 the algebraic cores of Legendre through `℘`, (13), the quasi-periodicity of `Θ` term by term, the
 recapitulation of `g₂`, `g₃`, `J` at the hexagonal lattice, the case `k = 1`, and the
-consistency of the addition formulas. Six formulas are false as written and corrected or refuted
-in Lean (pp. 18, 20, 69, 90, 92, 93); nine more are slips found by the reading and kept
-*suspect* (no `σ`, `ζ`, `sn` in Lean).
+consistency of the addition formulas. The second pass (GAP #426, #430, #443, #446, #449) added
+the values and closure of elliptic functions (p. 60), the derivatives of `℘` (p. 61), the series
+of `℘` (pp. 78–79), the homogeneity and modular invariance of `J` (p. 91), `Θ` through Mathlib's
+`jacobiTheta₂` with (6), (7), (10), (11) (pp. 86–87), and the six automorphisms of `P¹` over a
+field (p. 27). Six formulas are false as written and corrected or refuted in Lean (pp. 18, 20,
+69, 90, 92, 93); on pp. 86–88 three more fail as read or as written and are corrected in Lean;
+seven slips found by the reading stay *suspect* (no `σ`, `ζ`, `sn` in Lean).
 
 ### Not his text, or no statement (outside the count)
 
@@ -210,8 +214,8 @@ Here $j$ is the classical invariant (Mathlib's), unlike the $j$ of pp. 18–39.
 **Lean:** `p24_cross_ratio`. Status: *proved*.
 
 **62.34 — (1), (2) (p. 27).** $\mathrm{Aut}(\mathbf{P}^1_S; 0,1,\infty) = \mathfrak{S}_3 = \{1,\varphi,\psi,\lambda,\mu,\nu\}$; $\lambda, \mu, \nu$ the transpositions fixing $1, \infty, 0$.
-**Lean:** `p29_fixed`. Status: *partial*.
-In Lean: the fixed points of $\lambda, \mu, \nu, \varphi$ off $\{0, 1\}$ (`p29_fixed`) and the table of the six maps (62.35–62.40). That every automorphism of $\mathbf{P}^1_S$ fixing $0, 1, \infty$ is one of the six is not formalised, even over a field. The margin « renommer … ?? » is a suggestion, not counted.
+**Lean:** `p29_fixed`, `p27_automorphisms`. Status: *partial*.
+In Lean: the fixed points of $\lambda, \mu, \nu, \varphi$ off $\{0, 1\}$ (`p29_fixed`), the table of the six maps (62.35–62.40), and, over a field, that a Möbius map sending each of $0, 1, \infty$ to one of them is a scalar multiple of one of the six (`p27_automorphisms`, GAP #443). Over a general base $S$ not formalised. The margin « renommer … ?? » is a suggestion, not counted.
 
 **62.35 — 3) a) (p. 27).** $\varphi^2 = \psi$, $\psi^2 = \varphi$, $\varphi\psi = \psi\varphi = 1$.
 **Lean:** `p27_table_a`. Status: *proved*.
@@ -331,12 +335,12 @@ No statement is written; the reading's reconstruction adds an injectivity hypoth
 As first written false ($\exp$, periods $2\pi i$, $4\pi i$); his own interlinear addition corrects it. The corrected statement (a non-constant function with a pair of independent periods) is not formalised.
 
 **62.65 (p. 59).** The tiling: a point is in one parallelogram, or two (sides), or four (vertices); every point homologous to one interior point, two side points or four vertices; zeros and poles counted once.
-**Lean:** none. Status: *not formalised*.
-Elementary, not formalised; « $n_1$ » twice in the second form (indices vary).
+**Lean:** `p60_values`. Status: *partial*.
+Every value of a function with the two periods is taken on the half-open parallelogram (`p60_values`, GAP #426); the count of sides and vertices is not formalised; « $n_1$ » twice in the second form (indices vary).
 
 **62.66 (p. 60).** The values in a parallelogram are all the values; sums, products, quotients, derivatives of elliptic functions are elliptic.
-**Lean:** none. Status: *not formalised*.
-Elementary.
+**Lean:** `p60_values`, `p60_closed`. Status: *proved*.
+The values: `p60_values`; sums, products, quotients, derivatives: `p60_closed`, for `IsEllipticFn` (meromorphic with both periods), GAP #426.
 
 **62.67 — Théorème I (cross) (p. 60).** An elliptic function without poles is constant. Assumes: a `PeriodPair`.
 **Lean:** `p60_theorem_I`. Status: *proved*.
@@ -363,8 +367,8 @@ Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathli
 Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
 
 **62.73 — 1. fonction $\wp$ (p. 61).** The intrinsic definition (order 2, double pole at 0, $\wp - z^{-2} \to 0$); $\wp$ even; $\wp = z^{-2} + c_1z^2 + c_2z^4 + \cdots$.
-**Lean:** `p61_even`. Status: *partial*.
-Mathlib's `weierstrassP_neg`; uniqueness and the Laurent shape not formalised.
+**Lean:** `p61_even`, `p78_series`. Status: *partial*.
+Mathlib's `weierstrassP_neg`; the Laurent shape $\wp - z^{-2} = c_1z^2 + c_2z^4 + \cdots$ is `p78_series` (GAP #426); uniqueness not formalised.
 
 **62.74 (p. 61).** $\wp'^2 = 4\wp^3 - g_2\wp - g_3$, $g_2 = 20c_1$, $g_3 = 28c_2$.
 **Lean:** `p61_differential_equation`. Status: *proved*.
@@ -375,8 +379,8 @@ Mathlib's `derivWeierstrassP_sq`, with the page's $c_1$, $c_2$ (the Laurent coef
 $\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); the inversion of the integral is not formalised.
 
 **62.76 (p. 61).** $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials.
-**Lean:** none. Status: *not formalised*.
-Within reach of Mathlib (differentiate `derivWeierstrassP_sq`); not done.
+**Lean:** `p61_second_derivative`, `p61_third_derivative`, `p61_higher_derivatives`. Status: *proved*.
+Off the lattice, from `derivWeierstrassP_sq` and the identity theorem; $\wp^{(2n)} = P(\wp)$ with $\deg P = n+1$, $\wp^{(2n+1)} = \wp' P'(\wp)$ (GAP #426).
 
 **62.77 — $\zeta$ (p. 61).** $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$.
 **Lean:** none. Status: *not formalised*.
@@ -506,8 +510,8 @@ As c).
 As c).
 
 **62.109 — 2), (1)–(3) (p. 78).** The series of $\wp$, $\wp'$; $c_k = (2k+1)\sum'(2m\omega_1+2n\omega_2)^{-2k-2}$.
-**Lean:** none. Status: *partial*.
-Mathlib's `weierstrassP`, `derivWeierstrassP`; the coefficient formula not formalised.
+**Lean:** `p78_series`, `p78_coeff_even`, `p78_coeff_odd`. Status: *proved*.
+$\wp - z^{-2}$ has the power series $\sum_{i \geq 1}(i+1)G_{i+2}z^i$: the coefficient of $z^{2k}$ is $c_k = (2k+1)G_{2k+2}$, the odd ones vanish (GAP #426). The series of $\wp'$ is Mathlib's definition `derivWeierstrassP`.
 
 **62.110 — boxed (p. 78).** The zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct.
 **Lean:** `p61_derivWeierstrassP_half`. Status: *partial*.
@@ -518,8 +522,8 @@ That they are zeros is in Lean (GAP #321); that there are no others, and the $e_
 The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip).
 
 **62.112 — (6), (7) (p. 80).** $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$.
-**Lean:** `p80_coefficients`. Status: *partial*.
-The coefficient step; differentiating the equation not formalised.
+**Lean:** `p61_second_derivative`, `p61_third_derivative`, `p80_coefficients`. Status: *partial*.
+(6) proved (GAP #426); (7): the coefficient step (`p80_coefficients`); comparing the two series of $\wp''$ and $6\wp^2 - g_2/2$ not formalised.
 
 **62.113 — 3) $\zeta$, (7)–(11) (p. 80).** $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$. Assumes: direct orientation.
 **Lean:** none. Status: *not formalised*.
@@ -558,8 +562,8 @@ Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathli
 Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
 
 **62.122 — (1)–(3) (p. 85).** $\Theta(v|t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$. Assumes: $\mathrm{Im}\,t > 0$.
-**Lean:** none. Status: *not formalised*.
-The definition is `Θ`; the sine form and (3) need convergence and $\sigma$.
+**Lean:** `Θ_eq_jacobiTheta₂`, `p86_sine_form`. Status: *partial*.
+$\Theta(v|t) = i\,e^{i\pi t/4 - i\pi v}\,\theta(v + \frac12 - \frac t2|t)$ with Mathlib's `jacobiTheta₂`, and the sine form (GAP #430); (3) needs $\sigma$.
 
 **62.123 — (4) (p. 85).** $\Theta(v+1|t) = -\Theta$, $\Theta(v+2|t) = \Theta$, $\Theta(v+t|t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$.
 **Lean:** `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`, `p85_theta_odd`. Status: *proved*.
@@ -569,40 +573,40 @@ Term by term, with no summability needed (oddness: GAP #321).
 **Lean:** `p85_theta_t_add_four`, `p85_theta_t_add_eight`. Status: *proved*.
 
 **62.125 (p. 85).** The zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant.
-**Lean:** none. Status: *not formalised*.
-Needs analysis of the series.
+**Lean:** `p85_theta_zeros`. Status: *partial*.
+$\Theta$ vanishes at every $m_1 + m_2t$ (GAP #443); that there are no other zeros, and the characterisation by (4), are not formalised.
 
 **62.126 — (6), (7) (p. 86).** The forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$.
-**Lean:** none. Status: *not formalised*.
-Needs the series.
+**Lean:** `p86_sine_form`, `p86_sum`. Status: *proved*.
+The forms in $h$ are $h^{(n-\frac12)^2} = e^{(n-\frac12)^2i\pi t}$ in the sine form (`p86_sine_form`); (7) term by term (`p86_sum`), GAP #430.
 
 **62.127 — (8) (p. 86).** The transformation $t \to -1/t$ from $\sigma(u|\omega_1,\omega_2) = \sigma(u|\omega_2,-\omega_1)$.
-**Lean:** none. Status: *suspect*.
-The factor $t$ is missing (reading, checked numerically); not in Lean.
+**Lean:** `p86_eq8_fails`, `p86_eq8_corrected`. Status: *corrected*.
+As read (the sign before the ratio, which looks like a $+$, read as a product), (8) fails at $t = i$, where the ratio is 1 and (10) gives the factor $i$, with $\Theta(\frac12|i) > 0$ (`p86_eq8_fails`, same statement as `p86_eq8_false`); with the factor $t$ it holds, from (10) and (11) (`p86_eq8_corrected`), GAP #446, #449.
 
 **62.128 — (9) (p. 86).** The heat equation $\partial_v^2\Theta = 4i\pi\partial_t\Theta$.
 **Lean:** none. Status: *not formalised*.
 Needs termwise differentiation; Mathlib's `jacobiTheta₂` is not connected to $\Theta$ here.
 
 **62.129 — (10)–(12 bis) (p. 87).** $\Theta(v|t) = e^{-i\pi v^2/t}\Theta(v/t|-1/t)\,i\sqrt{i/t}$; $\Theta'_v(0|t)$; the identity of the two series in $T$.
-**Lean:** none. Status: *not formalised*.
-Within reach: Mathlib has `jacobiTheta₂_functional_equation`; only the translation to $\Theta$ is missing.
+**Lean:** `p87_transformation`, `p87_derivative`. Status: *partial*.
+(10), with the principal determination of $\sqrt{i/t}$ as on the page, from `jacobiTheta₂_functional_equation`, and (11) (GAP #430); (12), (12 bis) not formalised.
 
 **62.130 (p. 88).** Numerical use: one of $\mathrm{Re}\,T$, $\mathrm{Re}\,1/T$ exceeds 1; $|h| \leq e^{-\pi} \approx \frac1{10}$.
-**Lean:** none. Status: *not formalised*.
-For complex $T$ the alternative can fail (reading); $e^{-\pi} \approx 1/23$.
+**Lean:** `p88_reduction_fails`, `p88_reduction_real`. Status: *corrected*.
+The alternative as written (« on a » uncertain, « ou $\mathrm{Re}\,T > 1$ » added) fails for complex $T$: $T = \frac12 + 10i$ (`p88_reduction_fails`, same statement as `p88_reduction_false`); it holds for real $T > 0$ (`p88_reduction_real`), GAP #430, #449. $e^{-\pi} \approx 1/23$.
 
 **62.131 — (13), (14) (p. 88).** $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$.
-**Lean:** none. Status: *suspect*.
-The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it); not in Lean.
+**Lean:** `p88_Θ₂_page_false`, `p88_Θ₂_cos`. Status: *corrected*.
+The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it; the transcription notes the line is so on the page): false at $v = 0$, $t = i$ (`p88_Θ₂_page_false`); with $(-1)^n$ it holds (`p88_Θ₂_cos`), GAP #430.
 
 **62.132 — (15) (p. 89).** $e_i$ through the $\Theta_i(0)$; $2\eta_1\omega_1 = -\Theta'''0/6\Theta'0$, $\Theta'0 = \pi\Theta_10\Theta_20\Theta_30$.
 **Lean:** none. Status: *suspect*.
 « $\frac12$ » before $e_3$ for $\frac13$ (reading, checked numerically); not in Lean.
 
 **62.133 — recapitulation (p. 90).** $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$.
-**Lean:** `p61_differential_equation`. Status: *partial*.
-The boxed relations as in 62.74; $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms.
+**Lean:** `p61_differential_equation`, `p79_g`. Status: *partial*.
+The boxed relations as in 62.74, with $c_1$, $c_2$ the coefficients of `p78_series` (`p79_g`, GAP #426); $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms.
 
 **62.134 (p. 90).** $g_2 = 4(e_2e_3 + e_3e_1 + e_1e_2)$, $g_3 = 4e_1e_2e_3$. Assumes: $\sum e_i = 0$.
 **Lean:** `p90_g`, `p90_page_false`. Status: *corrected*.
@@ -613,8 +617,8 @@ The sign of $g_2$ is missing.
 Indices unreadable; $g_3 = 28c_2$ expected.
 
 **62.136 — Fonction modulaire (p. 91).** $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group.
-**Lean:** none. Status: *not formalised*.
-The modular forms of Mathlib are not connected to `PeriodPair`. « degré 2 et 3 » are weights.
+**Lean:** `p91_homogeneous`, `p91_modular`, `p91_J_eq`. Status: *partial*.
+Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. Holomorphy in $\tau$ and « prend toutes les valeurs » not formalised.
 
 **62.137 (p. 92).** $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$.
 **Lean:** none. Status: *not formalised*.
@@ -699,7 +703,7 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.31a | 23 | pencil, Bourbaki verso | « engendré » above « par $\mathfrak{m}$ et $X$ » in Proposition 5 of n° 276, and « Dire que … topologie … celle de la conv. … des coefficients » | — | — | not formalised | An instruction to the drafter (describe the topology of $A[[X]]$ as that of the convergence of the coefficients), partly illegible; same hand as p. 21. |
 | 62.32 | 24 | — | $y^2 = 4x^3 - h(x+1)$, $h = 27j(j - 2^63^3)^{-1}$ | $j \neq 0, 1728$; 6 invertible | `p24_generic` | proved | Here $j$ is the classical invariant (Mathlib's), unlike the $j$ of pp. 18–39. |
 | 62.33 | 24 | boxed | the cross-ratio $((0,1,\infty,t))$, $t = (x_3-x_1)/(x_3-x_2)$, $t-1$, $t+1$, $2t-1$, $t-2$ | — | `p24_cross_ratio` | proved |  |
-| 62.34 | 27 | (1), (2) | $\mathrm{Aut}(\mathbf{P}^1_S; 0,1,\infty) = \mathfrak{S}_3 = \{1,\varphi,\psi,\lambda,\mu,\nu\}$; $\lambda, \mu, \nu$ the transpositions fixing $1, \infty, 0$ | — | `p29_fixed` | partial | In Lean: the fixed points of $\lambda, \mu, \nu, \varphi$ off $\{0, 1\}$ (`p29_fixed`) and the table of the six maps (62.35–62.40). That every automorphism of $\mathbf{P}^1_S$ fixing $0, 1, \infty$ is one of the six is not formalised, even over a field. The margin « renommer … ?? » is a suggestion, not counted. |
+| 62.34 | 27 | (1), (2) | $\mathrm{Aut}(\mathbf{P}^1_S; 0,1,\infty) = \mathfrak{S}_3 = \{1,\varphi,\psi,\lambda,\mu,\nu\}$; $\lambda, \mu, \nu$ the transpositions fixing $1, \infty, 0$ | — | `p29_fixed`, `p27_automorphisms` | partial | In Lean: the fixed points of $\lambda, \mu, \nu, \varphi$ off $\{0, 1\}$ (`p29_fixed`), the table of the six maps (62.35–62.40), and, over a field, that a Möbius map sending each of $0, 1, \infty$ to one of them is a scalar multiple of one of the six (`p27_automorphisms`, GAP #443). Over a general base $S$ not formalised. The margin « renommer … ?? » is a suggestion, not counted. |
 | 62.35 | 27 | 3) a) | $\varphi^2 = \psi$, $\psi^2 = \varphi$, $\varphi\psi = \psi\varphi = 1$ | — | `p27_table_a` | proved | As Möbius matrices up to sign. |
 | 62.36 | 27 | 3) b) | $\lambda^2 = \mu^2 = \nu^2 = 1$ | — | `p27_table_b` | proved |  |
 | 62.37 | 27 | 3) c) | $\lambda\mu = \mu\nu = \nu\lambda = \varphi$, $\mu\lambda = \nu\mu = \lambda\nu = \psi$ | — | `p27_table_c` | proved | Exact for the product « first the left factor »; for $g \circ h$ each product would be the other element of its class. |
@@ -731,18 +735,18 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.62 | 56 | scratch | $(D_\xi u_\xi)^2 = 4u_\xi^3 + b_\xi u_\xi + c_\xi$; $\rho = \lambda^2$, $u \mapsto \lambda^2 u$, $b \mapsto \lambda^4 b$, $c \mapsto \lambda^6 c$ | — | `p56_weights` | proved | « $b_\xi \in \Delta^0$ » then « $b \in \Delta^{-4}$ »; « $\Delta^? \simeq \mathcal{L}^{18}$ » unreadable. |
 | 62.63 | 57 | scratch | $B$ finite over $A$ local, generators by Nakayama, $\sum\lambda_i x_i = 0 \Rightarrow \lambda_i = 0$ in $B$ | — | — | not formalised | No statement is written; the reading's reconstruction adds an injectivity hypothesis. |
 | 62.64 | 59 | definition | an elliptic function has « deux périodes distinctes »; if not constant, their ratio is not real; his addition: « il faut remplacer $\omega_1$ et $\omega_2$ » | — | `p59_exp_periods` | partial | As first written false ($\exp$, periods $2\pi i$, $4\pi i$); his own interlinear addition corrects it. The corrected statement (a non-constant function with a pair of independent periods) is not formalised. |
-| 62.65 | 59 | — | the tiling: a point is in one parallelogram, or two (sides), or four (vertices); every point homologous to one interior point, two side points or four vertices; zeros and poles counted once | — | — | not formalised | Elementary, not formalised; « $n_1$ » twice in the second form (indices vary). |
-| 62.66 | 60 | — | the values in a parallelogram are all the values; sums, products, quotients, derivatives of elliptic functions are elliptic | — | — | not formalised | Elementary. |
+| 62.65 | 59 | — | the tiling: a point is in one parallelogram, or two (sides), or four (vertices); every point homologous to one interior point, two side points or four vertices; zeros and poles counted once | — | `p60_values` | partial | Every value of a function with the two periods is taken on the half-open parallelogram (`p60_values`, GAP #426); the count of sides and vertices is not formalised; « $n_1$ » twice in the second form (indices vary). |
+| 62.66 | 60 | — | the values in a parallelogram are all the values; sums, products, quotients, derivatives of elliptic functions are elliptic | — | `p60_values`, `p60_closed` | proved | The values: `p60_values`; sums, products, quotients, derivatives: `p60_closed`, for `IsEllipticFn` (meromorphic with both periods), GAP #426. |
 | 62.67 | 60 | Théorème I (cross) | an elliptic function without poles is constant | a `PeriodPair` | `p60_theorem_I` | proved | Liouville. |
 | 62.68 | 60 | Théorème II | the sum of the residues in a parallelogram is 0; hence at least two poles | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.69 | 60 | Théorème III | as many zeros as poles; the order | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.70 | 60 | Théorème (blot) | same zeros and poles ⇒ proportional; same principal parts ⇒ differ by a constant | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.71 | 60 | Théorème IV | sum of zeros = sum of poles up to a period | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.72 | 60 | Théorème V | two elliptic functions with the same periods are algebraically dependent | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.73 | 61 | 1. fonction $\wp$ | the intrinsic definition (order 2, double pole at 0, $\wp - z^{-2} \to 0$); $\wp$ even; $\wp = z^{-2} + c_1z^2 + c_2z^4 + \cdots$ | — | `p61_even` | partial | Mathlib's `weierstrassP_neg`; uniqueness and the Laurent shape not formalised. |
+| 62.73 | 61 | 1. fonction $\wp$ | the intrinsic definition (order 2, double pole at 0, $\wp - z^{-2} \to 0$); $\wp$ even; $\wp = z^{-2} + c_1z^2 + c_2z^4 + \cdots$ | — | `p61_even`, `p78_series` | partial | Mathlib's `weierstrassP_neg`; the Laurent shape $\wp - z^{-2} = c_1z^2 + c_2z^4 + \cdots$ is `p78_series` (GAP #426); uniqueness not formalised. |
 | 62.74 | 61 | — | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$, $g_2 = 20c_1$, $g_3 = 28c_2$ | — | `p61_differential_equation` | proved | Mathlib's `derivWeierstrassP_sq`, with the page's $c_1$, $c_2$ (the Laurent coefficients of $\wp$) replaced by their lattice-sum values $3G_4$, $5G_6$; that identification is 62.80, 62.109, not formalised. |
 | 62.75 | 61 | — | $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$ | — | `p61_derivWeierstrassP_half`, `p61_e_root` | partial | $\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); the inversion of the integral is not formalised. |
-| 62.76 | 61 | — | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials | — | — | not formalised | Within reach of Mathlib (differentiate `derivWeierstrassP_sq`); not done. |
+| 62.76 | 61 | — | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials | — | `p61_second_derivative`, `p61_third_derivative`, `p61_higher_derivatives` | proved | Off the lattice, from `derivWeierstrassP_sq` and the identity theorem; $\wp^{(2n)} = P(\wp)$ with $\deg P = n+1$, $\wp^{(2n+1)} = \wp' P'(\wp)$ (GAP #426). |
 | 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). Orientation fixed on p. 80. |
 | 62.79 | 62 | Hermite | decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
@@ -775,10 +779,10 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.106 | 75 | d) | an even elliptic function is a rational function of $\wp$ | — | — | not formalised | As c). |
 | 62.107 | 77 | e) | $[E : \mathbb{C}\langle\wp\rangle] = 2$ | — | — | not formalised | As c). |
 | 62.108 | 77 | f), g) | $f = R_1(\wp) + \wp'R_2(\wp)$ uniquely; poles in $\mathfrak{P}$ iff $R_1$, $R_2$ polynomials; an odd one is $\wp'R(\wp)$ (p. 78) | — | — | not formalised | As c). |
-| 62.109 | 78 | 2), (1)–(3) | the series of $\wp$, $\wp'$; $c_k = (2k+1)\sum'(2m\omega_1+2n\omega_2)^{-2k-2}$ | — | — | partial | Mathlib's `weierstrassP`, `derivWeierstrassP`; the coefficient formula not formalised. |
+| 62.109 | 78 | 2), (1)–(3) | the series of $\wp$, $\wp'$; $c_k = (2k+1)\sum'(2m\omega_1+2n\omega_2)^{-2k-2}$ | — | `p78_series`, `p78_coeff_even`, `p78_coeff_odd` | proved | $\wp - z^{-2}$ has the power series $\sum_{i \geq 1}(i+1)G_{i+2}z^i$: the coefficient of $z^{2k}$ is $c_k = (2k+1)G_{2k+2}$, the odd ones vanish (GAP #426). The series of $\wp'$ is Mathlib's definition `derivWeierstrassP`. |
 | 62.110 | 78 | boxed | the zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct | — | `p61_derivWeierstrassP_half` | partial | That they are zeros is in Lean (GAP #321); that there are no others, and the $e_i$ distinct, need the order of an elliptic function. |
 | 62.111 | 79 | boxed (two) | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$ | — | `p61_differential_equation` | partial | The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip). |
-| 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p80_coefficients` | partial | The coefficient step; differentiating the equation not formalised. |
+| 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p61_second_derivative`, `p61_third_derivative`, `p80_coefficients` | partial | (6) proved (GAP #426); (7): the coefficient step (`p80_coefficients`); comparing the two series of $\wp''$ and $6\wp^2 - g_2/2$ not formalised. |
 | 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). |
 | 62.114 | 81 | (12) Hermite | the formula of Hermite | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.115 | 81 | (13)–(15) | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
@@ -788,21 +792,21 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.119 | 83 | (23)–(25) | $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.120 | 84 | (26) | quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.121 | 84 | — | Fourier expansion of $\sigma$, $A_{n+1} = -h^{2n}A_n$, $h = e^{i\pi\omega_2/\omega_1}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.122 | 85 | (1)–(3) | $\Theta(v\vert t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$ | $\mathrm{Im}\,t > 0$ | — | not formalised | The definition is `Θ`; the sine form and (3) need convergence and $\sigma$. |
+| 62.122 | 85 | (1)–(3) | $\Theta(v\vert t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$ | $\mathrm{Im}\,t > 0$ | `Θ_eq_jacobiTheta₂`, `p86_sine_form` | partial | $\Theta(v\vert t) = i\,e^{i\pi t/4 - i\pi v}\,\theta(v + \frac12 - \frac t2\vert t)$ with Mathlib's `jacobiTheta₂`, and the sine form (GAP #430); (3) needs $\sigma$. |
 | 62.123 | 85 | (4) | $\Theta(v+1\vert t) = -\Theta$, $\Theta(v+2\vert t) = \Theta$, $\Theta(v+t\vert t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$ | — | `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`, `p85_theta_odd` | proved | Term by term, with no summability needed (oddness: GAP #321). |
 | 62.124 | 85 | (5) | $\Theta(v\vert t+4) = -\Theta(v\vert t)$, $\Theta(v\vert t+8) = \Theta(v\vert t)$ | — | `p85_theta_t_add_four`, `p85_theta_t_add_eight` | proved |  |
-| 62.125 | 85 | — | the zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant | — | — | not formalised | Needs analysis of the series. |
-| 62.126 | 86 | (6), (7) | the forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$ | — | — | not formalised | Needs the series. |
-| 62.127 | 86 | (8) | the transformation $t \to -1/t$ from $\sigma(u\vert \omega_1,\omega_2) = \sigma(u\vert \omega_2,-\omega_1)$ | — | — | suspect | The factor $t$ is missing (reading, checked numerically); not in Lean. |
+| 62.125 | 85 | — | the zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant | — | `p85_theta_zeros` | partial | $\Theta$ vanishes at every $m_1 + m_2t$ (GAP #443); that there are no other zeros, and the characterisation by (4), are not formalised. |
+| 62.126 | 86 | (6), (7) | the forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$ | — | `p86_sine_form`, `p86_sum` | proved | The forms in $h$ are $h^{(n-\frac12)^2} = e^{(n-\frac12)^2i\pi t}$ in the sine form (`p86_sine_form`); (7) term by term (`p86_sum`), GAP #430. |
+| 62.127 | 86 | (8) | the transformation $t \to -1/t$ from $\sigma(u\vert \omega_1,\omega_2) = \sigma(u\vert \omega_2,-\omega_1)$ | — | `p86_eq8_fails`, `p86_eq8_corrected` | corrected | As read (the sign before the ratio, which looks like a $+$, read as a product), (8) fails at $t = i$, where the ratio is 1 and (10) gives the factor $i$, with $\Theta(\frac12\vert i) > 0$ (`p86_eq8_fails`, same statement as `p86_eq8_false`); with the factor $t$ it holds, from (10) and (11) (`p86_eq8_corrected`), GAP #446, #449. |
 | 62.128 | 86 | (9) | the heat equation $\partial_v^2\Theta = 4i\pi\partial_t\Theta$ | — | — | not formalised | Needs termwise differentiation; Mathlib's `jacobiTheta₂` is not connected to $\Theta$ here. |
-| 62.129 | 87 | (10)–(12 bis) | $\Theta(v\vert t) = e^{-i\pi v^2/t}\Theta(v/t\vert -1/t)\,i\sqrt{i/t}$; $\Theta'_v(0\vert t)$; the identity of the two series in $T$ | — | — | not formalised | Within reach: Mathlib has `jacobiTheta₂_functional_equation`; only the translation to $\Theta$ is missing. |
-| 62.130 | 88 | — | numerical use: one of $\mathrm{Re}\,T$, $\mathrm{Re}\,1/T$ exceeds 1; $\vert h\vert  \leq e^{-\pi} \approx \frac1{10}$ | — | — | not formalised | For complex $T$ the alternative can fail (reading); $e^{-\pi} \approx 1/23$. |
-| 62.131 | 88 | (13), (14) | $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$ | — | — | suspect | The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it); not in Lean. |
+| 62.129 | 87 | (10)–(12 bis) | $\Theta(v\vert t) = e^{-i\pi v^2/t}\Theta(v/t\vert -1/t)\,i\sqrt{i/t}$; $\Theta'_v(0\vert t)$; the identity of the two series in $T$ | — | `p87_transformation`, `p87_derivative` | partial | (10), with the principal determination of $\sqrt{i/t}$ as on the page, from `jacobiTheta₂_functional_equation`, and (11) (GAP #430); (12), (12 bis) not formalised. |
+| 62.130 | 88 | — | numerical use: one of $\mathrm{Re}\,T$, $\mathrm{Re}\,1/T$ exceeds 1; $\vert h\vert  \leq e^{-\pi} \approx \frac1{10}$ | — | `p88_reduction_fails`, `p88_reduction_real` | corrected | The alternative as written (« on a » uncertain, « ou $\mathrm{Re}\,T > 1$ » added) fails for complex $T$: $T = \frac12 + 10i$ (`p88_reduction_fails`, same statement as `p88_reduction_false`); it holds for real $T > 0$ (`p88_reduction_real`), GAP #430, #449. $e^{-\pi} \approx 1/23$. |
+| 62.131 | 88 | (13), (14) | $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$ | — | `p88_Θ₂_page_false`, `p88_Θ₂_cos` | corrected | The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it; the transcription notes the line is so on the page): false at $v = 0$, $t = i$ (`p88_Θ₂_page_false`); with $(-1)^n$ it holds (`p88_Θ₂_cos`), GAP #430. |
 | 62.132 | 89 | (15) | $e_i$ through the $\Theta_i(0)$; $2\eta_1\omega_1 = -\Theta'''0/6\Theta'0$, $\Theta'0 = \pi\Theta_10\Theta_20\Theta_30$ | — | — | suspect | « $\frac12$ » before $e_3$ for $\frac13$ (reading, checked numerically); not in Lean. |
-| 62.133 | 90 | recapitulation | $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$ | — | `p61_differential_equation` | partial | The boxed relations as in 62.74; $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms. |
+| 62.133 | 90 | recapitulation | $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$ | — | `p61_differential_equation`, `p79_g` | partial | The boxed relations as in 62.74, with $c_1$, $c_2$ the coefficients of `p78_series` (`p79_g`, GAP #426); $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms. |
 | 62.134 | 90 | — | $g_2 = 4(e_2e_3 + e_3e_1 + e_1e_2)$, $g_3 = 4e_1e_2e_3$ | $\sum e_i = 0$ | `p90_g`, `p90_page_false` | corrected | The sign of $g_2$ is missing. |
 | 62.135 | 90 | — | « $g_? = 20c_?$ » in terms of $c_1$, $c_2$ | — | — | reading to check | Indices unreadable; $g_3 = 28c_2$ expected. |
-| 62.136 | 91 | Fonction modulaire | $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group | — | — | not formalised | The modular forms of Mathlib are not connected to `PeriodPair`. « degré 2 et 3 » are weights. |
+| 62.136 | 91 | Fonction modulaire | $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group | — | `p91_homogeneous`, `p91_modular`, `p91_J_eq` | partial | Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. Holomorphy in $\tau$ and « prend toutes les valeurs » not formalised. |
 | 62.137 | 92 | — | $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$ | — | — | not formalised | As above. |
 | 62.138 | 92 | — | $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$) | — | `p92_J_hexagonal`, `p92_g₃_square` | refuted | Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`), so $J(i) = 1$ and $g_2(i) \neq 0$ once $\Delta \neq 0$ (then $g_2^3 = \Delta$): by hand, Mathlib lacks $\Delta \neq 0$. The half $J(i) = 0$ is not refuted in Lean; *refuted* rests on the $\rho$ half (under the page's own $J = g_2^3/\Delta$ of p. 91). |
 | 62.139 | 93 | (1), (2) | $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
@@ -834,10 +838,14 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 7. **False** (62.141, p. 93). `dn = 1/th` for `k = 1`; `1/ch`.
 8. **Suspect, by hand** (rows marked *suspect*): `σ` « paire » (p. 63), the sign of Jacobi's
    exponential (p. 64), the residues of `cn₁`, `dn₁` (p. 71), `sn(z + 2ω₂)` without the sign
-   (p. 72), `2iπ` in (16) (p. 82), the missing `t` in (8) (p. 86), `Θ₂` without `(−1)ⁿ` (p. 88),
-   `½` for `⅓` in (15) (p. 89), `dn(u + K'')` (p. 94). All are slips, most contradicted by the page
-   itself elsewhere, all found and checked numerically by the modernised reading; they stay
-   *suspect* until `σ`, `ζ`, `sn` are in Lean.
+   (p. 72), `2iπ` in (16) (p. 82), `½` for `⅓` in (15) (p. 89), `dn(u + K'')` (p. 94). All are
+   slips, most contradicted by the page itself elsewhere, all found and checked numerically by
+   the modernised reading; they stay *suspect* until `σ`, `ζ`, `sn` are in Lean. Two former
+   suspects are now corrected in Lean (GAP #430, #446): (8) of p. 86, read with a product before
+   the ratio, lacks the factor `t` and fails at `t = i` (`p86_eq8_fails`); `Θ₂` without `(−1)ⁿ`
+   (p. 88) is false at `v = 0`, `t = i` (`p88_Θ₂_page_false`). The reduction of p. 88 to
+   `Re T > 1` or `Re 1/T > 1`, an uncertain reading with an addition, fails as written for
+   complex `T` (`p88_reduction_fails`).
 9. **Reading to check**: the plane « `P³_S` » and the missing `eyz²` (p. 9), « groupe affine »
    (p. 16), the scratch of p. 18, the pencil note on the Bourbaki verso of p. 21,
    « `t ↦ jt²` » (p. 47), « `g_? = 20c_?` » (p. 90).

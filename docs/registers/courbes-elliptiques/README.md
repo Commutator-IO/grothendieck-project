@@ -58,15 +58,15 @@ think it false as written; a counterexample by hand stays *suspect* until it is 
 
 ### Totals
 
-Counted from the two status tables after the first pass (GAP #317, #321) and the answers to the
-fresh-reader review (GAP #323);
+Counted from the two status tables after the first pass (GAP #317, #321), the answers to the
+fresh-reader review (GAP #323) and the second pass (GAP #426, #430, #443, #446, #449);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 63 | 10 | 4 | · | 13 | 15 | · | 1 | · | · | 1 | 44 |
-| 62 | 25 | 5 | 1 | 26 | 78 | · | 6 | · | · | 9 | 150 |
-| **Total** | **35** | **9** | **1** | **39** | **93** | **·** | **7** | **·** | **·** | **10** | **194** |
+| 63 | 11 | 4 | · | 13 | 14 | · | 1 | · | · | 1 | 44 |
+| 62 | 29 | 8 | 1 | 30 | 69 | · | 6 | · | · | 7 | 150 |
+| **Total** | **40** | **12** | **1** | **43** | **83** | **·** | **7** | **·** | **·** | **8** | **194** |
 
 Most *not formalised* rows of folder 62 are the classical theory of `ζ`, `σ`, `sn`, `cn`, `dn`
 and residues (pp. 60–96) and the scheme-theoretic draft (pp. 3–16, 29–53), for which Mathlib has
