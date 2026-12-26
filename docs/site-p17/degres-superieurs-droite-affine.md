@@ -2113,3 +2113,69 @@ Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ da
 - Le point 3 du théorème, et le cas de $C'_U$.
 - Le dépassement de la dichotomie, et $E_2^{1,1}=\ker d_1$.
 - La cohérence avec le modèle du point (pas de courbes au-dessus d'un point), avec $H^1=0$, et avec le site de Zhang.
+
+## 40. La partie sans torsion de $E_1^{1,1}$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur les §§ 37–38 ; la relecture adverse du § 38 est en cours.* **La partie sans torsion de $E_1^{1,1}$ est non nulle, et même de dimension infinie sur $K(t)$, pour tout corps parfait $k$.** Ses éléments s'obtiennent en appliquant l'échange $\sigma$ des deux points aux classes de torsion du § 37. Ces classes ne sont pas dans $\ker d_1$. En revanche, leurs antisymétrisées échappent au test du § 38, et leur sort reste ouvert.
+
+Ici, « torsion » s'entend pour la structure de $K[t]$-module donnée par $t=b_0$ (§ 38.1). On note $E=E_1^{1,1}$, $E_{\mathrm{tors}}=\{\xi:\exists\pi\in K[t]\smallsetminus\{0\},\ \pi(b_0)\xi=0\}$, et $\xi_f=\delta_a(f,0,0,\dots)$ comme au § 37.
+
+### 40.1 Un calcul de déplacement
+
+**Lemme 9.** Soit $\pi\in K[t]$, $a\in W$, et $\varphi\in\prod_z\widehat{\mathcal O}_z$. Alors $\pi(b_1)\,\xi_\varphi=\xi_{\pi(a+w)\varphi}$.
+
+*Preuve.*
+- Dans $\Gamma(h_P^2,\mathcal O_K)$, on a $\pi(b_0+u)-\pi(a+u)=(b_0-a)\,Q(b_0,u)$, avec $Q$ polynomial.
+- Comme $(b_0-a)\xi_\varphi=0$, on obtient $\pi(b_1)\xi_\varphi=\pi(a+u)\xi_\varphi$.
+- Or $\pi(a+u)$ est l'image de $\pi(a+w)\in A_\tau(\mathbb A^1)$, constant en $t$. Par la linéarité de $\delta_a$ (§ 38.4), $\pi(a+u)\xi_\varphi=\xi_{\pi(a+w)\varphi}$. $\square$
+
+**Lemme 10.** Si $f\in K[[w]]$ est de rayon nul et $P\in K[w]$ est non nul, alors $Pf$ est de rayon nul.
+
+*Preuve.*
+- On écrit $P=w^mP_1$ avec $P_1(0)\neq0$. Alors $P_1$ est inversible parmi les séries convergentes.
+- Si $Pf$ convergeait, $w^mf=Pf/P_1$ convergerait, et $f$ aussi. $\square$
+
+### 40.2 Des classes sans torsion
+
+**Théorème.** Soit $k$ parfait, $a\in W$, et $f\in K[[w]]$ de rayon nul. Alors $\eta_f:=\sigma^*\xi_f$ n'est pas de torsion : $\pi(b_0)\eta_f\neq0$ pour tout $\pi\in K[t]$ non nul.
+
+*Preuve.*
+- On a $\pi(b_0)\eta_f=\sigma^*\bigl(\pi(b_1)\xi_f\bigr)=\sigma^*\xi_{\pi(a+w)f}$, par le lemme 9.
+- $\sigma^*$ est une involution, donc injective.
+- Par le lemme 10, $\pi(a+w)f$ est de rayon nul. Donc $\lambda(\xi_{\pi(a+w)f})\neq0$, et $\xi_{\pi(a+w)f}\neq0$ (§ 38.4). $\square$
+
+**Corollaire (dimension).** Soient $f_1,\dots,f_r$ des séries dont aucune combinaison $\sum P_if_i$, $P_i\in K[w]$ non tous nuls, ne converge. C'est le cas, par exemple, de $f_e=\sum_np^{-n^e}w^n$ pour des $e>1$ distincts, puisque le terme d'exposant maximal domine. Alors les images des $\eta_{f_i}$ dans $E/E_{\mathrm{tors}}$ sont $K(t)$-linéairement indépendantes.
+
+*Preuve.*
+- Si $\pi\sum_i\pi_i(b_0)\eta_{f_i}=0$, on applique $\sigma^*$ et le lemme 9 : $\xi_{\sum_i(\pi\pi_i)(a+w)f_i}=0$.
+- Donc $\sum_i(\pi\pi_i)(a+w)f_i$ converge.
+- Par hypothèse, $(\pi\pi_i)(a+w)=0$ pour tout $i$, donc $\pi_i=0$. $\square$
+
+En particulier, **$E/E_{\mathrm{tors}}$ est de dimension infinie sur $K(t)$**.
+
+**$E/E_{\mathrm{tors}}$ est-il un $K(t)$-espace vectoriel ?** Il faudrait que $E$ soit divisible par tout $\pi\in K[t]$ non nul. *Esquisse, non écrite en détail :*
+- pour $\pi=t-a$, $a\in W$, c'est le § 34.3 ;
+- pour $\pi$ dont toutes les racines sont de valeur absolue $>1$, $\pi$ est une unité de $K\langle t\rangle^\dagger$ ;
+- pour les autres $\pi$ irréductibles, il faudrait refaire les §§ 33–34 avec $K$ remplacé par $L=K[t]/(\pi)$. C'est plausible, mais ce n'est pas fait.
+
+Si c'est le cas, $E\simeq E_{\mathrm{tors}}\oplus E_{\mathrm{tf}}$, avec $E_{\mathrm{tf}}$ un $K(t)$-espace vectoriel, puisqu'un module divisible sur un anneau principal est injectif.
+
+### 40.3 $d_1$ sur ces classes, et ce qui échappe
+
+- **$d_1\eta_f\neq0$.** Si $d_1\eta_f=0$, le lemme 7 donne $\sigma^*\eta_f=-\eta_f$, c'est-à-dire $\xi_f=-\sigma^*\xi_f$. La classe $\xi_f$ serait alors de $(t-a)$-torsion et antisymétrique, donc tuée par $u$ (lemme 8), ce qui contredit le § 38.4.
+- **Les antisymétrisées échappent au test.**
+  - Soit $\alpha_f=\xi_f-\sigma^*\xi_f$. Elle est antisymétrique, et elle n'est pas de torsion : $(b_0-a)\pi(b_0)\alpha_f=-(b_0-a)\pi(b_0)\eta_f$. Or $(b_0-a)\pi$ est non nul, donc ce produit est non nul par le théorème.
+  - Mais $\tau^*d_1\alpha_f=\alpha_f+\sigma^*\alpha_f=0$ : le test du § 38 ne dit rien.
+  - **Savoir si $d_1\alpha_f=0$ est la question suivante pour (ii).** Il faut un autre test, par exemple une application vers $h_P^3$ qui ne se factorise pas par $h_P^2$, ou un calcul de $H^1(h_P^3)$ par des objets principaux à deux variables $w_1,w_2$ (§ 31.5, non fait).
+- **La remarque des cochaînes alternées.** Sur $K$, le complexe $E_1^{\bullet,1}$ porte une action des groupes symétriques. On s'attend à ce que le sous-complexe alterné calcule la même cohomologie, comme pour les complexes de Čech ; c'est cité de mémoire, non vérifié. Le lemme 7 en est le cas le plus simple. $E_2^{1,1}$ est donc le noyau de $d_1$ sur les classes alternées.
+
+### 40.4 Bilan
+
+| | état |
+|---|---|
+| lemme 9 : $\pi(b_1)\xi_\varphi=\xi_{\pi(a+w)\varphi}$ | établi (sous la linéarité du § 38.4, en relecture) |
+| **$\eta_f=\sigma^*\xi_f$ sans torsion ; $E/E_{\mathrm{tors}}$ de dimension infinie sur $K(t)$, pour tout $k$** | établi, sous les §§ 37–38 |
+| $E$ divisible par tout $\pi\in K[t]$ ; $E_{\mathrm{tf}}$ espace vectoriel sur $K(t)$ | esquisse ($t-a$, $a\in W$ : établi) |
+| $d_1\eta_f\neq0$ | établi |
+| $d_1\alpha_f$, $\alpha_f=\xi_f-\sigma^*\xi_f$ (antisymétrique, sans torsion) | **ouvert** : c'est la question suivante pour (ii) |
+| $E_2^{1,1}$, $d_2$, condition (ii) | **ouvert** |
