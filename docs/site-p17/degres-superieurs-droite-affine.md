@@ -630,3 +630,67 @@ Il suffit donc de la condition :
 | (Z) : degrés de Weierstrass linéaires en $k$ en un point résiduel | **ouvert** |
 | sous (Z) : prolongement à $\widehat Q_N$ pour $N$ petit | conditionnel |
 | prolongement à $Q_N$ pour tout $N$, c'est-à-dire (A) | **ouvert** : rayon $R_*<1$ possible ; surconvergence (A2) |
+
+## 15. Tentative sur la condition (Z)
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **(Z) n'est pas démontrée.** On améliore le § 14 de trois façons :
+- tout point de $O_L$ est un bon centre, et les constantes deviennent uniformes sur $O_L$ par compacité ;
+- (Z) s'affaiblit en une condition (Z$_F$) portant sur un ensemble fini de classes résiduelles ;
+- on isole le motif qui échappe à la méthode : des $a_k$ à zéros nombreux et équirépartis dans un disque résiduel.
+
+On ne sait ni exclure ce motif, ni le réaliser par une section naturelle.*
+
+### 15.1 Tout point est un bon centre ; uniformité sur $O_L$
+
+On fixe $a\in O_L$ et l'on applique Baire **en $\gamma$ seul**.
+- Les ensembles $\{\gamma\in O_L^\times : N(a,\gamma)\le C\}$ sont fermés, et leur réunion est $O_L^\times$. L'un d'eux contient donc une boule de rayon $\rho_a$.
+- Le § 14.3 s'applique alors tel quel : on obtient $\sup_{D(a,\theta_a^-)}|a_k|\le C_aR_a^{-k}$, avec $\theta_a=\rho_a|\varpi|^2$ et $R_a=r_M\theta_a^{1/M}$.
+
+Il n'est donc pas besoin de Baire en $a$, et **chaque** $a\in O_L$ est un bon centre ; le § 14.4 valait déjà avec $G=O_L$.
+
+$O_L$ est compact et recouvert par les disques $D(a,\theta_a^-)$. Un nombre fini d'entre eux suffit, ce qui donne des constantes $C_L,R_L$ telles que
+$$\sup_{U_L}|a_k|\le C_LR_L^{-k},\qquad U_L=\bigcup_{i\le m}D(a_i,\theta_i^-)\supset O_L.$$
+
+Remarque : la compacité ne s'applique pas en $\gamma$. Une fonction semi-continue inférieurement sur un compact n'est pas bornée pour autant.
+
+### 15.2 Affaiblissement de (Z)
+
+**Les autres classes résiduelles.** Pour une classe $\beta\in\bar k$ hors de $k$, de polynôme minimal relevé $\mu\in W[t]$, les courbes
+$$W'\langle t,y\rangle^\dagger/(y^M-p\gamma\,\mu(t))$$
+sont des objets : modulo $p$, on obtient $k[t,y]/(y^M)$. Le même argument donne une borne de la forme $C_\beta R_\beta^{-k}\theta_\beta^{-w(a_k,\beta)}$. Le détail des déformations de $\mu$ servant de paramètres n'est pas écrit.
+
+**La condition affaiblie.** Soit $S_F$ l'ensemble des classes de $\mathbb F_{q^{F!}}$. C'est un ensemble fini, et les constantes $C_F,R_F,\theta_F=\min_{\beta\in S_F}\theta_\beta$ sont en nombre fini. Il suffit de :
+
+> **(Z$_F$)** Il existe $F$ et $c$ tels que, pour tout $k$, $\ \min_{\beta\in S_F}w(a_k,\beta)\le c\,k$.
+
+En effet, (Z$_F$) donne $\|a_k\|\le C_F(R_F\theta_F^{\,c})^{-k}$. Elle échoue seulement si, pour une infinité de $k$, la réduction normalisée de $a_k$ est divisible par $(t^{q^{F!}}-t)^{ck}$, et cela pour tout $F$. Les degrés de ces réductions croissent alors plus vite que tout multiple de $k$.
+
+### 15.3 Le motif qui échappe
+
+Soit $X_s\subset O_{L_0}$ un système de représentants de $O_{L_0}/\varpi_0^{\,s}$ dans une classe résiduelle. On pose
+$$P_s(t)=\prod_{x\in X_s}(t-x),\qquad a_k=\lambda_kP_{s_k}(t).$$
+
+**Sa norme de Gauss est $|\lambda_k|$**, puisque $P_s$ est unitaire et entier.
+
+**Il est petit en tout point.** Pour tout point $a$ de la classe, à distance $\eta_a<1$ de $X_1$, on a $|a_k(a)|\le|\lambda_k|\,\eta_a^{\,q^{s_k-1}}$. Sur tout disque $D(a,r)$ avec $r<1$, on a même
+$$\sup_{D(a,r)}|a_k|\le|\lambda_k|\max(r,\eta_a)^{q^{s_k-1}}.$$
+
+**Il satisfait donc les bornes locales.** Si par exemple $|\lambda_k|=e^{k^2}$ et $q^{s_k}\ge k^3$, les bornes locales des §§ 14–15.1 sont satisfaites **pour tout $L$ et tout rayon $<1$**, alors que $\|a_k\|$ croît plus vite que toute exponentielle.
+
+**Il viole (Z).** On a $w(a_k,\alpha)=q^{s_k-1}\gg k$.
+
+**Où la méthode le perd.** Le long d'une courbe $E_{a,\gamma}$, $t=a+y^M/(p\gamma)$ atteint le bord du disque résiduel quand $|y|\to r_M$. La borne $N(a,\gamma)<\infty$ voit donc ce motif terme à terme. Mais séparer les termes en $j$ coûte le rayon $\rho$ de la boule en $\gamma$, c'est-à-dire $\theta^{-j}$. Toute l'information « au bord » se perd dans cette séparation. Ce motif n'est donc pas exclu par la méthode.
+
+**Le motif n'est pas réalisé non plus.** Pour un contre-exemple, il faudrait que les termes de $\sum_ka_k(t(y))y^k$ se compensent sur **toutes** les courbes. Il faudrait aussi la naturalité sur les objets non réduits et sur les produits fibrés. Nous n'avons pas construit de $\psi$ naturelle avec de tels $a_k$.
+
+Le motif est aussi celui de la piste « $k$ fini » du § 7.3. Elle se fermait au § 11 pour les **paramètres**, parce que le sup sur un disque résiduel ouvert est la norme de Gauss. Elle réapparaît ici pour les **centres** : à rayon fixé $<1$, ce sup n'est pas atteint.
+
+### 15.4 Bilan
+
+| | état |
+|---|---|
+| tout $a\in O_L$ est un bon centre (Baire en $\gamma$) ; constantes uniformes sur un voisinage $U_L\supset O_L$ (compacité) | établi |
+| (Z) ⟸ (Z$_F$), portant sur un nombre fini de classes de $\bar k$ | établi (classes hors de $k$ : esquissé) |
+| (Z), (Z$_F$) | **ouverts** |
+| motif $a_k=\lambda_kP_{s_k}$ : satisfait toutes les bornes locales, viole (Z) | établi ; **non réalisé** par une section naturelle |
+| obstacle | la séparation des termes coûte le rayon en $\gamma$ et efface l'information au bord des disques résiduels |
