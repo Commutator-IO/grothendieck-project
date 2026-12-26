@@ -85,3 +85,60 @@ Il faudrait donc une idée de plus. Ce peut être (a) avec un argument d'homotop
 | $H^q$ pour $q\ge3$ | **ouvert** |
 
 On s'attend à $H^q=0$ pour $q\ge2$. Ce sont les valeurs de Monsky–Washnitzer, et du côté de Zhang le site est rigide. Mais ce n'est pas démontré, et le test a) de la p. 18 reste en suspens au-delà du degré 1.
+
+## 6. L'analyticité sur le tube de la diagonale : ce qui est acquis, ce qui ne l'est pas
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **L'analyticité n'est pas démontrée.** Ce paragraphe établit trois choses : une section naturelle est une fonction ponctuelle sur le tube ; cette fonction est analytique en $t$ à $u$ fixé, et analytique le long de toute courbe-objet ; la question restante est une question d'uniformité.*
+
+**L'énoncé visé (A).** Soit $\psi\in\Gamma(h_P^2,\mathcal O_K)$. On cherche une fonction $\Phi(t,u)=\sum_k a_k(t)u^k$, avec $a_k\in K\langle t\rangle^\dagger$, qui converge sur $\{|t|\le1\}\times\{|u|<1\}$, uniformément surconvergente en $t$ sur chaque disque $|u|\le r<1$, et telle que $\psi_T=\Phi(b_0,b_1-b_0)$ pour tout objet $T$. Les $a_k$ sont alors nécessairement ceux du développement de $\psi$ sur les $D_m$ (§ 2 de `calcul-droite-affine.md`).
+
+### 6.1 Objets dont la fibre générique est un point
+
+**Construction.** Soient $T=(U_0,B)$ un objet, $x$ un point de $\operatorname{Sp}B_K$ de corps $L$, et $J=\ker(B\to L)$. Posons $T_x=(U_0,B/pJ)$.
+
+- $(B/pJ)/p=B/p$ : c'est donc un objet.
+- $(B/pJ)_K=B_K/J_K=L$ : sa fibre générique est le point $x$.
+- La projection donne un morphisme $T_x\to T$.
+
+**Lemme 1.** On note $a=x(b_0)$ et $c=x(b_1-b_0)$. Alors $x(\psi_T)$ ne dépend que de $(a,c)\in\bar K^2$.
+
+*Preuve.* Soient $(T,x)$ et $(T',x')$ deux objets pointés donnant le même couple $(a,c)$. Le produit fibré $S=T_x\times_{h_P^2}T'_{x'}$ (§ 1) existe. Son anneau est le quotient de $B/pJ\,\hat\otimes\,B'/pJ'$ par $b_i\otimes1-1\otimes b'_i$. La multiplication $L_x\otimes_KL_{x'}\to\bar K$ tue ces relations, donc $S_K\neq0$. Par naturalité, $\psi_S$ est l'image de $\psi_{T_x}$ et aussi celle de $\psi_{T'_{x'}}$. En appliquant la multiplication, on obtient $x(\psi_T)=x'(\psi_{T'})$. $\square$
+
+**Lemme 2 (tout point du tube est atteint).** Soient $a\in\mathcal O_{\bar K}$ et $c\in\mathfrak m_{\bar K}$.
+
+- L'ordre $W[a,c]$ contient $p^r\mathcal O_{K(a,c)}$ pour un certain $r$. Pour $M$ assez grand, $c^M/p\in W[a,c]$ ; on écrit $c^M/p=H(a,c)$ avec $H\in W[t,y]$.
+- Soit $B=W\langle t,y\rangle^\dagger/(y^M-pH(t,y))$, avec $b_0=t$ et $b_1=t+y$. On a $B/p=k[t,y]/(y^M)$, donc c'est un objet.
+- Ce $B$ a le point $(t,y)=(a,c)$. $\square$
+
+**Conséquence.** On obtient une fonction ponctuelle $\psi^{\mathrm{pt}}$ sur le tube $Q=\{(a,c): |a|\le1,\ |c|<1\}$ à points algébriques. Elle est compatible à Galois, et $x(\psi_T)=\psi^{\mathrm{pt}}(x(b_0),x(b_1-b_0))$ pour tout $T$ et tout $x$. Sur un objet réduit, $\psi_T$ est donc l'image réciproque de $\psi^{\mathrm{pt}}$.
+
+**Ce que la conséquence ne couvre pas.** Les objets non réduits, comme les $D_m$, ne sont pas déterminés par leurs points. Leur contrôle est celui du § 3 de `calcul-droite-affine.md`, qui ne voit que le voisinage formel de la diagonale.
+
+### 6.2 Analyticité séparée
+
+**En $t$, à $u$ fixé.** Pour $c\in\mathfrak m_L$, l'anneau $W[c]$ est local de corps résiduel $k$. L'algèbre $W[c]\langle t\rangle^\dagger$, avec $b_1=t+c$, est donc un objet. Par conséquent $t\mapsto\psi^{\mathrm{pt}}(t,c)$ appartient à $K(c)\langle t\rangle^\dagger$.
+
+**Le long des courbes-objets.** C'est le cas de $y^M=p\gamma(t-a)$, avec $a\in W$ et $\gamma\in W^\times$, de fibre générique le disque $|y|\le|p|^{1/M}$ et $t=a+y^M/(p\gamma)$. La fonction
+$$G_{a,\gamma}(y)=\psi^{\mathrm{pt}}\bigl(a+y^M/(p\gamma),\,y\bigr)$$
+est dague sur ce disque. Le § 3 de `calcul-droite-affine.md`, appliqué au quotient par $y^m$, fixe son développement de Taylor en $y=0$ :
+$$G_{a,\gamma}(y)=\sum_n c_n(a,\gamma)\,y^n,\qquad c_n(a,\gamma)=\sum_{k+Mj=n}\frac{a_k^{(j)}(a)}{j!}\,(p\gamma)^{-j}.$$
+La série converge pour $|y|\le|p|^{1/M}$. Tout point $(a',c)$ de $Q$ tel que $|c|^M\le|p|$ est sur une telle courbe : on prend $a=a'-c^M/(p\gamma)$, quand $a$ est dans $W$, ou sur une variante sur un ordre. On a alors
+$$\psi^{\mathrm{pt}}(a',c)=\sum_n c_n(a,\gamma)\,c^n.$$
+
+### 6.3 Où l'argument s'arrête
+
+**Ce qu'il faudrait.** Si la série double $\sum_{k,j}\frac{a_k^{(j)}(a)}{j!}(p\gamma)^{-j}c^{k+Mj}$ convergeait absolument, on pourrait la réordonner. On obtiendrait $\psi^{\mathrm{pt}}(a',c)=\sum_k a_k(a')c^k$, c'est-à-dire (A) aux points, ce qui suffit sur les objets réduits.
+
+**Ce qu'on a.** La convergence de la série regroupée par $n$ seulement. Chaque $c_n(a,\gamma)$ est un polynôme en $\gamma^{-1}$ de degré $\lfloor n/M\rfloor$. Pour séparer ses termes, il faudrait une borne $|c_n(a,\gamma)|\le C\rho^{-n}$ **uniforme** en $\gamma$ (alors, si $k$ est infini, la norme de Gauss donne la borne terme à terme). Or la constante $C$ provient de la surconvergence sur une courbe particulière, et elle dépend de $\gamma$.
+
+**L'obstacle structurel.** Ces objets ne permettent pas de faire varier $\gamma$ dans une famille analytique. Toute fibre générique d'objet est finie sur le disque en $t$, puisque $B/p$ est fini sur $A_0$ et que l'on applique le théorème de finitude de Monsky–Washnitzer. Il n'existe donc pas d'objet de dimension $2$ qui recouvrirait un ouvert du tube. L'analyticité conjointe doit se déduire d'informations le long de courbes, ce qui demande un argument du type de Hartogs. Nous n'en avons pas ici, et nous ne savons pas si (A) est vraie.
+
+Il y a peut-être un contre-exemple : une section naturelle qui ne soit pas donnée par sa série à la diagonale. Nous n'en avons pas construit. Si (A) est fausse, $\Gamma(h_P^2,\mathcal O_K)$ est plus gros que les fonctions sur le tube, et la ligne $b=0$ de la suite spectrale du § 3 n'est plus le complexe de Čech–Alexander.
+
+| | état |
+|---|---|
+| $\psi$ est une fonction ponctuelle $\psi^{\mathrm{pt}}$ sur le tube (lemmes 1, 2) | établi ici |
+| $\psi^{\mathrm{pt}}(\cdot,c)\in K(c)\langle t\rangle^\dagger$ | établi |
+| analyticité le long de toute courbe-objet, avec le développement de Taylor imposé à la diagonale | établi |
+| analyticité conjointe sur le tube, condition (A) | **ouvert** : il manque une borne uniforme en $\gamma$ |
+| objets non réduits hors de la diagonale | **ouvert** |
