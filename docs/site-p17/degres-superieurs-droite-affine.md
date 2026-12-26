@@ -1116,7 +1116,7 @@ On note $T_2=(\mathbb A^1,W\langle t\rangle^\dagger,b_0=t,u=0)$, la diagonale.
 
 **Pas de but commun.** Un but commun $S$ à $T_1$ et $T_2$ devrait vérifier $U_{0,S}\supset\mathbb A^1\ni0$, ce que la proposition du § 22.2 interdit. La catégorie $C/h_P^2$ n'est donc **pas filtrante**.
 
-**Conséquence.** Un préfaisceau est ind-représentable si et seulement si sa catégorie d'éléments est filtrante (SGA 4, exposé I, 8.3.3, cité de mémoire). La catégorie d'éléments de $h_P^2$ sur $C$, comme celle de $J_0$ sur $C/P$, est $C/h_P^2$. **Ni $h_P^2$ ni $J_0$ ne sont donc ind-représentables.**
+**Conséquence.** Un préfaisceau est ind-représentable si et seulement si sa catégorie d'éléments est filtrante et essentiellement petite (SGA 4, exposé I, théorème 8.3.3, (i) ⇔ (ii), vérifié le 26 décembre 2026 dans l'édition recomposée de l'exposé I, version 71766d9 du 30 juillet 2024 ; la catégorie d'éléments y est notée $C/F$, 8.3.2). Seul le sens (i) ⇒ (ii) sert ici. La catégorie d'éléments de $h_P^2$ sur $C$, comme celle de $J_0$ sur $C/P$, est $C/h_P^2$. **Ni $h_P^2$ ni $J_0$ ne sont donc ind-représentables.**
 
 **Correction au § 9.3.** Le texte donnait pour raison le caractère cofiltrant, qui n'a rien à voir avec la question. La raison est celle-ci : l'absence de but commun, qui tient à ce que $u$ est entier sur $W\langle t\rangle^\dagger_g$ alors que $w^2=p/t$ a un pôle en $0$.
 
@@ -1201,4 +1201,4 @@ Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^
 | numéro de (MW) dans *Formal cohomology I* | **non localisé** (article non lu) |
 | (MW) lui-même | **démontré** (§ 23.2) à partir de (N), (S), (D) et Artin–Rees, localisés chez van der Put (2.2) et Lazda (th. 3.2, lemme 5.2) ; la forme exacte de (D) est supposée |
 | unités $1+pB$ (§ 22.1) | même argument que dans la preuve du lemme 1 de la prépublication arXiv math/0510316 (« A w.c.f.g. algebra over R is a Zariski ring ») |
-| conclusions du § 22 | ne dépendent plus d'un énoncé non localisé, mais de (D) sous la forme ci-dessus, et de SGA 4 I 8.3.3, toujours cité de mémoire |
+| conclusions du § 22 | ne dépendent plus d'un énoncé non localisé, mais de (D) sous la forme ci-dessus, et de SGA 4 I 8.3.3, vérifié depuis (§ 22.3) |
