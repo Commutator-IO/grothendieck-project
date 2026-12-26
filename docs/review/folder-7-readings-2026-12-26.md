@@ -7,7 +7,7 @@ Tick a box when its answer is applied; the transcription then gains a `% Revised
 
 ## 1. What changes a statement
 
-- [ ] 7 p49 batch-03:350 | reading | line 3, « … forte que celle de descente » | « un peu moins forte que celle de descente » (« un peu » in the left margin) | « plus forte que celle de descente » (the earlier reading) | P0
-- [ ] 7 p54 batch-03:502 | reading | the addition between the lines, « Attention, le site n'a … ! » | « pas en général d'objet final » | « pas de générateur d'objet final » (the earlier reading) | P0
-- [ ] 7 p60 batch-03:732 | reading | the addition above the line, after « quasi-cohérents » | « et s'induisent mutuellement » | « et indépendants mutuellement » (the earlier reading) | P0
-- [ ] 7 p71 batch-04:421 | reading | lines 2 and 3, after « une imm. » | « nilp. loc., Y de prés. finie sur S » | another word than « loc. », or « X_0 » for « Y » | P0
+- [x] 7 p49 batch-03:350 | reading | line 3, « … forte que celle de descente » | « un peu moins forte que celle de descente » (« un peu » in the left margin) | « plus forte que celle de descente » (the earlier reading) | P0
+- [x] 7 p54 batch-03:502 | reading | the addition between the lines, « Attention, le site n'a … ! » | « pas en général d'objet final » | « pas de générateur d'objet final » (the earlier reading) | P0
+- [x] 7 p60 batch-03:732 | reading | the addition above the line, after « quasi-cohérents » | « et s'induisent mutuellement » | « et indépendants mutuellement » (the earlier reading) | P0
+- [x] 7 p71 batch-04:421 | reading | lines 2 and 3, after « une imm. » | « nilp. loc., Y de prés. finie sur S » | another word than « loc. », or « X_0 » for « Y » | P0
