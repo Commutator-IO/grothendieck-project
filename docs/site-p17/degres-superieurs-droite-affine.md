@@ -532,3 +532,101 @@ Nous n'avons pas su choisir les $z_i$ de façon à lever ces deux contraintes.
 | (A) ⟺ prolongement naturel de $\psi$ aux polydisques $Q_N=W\langle t,u,h\rangle^\dagger/(u^N-ph)$ | établi |
 | $Q_N$ : objet du site de Zhang (déf. 3.1, 3.7), pas du site de la page | établi |
 | voies essayées : objet unique, Baire sur $O_L$, interpolation par une courbe | échouent (dimension 1 ; continuité en $c$ ; interpolation surconvergente) |
+
+## 14. Prolonger les sections aux polydisques : un théorème local de type Osgood
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **Le prolongement à $Q_N$ n'est pas obtenu.** On obtient un prolongement **local** :
+- une section naturelle sur $h_P^2$ est donnée par une série convergente sur de petits polydisques $D(a,\theta^-)\times\{|u|<R\}$, pour un ensemble dense de centres $a$ ;
+- le passage au global se ramène à une borne **linéaire** sur les degrés de Weierstrass des coefficients formels $a_k$, en **un seul** point résiduel. Cette borne n'est pas démontrée ;
+- même sous cette borne, le rayon en $u$ obtenu n'est pas contrôlé, et la surconvergence en $t$ manque.*
+
+On garde les notations du § 12 : $\Phi=\sum_ka_k(t)u^k$ est la série formelle de $\psi$ à la diagonale, avec $a_k\in K\langle t\rangle^\dagger$, et $r_M=|p|^{1/M}$. On fixe une extension finie **totalement ramifiée** $L/K$, d'uniformisante $\varpi$, de corps résiduel $k$ et d'anneau $O_L$, et l'on note $q=|k|$.
+
+### 14.1 La famille de courbes, et une fonction semi-continue
+
+Pour $(a,\gamma)\in O_L\times O_L^\times$ et $M\ge1$, on pose
+$$E_{a,\gamma}=O_L\langle t,y\rangle^\dagger/(y^M-p\gamma(t-a)),\qquad b_0=t,\quad b_1=t+y.$$
+
+**C'est un objet du site.** Modulo $p$, on obtient $(O_L/p)[t,y]/(y^M)$. Le noyau vers $k[t]$ est engendré par $\varpi$ et $y$, qui sont nilpotents.
+
+**Sa fibre générique est le disque $|y|\le r_M$.** En effet, $t=a+y^M/(p\gamma)$ y est déterminé.
+
+**La fonction $N$.** On a $\psi_E=\sum_ng_n(a,\gamma)y^n$, avec (§ 6.2, § 12)
+$$g_n(a,\gamma)=\sum_{0\le j\le n/M}\frac{a_{n-Mj}^{(j)}(a)}{j!}(p\gamma)^{-j}.$$
+On pose $N(a,\gamma)=\sup_n|g_n(a,\gamma)|r_M^n$. Cette quantité est finie, puisque $\psi_E$ est dague sur le disque.
+
+**$N$ est semi-continue inférieurement.** Chaque $g_n$ est continue en $(a,\gamma)$ : c'est une somme finie de fonctions analytiques. Le sup d'une famille de fonctions continues est semi-continu inférieurement, donc les ensembles $\{N\le C\}$ sont **fermés**.
+
+### 14.2 Baire
+
+L'espace $O_L\times O_L^\times$ est complet, ainsi que toute boule fermée qu'il contient. Il est réunion des fermés $\{N\le C\}$, $C\in\mathbb N$. Par Baire, **toute** boule fermée contient une sous-boule
+$$\Omega'=\{|a-a_0|\le\rho\}\times\{|\gamma-\gamma_0|\le\rho\},\qquad\rho=|\varpi|^s,$$
+sur laquelle $N\le C$.
+
+C'est le point qui échappait au § 11.1, où Baire était sans effet faute de savoir séparer les termes. La séparation se fait au § 14.3 au prix d'une perte exponentielle en le degré, qui se résorbe en réduisant le rayon.
+
+### 14.3 Séparer les termes avec un corps résiduel fini
+
+**Lemme (interpolation).** Soit $Q\in L[z]$ de degré $\le d$, avec $|Q(z)|\le S$ pour tout $z\in O_L$. Alors $\|Q\|_{\mathrm{Gauss}}\le S\,|\varpi|^{-2d}$.
+
+*Preuve.*
+- *Les nœuds.* On interpole $Q$ par Newton aux nœuds $x_n=\sum_i\tau(n_i)\varpi^i$, où $n=\sum_in_iq^i$ est l'écriture de $n$ en base $q$ et où $\tau$ est une section de Teichmüller de $k$. On a $|x_m-x_j|=|\varpi|^{v}$, où $v$ est le premier rang où les chiffres de $m$ et $j$ diffèrent.
+- *Minoration des produits.* Pour $m\le d$, le nombre de $j\le d$, $j\neq m$, qui ont les mêmes $s$ premiers chiffres que $m$ est au plus $d/q^s$, et il est nul dès que $q^s>d$. Donc
+$$\prod_{j\le d,\,j\neq m}|x_m-x_j|\ \ge\ |\varpi|^{d/(q-1)+\log_qd}\ \ge\ |\varpi|^{2d}.$$
+- *Conclusion.* Les différences divisées sont donc $\le S|\varpi|^{-2d}$. La base de Newton $\prod_{j<i}(z-x_j)$ est unitaire et entière, de norme de Gauss $1$. $\square$
+
+**Application.** Sur $\Omega'$, on a $|g_n|\le Cr_M^{-n}$. À $a$ fixé, $g_n$ est un polynôme en $w=\gamma^{-1}$ de degré $d\le n/M$, borné sur les points $L$-rationnels de la boule $|w-w_0|\le\rho$.
+- On applique le lemme à $Q(z)=g_n(w_0+\varpi^sz)$, puis on revient à la variable $w$. Chaque coefficient en $w^j$ vérifie
+$$\Bigl|\frac{a_{n-Mj}^{(j)}(a)}{j!}\Bigr|\,|p|^{-j}\ \le\ C\,r_M^{-n}\,\theta^{-n/M},\qquad\theta=\rho\,|\varpi|^2.$$
+- On pose $k=n-Mj$. Comme $r_M^{-Mj}|p|^j=1$, on obtient
+$$\Bigl|\frac{a_k^{(j)}(a)}{j!}\Bigr|\ \le\ C\,R^{-k}\,\theta^{-j},\qquad R=r_M\theta^{1/M}.$$
+
+Ce sont les coefficients de Taylor de $a_k$ au point $a$. On a donc $\sup_{D(a,\theta^-)}|a_k|\le CR^{-k}$ sur le disque **ouvert** de rayon $\theta$, et **en tous ses points**, pas seulement en ses points $L$-rationnels.
+
+### 14.4 Théorème local (type Osgood)
+
+**Théorème.** Soit $M\ge1$. Il existe un ouvert dense $G\subset O_L$ tel que, pour tout $a_0\in G$, il y ait $\theta\in(0,1)$, $C>0$ et $R=r_M\theta^{1/M}$ vérifiant
+$$\Phi\ \text{converge sur}\ D(a_0,\theta^-)\times\{|u|<R\}.$$
+De plus, $\psi^{\mathrm{pt}}=\Phi$ aux points de ce polydisque qui sont sur des courbes, en particulier aux points algébriques avec $|u|$ assez petit.
+
+Autrement dit, $\psi$ **se prolonge aux petits polydisques** $W\langle (t-a_0)/\varpi^{s'},u/\varpi^{s''}\rangle$. Ce sont des objets du site de Zhang, pas du site de la page. Ils sont centrés en un ensemble dense de points.
+
+*Preuve.* La convergence vient des §§ 14.1–14.3, appliqués à des boules contenues dans une boule arbitraire de $O_L$. L'identification se fait comme à l'étape 4 du § 12 : sur une courbe, $\psi_E$ et $\Phi$ ont la même série de Taylor, qui converge. $\square$
+
+**Ce qui n'est pas uniforme.** Le rayon $\theta$, et par suite $R$, dépendent du centre et de $M$. Le lieu des centres où $\theta\to0$ est un fermé d'intérieur vide, peut-être non vide. C'est le phénomène d'Osgood : la convergence séparée donne la convergence jointe sur un ouvert dense. En analyse complexe, Hartogs enlève ensuite l'ensemble exceptionnel. Ici, sur un corps $p$-adique totalement discontinu, nous n'avons pas d'analogue de Hartogs.
+
+### 14.5 Du local au global : la condition (Z)
+
+Un seul bon centre par disque résiduel suffit, grâce au polygone de Newton.
+
+- *Rappel.* Soit $f\in K\langle t\rangle$ et $a$ entier. On écrit $f(a+z)=\sum_mb_mz^m$. Une translation entière conserve la norme de Gauss, donc $\max_m|b_m|=\|f\|_{\mathrm{Gauss}}$.
+- *Degré de Weierstrass.* On note $w(f,\alpha)$ le plus grand $m$ tel que $|b_m|=\|f\|$. C'est le nombre de zéros de $f$ dans le disque résiduel ouvert $\alpha\ni\bar a$, et il ne dépend que de $\alpha$.
+- *Minoration.* On a $\sup_{|z|<\theta}|f(a+z)|\ge\|f\|\,\theta^{\,w(f,\alpha)}$.
+
+**Corollaire.** Si $a_0\in G$ est dans le disque résiduel $\alpha$, alors
+$$\|a_k\|_{\mathrm{Gauss}}\ \le\ C\,R^{-k}\,\theta^{-w(a_k,\alpha)}.$$
+
+Il suffit donc de la condition :
+
+> **(Z)** Il existe une classe résiduelle $\alpha\in k$ et une constante $c$ telles que $w(a_k,\alpha)\le c\,k$ pour tout $k$.
+
+**Sous (Z).** On a $\|a_k\|\le C(R\theta^c)^{-k}$. Donc $\Phi$ converge sur $\{|t|\le1\}\times\{|u|<R_*\}$, avec $R_*=\sup_MR_M\theta_M^{\,c}>0$, et $\psi^{\mathrm{pt}}=\Phi$ dans ce domaine (§ 12, étape 4). Autrement dit, $\psi$ se prolonge aux **complétés $p$-adiques** $\widehat{Q}_N$, pour les $N$ tels que $|p|^{1/N}<R_*$.
+
+**Ce que (Z) ne donne pas.**
+- *Tous les $N$.* Il faudrait $R_*=1$. Or $\theta_M$, fourni par Baire au niveau $M$, n'est pas contrôlé quand $M$ croît.
+- *$Q_N$ lui-même.* Le prolongement est à $\widehat Q_N$ (algèbre de Tate), et non à $Q_N$ (algèbre dague). Les bornes portent sur le disque fermé $|t|\le1$ et ne disent rien sur $|t|\le1+\varepsilon$ : c'est (A2).
+- *La nécessité.* (Z) n'est pas nécessaire pour (A), puisque (A) ne contraint pas les degrés de Weierstrass. C'est une hypothèse de travail, non une reformulation.
+
+**Pourquoi (Z) n'est pas démontrée.** Les objets « lignes » donnent $\sum_ka_k(t)c^k\in K(c)\langle t\rangle^\dagger$ pour chaque $c$. Mais nous n'avons pas su en tirer un contrôle des zéros de chaque $a_k$ séparément : les compensations entre les $k$ ne sont pas exclues.
+
+### 14.6 Bilan
+
+| | état |
+|---|---|
+| $\{N\le C\}$ fermés ; Baire sur $O_L\times O_L^\times$ ($L$ totalement ramifié) | établi |
+| interpolation sur $O_L$, $k$ fini : perte $\le|\varpi|^{-2d}$ | établi |
+| prolongement de $\psi$ aux petits polydisques $D(a_0,\theta^-)\times\{|u|<R\}$, centres denses (type Osgood) | établi |
+| du local au global : $\|a_k\|\le CR^{-k}\theta^{-w(a_k,\alpha)}$ (polygone de Newton) | établi |
+| (Z) : degrés de Weierstrass linéaires en $k$ en un point résiduel | **ouvert** |
+| sous (Z) : prolongement à $\widehat Q_N$ pour $N$ petit | conditionnel |
+| prolongement à $Q_N$ pour tout $N$, c'est-à-dire (A) | **ouvert** : rayon $R_*<1$ possible ; surconvergence (A2) |
