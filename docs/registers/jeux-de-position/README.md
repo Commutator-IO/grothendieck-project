@@ -57,14 +57,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #362, #393, #427, 26 December 2026);
+Counted from the status table of chapter 1 (GAP #362, #393, #427, #438, 26 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 68 | 29 | 1 | 3 | 9 | 44 | · | · | · | · | · | 86 |
-| **Total** | **29** | **1** | **3** | **9** | **44** | **·** | **·** | **·** | **·** | **·** | **86** |
+| 68 | 33 | 1 | 3 | 6 | 43 | · | · | · | · | · | 86 |
+| **Total** | **33** | **1** | **3** | **6** | **43** | **·** | **·** | **·** | **·** | **·** | **86** |
 
 ## Errata and review
 
