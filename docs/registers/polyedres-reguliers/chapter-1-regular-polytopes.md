@@ -5,7 +5,8 @@ hand, undated (the inventory gives « à partir de 1978 »; the typed university
 among the leaves are of May–July 1978); folder 72, 112 facsimile pages, of which 93 carry his
 mathematics. Lean: `Grothendieck/Geometry/Folder72.lean` (pp. 37–41, 79–105, before this register)
 and `Grothendieck/Geometry/Folder72Continuants.lean` (GAP #346; `page81_fails` added by #350,
-answering the fresh-reader review). Issue #304 (folder 72) and
+answering the fresh-reader review), `Grothendieck/Geometry/Folder72Expansion.lean` (GAP #434:
+the expansion of p. 48, the halves `L'`, the centre on pp. 52–53). Issue #304 (folder 72) and
 #347, method of #203 and #235.
 [Back to the register](README.md).
 
@@ -68,7 +69,7 @@ Lean is *partial*.
 | `τᵢ = id + a'ᵢ ⊗ aᵢ`, centre `hᵢ`, cocentre `Hᵢ`, `λᵢ`, `μᵢ = λᵢ − 1` | pseudo-reflection, its eigenvalue | `Folder72.τ` |
 | `⟨a_{i−1}, a'ᵢ⟩ = 1`, `⟨aᵢ, a'ᵢ⟩ = μᵢ`, `⟨a_{i+1}, a'ᵢ⟩ = βᵢ = αᵢ + 2` | Cartan-type matrix of the string | `Folder72.F` |
 | `s₀ = a₋₁`, `s_{i+1} = τᵢsᵢ`, `aᵢ = s_{i+1} − sᵢ` | vertices of the base flag | `Folder72.e`, `Folder72.sv` |
-| `Lₖ(B₁, …, B_{k−1})`, `L'ₖ` (halved for `k` odd), `ρᵢⱼ` | continuant | `Folder72Continuants.L` |
+| `Lₖ(B₁, …, B_{k−1})`, `L'ₖ` (halved for `k` odd), `ρᵢⱼ` | continuant | `Folder72Continuants.L`, `Folder72Continuants.L'` |
 | `Δₙ(C₀, …, C_{n−1})`, `δₙ(B₀, …)`, `B = β₀ⁿβ₁ⁿ⁻¹⋯β_{n−1}` | tridiagonal determinant | `Folder72Continuants.Δ`, `Folder72Continuants.Bf` |
 | `c̃` (also `σ̃`, `c'`, `π`), `ξᵢ`, `ρ = π(c̃)`, `σ = ξ₀` | centre vector, its coordinates | `Folder72.ct`, `Folder72.ρ` |
 | `f`, `f_V`, `f_E` (`f^ε`), `φ`, `ψ`, `cᵢ = f(aᵢ)` | invariant form, polar form | `Folder72Continuants.fV`, `Folder72Continuants.gramV`, `Folder72Continuants.gramE` |
@@ -143,9 +144,12 @@ bordered form (pp. 48–51), the boxed recursion of p. 51 and its mirror, the co
 the coordinates of `Folder72.lean` (`ξ_eq_L`, `ρ_eq_L`, `σ_eq_L`); the discriminants
 `δ(f_V) = Bρ` and `δ(f_E) = −Bσ` (`disc_V`, `disc_E`). The determinant of p. 56 is written `ρ`;
 it is `(−1)^{n+1}ρ` (`page56_fails`, `det_pairing`; 72.106, *corrected*, a sign that matters
-only for `n` even). The expansion over sets of non-consecutive indices (p. 48, « il n'y a pas de
-cancellation »), the halves `L'` and their congruences, the values `ψ(c̃) = −σπ` and
-`f(c̃) = −σ̃ρ̃`, and the plane `⟨s₀, c̃⟩` (pp. 53–54) are not in Lean.
+only for `n` even). In `Folder72Expansion.lean` (GAP #434): the expansion over sets of
+non-consecutive indices (p. 48; `K_expand`, `Δ_expand`, `L_expand`), the halves `L'` with their
+relations (p. 51) and congruence (p. 50), the values `ψ(c̃) = −σπ` and `f(c̃) = −σ̃ρ̃` (p. 52;
+`psi_ct`, `fE_ct`, over any commutative ring), and the form on the plane `⟨s₀, c̃⟩`,
+`g(λ, μ) = −σλμ − σ'ρ'μ²` (p. 53; `fE_plane`). Not in Lean: the remark « il n'y a pas de
+cancellation », the halved determinants `δ'ₙ`, and the case analysis of `g` (pp. 53–54).
 
 ### V. The dual system (pp. 62–70) and centred computations (pp. 72–77): 72.113–72.139
 
@@ -286,32 +290,32 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.76 | 45 | `Fₙ = 2c₀F_{n−1} − c₁²F_{n−2}`; `F₁ = 2c₀`, `F₂ = c₁(4c₀ − c₁)`, `F₃ = 2c₂(4c₀c₁ − c₀c₂ − c₁²)` | | `Folder72Continuants.Δ_succ_succ`, `Folder72Continuants.Δ_values` | proved | |
 | 72.77 | 46 | a tridiagonal determinant: only `σ` with `σ(i) ∈ {i − 1, i, i + 1}` contribute, products of disjoint transpositions `(i, i+1)`; the formula in the symmetric case `c_{i,i+1} = −c_{i+1}`, `c_{ii} = 2cᵢ` | | `Folder72Continuants.det_tri` | partial | `det_tri` proves the recursion, not the expansion over permutations; the page's bounds float and omit `p = 0`. |
 | 72.78 | 47 | the pairings `⟨aᵢ, a'ⱼ⟩` (`1`, `λⱼ − 1`, `−λⱼ + 1 + αⱼ`, `0`); `a'ⱼ` in the dual bases; `sⱼ = a₋₁ + ⋯ + a_{j−1}` | | `Folder72.box_self`, `Folder72.box_succ`, `Folder72.box_pred`, `Folder72.box_far` | partial | The same coordinates as p. 93. |
-| 72.79 | 47 | `f(Σξᵢaᵢ) = Σ c_{i−1}ξᵢ² − Σ cᵢξᵢξ_{i+1}` | | `Folder72Continuants.gramE` | partial | Taken as the definition of `gramE`. |
+| 72.79 | 47 | `f(Σξᵢaᵢ) = Σ c_{i−1}ξᵢ² − Σ cᵢξᵢξ_{i+1}` | | `Folder72Continuants.gramE`, `Folder72Continuants.fE`, `Folder72Continuants.two_mul_fE` | partial | Taken as the definition of `gramE`; `fE` is the form as written, `two_mul_fE` shows that `gramE` is the matrix of its polar form (GAP #434). |
 | 72.80 | 47 | the coordinates of `c'`: `ξₙ = 1`, `ξ_{n−1} = 2`, `ξ_{n−2} = −(α_{n−1} − 2)`, `ξ_{n−3} = −2(α_{n−1} + α_{n−2})`, `ξ_{n−4} = −4 − 2(α_{n−1} + 2α_{n−2} + α_{n−3}) + α_{n−1}α_{n−3}` (boxed) | reflections | `Folder72Continuants.ξ_eq_L`, `Folder72Continuants.L_two`, `Folder72Continuants.L_three`, `Folder72Continuants.L_four` | proved | |
-| 72.81 | 47 | `π(c') = ρ ∈ ℤ[A]`, `c = c'/ρ`; `f(c') = σ` (his `σ` here), `2f(c') = −ξ₀ξ₋₁`, `ψ(c') = −ξ₀a*₋₁` | | `Folder72Continuants.ρ_eq_L` | partial | `ρ = π(c̃)` is in Lean; `f(c̃)`, `ψ(c̃)` are not. |
+| 72.81 | 47 | `π(c') = ρ ∈ ℤ[A]`, `c = c'/ρ`; `f(c') = σ` (his `σ` here), `2f(c') = −ξ₀ξ₋₁`, `ψ(c') = −ξ₀a*₋₁` | | `Folder72Continuants.ρ_eq_L`, `Folder72Continuants.psi_ct`, `Folder72Continuants.two_mul_fE_ct`, `Folder72Continuants.σ_eq_L`, `Folder72Continuants.fE_smul` | proved | Reflections (`λᵢ = −1`, as the page says). `ψ(c') = −ξ₀a*₋₁` is `psi_ct`, `2f(c') = −ξ₀ξ₋₁` is `two_mul_fE_ct` (`ξ₀ = σ_eq_L`, `ξ₋₁ = ρ`), `f(c) = σ/ρ²` follows from `fE_smul`; `ρ, σ ∈ ℤ[A]` are continuants (GAP #434). His `σ` here is `f(c')`, the `−σ'ρ'` of p. 52. |
 | 72.82 | 48 | `Δ_{n+2}(0, 1, c₀, …)` = the determinant of order `n` | | `Folder72Continuants.disc_E` | proved | `= −Δₙ`; a blot may cover the sign. |
 | 72.83 | 48 | boxed: `Δₙ(C₀, …) = 2C₀Δ_{n−1}(C₁, …) − C₁²Δ_{n−2}(C₂, …)` | | `Folder72Continuants.Δ_succ_succ` | proved | |
-| 72.84 | 48 | `Δ'ₙ` (halved for `n` odd), `δₙ`, `δ'ₙ`; `Δ'ₙ = C_{n−1}Δ̄'ₙ`; `Δ₁, Δ₂, Δ₃`, `Δ'₃`, `Δ̄'₃` | | `Folder72Continuants.Δ_values` | partial | The halved versions are not in Lean. |
-| 72.85 | 48 | `Δₙ = Σ_p (−1)^p 2^{n−2p} Σ ∏_{J'} Cᵢ ∏_{J''} Cⱼ²` over `p` disjoint pairs; margin « Il n'y a pas de cancellation de termes » | | — | not formalised | |
-| 72.86 | 48 | `δₙ(B₀, …) = B₀ⁿB₁ⁿ⁻¹⋯B_{n−1} L_{n−1}(B₁, …, B_{n−1})`, `L_{n−1} = Σ (−1)^p 2^{n−2p} Σ_{J} B_J` over sets without consecutive integers | | `Folder72Continuants.Δ_cprod` | partial | The factorisation is proved; the expansion is not. `L_{n−1}` here is the `Lₙ` of pp. 50–51 (leading term `2ⁿ`): index slip; the second transcription is unsure between them. |
+| 72.84 | 48 | `Δ'ₙ` (halved for `n` odd), `δₙ`, `δ'ₙ`; `Δ'ₙ = C_{n−1}Δ̄'ₙ`; `Δ₁, Δ₂, Δ₃`, `Δ'₃`, `Δ̄'₃` | | `Folder72Continuants.Δ_values`, `Folder72Continuants.L'`, `Folder72Continuants.two_mul_L'_odd` | partial | The halved determinants `Δ'ₙ`, `δ'ₙ` are not in Lean; the halves `L'` of the continuants are (GAP #434). |
+| 72.85 | 48 | `Δₙ = Σ_p (−1)^p 2^{n−2p} Σ ∏_{J'} Cᵢ ∏_{J''} Cⱼ²` over `p` disjoint pairs; margin « Il n'y a pas de cancellation de termes » | | `Folder72Continuants.Δ_expand`, `Folder72Continuants.K_expand` | partial | The expansion is proved for every `n` over any commutative ring (GAP #434); the margin (the monomials are distinct) is not stated. |
+| 72.86 | 48 | `δₙ(B₀, …) = B₀ⁿB₁ⁿ⁻¹⋯B_{n−1} L_{n−1}(B₁, …, B_{n−1})`, `L_{n−1} = Σ (−1)^p 2^{n−2p} Σ_{J} B_J` over sets without consecutive integers | | `Folder72Continuants.Δ_cprod`, `Folder72Continuants.L_expand` | proved | The expansion is `L_expand` (GAP #434). `L_{n−1}` here is the `Lₙ` of pp. 50–51 (leading term `2ⁿ`): index slip; the second transcription is unsure between them. |
 | 72.87 | 49 | `L₁ = 2`, `L'₁ = 1`, `L₂ = 4 − B₁ = −(α₁ − 2)`, `L₃ = 8 − 2(B₁ + B₂)`, `L₄ = (α₁ − 2)(α₃ − 2) − 4(α₂ + 2)` | | `Folder72Continuants.L_one`, `Folder72Continuants.L_two`, `Folder72Continuants.L_three`, `Folder72Continuants.L_four` | proved | The term « `B₃B₄` » subtracted in `L₄` does not exist; the result keeps exactly `B₁B₃`. |
 | 72.88 | 49 | NB: `L_{n−1}(B₁, …, B_{n−1}) = L_{n−1}(B_{n−1}, …, B₁)` | | `Folder72Continuants.L_symm` | proved | |
 | 72.89 | 49 | bordered: `Δ_{n+1}(1, c₀, …) = 2Δₙ − c₀²Δ_{n−1} = δ_{n+1}(1, B₀, …) = B₀ⁿ⋯B_{n−1}L_{n+1}(B₀, …, B_{n−1})` | | `Folder72Continuants.Δ_bordered`, `Folder72Continuants.Δ_succ_succ` | proved | |
 | 72.90 | 49 | `δ₂(1, B₀) = 4 − α₀²`, `δ'₃(1, B₀, B₁) = −B₀²B₁(α₀ + α₁)`, `δ₄(1, B₀, B₁, B₂) = B₀³B₁²B₂[(α₀ − 2)(α₂ − 2) − 4(α₁ + 2)]` | | `Folder72Continuants.Δ_bordered`, `Folder72Continuants.L_two`, `Folder72Continuants.L_three`, `Folder72Continuants.L_four` | proved | `δ'₃` is half of `δ₃`. |
-| 72.91 | 50 | `δₙ = B Lₙ(B₁, …)`, `δ_{n+1}(1, B₀, …) = B L_{n+1}(B₀, …)`, and the primed forms | | `Folder72Continuants.Δ_cprod`, `Folder72Continuants.Δ_bordered` | partial | Primed forms not in Lean. |
+| 72.91 | 50 | `δₙ = B Lₙ(B₁, …)`, `δ_{n+1}(1, B₀, …) = B L_{n+1}(B₀, …)`, and the primed forms | | `Folder72Continuants.Δ_cprod`, `Folder72Continuants.Δ_bordered`, `Folder72Continuants.L'` | partial | Primed forms not in Lean (`δ'ₙ` is not defined; `L'` is, GAP #434). |
 | 72.92 | 50 | `L_{2m}(B₁, …, B_{2m−1}) ≡ B₁B₃⋯B_{2m−1} mod 2` | | `Folder72Continuants.L_even_mod_two` | proved | |
-| 72.93 | 50 | `L'_{2m+1} ≡ (B₂B₄⋯B_{2m} + B₁B₃⋯B_{2m−1}) + Σ (B₁⋯B_{2i−1})(B_{2i+2}⋯B_{2m})` mod 2 | | — | not formalised | Halves not in Lean. |
+| 72.93 | 50 | `L'_{2m+1} ≡ (B₂B₄⋯B_{2m} + B₁B₃⋯B_{2m−1}) + Σ (B₁⋯B_{2i−1})(B_{2i+2}⋯B_{2m})` mod 2 | | `Folder72Continuants.L'_odd_mod_two` | proved | The `m + 1` sets of `m` non-consecutive indices of `[1, 2m]` (GAP #434). |
 | 72.94 | 50 | `δ'_{2m} ≡` a square, `δ'_{2m+1}`, `δ_{2m+2}(1, …) ≡` a square mod 2 | | `Folder72Continuants.L_even_mod_two`, `Folder72Continuants.Δ_cprod` | partial | The square from the two lemmas by hand; the line `δ'_{2m+1}` has the arguments of `δ'_{2m+1}(1, B₀, …)`. |
 | 72.95 | 51 | `δₙ = B[2L_{n−1}(B₂, …) − B₁L_{n−2}(B₃, …)]` and boxed `Lₙ(B₁, …) = 2L_{n−1}(B₂, …) − B₁L_{n−2}(B₃, …)` | | `Folder72Continuants.L_succ_succ`, `Folder72Continuants.Δ_cprod` | proved | |
-| 72.96 | 51 | `L'_{2m} = 4L'_{2m−1}(B₂, …) − B₁L_{2m−2}(B₃, …)`, `L'_{2m+1} = L_{2m}(B₂, …) − B₁L'_{2m−1}(B₃, …)` | | — | not formalised | Halves. |
+| 72.96 | 51 | `L'_{2m} = 4L'_{2m−1}(B₂, …) − B₁L_{2m−2}(B₃, …)`, `L'_{2m+1} = L_{2m}(B₂, …) − B₁L'_{2m−1}(B₃, …)` | | `Folder72Continuants.L'_even_rec`, `Folder72Continuants.L'_odd_rec` | proved | GAP #434. |
 | 72.97 | 51 | `c̃`: `ξₙ = 1`, `ξ_{n−1} = 2`, `ξ_{i−1} = 2ξᵢ − βᵢξ_{i+1}`; `ξ_{n−2} = 4 − β_{n−1}`, `ξ_{n−3} = 8 − 2(β_{n−1} + β_{n−2})`; boxed `ξ_{n−i} = Lᵢ(β_{n−1}, …, β_{n−i+1})` | reflections | `Folder72Continuants.ξ_eq_L`, `Folder72.y_rec`, `Folder72Continuants.L_succ_succ'` | proved | In the coordinates of `Folder72.lean` (index `k` there is `ξ_{k−1}`). |
 | 72.98 | 51 | `ρ = ξ₋₁ = π(c̃) = L_{n+1}(β_{n−1}, …, β₀) = L_{n+1}(β₀, …, β_{n−1})`; `σ = ξ₀ = −φ(c̃, a₋₁) = Lₙ(β₁, …, β_{n−1})` | reflections | `Folder72Continuants.ρ_eq_L`, `Folder72Continuants.σ_eq_L`, `Folder72Continuants.L_symm` | proved | |
 | 72.99 | 52 | `δ_ε = Bσ`, `δ_V = Bρ`, `δ'_ε = Bσ'`, `δ'_V = Bρ'` | | `Folder72Continuants.disc_V`, `Folder72Continuants.disc_E` | proved | `δ(f_E) = −Bσ` (p. 45); p. 52 drops the minus sign that p. 45 writes (`δ(f) = −Fₙ`). Not a convention: the signed discriminant of a form of rank `n + 2` would carry `(−1)^{(n+2)(n+1)/2}`, which depends on `n` mod 4. A misprint (errata); what the folder uses, that `δ_ε` is a unit iff `Bσ` is, does not see the sign. Halves not in Lean. |
-| 72.100 | 52 | `c' = 2c = c̃/ρ'` (`n` even), `2c̃/ρ` (`n` odd); `ψ(c̃) = −σπ`; `f(c̃) = −½σρ = −σ'ρ'`; `f(c') = −σ'/ρ'` | | — | not formalised | |
+| 72.100 | 52 | `c' = 2c = c̃/ρ'` (`n` even), `2c̃/ρ` (`n` odd); `ψ(c̃) = −σπ`; `f(c̃) = −½σρ = −σ'ρ'`; `f(c') = −σ'/ρ'` | reflections | `Folder72Continuants.psi_ct`, `Folder72Continuants.fE_ct`, `Folder72Continuants.fE_c'`, `Folder72Continuants.two_mul_L'_odd`, `Folder72Continuants.L'_even` | proved | `f(c̃) = −σ'ρ'` over any commutative ring (the division by `2` done in `ℤ[β]`); `ρ = 2ρ'` for `n` even and `ρ' = ρ` for `n` odd give the two forms of `c'` (GAP #434). |
 | 72.101 | 52 | `f_ε` smooth ⇔ `βᵢ` and `σ'` inv. (⇔, if 2 inv. or `n` even, `ψ(c̃) ≠ 0`); `f_V` smooth ⇔ `βᵢ` and `ρ'` inv. (⇔ `π(c̃) ≠ 0` …); birégulier ⇔ `βᵢ` and `f(c̃)` inv. | | `Folder72Continuants.disc_V`, `Folder72Continuants.disc_E` | partial | Smoothness through half-discriminants, not in Mathlib. « birégulier » read with doubt. |
 | 72.102 | 53 | antipodism `a = −id + π ⊗ c'`, defined iff `ρ'` inv.; `⟨c', π⟩ = 2`, so `−a` a reflection except char. 2 with `n` odd; commutes with the `τᵢ`, fixes `c'`; `a(s₀) = c' − s₀ = s̃₀` | | — | not formalised | |
 | 72.103 | 53 | NB: fixed points of `a` in `E`: the line of `c'` (2 inv.), `V` (char. 2); in `P(E)`: `P(V) ∪ {c'}`; `s₀ ≠ s̃₀` | | — | not formalised | |
-| 72.104 | 53–54 | `g(λ, μ) = f(λs₀ + μc̃) = −σλμ − σ'ρ'μ²`; 1) `n` even: `= 0` iff `σ = 0`; `≠ 0` on fibres ⇔ `σ` inv. ⇔ `Q_X ∩ D₀` étale of degree 2 ⇔ `Q_X ⊅ D₀` ⇔ `ψ(c̃) ≠ 0`; margin: zeros `∥ (−ρ', 1)`, `s̃₀` | | — | not formalised | |
+| 72.104 | 53–54 | `g(λ, μ) = f(λs₀ + μc̃) = −σλμ − σ'ρ'μ²`; 1) `n` even: `= 0` iff `σ = 0`; `≠ 0` on fibres ⇔ `σ` inv. ⇔ `Q_X ∩ D₀` étale of degree 2 ⇔ `Q_X ⊅ D₀` ⇔ `ψ(c̃) ≠ 0`; margin: zeros `∥ (−ρ', 1)`, `s̃₀` | | `Folder72Continuants.fE_plane` | partial | `g(λ, μ) = −σλμ − σ'ρ'μ²` is proved (GAP #434); the case 1) and the étale cover are not formalised. |
 | 72.105 | 54 | A) 2 inv.: the same with `ρ/2`, the second zero `a s₀`; B) char. 2: `g = σ'ρ'μ²`, `≡ 0` iff `σ'ρ' = 0`, `≠ 0` iff `σ'`, `ρ'` inv.; `D₀` tangent to `Q_X` | | — | not formalised | The struck paragraph at the bottom is outside the count. |
 | 72.106 | 56 | the determinant of the tridiagonal matrix (`−2` on the diagonal, `1`, `βᵢ`) is `L_{n+1}(β₀, …, β_{n−1}) = ρ` | | `Folder72Continuants.page56_fails`, `Folder72Continuants.det_pairing` | corrected | It is `(−1)^{n+1}ρ` (`n = 2`, `β = 0`: `−8 ≠ 8`). Both transcriptions. |
 | 72.107 | 56 | `V → V' → V^∨`: `aᵢ ↦ (β₀⋯β_{i−1})a'ᵢ ↦ cᵢ(a*_{i−1} − 2a*ᵢ + βᵢa*_{i+1})`; the factor `β₀ⁿβ₁ⁿ⁻¹⋯β_{n−1}` | | `Folder72Continuants.disc_V` | partial | |
