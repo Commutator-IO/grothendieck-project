@@ -330,6 +330,14 @@ const DRAFTS: ArticleItem[] = [
     pdf: '/article/grothendieck-dualities.pdf',
     src: 'docs/dualities/article.tex',
   },
+  {
+    id: 'article-dagger-automorphisms',
+    title: 'The abelianisation of the group of overconvergent automorphisms of a punctured line lifting the identity',
+    lang: 'English',
+    what: "Draft, unchecked by a specialist. Not a reading of the archive: the question arose in the computation of the degree-2 cohomology of the site of folder 7, p. 17, where characters of this group parametrise candidate classes. For p odd and V the affine line minus r rational points, the automorphisms of the dagger algebra of V that are the identity modulo p have commutator subgroup the automorphisms that are the identity modulo p², each a product of max(r+1, 2) commutators, so the abelianisation is O(V) and no homomorphism to a group without p-torsion is non-trivial, continuous or not; for the stabiliser of a rational point, every such character factors through the derivative there. The proof is a Newton step without loss of radius, a p-adic analogue of Herman's theorem on diffeomorphisms of the torus. Reviewed on 26 December 2026 by an adversarial AI reader, who checked every inequality and found no mathematical error, only wording, notation and citations to fix. Produced with AI assistance; no priority claimed, the statements may be known.",
+    pdf: '/article/grothendieck-dagger-automorphisms.pdf',
+    src: 'docs/dagger-automorphisms/article.tex',
+  },
 ];
 
 const link = 'font-medium text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-brand-700';

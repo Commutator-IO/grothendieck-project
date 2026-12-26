@@ -1,0 +1,479 @@
+% The abelianisation of the group of automorphisms of W<t,(t-c_i)^{-1}>^dagger lifting the identity: [G,G] = G^(2) for p odd, by a Newton step without loss.
+% Compile: tectonic -X compile article.tex
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\dd}[1]{\partial^{[#1]}}
+\newcommand{\Adag}{A^{\dagger}}
+\newcommand{\ab}{\mathrm{ab}}
+
+\title[Abelianisation of dagger automorphisms]{The abelianisation of the group of overconvergent automorphisms of a punctured line lifting the identity}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\email{michel@commutator.io}
+\thanks{ORCID 0009-0002-8304-0683.}
+\date{26 December 2026}
+\subjclass[2020]{20E36; 14G22, 20F12, 37P20}
+\keywords{overconvergent functions, dagger algebra, automorphism group, abelianisation, commutator subgroup, commutator width, $p$-adic Newton method, Grothendieck}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $k$ be a perfect field of odd characteristic $p$, $W=W(k)$, and $V$ the affine line over $k$ with finitely many $k$-rational points removed. Let $\Adag$ be the ring of overconvergent functions on a lift of $V$ to $W$ (the weak completion of $W[t,(t-c_1)^{-1},\dots,(t-c_r)^{-1}]$), and $G_V$ the group of $W$-algebra automorphisms of $\Adag$ that reduce to the identity modulo $p$. The group $G_V$ is filtered by the subgroups $G_V^{(n)}$ of automorphisms that are the identity modulo $p^n$, and $G_V/G_V^{(2)}$ is the additive group of $\cO(V)$. We prove that the commutator subgroup of $G_V$ is exactly $G_V^{(2)}$, and that every element of $G_V^{(2)}$ is a product of $\max(r+1,2)$ commutators, one factor of each being a fixed translation or homothety. Hence $G_V^{\ab}\cong(\cO(V),+)$, and every homomorphism from $G_V$ to an abelian group without $p$-torsion is trivial, without any continuity assumption. For the stabiliser $G_{V,u}$ of a rational point $u$ we prove $G_{V,u}^{\ab}\cong(1+pW)\times\{\varphi\in\cO(V):\varphi(\bar u)=\varphi'(\bar u)=0\}$, the first factor being the multiplier $\sigma\mapsto\sigma'(u)$. The proof is a Newton iteration on a fixed affinoid, which loses no radius because divided derivatives are bounded on $p$-adic affinoids; it plays the part of the implicit function theorems used for real diffeomorphism groups. For $p=2$ the graded argument fails, and we show that the commutator subgroup is then strictly smaller than $G_V^{(2)}$ when $V$ is the affine line. The question comes from a computation on a site sketched by Grothendieck in his Montpellier notes; no specialist has checked the proofs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $p$ be a prime, $k$ a perfect field of characteristic $p$, $W=W(k)$ its ring of Witt vectors and $K=W[1/p]$, with the absolute value normalised by $|p|=p^{-1}$. Fix $r\ge0$ and $c_1,\dots,c_r\in W$ whose reductions $\bar c_1,\dots,\bar c_r\in k$ are pairwise distinct, and put
+\[
+V=\mathbb A^1_k\smallsetminus\{\bar c_1,\dots,\bar c_r\},\qquad \cO(V)=k\bigl[t,(t-\bar c_1)^{-1},\dots,(t-\bar c_r)^{-1}\bigr],\qquad s_i=t-c_i .
+\]
+Let $\Adag$ be the ring of series
+\begin{equation}\label{eq:series}
+f=\sum_{n\ge0}a_nt^n+\sum_{i=1}^r\sum_{m\ge1}b_{i,m}s_i^{-m},\qquad a_n,b_{i,m}\in W,
+\end{equation}
+for which there is $\rho>1$ with $|a_n|\rho^n\to0$ and $|b_{i,m}|\rho^m\to0$. By partial fractions it is the weak completion of $W[t,s_1^{-1},\dots,s_r^{-1}]$, and $\Adag/p\Adag=\cO(V)$ (Section~\ref{sec:setting}). Let $G_V$ be the group of $W$-algebra automorphisms of $\Adag$ that reduce to the identity of $\cO(V)$ modulo $p$, and $G_V^{(n)}$ the normal subgroup of those that reduce to the identity modulo $p^n$. An element of $G_V$ is determined by the image $t+pv$ of $t$, and every $v\in\Adag$ occurs (Proposition~\ref{prop:group}). The map $t+pv\mapsto\bar v$ is a surjective homomorphism $G_V\to(\cO(V),+)$ with kernel $G_V^{(2)}$, so the commutator subgroup $[G_V,G_V]$ is contained in $G_V^{(2)}$. Our first result is that it is equal to it.
+
+\begin{theoremA}
+Let $p$ be odd. Put $\gamma=1+p$, let $\cC=\{c_1,\dots,c_r\}$ if $r\ge1$ and $\cC=\{0\}$ if $r=0$, and let $\alpha_\infty$ and $\alpha_c$ \textup{(}$c\in\cC$\textup{)} be the automorphisms with $\alpha_\infty(t)=t+p$ and $\alpha_c(t)=c+\gamma(t-c)$.
+\begin{enumerate}
+\item Every element of $G_V^{(2)}$ is a product $[\alpha_\infty,\beta_\infty]\prod_{c\in\cC}[\alpha_c,\beta_c]$ of $\max(r+1,2)$ commutators, with $\beta_\infty,\beta_c\in G_V$.
+\item $[G_V,G_V]=G_V^{(2)}$, and $t+pv\mapsto\bar v$ induces an isomorphism $G_V^{\ab}\cong(\cO(V),+)$.
+\item Every homomorphism from $G_V$ to an abelian group without elements of order $p$ is trivial. In particular $\operatorname{Hom}(G_V,K)=0$, for abstract homomorphisms.
+\end{enumerate}
+\end{theoremA}
+
+For a point $u\in W$ whose reduction $\bar u$ lies in $V$, let $G_{V,u}$ be the stabiliser of $u$: the automorphisms $\sigma$ with $\sigma(t)(u)=u$. The multiplier $\chi_u(\sigma)=\sigma(t)'(u)$ is a homomorphism $G_{V,u}\to1+pW$, which is onto, and we write $N_u$ for its kernel. Put $\cO(V)_{\bar u,2}=\{\varphi\in\cO(V):\varphi(\bar u)=\varphi'(\bar u)=0\}$.
+
+\begin{theoremB}
+Let $p$ be odd and $u\in W$ with $\bar u\in V$.
+\begin{enumerate}
+\item Every element of $N_u\cap G_V^{(2)}$ is a product of $r+2$ commutators $[\alpha,\beta]$ with $\alpha\in G_{V,u}$ an explicit homography \textup{(}\ref{eq:alphaz}\textup{)} and $\beta\in N_u$.
+\item $[G_{V,u},G_{V,u}]=N_u\cap G_V^{(2)}$, and $\sigma\mapsto\bigl(\chi_u(\sigma),\,\bar v-\bar v'(\bar u)(t-\bar u)\bigr)$, for $\sigma(t)=t+pv$, induces an isomorphism
+\[
+G_{V,u}^{\ab}\;\cong\;(1+pW)\times\cO(V)_{\bar u,2}.
+\]
+\item Every homomorphism from $G_{V,u}$ to an abelian group without elements of order $p$ factors through the multiplier $\chi_u$.
+\end{enumerate}
+\end{theoremB}
+
+Since $\log\colon1+pW\to pW$ is an isomorphism for $p$ odd, the torsion-free quotient of $G_{V,u}^{\ab}$ is the logarithm of the multiplier, and the rest is an $\mathbb F_p$-vector space.
+
+\subsection*{The method}
+The obvious first step is graded. Write an element of $G_V^{(n)}$ as $t+p^nv$. The commutator of $t+p^iu$ and $t+p^jv$ is $t+p^{i+j}(u'v-uv')$ modulo $p^{i+j+1}$ (Lemma~\ref{lem:bracket}), the bracket of the vector fields $u\partial$ and $v\partial$. The fields $\partial$, $(t-c)\partial$ come from $\alpha_\infty$, $\alpha_c$, and $[\partial,t^{n+1}\partial]=(n+1)t^n\partial$, $[(t-c)\partial,(t-c)^n\partial]=(n-1)(t-c)^n\partial$: for $p$ odd one of $n\pm1$ is a unit, and the Lie algebra $\cO(V)\partial$ is perfect at every level. Iterating gives an infinite product of commutators, which an abstract homomorphism does not see. One needs a finite product, with equality.
+
+We obtain it by solving $\prod_j[\alpha_j,t+v_j]=t+w$ for the unknowns $v_j$ by a contraction on a fixed affinoid $X_\rho=\{|t|\le\rho,\ |t-c_i|\ge1/\rho\}$ with $\rho>1$ close to $1$. On $X_\rho$ the divided derivatives $\partial^k/k!$ have norm at most $\rho^k$ (Lemma~\ref{lem:derivatives}), with no loss of radius of Cauchy type. This is where the $p$-adic case differs from the real one, where perfection of diffeomorphism groups rests on Nash--Moser type implicit function theorems \cite{herman}. The linearised operator has an explicit bounded right inverse, built from the translation and the homotheties centred at the holes, which divides only by $p$-adic units because $p$ is odd (Section~\ref{sec:inverse}). The quadratic remainder is small enough that a single contraction converges on $X_\rho$ itself, so that the solution is overconvergent and the product is exact (Section~\ref{sec:proofA}). For Theorem~B the coordinate $z=1/(t-u)$ moves $u$ to $\infty$ and turns the stabiliser into the same problem, the constants taking the place of the polynomial part (Section~\ref{sec:stabiliser}).
+
+For $p=2$ the bracket $[t^i\partial,t^j\partial]=(j-i)t^{i+j-1}\partial$ vanishes modulo $2$ when $i+j$ is even, and the graded image of $[G_V,G_V]$ in $G_V^{(2)}/G_V^{(3)}$ misses $t^n$ for $n$ odd when $V=\mathbb A^1_k$ (Proposition~\ref{prop:p2}). We do not know whether $\operatorname{Hom}(G_V,K)$ vanishes for $p=2$; it vanishes on the congruence group of homographies for every $p$ (Proposition~\ref{prop:mobius}).
+
+\subsection*{Origin}
+Folder~7 of the Montpellier fonds of Grothendieck's manuscripts sketches, on page~17, a site whose objects are open subsets of a variety in characteristic $p$ together with weakly complete lifts of their rings. In computing the cohomology of the structure sheaf of that site on $\mathbb A^1$ in degree two, we were led to ask whether every homomorphism $G_V\to K$ vanishes; Theorem~A answers it for $p$ odd. Nothing below depends on that computation, and we make no claim about the site.
+
+\subsection*{Status}
+We give complete proofs, but no specialist has checked them. We searched the literature (Section~\ref{sec:literature}) and did not find these statements; they may nevertheless be known.
+
+\section{The algebra and the group}\label{sec:setting}
+
+Let $\Omega$ be the completion of an algebraic closure of $K$. Its residue field is an algebraic closure of $k$, hence infinite, and $|\Omega^\times|=p^{\Q}$. Put $\cR=\{\rho\in p^{\Q}:\rho>1\}$. For $c\in W$ write $s_c=t-c$, so that $s_i=s_{c_i}$.
+
+\subsection{Affinoid algebras}
+For real $\rho\ge1$ let $A_\rho$ be the set of series \eqref{eq:series} with coefficients in $K$ such that $|a_n|\rho^n\to0$ and $|b_{i,m}|\rho^m\to0$, normed by
+\[
+\nrm f_\rho=\max\Bigl(\sup_n|a_n|\rho^n,\ \sup_{i,m}|b_{i,m}|\rho^m\Bigr).
+\]
+It is a $K$-Banach space, and $A_\rho\subset A_{\rho'}$ with $\nrm\cdot_{\rho'}\le\nrm\cdot_\rho$ for $1\le\rho'\le\rho$. Let
+\[
+X_\rho=\{x\in\Omega:\ |x|\le\rho,\ |x-c_i|\ge1/\rho\ (1\le i\le r)\}.
+\]
+Each $f\in A_\rho$ defines a function $x\mapsto f(x)$ on $X_\rho$, and $|f(x)|\le\nrm f_\rho$.
+
+\begin{lemma}\label{lem:affinoid}
+\leavevmode
+\begin{enumerate}
+\item For $\rho\in\cR$ and $f\in A_\rho$, $\nrm f_\rho=\sup_{x\in X_\rho}|f(x)|$. In particular $f$ is determined by its values.
+\item For $\rho\ge1$, $A_\rho$ is closed under pointwise product, and $\nrm{fg}_\rho\le\nrm f_\rho\nrm g_\rho$.
+\item If $f\in A_{\rho_1}$, the function $\rho\mapsto\nrm f_\rho$ is continuous on $[1,\rho_1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $C=\{|x|=\rho\}$, which lies in $X_\rho$ because $|x-c_i|=\rho$ there. On $C$ we have $s_i^{-m}=x^{-m}(1-c_i/x)^{-m}=\sum_{j\ge m}\binom{j-1}{m-1}c_i^{j-m}x^{-j}$, with $|c_i/x|<1$. Rearranging, which is allowed because the double family is summable, $f$ is on $C$ a Laurent series $\sum_{n\in\Z}e_nx^n$ with $e_n=a_n$ for $n\ge0$ and $|e_n|\rho^n\to0$ as $|n|\to\infty$. For such a series $\sup_C|e(x)|=\max_n|e_n|\rho^n$: choose $\pi\in\Omega$ with $|\pi|=\rho$, scale so that $\max|e_n\pi^n|=1$, and note that the reduction of $\sum e_n\pi^nX^n$ is a nonzero Laurent polynomial over the infinite residue field, which therefore does not vanish at some unit $\xi$; then $|e(\pi\xi)|=1$. Hence $\sup_{X_\rho}|f|\ge\max_n|a_n|\rho^n$. Similarly, the circle $C_i=\{|x-c_i|=1/\rho\}$ lies in $X_\rho$ (there $|x|\le1$ and $|x-c_j|=|c_i-c_j|=1$ for $j\ne i$), and on it the polynomial part and the polar parts at $c_j\ne c_i$ expand in nonnegative powers of $s_i$, since $(s_i+c_i-c_j)^{-m}=(c_i-c_j)^{-m}(1+s_i/(c_i-c_j))^{-m}$ has integral coefficients. So $f$ is on $C_i$ a Laurent series in $s_i$ whose negative coefficients are the $b_{i,m}$, and $\sup_{X_\rho}|f|\ge\max_m|b_{i,m}|\rho^m$. The reverse inequality is termwise.
+
+(2) The products of the monomials $t^n$, $s_i^{-m}$ are integral combinations of monomials: $t^ns_i^{-m}=\sum_{j\le n}\binom nj c_i^{n-j}s_i^{j-m}$, where $s_i^{j-m}$ for $j\ge m$ is a polynomial in $t$ of degree $j-m$ with integral coefficients; and for $i\ne j$, $s_i^{-1}s_j^{-1}=(c_i-c_j)^{-1}(s_i^{-1}-s_j^{-1})$ with $c_i-c_j$ a unit, so by induction $s_i^{-m}s_j^{-m'}$ is an integral combination of $s_i^{-a}$, $a\le m$, and $s_j^{-b}$, $b\le m'$. In each case the norm of the product is at most the product of the norms. The double series for $fg$ therefore converges in $A_\rho$, with the stated bound, and it gives the pointwise product.
+
+(3) Given $\varepsilon>0$ and $\rho_2\in(\rho,\rho_1)$, all but finitely many terms satisfy $|a_n|\rho_2^n<\varepsilon$, $|b_{i,m}|\rho_2^m<\varepsilon$, so near $\rho$ the norm is, up to $\varepsilon$, a maximum of finitely many continuous functions.
+\end{proof}
+
+Let $\Adag\subset\bigcup_{\rho>1}A_\rho$ be the subset of series with all coefficients in $W$, that is with $\nrm f_1\le1$. By Lemma~\ref{lem:affinoid}(2) it is a ring. It contains $W[t,s_1^{-1},\dots,s_r^{-1}]$ by partial fractions, and a series in $\Adag$ has only finitely many coefficients outside $p^nW$, so
+\[
+\Adag=W[t,s_1^{-1},\dots,s_r^{-1}]+p^n\Adag,\qquad \Adag/p^n\Adag=(W/p^n)[t,s_1^{-1},\dots,s_r^{-1}].
+\]
+In particular $\Adag/p\Adag=\cO(V)$. Since $K$ is unramified, $|K^\times|=p^{\Z}$, so for $f\in\Adag$ we have $f\in p^n\Adag$ if and only if $\nrm f_1\le|p|^n$, and an element $f\in A_\rho$ ($\rho>1$) with $\nrm f_1<1$ lies in $p\Adag$. We use this rounding repeatedly.
+
+\subsection{Derivatives and Taylor expansion}
+Let $\partial=d/dt$ and $\dd k=\partial^k/k!$, acting termwise. On monomials, $\dd kt^n=\binom nkt^{n-k}$ and $\dd ks_i^{-m}=(-1)^k\binom{m+k-1}{k}s_i^{-m-k}$, with integral coefficients.
+
+\begin{lemma}\label{lem:derivatives}
+Let $\rho\in\cR$, $f\in A_\rho$, $k\ge0$ and $c\in W$. Then $\dd kf$ and $s_c^k\dd kf$ lie in $A_\rho$, and
+\[
+\nrm{\dd kf}_\rho\le\rho^k\nrm f_\rho,\qquad \nrm{s_c^k\dd kf}_\rho\le\rho^k\nrm f_\rho .
+\]
+\end{lemma}
+
+\begin{proof}
+Both bounds may be checked on the polynomial part and on each polar part separately, since the norm is the maximum of the norms of the parts. On the polynomial part, $\dd k$ lowers degrees, so $\nrm{\dd kP}_\rho\le\rho^{-k}\nrm P_\rho$. Expanding $P$ in powers of $s_c$ does not change its norm, because $t\mapsto t-c$ is a bijection of the disc $|x|\le\rho$ and the norm is the supremum there; and $s_c^k\dd ks_c^n=\binom nks_c^n$, so $\nrm{s_c^k\dd kP}_\rho\le\nrm P_\rho$. On $s_i^{-m}$, $\dd k$ multiplies the norm by at most $\rho^k$. If $c=c_i$, then $s_c^k\dd ks_i^{-m}=\pm\binom{m+k-1}ks_i^{-m}$. If $c\ne c_i$, we bound $|s_c|^k|s_i|^{-m-k}$ on $X_\rho$: where $|s_i|\le1$ we have $|s_c|\le1$ and the quantity is at most $|s_i|^{-m-k}\le\rho^{m+k}$; where $|s_i|>1$ we have $|s_c|=|s_i|$ and it is $|s_i|^{-m}\le1$. By Lemma~\ref{lem:affinoid}(1), $\nrm{s_c^ks_i^{-m-k}}_\rho\le\rho^k\nrm{s_i^{-m}}_\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:taylor}
+Let $\rho\in\cR$ and $f,h,h'\in A_\rho$ with $\rho\nrm h_\rho<1$ and $\rho\nrm{h'}_\rho<1$. For every $x\in X_\rho$, $x+h(x)\in X_\rho$. The series
+\[
+f\circ(t+h)=\sum_{k\ge0}\dd kf\cdot h^k
+\]
+converges in $A_\rho$, its value at $x$ is $f(x+h(x))$, and
+\[
+\nrm{f\circ(t+h)}_\rho\le\nrm f_\rho,\qquad \nrm{f\circ(t+h)-f\circ(t+h')}_\rho\le\rho\,\nrm f_\rho\nrm{h-h'}_\rho .
+\]
+In particular $\nrm{f\circ(t+h)-f}_\rho\le\rho\nrm f_\rho\nrm h_\rho$.
+\end{lemma}
+
+\begin{proof}
+Since $|h(x)|\le\nrm h_\rho<1/\rho\le\min(\rho,|x-c_i|)$, the point $x+h(x)$ lies in $X_\rho$. By Lemmas~\ref{lem:affinoid}(2) and~\ref{lem:derivatives}, the $k$-th term has norm at most $(\rho\nrm h_\rho)^k\nrm f_\rho$, which tends to $0$ and is at most $\nrm f_\rho$. At a point $x$, the binomial expansions $(x+h)^n=\sum_k\binom nkx^{n-k}h^k$ and $(s_i(x)+h)^{-m}=\sum_k\binom{-m}ks_i(x)^{-m-k}h^k$, the latter valid because $|h(x)|<|s_i(x)|$, give the value; the double family over the monomials of $f$ and over $k$ is summable, its terms being bounded by $|a_n|\rho^n(\rho\nrm h_\rho)^k$ and $|b_{i,m}|\rho^m(\rho\nrm h_\rho)^k$. For the second bound, $\nrm{h^k-h'^k}_\rho\le\nrm{h-h'}_\rho\max(\nrm h_\rho,\nrm{h'}_\rho)^{k-1}$, so the $k$-th term of the difference has norm at most $\rho\nrm f_\rho\nrm{h-h'}_\rho(\rho\max(\nrm h_\rho,\nrm{h'}_\rho))^{k-1}$.
+\end{proof}
+
+\subsection{The group}
+For $g\in t+p\Adag$ and $f\in\Adag$ define $f\circ g=f\circ(t+(g-t))$ as in Lemma~\ref{lem:taylor}, for any $\rho\in\cR$ with $f,g\in A_\rho$ and $\rho\nrm{g-t}_\rho<1$. Such $\rho$ exist by Lemma~\ref{lem:affinoid}(3), since $\nrm{g-t}_1\le|p|<1$, and by Lemma~\ref{lem:affinoid}(1) the result does not depend on $\rho$: it is the function $x\mapsto f(g(x))$.
+
+\begin{proposition}\label{prop:group}
+\leavevmode
+\begin{enumerate}
+\item For $g\in t+p\Adag$, the map $\sigma_g\colon f\mapsto f\circ g$ is a $W$-algebra endomorphism of $\Adag$, and $\nrm{f\circ g-f}_1\le\nrm f_1\nrm{g-t}_1$.
+\item The set $t+p\Adag$ is a group under $(g,h)\mapsto g\circ h$. The inverse of $g=t+v$ is $t+\bar v$ with $\nrm{\bar v}_\rho=\nrm v_\rho$ for every $\rho\in\cR\cup\{1\}$ such that $v\in A_\rho$ and $\rho\nrm v_\rho<1$.
+\item The map $g\mapsto\sigma_g$ is an anti-isomorphism from this group onto the group of $W$-algebra endomorphisms $\sigma$ of $\Adag$ with $\sigma(t)\equiv t\bmod p$; all of these are automorphisms.
+\item For $\rho\in\cR$ and $0<\delta<1/\rho$, the set $\mathcal G_\rho(\delta)=\{t+v:\ v\in A_\rho,\ \nrm v_\rho\le\delta\}$ is a subgroup of $t+p\Adag$, which acts on $X_\rho$ by the bijections $x\mapsto x+v(x)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Pointwise, $\sigma_g$ is a ring homomorphism. For $\rho\in\cR$ close to $1$, Lemma~\ref{lem:taylor} gives $f\circ g\in A_\rho$ and $\nrm{f\circ g-f}_\rho\le\rho\nrm f_\rho\nrm{g-t}_\rho$; letting $\rho\to1$ (Lemma~\ref{lem:affinoid}(3)) gives the bound at $\rho=1$, so $f\circ g\in\Adag$ and $f\circ g\equiv f\bmod p$.
+
+(4) If $v_1,v_2\in A_\rho$ have norm at most $\delta$, then $(t+v_1)\circ(t+v_2)=t+v_2+v_1\circ(t+v_2)$, of norm at most $\delta$ by Lemma~\ref{lem:taylor}. The map $u\mapsto-v\circ(t+u)$ sends the ball of radius $\nrm v_\rho$ to itself and is a contraction of ratio $\rho\nrm v_\rho<1$; its fixed point $\bar v$ satisfies $(t+v)\circ(t+\bar v)=t$ and $\nrm{\bar v}_\rho\le\nrm v_\rho$. The same applied to $\bar v$ gives a right inverse of $t+\bar v$, which must be $t+v$; so $t+\bar v$ is a two-sided inverse, and $v=-\bar v\circ(t+v)$ gives $\nrm v_\rho\le\nrm{\bar v}_\rho$. An element of $A_\rho$ of norm $<1$ has $\nrm\cdot_1<1$, hence lies in $p\Adag$ by rounding. Composition is composition of maps of $X_\rho$, hence associative.
+
+(2) Every $g\in t+p\Adag$ lies in some $\mathcal G_\rho(\delta)$ with $\rho\in\cR$, so (4) gives the group structure. The fixed points for different $\rho$ agree, so letting $\rho\to1$ gives $\nrm{\bar v}_1=\nrm v_1$.
+
+(3) We have $\sigma_g\circ\sigma_h=\sigma_{h\circ g}$, and $\sigma_g$ is invertible by (2). Let $\sigma$ be a $W$-algebra endomorphism with $\sigma(t)=g\equiv t\bmod p$. Then $\sigma(s_i)=g-c_i$ is a unit, so $\sigma$ and $\sigma_g$ agree on $W[t,s_1^{-1},\dots,s_r^{-1}]$. Both map $p^n\Adag$ into itself, and $\Adag=W[t,s_1^{-1},\dots,s_r^{-1}]+p^n\Adag$, so $\sigma(f)-\sigma_g(f)\in\bigcap_np^n\Adag=0$.
+\end{proof}
+
+From now on we identify $G_V$ with the group $t+p\Adag$ under composition; inversion turns the anti-isomorphism of (3) into an isomorphism, so commutator subgroups and abelianisations are the same for both. Put $G_V^{(n)}=t+p^n\Adag$ and write $[\alpha,\beta]=\alpha\circ\beta\circ\alpha^{-1}\circ\beta^{-1}$.
+
+\begin{lemma}\label{lem:filtration}
+\leavevmode
+\begin{enumerate}
+\item $G_V^{(n)}$ is the kernel of the action of $G_V$ on $\Adag/p^n\Adag$; it is a normal subgroup.
+\item For $n\ge1$, the map $\vartheta_n\colon G_V^{(n)}\to\cO(V)$, $t+p^nv\mapsto\bar v$, is a surjective homomorphism with kernel $G_V^{(n+1)}$.
+\item $[G_V,G_V]\subseteq G_V^{(2)}$, and $G_V/G_V^{(2)}\cong(\cO(V),+)$ has exponent $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Proposition~\ref{prop:group}(1), $\sigma_g$ is the identity modulo $p^n$ if $g-t\in p^n\Adag$, and conversely by evaluating at $f=t$. (2) $(t+p^nv_1)\circ(t+p^nv_2)=t+p^nv_2+p^nv_1\circ(t+p^nv_2)$, and $v_1\circ(t+p^nv_2)\equiv v_1\bmod p^n$ by Proposition~\ref{prop:group}(1). (3) follows from (2) with $n=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:bracket}
+For any $p$, $u,v\in\Adag$ and $i,j\ge1$, $[t+p^iu,\,t+p^jv]\equiv t+p^{i+j}(u'v-uv')\pmod{p^{i+j+1}}$.
+\end{lemma}
+
+\begin{proof}
+Put $a=p^iu$, $b=p^jv$, $\alpha=t+a$, $\beta=t+b$ and $\kappa=[\alpha,\beta]=t+e$, so that $\kappa\circ\beta\circ\alpha=\alpha\circ\beta$. By Lemma~\ref{lem:taylor}, $a\circ\beta-a-a'b=\sum_{k\ge2}\dd ka\,b^k$ has $\nrm\cdot_\rho\le\max_{k\ge2}\rho^k\nrm a_\rho\nrm b_\rho^k$ for $\rho\in\cR$ close to $1$; letting $\rho\to1$, its $\nrm\cdot_1$ is at most $|p|^{i+2j}$. Hence $\alpha\circ\beta=\beta+a\circ\beta\equiv t+a+b+a'b$ and likewise $\beta\circ\alpha\equiv t+a+b+b'a$ modulo $p^{i+j+1}$, and $\kappa\circ(\beta\circ\alpha)=\beta\circ\alpha+e\circ(\beta\circ\alpha)$ with $\nrm{e\circ(\beta\circ\alpha)-e}_1\le|p|\nrm e_1$ by Proposition~\ref{prop:group}(1). Hence $\nrm{e-(a'b-ab')}_1\le\max(|p|^{i+j+1},|p|\nrm e_1)$, which gives first $\nrm e_1\le|p|^{i+j}$ and then the congruence.
+\end{proof}
+
+\section{Linearisation at the fixed elements}\label{sec:linear}
+
+From now on, until Section~\ref{sec:p2}, $p$ is odd. Fix $\rho\in\cR$ with $\rho^4\le|p|^{-1}$; then $|p|\rho^3\le\rho^{-1}<1$ and $|p|\rho^2<1/\rho$. Write $\nrm\cdot$ for $\nrm\cdot_\rho$. Let $\gamma=1+p$ and $\cC$, $\alpha_\infty$, $\alpha_c$ be as in Theorem~A, viewed as elements $\alpha_\infty=t+p$ and $\alpha_c=c+\gamma(t-c)$ of $G_V$. Index set: $J=\{\infty\}\sqcup\cC$, of cardinality $\max(r+1,2)$.
+
+\begin{lemma}\label{lem:isometry}
+For $\alpha\in\{\alpha_j:j\in J\}$, write $\alpha(t)=at+b$. Then $x\mapsto\alpha(x)$ is a bijection of $X_\rho$. For $v\in A_\rho$, the element $\Ad_\alpha v=a\cdot(v\circ\alpha^{-1})$ lies in $A_\rho$, $\nrm{\Ad_\alpha v}=\nrm v$, and for $\beta=t+v\in\mathcal G_\rho(\delta)$, $\delta<1/\rho$, we have $\alpha\circ\beta\circ\alpha^{-1}=t+\Ad_\alpha v$.
+\end{lemma}
+
+\begin{proof}
+For $\alpha_\infty$: $|x+p|\le\rho$ and $|x+p-c_i|=|x-c_i|$ since $|p|<1/\rho$. For $\alpha_c$: $|\alpha_c(x)|\le\max(|c|,|x-c|)\le\rho$, $|\alpha_c(x)-c|=|x-c|$, and for $c'\ne c$ in $\{c_1,\dots,c_r\}$, $\alpha_c(x)-c'=(x-c')+p(x-c)$ with $|p(x-c)|\le|p|\rho<1/\rho\le|x-c'|$, so $|\alpha_c(x)-c'|=|x-c'|$. The inverses are of the same form ($\gamma$ replaced by $\gamma^{-1}$, $p$ by $-p$), so these maps are bijections of $X_\rho$. Since $\alpha^{-1}=t+e$ with $e=-p$ or $e=(\gamma^{-1}-1)s_c$, and $\rho\nrm e\le|p|\rho^2<1$, Lemma~\ref{lem:taylor} gives $v\circ\alpha^{-1}\in A_\rho$, and by Lemma~\ref{lem:affinoid}(1) its norm is $\sup_{X_\rho}|v|=\nrm v$; $|a|=1$. Finally $\alpha(\beta(\alpha^{-1}(x)))=a(\alpha^{-1}(x)+v(\alpha^{-1}(x)))+b=x+a\,v(\alpha^{-1}(x))$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ad}
+Put $D_\alpha=\Ad_\alpha-1$ on $A_\rho$. Then $\nrm{D_\alpha}\le|p|\rho$, and
+\begin{align*}
+D_{\alpha_\infty}&=p(-\partial)+p^2E_\infty, & E_\infty&=\sum_{k\ge2}(-p)^{k-2}\dd k,\\
+D_{\alpha_c}&=p(1-s_c\partial)+p^2E_c, & E_c&=\sum_{k\ge2}(-1)^k\gamma^{1-k}p^{k-2}s_c^k\dd k,
+\end{align*}
+with $\nrm{E_\infty},\nrm{E_c}\le\rho^2$. Moreover $\nrm{\partial}\le\rho$ and $\nrm{1-s_c\partial}\le\rho$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:taylor}, $v\circ(t-p)=\sum_k(-p)^k\dd kv$, and $v\circ(t+(\gamma^{-1}-1)s_c)=\sum_k(-p/\gamma)^ks_c^k\dd kv$. Multiplying the second by $\gamma$ and subtracting $v$, the terms $k=0,1$ give $pv-ps_c\partial v$. The bounds follow from Lemma~\ref{lem:derivatives}: the $k$-th term of $D_\alpha$ has norm at most $|p|^k\rho^k\le|p|\rho$, and the $k$-th term of $E$ at most $|p|^{k-2}\rho^k\le\rho^2$, because $|p|\rho<1$.
+\end{proof}
+
+\begin{lemma}\label{lem:commutator}
+Let $0<\delta<1/\rho$ and $\alpha\in\{\alpha_j\}$. For $\beta=t+v\in\mathcal G_\rho(\delta)$ with inverse $t+\bar v$,
+\[
+[\alpha,\beta]=t+(D_\alpha v)\circ(t+\bar v)=t+D_\alpha v+q_\alpha(v),
+\]
+where $\nrm{q_\alpha(v)}\le|p|\rho^2\nrm v^2$ and $\nrm{q_\alpha(v)-q_\alpha(v')}\le|p|\rho^2\max(\nrm v,\nrm{v'})\nrm{v-v'}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:isometry}, $\alpha\circ\beta\circ\alpha^{-1}=t+\Ad_\alpha v$, and composing with $\beta^{-1}=t+\bar v$ gives $t+\bar v+(\Ad_\alpha v)\circ(t+\bar v)$. Since $\bar v=-v\circ(t+\bar v)$, this is $t+(D_\alpha v)\circ(t+\bar v)$. By Lemma~\ref{lem:taylor}, $q_\alpha(v)=(D_\alpha v)\circ(t+\bar v)-D_\alpha v$ has norm at most $\rho\nrm{D_\alpha v}\nrm{\bar v}\le|p|\rho^2\nrm v^2$. For the Lipschitz bound, first $\nrm{\bar v-\bar v'}\le\nrm{v-v'}$: indeed $\bar v-\bar v'=-(v-v')\circ(t+\bar v)-\bigl(v'\circ(t+\bar v)-v'\circ(t+\bar v')\bigr)$, whose norm is at most $\max(\nrm{v-v'},\rho\delta\nrm{\bar v-\bar v'})$. Then
+\[
+q_\alpha(v)-q_\alpha(v')=\bigl[(D_\alpha(v-v'))\circ(t+\bar v)-D_\alpha(v-v')\bigr]+\bigl[(D_\alpha v')\circ(t+\bar v)-(D_\alpha v')\circ(t+\bar v')\bigr],
+\]
+and Lemma~\ref{lem:taylor} bounds the brackets by $\rho\,|p|\rho\nrm{v-v'}\nrm v$ and $\rho\,|p|\rho\nrm{v'}\nrm{v-v'}$.
+\end{proof}
+
+For $\mathbf v=(v_j)_{j\in J}\in A_\rho^J$ put $|\mathbf v|=\max_j\nrm{v_j}$, and, ordering $J$ as $\infty,c_1,\dots$, define
+\[
+\Phi(\mathbf v)=\prod_{j\in J}[\alpha_j,t+v_j],\qquad L(\mathbf v)=\sum_{j\in J}D_{\alpha_j}v_j .
+\]
+
+\begin{lemma}\label{lem:Phi}
+For $|\mathbf v|,|\mathbf v'|\le\delta<1/\rho$, $\Phi(\mathbf v)=t+L(\mathbf v)+Q(\mathbf v)$ with $Q(\mathbf v)\in A_\rho$,
+\[
+\nrm{Q(\mathbf v)}\le|p|\rho^2|\mathbf v|^2,\qquad \nrm{Q(\mathbf v)-Q(\mathbf v')}\le|p|\rho^2\max(|\mathbf v|,|\mathbf v'|)\,|\mathbf v-\mathbf v'| .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $[\alpha_j,t+v_j]=t+y'_j$ with $y'_j=D_jv_j+q_j(v_j)$, where $D_j=D_{\alpha_j}$ and $q_j=q_{\alpha_j}$. By Lemmas~\ref{lem:Ad} and~\ref{lem:commutator}, $\nrm{y'_j}\le|p|\rho|\mathbf v|$ and $\nrm{y'_j-y^*_j}\le|p|\rho|\mathbf v-\mathbf v'|$, where $y^*_j$ is the value of $y'_j$ at $\mathbf v'$ (we used $\rho\delta<1$); below, a star always denotes the value at $\mathbf v'$. Number $J$ as $1,\dots,N$ and define $y_{N+1}=0$ and $t+y_j=(t+y'_j)\circ(t+y_{j+1})$, so that $\Phi(\mathbf v)=t+y_1$ and
+\[
+y_j=y_{j+1}+y'_j+F(y'_j,y_{j+1}),\qquad F(a,b)=a\circ(t+b)-a .
+\]
+By Lemma~\ref{lem:taylor}, $\nrm{F(a,b)}\le\rho\nrm a\nrm b$ and $\nrm{F(a,b)-F(a^*,b^*)}\le\rho\max(\nrm{a-a^*}\nrm b,\nrm{a^*}\nrm{b-b^*})$. By descending induction, $\nrm{y_j}\le|p|\rho|\mathbf v|$ and $\nrm{y_j-y_j^*}\le|p|\rho|\mathbf v-\mathbf v'|$, and $\nrm{F(y'_j,y_{j+1})}\le|p|^2\rho^3|\mathbf v|^2$, with Lipschitz constant $|p|^2\rho^3\max(|\mathbf v|,|\mathbf v'|)$. Now $y_1=L(\mathbf v)+Q(\mathbf v)$ with $Q(\mathbf v)=\sum_jq_j(v_j)+\sum_jF(y'_j,y_{j+1})$, and $|p|^2\rho^3\le|p|\rho^2$.
+\end{proof}
+
+\section{A bounded right inverse}\label{sec:inverse}
+
+By Lemma~\ref{lem:Ad}, $L=p(L_0+pE)$ with
+\[
+L_0(\mathbf v)=-\partial v_\infty+\sum_{c\in\cC}(1-s_c\partial)v_c,\qquad E(\mathbf v)=E_\infty v_\infty+\sum_{c\in\cC}E_cv_c,\qquad\nrm E\le\rho^2 .
+\]
+
+\begin{lemma}\label{lem:R0}
+There is a $K$-linear map $R_0\colon A_\rho\to A_\rho^J$ with $L_0R_0=1$ and $\nrm{R_0w}\le\rho\nrm w$ for all $w$.
+\end{lemma}
+
+\begin{proof}
+Let $c_*\in\cC$ be the first element. Write $w=P+\sum_iQ_i$, with $P=\sum_na_ns_{c_*}^n$ expanded in powers of $s_{c_*}$ (same norm, as in the proof of Lemma~\ref{lem:derivatives}) and $Q_i=\sum_mb_{i,m}s_i^{-m}$. We use
+\begin{align*}
+-\partial s^{n+1}&=-(n+1)s^n, & (1-s\partial)s^n&=(1-n)s^n,\\
+(1-s\partial)s^{-m}&=(1+m)s^{-m}, & -\partial s^{-(m-1)}&=(m-1)s^{-m},
+\end{align*}
+for $s=s_c$. Since $p$ is odd, $p$ does not divide both $n+1$ and $n-1$, nor both $m+1$ and $m-1$.
+\begin{itemize}
+\item If $p\nmid n+1$, put $-a_ns_{c_*}^{n+1}/(n+1)$ into $v_\infty$; its norm is $\rho\,|a_n|\rho^n$. Otherwise $n-1$ is a unit and we put $a_ns_{c_*}^n/(1-n)$ into $v_{c_*}$, of norm $|a_n|\rho^n$.
+\item If $p\nmid m+1$, put $b_{i,m}s_i^{-m}/(1+m)$ into $v_{c_i}$, of norm $|b_{i,m}|\rho^m$. Otherwise $m\ge p-1\ge2$, $m-1$ is a unit, and we put $b_{i,m}s_i^{-(m-1)}/(m-1)$ into $v_\infty$, of norm at most $|b_{i,m}|\rho^m$.
+\end{itemize}
+Each $v_j$ is a convergent series in $A_\rho$ of norm at most $\rho\nrm w$. The operators $-\partial$ and $1-s_c\partial$ are bounded (Lemma~\ref{lem:Ad}), so $L_0$ may be applied termwise, and each term returns the corresponding term of $w$. Hence $L_0R_0w=w$.
+\end{proof}
+
+This is the only place where $p$ odd is used. For $p=2$ and $n$ odd, both $n+1$ and $n-1$ are even (Section~\ref{sec:p2}).
+
+\section{Proof of Theorem A}\label{sec:proofA}
+
+Since $\nrm{pER_0}\le|p|\rho^3<1$, the Neumann series for $(1+pER_0)^{-1}$ converges, with norm at most $1$. Put
+\[
+R=p^{-1}R_0(1+pER_0)^{-1}\colon A_\rho\to A_\rho^J .
+\]
+Then $LR=(L_0R_0+pER_0)(1+pER_0)^{-1}=1$ and $\nrm R\le|p|^{-1}\rho$.
+
+\begin{proposition}\label{prop:fixedpoint}
+Let $\rho\in\cR$ with $\rho^4\le|p|^{-1}$, and $w\in A_\rho$ with $\nrm w_\rho\le|p|\rho^{-5}$. Put $\delta=\rho^{-4}$. There is $\mathbf v\in A_\rho^J$ with $|\mathbf v|\le\delta$ and $\Phi(\mathbf v)=t+w$.
+\end{proposition}
+
+\begin{proof}
+Let $T(\mathbf v)=R(w-Q(\mathbf v))$ on the closed ball $B=\{|\mathbf v|\le\delta\}$, which is complete; $\rho\delta=\rho^{-3}<1$, so Lemma~\ref{lem:Phi} applies. For $\mathbf v\in B$,
+\[
+|T(\mathbf v)|\le|p|^{-1}\rho\max(\nrm w,|p|\rho^2\delta^2)=\max(|p|^{-1}\rho\nrm w,\rho^3\delta^2)\le\max(\rho^{-4},\rho^{-5})=\delta,
+\]
+and $|T(\mathbf v)-T(\mathbf v')|\le|p|^{-1}\rho\cdot|p|\rho^2\delta\,|\mathbf v-\mathbf v'|=\rho^{-1}|\mathbf v-\mathbf v'|$. The fixed point satisfies $L(\mathbf v)=LR(w-Q(\mathbf v))=w-Q(\mathbf v)$, that is $\Phi(\mathbf v)=t+L(\mathbf v)+Q(\mathbf v)=t+w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+(1) Let $\sigma=t+w\in G_V^{(2)}$, so $\nrm w_1\le|p|^2<|p|$. The functions $\rho\mapsto\nrm w_\rho$ and $\rho\mapsto|p|\rho^{-5}$ are continuous near $1$ (Lemma~\ref{lem:affinoid}(3)), and the first is strictly smaller at $\rho=1$; since $\cR$ is dense in $(1,\infty)$ we can choose $\rho\in\cR$ with $\rho^4\le|p|^{-1}$, $w\in A_\rho$ and $\nrm w_\rho\le|p|\rho^{-5}$. Proposition~\ref{prop:fixedpoint} gives $\mathbf v$ with $\Phi(\mathbf v)=t+w$ in $A_\rho$, hence $\sigma=\prod_{j\in J}[\alpha_j,\beta_j]$ with $\beta_j=t+v_j\in\mathcal G_\rho(\rho^{-4})\subset G_V$ (Proposition~\ref{prop:group}(4)): both sides are elements of $\Adag$ with the same values on $X_\rho$.
+
+(2) By (1) and Lemma~\ref{lem:filtration}(3), $[G_V,G_V]=G_V^{(2)}$, and $G_V^{\ab}=G_V/G_V^{(2)}\cong\cO(V)$ by $\vartheta_1$.
+
+(3) $\cO(V)$ is an $\mathbb F_p$-vector space, so every homomorphism from it to an abelian group without $p$-torsion is zero.
+\end{proof}
+
+\begin{remark}\label{rem:width}
+The proof gives more than (2): the commutator width of $G_V$ is at most $\max(r+1,2)$, and the first entries of the commutators can be fixed once and for all. It also gives, for $n\ge1$, that every element of $G_V^{(n+1)}$ is a product $\prod_{j\in J}[\alpha_j,\beta_j]$ with $\beta_j\in G_V^{(n)}$: if $\nrm w_1\le|p|^{n+1}$, take $\delta=|p|^{n-1}\rho^{-4}$ and $\rho$ with $\nrm w_\rho\le|p|^n\rho^{-5}$; the estimates of Proposition~\ref{prop:fixedpoint} are unchanged, and $\nrm{v_j}_1\le\delta<|p|^{n-1}$ gives $v_j\in p^n\Adag$ by rounding.
+\end{remark}
+
+\section{Stabilisers of rational points}\label{sec:stabiliser}
+
+Let $u\in W$ with $\bar u\in V$. For $\sigma\in G_V$ we have $\sigma(u)\in W$ and $\sigma'(u)=1+pv'(u)\in1+pW$ if $\sigma=t+pv$. The stabiliser $G_{V,u}=\{\sigma:\sigma(u)=u\}$ is a subgroup, $\chi_u(\sigma)=\sigma'(u)$ is a homomorphism on it by the chain rule, and it is onto, since $u+\lambda(t-u)\in G_{V,u}$ for $\lambda\in1+pW$. Let $N_u=\ker\chi_u$.
+
+\subsection{Reduction to $u=0$ and the coordinate $z$}
+The substitution $t\mapsto t+u$ is an isometric isomorphism from the algebras $A_\rho$ attached to the holes $c_i$ to those attached to $c_i-u$ (it maps monomials to integral combinations of monomials, and $X_\rho$ bijectively onto $X_\rho$), compatible with the filtrations; conjugation by it carries $G_{V,u}$, $N_u$, $\chi_u$ to $G_{V-\bar u,0}$, $N_0$, $\chi_0$. We assume $u=0$. Then $\bar0\in V$, so every $c_i$ is a unit; put $d_i=c_i^{-1}$ and $H=\{0,d_1,\dots,d_r\}$, a set of $r+1$ elements of $W$ with distinct reductions.
+
+For $\rho\ge1$ let $B_\rho$ be the set of series $F=b_0+\sum_{h\in H}\sum_{m\ge1}b_{h,m}(z-h)^{-m}$ with $b\in K$ and $|b_{h,m}|\rho^m\to0$, normed by $\nrm F_\rho=\max(|b_0|,\sup|b_{h,m}|\rho^m)$, and let
+\[
+Y_\rho=\{y\in\Omega:\ |y-h|\ge1/\rho\ (h\in H)\}\cup\{\infty\},
+\]
+on which $F$ is a function with $F(\infty)=b_0$. Let $\iota(x)=1/x$.
+
+\begin{lemma}\label{lem:z}
+For $\rho\in\cR$, $\iota$ is a bijection $X_\rho\to Y_\rho$, and $F\mapsto F\circ\iota$ is an isometric isomorphism of $K$-algebras $B_\rho\to A_\rho$. In particular $\nrm F_\rho=\sup_{Y_\rho}|F|$, and Lemmas~\ref{lem:affinoid}(3), \ref{lem:derivatives} and~\ref{lem:taylor} hold for $B_\rho$, with $\partial_z=d/dz$, the bound $\nrm{(z-h)^k\dd k_zF}\le\rho^k\nrm F$ for $h\in H$, and increments $e\in B_\rho$ with $\rho\nrm e<1$, the composition fixing $\infty$.
+\end{lemma}
+
+\begin{proof}
+For $x\ne0$, $|x|\le\rho$ if and only if $|1/x|\ge1/\rho$; and $|x-c_i|=|1/x-d_i|/|1/x|$, which equals $|1/x-d_i|$ if $|1/x|=1$, is $1$ with $|1/x-d_i|=|1/x|>1$ if $|1/x|>1$, and is $>1$ with $|1/x-d_i|=1$ if $|1/x|<1$. In each case $|x-c_i|\ge1/\rho$ if and only if $|1/x-d_i|\ge1/\rho$. The point $x=0$, which lies in $X_\rho$, goes to $\infty$. On monomials, $z^{-n}\circ\iota=t^n$ and
+\[
+(z-d_i)^{-m}\circ\iota=(-c_i)^m\Bigl(1+\frac{c_i}{s_i}\Bigr)^m,\qquad s_i^{-m}\circ\iota^{-1}=(-d_i)^m\Bigl(1+\frac{d_i}{z-d_i}\Bigr)^m,
+\]
+integral combinations of monomials of norm at most $\rho^m$. So both maps have norm at most $1$, and they are mutually inverse. Products, norms as suprema, and continuity in $\rho$ transfer to $B_\rho$ through $\iota$. The bounds on $\dd k_z$ and the Taylor lemma are proved for $B_\rho$ exactly as Lemmas~\ref{lem:derivatives} and~\ref{lem:taylor}, at the finite points of $Y_\rho$ (an element of $B_\rho$ is determined by its values there, since the norm is attained on the circles $|y-h|=1/\rho$). For $(z-h)^k\dd k_z$: it is $0$ on constants, multiplies $(z-h)^{-m}$ by $\pm\binom{m+k-1}k$, and on $(z-h')^{-m}$, $h'\ne h$, the function $|z-h|^k|z-h'|^{-m-k}$ is at most $\rho^{m+k}$ where $|z|\le1$ and at most $1$ where $|z|>1$, because then $|z-h|=|z-h'|=|z|$.
+\end{proof}
+
+For $\rho\in\cR$ and $\delta<1/\rho$ let $\mathcal N_\rho(\delta)$ be the group of maps $z\mapsto z+w$ of $Y_\rho$, with $w\in B_\rho$, $\nrm w\le\delta$, fixing $\infty$ (Proposition~\ref{prop:group}(4) for $B_\rho$).
+
+\begin{lemma}\label{lem:Nz}
+\leavevmode
+\begin{enumerate}
+\item For $\psi=z+w\in\mathcal N_\rho(\delta)$, the map $\iota^{-1}\circ\psi\circ\iota$ of $X_\rho$ is the element $t/(1+t\,(w\circ\iota))$ of $N_0$.
+\item Every $g\in N_0\cap G_V^{(2)}$ is of this form: for $\rho\in\cR$ close to $1$, $\iota\circ g\circ\iota^{-1}=z+w$ with $w\in B_\rho$ and $\nrm w_{\rho'}\le\nrm{g-t}_{\rho'}$ for $\rho'\in\cR\cap(1,\rho]$; in particular $\nrm w_1\le|p|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\tilde w=w\circ\iota\in A_\rho$. Then $\nrm{t\tilde w}\le\rho\delta<1$, so $(1+t\tilde w)^{-1}\in A_\rho$ has norm $1$, and $g=t/(1+t\tilde w)=t+v$ with $v=-t^2\tilde w(1+t\tilde w)^{-1}$. By Lemma~\ref{lem:affinoid}(2) at $\rho=1$, $\nrm v_1\le\nrm{\tilde w}_1\nrm{(1+t\tilde w)^{-1}}_1\le\nrm{\tilde w}_\rho\le\delta<1$, so $v\in p\Adag$ by rounding, and $g\in G_V$. Since $v$ is divisible by $t^2$, $g(0)=0$ and $g'(0)=1$. Pointwise, $\iota^{-1}(\psi(1/x))=1/(1/x+\tilde w(x))=g(x)$.
+
+(2) Let $g=t+v$ and choose $\rho\in\cR$ with $v\in A_\rho$ and $\rho\nrm v_\rho<1$. Write $v\circ\iota^{-1}=b_0+\sum b_{h,m}(z-h)^{-m}\in B_\rho$. Near $x=0$ we have $(1/x-h)^{-m}=x^m(1-hx)^{-m}$, so $v(0)=b_0$ and $v'(0)=\sum_hb_{h,1}$; both vanish. Then
+\[
+z^2(z-h)^{-m}=(z-h)^{2-m}+2h(z-h)^{1-m}+h^2(z-h)^{-m},
+\]
+and the terms $(z-h)^{1}$ arising for $m=1$ add up to $\sum_hb_{h,1}(z-h)=-\sum_hb_{h,1}h$, a constant. Hence $k=v/t^2$ satisfies $k\circ\iota^{-1}=z^2(v\circ\iota^{-1})\in B_\rho$, and $\nrm k_\rho\le\nrm v_\rho$. Now $1/g(x)=1/x-k(x)/(1+xk(x))$, so $\iota\circ g\circ\iota^{-1}=z+w$ with $w=-\bigl(k(1+tk)^{-1}\bigr)\circ\iota^{-1}$ and $\nrm w_\rho\le\nrm v_\rho$, because $\nrm{tk}_\rho\le\rho\nrm v_\rho<1$. The same holds for every $\rho'\in\cR\cap(1,\rho]$, and letting $\rho'\to1$ gives $\nrm w_1\le\nrm v_1\le|p|^2$.
+\end{proof}
+
+\subsection{The fixed elements}
+In the coordinate $z$ take $\tau(z)=z+p$ and, for $h\in H$, $\eta_h(z)=h+\gamma(z-h)$. Through $\iota$ they are the homographies
+\begin{equation}\label{eq:alphaz}
+g_\infty(t)=\frac t{1+pt},\qquad g_h(t)=\frac t{\gamma-p\,h\,t}\quad(h\in H),
+\end{equation}
+which fix $t=0$; $g_0(t)=t/\gamma$, and $g_{d_i}$ also fixes $c_i$. They lie in $G_V$: their matrices are congruent to the identity modulo $p$, so $g-t\in p\Adag$, the inverse of the denominator being a convergent geometric series in $pt$. So they lie in $G_{V,0}$. Back in the original coordinate, for general $u$, one replaces $t$ by $t-u$, $d_i$ by $(c_i-u)^{-1}$, and adds $u$.
+
+\begin{lemma}\label{lem:Adz}
+Let $\rho\in\cR$ with $\rho^4\le|p|^{-1}$. The maps $\tau$ and $\eta_h$ are bijections of $Y_\rho$ fixing $\infty$. For $\alpha\in\{\tau,\eta_h\}$ with linear coefficient $a$, $\Ad_\alpha w=a\cdot(w\circ\alpha^{-1})$ is an isometry of $B_\rho$, $\alpha\circ(z+w)\circ\alpha^{-1}=z+\Ad_\alpha w$, and
+\[
+\Ad_\tau-1=p(-\partial_z)+p^2E_\tau,\qquad \Ad_{\eta_h}-1=p\bigl(1-(z-h)\partial_z\bigr)+p^2E_h,
+\]
+with $E_\tau$, $E_h$ given by the series of Lemma~\ref{lem:Ad} \textup{(}$s_c$ replaced by $z-h$\textup{)}, $\nrm{E_\tau},\nrm{E_h}\le\rho^2$ and $\nrm{\Ad_\alpha-1}\le|p|\rho$.
+\end{lemma}
+
+\begin{proof}
+For finite $y\in Y_\rho$: $|y+p-h|=|y-h|$ since $|p|<1/\rho$; $|\eta_h(y)-h|=|y-h|$; and for $h'\ne h$, $\eta_h(y)-h'=(y-h')+p(y-h)$, where $|p(y-h)|\le|p|<1/\rho\le|y-h'|$ if $|y|\le1$, and $|p(y-h)|=|p||y|<|y|=|y-h'|$ if $|y|>1$. So these maps and their inverses preserve $Y_\rho$. The increment $e(y)=\alpha^{-1}(y)-y$ is $-p$ or $(\gamma^{-1}-1)(y-h)$, and in both cases $|e(y)|<|y-h''|$ for all $h''\in H$, by the same inequalities. Hence the Taylor expansion of $w$ at $y$ with increment $e(y)$ converges to $w(\alpha^{-1}(y))$. The series $\sum_k\dd k_zw\,e^k$, which for $\eta_h$ reads $\sum_k(-p/\gamma)^k(z-h)^k\dd k_zw$, converges in $B_\rho$ by Lemma~\ref{lem:z}, its $k$-th term having norm at most $|p|^k\rho^k\nrm w$. It agrees with $w\circ\alpha^{-1}$ at every finite point of $Y_\rho$, so $w\circ\alpha^{-1}\in B_\rho$ (two elements of $B_\rho$ agreeing off $\infty$ are equal, since the norm is attained on circles). The rest is as in Lemmas~\ref{lem:isometry} and~\ref{lem:Ad}.
+\end{proof}
+
+\subsection{Proof of Theorem B}
+Let $J'=\{\infty\}\sqcup H$, of cardinality $r+2$, with $\alpha_\infty=\tau$ and $\alpha_h=\eta_h$. Lemmas~\ref{lem:commutator} and~\ref{lem:Phi} hold verbatim in $B_\rho$, since their proofs use only Lemma~\ref{lem:taylor} and the bounds of Lemma~\ref{lem:Adz}. The linear part is $L=p(L_0+pE)$ with $L_0(\mathbf v)=-\partial_zv_\infty+\sum_{h\in H}(1-(z-h)\partial_z)v_h$, and $L_0$ has a right inverse $R_0$ of norm at most $\rho$: as in Lemma~\ref{lem:R0}, a polar term $b_{h,m}(z-h)^{-m}$ goes to $v_h$ divided by $1+m$, or, if $p\mid m+1$, to $v_\infty$ as $b_{h,m}(z-h)^{-(m-1)}/(m-1)$; and the constant $b_0$ goes to $v_0$, since $(1-z\partial_z)b_0=b_0$. There is no polynomial part. Proposition~\ref{prop:fixedpoint} then holds in $B_\rho$ with the same proof.
+
+\begin{proof}[Proof of Theorem B]
+(1) Let $g\in N_0\cap G_V^{(2)}$. By Lemma~\ref{lem:Nz}(2), $\iota\circ g\circ\iota^{-1}=z+w$ with $w\in B_{\rho_1}$ and $\nrm w_1\le|p|^2$. As in the proof of Theorem~A choose $\rho\in\cR\cap(1,\rho_1]$ with $\rho^4\le|p|^{-1}$ and $\nrm w_\rho\le|p|\rho^{-5}$. The fixed point gives $z+w=\prod_{j\in J'}[\alpha_j,z+v_j]$ with $\nrm{v_j}_\rho\le\rho^{-4}<1/\rho$. Conjugating by $\iota$, $g=\prod_j[g_j,\beta_j]$ where $g_j\in G_{V,0}$ are the homographies \eqref{eq:alphaz} and $\beta_j=\iota^{-1}\circ(z+v_j)\circ\iota\in N_0$ by Lemma~\ref{lem:Nz}(1).
+
+(2) Commutators lie in $\ker\chi_0=N_0$ and, by Lemma~\ref{lem:filtration}(3), in $G_V^{(2)}$; with (1), $[G_{V,0},G_{V,0}]=N_0\cap G_V^{(2)}$. Let $\Pi(\sigma)=(\chi_0(\sigma),\bar v-\bar v'(0)t)$ for $\sigma=t+pv\in G_{V,0}$. The first component is a homomorphism; so is the second, since $\vartheta_1$ is additive and $\bar v\mapsto\bar v'(0)$ is linear. As $v(0)=0$, the second component lies in $\cO(V)_{0,2}$. If $\Pi(\sigma)$ is trivial, then $v'(0)=0$, so $\bar v=0$ and $\sigma\in N_0\cap G_V^{(2)}$; conversely this subgroup is in the kernel. For surjectivity, given $\lambda\in1+pW$ and $\varphi\in\cO(V)_{0,2}$, lift $\varphi$ to $v_1\in\Adag$ and replace $v_1$ by $v_1-v_1(0)-v_1'(0)t$, which does not change $\bar v_1$ because $v_1(0),v_1'(0)\in pW$. Then $\sigma=t+(\lambda-1)t+pv_1$ fixes $0$, $\chi_0(\sigma)=\lambda$, and $\bar v=\overline{(\lambda-1)/p}\,t+\varphi$, so $\Pi(\sigma)=(\lambda,\varphi)$.
+
+(3) Since $\cO(V)_{0,2}$ is an $\mathbb F_p$-vector space, a homomorphism from $G_{V,0}^{\ab}$ to an abelian group without $p$-torsion kills it, and factors through the first factor.
+\end{proof}
+
+\begin{remark}
+For $p$ odd, $\log\colon1+pW\to pW$ is an isomorphism, so the homomorphisms $G_{V,u}\to K$ are the maps $\sigma\mapsto\ell(\log\sigma'(u))$ with $\ell\colon pW\to K$ additive, continuous or not. By Theorem~A none of them extends to $G_V$ unless it is zero.
+\end{remark}
+
+\section{The prime 2 and the Möbius congruence group}\label{sec:p2}
+
+In this section $p$ is arbitrary.
+
+\begin{proposition}\label{prop:mobius}
+Let $M_p\subset G_V$ be the group of homographies $t\mapsto(\alpha t+\beta)/(\gamma t+\delta)$ with $\alpha,\delta\in1+pW$ and $\beta,\gamma\in pW$. Every homomorphism from $G_V$ to a torsion-free abelian group vanishes on $M_p$.
+\end{proposition}
+
+\begin{proof}
+Such a homography lies in $G_V$, since $1/(\gamma t+\delta)$ is a geometric series in $(\gamma/\delta)t$, with $|\gamma/\delta|\le|p|$, and the numerator of $\mu(t)-t$ lies in $pW[t]$. Composition of homographies is the product of matrices, and $M_p$ is generated by the translations $u(x)\colon t\mapsto t+x$, the maps $v(y)\colon t\mapsto t/(1+yt)$ ($x,y\in pW$) and the homotheties $h_\lambda\colon t\mapsto\lambda t$ ($\lambda\in1+pW$), by the Gauss decomposition of a matrix congruent to the identity. Let $a$ be the homomorphism. Put $m=(1+p)^2$ if $p$ is odd and $m=9$ if $p=2$; then $h_m\in M_p$, $h_m\circ u(x)\circ h_m^{-1}=u(mx)=u(x)^m$ and $h_m\circ v(y)\circ h_m^{-1}=v(y/m)$, that is $v(y)$ is conjugate to $v(y)^m$. A homomorphism to an abelian group is constant on conjugacy classes, so $(m-1)a(u(x))=(m-1)a(v(y))=0$, and both vanish. Next, for $x,y\in pW$, $\lambda=1+xy$ and $z=-x/\lambda$, the matrix identity
+\[
+\begin{pmatrix}1&x\\0&1\end{pmatrix}\begin{pmatrix}1&0\\y&1\end{pmatrix}\begin{pmatrix}1&z\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-\lambda y&1\end{pmatrix}=\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix}
+\]
+shows that $h_{\lambda^2}$ is a product of translations and maps $v$, so $a(h_{\lambda^2})=0$ for every $\lambda\in1+p^2W$ (take $x=p$). For $\mu\in1+pW$, $\mu^p\in1+p^2W$, so $2p\,a(h_\mu)=a(h_{\mu^{2p}})=0$.
+\end{proof}
+
+By Lemma~\ref{lem:bracket}, the image of $[G_V,G_V]$ in $G_V^{(2)}/G_V^{(3)}\cong\cO(V)$ is the additive subgroup generated by the brackets $\bar u'\bar v-\bar u\bar v'$, that is the derived algebra of the Lie algebra $\cO(V)\partial$. For $p$ odd it is everything. For $p=2$ it is not.
+
+\begin{proposition}\label{prop:p2}
+Let $p=2$ and $r=0$, so $V=\mathbb A^1_k$. The image of $[G_V,G_V]$ in $G_V^{(2)}/G_V^{(3)}\cong k[t]$ is $\bigoplus_{n\ \mathrm{even}}kt^n$. In particular $[G_V,G_V]\ne G_V^{(2)}$: the homothety $t\mapsto5t$ lies in $G_V^{(2)}$ and not in $[G_V,G_V]\,G_V^{(3)}$.
+\end{proposition}
+
+\begin{proof}
+By bilinearity the brackets are spanned by $(at^i)'bt^j-at^i(bt^j)'=ab(i-j)t^{i+j-1}$, which vanishes modulo $2$ unless $i+j$ is odd, that is unless $i+j-1$ is even; and $at^n=(at^n)'t-at^n\cdot1$ for $n$ even. The homothety is $t+4t$, of class $t$.
+\end{proof}
+
+So for $p=2$ the abelianisation of $G_V$ is strictly larger than $G_V/G_V^{(2)}$. Whether it is a torsion group, that is whether $\operatorname{Hom}(G_V,K)=0$, we do not know.
+
+\section{Questions}\label{sec:questions}
+
+\begin{question}
+Compute $G_V^{\ab}$ for $p=2$. Is it a torsion group?
+\end{question}
+
+\begin{question}
+Let $V$ be the complement in $\mathbb A^1_k$ of closed points of degree $\ge2$. The graded argument goes through after extending scalars, but $G_V$ contains no homothety centred at such a hole, and the operator replacing $\alpha_c$ (for instance the flow of $pN(t)\partial$, $N$ a lift of the minimal polynomial of the hole) is not diagonal over $W$. Is $[G_V,G_V]=G_V^{(2)}$? The same question arises for the stabiliser of a point $u$ that is not rational over $k$, where the coordinate $1/(t-u)$ is not defined over $W$.
+\end{question}
+
+\begin{question}
+For a smooth affine $k$-variety $X$ of dimension $d\ge2$ with a smooth lift and its weakly complete algebra $A^\dagger$, let $G_X$ be the group of automorphisms of $A^\dagger$ reducing to the identity modulo $p$. Is $[G_X,G_X]$ the subgroup of automorphisms that are the identity modulo $p^2$, so that $G_X^{\ab}$ is the space of vector fields on $X$? This is the $p$-adic analogue of the perfection of diffeomorphism groups recalled in Section~\ref{sec:literature}.
+\end{question}
+
+\begin{question}
+What is the commutator width of $G_V$? Theorem~A bounds it by $\max(r+1,2)$, with one entry of each commutator fixed.
+\end{question}
+
+\section{Literature}\label{sec:literature}
+
+We searched for the abelianisation, commutator subgroup or perfection of groups of automorphisms of overconvergent (dagger) algebras, of $p$-adic affinoid algebras, of $p$-adic discs and annuli, and of groups of $p$-adic analytic diffeomorphisms, and did not find the statements above. Here is what we found and read.
+
+For real manifolds, Herman \cite{herman} proved that the group of $C^\infty$ diffeomorphisms of the torus isotopic to the identity equals its commutator subgroup, by a local description of the orbits of translations resting on Sergeraert's implicit function theorem; his paper notes that the theorem had been announced by Mather. Our proof follows the same pattern, a local solution of a commutator equation around fixed elements (translations there; translations and homotheties here), but in the $p$-adic setting the divided derivatives are bounded on affinoids (Lemma~\ref{lem:derivatives}), so a single contraction suffices and no loss of derivatives has to be compensated.
+
+For germs of holomorphic diffeomorphisms of $(\mathbb C^n,0)$, Cerveau and Déserti \cite{cerveau} prove that the group $G^n_k$ of germs tangent to the identity to order $k$ satisfies $[G^n_0,G^n_k]=G^n_k$ for $k\ge1$, and deduce that the commutator subgroup of $G^n_0$ is the subgroup of germs with $\det Df(0)=1$; the proof uses Poincaré linearisation of a contracting element. Theorem~B is a $p$-adic integral analogue for $n=1$: the multiplier plays the part of the determinant, and the integral structure adds the $\mathbb F_p$-vector space $\cO(V)_{\bar u,2}$, which is invisible over $\mathbb C$. In our setting no element of $G_V$ is contracting, all being congruent to the identity modulo $p$, so linearisation is replaced by the Newton step.
+
+For formal power series, Johnson \cite{johnson} studies the group of series $x+a_2x^2+\cdots$ under substitution over a commutative ring. His Lemma~2 is the commutator formula $[x+ax^m+\cdots,x+bx^n+\cdots]=x+ab(m-n)x^{m+n-1}+\cdots$, the formal counterpart of Lemma~\ref{lem:bracket}, and over $\Q$ he shows that every element of order at least $n\ge3$ is a commutator of $x+x^2$ with an element of order $n-1$, by solving the commutator equation coefficient by coefficient. In the formal setting this recursion needs no estimate; in ours the solution must converge on an affinoid, which is what Sections~\ref{sec:linear}--\ref{sec:proofA} provide. Over finite fields the substitution group is the Nottingham group; D'Alessandro and Szechtman \cite{dalessandro} compute exponents of its truncations in characteristic $p$, and their introduction surveys the subject.
+
+For $p$-adic analytic diffeomorphisms, Lu \cite{lu} studies the group of locally analytic diffeomorphisms of a $p$-adic ball as an infinite-dimensional $p$-adic Lie group, with Lie algebra the analytic vector fields vanishing at the centre; as far as we read it, the abelianisation is not considered there.
+
+\begin{thebibliography}{9}
+\bibitem{cerveau} D.~Cerveau and J.~Déserti, Algebraic properties of the group of germs of diffeomorphisms, arXiv:2206.09652v3, 2023.
+\bibitem{dalessandro} A.~D'Alessandro and F.~Szechtman, Substitution groups of formal power series, arXiv:2606.11461v5, 2026.
+\bibitem{herman} M.~R.~Herman, Sur le groupe des difféomorphismes du tore, \emph{Ann.\ Inst.\ Fourier (Grenoble)} 23 (1973), no.~2, 75--86; \href{https://doi.org/10.5802/aif.457}{doi:10.5802/aif.457}.
+\bibitem{johnson} D.~L.~Johnson, The group of formal power series under substitution, \emph{J.\ Austral.\ Math.\ Soc.\ Ser.~A} 45 (1988), 296--302; doi:10.1017/S1446788700031001.
+\bibitem{lu} Y.~Lu, An analytic approach to $p$-adic diffeomorphism group and Teichmüller theory, arXiv:2603.21074v1, 2026.
+\end{thebibliography}
+
+\end{document}

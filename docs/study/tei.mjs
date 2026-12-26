@@ -883,6 +883,8 @@ copyFileSync(resolve(root, 'docs/homotopy-hypothesis/note-fr.pdf'), resolve(serv
 // Polarised abelian surfaces with even Euler characteristic, folder 59 (docs/surf/), a draft.
 copyFileSync(resolve(root, 'docs/surf/article.pdf'), resolve(served, 'grothendieck-surf.pdf'));
 copyFileSync(resolve(root, 'docs/surf/note-fr.pdf'), resolve(served, 'grothendieck-surf-note-fr.pdf'));
+// The abelianisation of the group of overconvergent automorphisms of a punctured line (docs/dagger-automorphisms/), a draft.
+copyFileSync(resolve(root, 'docs/dagger-automorphisms/article.pdf'), resolve(served, 'grothendieck-dagger-automorphisms.pdf'));
 // The carbon article (docs/carbon/), a draft: what the project cost in energy and CO2e.
 copyFileSync(resolve(root, 'docs/carbon/article.pdf'), resolve(served, 'grothendieck-carbon.pdf'));
 // The sixth, the statements read in Bourbaki rédactions and proved in Lean (docs/bourbaki-lean/).
