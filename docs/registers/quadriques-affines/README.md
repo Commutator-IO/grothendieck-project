@@ -37,7 +37,7 @@ The statements are summarised in our words; the exact wording is on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Affine quadrics, quadratic extensions | 77 | [chapter-1-affine-quadrics.md](chapter-1-affine-quadrics.md) | [`Grothendieck/RingTheory/Folder77.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder77.lean), [`Grothendieck/LinearAlgebra/Folder77Conics.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/LinearAlgebra/Folder77Conics.lean), [`Grothendieck/RingTheory/Folder77Extensions.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder77Extensions.lean), [`Grothendieck/LinearAlgebra/Folder77Orthogonal.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/LinearAlgebra/Folder77Orthogonal.lean) |
+| 1. Affine quadrics, quadratic extensions | 77 | [chapter-1-affine-quadrics.md](chapter-1-affine-quadrics.md) | [`Grothendieck/RingTheory/Folder77.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder77.lean), [`Grothendieck/LinearAlgebra/Folder77Conics.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/LinearAlgebra/Folder77Conics.lean), [`Grothendieck/RingTheory/Folder77Extensions.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder77Extensions.lean), [`Grothendieck/LinearAlgebra/Folder77Orthogonal.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/LinearAlgebra/Folder77Orthogonal.lean), [`Grothendieck/RingTheory/Folder77Mixed.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder77Mixed.lean) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -56,13 +56,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 ### Totals
 
 Counted from the status table of chapter 1 (GAP #334, and #345 with the answers to the
-fresh-reader review, 23 December 2026); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+fresh-reader review, 23 December 2026; #433, 26 December 2026: 77.77a *reading to check* →
+*partial*); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 77 | 34 | 4 | 1 | 28 | 82 | · | 4 | · | · | · | 153 |
-| **Total** | **34** | **4** | **1** | **28** | **82** | **·** | **4** | **·** | **·** | **·** | **153** |
+| 77 | 34 | 4 | 1 | 29 | 82 | · | 3 | · | · | · | 153 |
+| **Total** | **34** | **4** | **1** | **29** | **82** | **·** | **3** | **·** | **·** | **·** | **153** |
 
 ## Errata and review
 
