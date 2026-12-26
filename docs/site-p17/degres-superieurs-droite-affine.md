@@ -1073,7 +1073,7 @@ Pour $A=K\langle t\rangle^\dagger$, on a $\ker(d/dt)=K$, puisque la caractérist
 
 ## 22. Les lacunes « non filtrante » et « faiblement final » (§ 20, point 13) : comblées
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Les deux énoncés du § 9.3–9.4 sont démontrés ; au § 9.3, la raison donnée est remplacée. Les preuves utilisent un seul fait de Monsky–Washnitzer, dont nous n'avons pas relu l'énoncé et qu'il reste à localiser par numéro, comme ceux de `settle` (i) :*
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Les deux énoncés du § 9.3–9.4 sont démontrés ; au § 9.3, la raison donnée est remplacée. Les preuves utilisent un seul fait de Monsky–Washnitzer, dont nous n'avons pas relu l'énoncé et que nous n'avons pas localisé par numéro ; il est démontré au § 23 à partir de résultats localisés :*
 
 > **(MW)** Soit $B$ faiblement complète, de type fini sur $W$, munie d'un morphisme $W\langle t\rangle^\dagger_g\to B$. Si $B/pB$ est fini sur $k[t]_g$, alors $B$ est fini sur $W\langle t\rangle^\dagger_g$.
 
@@ -1143,8 +1143,62 @@ Pour mémoire, la non-filtrance vient du changement d'ouvert, et pas seulement d
 
 | | état |
 |---|---|
-| $u$ entier sur $W\langle t\rangle^\dagger_g$ (§ 22.1) | établi, sous (MW) (à localiser) |
+| $u$ entier sur $W\langle t\rangle^\dagger_g$ (§ 22.1) | établi, sous (MW) (démontré au § 23) |
 | $T_1$ n'a de flèche vers aucun objet au-dessus d'un ouvert contenant $0$ | établi, sous (MW) |
 | $C/h_P^2$ non filtrante ; $h_P^2$ et $J_0$ non ind-représentables | établi, sous (MW) et SGA 4 I 8.3.3 |
 | pas d'objet faiblement final, ni globalement ni au-dessus de $\mathbb A^1$ | établi, sous (MW) |
 | filtrance des sous-catégories à ouvert fixé | esquissé, non utilisé |
+
+## 23. Le lemme (MW) du § 22 : non localisé dans Monsky–Washnitzer, démontré à partir de résultats localisés
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.*
+
+### 23.1 Ce qui a été cherché
+
+- **Monsky–Washnitzer, *Formal cohomology I*** (Ann. of Math. 88, 1968, p. 181–217). L'article n'est pas en accès libre ; nous ne l'avons pas lu. Le numéro de l'énoncé y reste **non localisé**.
+- **M. van der Put, *The cohomology of Monsky and Washnitzer*** (Mém. SMF 23, 1986, p. 33–59), lu dans le scan de numdam. On y trouve :
+  - (2.1), la définition des algèbres faiblement complètes de type fini (« w.c.f.g. ») ;
+  - (2.2) : « $R\langle x_1,\dots,x_n\rangle^\dagger$ satisfies Weierstrass' preparation and division ». La forme précise n'est pas donnée. Il en déduit que ces anneaux sont noethériens.
+  - (2.4.1), l'approximation d'Artin.
+  - **Aucun critère de finitude** du type (MW).
+- **B. Lazda, *Notes on Monsky–Washnitzer cohomology*** (notes de cours, université de Padoue), lues. On y trouve :
+  - Théorème 3.2 : $W_n=R\langle x_1,\dots,x_n\rangle^\dagger$ est noethérien. La preuve renvoie à Fulton, *A note on weakly complete algebras*, Bull. AMS 75 (1969), p. 591–593, non lu.
+  - **Lemme 5.2** : « Suppose $f\colon A\to B$ is a map between WCFG $R$-algebras, which is surjective mod $p$. Then $f$ is surjective. » La preuve est faite par division de Weierstrass.
+  - Pas non plus de critère de finitude.
+- Les notes de Kedlaya (*Weil cohomology*, chapitre 13) et quatre prépublications arXiv qui citent Monsky–Washnitzer : rien de plus.
+
+### 23.2 Preuve de (MW) à partir de ces résultats
+
+**Énoncé.** Soient $A$ et $B$ des algèbres w.c.f.g. sur $W$, et $A\to B$ un morphisme tel que $B/pB$ soit fini sur $A/pA$. Alors $B$ est un $A$-module fini.
+
+Au § 22.1, on l'applique à $A=W\langle t\rangle^\dagger_g=W\langle t,s\rangle^\dagger/(sg-1)$.
+
+**Ce qu'on utilise :**
+- (N) : les algèbres w.c.f.g. sont noethériennes (van der Put (2.2) ; Lazda, th. 3.2) ;
+- (S) : le lemme 5.2 de Lazda ;
+- (D) : la division de Weierstrass dans $T\langle y\rangle^\dagger$, avec $T$ un $R\langle x_1,\dots,x_n\rangle^\dagger$, par un élément $y$-distingué. On entend « $y$-distingué » au sens usuel : le coefficient de $y^d$ est une unité de norme maximale, et ceux de $y^\nu$, $\nu>d$, sont de norme strictement plus petite. C'est la forme que nous prêtons à van der Put (2.2), qui ne la précise pas. Le cas complet est classique.
+- Artin–Rees.
+
+*Preuve.*
+- *Mise en place.* On relève des générateurs du $A/p$-module $B/p$ en $b_1,\dots,b_m\in B$. Le morphisme $A\langle y_1,\dots,y_m\rangle^\dagger\to B$, $y_i\mapsto b_i$, est surjectif modulo $p$, donc surjectif par (S).
+- *Récurrence.* On démontre donc, par récurrence sur $m$, l'énoncé suivant : *si $A\langle y_1,\dots,y_m\rangle^\dagger\to B$ est surjectif et $B/p$ fini sur $A/p$, alors $B$ est fini sur $A$.* Pour $m=0$, $B$ est un quotient de $A$.
+- *L'élément distingué.* On note $b_m$ l'image de $y_m$, et $A_{m-1}$ celle de $A\langle y_1,\dots,y_{m-1}\rangle^\dagger$. $b_m$ est entier modulo $p$ sur $A/p$ : il existe $P\in A[X]$ unitaire, de degré $d$, avec $P(b_m)=p\,c$, $c\in B$. On écrit $c$ comme l'image de $r\in A\langle y_1,\dots,y_m\rangle^\dagger$. L'élément $F=P(y_m)-p\,r$ s'annule dans $B$.
+- *Division de Weierstrass.*
+  - On présente $A\langle y_1,\dots,y_{m-1}\rangle^\dagger$ comme quotient d'un $T=R\langle x,y_1,\dots,y_{m-1}\rangle^\dagger$, et l'on relève $F$ en $\tilde F\in T\langle y_m\rangle^\dagger$, de la même forme.
+  - Le coefficient de $y_m^d$ est $1-p(\dots)$. C'est une unité, car $1+pT$ est formé d'unités. Les coefficients d'indice $>d$ sont dans $pT$. $\tilde F$ est donc $y_m$-distingué de degré $d$.
+  - Par (D), $T\langle y_m\rangle^\dagger/(\tilde F)$ est engendré sur $T$ par $1,\dots,y_m^{d-1}$.
+  - Donc **$B$ est engendré sur $A_{m-1}$ par $1,b_m,\dots,b_m^{d-1}$**.
+- *Retour à l'hypothèse de récurrence.*
+  - $A_{m-1}$ est noethérien par (N), et $B$ est fini sur $A_{m-1}$. Artin–Rees donne un $c$ tel que $p^{c+1}B\cap A_{m-1}\subset pA_{m-1}$.
+  - $B/p^{c+1}B$ est fini sur $A$. En effet, ses gradués $p^iB/p^{i+1}B$ sont des quotients de $B/pB$.
+  - $A$ est noethérien, donc le sous-module $A_{m-1}/(p^{c+1}B\cap A_{m-1})$ est fini sur $A$, et son quotient $A_{m-1}/pA_{m-1}$ aussi.
+- *Conclusion.* $A\langle y_1,\dots,y_{m-1}\rangle^\dagger\to A_{m-1}$ est surjectif. Par récurrence, $A_{m-1}$ est fini sur $A$, donc $B$ aussi. $\square$
+
+### 23.3 Bilan
+
+| | état |
+|---|---|
+| numéro de (MW) dans *Formal cohomology I* | **non localisé** (article non lu) |
+| (MW) lui-même | **démontré** (§ 23.2) à partir de (N), (S), (D) et Artin–Rees, localisés chez van der Put (2.2) et Lazda (th. 3.2, lemme 5.2) ; la forme exacte de (D) est supposée |
+| unités $1+pB$ (§ 22.1) | même argument que dans la preuve du lemme 1 de la prépublication arXiv math/0510316 (« A w.c.f.g. algebra over R is a Zariski ring ») |
+| conclusions du § 22 | ne dépendent plus d'un énoncé non localisé, mais de (D) sous la forme ci-dessus, et de SGA 4 I 8.3.3, toujours cité de mémoire |
