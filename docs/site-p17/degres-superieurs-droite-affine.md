@@ -1751,7 +1751,7 @@ En dimension supérieure, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal
 - **Ce que cela suggère sur $U$.** Le théorème montre que, sur un ouvert fixé, la stratégie « (A), puis ${\lim}^2=0$ » est impossible. Le modèle du point suggère plutôt l'issue « (A) fausse, $H^1=0$ ». La condition (i) devrait alors être attaquée avec des sections globales plus grosses que les fonctions du tube. *Heuristique.*
 - **Portée exacte.** Le théorème porte sur $C'_U$, et non sur $C'$ tout entier.
   - Pour $C'$, la coupure par $t-a$ fonctionne aussi. Le système quotient est porté par la partie $\mathcal P^{\bar a}$ des $(V,F)$ avec $\bar a\in V$, qui est stable vers le haut, et son $R\lim$ se calcule sur $\mathcal P^{\bar a}$ (l'extension par zéro est adjointe à droite de la restriction, qui est exacte).
-  - Mais $\mathcal P^{\bar a}$ n'est pas filtrant (§ 22), et la compacité linéaire ne s'applique plus telle quelle. Il faudrait que $\mathcal P^{\bar a}\to\mathcal D$, vers les diviseurs finis du disque ouvert, soit cofinal. Ce n'est pas fait.
+  - Mais $\mathcal P^{\bar a}$ n'est pas filtrant (§ 22), et la compacité linéaire ne s'applique plus telle quelle. Il faudrait que $\mathcal P^{\bar a}\to\mathcal D$, vers les diviseurs finis du disque ouvert, soit cofinal. *(Fait au § 34.)*
   - Le lien entre (A) au sens global du § 6 et (A) sur $U$ n'est pas fait non plus.
 - **Ouvert.** La nullité de ${\lim}^2\mathfrak F$ (sur $U$ et sur $\mathcal P$), et donc la condition (ii), ainsi que la question de savoir laquelle des deux branches de la dichotomie a lieu.
 
@@ -1765,5 +1765,98 @@ En dimension supérieure, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal
 | $t-a$ surjectif sur $H^1(C'_U)$, bijectif sur $H^{\ge2}(C'_U)$ | établi |
 | **(A) sur $U$ $\Rightarrow H^1(C'_U,\mathcal O_K)\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) et Jensen |
 | au-dessus d'un point : (A) fausse, $H^{\ge1}=0$ | esquisse |
-| même dichotomie pour $C'$ tout entier | **non fait** ($\mathcal P^{\bar a}$ non filtrant) |
+| même dichotomie pour $C'$ tout entier | fait au § 34 (cofinalité vers les diviseurs, par un zigzag) |
 | ${\lim}^2\mathfrak F=0$, condition (ii) | **ouvert** |
+
+## 34. Extension de la dichotomie à $C'=C/h_P^2$ tout entier
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur les lemmes 1 à 3 du § 33, dont la relecture adverse est en cours.* **L'extension est faite : la condition (A) du § 6 (globale) entraîne $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$.** L'obstacle signalé au § 33.5 était que $\mathcal P^{\bar a}$ n'est pas filtrant. Il est levé par une homotopie en zigzag : on montre que $\mathcal P^{\bar a}\to\mathcal D$ est cofinal, sans filtrance.
+
+### 34.1 La coupure globale
+
+On fixe $a\in W$ et l'on pose $\pi=t-a$, élément de toutes les $A_\tau(V)$, compatible aux restrictions.
+
+- **Si $\bar a\in V$**, les lemmes 1 et 2 du § 33, appliqués avec $f=g_V$, donnent $F\,A_\tau(V)/\pi F\,A_\tau(V)\simeq F(a,w)\,\mathcal O_a$.
+- **Si $\bar a\notin V$**, $t-\bar a$ divise $g_V$, donc $t-\bar a$ est inversible dans $k[t]_{g_V}$. Il en est de même de $t-a$ dans $W\langle t\rangle^\dagger_V$, par réduction modulo $p$ puis $1+pW\langle t\rangle^\dagger_V$. Le quotient est alors nul.
+- D'où une suite exacte de préfaisceaux sur $\mathcal P$ :
+$$0\to\mathfrak F\xrightarrow{\ \pi\ }\mathfrak F\to j_!\mathfrak G\to0.$$
+  - $j:\mathcal P^{\bar a}\hookrightarrow\mathcal P$ est l'inclusion de la partie $\{(V,F):\bar a\in V\}$, qui est stable vers le haut.
+  - $\mathfrak G(V,F)=F(a,w)\,\mathcal O_a$ sur $\mathcal P^{\bar a}$.
+  - $j_!$ est l'extension par zéro.
+
+**Lemme 4.** $R\lim_{\mathcal P^{\mathrm{op}}}j_!\mathfrak G=R\lim_{(\mathcal P^{\bar a})^{\mathrm{op}}}\mathfrak G$.
+
+*Preuve.*
+- Pour un préfaisceau $M$ sur $\mathcal P$, un morphisme $M\to j_!N$ est une famille $M(x)\to N(x)$ pour $x\in\mathcal P^{\bar a}$. Les carrés de naturalité pour $x\le y$ ne portent que sur $x\in\mathcal P^{\bar a}$, donc sur $y\in\mathcal P^{\bar a}$, puisque la partie est stable vers le haut.
+- Donc $j_!$ est adjoint à droite de la restriction $j^*$. Comme $j^*$ est exacte, $j_!$ préserve les injectifs, et $j_!$ est exact.
+- On conclut par $R\lim_{\mathcal P^{\mathrm{op}}}=R\mathrm{Hom}(\mathbb Z,-)$ et $j^*\mathbb Z=\mathbb Z$. $\square$
+
+### 34.2 Cofinalité vers les diviseurs, sans filtrance
+
+On note $\mathcal D$ l'ensemble des polynômes unitaires $P\in K[w]$ dont les racines sont dans le disque ouvert $|w|<1$, ordonné par divisibilité. C'est un ensemble filtrant, par le ppcm.
+- Comme $K$ est absolument non ramifié, un tel $P$ s'écrit $w^N-ph(w)$ avec $h\in W[w]$ : ses coefficients non dominants sont dans l'idéal maximal $pW$.
+- $(\mathbb A^1,P)$ est donc un objet principal, constant en $t$.
+
+Soit $\varphi:\mathcal P^{\bar a}\to\mathcal D$, $(V,F)\mapsto P_{F(a,\cdot)}$, le polynôme distingué de $F(a,w)$ (§ 33.3). Il est croissant : si $F'=FE$, alors $P_F\mid P_{F'}$.
+
+**Lemme 5.** Pour tout $P\in\mathcal D$, la partie $Q_P=\{(V,F)\in\mathcal P^{\bar a}:P\mid P_{F(a,\cdot)}\}$ est contractile. Avec $P=w$, on obtient aussi que $\mathcal P^{\bar a}$ est contractile, en remplaçant $Q_P$ par $\mathcal P^{\bar a}$.
+
+*Preuve.* On définit trois applications croissantes $Q_P\to Q_P$ :
+- $\alpha(V,F)=(V,FP)$ ;
+- $\beta(V,F)=(V,P)$ ;
+- $\gamma(V,F)=(\mathbb A^1,P)$, qui est constante.
+
+Elles sont bien à valeurs dans $Q_P$, et croissantes : si $F'|_V=FE$, alors $F'P|_V=FP\,E$.
+
+On a, point par point, $\mathrm{id}\le\alpha$, $\beta\le\alpha$ et $\beta\le\gamma$.
+- $(V,F)\le(V,FP)$, car $F\mid FP$.
+- $(V,P)\le(V,FP)$.
+- $(V,P)\le(\mathbb A^1,P)$, par restriction.
+
+Une inégalité point par point entre applications croissantes donne une homotopie entre les applications induites sur les nerfs. Donc $\mathrm{id}\simeq\alpha\simeq\beta\simeq\gamma$, qui est constante, et $Q_P$ est contractile. $\square$
+
+*Remarque.* C'est exactement là que la non-filtrance du § 22 cesse de gêner. Deux objets au-dessus d'ouverts différents n'ont pas de majorant commun, mais chacun est relié à $(\mathbb A^1,P)$ par un zigzag $\le\ \ge\ \le$ qui dépend fonctoriellement de l'objet.
+
+**Conséquence.** On applique le théorème de cofinalité (§ 32, point 3 ; Bousfield–Kan, cité de mémoire) à $u=\varphi^{\mathrm{op}}$, pour lequel $u\downarrow P=Q_P$.
+- Le système $\Pi_a=(K[w]/(P_{F(a,\cdot)}))$ est tiré de $\Pi_{\mathcal D}:P\mapsto K[w]/(P)$, système d'espaces de dimension finie à transitions surjectives sur un ensemble filtrant. Donc
+$$R\lim_{(\mathcal P^{\bar a})^{\mathrm{op}}}\Pi_a=R\lim_{\mathcal D^{\mathrm{op}}}\Pi_{\mathcal D}=\lim_{\mathcal D}K[w]/(P)\quad\text{en degré }0$$
+  (compacité linéaire ; Jensen, cité de mémoire).
+- $\mathcal P^{\bar a}$ étant contractile, $R\lim$ du système constant $\mathcal O_a$ vaut $\mathcal O_a$, en degré $0$.
+- Par $0\to\mathfrak G\to\mathcal O_a\to\Pi_a\to0$, on obtient
+$$\lim\mathfrak G=0,\qquad{\lim}^1\mathfrak G=\operatorname{coker}\Bigl(\mathcal O_a\to\lim_{P\in\mathcal D}K[w]/(P)\Bigr)\neq0,\qquad{\lim}^{\ge2}\mathfrak G=0.$$
+  La non-nullité est celle du lemme 3 du § 33 : l'indicatrice de $|w|\le|p|$, avec $w-p\lambda$ et $w^2-p$ dans $\mathcal D$.
+
+### 34.3 Le théorème global
+
+Par la suite exacte longue et le lemme 4 :
+$${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfrak G\to{\lim}^2\mathfrak F\xrightarrow{\ \pi\ }{\lim}^2\mathfrak F\to0.$$
+
+**Théorème.** Les applications sont prises sur $\mathcal P$, avec ${\lim}^1\mathfrak F=\Gamma(h_P^2,\mathcal O_K)/A_\tau(\mathbb A^1)$ et ${\lim}^2\mathfrak F=E_1^{1,1}$ (§ 31.4).
+1. Pour tout $a\in W$, $t-a$ agit surjectivement sur $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)$, et bijectivement sur $H^b(h_P^2,\mathcal O_K)$ pour $b\ge2$.
+2. On a $E_1^{1,1}[t-a]\simeq\operatorname{coker}\bigl(\Gamma(h_P^2,\mathcal O_K)\to\lim_{\mathcal D}K[w]/(P)\bigr)$, où la flèche est la restriction à la fibre $t=a$.
+3. **(A) (§ 6, sous la forme du § 31.4) entraîne $E_1^{1,1}\neq0$.**
+4. De façon équivalente, si $E_1^{1,1}=0$, alors (A) est fausse. Toute famille compatible de germes sur les points du disque ouvert de la fibre en $a$, par exemple l'indicatrice d'un disque fermé, est alors la restriction d'une section de $\mathcal O_K$ sur $h_P^2$.
+
+*Preuve.* Identique au § 33.4, avec les lemmes 4 et 5 à la place de la filtrance de $\mathcal P_U$. $\square$
+
+### 34.4 Ce que cela change pour (ii) et pour (i)
+
+- **La condition suffisante $E_1^{1,1}=0$ pour (ii) et la condition (A) s'excluent.** On ne peut pas avoir les deux.
+- **(ii) n'est pas réfutée.** Elle demande l'injectivité de $d_2$ sur $E_2^{1,1}$, qui est un sous-quotient de $E_1^{1,1}$. Si (A) vaut, $E_1^{1,1}\neq0$, et (ii) doit alors s'établir au niveau de $E_2$.
+- **La voie analytique de (i).** La condition (a) (§ 4) portait sur des fonctions du tube. Si $E_1^{1,1}=0$, (A) est fausse : les sections de $\mathcal O_K$ sur $h_P^2$ ne sont pas toutes des fonctions du tube. Le calcul de $E_2^{2,0}$ doit alors se faire avec ces sections plus grosses, comme au-dessus d'un point (§ 33.5). *C'est l'issue que suggère le modèle du point. Heuristique.*
+- **Ce qui reste ouvert.**
+  - Laquelle des deux branches a lieu.
+  - Le calcul de $E_1^{1,1}$ et de $E_2^{1,1}$.
+  - La condition (ii).
+  - La condition (i), réexaminée dans l'une ou l'autre branche.
+
+### 34.5 Bilan
+
+| | état |
+|---|---|
+| coupure globale $0\to\mathfrak F\xrightarrow{t-a}\mathfrak F\to j_!\mathfrak G\to0$ | établi (lemmes 1–2 du § 33, en relecture) |
+| $R\lim_{\mathcal P}j_!=R\lim_{\mathcal P^{\bar a}}$ | établi (adjonction) |
+| $\mathcal P^{\bar a}$ et les $Q_P$ contractiles, malgré la non-filtrance | établi (zigzag $\alpha,\beta,\gamma$) |
+| $\lim^1\mathfrak G\neq0$, $\lim^{\ge2}\mathfrak G=0$ | établi, modulo Jensen et Bousfield–Kan (cités de mémoire) |
+| **(A) $\Rightarrow E_1^{1,1}\neq0$ ; $E_1^{1,1}=0\Rightarrow$ (A) fausse** | établi, sous (MW), Grosse-Klönne 1.3 (i), Jensen, Bousfield–Kan |
+| laquelle des branches ; (ii) ; (i) | **ouvert** |
