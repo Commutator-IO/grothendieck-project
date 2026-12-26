@@ -600,7 +600,7 @@ Autrement dit, $\psi$ **se prolonge aux petits polydisques** $W\langle (t-a_0)/\
 Un seul bon centre par disque résiduel suffit, grâce au polygone de Newton.
 
 - *Rappel.* Soit $f\in K\langle t\rangle$ et $a$ entier. On écrit $f(a+z)=\sum_mb_mz^m$. Une translation entière conserve la norme de Gauss, donc $\max_m|b_m|=\|f\|_{\mathrm{Gauss}}$.
-- *Degré de Weierstrass.* On note $w(f,\alpha)$ le plus grand $m$ tel que $|b_m|=\|f\|$. C'est le nombre de zéros de $f$ dans le disque résiduel ouvert $\alpha\ni\bar a$, et il ne dépend que de $\alpha$.
+- *Degré de Weierstrass.* On note $w(f,\alpha)$ le plus **petit** $m$ tel que $|b_m|=\|f\|$ (corrigé au § 18.4 ; une version antérieure disait « le plus grand », ce qui compte les zéros dans tout le disque fermé et donne une borne plus faible). C'est le nombre de zéros de $f$ dans le disque résiduel ouvert $\alpha\ni\bar a$, et il ne dépend que de $\alpha$.
 - *Minoration.* On a $\sup_{|z|<\theta}|f(a+z)|\ge\|f\|\,\theta^{\,w(f,\alpha)}$.
 
 **Corollaire.** Si $a_0\in G$ est dans le disque résiduel $\alpha$, alors
@@ -819,3 +819,72 @@ Nous n'avons trouvé aucune famille de ce type, et aucun argument ne l'exclut. O
 | compensations venant d'une identité entre séries en $(t,u)$ | **circulaire** (redonne la borne de Gauss) |
 | contrainte de mesure : $\|a_k\|r_M^k\le C((W_k+k)q/m_0)^{(W_k+k/M)/ef}$ en tout point | établi |
 | motif dense | **non trouvé, non exclu** |
+
+## 18. Plusieurs centres à la fois
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **Le motif dense n'est pas exclu.** Les courbes à plusieurs centres $y^M=p\gamma H(t)$ donnent une famille de bornes, une par nombre $N$ de centres dans une classe résiduelle. Dans ces bornes, le degré de Weierstrass $W_k$ est **divisé par $N$**. Si les constantes étaient uniformes en $N$, cela exclurait toute croissance au-delà de $e^{O(k\log k)}$, en particulier le motif en $e^{k^2}$. Mais les constantes dépendent de l'objet, et nous n'avons pas su les contrôler. Au passage, la définition du degré de Weierstrass du § 14.5 est corrigée (§ 18.4).*
+
+### 18.1 Les objets $E_H$
+
+Pour $H\in O_L[t]$ et $\gamma\in O_L^\times$, on pose
+$$E_H=O_L\langle t,y\rangle^\dagger/(y^M-p\gamma H(t)),\qquad b_0=t,\quad b_1=t+y.$$
+
+**C'est un objet.** Modulo $p$, on obtient $(O_L/p)[t,y]/(y^M)$, quel que soit $H$.
+
+**Ses quotients infinitésimaux.** Pour $n=ML$, on a $y^{ML}=(p\gamma H)^L$. Donc
+$$(E_H/y^{ML})_K=\bigl(L\langle t\rangle^\dagger/(H^L)\bigr)[y]/(y^M-p\gamma H),$$
+qui est libre de base $1,y,\dots,y^{M-1}$. Ce quotient reçoit une flèche vers $D_{ML}$ ($\varepsilon\mapsto y$).
+
+**Conséquence.** On écrit $\psi_{E_H}=\sum_{r<M}c_r\,y^r$, avec $c_r\in L\langle t\rangle^\dagger$. Par naturalité, pour tout $L$,
+$$c_r\equiv\sum_{l<L}(p\gamma)^l\,a_{r+Ml}\,H^l\pmod{H^L}.$$
+
+Un seul objet relie ainsi les jets en **tous** les zéros de $H$ par une même fonction $c_r$.
+
+### 18.2 Développement $H$-adique et identité des chiffres
+
+On suppose que les $N$ zéros de $H$ sont dans une même classe résiduelle $\alpha$, si bien que $\bar H=(t-\bar\alpha)^N$. Ils peuvent être distincts ou confondus, par exemple $H=(t-a)^N$.
+
+**Le développement $H$-adique est isométrique.** Tout $f\in L\langle t\rangle$ s'écrit de façon unique
+$$f=\sum_iR_iH^i,\qquad\deg R_i<N,$$
+par divisions de Weierstrass successives, et $\|f\|=\max_i\|R_i\|$. En effet, après réduction, les blocs $\bar R_i(t-\bar\alpha)^{Ni}$ occupent des degrés disjoints en $t-\bar\alpha$. De plus :
+- l'indice $i$ du premier chiffre de norme $\|f\|$ est $\lfloor W/N\rfloor$, où $W$ est la valuation $(t-\bar\alpha)$-adique de la réduction normalisée, c'est-à-dire le degré de Weierstrass du § 14.5 corrigé (§ 18.4) ;
+- pour $f$ dague, les chiffres tendent vers $0$.
+
+**Identité des chiffres.** On écrit $a_k=\sum_iR_{k,i}H^i$. Par unicité des chiffres modulo $H^L$, le chiffre d'indice $s$ de $c_r$ est
+$$R^{(r)}_s(\gamma)=\sum_{l=0}^{s}(p\gamma)^l\,R_{r+Ml,\,s-l}.$$
+C'est un polynôme en $\gamma$ de degré $\le s$, à valeurs dans $L[t]_{<N}$. Comme $c_r$ est dague, on a $\sup_s\|R^{(r)}_s(\gamma)\|<\infty$ pour tout $\gamma$.
+
+C'est la version vectorielle des $g_n$ du § 16. Pour $N=1$, on retrouve exactement les $g_n$.
+
+### 18.3 La borne
+
+Le § 17.3 s'applique coordonnée par coordonnée, dans la base orthonormée $1,\dots,t^{N-1}$ :
+- semi-continuité, puis mesure : on obtient $C$ et $m_0>0$ ;
+- lemme de sous-niveau en degré $s$.
+
+On en tire $|p|^l\|R_{r+Ml,s-l}\|\le C(sq/m_0)^{s/(ef)}$. On prend $k=r+Ml$ et le premier chiffre maximal $i_k=\lfloor W_k/N\rfloor$ :
+
+**Proposition.** Pour tout $N\ge1$, il existe $C_N$ et $c_N$, dépendant de l'objet (donc de $H$, $M$ et $L$), tels que
+$$\|a_k\|\,r_M^{\,k}\ \le\ C_N\Bigl(c_N\bigl(\tfrac kM+\tfrac{W_k}{N}\bigr)\Bigr)^{(k/M+W_k/N)/(ef)}\qquad\text{pour tout }k.$$
+
+**Ce qui exclurait le motif.** Supposons $C_N\le C$ et $c_N\le c$ uniformément en $N$. On choisit $N\approx W_k/k$. La borne devient $\|a_k\|\le C'(c'k)^{2k/(Mef)}r_M^{-k}=e^{O(k\log k)}$, ce qui exclut le motif en $e^{k^2}$ et toute croissance plus rapide que $e^{O(k\log k)}$.
+
+**Pourquoi l'uniformité manque.** $C_N$ et $m_0(N)$ viennent d'un argument de mesure sur l'objet $E_H$, et rien ne les relie d'un $H$ à l'autre. Un argument de mesure conjoint sur $(\gamma,H)$ fait croître la dimension du paramètre avec $N$, et la perte croît en conséquence. La même difficulté interdit de tirer parti d'une ramification $e\to\infty$ (§ 17.3).
+
+### 18.4 Correction au § 14.5
+
+Le § 14.5 définissait $w(f,\alpha)$ comme le **plus grand** indice $m$ tel que $|b_m|=\|f\|$. Cet indice est le degré de la réduction, c'est-à-dire le nombre de zéros dans **tout** le disque fermé, et pas dans le disque résiduel ouvert comme l'affirmait le texte.
+
+La minoration $\sup_{|z|<\theta}|f(a+z)|\ge\|f\|\theta^{w}$ reste vraie pour tout indice où $|b_m|=\|f\|$. Elle est la plus forte pour le **plus petit** de ces indices, qui est bien le nombre de zéros dans le disque résiduel ouvert et qui ne dépend que de $\alpha$.
+
+La définition est corrigée en ce sens. Les §§ 14.5 à 17 restent vrais avec la définition corrigée, et leurs bornes s'en trouvent améliorées.
+
+### 18.5 Bilan
+
+| | état |
+|---|---|
+| courbes à plusieurs centres $y^M=p\gamma H(t)$ : objets ; identité des chiffres $H$-adiques | établi |
+| borne avec $W_k/N$ au lieu de $W_k$, pour chaque $N$ | établi (constantes dépendant de l'objet) |
+| uniformité des constantes en $N$ ⟹ $\|a_k\|\le e^{O(k\log k)}$, motif en $e^{k^2}$ exclu | conditionnel |
+| uniformité en $N$ | **ouverte** |
+| définition du degré de Weierstrass au § 14.5 | **corrigée** (plus petit indice) |
