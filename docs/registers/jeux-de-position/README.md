@@ -39,7 +39,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Games of position, and the other subjects | 68 | [chapter-1-position-games.md](chapter-1-position-games.md) | [`Grothendieck/Combinatorics/Folder68Games.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder68Games.lean), [`Grothendieck/RingTheory/Folder68Exponentials.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder68Exponentials.lean), [`Grothendieck/AlgebraicTopology/Folder68.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicTopology/Folder68.lean), and the Literature check [`Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean), on a paper that is AI-produced and checked by no person (a check, never evidence) |
+| 1. Games of position, and the other subjects | 68 | [chapter-1-position-games.md](chapter-1-position-games.md) | [`Grothendieck/Combinatorics/Folder68Games.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder68Games.lean), [`Grothendieck/RingTheory/Folder68Exponentials.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/RingTheory/Folder68Exponentials.lean), [`Grothendieck/Combinatorics/Folder68Arrangements.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder68Arrangements.lean), [`Grothendieck/AlgebraicTopology/Folder68.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicTopology/Folder68.lean), and the Literature check [`Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean), on a paper that is AI-produced and checked by no person (a check, never evidence) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -57,14 +57,14 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #362, #393, 23 December 2026);
+Counted from the status table of chapter 1 (GAP #362, #393, #427, 26 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 68 | 28 | 1 | 3 | 3 | 51 | · | · | · | · | · | 86 |
-| **Total** | **28** | **1** | **3** | **3** | **51** | **·** | **·** | **·** | **·** | **·** | **86** |
+| 68 | 29 | 1 | 3 | 9 | 44 | · | · | · | · | · | 86 |
+| **Total** | **29** | **1** | **3** | **9** | **44** | **·** | **·** | **·** | **·** | **·** | **86** |
 
 ## Errata and review
 
