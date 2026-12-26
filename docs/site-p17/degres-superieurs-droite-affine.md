@@ -265,3 +265,57 @@ $$\Gamma=O'\langle t,y\rangle^\dagger/(y^M-p(t-a))\,[v_1,\dots,v_n]/(v)^{N'},\qq
 | obstacle (b) du § 4 | levé |
 | $E_2^{q,0}=0$ | équivaut à : primitive formelle naturelle (analyticité, (a)) ; **ouvert** |
 | condition (ii) du § 3 ($E^{1,1}$, $d_2$) | **ouvert**, non abordé |
+
+## 9. La condition (ii) : le terme $E^{1,1}$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **La condition (ii) n'est pas établie.** Ce paragraphe donne deux reformulations exactes, puis deux voies d'attaque, et dit où chacune s'arrête.*
+
+On rappelle que (ii) demande que $d_2 : E_2^{1,1}\to E_2^{3,0}$ soit injective, avec $E_2^{1,1}=\ker\bigl(d_1 : H^1(h_P^2,\mathcal O_K)\to H^1(h_P^3,\mathcal O_K)\bigr)$. Elle serait acquise si l'on avait $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)=0$, et c'est ce que l'on cherche.
+
+### 9.1 Deux reformulations (établies)
+
+**(R1) Changement de point de base.** L'application $(b_0,\dots,b_n)\mapsto(b_0,b_1-b_0,\dots,b_n-b_0)$ identifie $h_P^{n+1}$, au-dessus de $C/P$, au préfaisceau $J_0^n$, où $J_0(T)=\ker(B_T\to A_{0,T})$. Comme $P$ est final dans $C/P$,
+$$E_1^{n,b}=H^b_{C/P}(J_0^{\,n},\mathcal O_K),$$
+la cohomologie de préfaisceaux de la catégorie des éléments de $J_0^n$. Pour $n=1$, cette catégorie est $C/h_P^2$, dont les objets sont les triplets $(T,b_0,u)$ avec $u\in J_0(T)$.
+
+**(R2) Cocycles sur les flèches.** Dans un topos de préfaisceaux, un torseur est localement trivial dès qu'il a une section sur chaque objet. Par conséquent, $H^1(h_P^2,\mathcal O_K)$ est le quotient :
+- des familles $g(f)\in B_{T',K}$, indexées par les flèches $f:T'\to T$ de $C/h_P^2$, telles que $g(f\circ f')=f'^*g(f)+g(f')$ ;
+- par les $g(f)=f^*\eta_T-\eta_{T'}$.
+
+On peut aussi le calculer par la cohomologie de Čech d'une famille faiblement finale d'objets de $C/h_P^2$. Les produits fibrés au-dessus de $h_P^2$ y sont représentables (§ 1), et le complexe de Čech correspondant calcule $H^1$.
+
+### 9.2 Première voie : contracter $J_0$ sur $0$ (échoue)
+
+**L'idée.** $J_0$ est un idéal, et l'on dispose de l'homotopie $J_0\times\mathbb A\to J_0$, $(u,\lambda)\mapsto\lambda u$, entre l'identité ($\lambda=1$) et la section nulle ($\lambda=0$), où $\mathbb A(T)=B_T$. Si la cohomologie de $\mathcal O_K$ sur $C/P$ était invariante par $-\times\mathbb A$, on aurait $H^b(J_0)=H^b(\mathrm{pt})=0$ pour $b\ge1$, donc $E_1^{n,b}=0$ et (ii).
+
+**Où ça bloque.**
+- $\mathbb A$ n'est pas représentable : la droite $W\langle t,\lambda\rangle^\dagger$ n'est pas un objet, car $\lambda$ n'est pas nilpotent modulo $p$.
+- L'invariance par $\mathbb A$ est un énoncé de même nature et de même difficulté que celui qu'on cherche.
+- On ne peut pas remplacer $\mathbb A$ par un « intervalle » nilpotent : $\lambda$ doit relier $0$ à $1$, et $1$ n'est pas nilpotent.
+
+### 9.3 Deuxième voie : filtrer $J_0$ par l'ordre de nilpotence (échoue)
+
+**L'idée.** On écrit $J_0=\bigcup_NJ_0^{(N)}$, avec $J_0^{(N)}(T)=\{u : u^N\in pB_T\}$. C'est une réunion croissante dénombrable de sous-préfaisceaux. La suite de Milnor donne
+$$0\to{\lim_N}^1H^{b-1}(J_0^{(N)})\to H^b(J_0)\to\lim_NH^b(J_0^{(N)})\to0.$$
+
+**Où ça bloque.** Chaque $J_0^{(N)}$ n'est pas plus simple que $J_0$.
+- Un élément $u$ de $J_0^{(N)}$ vérifie $u^N=ph$, mais $h$ n'est pas contrôlé modulo $p$ : il faut relever son image dans $A_0$, puis recommencer avec $h-g(t)\in J_0$.
+- C'est la régression du § 5 de `calcul-droite-affine.md`. Elle ne s'arrête que par la finitude de chaque $B$, objet par objet, et pas uniformément.
+- Il n'y a donc pas d'objet universel $W\langle t,u,h\rangle^\dagger/(u^N-ph)$ : ce n'est pas un objet, car $h$ n'est pas nilpotent modulo $p$.
+- Pour la même raison, $J_0$ n'est pas ind-représentable : sa catégorie d'éléments, $C/h_P^2$, est cofiltrante (§ 1) et non filtrante.
+
+### 9.4 Ce qui manque
+
+Pour $E^{1,1}$, il faudrait un énoncé d'annulation de $H^1$ sur une catégorie sans objet final ni objet faiblement final. Sur $C$ lui-même, c'est $P$ qui jouait ce rôle (§ 1 de `calcul-droite-affine.md`), et rien ne le remplace au-dessus de $h_P^2$.
+
+Deux pistes, ni l'une ni l'autre tentée :
+- un analogue de U **pour les cocycles sur les flèches** : un cocycle nul sur les flèches entre objets infinitésimaux serait-il nul ? La preuve de U utilise des produits fibrés et des points, qu'il faudrait ici appliquer à des flèches et non à des éléments ;
+- calculer directement $d_2$ sur une classe de $E_2^{1,1}$, sans savoir si cette classe est nulle.
+
+| | état |
+|---|---|
+| (R1) $E_1^{n,b}=H^b_{C/P}(J_0^n,\mathcal O_K)$ | établi |
+| (R2) $H^1(h_P^2)$ = cocycles sur les flèches de $C/h_P^2$ modulo cobords ; calcul de Čech sur une famille faiblement finale | établi |
+| contraction de $J_0$ par $\mathbb A$ | **échoue** : $\mathbb A$ n'est pas représentable, et l'invariance par $\mathbb A$ n'est pas connue |
+| filtration par l'ordre de nilpotence et suite de Milnor | **échoue** : régression en $h$, pas d'objet universel |
+| condition (ii), $E_1^{1,1}=0$ | **ouvert** |
