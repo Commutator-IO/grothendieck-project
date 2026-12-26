@@ -1,6 +1,6 @@
 # Dossier 7, p. 17 : les degrés ≥ 2 sur $\mathbb A^1$ — réduction et obstacle
 
-*Note de l'édition (Opus 5.5, 26 décembre 2026). Personne ne l'a vérifiée, et aucune passe adverse ne l'a relue. Elle **ne calcule pas** $H^q$ pour $q\ge2$. Elle établit deux choses. D'abord, une réduction à la cohomologie de la catégorie $C$. Ensuite, une suite spectrale où la moitié des termes s'annule. Elle montre enfin pourquoi la méthode de* `calcul-droite-affine.md` *(§§ 3–5) ne passe pas au degré 2.*
+*Note de l'édition (Opus 5.5, 26 décembre 2026). Personne ne l'a vérifiée. Plusieurs passes adverses, faites par d'autres instances du même modèle, sont consignées dans la note (§§ 20, 26, 28, 30, 32, 35, 36, 39, 41). Elle **ne calcule pas** $H^q$ pour $q\ge2$. Elle établit deux choses. D'abord, une réduction à la cohomologie de la catégorie $C$. Ensuite, une suite spectrale où la moitié des termes s'annule. Elle montre enfin pourquoi la méthode de* `calcul-droite-affine.md` *(§§ 3–5) ne passe pas au degré 2.*
 
 Le cadre, les notations et les hypothèses (H1) à (H3) sont ceux de `calcul-droite-affine.md`, § 0 : $X_0=\mathbb A^1_k$, le site $C$ de la p. 17, et le faisceau $\mathcal O_K : T\mapsto B_T\otimes K$.
 
@@ -2014,7 +2014,7 @@ La même preuve vaut pour $C'_U$, en remplaçant $\Gamma(h_P^2)$ par $\Gamma(C'_
 
 ## 38. $d_1$ sur les classes de torsion du § 37
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur le § 37, relu au § 39.* **Les classes de torsion du § 37 ne survivent pas à $E_2$ : $d_1$ ne les annule pas.** L'argument repose sur une observation générale, valable pour tout $k$ : **une classe de $\ker d_1$ est antisymétrique pour l'échange des deux points**. Une classe de $(t-a)$-torsion antisymétrique est alors tuée par $u=b_1-b_0$, ce qui exclut un jet divergent en $0$.
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur le § 37, relu au § 39.* **Les classes à jet divergent en $0$ du § 37 ne survivent pas à $E_2$ : $d_1$ ne les annule pas.** *(Corrigé au § 41, point 4.)* L'argument repose sur une observation générale, valable pour tout $k$ : **une classe de $\ker d_1$ est antisymétrique pour l'échange des deux points**. Une classe de $(t-a)$-torsion antisymétrique est alors tuée par $u=b_1-b_0$, ce qui exclut un jet divergent en $0$.
 
 ### 38.1 Notations
 
@@ -2052,7 +2052,7 @@ En combinant les lemmes 7 et 8 : **$\ker d_1\cap E_1^{1,1}[t-a]$ est tué par l'
 On reprend les notations des §§ 37.1–37.3, pour tout $k$ (§ 39, point 1).
 
 - Soit $\delta_a:\prod_z\widehat{\mathcal O}_z\to E_1^{1,1}[t-a]$ le connectant, surjectif, de noyau $\mathrm{res}_a(\Gamma)$. On pose $\xi_\varphi=\delta_a(\varphi)$.
-- **$\delta_a$ est $A_\tau(\mathbb A^1)$-linéaire.** La suite $0\to\Pi\to\Pi\to j_!\Pi_a\to0$ du § 36, point 4, est une suite de systèmes de $A_\tau(\mathbb A^1)$-modules. La structure de module qu'elle induit sur $E_1^{1,1}=R^1\lim\Pi$ est la restriction de celle de $\Gamma(h_P^2,\mathcal O_K)$ par la substitution, puisque $w$ agit sur $\Pi_F$ comme $u$. En particulier, $u\,\xi_\varphi=\xi_{w\varphi}$.
+- **$\delta_a$ est $A_\tau(\mathbb A^1)$-linéaire**, et même $\Gamma(h_P^2,\mathcal O_K)$-linéaire : la multiplication par une section globale commute à $t-a$ sur la suite qui suit. *(Corrigé au § 41, point 6.)* La suite $0\to\Pi\to\Pi\to j_!\Pi_a\to0$ du § 36, point 4, est une suite de systèmes de $A_\tau(\mathbb A^1)$-modules. La structure de module qu'elle induit sur $E_1^{1,1}=R^1\lim\Pi$ est la restriction de celle de $\Gamma(h_P^2,\mathcal O_K)$ par la substitution, puisque $w$ agit sur $\Pi_F$ comme $u$. En particulier, $u\,\xi_\varphi=\xi_{w\varphi}$.
 - **L'invariant $\lambda$.** On définit $\lambda:E_1^{1,1}[t-a]\to K[[w]]/K[[w]]_{>0}$ par $\xi_\varphi\mapsto$ la classe de la composante $\varphi_0$ de $\varphi$ en $0$.
   - $\lambda$ est bien défini, par le § 37.2 : l'image de $\Gamma$ a ses composantes en $0$ convergentes.
   - Il est compatible à $w$ : $\lambda(u\xi)=w\,\lambda(\xi)$.
@@ -2062,7 +2062,7 @@ On reprend les notations des §§ 37.1–37.3, pour tout $k$ (§ 39, point 1).
 
 **Théorème.** Soit $k$ parfait quelconque et $a\in W$.
 1. Pour toute $f\in K[[w]]$ de rayon de convergence nul, la classe $\xi_f$ du § 37.3 vérifie $d_1\xi_f\neq0$.
-2. Plus précisément, $d_1$ induit une injection de $E_1^{1,1}[t-a]/\ker\lambda$ dans $E_1^{2,1}$, et $E_2^{1,1}\cap E_1^{1,1}[t-a]\subset\ker\lambda$.
+2. Plus précisément, $\ker(d_1|_{E_1^{1,1}[t-a]})\subset\ker\lambda$. Donc $d_1$ est injective sur tout sous-espace $V\subset E_1^{1,1}[t-a]$ tel que $V\cap\ker\lambda=0$, par exemple le $K$-espace, de dimension infinie, engendré par les $\xi_{f_e}$ ($d_1$ et $\lambda$ sont $K$-linéaires). *(Corrigé au § 41, point 1.)*
 3. Les classes du § 37 ne sont donc pas dans $E_2^{1,1}$. Elles ne gênent pas la condition (ii).
 
 Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ dans $H^1(h_P^2,\mathcal O_K)$.
@@ -2072,7 +2072,8 @@ Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ da
 - **Ce que le lemme 7 dit, pour tout $k$.** $E_2^{1,1}$ est contenu dans les classes antisymétriques $\{\xi:\sigma^*\xi=-\xi\}$. Dans la $(t-a)$-torsion, il est tué par l'idéal du point $(a,a)$.
 - **Ce qui n'est pas traité.**
   - Les classes de torsion de $\ker\lambda$. Ce sont les $\xi_\varphi$ dont la composante en $0$ converge mais que $\Gamma$ ne relève pas, par exemple à cause des composantes en $z\neq0$.
-  - Les classes sans torsion de $E_1^{1,1}$. Comme $t-a$ y est surjectif pour tout $a$ (§ 34.3), $E_1^{1,1}$ est un module divisible.
+  - Les classes hors de $\bigcup_{a\in W}E_1^{1,1}[t-a]$ (traité en partie au § 40). $t-a$ est surjectif pour tout $a\in W$ (§ 34.3), donc tout élément de $K\langle t\rangle^\dagger$ dont le polynôme de Weierstrass est scindé sur $W$ agit surjectivement. Rien n'est montré pour les irréductibles de degré $>1$ à racines dans le disque fermé, comme $t^2-p$. *(Corrigé au § 41, point 3.)*
+  - *Précisé au § 41, point 2 :* la $(t-a)$-torsion de $E_2^{1,1}$ s'injecte dans $M/(t-a)M$, $M=I_\Delta/u\Gamma$, qui est nul sous (A). Les classes dont le jet en $0$ converge mais que $\Gamma$ ne relève pas ne sont en général pas tuées par $u$, donc pas dans $\ker d_1$.
   - Le noyau de $d_1$ sur ces classes, puis $d_2$ sur ce noyau.
 - **Tout $k$.** Depuis le § 39, point 1, l'invariant $\lambda$ est défini pour tout $k$.
 
@@ -2175,7 +2176,48 @@ Si c'est le cas, $E\simeq E_{\mathrm{tors}}\oplus E_{\mathrm{tf}}$, avec $E_{\ma
 |---|---|
 | lemme 9 : $\pi(b_1)\xi_\varphi=\xi_{\pi(a+w)\varphi}$ | établi (sous la linéarité du § 38.4, en relecture) |
 | **$\eta_f=\sigma^*\xi_f$ sans torsion ; $E/E_{\mathrm{tors}}$ de dimension infinie sur $K(t)$, pour tout $k$** | établi, sous les §§ 37–38 |
-| $E$ divisible par tout $\pi\in K[t]$ ; $E_{\mathrm{tf}}$ espace vectoriel sur $K(t)$ | esquisse ($t-a$, $a\in W$ : établi) |
+| $E$ divisible par tout $\pi\in K[t]$ ; $E_{\mathrm{tf}}$ espace vectoriel sur $K(t)$ | esquisse ($t-a$, $a\in W$ : établi ; irréductibles de degré $>1$ comme $t^2-p$ : non fait, § 41, point 3) |
 | $d_1\eta_f\neq0$ | établi |
 | $d_1\alpha_f$, $\alpha_f=\xi_f-\sigma^*\xi_f$ (antisymétrique, sans torsion) | **ouvert** : c'est la question suivante pour (ii) |
 | $E_2^{1,1}$, $d_2$, condition (ii) | **ouvert** |
+
+## 41. Relecture adverse du § 38
+
+*Même jour. La relecture est faite par une autre instance de la même machine, lancée avant le § 40. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide les lemmes 7 et 8, ni le point 1 du théorème du § 38.** La relecture corrige un énoncé mal posé et donne un résultat plus fin. Les corrections sont faites sur place (« Corrigé au § 41, point n »).
+
+1. **Erreur d'énoncé : le point 2 du théorème du § 38.4.** « $d_1$ induit une injection de $E_1^{1,1}[t-a]/\ker\lambda$ » n'est pas bien défini, puisqu'il faudrait $d_1(\ker\lambda)=0$. Ce qui est démontré est $\ker(d_1|_{E_1^{1,1}[t-a]})\subset\ker\lambda$. C'est corrigé.
+
+2. **Résultat plus fin : ce qui reste exactement dans la torsion.** On note $I_\Delta=\ker\bigl(\Delta^*:\Gamma(h_P^2,\mathcal O_K)\to\Gamma(h_P,\mathcal O_K)\bigr)$ l'idéal des sections nulles sur la diagonale, et $M=I_\Delta/u\Gamma$. *Ajout de la relecture, repris ici ; Opus 5.5, vérifié par personne.*
+
+   **Proposition.** $E_1^{1,1}[b_0-a,\,u]\simeq M/(t-a)M$, par $s\mapsto\delta_a(w^{-1}\mathrm{res}_as)$.
+
+   *Preuve.*
+   - Si $u\,\delta_a(\varphi)=0$, alors $w\varphi=\mathrm{res}_a(s)$ pour une section $s$.
+   - Le terme constant de la composante en $0$ de $\mathrm{res}_a(s)$ est $(\Delta^*s)(a)$, qui est donc nul.
+   - On remplace $s$ par $s-\mathrm{pr}_0^*\Delta^*s\in I_\Delta$, qui a la même image par $\mathrm{res}_a$.
+   - Comme $w$ est inversible en $z\neq0$, on a $\varphi=w^{-1}\mathrm{res}_a(s)$.
+   - Le noyau se calcule avec $\ker\mathrm{res}_a=(t-a)\Gamma$ (§ 34.3) et l'intégrité de $K\langle t\rangle^\dagger$. $\square$
+
+   **Conséquences.**
+   - Par les lemmes 7 et 8, $E_2^{1,1}\cap E_1^{1,1}[t-a]\hookrightarrow M/(t-a)M$. Cela contient l'énoncé avec $\lambda$, et c'est plus fin.
+   - Les classes dont le jet en $0$ converge mais dont les composantes en $z\neq0$ sont arbitraires ne sont en général pas tuées par $u$. Elles ne sont donc pas dans $\ker d_1$. Le § 38.5 surestimait ce qui reste.
+   - **Sous (A)**, $\Gamma=A_\tau(\mathbb A^1)$, et la division par $w$ dans l'algèbre du tube donne $I_\Delta=wA_\tau=u\Gamma$, donc $M=0$. **Sous (A), $E_2^{1,1}$ n'a de $(t-a)$-torsion pour aucun $a\in W$.**
+
+3. **Surénoncé : « $E_1^{1,1}$ est un module divisible ».** Seule la surjectivité de $t-a$, pour $a\in W$, est démontrée. Rien n'est montré pour $t^2-p$ ou pour les autres irréductibles de degré $>1$ à racines dans le disque fermé. De plus, « la partie sans torsion » est un quotient, et non un sous-module.
+4. **Surénoncé.** Le chapeau du § 38 et la trouvaille parlaient de « les classes de torsion du § 37 ». Seules les classes à jet divergent en $0$ sont exclues. C'est corrigé.
+5. **La trouvaille.**
+   - « What remains … torsion with convergent jet at 0 » est remplacé par la description exacte du point 2.
+   - Le § 39 relit le § 37, pas le § 38.
+6. **Mineur.**
+   - $\delta_a$ est $\Gamma(h_P^2,\mathcal O_K)$-linéaire.
+   - Le chapeau du document disait encore « aucune passe adverse ». C'est corrigé.
+
+**Conséquence pour le § 40.** Son théorème n'utilise que le lemme 9 et le point 1 du § 38. Il tient donc. La divisibilité par tout polynôme y était déjà marquée comme esquisse ; la ligne du tableau précise maintenant le cas de $t^2-p$.
+
+**Confirmé par la relecture.**
+- La suite spectrale est celle du nerf de Čech de $h_P\to e$, avec $d_1=\sum(-1)^i\partial_i^*$.
+- $E_1^{0,1}=0$, donc $E_2^{1,1}=\ker d_1$.
+- Les composées $\partial_i\tau$, la fonctorialité, et la structure de module avec la semi-linéarité des images réciproques.
+- L'identification $R^1\lim\Pi\simeq H^1(h_P^2)$ est compatible aux multiplications.
+- $\lambda$ est bien défini, et $d_1\xi_f\neq0$.
+- La conclusion « (ii) n'est pas réfutée » est correcte.
