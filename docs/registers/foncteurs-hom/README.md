@@ -46,7 +46,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Hom functors, Weil restriction, constructible sets, Greenberg–Néron | 91 | [chapter-1-hom-functors.md](chapter-1-hom-functors.md) | [`Grothendieck/AlgebraicGeometry/Folder91HomUnramified.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91HomUnramified.lean), [`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionEtale.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionEtale.lean), [`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionPoints.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionPoints.lean), [`Grothendieck/AlgebraicGeometry/Folder91LaurentUnits.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91LaurentUnits.lean), [`Grothendieck/Topology/Folder91ConstructibleTopology.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Topology/Folder91ConstructibleTopology.lean), [`OpenProblems/Findings/Folder91.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Findings/Folder91.lean), [`OpenProblems/Findings/Folder91Res.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Findings/Folder91Res.lean) |
+| 1. Hom functors, Weil restriction, constructible sets, Greenberg–Néron | 91 | [chapter-1-hom-functors.md](chapter-1-hom-functors.md) | [`Grothendieck/AlgebraicGeometry/Folder91FlatFactorisation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91FlatFactorisation.lean), [`Grothendieck/AlgebraicGeometry/Folder91HomUnramified.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91HomUnramified.lean), [`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionEtale.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionEtale.lean), [`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionFunctor.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionFunctor.lean), [`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionPoints.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionPoints.lean), [`Grothendieck/AlgebraicGeometry/Folder91LaurentUnits.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder91LaurentUnits.lean), [`Grothendieck/Topology/Folder91ConstructibleTopology.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Topology/Folder91ConstructibleTopology.lean), [`OpenProblems/Findings/Folder91.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Findings/Folder91.lean), [`OpenProblems/Findings/Folder91Res.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Findings/Folder91Res.lean) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -67,14 +67,15 @@ scheme is not formalised (chapter, § 5.3).
 ### Totals
 
 Counted from the status table of chapter 1 (GAP #367 and, after the review, #392; aligned with
-the new reading of the folder, 23 December 2026);
+the new reading of the folder, 23 December 2026; GAP #439: 91.19, 91.25, 91.55, 91.119, 91.121,
+91.122);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 91 | 13 | · | · | 11 | 136 | · | 3 | · | · | · | 163 |
-| **Total** | **13** | **·** | **·** | **11** | **136** | **·** | **3** | **·** | **·** | **·** | **163** |
+| 91 | 16 | · | · | 12 | 132 | · | 3 | · | · | · | 163 |
+| **Total** | **16** | **·** | **·** | **12** | **132** | **·** | **3** | **·** | **·** | **·** | **163** |
 
 ## Errata and review
 
