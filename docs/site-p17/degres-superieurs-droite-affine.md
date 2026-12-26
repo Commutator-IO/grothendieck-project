@@ -55,7 +55,7 @@ Aucune de ces deux conditions n'est démontrée ici.
 
 ## 4. Pourquoi la méthode du degré 1 ne passe pas
 
-**Le début de la méthode passe.** Soit $\varphi$ un 2-cocycle naturel. Restreint aux objets infinitésimaux $E_m$ (triplets $t$, $t+\varepsilon$, $t+\varepsilon+\eta$), il donne un 2-cocycle du complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_n]]$. En caractéristique 0, ce complexe calcule la cohomologie de De Rham de $K\langle t\rangle^\dagger$, nulle en degré $\ge1$. C'est la comparaison du site infinitésimal avec De Rham (Grothendieck, « Crystals… », *Dix exposés*, § 4, numéro non vérifié). Formellement, $\varphi=\delta\Theta$, avec $\Theta(t,\varepsilon)$ une série formelle. Deux étapes manquent ensuite.
+**Le début de la méthode passe.** Soit $\varphi$ un 2-cocycle naturel. Restreint aux objets infinitésimaux $E_m$ (triplets $t$, $t+\varepsilon$, $t+\varepsilon+\eta$), il donne un 2-cocycle du complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_n]]$. En caractéristique 0, ce complexe calcule la cohomologie de De Rham de $K\langle t\rangle^\dagger$, nulle en degré $\ge1$. (Démontré directement au § 21, sans hypothèse de type fini.) C'est la comparaison du site infinitésimal avec De Rham (Grothendieck, « Crystals… », *Dix exposés*, § 4, numéro non vérifié). Formellement, $\varphi=\delta\Theta$, avec $\Theta(t,\varepsilon)$ une série formelle. Deux étapes manquent ensuite.
 
 **(a) Analyticité.** Il faudrait que $\Theta$ converge sur le tube de la diagonale, c'est-à-dire en $\varepsilon$ sur le disque unité ouvert, uniformément surconvergente en $t$. Sinon $\Theta(b_0,b_1)$ n'a pas de sens sur un objet quelconque.
 
@@ -1010,7 +1010,7 @@ Ce n'est pas un objet : dans $X/p$, le noyau vers $k[t]$ contient $v-g(t)$, qui 
 
 **Lacunes et imprécisions signalées, non comblées.**
 
-12. **§§ 4 et 8.1(2) : la comparaison avec De Rham est citée hors de ses hypothèses.** « Ce complexe calcule la cohomologie de De Rham de $K\langle t\rangle^\dagger$ » renvoie à une comparaison démontrée pour les algèbres lisses **de type fini**. Pour $K\langle t\rangle^\dagger$, il faut vérifier directement que le complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_n]]$ est acyclique en tout degré. C'est probablement facile en une variable, mais ce n'est pas fait. La trivialité formelle $\varphi=\delta\Theta$ (§ 4) et la ligne « $K,0,0,\dots$ » du § 8.1(2) en dépendent.
+12. **§§ 4 et 8.1(2) : la comparaison avec De Rham est citée hors de ses hypothèses.** *(Comblée au § 21 par un calcul direct.)* « Ce complexe calcule la cohomologie de De Rham de $K\langle t\rangle^\dagger$ » renvoie à une comparaison démontrée pour les algèbres lisses **de type fini**. Pour $K\langle t\rangle^\dagger$, il faut vérifier directement que le complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_n]]$ est acyclique en tout degré. C'est probablement facile en une variable, mais ce n'est pas fait. La trivialité formelle $\varphi=\delta\Theta$ (§ 4) et la ligne « $K,0,0,\dots$ » du § 8.1(2) en dépendent.
 13. **§ 9.3.** « $J_0$ n'est pas ind-représentable, car $C/h_P^2$ est cofiltrante et non filtrante » mélange deux choses : le critère d'ind-représentabilité porte sur le caractère filtrant, et « non filtrante » n'est pas démontré. De même, « sans objet faiblement final » (§ 9.4) n'est pas démontré. Un argument de degré le donnerait : un objet faiblement final serait fini sur $R$, alors que les objets du lemme 2 atteignent des $c$ de degré arbitraire.
 14. **§ 3, § 9.** $d_1$ est la somme alternée des trois faces, pas une seule restriction.
 15. **§ 4(b).** « L'idéal $(\lambda_2a,\lambda_1b)$ n'est contenu dans aucun idéal propre » est faux pour $a=b=u$. L'énoncé voulu est : « contenu dans aucun $g_i^mB_K$ ». De plus, l'échec n'est montré que pour cette subdivision. Cela n'a plus d'incidence depuis le § 8.
@@ -1022,3 +1022,51 @@ Ce n'est pas un objet : dans $X/p$, le noyau vers $k[t]$ contient $v-g(t)$, qui 
     - Au § 9.1, la notation $J_0^n$ désigne le produit $n$-uple et entre en conflit avec les puissances d'idéaux. De plus, (R1) n'utilise pas que $P$ soit final.
 
 **Ce qui ne change pas.** Aucune erreur ne touche le théorème U, ni la réduction de $H^2=0$ aux conditions (i) et (ii). Le statut de la trouvaille reste `candidate`. Chacune des corrections ci-dessus est elle-même vérifiée par personne.
+
+## 21. La lacune De Rham (§ 20, point 12) : comblée
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. On démontre directement que le complexe de Čech–Alexander formel de $A=K\langle t\rangle^\dagger$ a pour cohomologie $K$ en degré $0$ et $0$ en degré $\ge1$. On n'utilise aucune comparaison générale, donc aucune hypothèse de type fini : seulement la caractéristique $0$ et le fait qu'une primitive d'une série surconvergente est surconvergente.*
+
+### 21.1 Le complexe
+
+On note $C^n=A[[\varepsilon_1,\dots,\varepsilon_n]]$, c'est-à-dire $\prod_{m\in\mathbb N^n}A\,\varepsilon^m$ au sens purement algébrique. On l'identifie aux fonctions formelles en les $n+1$ relevés
+$$b_0=t,\qquad b_i=t+\varepsilon_1+\dots+\varepsilon_i,$$
+comme sur les objets $D_m$ et $E_m^{(n)}$. La différentielle est $d=\sum_{i=0}^{n+1}(-1)^i\delta^i$, où $\delta^i$ oublie le relevé $b_i$. En coordonnées :
+- **$\delta^0$** : $f\mapsto f(t+\varepsilon_1;\varepsilon_2,\dots,\varepsilon_{n+1})$, où $f(t+\varepsilon_1)=\sum_jf^{(j)}(t)\varepsilon_1^j/j!$ est le développement de Taylor formel ;
+- **$\delta^i$, pour $1\le i\le n$** : $f\mapsto f(t;\dots,\varepsilon_i+\varepsilon_{i+1},\dots)$ ;
+- **$\delta^{n+1}$** : $f\mapsto f(t;\varepsilon_1,\dots,\varepsilon_n)$, vue comme indépendante de $\varepsilon_{n+1}$.
+
+### 21.2 Identification avec un complexe de barres
+
+Soit $U=K[\partial]$, l'algèbre de polynômes en une variable, augmentée par $\partial\mapsto0$. On fait agir $U$ sur $A$ par $\partial=d/dt$.
+
+**La bijection.** On associe à $f=\sum_mf_m\varepsilon^m\in C^n$ l'application $K$-linéaire
+$$\Lambda(f) : U^{\otimes n}\to A,\qquad \partial^{m_1}\otimes\dots\otimes\partial^{m_n}\mapsto m!\,f_m,$$
+avec $m!=m_1!\cdots m_n!$. C'est une bijection $C^n\cong\operatorname{Hom}_K(U^{\otimes n},A)$, car les $\partial^m$ forment une base et $m!$ est inversible en caractéristique $0$.
+
+On a $\Lambda(f)(\partial^{m})=(\partial_{\varepsilon}^{m}f)|_{\varepsilon=0}$. On vérifie face par face :
+- **$\delta^0$.** On a $\partial_{\varepsilon_1}^{a}\,f(t+\varepsilon_1;\dots)|_{\varepsilon_1=0}=\partial^{a}\bigl(f(t;\dots)\bigr)$. Donc $\Lambda(\delta^0f)(x_1\otimes\dots\otimes x_{n+1})=x_1\cdot\Lambda(f)(x_2\otimes\dots\otimes x_{n+1})$, ce qui correspond à l'action de $U$ sur $A$.
+- **$\delta^i$, pour $1\le i\le n$.** Pour $g$ fonction de $\varepsilon_i+\varepsilon_{i+1}$, on a $\partial_{\varepsilon_i}^a\partial_{\varepsilon_{i+1}}^bg|_0=\partial^{a+b}g|_0$. Donc $\Lambda(\delta^if)(\dots,x_i\otimes x_{i+1},\dots)=\Lambda(f)(\dots,x_ix_{i+1},\dots)$, ce qui correspond au produit de $U$.
+- **$\delta^{n+1}$.** Une fonction indépendante de $\varepsilon_{n+1}$ s'annule sous $\partial_{\varepsilon_{n+1}}^{b}$ dès que $b\ge1$. Donc $\Lambda(\delta^{n+1}f)(x_1\otimes\dots\otimes x_{n+1})=\Lambda(f)(x_1\otimes\dots\otimes x_n)\,\epsilon(x_{n+1})$, ce qui correspond à l'augmentation.
+
+Avec les signes $(-1)^i$, $\Lambda$ identifie $(C^\bullet,d)$ au complexe $\operatorname{Hom}_U(\mathrm{Bar}_\bullet(U),A)=\operatorname{Hom}_K(U^{\otimes\bullet},A)$. C'est le complexe de barres non normalisé de la résolution libre standard de $K$ comme $U$-module. Donc
+$$H^n(C^\bullet)=\operatorname{Ext}^n_U(K,A).$$
+
+### 21.3 Le calcul
+
+$U=K[\partial]$ est principal, et $0\to U\xrightarrow{\ \cdot\partial\ }U\to K\to0$ est une résolution libre de $K$. Donc :
+- $\operatorname{Ext}^0_U(K,A)=\ker(d/dt)$ ;
+- $\operatorname{Ext}^1_U(K,A)=A/(d/dt)A$ ;
+- $\operatorname{Ext}^{\ge2}=0$.
+
+Pour $A=K\langle t\rangle^\dagger$, on a $\ker(d/dt)=K$, puisque la caractéristique est $0$.
+
+**$d/dt$ est surjective.** Soit $f=\sum_ma_mt^m$ avec $|a_m|\le C\rho^{-m}$ et $\rho>1$. Sa primitive $F=\sum_ma_mt^{m+1}/(m+1)$ vérifie $|a_m/(m+1)|\le(m+1)C\rho^{-m}\le C'\rho'^{-(m+1)}$ pour tout $1<\rho'<\rho$. Elle est donc dans $K\langle t\rangle^\dagger$.
+
+**Conclusion.** $H^0=K$ et $H^n=0$ pour $n\ge1$.
+
+### 21.4 Conséquences et vérification
+
+- **La trivialité formelle $\varphi=\delta\Theta$ du § 4 est acquise**, comme la ligne « $K,0,0,\dots$ » du § 8.1(2). Elles ne reposent plus sur une comparaison citée hors de ses hypothèses.
+- **Vérification sur $\mathbb G_m$.** Le même calcul pour $A=K\langle t,t^{-1}\rangle^\dagger$ donne $\operatorname{Ext}^1=A/(d/dt)A=K\cdot t^{-1}$. C'est bien $H^1_{\mathrm{MW}}(\mathbb G_m)$, en accord avec `calcul-droite-affine.md`.
+- **Ce que ce calcul ne couvre pas.** Il porte seulement sur le complexe **formel**, c'est-à-dire sur la ligne $b=0$ restreinte aux objets infinitésimaux. Il ne dit rien de l'analyticité (a) ni de $E_1^{1,1}$.
