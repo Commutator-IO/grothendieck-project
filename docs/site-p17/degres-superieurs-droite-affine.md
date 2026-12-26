@@ -694,3 +694,64 @@ Le motif est aussi celui de la piste « $k$ fini » du § 7.3. Elle se fermait a
 | (Z), (Z$_F$) | **ouverts** |
 | motif $a_k=\lambda_kP_{s_k}$ : satisfait toutes les bornes locales, viole (Z) | établi ; **non réalisé** par une section naturelle |
 | obstacle | la séparation des termes coûte le rayon en $\gamma$ et efface l'information au bord des disques résiduels |
+
+## 16. Réaliser le motif du § 15.3 par une section naturelle ?
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **Le motif n'est pas réalisé.** Sous sa forme « creuse », on démontre même qu'il n'est **pas réalisable** : une seule courbe suffit à l'exclure, sans Baire. Le § 15.3 était donc trop prudent. Une réalisation exigerait, sur chaque courbe, des compensations entre coefficients de même degré en $y$. Nous n'en avons construit aucune.*
+
+### 16.1 Ce que serait une réalisation
+
+Le motif a des normes de Gauss $\|a_k\|$ qui croissent plus vite que toute exponentielle. Or (A) entraîne $\|a_k\|\le C_rr^{-k}$ pour tout $r<1$. Une section naturelle qui réalise le motif serait donc un **contre-exemple à (A)**, et par suite à la borne (B) (§ 12). Ce n'est pas un problème plus facile que (A) : c'est le même, pris par l'autre bout.
+
+### 16.2 Le test d'une seule courbe
+
+**Lemme.** Pour toute section naturelle $\psi$ sur $h_P^2$, tout $a\in O_L$, tout $\gamma\in O_L^\times$ et tout $M\ge1$,
+$$\sup_n|g_n(a,\gamma)|\,r_M^{\,n}<\infty,\qquad g_n(a,\gamma)=\sum_{k+Mj=n}\frac{a_k^{(j)}(a)}{j!}\,(p\gamma)^{-j}.$$
+
+*Preuve.*
+- *Les $g_n$ sont les coefficients de Taylor de $\psi_E$.* On note $E=E_{a,\gamma}$ (§ 14.1). Le quotient $E/(y^n)$ est un objet infinitésimal, puisque $u=y$ y est nilpotent. Il reçoit une flèche vers $D_m$ ($\varepsilon\mapsto y$), et la restriction $E\to E/(y^n)$ est une flèche du site.
+- *Calcul sur $E/(y^n)$.* On a $(E/y^n)_K=L[y]/(y^n)$, avec $t=a+y^M/(p\gamma)$. Par naturalité, $\psi_{E/y^n}=\sum_ka_k(t)y^k$, développé par Taylor en $a$, ce qui est licite puisque $y^M/(p\gamma)$ y est nilpotent. Les $g_n$ sont donc bien les coefficients de Taylor en $y=0$ de $\psi_E$.
+- *Conclusion.* $\psi_E$ est dague sur le disque $|y|\le r_M$. Ses coefficients vérifient donc $|g_n|r_M^n\to0$. $\square$
+
+**Corollaire (absence de compensation).** Soit $k$ fixé et soit $w$ un indice tel que $|a_k^{(w)}(a)/w!|=\|a_k\|$ (degré de Weierstrass au point $a$, § 14.5). On suppose que le terme $(k,w)$ est **seul** de son degré $n=k+Mw$, c'est-à-dire que les autres $a_{k'}^{(j)}(a)$ avec $k'+Mj=n$ sont nuls. Alors
+$$\|a_k\|\,r_M^{\,k}=|g_n|\,|p|^{w}\,r_M^{-Mw}\,r_M^{\,n}\cdot r_M^{\,k-n+Mw}=|g_n|\,r_M^{\,n}\le C_{a,\gamma,M}.$$
+On a utilisé $|p\gamma|^{-w}=r_M^{-Mw}$.
+
+Si cette hypothèse vaut pour tout $k$ (en un même point $a$, pour un $\gamma$ et un $M$), on obtient la borne de Gauss $\|a_k\|\le Cr_M^{-k}$, **sans Baire**.
+
+### 16.3 La forme creuse du motif n'est pas réalisable
+
+On prend la version à coefficients dans $W$ du motif :
+$$a_k=\lambda_k\,(t^{q^{F_k}}-t)^{m_k},\qquad|\lambda_k|\ \text{de croissance surexponentielle}.$$
+
+**Taylor en $a=0$.** On a $(z^{q^F}-z)^m=(-1)^mz^m(1-z^{q^F-1})^m$. Les coefficients de Taylor sont donc portés par les indices $j\in[m_k,\,m_kq^{F_k}]$, et le coefficient en $j=m_kq^{F_k}$ vaut $1$.
+
+**Choix creux.** On impose $m_{k+1}>m_kq^{F_k}$. Alors, pour tout $M\ge1$, les intervalles de degrés $[k+Mm_k,\ k+Mm_kq^{F_k}]$ sont deux à deux disjoints. Chaque terme est donc seul de son degré, et le corollaire donne $|\lambda_k|r_M^{\,k}\le C$. C'est **contradictoire** avec une croissance surexponentielle.
+
+**Proposition.** Aucune section naturelle sur $h_P^2$ n'a ces coefficients formels.
+
+Le test se fait sur une seule courbe $E_{0,1}$, à un seul niveau $M$.
+
+**Correction au § 15.3.** La phrase « ce motif n'est donc pas exclu par la méthode » vaut pour la méthode de Baire et de séparation des termes. Le test direct d'une courbe exclut le motif dès que ses termes ne se compensent pas. La perte du § 14.3 venait de ce qu'on voulait séparer les termes **sans** hypothèse sur les supports.
+
+### 16.4 Ce qu'il faudrait pour une réalisation
+
+Il faudrait, pour **tout** $(a,\gamma,M)$ avec $a$ et $\gamma$ algébriques, des compensations dans
+$$g_n(a,\gamma)=\sum_{k+Mj=n}\frac{a_k^{(j)}(a)}{j!}(p\gamma)^{-j},$$
+où les termes sont énormes alors que la somme vérifie $|g_n|r_M^n$ borné.
+
+- **Ce que dit Baire (§ 14).** À $a$ fixé, $g_n$ est un polynôme en $\gamma^{-1}$, et il doit être petit sur une boule en $\gamma$. Ses coefficients peuvent être énormes tant qu'il est petit **en développement autour du centre** $\gamma_0^{-1}$ de la boule. Cela impose aux $a_k$ des relations entre indices $k$ différents, et ces relations doivent valoir en **tout** point $a$.
+- **Candidats essayés.** Nous avons essayé deux types de candidats.
+  - Les fonctions du rapport $u^M/(p(t-a))$ sont constantes sur les courbes centrées en $a$, mais elles ne sont pas compatibles d'un centre à l'autre.
+  - Les fonctions de $u^M/(p(t^q-t))$ ont des pôles aux autres points de Teichmüller, que les courbes atteignent ($|t-a|\to1$).
+- **Ce qui n'a pas été fait.** Nous n'avons trouvé aucune famille $(a_k)$ « dense » qui satisfasse le lemme du § 16.2 pour tous les $(a,\gamma,M)$. Nous n'avons pas non plus testé la naturalité sur les objets non réduits autres que les jets, ni sur les produits fibrés.
+
+### 16.5 Bilan
+
+| | état |
+|---|---|
+| réaliser le motif ⟺ contre-exemple à (A) et à (B) | établi |
+| test d'une seule courbe : $\sup_n|g_n(a,\gamma)|r_M^n<\infty$ | établi |
+| sans compensation entre termes de même degré en $y$, la borne de Gauss suit, sans Baire | établi |
+| motif creux $\lambda_k(t^{q^{F_k}}-t)^{m_k}$, $m_{k+1}>m_kq^{F_k}$ | **non réalisable** (une courbe suffit) |
+| motif dense, à compensations sur toutes les courbes | **ni construit, ni exclu** |
