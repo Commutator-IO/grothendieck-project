@@ -1,10 +1,12 @@
 /**
- * The 80 mathematical findings that were found in print (FindingsChart,
+ * The 79 mathematical findings that were found in print (FindingsChart,
  * « Found in the literature »): the folder's dating against the year of the
  * printed source that matches it. Built by hand on 2026-10-26 and brought up to date on
  * 2026-11-16 from the
  * `settle` and `literature` fields of src/content/findings.ts and the
- * inventory's datings (src/content/catalogue.ts).
+ * inventory's datings (src/content/catalogue.ts). 7-noninfinitesimal-site was
+ * taken out on 2026-12-26: its match with Ogus's convergent site rested on a
+ * misreading of p. 17, and the row is a candidate again.
  *
  * `kind` says how the two dates stand: `later`, the source was printed after
  * the end of the folder's dating; `earlier`, before its start; `own`, the
@@ -65,7 +67,6 @@ export const REDISCOVERIES: Rediscovery[] = [
   { id: '57-cone-completion-class-group', cote: '57', from: 1962, to: 1968, pub: 1968, source: 'Danilov, class group of a completed ring', kind: 'concurrent' },
   { id: '57-ns-p-divisibility-generization', cote: '57', from: 1962, to: 1968, pub: 2012, source: 'Maulik–Poonen, Néron–Severi under specialization', kind: 'later' },
   { id: '7-strat-invariance-problem', cote: '7', from: 1967, to: 1971, pub: 1968, source: 'Grothendieck, Crystals (Dix exposés)', kind: 'own' },
-  { id: '7-noninfinitesimal-site', cote: '7', from: 1967, to: 1971, pub: 1984, source: 'Ogus, convergent site', kind: 'later' },
   { id: '37-smooth-base-change-stacks', cote: '37', from: 1967, to: 1971, pub: 1971, source: 'Giraud, Cohomologie non abélienne', kind: 'circle' },
   { id: '126-fpqc-generated-topology', cote: '126', from: 1960, to: 1970, pub: 1964, source: 'fpqc topology (SGA 3; Stacks)', kind: 'own' },
   { id: '40-operator-criterion', cote: '40', from: 1960, to: 1970, pub: 1969, source: 'Chase–Sweedler, Hopf–Galois', kind: 'concurrent' },
