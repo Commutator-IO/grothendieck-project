@@ -34,4 +34,8 @@ hand of the mémoire's author, not his.
 **Covers.** 97 covers carrying his words were compared with their batch: 95 are mentioned there;
 93 p. 160 and 144 p. 140 are not.
 
+**Settled on 26 December 2026** (Opus 5.6, on the facsimile): the headers of 41 (batch 01), 83 (batches 04 and 07) and
+84 (batch 09) now say what these pages carry; the words of the covers 93 p. 160 and 144 p. 140 stand in the note that
+opens the section after them. 81 p. 12 and 57 p. 142 were already described in their headers.
+
 The attribution of folder 12's two leaves rests on the wording alone.
