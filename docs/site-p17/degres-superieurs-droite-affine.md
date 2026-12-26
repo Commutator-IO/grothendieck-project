@@ -2012,3 +2012,77 @@ La même preuve vaut pour $C'_U$, en remplaçant $\Gamma(h_P^2)$ par $\Gamma(C'_
 | **$k$ fini : $E_1^{1,1}[t-a]\neq0$, de dimension infinie, pour tout $a\in W$ ; donc $E_1^{1,1}\neq0$** | établi, sous (MW), Grosse-Klönne 1.3 (i) et § 15.1 |
 | $k$ infini | **ouvert** |
 | $d_1$ sur ces classes ; $E_2^{1,1}$ ; condition (ii) | **ouvert** |
+
+## 38. $d_1$ sur les classes de torsion du § 37
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur le § 37, dont la relecture adverse est en cours.* **Les classes de torsion du § 37 ne survivent pas à $E_2$ : $d_1$ ne les annule pas.** L'argument repose sur une observation générale, valable pour tout $k$ : **une classe de $\ker d_1$ est antisymétrique pour l'échange des deux points**. Une classe de $(t-a)$-torsion antisymétrique est alors tuée par $u=b_1-b_0$, ce qui exclut un jet divergent en $0$.
+
+### 38.1 Notations
+
+- $E_1^{p,1}=H^1(h_P^{p+1},\mathcal O_K)$, et $d_1=\sum_{i=0}^{2}(-1)^i\partial_i^*:E_1^{1,1}\to E_1^{2,1}$, où $\partial_i:h_P^3\to h_P^2$ oublie $b_i$.
+- Comme $E_1^{0,1}=0$, on a $E_2^{1,1}=\ker d_1$ (§ 36, point 7).
+- $H^1(X,\mathcal O_K)$ est fonctoriel en le préfaisceau $X$. C'est un module sur $\Gamma(X,\mathcal O_K)$, et les images réciproques respectent cette structure : $\varphi^*(g\xi)=\varphi^*g\cdot\varphi^*\xi$.
+- Sur $h_P^2$, on note $b_0,b_1\in\Gamma(h_P^2,\mathcal O_K)$ les deux points, et $u=b_1-b_0$. C'est l'image de $w$ par substitution ; $t$ désigne $b_0$.
+
+### 38.2 Lemme : $\ker d_1$ est formé de classes antisymétriques
+
+Soit $\sigma:h_P^2\to h_P^2$, $(b_0,b_1)\mapsto(b_1,b_0)$, et soit $\tau:h_P^2\to h_P^3$, $(b_0,b_1)\mapsto(b_0,b_1,b_0)$. Ce sont des morphismes de préfaisceaux.
+
+**Lemme 7.** Pour tout $\xi\in E_1^{1,1}$, on a $\tau^*d_1\xi=\sigma^*\xi+\xi$. Donc $\xi\in\ker d_1$ entraîne $\sigma^*\xi=-\xi$.
+
+*Preuve.*
+- On calcule les composées : $\partial_0\circ\tau=\sigma$ ; $\partial_1\circ\tau=(b_0,b_0)$, qui se factorise par la diagonale $h_P\to h_P^2$ ; et $\partial_2\circ\tau=\mathrm{id}$.
+- Or $H^1(h_P,\mathcal O_K)=H^1(C/P,\mathcal O_K)=0$, puisque $C/P$ a l'objet final $P$.
+- D'où $\tau^*d_1\xi=\sigma^*\xi-0+\xi$. $\square$
+
+Ce lemme ne demande ni que $k$ soit fini, ni rien des §§ 22–37.
+
+### 38.3 Les classes de torsion antisymétriques sont tuées par $u$
+
+**Lemme 8.** Si $\xi\in E_1^{1,1}$ vérifie $(b_0-a)\xi=0$ et $\sigma^*\xi=-\xi$, alors $u\,\xi=0$.
+
+*Preuve.*
+- $\sigma^*$ échange $b_0$ et $b_1$. Donc $(b_1-a)\sigma^*\xi=\sigma^*\bigl((b_0-a)\xi\bigr)=0$.
+- Avec $\sigma^*\xi=-\xi$, on obtient $(b_1-a)\xi=0$.
+- Donc $u\,\xi=(b_1-a)\xi-(b_0-a)\xi=0$. $\square$
+
+En combinant les lemmes 7 et 8 : **$\ker d_1\cap E_1^{1,1}[t-a]$ est tué par l'idéal $(b_0-a,\ b_1-a)$ du point $(a,a)$ de la diagonale.**
+
+### 38.4 Application aux classes du § 37
+
+On reprend les notations des §§ 37.1–37.3, avec $k$ fini.
+
+- Soit $\delta_a:\prod_z\widehat{\mathcal O}_z\to E_1^{1,1}[t-a]$ le connectant, surjectif, de noyau $\mathrm{res}_a(\Gamma)$. On pose $\xi_\varphi=\delta_a(\varphi)$.
+- **$\delta_a$ est $A_\tau(\mathbb A^1)$-linéaire.** La suite $0\to\Pi\to\Pi\to j_!\Pi_a\to0$ du § 36, point 4, est une suite de systèmes de $A_\tau(\mathbb A^1)$-modules. La structure de module qu'elle induit sur $E_1^{1,1}=R^1\lim\Pi$ est la restriction de celle de $\Gamma(h_P^2,\mathcal O_K)$ par la substitution, puisque $w$ agit sur $\Pi_F$ comme $u$. En particulier, $u\,\xi_\varphi=\xi_{w\varphi}$.
+- **L'invariant $\lambda$.** On définit $\lambda:E_1^{1,1}[t-a]\to K[[w]]/K[[w]]_{>0}$ par $\xi_\varphi\mapsto$ la classe de la composante $\varphi_0$ de $\varphi$ en $0$.
+  - $\lambda$ est bien défini, par le § 37.2 : l'image de $\Gamma$ a ses composantes en $0$ convergentes.
+  - Il est compatible à $w$ : $\lambda(u\xi)=w\,\lambda(\xi)$.
+- **Si $\xi\in\ker d_1\cap E_1^{1,1}[t-a]$, alors $\lambda(\xi)=0$.**
+  - Par les lemmes 7 et 8, $u\xi=0$, donc $w\lambda(\xi)=0$.
+  - Or si $wg$ a un rayon de convergence $>0$, $g$ aussi.
+
+**Théorème.** Soit $k$ fini et $a\in W$.
+1. Pour toute $f\in K[[w]]$ de rayon de convergence nul, la classe $\xi_f$ du § 37.3 vérifie $d_1\xi_f\neq0$.
+2. Plus précisément, $d_1$ induit une injection de $E_1^{1,1}[t-a]/\ker\lambda$ dans $E_1^{2,1}$, et $E_2^{1,1}\cap E_1^{1,1}[t-a]\subset\ker\lambda$.
+3. Les classes du § 37 ne sont donc pas dans $E_2^{1,1}$. Elles ne gênent pas la condition (ii).
+
+Il y a même un témoin explicite : $\tau^*d_1\xi_f=\xi_f+\sigma^*\xi_f\neq0$ dans $H^1(h_P^2,\mathcal O_K)$.
+
+### 38.5 Ce qui reste pour (ii)
+
+- **Ce que le lemme 7 dit, pour tout $k$.** $E_2^{1,1}$ est contenu dans les classes antisymétriques $\{\xi:\sigma^*\xi=-\xi\}$. Dans la $(t-a)$-torsion, il est tué par l'idéal du point $(a,a)$.
+- **Ce qui n'est pas traité.**
+  - Les classes de torsion de $\ker\lambda$. Ce sont les $\xi_\varphi$ dont la composante en $0$ converge mais que $\Gamma$ ne relève pas, par exemple à cause des composantes en $z\neq0$.
+  - Les classes sans torsion de $E_1^{1,1}$. Comme $t-a$ y est surjectif pour tout $a$ (§ 34.3), $E_1^{1,1}$ est un module divisible.
+  - Le noyau de $d_1$ sur ces classes, puis $d_2$ sur ce noyau.
+- **$k$ infini.** Les lemmes 7 et 8 valent toujours, mais l'invariant $\lambda$ demande le § 15.1.
+
+### 38.6 Bilan
+
+| | état |
+|---|---|
+| lemme 7 : $\ker d_1\subset\{\sigma^*\xi=-\xi\}$ (tout $k$) | établi |
+| lemme 8 : torsion antisymétrique tuée par $(b_0-a,b_1-a)$ (tout $k$) | établi |
+| $\delta_a$ linéaire sur $A_\tau(\mathbb A^1)$ ; $u\xi_\varphi=\xi_{w\varphi}$ | établi |
+| **$k$ fini : $d_1\xi_f\neq0$ pour $f$ divergente ; les classes du § 37 ne sont pas dans $E_2^{1,1}$** | établi, sous le § 37 (en relecture) |
+| $E_2^{1,1}$ : torsion dans $\ker\lambda$, partie sans torsion, $d_2$ ; condition (ii) | **ouvert** |
