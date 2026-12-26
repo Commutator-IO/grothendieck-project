@@ -7,7 +7,8 @@ of 1977–1978 on the « géométrie arithmétique des polygones réguliers » a
 (p. 32).
 Lean: `Grothendieck/NumberTheory/Folder78.lean` (pp. 84–113, before this register),
 `Folder78Polygons.lean` (pp. 7–100, GAP #312), `Folder78Faithful.lean` (pp. 22–31, 97–106,
-GAP #318), `Folder78Cyclotomic.lean` (pp. 117–127, GAP #312); `Grothendieck/Geometry/
+GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419), `Folder78Flags.lean` (p. 10, GAP #419),
+`Folder78Invariants.lean` (pp. 65–73, GAP #419); `Grothendieck/Geometry/
 Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -136,12 +137,12 @@ Status: *not formalised*. Announced; established on pp. 62–65 (row 78.64).
 Status: *proved*. The whole sheet is struck through (both transcriptions: two long diagonals in ours, every formula marked deleted in Book IV, scan 010); kept in the count, unlike p. 121, because the three identities are legible and true. The rest of the sheet (trace-zero endomorphisms, `𝒪_ξ ⊂ √𝒥 ⊂ ℒ`) is too fragmentary to state.
 
 **78.13 — Prop 1 (p. 10).** `Γ = Aut(S, ω)` acts simply transitively on the flags (repères).
-**Lean:** none.
-Status: *ready*. Dihedral group on `ℤ/n`; not done.
+**Lean:** `Grothendieck.Folder78Flags.prop1`.
+Status: *proved*. Proved for a finite set `S` with `ω = {u, u⁻¹}`, `u` a cycle moving every point, an automorphism a permutation `g` with `gug⁻¹ ∈ ω`, a flag a pair `(s, v)`, `v ∈ ω` (#419): there is a unique automorphism sending one flag to another. Existence: `v`, `v'` have the same cycle type, hence are conjugate, and a power of `v'` corrects the vertex; uniqueness: an automorphism fixing a flag commutes with `v` and fixes `s`.
 
 **78.14 — Cor 1 (p. 10).** `Isom(Π, Π') → Rep(Π')`, `θ ↦ θ(r₀)`, is bijective.
-**Lean:** none.
-Status: *ready*. Formal from Prop 1.
+**Lean:** `Grothendieck.Folder78Flags.cor1`.
+Status: *proved*. Formal from Prop 1 (#419): isomorphisms `θ : S ≃ S'` with `θuθ⁻¹ ∈ ω'`, `θ(s₀, v₀) = (θs₀, θv₀θ⁻¹)`.
 
 **78.15 — Cor 2 (p. 11).** The same for isomorphic regular polygons `P`, `P'`.
 **Lean:** none.
@@ -349,8 +350,8 @@ Status: *not formalised*. His argument is complete (the reading adds the exclude
 Status: *partial*. In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `N_n ≠ 0` in `k` (`N_n = 1` for `n` an odd prime or `4`, `2` for `n = 2p`, `n` otherwise), which under `p ∤ n` is `Ψ_n(α) = 0` (Literature check of hexagon:2612.00011).
 
 **78.66 — invariant forms (p. 65).** `F ∘ u = F` iff `c_{αβ} = 0` unless `β − α ≡ 0 (n)`; `σ`-invariance is symmetry.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Invariants.rot_eq_self_iff`.
+Status: *proved*. Over a field, `ζ` a primitive `n`-th root of unity (#419): `F ∘ u = F` iff `n ∣ β − α` for every monomial `x^α y^β` of `F`. That `σ`-invariance is symmetry is immediate and not stated apart.
 
 **78.67 — basis (p. 66).** The invariant polynomials have a basis formed of `1` and the `φ_{a,i} = (xy)^a(x^{in} + y^{in})`, `a ∈ ℕ`, `i ∈ ℕ*`. *Assumes:* `n ≥ 1`.
 **Lean:** `Grothendieck.Folder78Polygons.page66_fails`.
@@ -365,8 +366,8 @@ Status: *not formalised*. Classical; not in Mathlib.
 Status: *not formalised*. Over a ring with a given `ζ` one needs the `ζ^d − 1` non-zero-divisors; the group-scheme form `μ_n ⋊ ℤ/2` avoids it (reading).
 
 **78.70 — Corollaire (p. 67).** The invariant polynomials of degree ≤ 2 are the `a xy + b`; one invariant quadratic form `xy`, one invariant circumscribed conic `xy − 1 = 0` (margin: « ne marche que si `n ≥ 5` »). *Assumes:* `n ≥ 3`.
-**Lean:** none.
-Status: *ready*. Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`.
+**Lean:** `Grothendieck.Folder78Invariants.corollaire`, `Grothendieck.Folder78Invariants.circumscribed`.
+Status: *proved*. For `n ≥ 3`, over a field, `ζ` a primitive `n`-th root of unity (#419): a polynomial of total degree ≤ 2 invariant under `u` and `σ` is `axy + b` (`corollaire`; invariance under `u` alone already forces it), and those vanishing at every vertex `(ζ^i, ζ^{−i})` are the multiples of `xy − 1` (`circumscribed`). Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`; the margin's `n ≥ 5` is not needed for this statement.
 
 **78.71 — `q₀` (p. 67–68).** For an unpinned regular polygon, a unique invariant `q₀` with `q₀(s) = 1`, non-degenerate; side length `q₀(s₁ − s₀) = 2 − α`; normalising by the sides is better.
 **Lean:** `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul`.
@@ -377,8 +378,8 @@ Status: *partial*. `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean.
 Status: *not formalised*.
 
 **78.73 — semi-invariants (p. 71–73).** `k[x, y]^{G⁺} = k[W, U, V]`, `UV = Wⁿ`; components `⟨x^d, y^{n−d}⟩`; in degree ≤ 2: only `a + bxy` invariant under `G` for `n ≥ 5` and `n = 3`; for `n = 4` the quasi-invariants `x² ± y²` (they change sign under `u`), and `x² − y² = 0` is circumscribed.
-**Lean:** none.
-Status: *ready*. For `n = 4`, `x² ± y²` are quasi-invariant, not invariant; `x² − y² = 0` passes through the vertices `(i^m, i^{−m})`.
+**Lean:** `Grothendieck.Folder78Invariants.eigen_injective`, `Grothendieck.Folder78Invariants.four_quasi`.
+Status: *partial*. In degree ≤ 2 (#419): for `n ≥ 5` the eigenvalues `ζ^{−2}, …, ζ²` of `u` are distinct (`eigen_injective`); for `n = 4`, `u` and `σ` change the sign of `x² − y²`, which vanishes at the vertices `(i^m, i^{−m})` (`four_quasi`); the invariants for `n = 3` and `n ≥ 5` are 78.70. Not formalised: the ring of semi-invariants `k[x, y]^{G⁺} = k[W, U, V]`, `UV = Wⁿ`, its components, and `x² + y²` for `n = 4`.
 
 **78.74 — programme (p. 74–76).** Two `Π`-isomorphic realisations are isomorphic by a unique isomorphism; `Π_n` is a quotient of `Π_∞`; steps a)–c), « c) essentiellement triviale ».
 **Lean:** `Grothendieck.Folder78.affine_eq_of_frame`.
@@ -566,12 +567,12 @@ Status: *partial*. The page calls `F_n` what pp. 114–120 call `Ψ_n`. Entries 
 Status: *proved*.
 
 **78.120 — `Uⁿ` (p. 122).** `Uⁿ = Σ_{0 ≤ i ≤ [n/2]} C(n, i) S_{n−2i}(U)`, whence the `S_n` by recursion. *Assumes:* `n ≥ 1`.
-**Lean:** none.
-Status: *ready*. Right as written because `S₀ = 1` (the transcription's note asking for `½C(n, n/2)` is wrong).
+**Lean:** `Grothendieck.Folder78Cyclotomic.X_pow_eq_sum`.
+Status: *proved*. Right as written because `S₀ = 1` (the transcription's note asking for `½C(n, n/2)` is wrong). Proved over `ℤ` (#419), `S₀ = 1`, `S_j` the rescaled Chebyshev polynomials for `j ≥ 1`; it holds for `n = 0` too.
 
 **78.121 — `Ψ_{2p}` (p. 123).** `Φ_{2p}(T) = 1 − T + ⋯`, `Ψ_{2p}(T) = (−1)^{p'}Ψ_p(−T) = (−1)^{p'}(S₀ − S₁ + ⋯ + (−1)^{p'}S_{p'})`.
-**Lean:** none.
-Status: *ready*. The letter before `(−T)` reads `Φ_p` where the formula needs `Ψ_p` (ours); Book IV the same.
+**Lean:** `Grothendieck.Folder78Cyclotomic.Phi_two_mul_prime`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul_eq_sum`.
+Status: *proved*. The letter before `(−T)` reads `Φ_p` where the formula needs `Ψ_p` (ours); Book IV the same. Proved for `p = 2p' + 1` an odd prime (#419): `Φ_{2p} = Σ_{i<p} (−T)^i`, `Ψ_{2p}(T) = (−1)^{p'}Ψ_p(−T)` and the sum in the `S_j`.
 
 **78.122 — `Φ_n` mod `p` (p. 123).** Over an algebraically closed field of char `p`, the roots of `Φ_n` are the primitive `n'`-th roots, multiplicity `φ(p^r)`; `Φ_n ≡ Φ_{n'}^{φ(p^r)}`; `Φ_{p^r} ≡ (T − 1)^{φ(p^r)}`.
 **Lean:** `Grothendieck.Folder78Cyclotomic.Phi_mod_p`.
@@ -617,8 +618,8 @@ Status: *proved*. Yes. Ours reads « F_5 » beside `8 + 4 − 4 − 1`, Book IV 
 Status: *gap*. A tensor product of normal rings need not be normal; it is here because the ramification is disjoint, which the page does not say (perhaps p. 129). `ℤ[ζ_n]` normal is classical.
 
 **78.132 — `A` over `B` (p. 128).** `A = ℤ[T, T⁻¹] = B[S]/(S² − US + 1)` free over `B = ℤ[U]` with basis `1, T`, `A^σ = B`; `A_n = B_n ⊕ B_nT`, `B_n = A_n^σ` (`n ≠ 1, 2`).
-**Lean:** none.
-Status: *ready*. His proof (apply `σ`; `B_n` torsion-free).
+**Lean:** `Grothendieck.Folder78Cyclotomic.exists_eq_ofU_add_T_mul`, `Grothendieck.Folder78Cyclotomic.eq_zero_of_ofU_add_T_mul`, `Grothendieck.Folder78Cyclotomic.invert_eq_self_iff`.
+Status: *partial*. His proof (apply `σ`; `B_n` torsion-free). In Lean (#419), with `B = ℤ[U] → A`, `U ↦ T + T⁻¹`: every element of `A` is `F(U) + TG(U)` (`exists_eq_ofU_add_T_mul`), uniquely (`eq_zero_of_ofU_add_T_mul`, his proof by `σ`), and `A^σ = B` (`invert_eq_self_iff`). Not formalised: the quotients `A_n = B_n ⊕ B_nT`, `B_n = A_n^σ`.
 
 **78.133 — question (p. 129).** `X`, `X'` normal covers of `S` totally ramified at one point each, `s ≠ s'`, étale elsewhere: is `X ×_S X'` connected? (diagram of `π₁`, inertia `I ⊂ H_s ⊂ G × G'`).
 **Lean:** none.
@@ -640,8 +641,8 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.10 | 7 | four vertices |  | `Grothendieck.Folder78Polygons.four_consecutive` | proved | In any field, `ζ ≠ 0`; his computation. |
 | 78.11 | 8 | complexification |  | — | not formalised | Announced; established on pp. |
 | 78.12 | 9 | loose sheet | 2 × 2 | `Grothendieck.Folder78Polygons.mul_trace_sub`, `Grothendieck.Folder78Polygons.trace_mul_trace_sub`, `Grothendieck.Folder78Polygons.det_add` | proved | The whole sheet is struck through (both transcriptions); kept in the count, unlike p. 121, because the three identities are legible and true. |
-| 78.13 | 10 | Prop 1 |  | — | ready | Dihedral group on `ℤ/n`; not done. |
-| 78.14 | 10 | Cor 1 |  | — | ready | Formal from Prop 1. |
+| 78.13 | 10 | Prop 1 |  | `Grothendieck.Folder78Flags.prop1` | proved | Proved for a finite set `S` with `ω = {u, u⁻¹}`, `u` a cycle moving every point, an automorphism a permutation `g` with `gug⁻¹ ∈ ω`, a flag a pair `(s, v)`, `v ∈ ω` (#419): there is a unique automorphism sending one flag to another. Existence: `v`, `v'` have the same cycle type, hence are conjugate, and a power of `v'` corrects the vertex; uniqueness: an automorphism fixing a flag commutes with `v` and fixes `s`. |
+| 78.14 | 10 | Cor 1 |  | `Grothendieck.Folder78Flags.cor1` | proved | Formal from Prop 1 (#419): isomorphisms `θ : S ≃ S'` with `θuθ⁻¹ ∈ ω'`, `θ(s₀, v₀) = (θs₀, θv₀θ⁻¹)`. |
 | 78.15 | 11 | Cor 2 |  | — | ready | Formal from Prop 1 and the uniqueness of extensions. |
 | 78.16 | 11 | Scholie |  | — | ready |  |
 | 78.17 | 11 | NB, question |  | `Grothendieck.Folder78.vertex`, `Grothendieck.Folder78.u_zpow_apply` | partial | Answered on pp. |
@@ -693,14 +694,14 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.63 | 60–61 | Prop (7.) | `3 ≤ n ≤ ∞` | — | ready | The Exercise of p. |
 | 78.64 | 62–63 | normal form |  | — | not formalised | His argument is complete (the reading adds the excluded case `{1, −1}`). |
 | 78.65 | 64–65 | Proposition | alg. closed, `p ∤ n`, `3 ≤ n < ∞` | `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff` | partial | In the universal coordinates, exact order `n` ⟺ `Ψ_n(α) = 0` and `N_n ≠ 0` (`N_n ∣ n`), which under `p ∤ n` is `Ψ_n(α) = 0` (Literature check of hexagon:2612.00011). |
-| 78.66 | 65 | invariant forms |  | — | ready |  |
+| 78.66 | 65 | invariant forms |  | `Grothendieck.Folder78Invariants.rot_eq_self_iff` | proved | Over a field, `ζ` a primitive `n`-th root of unity (#419): `F ∘ u = F` iff `n ∣ β − α` for every monomial `x^α y^β` of `F`. That `σ`-invariance is symmetry is immediate and not stated apart. |
 | 78.67 | 66 | basis | `n ≥ 1` | `Grothendieck.Folder78Polygons.page66_fails` | refuted | `xy` is invariant and not in their span: the `(xy)^a` are missing (both transcriptions). |
 | 78.68 | 66 | invariant ring |  | — | not formalised | Classical; not in Mathlib. |
 | 78.69 | 66–67 | NB |  | — | not formalised | Over a ring with a given `ζ` one needs the `ζ^d − 1` non-zero-divisors; the group-scheme form `μ_n ⋊ ℤ/2` avoids it (reading). |
-| 78.70 | 67 | Corollaire | `n ≥ 3` | — | ready | Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`. |
+| 78.70 | 67 | Corollaire | `n ≥ 3` | `Grothendieck.Folder78Invariants.corollaire`, `Grothendieck.Folder78Invariants.circumscribed` | proved | For `n ≥ 3`, over a field, `ζ` a primitive `n`-th root of unity (#419): a polynomial of total degree ≤ 2 invariant under `u` and `σ` is `axy + b` (`corollaire`; invariance under `u` alone already forces it), and those vanishing at every vertex `(ζ^i, ζ^{−i})` are the multiples of `xy − 1` (`circumscribed`). Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`; the margin's `n ≥ 5` is not needed for this statement. |
 | 78.71 | 67–68 | `q₀` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul` | partial | `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean. |
 | 78.72 | 69–70 | Remarque |  | — | not formalised |  |
-| 78.73 | 71–73 | semi-invariants |  | — | ready | For `n = 4`, `x² ± y²` are quasi-invariant, not invariant; `x² − y² = 0` passes through the vertices `(i^m, i^{−m})`. |
+| 78.73 | 71–73 | semi-invariants |  | `Grothendieck.Folder78Invariants.eigen_injective`, `Grothendieck.Folder78Invariants.four_quasi` | partial | In degree ≤ 2 (#419): for `n ≥ 5` the eigenvalues `ζ^{−2}, …, ζ²` of `u` are distinct (`eigen_injective`); for `n = 4`, `u` and `σ` change the sign of `x² − y²`, which vanishes at the vertices `(i^m, i^{−m})` (`four_quasi`); the invariants for `n = 3` and `n ≥ 5` are 78.70. Not formalised: the ring of semi-invariants `k[x, y]^{G⁺} = k[W, U, V]`, `UV = Wⁿ`, its components, and `x² + y²` for `n = 4`. |
 | 78.74 | 74–76 | programme |  | `Grothendieck.Folder78.affine_eq_of_frame` | partial | Uniqueness: an affinity is determined on the frame `s₀, s₁, s₋₁`. |
 | 78.75 | 77–78 | (2), (3), (8) |  | — | ready |  |
 | 78.76 | 79 | Lemme |  | — | ready | His proof; the page writes « affinement indépendants » for « engendrent ». |
@@ -747,8 +748,8 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.117 | 120 | table |  | — | ready | Finite computations; the regular polygons over ℚ are the triangle, square and hexagon (reading). |
 | 78.118 | 122 | `Φ_n`, `Ψ_n` (his `F_n`) |  | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F` | partial | The page calls `F_n` what pp. |
 | 78.119 | 122 | `Ψ_p` | `p = 2p' + 1` prime | `Grothendieck.Folder78Cyclotomic.Psi_prime_eq_sum` | proved |  |
-| 78.120 | 122 | `Uⁿ` | `n ≥ 1` | — | ready | Right as written because `S₀ = 1` (the transcription's note asking for `½C(n, n/2)` is wrong). |
-| 78.121 | 123 | `Ψ_{2p}` |  | — | ready | The letter before `(−T)` reads `Φ_p` where the formula needs `Ψ_p` (ours); Book IV the same. |
+| 78.120 | 122 | `Uⁿ` | `n ≥ 1` | `Grothendieck.Folder78Cyclotomic.X_pow_eq_sum` | proved | Right as written because `S₀ = 1` (the transcription's note asking for `½C(n, n/2)` is wrong). Proved over `ℤ` (#419), `S₀ = 1`, `S_j` the rescaled Chebyshev polynomials for `j ≥ 1`; it holds for `n = 0` too. |
+| 78.121 | 123 | `Ψ_{2p}` |  | `Grothendieck.Folder78Cyclotomic.Phi_two_mul_prime`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul_eq_sum` | proved | The letter before `(−T)` reads `Φ_p` where the formula needs `Ψ_p` (ours); Book IV the same. Proved for `p = 2p' + 1` an odd prime (#419): `Φ_{2p} = Σ_{i<p} (−T)^i`, `Ψ_{2p}(T) = (−1)^{p'}Ψ_p(−T)` and the sum in the `S_j`. |
 | 78.122 | 123 | `Φ_n` mod `p` |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | proved | The page writes `(n, n') = 1` for `(p, n') = 1`. |
 | 78.123 | 123–124 | `Ψ_n` mod `p` | `n ≥ 3` | `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | partial | Literature has `r = 1`. |
 | 78.124 | 124 | « en particulier » | `p` odd prime | `Grothendieck.Folder78Cyclotomic.page124_fails`, `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | corrected | False at `p = 3`; the general formula of the same page gives `T ∓ 2`. |
@@ -759,7 +760,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.129 | 126–127 | `B_{p^r}` | `p^r ≠ 2` | `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`; Mathlib: `Polynomial.eval_one_cyclotomic_prime_pow` | partial | `Ψ_p(2) = p` and `Φ_{p^r}(1) = p` in Lean; `(α − 2)^{φ'} = pε'` is not. |
 | 78.130 | 127 | « `F_p(2) = p` ? » | `p` odd prime | `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`, `Grothendieck.Folder78Cyclotomic.Psi_seven_eval_two` | proved | Yes. |
 | 78.131 | 128 | `A_{n'} ⊗ A_{n''}` |  | — | gap | A tensor product of normal rings need not be normal; it is here because the ramification is disjoint, which the page does not say (perhaps p. |
-| 78.132 | 128 | `A` over `B` |  | — | ready | His proof (apply `σ`; `B_n` torsion-free). |
+| 78.132 | 128 | `A` over `B` |  | `Grothendieck.Folder78Cyclotomic.exists_eq_ofU_add_T_mul`, `Grothendieck.Folder78Cyclotomic.eq_zero_of_ofU_add_T_mul`, `Grothendieck.Folder78Cyclotomic.invert_eq_self_iff` | partial | His proof (apply `σ`; `B_n` torsion-free). In Lean (#419), with `B = ℤ[U] → A`, `U ↦ T + T⁻¹`: every element of `A` is `F(U) + TG(U)` (`exists_eq_ofU_add_T_mul`), uniquely (`eq_zero_of_ofU_add_T_mul`, his proof by `σ`), and `A^σ = B` (`invert_eq_self_iff`). Not formalised: the quotients `A_n = B_n ⊕ B_nT`, `B_n = A_n^σ`. |
 | 78.133 | 129 | question |  | — | not formalised | The argument stops; no étale fundamental group in Mathlib. |
 
 ## 5. Divergences and doubts

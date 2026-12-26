@@ -78,17 +78,18 @@ not answer stays *not formalised* (79.174).
 ### Totals
 
 Counted from the status tables (inventory and proofs pass, 23 December 2026, GAP #360 and the
-pull request of `Folder79Matrices.lean`; answers to the review, GAP #395);
+pull request of `Folder79Matrices.lean`; answers to the review, GAP #395; GAP #417, 26 December
+2026: 79.36 not formalised → partial, 79.95 partial → proved, 79.23 stays partial);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row against its
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 79, ch. 1 | 9 | 0 | 0 | 15 | 13 | 0 | 0 | · | · | · | 37 |
-| 79, ch. 2 | 8 | 2 | 1 | 18 | 35 | 0 | 1 | · | · | · | 65 |
+| 79, ch. 1 | 9 | 0 | 0 | 16 | 12 | 0 | 0 | · | · | · | 37 |
+| 79, ch. 2 | 9 | 2 | 1 | 17 | 35 | 0 | 1 | · | · | · | 65 |
 | 79, ch. 3 | 6 | 1 | 0 | 9 | 50 | 0 | 1 | · | · | · | 67 |
 | 79, ch. 4 | 16 | 0 | 0 | 10 | 48 | 0 | 4 | · | · | · | 78 |
-| **Total** | **39** | **3** | **1** | **52** | **146** | **0** | **6** | **·** | **·** | **·** | **247** |
+| **Total** | **40** | **3** | **1** | **52** | **145** | **0** | **6** | **·** | **·** | **·** | **247** |
 
 ## Errata and review
 
@@ -105,7 +106,7 @@ Classical results the Notes name (checkable; none is in Mathlib at the pinned ve
 said):
 
 - J.-P. Serre, *Arbres, amalgames, SL₂*, Astérisque 46 (1977), ch. I, § 4.2: `SL(2, ℤ)` is the
-  amalgam `ℤ/4 *_{ℤ/2} ℤ/6`, `PSL(2, ℤ) ≅ ℤ/2 * ℤ/3` (79.33, 79.36).
+  amalgam `ℤ/4 *_{ℤ/2} ℤ/6`, `PSL(2, ℤ) ≅ ℤ/2 * ℤ/3` (79.33, 79.36; the second is proved in GAP, `page36_presentation`).
 - G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton (1971),
   Lemma 1.38: `SL(2, ℤ) → SL(2, ℤ/N)` is surjective (79.28, 79.76).
 - G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, ch. III (Farey

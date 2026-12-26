@@ -36,7 +36,7 @@ statements are summarised in our words.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Regular polygons and cyclotomic polynomials | 78 | [chapter-1-regular-polygons.md](chapter-1-regular-polygons.md) | [`Grothendieck/NumberTheory/Folder78.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78.lean), [`Folder78Polygons.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Polygons.lean), [`Folder78Faithful.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Faithful.lean), [`Folder78Cyclotomic.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Cyclotomic.lean), [`Grothendieck/Geometry/Folder85Factorisation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder85Factorisation.lean), [`Literature/Geometry/Alderliefste2612_00011RotationOrders.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean), [`Literature/Geometry/Alderliefste2612_00011ParameterRings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011ParameterRings.lean) |
+| 1. Regular polygons and cyclotomic polynomials | 78 | [chapter-1-regular-polygons.md](chapter-1-regular-polygons.md) | [`Grothendieck/NumberTheory/Folder78.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78.lean), [`Folder78Polygons.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Polygons.lean), [`Folder78Faithful.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Faithful.lean), [`Folder78Cyclotomic.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Cyclotomic.lean), [`Folder78Flags.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Flags.lean), [`Folder78Invariants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/NumberTheory/Folder78Invariants.lean), [`Grothendieck/Geometry/Folder85Factorisation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder85Factorisation.lean), [`Literature/Geometry/Alderliefste2612_00011RotationOrders.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011RotationOrders.lean), [`Literature/Geometry/Alderliefste2612_00011ParameterRings.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/Geometry/Alderliefste2612_00011ParameterRings.lean) |
 
 The folder has one chapter: the two drafts (« Chap. I », pp. 1–48, and « Cours Polygones
 réguliers II », pp. 49–80), the universal coordinates (pp. 81–100), faithfulness (pp. 101–107),
@@ -57,14 +57,15 @@ statements not started in Lean, **ready**, **gap**, **suspect**.
 ### Totals
 
 Counted from the status table of chapter 1 after the answers to the fresh-reader review
-(22 December 2026);
+(22 December 2026; GAP #419, 26 December 2026: 78.13, 78.14, 78.66, 78.70, 78.120,
+78.121 ready → proved, 78.73, 78.132 ready → partial);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 78 | 30 | 6 | 3 | 35 | 22 | · | 4 | 31 | 2 | · | 133 |
-| **Total** | **30** | **6** | **3** | **35** | **22** | **·** | **4** | **31** | **2** | **·** | **133** |
+| 78 | 36 | 6 | 3 | 37 | 22 | · | 4 | 23 | 2 | · | 133 |
+| **Total** | **36** | **6** | **3** | **37** | **22** | **·** | **4** | **23** | **2** | **·** | **133** |
 
 ## Errata and review
 

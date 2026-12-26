@@ -102,9 +102,10 @@ the table of `det(u − v)` and `Tr(uv)` by kind of pair (83.8) and the Proposit
 is `α` for `i ≡ ±1 (5)` and `α'` for `i ≡ ±2` (83.9). All are finite checks in an explicit model
 of `𝔽₄` (`Grothendieck/Combinatorics/Folder83Icosahedron.lean`). The formula `det(u + v) = det u + det v + Tr uv` used on pp. 2, 5 and 11,
 with the conclusion `det(u + v) = Tr(uv)`, misses `Tr u Tr v` (83.2); the table of p. 15 has the
-right values. That `Tr(uv) = α` « is » the icosahedron (83.10) is checked through its local
-structure (five neighbours, each edge in two triangles, links are pentagons) and the counts
-`66 = 6 + 30 + 30`, `220 = 20 + 20 + 60 + 60 + 60`, for both relations; the second is the great
+right values. That `Tr(uv) = α` « is » the icosahedron (83.10) is proved by an isomorphism of
+graphs with the icosahedron (GAP #416), besides its local structure (five neighbours, each edge
+in two triangles, links are pentagons) and the counts `66 = 6 + 30 + 30`,
+`220 = 20 + 20 + 60 + 60 + 60`, for both relations; the second is the great
 icosahedron (the name is the reading's).
 
 ### II. The braid relation (pp. 18–20): 83.13–83.23
@@ -121,8 +122,9 @@ presentations of p. 19 are checked only through their relations (83.21); the ext
 ### III–IV. `SL₂` (pp. 21–36): 83.24–83.38
 
 The formulas are identities between matrices with entries the parameters and their inverses.
-They are checked over a field (`Grothendieck/GroupTheory/Folder83SL2.lean`); the page works over a ring `Λ` with `L₀`, `L₁`
-invertible modules, which is not formalised, hence *partial* (83.29 not formalised). All hold
+They are checked over a field, then (GAP #416) over a commutative ring `Λ` with `L₀ = L₁ = Λ` and the
+inverted parameters in `Λ^*` (`Grothendieck/GroupTheory/Folder83SL2.lean`, namespace `OverRing`); `L₀`, `L₁`
+invertible modules that are not free are not formalised (83.29 not formalised). All hold
 as written except the two boxed product formulas of p. 27, which have `λ'⁻²` where `λ'²` is
 right (83.27), and the second equality of (34), `ρ(β) = u(β)ρ'` (83.35). The pairing
 `L₀ ⊗ L₁ ≃ Λ` is read off the group: for `β` invertible, `e₀(β)e₁(γ)e₀(β) = e₁(γ)e₀(β)e₁(γ)` iff
@@ -234,7 +236,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.7 | 13 | `uv + vu = Tr(uv)·1` for `u = diag(ζ, −ζ)`, `Tr v = 0` |  | `Grothendieck.Folder83Rank4.polarise`, `Grothendieck.Folder83Rank4.det_add_fin_two`, `Grothendieck.Folder83Rank4.sq_eq` | proved | Case `Tr u = Tr v = 0` of (6') of p. 81. |
 | 83.8 | 15 | table of `det(u − v)`, `Tr(uv)` by kind of pair | 𝔽₄ | `Grothendieck.Folder83Icosahedron.table15` | proved |  |
 | 83.9 | 15 | Prop.: `Tr(v u^i(v)) = α` (`i ≡ ±1`), `α'` (`±2`), `1` (`0`) | 𝔽₄ | `Grothendieck.Folder83Icosahedron.prop15` | proved |  |
-| 83.10 | 15 | `Tr(uv) = α` makes `S` an icosahedron, `α'` a second one; `66 = 6 + 30 + 30`, `220 = 20 + 20 + 60 + 60 + 60` | 𝔽₄ | `Grothendieck.Folder83Icosahedron.degrees`, `Grothendieck.Folder83Icosahedron.pair_counts`, `Grothendieck.Folder83Icosahedron.triangle_counts`, `Grothendieck.Folder83Icosahedron.edge_in_two_triangles` | partial | Counts and the local structure (five neighbours, each edge in two triangles, links are pentagons) for both relations; the identification with the solid is not formalised. |
+| 83.10 | 15 | `Tr(uv) = α` makes `S` an icosahedron, `α'` a second one; `66 = 6 + 30 + 30`, `220 = 20 + 20 + 60 + 60 + 60` | 𝔽₄ | `Grothendieck.Folder83Icosahedron.trGraph_α_iso`, `Grothendieck.Folder83Icosahedron.trGraph_α'_iso`, `Grothendieck.Folder83Icosahedron.icosahedron`, `Grothendieck.Folder83Icosahedron.degrees`, `Grothendieck.Folder83Icosahedron.pair_counts`, `Grothendieck.Folder83Icosahedron.triangle_counts`, `Grothendieck.Folder83Icosahedron.edge_in_two_triangles` | proved | Both graphs on `S`, `Tr(uv) = α` and `Tr(uv) = α'`, are isomorphic to the graph of the icosahedron (`icosahedron`, its thirty edges listed), by an explicit labelling of the twelve vertices (GAP #416); the counts and the local structure (five neighbours, each edge in two triangles, links are pentagons) for both relations. The graph determines the solid (its twenty triangles are the faces). Was *partial* (local structure only). |
 | 83.11 | 15 | `(αu)⁵ = 1`, `det(αu) = 1` | 𝔽₄ | `Grothendieck.Folder83Icosahedron.alpha_u` | proved |  |
 | 83.12 | 15 | `det(u + v + w) = 1` on a triangle | 𝔽₄ | `Grothendieck.Folder83Icosahedron.triangle_det` | proved |  |
 | 83.13 | 18 | `σ = ρ₀'ε₀⁻¹ = ρ₁'ε₁⁻¹`, `ε₀ρ₀ = ρ₁ε₀ = ε₁⁻¹`, `ρ₁' = ρ₁⁻²` « toujours » | any group | `Grothendieck.Folder83Braids.always` | proved | Reading of the second transcription (ours merges the box and the line below into one chain, which would say `ε₁⁻¹ = σ`); see review/transcriptions.md. |
@@ -248,20 +250,20 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.21 | 19 | `B₃ ≃ ⟨ρ, σ ∣ ρ⁻³ = σ²⟩ ≃ ⟨ρ, ε₀ ∣ ρε₀ρ⁻¹ε₀ρ = 1⟩` |  | `Grothendieck.Folder83Braids.presentation_relations` | partial | The relations hold; the isomorphisms are not formalised. The name of the group is read `S𝒯⁺_{1,1}`, uncertain. |
 | 83.22 | 19 | `GL₂(ℤ)` as an extension of `ℤ/2` by `SL₂(ℤ)` « par division par la relation `ω = 1` » |  | — | not formalised | « Il faudrait expliciter »; dividing `B₃` by `ω = σ²` gives `PSL₂(ℤ)`, by `ω²` gives `SL₂(ℤ)` (the reading). |
 | 83.23 | 20 | `σ(ε₀) = ε₁`, `σ(ε₁) = ε₀`, `ρ₀⁻² = ρ₀'` each ⟺ braid relation; `ρ₁⁻² = ρ₁'` always | any group | `Grothendieck.Folder83Braids.conj_sigma_iff`, `Grothendieck.Folder83Braids.conj_sigma_iff'`, `Grothendieck.Folder83Braids.rho0_sq_iff`, `Grothendieck.Folder83Braids.rho1_sq` | proved | The page writes `ρᵢ²` for `ρᵢ⁻² = (ε₁ε₀)²`, `(ε₀ε₁)²`. |
-| 83.24 | 23 | big cell `e(α)u(λ)e'(β)`, its parameters, `U₀ × T × U₁ → H` injective onto `{d ∈ Λ^*}` |  | `Grothendieck.Folder83SL2.big_cell`, `Grothendieck.Folder83SL2.big_cell_decomp`, `Grothendieck.Folder83SL2.big_cell_inj` | partial | Over a field; the page works over a ring `Λ` (`L = L' = Λ`). |
-| 83.25 | 23 | `[e(α), e'(β)] = [[3, −α], [α⁻¹, 0]]` for `αβ = 1`; in `N⁻` only in characteristic 3 |  | `Grothendieck.Folder83SL2.commutator` | partial | Over a field. |
-| 83.26 | 25 | exchange formula (boxed); `e'(β)e(−β⁻¹)e'(β) = N(β)` (boxed); `N⁻B₁ = {d = 0}` |  | `Grothendieck.Folder83SL2.exchange`, `Grothendieck.Folder83SL2.exchange_neg` | partial | Over a field; `N⁻B₁` not formalised. |
-| 83.27 | 27 | product of two elements of the big cell, two cases (boxed) |  | `Grothendieck.Folder83SL2.product_formula`, `Grothendieck.Folder83SL2.product_formula_page_false`, `Grothendieck.Folder83SL2.product_formula_singular` | corrected | `λ'⁻²` where `λ'²` is right, in both boxes (both transcriptions); over a field. |
+| 83.24 | 23 | big cell `e(α)u(λ)e'(β)`, its parameters, `U₀ × T × U₁ → H` injective onto `{d ∈ Λ^*}` |  | `Grothendieck.Folder83SL2.OverRing.big_cell`, `Grothendieck.Folder83SL2.OverRing.big_cell_decomp`, `Grothendieck.Folder83SL2.OverRing.big_cell_inj`, `Grothendieck.Folder83SL2.big_cell`, `Grothendieck.Folder83SL2.big_cell_decomp`, `Grothendieck.Folder83SL2.big_cell_inj` | proved | Over a commutative ring `Λ`, as on the page (`L = L' = Λ`), `λ ∈ Λ^*` (GAP #416); first over a field. |
+| 83.25 | 23 | `[e(α), e'(β)] = [[3, −α], [α⁻¹, 0]]` for `αβ = 1`; in `N⁻` only in characteristic 3 |  | `Grothendieck.Folder83SL2.OverRing.commutator`, `Grothendieck.Folder83SL2.commutator` | proved | Over a commutative ring `Λ` (GAP #416); the commutator is in `N⁻` iff `3 = 0`. |
+| 83.26 | 25 | exchange formula (boxed); `e'(β)e(−β⁻¹)e'(β) = N(β)` (boxed); `N⁻B₁ = {d = 0}` |  | `Grothendieck.Folder83SL2.OverRing.exchange`, `Grothendieck.Folder83SL2.OverRing.exchange_neg`, `Grothendieck.Folder83SL2.exchange`, `Grothendieck.Folder83SL2.exchange_neg` | partial | Over a commutative ring `Λ` (GAP #416); `N⁻B₁` not formalised. |
+| 83.27 | 27 | product of two elements of the big cell, two cases (boxed) |  | `Grothendieck.Folder83SL2.OverRing.product_formula`, `Grothendieck.Folder83SL2.OverRing.product_formula_singular`, `Grothendieck.Folder83SL2.product_formula`, `Grothendieck.Folder83SL2.product_formula_page_false`, `Grothendieck.Folder83SL2.product_formula_singular` | corrected | `λ'⁻²` where `λ'²` is right, in both boxes (both transcriptions); the corrected formulas over a commutative ring `Λ` (GAP #416), the counterexample over `ℚ`. |
 | 83.28 | 27 | `N(t)e(α)N(t)⁻¹ = e'(−t²α)` (boxed) |  | `Grothendieck.Folder83SL2.N_conj` | partial | Over a field. |
 | 83.29 | 29–30 | split torus ⟺ `M = L₀' ⊕ L₁'`, inverse characters; `H` in matrices with `b ∈ L₀`, `c ∈ L₁` |  | — | not formalised | Module-theoretic; the Lean takes `L₀ = L₁ = Λ`. Margin on the non-connected case mostly illegible. |
-| 83.30 | 31 | (14)–(18): `u(λ)gu(λ)⁻¹`, (15), `T ∩ Uᵢ = 1`, `B₀`, `B₁`, `B₀ ∩ B₁ = T` |  | `Grothendieck.Folder83SL2.torus_conj` | partial | (14)–(15) over a field; (15) writes `e₀` for `e₁` in its second line; in (17) the parameter of `B₀` is said `∈ Λ`, it is in `L₀`. |
-| 83.31 | 32 | (19)–(24): `σ₀` not a homomorphism; `σ₀(β)² = ω` central; `σ₀` normalises `T`; `N⁻ = σ₀(L₀^*)` a torsor; `σ₁` | `L₀` free | `Grothendieck.Folder83SL2.sigma0_relations` | partial | Over a field. |
-| 83.32 | 33 | (25) « formule fondamentale » (boxed) and its margin; (26) |  | `Grothendieck.Folder83SL2.fundamental` | partial | Over a field. |
-| 83.33 | 33–34 | (27)–(30): `ge₀(β)g⁻¹`, transporters, margin (one `β` suffices), (28') strict |  | `Grothendieck.Folder83SL2.conj_e0`, `Grothendieck.Folder83SL2.transporter_iff` | partial | Over a field; (30) by symmetry, not separately. |
-| 83.34 | 34 | (31)–(33): `e₁(γ)e₀(β)e₁(γ) = σ₀(β)` for `βγ = −1`; `ρ(β)³ = 1` |  | `Grothendieck.Folder83SL2.braid_equiv`, `Grothendieck.Folder83SL2.rho_cube` | partial | Over a field. |
+| 83.30 | 31 | (14)–(18): `u(λ)gu(λ)⁻¹`, (15), `T ∩ Uᵢ = 1`, `B₀`, `B₁`, `B₀ ∩ B₁ = T` |  | `Grothendieck.Folder83SL2.OverRing.torus_conj`, `Grothendieck.Folder83SL2.torus_conj` | partial | (14)–(15) over a commutative ring `Λ` (GAP #416); (16)–(18) not formalised. (15) writes `e₀` for `e₁` in its second line; in (17) the parameter of `B₀` is said `∈ Λ`, it is in `L₀`. |
+| 83.31 | 32 | (19)–(24): `σ₀` not a homomorphism; `σ₀(β)² = ω` central; `σ₀` normalises `T`; `N⁻ = σ₀(L₀^*)` a torsor; `σ₁` | `L₀` free | `Grothendieck.Folder83SL2.OverRing.sigma0_relations`, `Grothendieck.Folder83SL2.sigma0_relations` | partial | (20) and (24) over a commutative ring `Λ` (GAP #416): `σ₀(β)² = ω`, `σ₀` normalises `T`, `σ₁`; not formalised: the torsor `N⁻ = σ₀(L₀^*)`. |
+| 83.32 | 33 | (25) « formule fondamentale » (boxed) and its margin; (26) |  | `Grothendieck.Folder83SL2.OverRing.fundamental`, `Grothendieck.Folder83SL2.fundamental` | proved | Over a commutative ring `Λ`, `β ∈ Λ^*` (GAP #416); first over a field. |
+| 83.33 | 33–34 | (27)–(30): `ge₀(β)g⁻¹`, transporters, margin (one `β` suffices), (28') strict |  | `Grothendieck.Folder83SL2.OverRing.conj_e0`, `Grothendieck.Folder83SL2.OverRing.transporter_iff`, `Grothendieck.Folder83SL2.OverRing.transporter_all_iff`, `Grothendieck.Folder83SL2.OverRing.transporter_strict`, `Grothendieck.Folder83SL2.conj_e0`, `Grothendieck.Folder83SL2.transporter_iff` | partial | Over a commutative ring `Λ` (GAP #416), (29) by the page's argument `a = a(ad − bc) = 0`: one `β ∈ Λ^*` suffices (`transporter_iff`), `Transp(U₀, U₁) = {a = 0}` (`transporter_all_iff`), (28') strict (`transporter_strict`); (30) by symmetry, not separately. |
+| 83.34 | 34 | (31)–(33): `e₁(γ)e₀(β)e₁(γ) = σ₀(β)` for `βγ = −1`; `ρ(β)³ = 1` |  | `Grothendieck.Folder83SL2.OverRing.braid_equiv`, `Grothendieck.Folder83SL2.OverRing.rho_cube`, `Grothendieck.Folder83SL2.braid_equiv`, `Grothendieck.Folder83SL2.rho_cube` | proved | Over a commutative ring `Λ`, `β ∈ Λ^*` (GAP #416); first over a field. |
 | 83.35 | 34 | (34): `ρ(β) = [[0, β], [−β⁻¹, −1]] = u(β)ρ'`, `ρ' = ρ(1)` |  | `Grothendieck.Folder83SL2.rho_cube`, `Grothendieck.Folder83SL2.rho_page_false` | refuted | The first equality holds; the second fails for `β = 2` over `ℚ`, read as a product (ours) or as the conjugate `u(β)(ρ')` (second transcription). Under the conjugate reading the slip is the exponent his margin of p. 31 warns about: `u(λ)(ρ') = ρ(λ²)` (by hand, not in Lean). |
-| 83.36 | 34 | (35), (37): the five conditions a)–e) are equivalent | `β` invertible | `Grothendieck.Folder83SL2.braid_matrix`, `Grothendieck.Folder83SL2.braid_equiv` | partial | Over a field. |
-| 83.37 | 35 | a)–c), (38), (39): the pairing `L₀ ⊗ L₁ ≃ Λ` read off the braid relation | `β` invertible | `Grothendieck.Folder83SL2.braid_iff` | partial | Over a field; needs `β` invertible (the difference has entries `±β(1 + βγ)`, `±γ(1 + βγ)`). |
+| 83.36 | 34 | (35), (37): the five conditions a)–e) are equivalent | `β` invertible | `Grothendieck.Folder83SL2.OverRing.braid_matrix`, `Grothendieck.Folder83SL2.OverRing.braid_equiv`, `Grothendieck.Folder83SL2.braid_matrix`, `Grothendieck.Folder83SL2.braid_equiv` | proved | Over a commutative ring `Λ`, `β ∈ Λ^*` (GAP #416); first over a field. |
+| 83.37 | 35 | a)–c), (38), (39): the pairing `L₀ ⊗ L₁ ≃ Λ` read off the braid relation | `β` invertible | `Grothendieck.Folder83SL2.OverRing.braid_iff`, `Grothendieck.Folder83SL2.braid_iff` | proved | Over a commutative ring `Λ` (GAP #416), `L₀ = L₁ = Λ`; needs `β` invertible (the difference has entries `±β(1 + βγ)`, `±γ(1 + βγ)`). |
 | 83.38 | 35–36 | (40) `(u₀^λ)^∨ = (u₀^∨)^{λ⁻¹}`; contrast with the linear transporter |  | `Grothendieck.Folder83SL2.dual_scale` | partial | Over a field. |
 | 83.39 | 38 | (a) three arrows, pairwise products iso: exact sequence, `uᵢ` iso, equivalence with `Ens₃ × 𝒞` | abelian category | — | not formalised | Mathlib has abelian categories; not attempted. |
 | 83.40 | 38–40 | (b) non-commutative variant with bitorsors; Remarque p. 40 on the automorphisms |  | — | not formalised | Prose of p. 40 uncertain. |
@@ -360,7 +362,7 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.133 | 142–143 | `H ∧ H'` with basis `1, u * v`: `Tr = bb'`, `det`, `disc = δδ'`, `t_{φ,φ'} = (φ ⊗ φ')(u * v)`, `(u * v)' = u' * v = u * v'` |  | `Grothendieck.Folder83.star_root`, `Grothendieck.Folder83.conjL_star`, `Grothendieck.Folder83.conjR_star`, `Grothendieck.Folder83.productMap_star`, `Grothendieck.Folder83.twist_eq_productMap` | proved | `det(u * v)` is read `b²c + b'²c' − 4cc'` with doubtful accents; the value is `b²c' + b'²c − 4cc'`. |
 | 83.134 | 143 | `L_P` the enveloping affine space of `S̃`, `δ` its discriminant |  | — | not formalised |  |
 | 83.135 | 144–146 | unipotent case: `H ∧ H' ≃ k ⊕ (L ⊗ L')`, `u * v = −2uv`; `X_L ∧ X_{L'} ≃ X_{L⊗L'}`; `X ∧ X` not trivial |  | — | not formalised |  |
-| 83.136 | 145 | N.B.: three quadratic subalgebras and involutions; `P` generated by `H, H''` and `H', H''` iff `H`, `H'` étale; the counterexample `u² = u`, `v² = 0` | `(2, b, b') = 1` | — | not formalised | The counterexample checks by hand: `w = v − 2uv`, `v² = w² = vw = 0`. |
+| 83.136 | 145 | N.B.: three quadratic subalgebras and involutions; `P` generated by `H, H''` and `H', H''` iff `H`, `H'` étale; the counterexample `u² = u`, `v² = 0` | `(2, b, b') = 1` | `Grothendieck.Folder83.page145_relations`, `Grothendieck.Folder83.page145_adjoin_u_v`, `Grothendieck.Folder83.page145_adjoin_u_w`, `Grothendieck.Folder83.page145_adjoin_v_w_ne_top` | partial | The counterexample, over any commutative ring `k ≠ 0` (GAP #416), in the model `P = k[ε] × k[ε]`: `w = v − 2uv`, `v² = w² = vw = 0`; `P` is generated by `H, H'` and by `H, H''`, not by `H', H''`. Not formalised: the three subalgebras and involutions in general, and the equivalence with `H`, `H'` étale. |
 | 83.137 | 147 | multiple contracted products, torsor under `(L₁ ⊗ L₂ ⊗ L₃)^{−1}`, « conditions quadratiques convenables — mais lesquelles ?? » |  | — | not formalised | An open question of the page. |
 | 83.138 | 149–150 | involution ↔ `T` with `T(1) = 2`; affine version `ε(t) = 2`; `2` invertible: one fixed point; `2 = 0`: translation |  | `Grothendieck.Folder83Rank4.sigma_spec` | partial | The fixed point when `2` is invertible is not formalised. |
 | 83.139 | 151–152 | `(σ₁, σ₂)`-bilinear maps and their coordinate formula; `f⁰` part of the data |  | `Grothendieck.Folder83Rank4.sigma_bilinear` | proved | The page writes `α₁` for `α₂` in the third term. |
@@ -402,12 +404,13 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
    changes a verdict is p. 18 (83.13), where the second transcription is kept. Every statement
    called false here reads the same in both. The facsimile was consulted only for the answers to
    the review, on pp. 63, 77, 96 and 202 (see [review/transcriptions.md](review/transcriptions.md)).
-2. **Over a field.** The `SL₂` formulas of pp. 23–36 are checked over a field; the page's ring
-   `Λ` with invertible parameters is not. The identities are Laurent-polynomial, so a proof over
-   any commutative ring is a matter of writing it with units.
+2. **Over a ring.** The `SL₂` formulas of pp. 23–36 are checked over a field and, since GAP #416,
+   over a commutative ring `Λ` with `L₀ = L₁ = Λ` and invertible parameters in `Λ^*`; invertible
+   modules `L₀`, `L₁` that are not free are not formalised.
 3. **Models.** The statements on `𝔽₄` and `𝔽₅` are finite checks in explicit models (`𝔽₄` as
-   `𝔽₂ ⊕ 𝔽₂α` with its field axioms checked; matrices as quadruples). « Icosahedron » is checked
-   through its local structure, not by an isomorphism with the solid.
+   `𝔽₂ ⊕ 𝔽₂α` with its field axioms checked; matrices as quadruples). « Icosahedron » on p. 15 is
+   checked by an isomorphism of graphs with the icosahedron (GAP #416); on pp. 52–73 through its
+   local structure only.
 4. **Conventions.** The box of p. 67 (`det Θ`) and the box of p. 118 (`ρ₀ = δ_Hδ_{H'}/δ_B`) are
    right in one sign convention and wrong in the other; the page states both conventions in
    places. They are not called false.
