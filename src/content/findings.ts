@@ -3857,17 +3857,17 @@ export const FINDINGS: Finding[] = [
     pages: '70–71',
     kind: 'mathematical',
     claim:
-      'The folder leaves open whether stratifying cohomology is invariant under a nilpotent immersion X₀ → X (X flat, locally of finite presentation over S), and says this is equivalent to H_inf ≅ H_strat; the published exposé states that this invariance fails, by the case of X₀ = X ×_S S₀ lying over a nilpotent S₀ ⊂ S.',
+      'The folder sets as a problem to prove H_inf ≅ H_strat for X flat and locally of finite presentation over S, and says this is essentially equivalent to asking whether stratifying cohomology is invariant under a locally nilpotent immersion X₀ → X; the published exposé states that this invariance fails, by the case of X₀ = X ×_S S₀ lying over a nilpotent S₀ ⊂ S.',
     basis:
-      'Page 70 asks « A-t-on H*(X_cris, F) ≅ H*(X_strat, F) ? » for X « plat » (uncertain reading) of finite presentation; page 71 says « C’est aussi équivalent au pb suivant : … a-t-on H*(X_strat, F) ≅ H*(X₀ strat, F) » and stops. The hypothesis on X₀ sits next to an \\ill{} and an uncertain « Y de prés. finie sur S ». The published text (§5.3, p. 340) notes that every object of the stratifying site of X₀/S lies over S₀ = Spec(A/J), so its cohomology is killed by J, which the cohomology for X in general is not.',
+      'Page 70 (transcribed again on 26 December 2026, a machine reading) has « Pb Supposons de façon générale X plat (loc. de prés. finie) sur S … À prouver qu’alors H*(X_cris, F) ≅ H*(X_strat, F | site stratifié) », with « plat » underlined three times and « qu’alors » uncertain; page 71 says « C’est ess.t équivalent au pb suivant : si X est comme dessus, et X₀ → X une imm. nilp. loc., Y de prés. finie sur S, a-t-on H*(X_strat, F) ≅ H*(X₀ strat, F) » and stops. No Y has been introduced; X₀ is probably meant. The published text (§5.3, p. 340) notes that every object of the stratifying site of X₀/S lies over S₀ = Spec(A/J), so its cohomology is killed by J, which the cohomology for X in general is not.',
     ours:
-      'The reading’s footnote argues that the two forms of the problem are equivalent. This pass reads the folder differently on that point: for X = S and X₀ = S₀ the first form holds trivially (S is formally smooth over itself) and the second fails by the published argument, so the equivalence holds only under some further hypothesis on X₀, perhaps the word on page 71 that cannot be read. Applying p. 340 to the page’s second form is the pass’s own step.',
+      'The first modernised reading argued, in a footnote, that the two forms of the problem are equivalent; since 26 December 2026 the footnote carries the objection that follows: for X = S and X₀ = S₀ the first form holds trivially (S is formally smooth over itself) and the second fails by the published argument, so the equivalence holds only under some further hypothesis on X₀. The word on page 71 that could not be read before is « loc. »; it adds no such hypothesis. Applying p. 340 to the page’s second form is the pass’s own step.',
     literature: [
       'A. Grothendieck, « Crystals and the De Rham cohomology of schemes » (notes by I. Coates and O. Jussila), Dix exposés (1968), §5.3, p. 340, and Conjecture 4.2, p. 335 — read in the scan at download.uni-mainz.de',
     ],
     status: 'matched',
     settle:
-      'Read the \\ill{} after « imm. nilp. » on page 71 on the facsimile. If it puts a hypothesis on X₀, such as flatness over S, that excludes X₀ = X ×_S S₀, the published counterexample no longer applies and the second form becomes an open question again. In that case, look for it in Berthelot (LNM 407, 1974) and in Ogus, « The cohomology of the infinitesimal site » (1975). The first form, H_inf ≅ H_strat for singular X, is the published Conjecture 4.2 over ℂ.',
+      'A reader’s check of « nilp. loc., Y de prés. finie sur S » on page 71 on the facsimile. As now read, the page puts no flatness or other hypothesis on X₀ that excludes X₀ = X ×_S S₀, so the published counterexample applies to the second form. The first form, H_inf ≅ H_strat for singular X, is the published Conjecture 4.2 over ℂ.',
   },
   {
     id: '7-noninfinitesimal-site',

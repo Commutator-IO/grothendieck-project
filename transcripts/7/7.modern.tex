@@ -53,6 +53,7 @@
 % Pass: Opus 5.5 (claude-opus-5-5), 2026-10-03 — first pass, unchecked against
 % the pages by a human.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — p. 16: follows the revised transcription (#145).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-26 — pp. 61-71: follows the transcription made again from the facsimile (#273).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1311,11 +1312,12 @@ immersion
 \[
   X \hookrightarrow Y , \qquad Y \text{ formellement lisse sur } S ;
 \]
-c'est toujours possible localement sur $X$, et globalement si $X$ est
-quasi-projectif sur $S$.\footnote{La page 62 est lacunaire ici ;
-« localement sur $X$ » est biffé puis l'idée reprise à la page 64, où le
-passage aux ouverts affines est fait explicitement. Le croquis de la page 62
-— $X \hookrightarrow Y$ au-dessus de $S$ — est remplacé par cette ligne.}
+c'est toujours possible si $S$ et $X$ sont affines, ou si $X$ est
+quasi-projectif sur $S$ avec un Module ample, donc localement sur
+$X$.\footnote{« localement sur $X$ » est biffé à la page 62, puis l'idée
+reprise à la page 64, où le passage aux ouverts affines est fait
+explicitement. Le croquis de la page 62 — $X \hookrightarrow Y$ au-dessus de
+$S$ — est remplacé par cette ligne.}
 Soit $Y(i)$ le $i$-ème voisinage infinitésimal de $X$ dans $Y$. Le faisceau
 « représenté » par $(X, Y)$ est $\widetilde{Y} = \varinjlim_i
 \widetilde{Y(i)}$, et la lissité formelle de $Y$ assure qu'il couvre l'objet
@@ -1335,10 +1337,9 @@ on trouve encore $E_2^{pq} = 0$ pour $q \neq 0$, et
   H^{*}\bigl(\nu \mapsto F(Y^{\nu+1}/X)\bigr) ,
 \]
 où $Y^{\nu+1}/X$ est le complété formel de $Y^{\nu+1}$ le long de $X$
-plongé diagonalement.\footnote{L'ajout de la page 63, « et simultanément
-bien si $X'' \hookrightarrow X'$ ! », est ce que nous rendons par la
-surjectivité des flèches de transition ; la lecture est incertaine. La page
-dit aussi « supposons $U$ dans $X$ affines », que nous lisons : $X$ affine.}
+plongé diagonalement.\footnote{L'ajout de la page 63, « et s'induisant
+bien si $X'' \hookrightarrow X'$ », est ce que nous rendons par la
+surjectivité des flèches de transition.}
 Si $X$ n'est pas affine, on introduit les faisceaux sur $X_{\mathrm{zar}}$
 \[
   \mathcal{F}^{(\nu)}(U) = F\bigl(V^{\nu+1}/U\bigr) ,
@@ -1384,12 +1385,15 @@ et, en regardant $X_0$ comme schéma \emph{sur $S$},
   H^{*}\bigl((X_0/S)_{\mathrm{inf}}, \mathcal{O}\bigr) .
 \]
 \emph{Le premier membre ne dépend donc pas, à isomorphisme canonique près, de
-la façon dont on a relevé la situation lisse $X_0/S_0$ en une situation lisse
+la façon dont on a relevé le schéma lisse $X_0/S_0$ en un schéma lisse
 sur $S$.} Si $S$ est de caractéristique nulle, il est aussi canoniquement
 isomorphe à $H^{*}(X_{\mathrm{zar}}, \Omega^{\cdot}_{X/S})$ (théorème de la
-page 54) ; on a donc une définition de la cohomologie de De Rham pour un
-morphisme quelconque $f : X \to S$ de base de caractéristique nulle, et
-mieux, on devrait pouvoir définir $Rf_{*}(\Omega^{\cdot}_{X/S})$ comme un
+page 54) ; on a donc une définition des \emph{stratifications canoniques en
+cohomologie de De Rham} pour un morphisme $f : X \to S$ lisse, quasi-compact
+et quasi-séparé, de base de caractéristique nulle\footnote{La première
+transcription lisait « un morphisme quelconque », et laissait illisibles les
+mots « stratifications can. » ; la page 65 suppose $f$ lisse.}, et mieux, on
+sera arrivé à définir $Rf_{*}(\Omega^{\cdot}_{X/S})$ comme un
 \emph{cristal absolu} sur $S$, c'est-à-dire l'étendre à tout voisinage
 infinitésimal de $S$, et pas seulement à ceux qui se rétractent sur
 $S$.\footnote{C'est ici l'analogue exact, en caractéristique nulle, de
@@ -1416,8 +1420,10 @@ pro-quasi-cohérent, et les opérations cosimpliciales — donc les cobords —
 doivent être vus comme des \emph{opérateurs différentiels d'ordre infini}.
 C'est ainsi que les complexes d'opérateurs différentiels s'introduisent dans
 la théorie de façon vraiment naturelle. Analogie avec les cochaînes de
-Čech--Alexander.\footnote{La fin de 6.4, page 66, est en partie illisible ;
-elle continue page 68, après une page 67 qui ne porte qu'un premier départ
+Čech--Alexander.\footnote{La page 66 ajoute que l'on trouve des
+opérateurs différentiels ordinaires si l'on tronque les $\mathcal{F}^{(\nu)}$,
+et que c'est par ces complexes de cochaînes, plutôt que par les complexes de
+De Rham, que la chose se fait. La phrase continue page 68, après une page 67 qui ne porte qu'un premier départ
 de 6.5, biffé (« Soit $X$ un espace analytique »). L'analogie est celle des
 cochaînes d'Alexander--Spanier, fonctions sur $X^{\nu+1}$ au voisinage de la
 diagonale ; ici le voisinage est formel.}
@@ -1454,7 +1460,7 @@ est le faisceau cosimplicial $U \mapsto \Gamma\bigl(U^{\nu+1}/U,
 \mathcal{O}\bigr)$, $U$ parcourant les ouverts de $\mathfrak{X}$.
 
 \emph{Conjecture.} Pour tout espace analytique complexe $\mathfrak{X}$, le
-complexe $\mathcal{F}^{*}_{\mathfrak{X}}$ est, par l'augmentation évidente, une
+complexe $\mathcal{F}^{*}_{\mathfrak{X}}$ est, par l'augmentation triviale, une
 résolution du faisceau constant $\mathbb{C}_{\mathfrak{X}}$. Cela semble
 plausible, en regardant les « fibres formelles » des faisceaux.\footnote{Pour
 $\mathfrak{X}$ lisse, c'est une forme du lemme de Poincaré formel. Pour
@@ -1492,36 +1498,45 @@ est lui aussi isomorphe à $H^{*}(X^{\mathrm{an}}, \mathbb{C})$ — c'est le
 théorème de Hartshorne cité à la page 55, par le complexe de 6.2 —, et que
 la flèche est compatible aux deux identifications, ce qui reste à vérifier.
 Nous énonçons donc le résultat, et non la démonstration de la page.} Cela
-rejoint, dit-il, la conjecture de l'exposé précédent, celle de la page 55.
+donne donc, dit-il, du support à la conjecture de l'exposé précédent, celle
+de la page 55.
 
 \pagerange{70}{71}
 \section*{Un problème, et une remarque non archimédienne (pages 70 et 71)}
 
 \emph{Problème.} Soit $X$ plat et localement de présentation finie sur $S$,
 et $F$ sur $(X/S)_{\mathrm{inf}}$ satisfaisant aux hypothèses habituelles
-(par exemple provenant d'un Module stratifié). A-t-on
+(par exemple provenant d'un Module quasi-cohérent stratifié). Prouver qu'alors
 \[
   H^{*}\bigl((X/S)_{\mathrm{inf}}, F\bigr) \xrightarrow{\ \sim\ }
-  H^{*}\bigl((X/S)_{\mathrm{strat}}, F\bigr) \ ?
+  H^{*}\bigl((X/S)_{\mathrm{strat}}, F\bigr) .
 \]
-C'est équivalent au problème suivant : pour $X$ comme ci-dessus et
-$X_0 \to X$ une immersion nilpotente, a-t-on
+C'est, dit la page, essentiellement équivalent au problème suivant : pour $X$
+comme ci-dessus et $X_0 \to X$ une immersion localement nilpotente, de
+présentation finie sur $S$, a-t-on
 $H^{*}((X/S)_{\mathrm{strat}}, F) \simeq H^{*}((X_0/S)_{\mathrm{strat}}, F)$ ?
 — l'invariance topologique de 6.3, mais pour le site stratifiant. On peut
-supposer $S$, $X$, $X_0$ affines.\footnote{« plat » est lu sous réserve. Le
-dossier pose le problème et n'y revient pas. L'équivalence se voit ainsi :
-le site infinitésimal est invariant par immersion nilpotente (6.3) et
-coïncide avec le site stratifiant pour $X$ lisse ; plonger localement $X$
-dans un lisse et comparer aux voisinages infinitésimaux ramène l'un à
-l'autre.}
+supposer $S$, $X$, $X_0$ affines.\footnote{Le mot « plat » est souligné trois fois. La
+page 70 porte « À prouver », la page 71 « a-t-on » ; le dossier pose le
+problème et n'y revient pas. Page 71, « de prés.\ finie sur $S$ » a pour sujet
+un « $Y$ » que rien n'introduit et que nous lisons $X_0$. L'équivalence se
+voulait ainsi : le site infinitésimal est invariant par immersion nilpotente
+(6.3) et coïncide avec le site stratifiant pour $X$ lisse ; plonger localement
+$X$ dans un lisse et comparer aux voisinages infinitésimaux ramènerait l'un à
+l'autre. Mais la page ne suppose pas $X_0$ plat, et sans cela la seconde forme
+est en défaut : pour $X = S$ et $X_0 = S_0$ défini par un idéal nilpotent $J
+\neq 0$ de $A$, $S = \operatorname{Spec} A$, tout objet du site stratifiant de
+$X_0/S$ est au-dessus de $S_0$, de sorte que sa cohomologie est annulée par
+$J$, alors que $H^{0}$ de $X = S$ est $A$ (« Crystals and the De Rham
+cohomology of schemes », 1968, §\,5.3).}
 
 \emph{Remarques.} Si $S = \operatorname{Spec} k$, $k$ un corps valué complet
 non archimédien, il y a lieu de se poser la question de la conjecture de la
-page 69 pour les espaces analytiques « flasques » sur $k$ ; mais rien
-n'indique globalement qu'elle soit vraisemblable. Le dossier s'arrête
+page 69 pour les espaces analytiques « flasques » sur $k$ ; mais cela
+n'aurait pas d'indications globales si remarquables. Le dossier s'arrête
 là.\footnote{Un passage barré et hachuré mentionnait d'abord les espaces
-rigides-analytiques de Tate. La fin de la page est en partie illisible ;
-« flasques » est entre guillemets sur la page, et nous ne savons pas quelle
+rigide-analytiques de Tate.
+Le mot « flasques » est entre guillemets sur la page, et nous ne savons pas quelle
 classe d'espaces il désigne.}
 
 \end{document}
