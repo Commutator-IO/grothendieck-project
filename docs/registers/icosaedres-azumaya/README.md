@@ -55,13 +55,14 @@ counterexample not yet merged, to think it false as written).
 
 Counted from the status table (GAP #416, 26 December 2026: 83.10, 83.24, 83.25, 83.32, 83.34,
 83.36, 83.37, 83.28 partial → proved, 83.136 not formalised → partial; GAP #422 and #425: 83.53
-partial → proved, Lean added to 83.42–83.44, 83.50, 83.51); [`scripts/check_register.py`](../../../scripts/check_register.py)
+partial → proved, Lean added to 83.42–83.44, 83.50, 83.51; GAP #432: 83.50, 83.51 partial → proved,
+83.52 not formalised → partial); [`scripts/check_register.py`](../../../scripts/check_register.py)
 checks the row against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 83 | 56 | 9 | 4 | 49 | 42 | 2 | 6 | · | · | · | 168 |
-| **Total** | **56** | **9** | **4** | **49** | **42** | **2** | **6** | **·** | **·** | **·** | **168** |
+| 83 | 58 | 9 | 4 | 48 | 41 | 2 | 6 | · | · | · | 168 |
+| **Total** | **58** | **9** | **4** | **48** | **41** | **2** | **6** | **·** | **·** | **·** | **168** |
 
 ## Errata and review
 
