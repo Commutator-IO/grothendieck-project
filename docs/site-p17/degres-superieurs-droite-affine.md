@@ -888,3 +888,56 @@ La définition est corrigée en ce sens. Les §§ 14.5 à 17 restent vrais avec 
 | uniformité des constantes en $N$ ⟹ $\|a_k\|\le e^{O(k\log k)}$, motif en $e^{k^2}$ exclu | conditionnel |
 | uniformité en $N$ | **ouverte** |
 | définition du degré de Weierstrass au § 14.5 | **corrigée** (plus petit indice) |
+
+## 19. Uniformité des constantes en $N$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **L'uniformité en $N$ n'est pas obtenue.** On montre ce qu'elle est :
+- les courbes $y^M=p\gamma(t-a)^N$ sont des cusps, dont la normalisation est un disque ;
+- leurs conditions portent sur les droites $Nk+Mj=\mathrm{const}$ du réseau des coefficients de Taylor $b_{k,j}$ ;
+- l'uniformité cherchée est une forme « en mesure » de la borne locale (B), restreinte à une famille de cusps. (B) l'entraîne, mais (B) suffit déjà à tout (§ 12).
+
+Les trois voies essayées (cible commune, flèches entre les $E_N$, mesure conjointe) échouent pour des raisons précises.*
+
+### 19.1 Les cusps et leurs droites
+
+Soit $\gcd(M,N)=1$, et $E_{M,N,\gamma}$ l'objet $y^M=p\gamma(t-a)^N$ (§ 18.1, avec $H=(t-a)^N$).
+
+**Normalisation.** On fixe une racine $\kappa$ de $\kappa^M=p\gamma$. Sa fibre générique est normalisée par le disque $|\sigma|\le1$, via
+$$t=a+\sigma^M,\qquad u=y=\kappa\,\sigma^N,\qquad|\kappa|=r_M.$$
+
+**Les droites.** On a $\Phi(a+\sigma^M,\kappa\sigma^N)=\sum_{k,j}b_{k,j}(a)\,\kappa^k\sigma^{Mj+Nk}$. Le terme $(k,j)$ y a la taille $|b_{k,j}|r_M^k$ au bord $|\sigma|=1$. Les termes de même degré en $\sigma$ sont ceux d'une même droite $Mj+Nk=n$. Sur une telle droite, $k$ avance par pas de $M$ et $j$ recule par pas de $N$. On retrouve ainsi les coordonnées des chiffres du § 18.2.
+
+**Lecture.** Si aucun terme d'une droite ne compensait les autres, une seule cusp donnerait $|b_{k,j}|r_M^k\le C$ pour tout $j$, donc $\|a_k\|\le Cr_M^{-k}$ : c'est la borne de Gauss, sans perte en $j$. La perte vient seulement de la séparation des termes d'une droite, par l'argument de mesure en $\gamma$, qui coûte $(dq/m_0)^{d/(ef)}$ où $d$ est le nombre de termes.
+
+Augmenter $N$ raccourcit les droites dans la direction $j$. C'est ce qui remplace $W_k$ par $W_k/N$.
+
+### 19.2 Ce qu'est l'uniformité
+
+On note $\|\psi\|_{E}$ la norme sup de $\psi_E$ sur le disque de normalisation. L'uniformité demandée au § 18.3 est :
+
+> **(U$_N$)** Il existe $C,m_0>0$ et, dans chaque intervalle $[N_0,2N_0]$, un $N$ tel que
+> $$\mu\{\gamma\in O_L^\times : \|\psi\|_{E_{M,N,\gamma}}\le C\}\ \ge\ m_0.$$
+
+**(B) entraîne (U$_N$), avec $m_0=1$.** L'image de toute cusp est dans le polydisque $\{|t-a|\le1,\ |u|\le r_M\}$, sur lequel (B) borne $\psi^{\mathrm{pt}}$.
+
+Mais (B) donne déjà (A1) directement (§ 12). (U$_N$) est donc une forme affaiblie de (B) : elle ne porte que sur une famille de cusps, et seulement en mesure. Elle suffirait à exclure toute croissance au-delà de $e^{O(k\log k)}$ (§ 18.3), mais pas à obtenir (A1).
+
+### 19.3 Trois voies, et où elles s'arrêtent
+
+**(a) Une cible commune.** Si toutes les $E_{M,N,\gamma}$ envoyaient une flèche vers un même objet $X$, on aurait $\|\psi\|_{E}\le\|\psi_X\|$, et (U$_N$) suivrait avec $m_0=1$. La cible naturelle est
+$$X=O\langle t,y,v\rangle^\dagger/(y^M-p(t-a)^{N_0}v),\qquad v\mapsto\gamma(t-a)^{N-N_0}.$$
+Ce n'est pas un objet : dans $X/p$, le noyau vers $k[t]$ contient $v-g(t)$, qui n'est pas nilpotent. C'est l'obstacle du § 13.2 ($Q_N$), sous une autre forme.
+
+**(b) Des flèches entre les $E_N$.** Une flèche $E_{M,N',\gamma'}\to E_{M,N,\gamma}$ au-dessus de $h_P^2$ envoie $t\mapsto t$ et $y\mapsto y$. Il faudrait donc $\gamma'(t-a)^{N'}=\gamma(t-a)^N$ dans $O\langle t\rangle^\dagger$, puisque $E_{M,N'}$ est sans $p$-torsion. C'est faux pour $N\neq N'$. Restreindre à l'ouvert $D(t-\bar a)$ rend $t-a$ inversible, mais efface la cusp.
+
+**(c) Une mesure conjointe en $(\gamma,N)$.** La fonction $F(\gamma,N)=\|\psi\|_{E_{M,N,\gamma}}$ est finie partout. Avec des poids $w_N>0$ de somme $1$, on a bien $\sum_Nw_N\,\mu\{F(\cdot,N)\le C\}\to1$ quand $C$ croît. Mais cela ne borne $1-\mu\{F(\cdot,N)\le C\}$ que par $\varepsilon/w_N$, ce qui est inutile quand $w_N\to0$. On peut aussi faire varier les $N$ zéros de $H$ (§ 18), mais la dimension du paramètre croît alors avec $N$, et la perte de mesure avec elle.
+
+### 19.4 Bilan
+
+| | état |
+|---|---|
+| cusps $y^M=p\gamma(t-a)^N$ : normalisées par un disque ; conditions sur les droites $Mj+Nk=n$ | établi |
+| sans compensation sur une droite, une seule cusp donne la borne de Gauss | établi |
+| (B) ⟹ (U$_N$) ⟹ croissance $\le e^{O(k\log k)}$ | établi |
+| (U$_N$) | **ouverte** ; c'est une forme de (B) en mesure, le long des cusps |
+| cible commune, flèches entre cusps, mesure conjointe | échouent (non-objet, comme au § 13 ; aucune flèche ; poids qui tendent vers $0$) |
