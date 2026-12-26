@@ -566,7 +566,7 @@ conditions » are trivially implied by $A_\chi(X)$, resp. $C_\chi(Y)$.
 in `Grothendieck/AlgebraicGeometry/Folder16Problem5.lean`. Status: *partial*. Lean indexes by
 codimension ($H^{2r}$) where the page writes $H^i$; $A^0 ⇒ A'^0$ is proved under $L =
 \varphi_*\varphi^*$ and hard Lefschetz (hypotheses), and $A^0(X) ⇒ A''^0(X)$ for $n$ odd — the page
-has $C(Y) ⇒ A''$, which is not formalised. For $n$ even the page's $A''^0$ ($2i = n - 2$) lies
+has $C(Y) ⇒ A''$, whose proof has a gap (below). For $n$ even the page's $A''^0$ ($2i = n - 2$) lies
 outside the range $2i \ge n - 1$ of $A''$, and there the clause « $C(Y) ⇒ A''^0$ » is false: for
 $X = \mathbb{P}^1 \times \mathbb{P}^1$ ($n = 2$, typed index $i = 0$), a smooth hyperplane section
 $Y$ is a connected curve of class $ah_1 + bh_2$, so $\varphi_*H^0(Y) = \mathbb{Q}(ah_1 + bh_2)$
@@ -585,7 +585,16 @@ $y = \varphi^*\Lambda_Tz$ serve, without the index condition of Kleiman 3.14. As
 range of $A''$, the page's proof of $C(Y) \Rightarrow A''$ (« we take
 $y = \Lambda_Y\varphi^+(x)$ ») has a gap: by (5), $\varphi_*\Lambda_Y\varphi^*x = x -
 \sum_ip^X_ix$, which for $x$ in the critical degree $n + 1$ ($n$ odd) misses the top component
-$L_XP^{n-1}(X)$ of $x$ (Divergence 19).
+$L_XP^{n-1}(X)$ of $x$ (Divergence 19). In Lean (`Grothendieck/AlgebraicGeometry/Folder16DoublePrime.lean`,
+GAP #420), in the setting of `Folder16HyperplaneSection.lean`: in every degree $a > n$,
+$\varphi_*\Lambda_Y\varphi^*x = x - t(x)$, $t(x)$ the component of $x$ on the top
+$L^{a-n}P^{2n-a}(X)$ (`φl_lambda'_φs_sommet`, `candidat_eq_self_iff`), and no operator on $H^*(Y)$
+applied to $\varphi^*x$ gives $t(x)$ back (`φl_comp_φs_eq`). Under $C(Y)$, an algebraic $x$ is
+$\varphi_*$ of an algebraic class iff $t(x)$ is (`aDoublePrime_iff_sommet`); $C(X) ⇒ A''$ with
+$y = \varphi^*\Lambda_Xx$ (`aDoublePrime_of_cX`). In a model of the critical slice of a threefold
+(`CarreA2`, `contreExemple`), $C(Y)$ holds and $A''$ fails (`contreExemple_cY_not_aDoublePrime`),
+with $A(X)$ false in that degree, as any such model needs (`CarreA2.aDoublePrime_of_aZero`): so
+$C(Y) ⇒ A''$ is not a consequence of the setting; for algebraic cycles it stays open.
 
 **16.48 — The remark: $A^0$ from $A'^0 + A''^0$ (p. 49).** $A_\chi(T)^0$ follows from
 $A'_\chi(T)^0$ and $A''_\chi(T)^0$, by factoring the critical operator through $\varphi^*$ and
@@ -749,7 +758,7 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 | 16.44 | 48 | NB | char. 0 simplification | char. 0 | `rationalite_car_zero`, `inverse_algebrique_car_zero` | partial | Comparison with rational cohomology is the hypothesis `h𝒜`. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.45 | 48 | Corollary | $u^{-1}$ algebraic | $C(X)$, $C(X')$ | `inverse_Lefschetz_algebrique`, `classe_algebrique_of_image` | partial | Needs rationality (b). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.46 | 48 | — | motives semi-simple; $C + I ⇒$ semi-simple | — | — | conjecture | Numerical case settled (Jannsen 1992). [map: S5](conjectures.md#s5-semisimplicity-of-motives) |
-| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `ADoublePrimeZeroCorrected`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero`, `Model.aPrimeZero_of_bX`, `Model.aDoublePrimeZero_of_bX`, `p1p1_not_aDoublePrimeZeroTyped` | partial | Index typed $2i = n - 2$ ($n$ even) for both; there « $C(Y) ⇒ A''^0$ » is false ($\mathbb{P}^1 \times \mathbb{P}^1$, in Lean for $a = b = 1$); $C(X) ⇒ A'^0, A''^0$ on $X \times X$ at the corrected index (model); $C(Y) ⇒ A''$ in its range not formalised (gap). Consequences of $C$: Kleiman 3.14. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
+| 16.47 | 49 | definitions | $A'$, $A''$, trivial implications | — | `APrime`, `APrimeZero`, `ADoublePrime`, `ADoublePrimeZero`, `ADoublePrimeZeroCorrected`, `aPrimeZero_of_aZero`, `aDoublePrimeZero_odd_of_aZero`, `Model.aPrimeZero_of_bX`, `Model.aDoublePrimeZero_of_bX`, `p1p1_not_aDoublePrimeZeroTyped`, `candidat_eq_self_iff`, `φl_lambda'_φs_sommet`, `φl_comp_φs_eq`, `aDoublePrime_iff_sommet`, `aDoublePrime_of_cX`, `contreExemple_cY_not_aDoublePrime` | partial | Index typed $2i = n - 2$ ($n$ even) for both; there « $C(Y) ⇒ A''^0$ » is false ($\mathbb{P}^1 \times \mathbb{P}^1$, in Lean for $a = b = 1$); $C(X) ⇒ A'^0, A''^0$ on $X \times X$ at the corrected index (model); $C(Y) ⇒ A''$ in its range: the gap of his proof in Lean (by (5), $\varphi_*\Lambda_Y\varphi^*x = x - t(x)$, $t(x)$ the top component), not a consequence of the setting (model, `contreExemple_cY_not_aDoublePrime`, $A(X)$ false there), geometrically open; under $C(Y)$ equivalent to $A''$ on the algebraic tops (GAP #420). Consequences of $C$: Kleiman 3.14. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.48 | 49 | remark | $A'^0 + A''^0 ⇒ A^0$ | Weil cohomology | `aZero_odd_iff`, `odd_step_fails_without_splitting`, `lefschetz_surj_of_aPrimeZero_even`, `aZero_even_of`, `aZero_of`, `split_even`, `split_odd`, `aZero_even_of_corrected`, `aZeroSection_of_aZero_even`, `Model.aZero_iff_aZeroSection`, `aZero_odd_iff_split` | partial | $n$ odd: given $A'^0$, $A''^0$, $A^0$ ⇔ the splitting (an extra assumption); $n$ even, $2i = n$ (correction of the index): $A^0(X)$ ⇔ $A^0(Y)$ given $A'^0$, $A''^0$. [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.49 | 49 | Proposition | $C(X) \iff C(Y) + A'^0 + A''^0$ | — | `p1p1_typedProposition_false`, `Model.corrected_mp`, `Model.bX_iff_with_section`, `Model.correctedProposition_iff`, `corrected_not_formal`, `Model.aZero_iff_finrank_le` | refuted | False as typed: $C(\mathbb{P}^1)$, not $A''^0(\mathbb{P}^1 \times \mathbb{P}^1)$ (Lean). Corrected index $2i = n$, in a model: « ⇒ » proved; « ⇐ » needs $A^0(Y_T)$, which the model's hypotheses do not give; open for cycles (Problem 5). [map: S1](conjectures.md#s1-standard-conjecture-of-lefschetz-type) |
 | 16.50 | 50–54 | Lemme | ring containing the Lefschetz inverses | — | `lefschetz_of_transposition`, `lemme_page_50` | proved | True; his step on $\zeta^{n-k}T_k$ fails. |
@@ -824,7 +833,9 @@ in degrees: the added case $i = n$ ($\zeta^0$ on $H^n$, inverted by $1$) changes
 19. **Gap** (16.47, p. 49). « In the second, we take $y = \Lambda_Y\varphi^+(x)$ »: by (5),
     $\varphi_*\Lambda_Y\varphi^*x = x - \sum_ip^X_ix$; in the critical degree $n + 1$ ($n$ odd)
     this misses the component of $x$ on $L_XP^{n-1}(X)$, which $\varphi^*$ kills. $y =
-    \varphi^*\Lambda_Xx$ works but uses $C(X)$. Checked by hand from the page's own formulas.
+    \varphi^*\Lambda_Xx$ works but uses $C(X)$. In Lean, `Folder16DoublePrime.lean` (GAP #420):
+    `candidat_eq_self_iff`, `φl_comp_φs_eq`, `aDoublePrime_of_cX`; the implication itself fails
+    in a model (`contreExemple_cY_not_aDoublePrime`).
 20. **False as typed** (16.47, 16.49, p. 49). The critical index is typed once for $A'^0$ and
     $A''^0$: $2i = n - 2$ for $n$ even (facsimile, both transcriptions). There $A''^0$ fails for
     $\mathbb{P}^1 \times \mathbb{P}^1$ ($h_1 \notin \mathbb{Q}(ah_1 + bh_2) = \varphi_*H^0(Y)$), so
