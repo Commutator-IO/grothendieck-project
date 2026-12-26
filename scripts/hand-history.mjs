@@ -15,7 +15,7 @@
  *
  * In a shallow clone the early history is missing. The snapshots already in the file are then
  * kept as they are, and only the points after the last of them are computed, the last one's
- * commit being needed for the lines revised (`git fetch --depth=1 origin tag transcripts-v1.1`).
+ * commit being needed for the lines revised; when that commit is missing too, the file is left alone.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -85,6 +85,15 @@ function snapshot(commit) {
 
 const shallow = git(['rev-parse', '--is-shallow-repository']).trim() === 'true';
 const kept = shallow ? JSON.parse(readFileSync(OUT, 'utf8')).snapshots : [];
+if (kept.length) {
+  // The deploy checks out one commit: without the last snapshot's, nothing can be added to the file.
+  try {
+    execFileSync('git', ['cat-file', '-e', `${kept.at(-1).commit}^{commit}`], { cwd: ROOT, stdio: 'ignore' });
+  } catch {
+    console.log(`shallow clone without ${kept.at(-1).commit}: ${kept.length} snapshots kept as they are`);
+    process.exit(0);
+  }
+}
 const first = kept.length
   ? kept[0].date
   : git(['log', '--reverse', '--format=%ad', '--date=short', '--', 'transcripts']).split('\n')[0];
