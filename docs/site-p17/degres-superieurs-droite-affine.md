@@ -1653,7 +1653,7 @@ En particulier,
 | | état |
 |---|---|
 | $\mathcal P$ (objets principaux sur tous les ouverts) cofinal dans $C'$ | établi sous (MW) (§ 23), via le § 27.2 (rétraction sur l'ouvert de l'objet) |
-| $\pi : \mathcal P\to\mathcal O$ cofinal ; $R\lim\pi^*G=G(\mathbb A^1)$ | établi |
+| $\pi : \mathcal P\to\mathcal O$ cofinal ; $R\lim\pi^*G=G(\mathbb A^1)$ | établi (lemme de cofinalité démontré au § 36, point 1) |
 | $\Gamma(h_P^2)/A_\tau(\mathbb A^1)\simeq\lim^1\mathfrak F$ ; $H^b(h_P^2)\simeq\lim^{b+1}\mathfrak F$ ($b\ge1$) | établi |
 | (A) $\iff\lim^1\mathfrak F=0$ ; $E_1^{1,1}\simeq\lim^2\mathfrak F$ | établi, sous (MW) et la division de Grosse-Klönne 1.3 (i) (§ 29 ; preuve chez Güntzer, non lue) *(Corrigé au § 32, point 4.)* |
 | nullité de $\lim^1\mathfrak F$, $\lim^2\mathfrak F$ | **ouvert** |
@@ -1773,7 +1773,7 @@ En degré supérieur, on a aussi : $t-a$ est bijectif sur $H^b(C'_U,\mathcal O_K
 
 ## 34. Extension de la dichotomie à $C'=C/h_P^2$ tout entier
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur les lemmes 1 à 3 du § 33, dont la relecture adverse est en cours.* **L'extension est faite : la condition (A) du § 6 (globale) entraîne $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$.** L'obstacle signalé au § 33.5 était que $\mathcal P^{\bar a}$ n'est pas filtrant. Il est levé par une homotopie en zigzag : on montre que $\mathcal P^{\bar a}\to\mathcal D$ est cofinal, sans filtrance.
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe s'appuie sur les lemmes 1 à 3 du § 33, relus au § 35 (points 6 et 9).* *(Corrigé au § 36, point 5.)* **L'extension est faite : la condition (A) du § 6 (globale) entraîne $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)\neq0$.** L'obstacle signalé au § 33.5 était que $\mathcal P^{\bar a}$ n'est pas filtrant. Il ne gêne pas les points 2 à 4 du théorème, qui n'utilisent ni la filtrance, ni la compacité linéaire, ni le lemme 5. Le zigzag du lemme 5 sert seulement au point 1, la surjectivité de $t-a$ sur $E_1^{1,1}$ : il montre que $\mathcal P^{\bar a}\to\mathcal D$ est cofinal, sans filtrance. *(Corrigé au § 36, point 3.)*
 
 ### 34.1 La coupure globale
 
@@ -1785,7 +1785,7 @@ On fixe $a\in W$ et l'on pose $\pi=t-a$, élément de toutes les $A_\tau(V)$, co
 $$0\to\mathfrak F\xrightarrow{\ \pi\ }\mathfrak F\to j_!\mathfrak G\to0.$$
   - $j:\mathcal P^{\bar a}\hookrightarrow\mathcal P$ est l'inclusion de la partie $\{(V,F):\bar a\in V\}$, qui est stable vers le haut.
   - $\mathfrak G(V,F)=F(a,w)\,\mathcal O_a$ sur $\mathcal P^{\bar a}$.
-  - $j_!$ est l'extension par zéro.
+  - $j_!$ est l'extension par zéro. *Attention : c'est ici l'adjoint à droite de la restriction ($=\mathrm{Ran}_j=j_*$, nul hors de $\mathcal P^{\bar a}$), et non le $\mathrm{Lan}_j$ usuel.*
 
 **Lemme 4.** $R\lim_{\mathcal P^{\mathrm{op}}}j_!\mathfrak G=R\lim_{(\mathcal P^{\bar a})^{\mathrm{op}}}\mathfrak G$.
 
@@ -1800,7 +1800,7 @@ On note $\mathcal D$ l'ensemble des polynômes unitaires $P\in K[w]$ dont les ra
 - Comme $K$ est absolument non ramifié, un tel $P$ s'écrit $w^N-ph(w)$ avec $h\in W[w]$ : ses coefficients non dominants sont dans l'idéal maximal $pW$.
 - $(\mathbb A^1,P)$ est donc un objet principal, constant en $t$.
 
-Soit $\varphi:\mathcal P^{\bar a}\to\mathcal D$, $(V,F)\mapsto P_{F(a,\cdot)}$, le polynôme distingué de $F(a,w)$ (§ 33.3). Il est croissant : si $F'=FE$, alors $P_F\mid P_{F'}$.
+Soit $\varphi:\mathcal P^{\bar a}\to\mathcal D$, $(V,F)\mapsto P_{F(a,\cdot)}$, le polynôme distingué de $F(a,w)$ (§ 33.3). Il est croissant : si $F|_{V''}=F''E$, alors, en $t=a$, $P_{F''}\mid P_F$. On convient que $\mathcal D$ ne contient pas $P=1$, puisque $(\mathbb A^1,1)$ n'est pas un objet ; la variante $P=w$ du lemme 5 couvre ce cas.
 
 **Lemme 5.** Pour tout $P\in\mathcal D$, la partie $Q_P=\{(V,F)\in\mathcal P^{\bar a}:P\mid P_{F(a,\cdot)}\}$ est contractile. Avec $P=w$, on obtient aussi que $\mathcal P^{\bar a}$ est contractile, en remplaçant $Q_P$ par $\mathcal P^{\bar a}$.
 
@@ -1820,10 +1820,10 @@ Une inégalité point par point entre applications croissantes donne une homotop
 
 *Remarque.* C'est exactement là que la non-filtrance du § 22 cesse de gêner. Deux objets au-dessus d'ouverts différents n'ont pas de majorant commun, mais chacun est relié à $(\mathbb A^1,P)$ par un zigzag $\le\ \ge\ \le$ qui dépend fonctoriellement de l'objet.
 
-**Conséquence.** On applique le théorème de cofinalité (§ 32, point 3 ; Bousfield–Kan, cité de mémoire) à $u=\varphi^{\mathrm{op}}$, pour lequel $u\downarrow P=Q_P$.
+**Conséquence.** On applique le lemme de cofinalité, démontré au § 36, point 1, à $u=\varphi^{\mathrm{op}}$, pour lequel la catégorie relative à $P$ est $Q_P^{\mathrm{op}}$. *(Corrigé au § 36, point 1.)*
 - Le système $\Pi_a=(K[w]/(P_{F(a,\cdot)}))$ est tiré de $\Pi_{\mathcal D}:P\mapsto K[w]/(P)$, système d'espaces de dimension finie à transitions surjectives sur un ensemble filtrant. Donc
 $$R\lim_{(\mathcal P^{\bar a})^{\mathrm{op}}}\Pi_a=R\lim_{\mathcal D^{\mathrm{op}}}\Pi_{\mathcal D}=\lim_{\mathcal D}K[w]/(P)\quad\text{en degré }0$$
-  (compacité linéaire ; Jensen, cité de mémoire).
+  (compacité linéaire, démontrée par dualité au § 35, point 5). *(Corrigé au § 36, point 2.)*
 - $\mathcal P^{\bar a}$ étant contractile, $R\lim$ du système constant $\mathcal O_a$ vaut $\mathcal O_a$, en degré $0$.
 - Par $0\to\mathfrak G\to\mathcal O_a\to\Pi_a\to0$, on obtient
 $$\lim\mathfrak G=0,\qquad{\lim}^1\mathfrak G=\operatorname{coker}\Bigl(\mathcal O_a\to\lim_{P\in\mathcal D}K[w]/(P)\Bigr)\neq0,\qquad{\lim}^{\ge2}\mathfrak G=0.$$
@@ -1838,15 +1838,18 @@ $${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfra
 1. Pour tout $a\in W$, $t-a$ agit surjectivement sur $E_1^{1,1}=H^1(h_P^2,\mathcal O_K)$, et bijectivement sur $H^b(h_P^2,\mathcal O_K)$ pour $b\ge2$.
 2. On a $E_1^{1,1}[t-a]\simeq\operatorname{coker}\bigl(\Gamma(h_P^2,\mathcal O_K)\to\lim_{\mathcal D}K[w]/(P)\bigr)$, où la flèche est la restriction à la fibre $t=a$.
 3. **(A) (§ 6, sous la forme du § 31.4) entraîne $E_1^{1,1}\neq0$.**
-4. Par contraposée, et avec en plus la surjectivité de la restriction, si $E_1^{1,1}=0$, alors (A) est fausse. Toute famille compatible de germes sur les points du disque ouvert de la fibre en $a$, par exemple l'indicatrice d'un disque fermé, est alors la restriction d'une section de $\mathcal O_K$ sur $h_P^2$.
+La suite donne en fait : (A) entraîne $E_1^{1,1}[t-a]\neq0$ pour **tout** $a\in W$. *(Corrigé au § 36, point 6.)*
+4. Par contraposée, et avec en plus la surjectivité de la restriction, si $E_1^{1,1}[t-a]=0$ pour un seul $a$, alors (A) est fausse. Toute famille compatible de jets formels aux points du disque ouvert de la fibre en $a$ (un élément de $\lim_{\mathcal D}K[w]/(P)=\prod_z\widehat{\mathcal O}_z$), par exemple celle de l'indicatrice d'un disque fermé, est alors la restriction d'une section de $\mathcal O_K$ sur $h_P^2$.
 
-*Preuve.* Identique au § 33.4, avec les lemmes 4 et 5 à la place de la filtrance de $\mathcal P_U$. $\square$
+*Preuve.* On passe directement par la suite $0\to\Pi\xrightarrow{t-a}\Pi\to j_!\Pi_a\to0$ sur $\mathcal P$. Elle est exacte, car $\Pi_{V,F,K}$ est libre sur un anneau intègre et $t-a$ est inversible quand $\bar a\notin V$. Avec le lemme 4 et la cofinalité, on obtient
+$$0\to\Gamma\xrightarrow{t-a}\Gamma\to\lim_{\mathcal D}K[w]/(P)\to E_1^{1,1}\xrightarrow{t-a}E_1^{1,1}\to{\lim}^1\Pi_a=0,$$
+d'où les points 1 et 2, sans passer par la naturalité des connectants. Le point 3 n'a besoin que de la famille $\Phi$, qui ne se relève pas, puisque $(\mathbb A^1,w-p\lambda)$ et $(\mathbb A^1,w^2-p)$ sont dans $\mathcal P^{\bar a}$, du lemme 4 et du § 31. La bijectivité en degré $\ge2$ vient de la suite avec $\mathfrak F$ du § 34.1. *(Corrigé au § 36, point 4.)* $\square$
 
 ### 34.4 Ce que cela change pour (ii) et pour (i)
 
 - **La condition suffisante $E_1^{1,1}=0$ pour (ii) et la condition (A) s'excluent.** On ne peut pas avoir les deux.
-- **(ii) n'est pas réfutée.** Elle demande l'injectivité de $d_2$ sur $E_2^{1,1}$, qui est un sous-quotient de $E_1^{1,1}$. Si (A) vaut, $E_1^{1,1}\neq0$, et (ii) doit alors s'établir au niveau de $E_2$.
-- **La voie analytique de (i).** La condition (a) (§ 4) portait sur des fonctions du tube. Si $E_1^{1,1}=0$, (A) est fausse : les sections de $\mathcal O_K$ sur $h_P^2$ ne sont pas toutes des fonctions du tube. Par le théorème U, ces sections restent déterminées par leur série de Taylor à la diagonale : il y aurait des séries formelles naturelles, non convergentes sur le tube, que les §§ 6–19 n'ont pas trouvées. Le modèle du point ne s'applique pas ici (§ 35, point 3).
+- **(ii) n'est pas réfutée.** Elle demande l'injectivité de $d_2$ sur $E_2^{1,1}$. Comme $E_1^{0,1}=0$, on a $E_2^{1,1}=\ker\bigl(d_1:E_1^{1,1}\to H^1(h_P^3,\mathcal O_K)\bigr)$, un sous-objet de $E_1^{1,1}$ ; (ii) demande donc aussi $H^1(h_P^3)$. *(Corrigé au § 36, point 7.)* Si (A) vaut, $E_1^{1,1}\neq0$, et (ii) doit alors s'établir au niveau de $E_2$.
+- **La voie analytique de (i).** La condition (a) (§ 4) portait sur des fonctions du tube. Si $E_1^{1,1}=0$, (A) est fausse : les sections de $\mathcal O_K$ sur $h_P^2$ ne sont pas toutes des fonctions du tube. Par le théorème U, ces sections restent déterminées par leur série de Taylor à la diagonale : il y aurait des séries formelles naturelles, non convergentes sur le tube, que les §§ 6–19 n'ont pas trouvées. Plus précisément, la section $s$ qui relève l'indicatrice a une série $S$ avec $S(a,w)=1$ exactement (sa composante sur les $(\mathbb A^1,w^m)$), alors que $s$ vaut $0$ en $(a,\pm p^{1/2})$ sur $(\mathbb A^1,w^2-p)$. Par le théorème U sur $C'_U$, $S\notin A_\tau(U)$ pour aucun $U\ni\bar a$, bien que sa fibre en $a$ converge : le défaut serait une non-uniformité en $t$ (cf. § 20, point 16). *(Corrigé au § 36, point 6.)* Le modèle du point ne s'applique pas ici (§ 35, point 3).
 - **Ce qui reste ouvert.**
   - Laquelle des deux branches a lieu.
   - Le calcul de $E_1^{1,1}$ et de $E_2^{1,1}$.
@@ -1857,11 +1860,11 @@ $${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfra
 
 | | état |
 |---|---|
-| coupure globale $0\to\mathfrak F\xrightarrow{t-a}\mathfrak F\to j_!\mathfrak G\to0$ | établi (lemmes 1–2 du § 33, en relecture) |
+| coupure globale $0\to\mathfrak F\xrightarrow{t-a}\mathfrak F\to j_!\mathfrak G\to0$ | établi (lemmes 1–2 du § 33, relus au § 35) |
 | $R\lim_{\mathcal P}j_!=R\lim_{\mathcal P^{\bar a}}$ | établi (adjonction) |
 | $\mathcal P^{\bar a}$ et les $Q_P$ contractiles, malgré la non-filtrance | établi (zigzag $\alpha,\beta,\gamma$) |
-| $\lim^1\mathfrak G\neq0$, $\lim^{\ge2}\mathfrak G=0$ | établi, modulo Jensen et Bousfield–Kan (cités de mémoire) |
-| **(A) $\Rightarrow E_1^{1,1}\neq0$ ; $E_1^{1,1}=0\Rightarrow$ (A) fausse** | établi, sous (MW), Grosse-Klönne 1.3 (i), Jensen, Bousfield–Kan |
+| $\lim^1\mathfrak G\neq0$, $\lim^{\ge2}\mathfrak G=0$ | établi (§ 35, point 5 ; § 36, point 1) |
+| **(A) $\Rightarrow E_1^{1,1}\neq0$ ; $E_1^{1,1}=0\Rightarrow$ (A) fausse** | établi, sous (MW) et Grosse-Klönne 1.3 (i), avec le lemme 4 et le § 31 ; ni le lemme 5 ni la compacité linéaire n'y servent *(Corrigé au § 36, point 3.)* |
 | laquelle des branches ; (ii) ; (i) | **ouvert** |
 
 ## 35. Relecture adverse du § 33
@@ -1898,3 +1901,44 @@ $${\lim}^1\mathfrak F\xrightarrow{\ \pi\ }{\lim}^1\mathfrak F\to{\lim}^1\mathfra
 - § 33.4 : le sens de la suite longue et les points 1 à 4.
 - § 33.5 : l'adjonction de l'extension par zéro et le support du quotient.
 - Pas de contradiction avec le théorème U ni avec les §§ 7–10.
+
+## 36. Relecture adverse du § 34
+
+*Même jour. C'est la première relecture du § 34, faite par une autre instance de la même machine. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide un énoncé du § 34.** Les corrections sont faites sur place (« Corrigé au § 36, point n »).
+
+1. **Citation remplacée par une preuve : le lemme de cofinalité.** Les §§ 31.2, 31.3 et 34.2 citaient Bousfield–Kan de mémoire. Voici la preuve.
+   - Soit $u:I\to J$ un foncteur entre petites catégories et $X$ un foncteur $J\to\mathrm{Ab}$. On a $R\lim_Iu^*X=R\mathrm{Hom}_I(\mathbb Z,u^*X)=R\mathrm{Hom}_J(L\,\mathrm{Lan}_u\mathbb Z,X)$.
+   - $(L_q\,\mathrm{Lan}_u\mathbb Z)(j)=H_q\bigl(N(u/j)\bigr)$, où $u/j$ est la catégorie des $(i,\ u(i)\to j)$.
+   - Si toutes les $u/j$ sont contractiles, alors $L\,\mathrm{Lan}_u\mathbb Z=\mathbb Z$, et $R\lim_Iu^*X=R\lim_JX$.
+   - Ici, $u=\varphi^{\mathrm{op}}$ et $u/P=Q_P^{\mathrm{op}}$. De même aux §§ 31.2 ($u/T=(T/\mathcal P)^{\mathrm{op}}$) et 31.3 ($u/V=(V/\pi)^{\mathrm{op}}$). La variance est donc confirmée.
+   - La formule pour $L_q\,\mathrm{Lan}_u$ est le calcul standard de l'extension de Kan à gauche dérivée, par la résolution bar. *Opus 5.5, vérifié par personne.*
+2. **Citation de Jensen.** Elle est remplacée par un renvoi à la preuve par dualité du § 35, point 5.
+3. **Dépendances mal attribuées.**
+   - Le point 3 du théorème (« (A) $\Rightarrow E_1^{1,1}\neq0$ ») n'utilise ni le lemme 5 ni la compacité linéaire. Il lui faut seulement la famille $\Phi$, le lemme 4 et le § 31.
+   - Le zigzag ne sert qu'au point 1.
+   - Le chapeau et le tableau sont corrigés.
+4. **Lacune mineure : la preuve du point 2.** Elle renvoyait au § 33.4, qui demandait la naturalité des connectants. Elle passe maintenant directement par $0\to\Pi\to\Pi\to j_!\Pi_a\to0$.
+5. **Mentions périmées.** « en relecture » est remplacé par un renvoi au § 35.
+6. **Renforcement et précision.**
+   - (A) entraîne $E_1^{1,1}[t-a]\neq0$ pour **tout** $a$. Pour réfuter (A), il suffit donc de $E_1^{1,1}[t-a]=0$ pour un seul $a$.
+   - Dans la branche $E_1^{1,1}=0$, la section qui relève l'indicatrice a une série de Taylor dont la fibre en $a$ converge, mais qui n'est dans aucun $A_\tau(U)$. Le défaut serait donc une non-uniformité en $t$.
+7. **$E_2^{1,1}$.** Comme $E_1^{0,1}=0$, $E_2^{1,1}=\ker d_1$ est un sous-objet de $E_1^{1,1}$, et non seulement un sous-quotient. (ii) demande aussi $H^1(h_P^3)$.
+8. **Rédaction.**
+   - La notation $j_!$ désigne ici l'adjoint à droite de la restriction ; un avertissement est ajouté.
+   - La croissance de $\varphi$ est écrite dans le cas général.
+   - $P=1$ est exclu de $\mathcal D$.
+   - On écrit « jets formels » à la place de « germes ».
+9. **La trouvaille.**
+   - La mention « no adversarial pass » était périmée. Elle est corrigée.
+   - L'implication n'est plus attribuée au zigzag.
+
+**Confirmé par la relecture.**
+- L'inversibilité de $t-a$ hors de $\mathcal P^{\bar a}$, et le fait que les lemmes 1 et 2 ne demandent que $\bar a\in V$.
+- Le lemme 4 : l'adjoint à droite est nul hors de $\mathcal P^{\bar a}$, donc c'est bien l'extension par zéro.
+- $\mathcal D$ est filtrant ; ses coefficients sont dans $pW$ ; $\varphi$ est croissante.
+- Le lemme 5 : $\alpha$, $\beta$ et $\gamma$, le sens des inégalités, et la variance de la catégorie relative.
+- $\Pi_a=\varphi^*\Pi_{\mathcal D}$ strictement, $\lim\mathfrak G=0$, et ${\lim}^1\mathfrak G\neq0$.
+- Le sens de la suite longue, la bijectivité en degré $\ge2$, et la linéarité des connectants.
+- Le (A) visé est bien celui du § 6.
+- (ii) n'est pas réfutée.
+- La preuve par dualité du § 35, point 5.
