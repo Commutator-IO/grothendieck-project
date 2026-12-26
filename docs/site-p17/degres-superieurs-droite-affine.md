@@ -205,3 +205,63 @@ doit converger, alors que les termes $a_k(a)c^k$ ne tendent pas vers $0$. Il fau
 | (A) en général | **ouvert** |
 | contre-exemple | **non trouvé** ; seule piste restante : $k$ fini, compensations arithmétiques en $\gamma$ |
 | U pour $h_P^{n+1}$, $n\ge2$ (cocycles de degré 2) | **non fait** : il faudrait des courbes reliant la petite diagonale à un point $(t_0,c_1,c_2)$ |
+
+## 8. Le théorème U pour $h_P^{n+1}$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.*
+
+**Énoncé.** Pour $n\ge1$, soit $E^{(n)}_m=W\langle t\rangle^\dagger[\varepsilon_1,\dots,\varepsilon_n]/(\varepsilon)^m$, muni du $(n+1)$-uplet $(t,t+\varepsilon_1,\dots,t+\varepsilon_n)$. Si $\chi\in\Gamma(h_P^{n+1},\mathcal O_K)$ est nulle sur tous les $E^{(n)}_m$, alors $\chi=0$. Le cas $n=1$ est le § 7.1 ; le cas $n=2$ est celui de $h_P^3$.
+
+*Preuve.* La preuve suit celle du § 7.1. Seules les courbes changent : il faut qu'une même courbe relie la petite diagonale à un point $(t_a,c_1,\dots,c_n)$ quelconque, avec des coefficients dans un anneau local de corps résiduel $k$.
+
+**0. Le choix de la courbe.** Soient $c_1,\dots,c_n\in\mathfrak m_{\bar K}$.
+
+- On choisit $M$ tel que $|p|^{1/M}>\max_i|c_i|$, et $y_0$ racine de $y^M=p$. On pose $\lambda_i=c_i/y_0$.
+- Alors $|\lambda_i|<1$. Les $\lambda_i$ sont donc topologiquement nilpotents, et $O'=W[\lambda_1,\dots,\lambda_n]$ est une $W$-algèbre finie, locale, de corps résiduel $k$, dans laquelle les $\lambda_i$ sont nilpotents modulo $p$.
+- On note $F=O'\otimes K=K(\lambda_1,\dots,\lambda_n)$.
+
+On n'a pas pris $u_1=y$ et $u_2=(c_2/c_1)y$, qui serait plus simple : le rapport $c_2/c_1$ peut être une unité dont le résidu n'est pas dans $k$, et l'anneau ne s'envoie plus sur $k[t]$. Diviser par $y_0$ rend tous les coefficients topologiquement nilpotents.
+
+**1. Courbes épaissies.** Pour $a\in W$ et $N'\ge1$, on pose
+$$\Gamma=O'\langle t,y\rangle^\dagger/(y^M-p(t-a))\,[v_1,\dots,v_n]/(v)^{N'},\qquad b_0=t,\quad b_i=t+\lambda_iy+v_i.$$
+
+- *C'est un objet :* modulo $p$, le noyau vers $k[t]$ est engendré par les $\lambda_i$, par $y$ et par les $v_i$, tous nilpotents.
+- *Sa fibre générique :* $\Gamma_K=A_F[v]/(v)^{N'}$, où $A_F$ est l'algèbre dague du disque $|y|\le|p|^{1/M}$ sur $F$. Elle est intègre, et $y$ n'y est pas inversible.
+- *Annulation de $\chi$ :* le quotient par $(u_1,\dots,u_n)^m$, avec $u_i=b_i-b_0$, reçoit $E^{(n)}_m$ par $\varepsilon_i\mapsto u_i$. Donc $\chi_\Gamma\in\bigcap_mI^m$, avec $I=(\lambda_iy+v_i)_i$.
+- *Pourquoi cette intersection est nulle :* le seul premier associé de $\Gamma_K$ est $(v)$. Un élément $1+i$, $i\in I$, vaut modulo $(v)$ l'élément $1+y\beta$ de $A_F$, qui n'est pas nul. Il n'est donc pas diviseur de zéro, et le théorème d'intersection de Krull donne $\bigcap_mI^m=0$. Donc $\chi_\Gamma=0$.
+
+**2. Lignes épaissies.** On pose $R=W[c_1,\dots,c_n]\langle t\rangle^\dagger[v]/(v)^N$, avec $b_0=t$ et $b_i=t+c_i+v_i$. L'anneau $W[c]$ est local, de corps résiduel $k$, et les $c_i$ y sont nilpotents modulo $p$ : $R$ est un objet. On écrit $\chi_R=\sum_{|\alpha|<N}\chi_\alpha(t)v^\alpha$, avec $\chi_\alpha\in K(c)\langle t\rangle^\dagger$.
+
+**3. Les $\chi_\alpha$ sont nuls.** Le point $y=y_0$ de $\Gamma$ vérifie $t=a+y_0^M/p=a+1=:t_a$ et $\lambda_iy_0=c_i$.
+
+- On forme le produit fibré $S=R\times_{h_P^{n+1}}\Gamma$ : on identifie les $b_i$.
+- On envoie $A_F$ dans $\bar K[[w]]$ par $y\mapsto y_0+w$, avec des plongements compatibles de $K(c)$ et de $F$ dans $\bar K$. Les relations $c_i+v^R_i=\lambda_iy+v^\Gamma_i$ deviennent $v^\Gamma_i=v^R_i-\lambda_iw$.
+- Le quotient par $w$ donne $S_K\to\bar K[v]/(v)^{\min(N,N')}$, avec $t\mapsto t_a$ et $v^R\mapsto v$.
+- Par naturalité, $\sum\chi_\alpha(t_a)v^\alpha=0$.
+- Donc chaque $\chi_\alpha$ s'annule aux points $t_a=a+1$, $a\in W$. Ils sont en nombre infini dans le disque fermé, donc $\chi_\alpha=0$ (préparation de Weierstrass).
+
+**4. Un objet quelconque.** On reprend le § 7.1, étape 4.
+
+- Soient $x$ un point de $\operatorname{Sp}B_K$ et $\Lambda=B_K/\mathfrak m_x^m$. L'objet $T_{x,m}=(U_0,B/pJ_m)$ a pour fibre générique $\Lambda$.
+- On pose $c_i=x(b_i-b_0)$. Par Hensel, $K(c)=K(\theta)$ se relève dans $\Lambda$, ce qui donne des relèvements $\hat c_i$.
+- L'application $t\mapsto b_0$, $c_i\mapsto\hat c_i$, $v_i\mapsto b_i-b_0-\hat c_i$ (éléments nilpotents) définit $(T_{x,m}\times_{h_P^{n+1}}R)_K\to\Lambda$, pour $N$ grand.
+- Par naturalité, l'image de $\chi_T$ dans tous les $\Lambda$ est nulle, et $B_K$ est noethérien. Donc $\chi_T=0$. $\square$
+
+### 8.1 Ce que cela change
+
+1. **L'obstacle (b) du § 4 disparaît.** Un 2-cocycle nul sur les $E^{(2)}_m$ est nul, par U appliqué à $h_P^3$, sans l'astuce des points intermédiaires ni le parallélogramme mixte. Il en va de même en tout degré.
+
+2. **Toute la ligne $b=0$ s'envoie injectivement dans le formel.** La ligne $b=0$ de la suite spectrale du § 3 est le complexe $\Gamma(h_P^{\bullet+1},\mathcal O_K)$. Il s'injecte dans le complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_\bullet]]$, dont la cohomologie est $K,0,0,\dots$ (§ 4). Par conséquent :
+   - $E_2^{q,0}=0$ pour $q\ge1$ **si et seulement si** l'on peut toujours choisir la primitive formelle d'un $q$-cocycle naturel dans l'image de $\Gamma(h_P^{q},\mathcal O_K)$.
+   - Si l'on trouve une telle cochaîne naturelle $\theta$, alors $\varphi-\delta\theta$ est nul formellement, donc nul par U.
+
+   C'est exactement la question (a) du § 4, l'analyticité, et c'est la seule qui reste pour la ligne $b=0$.
+
+3. **Une preuve plus simple du degré 1.** U pour $h_P^2$ redonne directement la conclusion des §§ 3–5 de `calcul-droite-affine.md` : un cocycle $\psi$ nul sur les $D_m$ est nul. On n'a plus besoin ni de l'astuce des points intermédiaires, ni des objets $B''$ libres, ni du théorème de finitude de Monsky–Washnitzer qu'utilise son § 5. Pour $\mathbb A^1$, ce qui reste nécessaire est le § 2 (la primitive $F\in K\langle t\rangle^\dagger$), puis U. Pour $\mathbb G_m$ (§ 8 (a) de ce fichier), il faudrait refaire U avec $|t|=1$, ce que nous n'avons pas fait. C'est une remarque ; nous n'avons pas récrit ce fichier.
+
+| | état |
+|---|---|
+| U pour $h_P^{n+1}$, tout $n\ge1$ | établi ici |
+| obstacle (b) du § 4 | levé |
+| $E_2^{q,0}=0$ | équivaut à : primitive formelle naturelle (analyticité, (a)) ; **ouvert** |
+| condition (ii) du § 3 ($E^{1,1}$, $d_2$) | **ouvert**, non abordé |
