@@ -376,3 +376,52 @@ sont donc deux formes d'une même question : **une donnée formelle à la diagon
 | $H^1(\mathcal D,\mathcal O_K)=0$, $\Gamma(\mathcal D,\mathcal O_K)=K\langle t\rangle^\dagger[[\varepsilon]]$ | établi |
 | toute classe de $H^1(h_P^2)$ est formellement triviale ; prolongement unique (analogue de U) | établi |
 | $E_1^{1,1}=0$ ($\iff$ prolongement des trivialisations formelles) | **ouvert** ; même type d'obstacle que (a) : convergence sur le tube |
+
+## 11. Recherche d'un contre-exemple quand $k$ est fini
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **Aucun contre-exemple n'a été trouvé.** Surtout, la piste « $k$ fini » du § 7.3 se ferme. Le § 7.3 n'avait pas vu que l'on peut prendre les paramètres des courbes dans des ordres ramifiés : l'obstacle qui reste ne dépend pas de $k$.*
+
+### 11.1 La piste du § 7.3 se ferme
+
+Le § 7.3 notait que, pour $k$ fini, un polynôme comme $\bigl((\gamma^{-(p-1)}-1)/p\bigr)^m$ a une grande norme de Gauss mais reste petit sur $W^\times$. C'est exact, mais les courbes ne se limitent pas à $\gamma\in W^\times$.
+
+**Des paramètres dans un ordre ramifié.** Soit $O'=W[\gamma]$, avec $\gamma$ une unité algébrique dont le résidu est dans $k$, par exemple $\gamma=1+\pi$ avec $|\pi|<1$ arbitrairement proche de $1$. Alors $O'$ est une $W$-algèbre finie, locale, de corps résiduel $k$, et
+$$O'\langle t,y\rangle^\dagger/(y^M-p\gamma(t-a))$$
+est un objet : modulo $p$, le noyau vers $k[t]$ est engendré par $y$ et par l'idéal maximal de $O'/p$, nilpotent. Les formules du § 6.2 valent pour ce $\gamma$. Il en va de même pour le terme linéaire $t=a+\beta y+\dots$, avec $\beta\in O'$ quelconque.
+
+**Les paramètres permis.** Ce sont tous les éléments algébriques entiers de résidu dans $k$. C'est la réunion $S$ des disques résiduels ouverts de rayon $1$ centrés aux relèvements des points de $k$.
+
+**La norme de Gauss est atteinte sur $S$.** Pour un polynôme $Q$ à coefficients entiers, le sup de $|Q|$ sur un disque ouvert $\hat\alpha+\mathfrak m$ est la norme de Gauss de $Q(\hat\alpha+z)$ en $z$, qui est celle de $Q$, car une translation entière la conserve. Donc $\sup_S|Q|=\|Q\|_{\mathrm{Gauss}}$ **même si $k$ est fini**.
+
+**L'exemple du § 7.3 tombe.** Pour $\gamma=1+\pi$ avec $|\pi|>|p|^{1/(p-1)}$, on a $|\gamma^{-(p-1)}-1|\approx|\pi|$, et $|(\gamma^{-(p-1)}-1)/p|$ est grand.
+
+Les compensations arithmétiques en $\gamma$ ne sont donc pas possibles. Ce qui empêche encore de conclure, c'est ce qui l'empêchait pour $k$ infini (§ 7.3) : la constante de convergence dépend de chaque courbe, et elle n'est pas uniforme en $\gamma$.
+
+**L'argument de Baire, et la perte qu'il entraîne.**
+- On peut faire Baire dans $O_L^\times$ pour une extension finie $L$ fixée, qui est complète. On obtient une boule $\gamma_0+\pi_L^sO_L$ sur laquelle la borne est uniforme.
+- Sur cette boule, la norme de Gauss se perd d'un facteur $|\pi_L|^{s\deg}$, avec $s$ non contrôlé.
+- Augmenter la ramification de $L$ rapproche $|\pi_L|$ de $1$, mais ne contrôle pas $s$.
+
+Les points algébriques, pris tous ensemble, ne forment pas un espace complet, et Baire ne s'y applique pas directement.
+
+### 11.2 Un candidat arithmétique, qui échoue
+
+Lorsque $k$ est fini, le candidat le plus naturel utilise le Frobenius. Soit $F(t)=\sum_nc_nt^{p^n}$, avec $|c_n|=|p|^{-(1-\delta)n}$. Cette série converge sur le disque unité **ouvert**, mais pas sur le disque fermé. On pose
+$$\psi(b_0,b_1)=F(b_1)-F(b_0)=\sum_nc_n\bigl(b_1^{p^n}-b_0^{p^n}\bigr).$$
+
+**Ce qui marche.** Formellement, $\psi=F(t+u)-F(t)$ n'a pas de sens comme série surconvergente en $t$, puisque $F\notin K\langle t\rangle^\dagger$. Pourtant, sur tout objet on a $u^N\in pB$, et $b_1^{p^n}-b_0^{p^n}=\sum_i\binom{p^n}{i}b_0^{p^n-i}u^i$ appartient à $p^{f(n)}B$, avec $f(n)\ge n-\log_pN-1$. La série converge donc **$p$-adiquement**.
+
+**Ce qui casse : la surconvergence.** Sur l'objet $W\langle t\rangle^\dagger$ avec $b_1=t+p$, le monôme $t^{p^n-1}$ a pour coefficient $c_n\cdot p^{n+1}$, de taille $|p|^{\delta n+1}$. Cette décroissance est linéaire en $n$, alors que le degré $p^n$ croît exponentiellement. L'élément n'est pas dans $K\langle t\rangle^\dagger$, seulement dans le complété $p$-adique. Ce $\psi$ n'est donc pas une section de $\mathcal O_K$.
+
+C'est la complétude faible, et non une propriété de $k$, qui écarte ce type de candidat.
+
+### 11.3 Bilan
+
+| | état |
+|---|---|
+| compensations arithmétiques en $\gamma$ lorsque $k$ est fini | **exclues** : avec des paramètres ramifiés, le sup sur les paramètres permis est la norme de Gauss |
+| candidat de Frobenius $F(b_1)-F(b_0)$, $F$ sur le disque ouvert | **échoue** : il n'est pas surconvergent |
+| obstacle restant à l'analyticité (a) | non-uniformité des constantes de convergence d'une courbe à l'autre, **indépendante de $k$** |
+| contre-exemple | **non trouvé** |
+
+**Correction au § 7.3.** La dernière ligne de son tableau (« seule piste restante : $k$ fini ») est caduque. Il ne reste aucune piste propre à $k$ fini.
