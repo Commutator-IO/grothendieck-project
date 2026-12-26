@@ -29,6 +29,14 @@ general it needs `+ 2(κ − 2)`, `κ = Tr(xyx⁻¹y⁻¹)`
 (`Grothendieck.Folder83Rank4.delta_relation_defect`), and fails for two transvections
 (`Grothendieck.Folder83Rank4.page77_relation_false`).
 
+A convention point, not counted among the false statements: 83.43 (p. 43), the boxed (7)
+`ρ_{ikjl} = 1 − ρ_{ijkl}`, whose margin asks for a check (« Faire vérification »). For four lines
+of a plane (`V = F²`, `Vᵢ = F`), with the definitions of pp. 40 and 42 (`u_{(i₁,i₂)(i₃,i₄)}` from
+`φ_{i₁}, φ_{i₂}, φ_{i₃}`, `ρ_{ijkl} = u_{ijlk}⁻¹u_{ijkl}`), (7) holds for `ρ⁻¹`, not for `ρ`
+(`Grothendieck.Folder83Rank4.rhoQ_relations`,
+`Grothendieck.Folder83Rank4.rhoQ_page43_boxed_fails`); it holds for `ρ` if `u` is built from
+`{i₁, i₂, i₄}`, and the classical cross-ratio is `ρ⁻¹`.
+
 Misprints that change a statement:
 
 | No. | Page | Misprint | Right |

@@ -8,7 +8,7 @@ Lean on GAP main: `Grothendieck/AlgebraicGeometry/Folder83.lean` (pp. 84–143: 
 twists, the criterion of p. 98), `Grothendieck/Combinatorics/Folder83Icosahedron.lean`
 (pp. 2–15, 52–73), `Grothendieck/GroupTheory/Folder83Braids.lean` (pp. 18–20),
 `Grothendieck/GroupTheory/Folder83SL2.lean` (pp. 23–36) and
-`Grothendieck/AlgebraicGeometry/Folder83Rank4.lean` (pp. 42–45, 59–218), the last four from GAP
+`Grothendieck/AlgebraicGeometry/Folder83Rank4.lean` (pp. 40–45, 59–218), the last four from GAP
 PR #322.
 Issue #324 (from the recommended list of #304).
 [Back to the register](README.md).
@@ -134,16 +134,19 @@ right (83.27), and the second equality of (34), `ρ(β) = u(β)ρ'` (83.35). The
 
 The categorical statements are not formalised. In the commutative case the relations (5), (7),
 (8), (9) are those of the classical cross-ratio of four points of a line, checked in that model
-(83.42–83.44); the general relation (7), whose margin says « Faire vérification », and the
-Proposition of pp. 43–44 are not proved on the page. Relation (3) has a struck first factor with
+(83.42–83.44). For four lines of a plane (`V = F²`, `Vᵢ = F`), with `u` and `ρ` computed from
+their definitions (pp. 40, 42), (5), (8) and (9) hold, and the boxed (7), whose margin says
+« Faire vérification », holds for `ρ⁻¹`, not for `ρ` (a convention point, errata.md). The
+Proposition of pp. 43–44 is not proved on the page. Relation (3) has a struck first factor with
 doubtful indices (83.41, *reading to check*).
 
 ### VI. Bi-icosahedra (pp. 52–60): 83.47–83.56
 
 The model of p. 58, vectors of `𝔽₅²` up to sign with `x ∧ y = ±1` and `±2`, gives two icosahedra
-exchanged by the homothety `2` (83.50); the orders of `GL₂(𝔽₅)` and `SL₂(𝔽₅)` and the cyclic
-`𝔽₅^*` support the « sauf erreur » of p. 56 (83.51) and the sequence of p. 58 (83.53). The groups
-themselves, the orientations and the extensions of pp. 52–59 are not formalised. The formula
+exchanged by the homothety `2` (83.50). Its automorphism group is `GL₂(𝔽₅)/±1`, of order 240,
+with the exact sequences of p. 55 and p. 58 (83.50, 83.53); this supports the « sauf erreur » of
+p. 56 (83.51). The orientations, and with them `Aut⁺`, `Aut(I⃗)` and the extensions of
+pp. 52–59, are not formalised. The formula
 « `PGl(2, 𝔽₅) × 𝔽₅^*` (`≃ 𝔖₅`, ordre 120) » cannot hold as read (83.54, *reading to check*). The
 realisation `a ↦ a ⊗ a` in the nilpotent cone (83.56) holds: `φ(λa) = λ²φ(a)` and
 `Θφ(x)Θ⁻¹ = (det Θ)⁻¹φ(Θx)`.
@@ -268,18 +271,18 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 | 83.39 | 38 | (a) three arrows, pairwise products iso: exact sequence, `uᵢ` iso, equivalence with `Ens₃ × 𝒞` | abelian category | — | not formalised | Mathlib has abelian categories; not attempted. |
 | 83.40 | 38–40 | (b) non-commutative variant with bitorsors; Remarque p. 40 on the automorphisms |  | — | not formalised | Prose of p. 40 uncertain. |
 | 83.41 | 40–41 | four arrows: `u_{(i₁,i₂)(i₃,i₄)}`, relations (2), (3) |  | — | reading to check | The first factor of (3) is struck and its indices doubtful. |
-| 83.42 | 42 | (4)–(6): `ρ_{ijkl} = u_{ijlk}⁻¹u_{ijkl}`, `ρ_{ijlk} = ρ⁻¹`, invariance under double permutation |  | `Grothendieck.Folder83Rank4.cr_relations` | partial | In the model of four points of the line; the general case is not formalised. |
-| 83.43 | 43–44 | (7) `ρ_{ikjl} = 1 − ρ_{ijkl}` (« Faire vérification »); Prop.: a system of `u` comes from a quadralité iff the 24 relations (7) |  | `Grothendieck.Folder83Rank4.cr_relations` | partial | (7) holds for the classical cross-ratio of four points of a line; that his `ρ_{ijkl} = u_{ijlk}⁻¹u_{ijkl}` is that cross-ratio in the commutative case is the reading's identification. The Proposition is not proved on the page and not formalised. |
-| 83.44 | 44–45 | (8): `𝔖₄` acts through `𝔖₃` on `U(k)`; (9) `ρ` depends only on a « coin » | `End(Vᵢ)` commutative | `Grothendieck.Folder83Rank4.cr_relations` | partial | Model of four points of the line. `U(k)` read without certainty. |
+| 83.42 | 42 | (4)–(6): `ρ_{ijkl} = u_{ijlk}⁻¹u_{ijkl}`, `ρ_{ijlk} = ρ⁻¹`, invariance under double permutation |  | `Grothendieck.Folder83Rank4.rhoQ_relations`, `Grothendieck.Folder83Rank4.cr_relations` | partial | For `V = F²`, `Vᵢ = F` (four pairwise independent linear forms), with `u` (p. 40) and `ρ` (4) computed from their definitions: (5), `ρ_{jikl} = ρ_{ijkl}⁻¹` and `ρ_{jilk} = ρ_{ijkl}` hold (GAP #422); first in the model of four points of the line. The general abelian category is not formalised. |
+| 83.43 | 43–44 | (7) `ρ_{ikjl} = 1 − ρ_{ijkl}` (« Faire vérification »); Prop.: a system of `u` comes from a quadralité iff the 24 relations (7) |  | `Grothendieck.Folder83Rank4.rhoQ_relations`, `Grothendieck.Folder83Rank4.rhoQ_page43_boxed_fails`, `Grothendieck.Folder83Rank4.cr_relations` | partial | For `V = F²`, `Vᵢ = F`, with the definitions of pp. 40 and 42, the boxed (7) holds for `ρ⁻¹`, not for `ρ` (`ρ_{ijkl} = ρ_{ikjl} = 2` for the lines `x₁, x₂, x₁ + x₂, x₁ + 2x₂`); the margin asks for a check. A convention point (errata.md): (7) holds for `ρ` if `u_{(i₁,i₂)(i₃,i₄)}` is built from `{i₁, i₂, i₄}`; the classical cross-ratio of `cr_relations` is `ρ⁻¹` (GAP #422, #425). The Proposition is not proved on the page and not formalised. |
+| 83.44 | 44–45 | (8): `𝔖₄` acts through `𝔖₃` on `U(k)`; (9) `ρ` depends only on a « coin » | `End(Vᵢ)` commutative | `Grothendieck.Folder83Rank4.rhoQ_relations`, `Grothendieck.Folder83Rank4.cr_relations` | partial | The first line of (8) and (9) for `V = F²`, `Vᵢ = F` from the definitions (GAP #422), the second line of (8) for `ρ⁻¹` (83.43); first in the model of four points of the line. `U(k)` read without certainty. |
 | 83.45 | 47 | `n`-alités in `Ens`: `n` pairwise orthogonal partitions |  | — | not formalised | For `n = 3` a Latin square, in general a net (the reading). |
 | 83.46 | 48–50 | incidence axioms (i)–(iv) |  | — | not formalised | A transversal design (the reading). |
 | 83.47 | 52 | `U_s` free of rank 1 over `𝔽₅`, its generators a torsor under `𝔽₅^* ≃ ℤ/4`, two classes = orientations of `𝓘`, `𝓘'` |  | — | not formalised |  |
 | 83.48 | 53 | faces and edges of complementary icosahedra; `D`, `D'` canonically identified, `I`, `I'` up to antipody |  | — | not formalised |  |
 | 83.49 | 54–55 | oriented bi-icosahedron; unique extension of isomorphisms (p. 55) |  | — | not formalised |  |
-| 83.50 | 55 | complementary icosahedron `I°`, `I°° = I`; `1 → Aut(I) → Aut(I, I') → ℤ/2 → 1`; `Aut(I) ≃ Aut⁺(I) × ±1` |  | `Grothendieck.Folder83Icosahedron.bi_icosahedron` | partial | Complementarity in the model `(𝔽₅² ∖ 0)/±1` of p. 58; the groups are not formalised. |
-| 83.51 | 56 | `Aut(I, I')/Aut^{0+}(I, I') ≃ ℤ/4` « sauf erreur » |  | `Grothendieck.Folder83Icosahedron.gl_counts` | partial | True by the model of p. 58 (the reading); Lean has the orders and `𝔽₅^*` cyclic, not `Aut(I, I') = GL₂(𝔽₅)/±1`. |
+| 83.50 | 55 | complementary icosahedron `I°`, `I°° = I`; `1 → Aut(I) → Aut(I, I') → ℤ/2 → 1`; `Aut(I) ≃ Aut⁺(I) × ±1` |  | `Grothendieck.Folder83Icosahedron.bi_icosahedron`, `Grothendieck.Folder83Icosahedron.BiIco.aut_exact_sequence` | partial | In the model `(𝔽₅² ∖ 0)/±1` of p. 58: complementarity, and the exact sequence (an automorphism preserving `𝓘` preserves `𝓘'`, `|Aut(I)| = 120`, `|Aut(I, I')| = 240`; GAP #422). `Aut(I) ≃ Aut⁺(I) × ±1` needs the orientations, not formalised. |
+| 83.51 | 56 | `Aut(I, I')/Aut^{0+}(I, I') ≃ ℤ/4` « sauf erreur » |  | `Grothendieck.Folder83Icosahedron.BiIco.aut_bi_icosahedron`, `Grothendieck.Folder83Icosahedron.BiIco.gl_exact_sequence`, `Grothendieck.Folder83Icosahedron.gl_counts` | partial | True by the model of p. 58: `Aut(I, I') ≃ GL₂(𝔽₅)/±1` and `GL₂(𝔽₅)/±1` modulo `SL₂(𝔽₅)/±1` is `𝔽₅^*`, cyclic of order 4 (GAP #422). That `Aut^{0+}(I, I')` is `SL₂(𝔽₅)/±1` needs the orientations, not formalised. |
 | 83.52 | 56–57 | `ℤ/4` acting on oriented icosahedra; two extensions with no arrow either way (« je pense »); `Aut(I⃗, I⃗°) ≃ Aut(I, I')/antipody` |  | — | not formalised |  |
-| 83.53 | 58 | `1 → SL₂(𝔽₅)/±1 → GL₂(𝔽₅)/±1 → 𝔽₅^* ≃ ℤ/4 → 1` |  | `Grothendieck.Folder83Icosahedron.gl_counts` | partial | Orders `480`, `120` and the cyclic `𝔽₅^*`; exactness is standard and not formalised. |
+| 83.53 | 58 | `1 → SL₂(𝔽₅)/±1 → GL₂(𝔽₅)/±1 → 𝔽₅^* ≃ ℤ/4 → 1` |  | `Grothendieck.Folder83Icosahedron.BiIco.gl_exact_sequence`, `Grothendieck.Folder83Icosahedron.BiIco.aut_bi_icosahedron`, `Grothendieck.Folder83Icosahedron.gl_counts` | proved | The determinant `GL₂(𝔽₅)/±1 → 𝔽₅^*` is onto with kernel the image of `SL₂(𝔽₅)`, of order 60, and `𝔽₅^*` is cyclic of order 4; `GL₂(𝔽₅)/±1 ≃ Aut(I, I')` for the bi-icosahedron of the model (GAP #422). The label `Aut(I⃗)` of the kernel needs the orientations, not formalised. Was *partial*. |
 | 83.54 | 58 | embedding into « `PGl(2, 𝔽₅) × 𝔽₅^*` (`≃ 𝔖₅`, ordre 120) », `G = Aut(I) × 𝔽₅^*` |  | — | reading to check | « PGl » is uncertain in ours, and as read the product has order 480; the second transcription attaches « ≃ 𝔖₅, ordre 120 » to the first factor only (`PGL₂(𝔽₅) ≃ 𝔖₅`), which is true. |
 | 83.55 | 58–59 | the quotient of order 8 acts on the four orientations as the group of a square; the two extensions as inverse images |  | — | not formalised |  |
 | 83.56 | 59–60 | congruence maps realised by `a ↦ a ⊗ a` in the nilpotent cone, compatible with `SL(E)/±1` not `GL(E)`; for `n = p` one class modulo `𝔽_p^*/𝔽_p^{*2}` |  | `Grothendieck.Folder83Rank4.phi_basic`, `Grothendieck.Folder83Rank4.phi_conj`, `Grothendieck.Folder83Icosahedron.nilpotent_classes` | partial | Identities over any commutative ring; the class statement for `p = 5` only. Two declarations of a Literature file of GAP, the check of an AI-produced paper (`Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean`: M_matrix_sq, M_smul), also carry the tag « 83, 59–60 »; they repeat `phi_basic` in another normalisation, are not evidence for the page, and are outside this register's files. |
@@ -417,8 +420,10 @@ The status is the one on GAP main. The Lean column cites the declarations on GAP
 5. **Statements he doubted.** The relation of p. 77 (« À vérifier ! »), (7) of p. 43 (« Faire
    vérification »), the structure of the invariant ring (« à vérifier », pp. 189–191) and the
    quotient « sauf erreur » of p. 56 are marked as he marked them; the first holds in the case his
-   margin restricts it to (commuting `x, y`) and fails in general, the last is true, the other two
-   are unsettled here (the invariant ring is classical in characteristic 0, 83.157).
+   margin restricts it to (commuting `x, y`) and fails in general, the last is true; with the
+   definitions of pp. 40 and 42, (7) holds for `ρ⁻¹`, not for `ρ`, for four lines of a plane
+   (83.43, a convention point); the invariant ring is unsettled here (classical in
+   characteristic 0, 83.157).
 6. **What is ours.** The fibrewise step of 83.105, the answer `Tr(uv) = +1` gives the
    complementary icosahedron (83.58), and the names « great icosahedron », « braid group »,
    « Fricke », « product of quadratic algebras » are the edition's.
