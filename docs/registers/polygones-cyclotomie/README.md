@@ -58,14 +58,15 @@ statements not started in Lean, **ready**, **gap**, **suspect**.
 
 Counted from the status table of chapter 1 after the answers to the fresh-reader review
 (22 December 2026; GAP #419, 26 December 2026: 78.13, 78.14, 78.66, 78.70, 78.120,
-78.121 ready → proved, 78.73, 78.132 ready → partial);
+78.121 ready → proved, 78.73, 78.132 ready → partial; GAP #423: 78.5 partial → proved,
+78.15, 78.16 ready → proved, 78.68 not formalised → proved);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 78 | 36 | 6 | 3 | 37 | 22 | · | 4 | 23 | 2 | · | 133 |
-| **Total** | **36** | **6** | **3** | **37** | **22** | **·** | **4** | **23** | **2** | **·** | **133** |
+| 78 | 40 | 6 | 3 | 36 | 21 | · | 4 | 21 | 2 | · | 133 |
+| **Total** | **40** | **6** | **3** | **36** | **21** | **·** | **4** | **21** | **2** | **·** | **133** |
 
 ## Errata and review
 
