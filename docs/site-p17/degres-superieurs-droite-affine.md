@@ -477,3 +477,58 @@ Mais l'étape (a) du § 4 construit la primitive $\Theta$ à partir de $\Phi$, p
 | uniformité des constantes ⟺ borne locale (B) | établi |
 | (B) | **ouvert** : pas d'objet de dimension 2, pas de cible commune, pas de Baire |
 | (A2), surconvergence en $t$, nécessaire pour la primitive $\Theta$ | **ouvert**, même type d'obstacle |
+
+## 13. Tentatives sur la borne locale (B)
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **(B) n'est pas démontrée.** On examine quatre voies et l'on dit où chacune s'arrête. La deuxième donne une reformulation : (A) équivaut au prolongement de $\psi$ aux polydisques $Q_N$, qui ne sont pas des objets du site de la page mais le sont du site de Zhang.*
+
+### 13.1 Un seul objet qui contiendrait le polydisque : impossible
+
+La fibre générique d'un objet est finie sur le disque en $t$ (§ 7.3). Aucun objet ne contient donc un ouvert du polydisque $\{|t|\le1,\ |u|\le r\}$. Une courbe peut balayer tout le disque en $u$, mais avec $t$ lié à $u$. (B) ne se lit sur aucun objet isolé.
+
+### 13.2 Une cible commune : le polydisque $Q_N$, qui n'est pas un objet
+
+**La cible naturelle.** Un objet $T$ de « niveau $N$ », c'est-à-dire tel que $u^N=ph$ avec $h\in B_T$, envoie une flèche vers
+$$Q_N=W\langle t,u,h\rangle^\dagger/(u^N-ph),\qquad b_0=t,\quad b_1=t+u,$$
+par l'homomorphisme $h\mapsto h$.
+
+**Sa fibre générique est exactement le polydisque de (B).** $Q_{N,K}$ est l'algèbre dague de $\{|t|\le1,\ |u|\le|p|^{1/N}\}$, puisque $h=u^N/p$ y est déterminé. Si $\psi$ se prolongeait à $Q_N$ de manière naturelle, chaque $\psi_T$ serait l'image réciproque d'une seule fonction dague sur ce polydisque. Cela donnerait (B), et même (A).
+
+**Mais $Q_N$ n'est pas un objet du site de la page.** On a $Q_N/p=k[t,u,h]/(u^N)$, et le noyau vers $k[t]$ contient $h-g(t)$, qui n'est pas nilpotent. Tenter de forcer cette nilpotence relance la régression en $h$ (§ 9.3). Elle ne se ferme que par une relation finale, qui redonne les objets standard du § 5 de `calcul-droite-affine.md`, de dimension $1$.
+
+**En revanche, $Q_N$ est un objet du site de Zhang.**
+- C'est un « élargissement absolument affine » au sens de ses déf. 3.1 et 3.7, que nous avons lues : $Q_N$ est faiblement complet, de type fini et plat sur $W$. En effet $u^N-ph$ est irréductible, si bien que $Q_N$ est intègre, donc sans $p$-torsion.
+- Il y suffit d'un $k$-morphisme quelconque $\operatorname{Spec}(Q_N/p)\to\mathbb A^1$, et $t\mapsto t$ en est un.
+
+**Reformulation (établie, à la surconvergence près).** Les conditions suivantes sont équivalentes :
+- la section $\psi$ vérifie (A) ;
+- elle se prolonge, de façon compatible aux flèches $T\to Q_N$, au site obtenu en ajoutant les $Q_N$.
+
+*Preuve.* Si (A) vaut, $\Phi$ est une fonction dague sur chaque $Q_{N,K}$ et fournit le prolongement. Réciproquement, si $\psi$ se prolonge, $\psi_T$ est l'image de $\psi_{Q_N}$ pour tout $T$ de niveau $N$. Elle est donc bornée par la norme de $\psi_{Q_N}$ sur le polydisque, ce qui donne (B). Par la proposition du § 12, on obtient (A1). Pour (A2), on utilise $\psi_{Q_N}\in Q_{N,K}$, qui est surconvergent en $t$. $\square$
+
+**Ce que cela dit sur la trouvaille.** La question de l'analyticité, et avec elle tout ce qui reste ouvert pour $H^2$ sur $\mathbb A^1$, revient à savoir si le site de la page « voit » les polydisques que le site de Zhang contient comme objets. C'est la frontière entre les deux sites, que le § 9 de `calcul-droite-affine.md` situait déjà du côté de Zhang en degrés $\le1$.
+
+### 13.3 Baire sur les points d'une extension fixée : il manque la continuité
+
+Soit $L$ une extension finie de $K$. L'ensemble $X_L=\{(a,c)\in O_L\times\mathfrak m_L : |c|\le r\}$ est complet. Pour appliquer Baire, il faudrait que les ensembles $\{|\psi^{\mathrm{pt}}|\le C\}$ soient fermés dans $X_L$, donc une continuité de $\psi^{\mathrm{pt}}$ en $c$.
+
+Or la continuité en $c$ à $a$ fixé ne vient d'aucun objet. Les lignes donnent l'analyticité en $t$. Les courbes relient $(a,c)$ à $(a',c')$ seulement avec $a'-a=(c'^M-c^M)/\lambda$. Il faudrait recoller ces deux informations en contrôlant la constante de chaque ligne en fonction de $c$, ce qui est de nouveau (B).
+
+### 13.4 Une courbe passant par une suite de mauvais points : non concluant
+
+**L'idée.** Si (B) était fausse, il y aurait des points $z_i$ avec $|\psi^{\mathrm{pt}}(z_i)|\to\infty$. Une courbe $y^M=pH(t,y)$, avec $H\in W\langle t,y\rangle^\dagger$, qui passerait par une infinité de ces $z_i$ serait un seul objet sur lequel $\psi$ ne serait pas bornée : contradiction.
+
+**Pourquoi ça ne conclut pas.** Il faut pour cela interpoler une infinité de conditions $c_i^M=pH(a_i,c_i)$ par une seule fonction surconvergente $H$, à coefficients dans un même ordre de $W$.
+- Les corps des $z_i$ peuvent croître sans borne, ce qui empêche un ordre de coefficients commun.
+- Si les $a_i$ s'accumulent, une fonction surconvergente n'interpole pas des valeurs arbitraires.
+
+Nous n'avons pas su choisir les $z_i$ de façon à lever ces deux contraintes.
+
+### 13.5 Bilan
+
+| | état |
+|---|---|
+| (B) | **non démontrée** |
+| (A) ⟺ prolongement naturel de $\psi$ aux polydisques $Q_N=W\langle t,u,h\rangle^\dagger/(u^N-ph)$ | établi |
+| $Q_N$ : objet du site de Zhang (déf. 3.1, 3.7), pas du site de la page | établi |
+| voies essayées : objet unique, Baire sur $O_L$, interpolation par une courbe | échouent (dimension 1 ; continuité en $c$ ; interpolation surconvergente) |
