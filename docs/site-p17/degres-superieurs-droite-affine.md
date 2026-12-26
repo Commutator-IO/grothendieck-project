@@ -1378,7 +1378,7 @@ où $A$ est constant, et le fait que $R\lim$ d'un système constant sur un préo
   - *Plus généralement.* Toute fonction du tube $\{|w|<1\}$, uniformément surconvergente en $t$, donne une section, et $\lim^1_FF\!A$ contient leur quotient par $A$.
   - La version antérieure de ce paragraphe confondait le disque fermé surconvergent $A$ et le tube ouvert, en prenant « $\lim^1_FF\!A=0$ » pour la question (A). *(Corrigé au § 28, point 1.)*
 - **Le bon système constant.** Il faut remplacer $A$ par $A_\tau$, l'algèbre des séries $\sum a_n(t)w^n$, $a_n\in K\langle t\rangle^\dagger_f$, uniformément surconvergentes sur chaque $|w|\le r<1$.
-  - Il faudrait démontrer que $A_\tau\to\Pi_{F,K}$ a pour noyau $F A_\tau$. Cela demande une division par $F$ dans $A_\tau$, raisonnable puisque les zéros de $F(a,\cdot)$ sont dans $|w|\le|p|^{1/N}$, mais non faite.
+  - Il faudrait démontrer que $A_\tau\to\Pi_{F,K}$ a pour noyau $F A_\tau$. Cela demande une division par $F$ dans $A_\tau$, raisonnable puisque les zéros de $F(a,\cdot)$ sont dans $|w|\le|p|^{1/N}$, mais non faite. *(Faite au § 29.)*
   - On aurait alors : (A) du § 6 sur $U$ (et non (a), qui porte sur les primitives de 2-cocycles) équivaut à $\lim^1_FF A_\tau=0$, et $H^1(C'_U)\simeq\lim^2_FF A_\tau$.
 - **Le degré 1.** $H^1(C'_U)=\lim^1_F\Pi_{F,K}$ est le $H^1$ de la sous-catégorie $C'_U$, but d'une restriction depuis $E_1^{1,1}$, et non un sous-quotient de $E_1^{1,1}$.
 
@@ -1459,3 +1459,66 @@ Fibre à fibre, en un point $a$ de $\operatorname{Sp}K\langle t\rangle^\dagger_f
 **Ce que cela change pour (ii).**
 - Sur un ouvert fixé, (ii) reste ramenée à $\lim^1_F\Pi_{F,K}=0$, ce qui est ouvert.
 - La reformulation par les idéaux principaux doit se faire dans $A_\tau$ et non dans $A$ : avec $A$, le $\lim^1$ est déjà non nul en degré 0, et aucune annulation générale n'est à espérer pour ce système-là.
+
+## 29. La division par $F$ dans l'algèbre du tube $A_\tau$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Ce paragraphe comble la lacune laissée par la correction du § 28 (point 1). On obtient la suite exacte de systèmes avec $A_\tau$ constant, et donc le dictionnaire du § 27.3 sous sa forme correcte.*
+
+### 29.1 Définitions
+
+On garde $U=D(f)$, $A=K\langle t,w\rangle^\dagger_f$ et $F=w^N-ph$, avec $h\in W\langle t,w\rangle^\dagger_f$, comme au § 27.
+
+**Les algèbres $A_r$.** Pour $r=|p|^{a/b}\in|\bar K^\times|$, $0<r\le1$, on note $A_r$ l'ensemble des séries $\sum_na_n(t)w^n$, $a_n\in K\langle t\rangle^\dagger_f$, telles que $\sum_na_n\varpi^{an}w'^n\in K'\langle t\rangle^\dagger_f\langle w'\rangle^\dagger$. Ici $K'=K(\varpi)$ et $\varpi^b=p$. Autrement dit, ce sont les fonctions dagues sur $\{t\in\text{tube de }U,\ |w|\le r\}$, à coefficients dans $K$. La définition ne dépend pas du choix de $\varpi$.
+
+Pour $r'<r$, on a $A_r\subset A_{r'}$, et $A_1=A$.
+
+**L'algèbre du tube.** On pose $A_\tau=\bigcap_{r<1}A_r$ : ce sont les séries surconvergentes en $t$ et convergentes sur chaque $|w|\le r<1$. Elle est intègre, car elle est contenue dans $K\langle t\rangle^\dagger_f[[w]]$, et $K\langle t\rangle^\dagger_f$ est intègre (la complétion est l'algèbre affinoïde du disque privé de disques résiduels, qui est connexe et réduite).
+
+### 29.2 La division
+
+**Proposition.** Soit $G\in A_\tau$. Il existe un unique couple $(Q,R)$ avec $Q\in A_\tau$, $R\in K\langle t\rangle^\dagger_f[w]$ de degré $<N$, et $G=FQ+R$. Le même énoncé vaut dans chaque $A_r$, pour $|p|^{1/N}<r\le1$.
+
+*Preuve.*
+- **$F$ est distingué sur $|w|\le r$ dès que $r>|p|^{1/N}$.**
+  - On écrit $w=\varpi^aw'$, avec $|\varpi^a|=r$. Le coefficient de $w'^m$ dans $F$ est $\varpi^{aN}(1-ph_N)$ pour $m=N$, et $-p\,h_m\varpi^{am}$ pour $m\neq N$.
+  - Le premier est une unité de norme $r^N$, puisque $1-ph_N$ est une unité.
+  - Les autres sont de norme $\le|p|r^m$. Pour $m<N$, on a $|p|r^m\le|p|<r^N$. Pour $m>N$, on a $|p|r^m<r^N$.
+  - Donc $|F|=r^N=|g_N|>|g_m|$ pour $m>N$ : c'est la définition de Grosse-Klönne (§ 24.1). On l'applique dans $K''\langle t,s,w'\rangle^\dagger$, $K''$ une clôture galoisienne de $K'$, au relèvement de $F$ par $h$ relevé à $W\langle t,s,w\rangle^\dagger$, les normes ne changeant pas. On passe ensuite au quotient par $sf-1$.
+- **Division dans $A_r\otimes_KK''$.** Grosse-Klönne 1.3 (i) donne, pour $G\in A_r$, un unique $(Q_r,R_r)$, avec $R_r$ polynôme en $w$ de degré $<N$.
+- **Descente à $K$.** $\mathrm{Gal}(K''/K)$ agit sur les séries en $w$ par les coefficients, et fixe $F$ et $G$. Par unicité, $Q_r$ et $R_r$ sont fixés, donc à coefficients dans $K\langle t\rangle^\dagger_f$.
+- **Indépendance en $r$.** Si $|p|^{1/N}<r'<r$, la division dans $A_r$ en est une dans $A_{r'}$. Par unicité dans $A_{r'}$, on a $(Q_{r'},R_{r'})=(Q_r,R_r)$.
+- **Passage à $A_\tau$.** Pour $G\in A_\tau$, on obtient un même couple $(Q,R)$ pour tous les $r\in(|p|^{1/N},1)$. Donc $Q\in\bigcap_{r>|p|^{1/N}}A_r=A_\tau$, puisque $A_r\subset A_{r'}$ pour $r'<r$.
+- **Unicité dans $A_\tau$.** Elle découle de l'unicité dans un $A_r$. $\square$
+
+### 29.3 La suite exacte de systèmes
+
+**L'application $\rho_F$.** On définit $\rho_F : A_\tau\to\Pi_{F,K}=A/(F)$ par $G\mapsto R\bmod F$.
+
+**Propriétés :**
+- **Morphisme d'anneaux, prolongeant $A\to\Pi_{F,K}$.** $F$ est aussi distingué pour $r=1$ (§ 24.2), donc la division vaut dans $A$, et elle est compatible à $A\subset A_r$ par unicité. Pour $G_1,G_2$, on a $G_1G_2\equiv R_1R_2$ modulo $FA_\tau$. On divise $R_1R_2\in A$ par $F$ dans $A$, et l'unicité donne $\rho_F(G_1G_2)=\rho_F(G_1)\rho_F(G_2)$.
+- **Surjectif, de noyau $FA_\tau$.** La surjectivité vient de $A\subset A_\tau$, et le noyau se lit sur l'unicité.
+- **Compatible aux transitions.** Soit $F'=FE$, avec $E\in W\langle t,w\rangle^\dagger_f$. De $G=F'Q'+R'$, on tire $G=F(EQ')+R'$. On divise ensuite $R'$ par $F$ dans $A$. Donc $\rho_F(G)$ est l'image de $\rho_{F'}(G)$ par $\Pi_{F',K}\to\Pi_{F,K}$.
+- **Injectivité globale : $\bigcap_FFA_\tau=0$.** C'est la même preuve qu'au § 27.3 : divisible par tous les $w-p\lambda$, l'élément a, sur chaque fibre $t=a$, une infinité de zéros dans $|w|\le|p|$, et la fonction de la fibre est analytique sur le disque ouvert, donc nulle par Strassman.
+- **$FA_\tau\simeq A_\tau$**, puisque $A_\tau$ est intègre.
+
+**Conséquence.** On a une suite exacte de systèmes sur $\mathcal P_U^{\mathrm{op}}$,
+$$0\to(FA_\tau)_F\to A_\tau\to(\Pi_{F,K})_F\to0,$$
+avec $A_\tau$ constant. Comme au § 27.3, elle donne :
+$$0\to A_\tau\to\Gamma(C'_U,\mathcal O_K)\to{\lim}^1_FFA_\tau\to0,\qquad H^1(C'_U,\mathcal O_K)={\lim}^1_F\Pi_{F,K}\simeq{\lim}^2_FFA_\tau.$$
+
+### 29.4 Lecture
+
+- **Degré 0.** On appelle (A) sur $U$ l'énoncé : toute section de $\mathcal O_K$ sur $C'_U$ vient d'une fonction du tube. Il équivaut à ${\lim}^1_FFA_\tau=0$. L'exemple $\log(1+w)$ du § 28 est maintenant dans $A_\tau$ : il ne contredit plus rien.
+- **Degré 1.** $H^1(C'_U)$ est ${\lim}^2$ du même système d'idéaux principaux de $A_\tau$.
+- Les deux conditions qui restent sur $U$ portent donc sur un seul système, $(FA_\tau)_F$ : nullité de ses $\lim^1$ et $\lim^2$. Elles restent **ouvertes**.
+- **Remarque.** Sur $A_\tau$, la question n'est plus celle du système $(FA)_F$, dont le $\lim^1$ est non nul pour une raison triviale. Nous ne savons pas si $(FA_\tau)_F$ a un $\lim^1$ non nul.
+
+### 29.5 Bilan
+
+| | état |
+|---|---|
+| division par $F=w^N-ph$ dans $A_r$, $|p|^{1/N}<r\le1$, et dans $A_\tau$ | établi (Grosse-Klönne 1.3 (i), descente galoisienne, unicité) |
+| $\rho_F : A_\tau\to\Pi_{F,K}$ morphisme surjectif de noyau $FA_\tau$, compatible aux transitions | établi |
+| $\Gamma(C'_U)/A_\tau\simeq\lim^1_FFA_\tau$ ; $H^1(C'_U)\simeq\lim^2_FFA_\tau$ | établi |
+| (A) sur $U$ $\iff\lim^1_FFA_\tau=0$ | établi |
+| nullité de $\lim^1_FFA_\tau$, $\lim^2_FFA_\tau$ | **ouvert** |
