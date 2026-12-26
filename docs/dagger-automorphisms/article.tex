@@ -1,4 +1,4 @@
-% The abelianisation of the group of automorphisms of W<t,(t-c_i)^{-1}>^dagger lifting the identity: [G,G] = G^(2) for p odd, G^(5) in [G,G] for p = 2, by a Newton step without loss.
+% The abelianisation of the group of automorphisms of W<t,(t-c_i)^{-1}>^dagger lifting the identity: [G,G] = G^(2) for p odd, G^(4) in [G,G] for p = 2, by a Newton step without loss.
 % Compile: tectonic -X compile article.tex
 \documentclass[11pt,a4paper]{amsart}
 \usepackage[T1]{fontenc}
@@ -44,7 +44,7 @@
 \begin{document}
 \emergencystretch=2em
 \begin{abstract}
-Let $k$ be a perfect field of characteristic $p>0$, $W=W(k)$, and $V$ the affine line over $k$ with finitely many $k$-rational points removed. Let $\Adag$ be the ring of overconvergent functions on a lift of $V$ to $W$, and $G_V$ the group of $W$-algebra automorphisms of $\Adag$ that reduce to the identity modulo $p$. It is filtered by the subgroups $G_V^{(n)}$ of automorphisms that are the identity modulo $p^n$. For $p$ odd we prove that the commutator subgroup of $G_V$ is exactly $G_V^{(2)}$, and that every element of $G_V^{(2)}$ is a product of $\max(r+1,2)$ commutators, where $r$ is the number of points removed, one entry of each commutator being a fixed translation or homothety; hence $G_V^{\ab}\cong(\cO(V),+)$. For the stabiliser $G_{V,u}$ of a rational point $u$ we prove $G_{V,u}^{\ab}\cong(1+pW)\times\{\varphi\in\cO(V):\varphi(\bar u)=\varphi'(\bar u)=0\}$, the first factor being the multiplier $\sigma\mapsto\sigma'(u)$. For $p=2$ the commutator subgroup is strictly smaller than $G_V^{(2)}$, but it contains $G_V^{(5)}$, and $G_V^{\ab}$ has exponent $4$, $8$ or $16$. Consequently, for every $p$, every homomorphism from $G_V$ to a torsion-free abelian group is trivial, and every such homomorphism from $G_{V,u}$ factors through the multiplier; no continuity is assumed. The proof is a Newton iteration on a fixed affinoid. It loses no radius, because divided derivatives are bounded on $p$-adic affinoids, and it plays the part of the implicit function theorem in Herman's proof that the group of diffeomorphisms of the torus isotopic to the identity is perfect. The question comes from a computation on a site sketched by Grothendieck in his Montpellier notes.
+Let $k$ be a perfect field of characteristic $p>0$, $W=W(k)$, and $V$ the affine line over $k$ with finitely many $k$-rational points removed. Let $\Adag$ be the ring of overconvergent functions on a lift of $V$ to $W$, and $G_V$ the group of $W$-algebra automorphisms of $\Adag$ that reduce to the identity modulo $p$. It is filtered by the subgroups $G_V^{(n)}$ of automorphisms that are the identity modulo $p^n$. For $p$ odd we prove that the commutator subgroup of $G_V$ is exactly $G_V^{(2)}$, and that every element of $G_V^{(2)}$ is a product of $\max(r+1,2)$ commutators, where $r$ is the number of points removed, one entry of each commutator being a fixed translation or homothety; hence $G_V^{\ab}\cong(\cO(V),+)$. For the stabiliser $G_{V,u}$ of a rational point $u$ we prove $G_{V,u}^{\ab}\cong(1+pW)\times\{\varphi\in\cO(V):\varphi(\bar u)=\varphi'(\bar u)=0\}$, the first factor being the multiplier $\sigma\mapsto\sigma'(u)$. For $p=2$ the commutator subgroup is strictly smaller than $G_V^{(2)}$, but it contains $G_V^{(4)}$; the exponent of $G_V^{\ab}$ is $8$ if $V$ has a point over $k=\mathbb F_2$, and $4$ otherwise. Consequently, for every $p$, every homomorphism from $G_V$ to a torsion-free abelian group is trivial, and every such homomorphism from $G_{V,u}$ factors through the multiplier; no continuity is assumed. The proof is a Newton iteration on a fixed affinoid. It loses no radius, because divided derivatives are bounded on $p$-adic affinoids, and it plays the part of the implicit function theorem in Herman's proof that the group of diffeomorphisms of the torus isotopic to the identity is perfect. The question comes from a computation on a site sketched by Grothendieck in his Montpellier notes.
 \end{abstract}
 \maketitle
 
@@ -91,19 +91,21 @@ For $p=2$ part (2) of Theorem~A is false, but the part that concerns torsion-fre
 Let $p=2$.
 \begin{enumerate}
 \item The image of $[G_V,G_V]$ in $G_V^{(2)}/G_V^{(3)}\cong\cO(V)$ is $\{f^2:f\in\cO(V)\}$. In particular $[G_V,G_V]\ne G_V^{(2)}$: the homothety $t\mapsto5t$ lies in $G_V^{(2)}$ and not in $[G_V,G_V]$.
-\item Every element of $G_V^{(5)}$ is a product of $\max(r+1,2)$ commutators of elements of $G_V^{(2)}$. In particular $G_V^{(5)}\subseteq[G_V,G_V]$, and the exponent of $G_V^{\ab}$ is $4$, $8$ or $16$.
+\item Every element of $G_V^{(5)}$ is a product of $\max(r+1,2)$ commutators of elements of $G_V^{(2)}$. In particular $G_V^{(5)}\subseteq[G_V,G_V]$.
+\item If $k\ne\mathbb F_2$, or if $k=\mathbb F_2$ and $r=2$, then $[G_V,G_V]$ is the inverse image of $\{f^2:f\in\cO(V)\}$ in $G_V^{(2)}$. It contains $G_V^{(3)}$, and $G_V^{\ab}$ has exponent $4$.
+\item If $k=\mathbb F_2$ and $r\le1$, then $[G_V,G_V]$ contains $G_V^{(4)}$ but not $G_V^{(3)}$, and $G_V^{\ab}$ has exponent $8$.
 \item Every homomorphism from $G_V$ to a torsion-free abelian group is trivial. For $u\in W$ with $\bar u\in V$, every homomorphism from $G_{V,u}$ to a torsion-free abelian group factors through $\chi_u$.
 \end{enumerate}
 \end{theoremC}
 
-Thus $\operatorname{Hom}(G_V,K)=0$ for every prime $p$.
+For $k=\mathbb F_2$ the condition $r\le1$ says that $V$ has a point over $k$. Thus $\operatorname{Hom}(G_V,K)=0$ for every prime $p$.
 
 \subsection*{The method}
 The obvious first step is graded. Write an element of $G_V^{(n)}$ as $t+p^nv$. The commutator of $t+p^iu$ and $t+p^jv$ is $t+p^{i+j}(u'v-uv')$ modulo $p^{i+j+1}$ (Lemma~\ref{lem:bracket}), the bracket of the vector fields $u\partial$ and $v\partial$. The fields $\partial$, $(t-c)\partial$ come from $\alpha_\infty$, $\alpha_c$, and $[\partial,t^{n+1}\partial]=(n+1)t^n\partial$, $[(t-c)\partial,(t-c)^n\partial]=(n-1)(t-c)^n\partial$: for $p$ odd one of $n\pm1$ is a unit, and the Lie algebra $\cO(V)\partial$ is perfect, and every element of $G_V^{(n+1)}$ is, modulo $G_V^{(n+2)}$, a product of commutators. Iterating gives an infinite product of commutators, which an abstract homomorphism does not see. One needs a finite product, with equality.
 
 We obtain it by solving $\prod_j[\alpha_j,t+v_j]=t+w$ for the unknowns $v_j$ by a contraction on a fixed affinoid $X_\rho=\{|t|\le\rho,\ |t-c_i|\ge1/\rho\}$ with $\rho>1$ close to $1$. On $X_\rho$ the divided derivatives $\partial^k/k!$ have norm at most $\rho^k$ (Lemma~\ref{lem:derivatives}), with no loss of radius of Cauchy type. This is where the $p$-adic case differs from the real one, where Herman's proof for the torus \cite{herman} rests on an implicit function theorem of Nash--Moser type. The linearised operator has an explicit bounded right inverse, built from the translation and the homotheties centred at the holes, which for $p$ odd divides only by $p$-adic units (Section~\ref{sec:inverse}). The quadratic remainder is small enough that a single contraction converges on $X_\rho$ itself, so that the solution is overconvergent and the product is exact (Section~\ref{sec:proofA}). For Theorem~B the coordinate $z=1/(t-u)$ moves $u$ to $\infty$ and turns the stabiliser into the same problem, the constants taking the place of the polynomial part (Section~\ref{sec:stabiliser}).
 
-For $p=2$ and $n$ odd both $n+1$ and $n-1$ are even, but one of them is not divisible by $4$. The linearised operator therefore still has a right inverse up to the factor $2$. Starting from the translation $t+4$ and the homotheties of ratio $5$ instead of $t+2$ and ratio $3$, the loss is absorbed by the contraction, and the method gives $G_V^{(5)}$ in place of $G_V^{(2)}$. We treat the two cases together, with $q=p$ or $4$ and $\varepsilon=1$ or $2$.
+For $p=2$ and $n$ odd both $n+1$ and $n-1$ are even, but one of them is not divisible by $4$. The linearised operator therefore still has a right inverse up to the factor $2$. Starting from the translation $t+4$ and the homotheties of ratio $5$ instead of $t+2$ and ratio $3$, the loss is absorbed by the contraction, and the method gives $G_V^{(5)}$ in place of $G_V^{(2)}$. Explicit commutators then account for $G_V^{(4)}$, and for $G_V^{(3)}$ when it is contained in $[G_V,G_V]$; when it is not, the obstruction is a Schwarzian derivative (Section~\ref{sec:p2}). We treat the two cases together, with $q=p$ or $4$ and $\varepsilon=1$ or $2$.
 
 \subsection*{Origin}
 Folder~7 of the Montpellier fonds of Grothendieck's manuscripts sketches, on page~17, a site whose objects are open subsets of a variety in characteristic $p$ together with weakly complete lifts of their rings. In computing the cohomology of the structure sheaf of that site on $\mathbb A^1$ in degree two, we were led to ask whether every homomorphism $G_V\to K$ vanishes; Theorems~A and~C answer it. Nothing below depends on that computation, and we make no claim about the site.
@@ -460,22 +462,75 @@ Let $\cO(V)^2=\{f^2:f\in\cO(V)\}$. Then $\cO(V)=\cO(V)^2\oplus t\,\cO(V)^2$, and
 Since $k$ is perfect, $k[t]^2=k[t^2]$ and $k[t]=k[t]^2\oplus t\,k[t]^2$. If $s$ is a product of powers of the $t-\bar c_i$ and $f\in k[t]$, then $f/s=fs/s^2$, which gives $\cO(V)=\cO(V)^2+t\,\cO(V)^2$. For $a,b\in\cO(V)^2$ we have $\partial(a+tb)=b$; so the sum is direct and the kernel of $\partial$ is $\cO(V)^2$.
 \end{proof}
 
+Taking squares in the lemma gives $\cO(V)^2=\cO(V)^4\oplus t^2\cO(V)^4$, where $\cO(V)^4=\{f^4:f\in\cO(V)\}$, hence
+\begin{equation}\label{eq:fourth}
+\cO(V)=\cO(V)^2\oplus t\,\cO(V)^4\oplus t^3\cO(V)^4 .
+\end{equation}
+
+\begin{lemma}\label{lem:explicit}
+Let $\alpha=t+x$ and $\beta=t+y$ be elements of $G_V$, and suppose that
+\[
+\Delta=(x\circ\beta-x)-(y\circ\alpha-y)
+\]
+lies in $2^n\Adag$. Then $[\alpha,\beta]\equiv t+\Delta\pmod{2^{n+1}}$.
+\end{lemma}
+
+\begin{proof}
+Write $[\alpha,\beta]=t+e$. From $[\alpha,\beta]\circ(\beta\circ\alpha)=\alpha\circ\beta$ we get $e\circ(\beta\circ\alpha)=\alpha\circ\beta-\beta\circ\alpha=\Delta$, so $\nrm e_1=\nrm\Delta_1$, and $e\circ(\beta\circ\alpha)\equiv e\pmod{2^{n+1}}$ by Proposition~\ref{prop:group}(1).
+\end{proof}
+
+\begin{lemma}\label{lem:schwarz}
+Let $k=\mathbb F_2$, and let $u\in\Z_2$ with $\bar u\in V$. For $\sigma\in G_V$ put
+\[
+s(\sigma)=\frac{\dd3\sigma}{\sigma'}-\Bigl(\frac{\dd2\sigma}{\sigma'}\Bigr)^2\in2\Adag .
+\]
+Then $\sigma\mapsto s(\sigma)(u)\bmod16$ is a homomorphism from $G_V$ to $2\Z/16\Z$.
+\end{lemma}
+
+\begin{proof}
+The function $6s(\sigma)=\sigma'''/\sigma'-\tfrac32(\sigma''/\sigma')^2$ is the Schwarzian derivative of $\sigma$, so $s(\sigma\circ\tau)=(s(\sigma)\circ\tau)\,\tau'^2+s(\tau)$. If $\sigma=t+2v$, then
+\[
+s(\sigma)=\frac{2\,\dd3v}{\sigma'}-\frac{4(\dd2v)^2}{\sigma'^2},\qquad \sigma'=1+2v',
+\]
+which is in $2\Adag$. We first show that $s(\sigma)(u)$ modulo $16$ depends only on $\bar u$. Let $h\in2\Z_2$. In the Taylor expansion $\dd jv(u+h)=\sum_i\binom{i+j}{j}\dd{i+j}v(u)\,h^i$ the coefficients $\binom43=4$ and $\binom53=10$ show that $\dd3v(u+h)\equiv\dd3v(u)\pmod8$. In the same way $v'(u+h)\equiv v'(u)\pmod4$, so $\sigma'(u+h)\equiv\sigma'(u)\pmod8$; and $\dd2v(u+h)\equiv\dd2v(u)\pmod2$, so the squares are congruent modulo $4$. The claim follows.
+
+Let $\sigma,\tau\in G_V$. By the claim, $s(\sigma)(\tau(u))\equiv s(\sigma)(u)\pmod{16}$. Moreover $\tau'(u)=1+2x$ with $x\in\Z_2$, so $\tau'(u)^2=1+4x(x+1)\equiv1\pmod8$. Since $s(\sigma)(u)$ is even, $s(\sigma\circ\tau)(u)\equiv s(\sigma)(u)+s(\tau)(u)\pmod{16}$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem C]
 (1) By Lemma~\ref{lem:bracket}, the image of $[G_V,G_V]$ in $G_V^{(2)}/G_V^{(3)}\cong\cO(V)$ is the additive subgroup generated by the brackets $f'g-fg'$ with $f,g\in\cO(V)$. Write $f=a+tb$ and $g=c+td$ with $a,b,c,d\in\cO(V)^2$. Then $f'g-fg'=b(c+td)-(a+tb)d=bc-ad\in\cO(V)^2$, and every $c\in\cO(V)^2$ is obtained, with $f=t$ and $g=c$. The homothety $t\mapsto5t=t+4t$ has class $t\notin\cO(V)^2$.
 
-(2) If $\sigma=t+w\in G_V^{(5)}$, then $\nrm w_1\le2^{-5}<|q\varepsilon^2|$, and Corollary~\ref{cor:product} writes $\sigma$ as a product of $\max(r+1,2)$ commutators $[\alpha_j,\beta_j]$. Here $\alpha_j\in G_V^{(2)}$ because $q=4$, and $\beta_j\in G_V^{(2)}$ because $v_j\in p\varepsilon\Adag=4\Adag$. By Lemma~\ref{lem:filtration}(2) the square of an element of $G_V^{(n)}$ lies in $G_V^{(n+1)}$, so $\sigma^{16}\in G_V^{(5)}\subseteq[G_V,G_V]$ for every $\sigma\in G_V$, and the exponent of $G_V^{\ab}$ divides $16$. It does not divide $2$: for $\sigma=t+2t^3$,
+(2) If $\sigma=t+w\in G_V^{(5)}$, then $\nrm w_1\le2^{-5}<|q\varepsilon^2|$, and Corollary~\ref{cor:product} writes $\sigma$ as a product of $\max(r+1,2)$ commutators $[\alpha_j,\beta_j]$. Here $\alpha_j\in G_V^{(2)}$ because $q=4$, and $\beta_j\in G_V^{(2)}$ because $v_j\in p\varepsilon\Adag=4\Adag$. 
+
+(3) and (4). We write classes in $G_V^{(n)}/G_V^{(n+1)}\cong\cO(V)$ and use the same letter for an element of $\Adag$ and its reduction. \emph{Squares.} For $c\in\cO(V)^2$ and $n\ge3$, the commutator of $t+2t$ and $t+2^{n-1}c$ has class $c-tc'=c$ in $G_V^{(n)}/G_V^{(n+1)}$, by Lemma~\ref{lem:bracket}.
+
+\emph{$G_V^{(4)}\subseteq[G_V,G_V]$ for every $V$.} Let $A,B\in\Adag$. Lemma~\ref{lem:explicit} gives, modulo $32$,
+\[
+[t+2B^2,\,t+4]\equiv t+16BB',\qquad[t+2tA^2,\,5t]\equiv t+16t^2AA' .
+\]
+Indeed, for $x=2B^2$ and $y=4$ we have $\Delta=4x'+16\,\dd2x+\cdots\equiv16BB'$. For $x=2tA^2$ and $y=4t$ we have $\Delta=x(5t)-5x=4(tx'-x)+16t^2\dd2x+\cdots$, and $tx'-x=4t^2AA'$. With $B=tb^2$ the first class is $tb^4$, and with $A=ta^2$ the second is $t^3a^4$. With the squares and \eqref{eq:fourth}, the image of $[G_V,G_V]\cap G_V^{(4)}$ in $G_V^{(4)}/G_V^{(5)}$ is everything. Since $G_V^{(5)}\subseteq[G_V,G_V]$, the inclusion follows.
+
+\emph{$G_V^{(3)}\subseteq[G_V,G_V]$ in case (3).} For $x=2B^2$ and $y=2$ we have $\Delta=2x'+4\,\dd2x+\cdots\equiv8(BB'+B'^2)\pmod{16}$, so for $B=tb^2$ the commutator $[t+2B^2,t+2]$ has class $tb^4+b^4$, that is $tb^4$ up to a square. Now let $x=2tA^2$ and $y=2tC^2$ with $A=ta^2$ and $C=c^2$. Modulo $2$ we have $A'=a^2$, $C'=0$ and $\dd2(tA^2)=tA'^2$. Modulo $16$,
+\[
+\Delta\equiv(x'y-xy')+\dd2x\,y^2-\dd2y\,x^2\equiv8t^2AA'C^2+8t^3A'^2C^4,
+\]
+so $[t+2tA^2,t+2tC^2]$ has class $t^3a^4(c^4+c^8)=t^3a^4(c+c^2)^4$. If $k\ne\mathbb F_2$, take for $c$ a constant with $\bar c\notin\mathbb F_2$; if $k=\mathbb F_2$ and $r=2$, the points $0$ and $1$ are removed and we take $c=t$. In both cases $c+c^2$ is a unit of $\cO(V)$, so all of $t^3\cO(V)^4$ is obtained. By \eqref{eq:fourth} the image of $[G_V,G_V]\cap G_V^{(3)}$ in $G_V^{(3)}/G_V^{(4)}$ is everything, and $G_V^{(3)}\subseteq[G_V,G_V]$. With (1), $[G_V,G_V]$ is the inverse image of $\cO(V)^2$.
+
+\emph{$G_V^{(3)}\not\subseteq[G_V,G_V]$ in case (4).} Choose $u\in\Z_2$ with $\bar u\in V$. The homomorphism of Lemma~\ref{lem:schwarz} vanishes on $[G_V,G_V]$ and sends $t+8(t-u)^3\in G_V^{(3)}$ to $8\ne0$.
+
+\emph{Exponents.} By Lemma~\ref{lem:filtration}(2) the square of an element of $G_V^{(n)}$ lies in $G_V^{(n+1)}$. So the exponent of $G_V^{\ab}$ divides $4$ in case (3) and $8$ in case (4). In case (4) it is $8$, because the homomorphism of Lemma~\ref{lem:schwarz} sends $t+2(t-u)^3$ to $2$, of order $8$ in $2\Z/16\Z$. In case (3) it is not $2$: for $\sigma=t+2t^3$,
 \[
 \sigma\circ\sigma=t+2t^3+2(t+2t^3)^3\equiv t+4(t^3+t^5)\pmod8,
 \]
 and $t^3+t^5=t(t+t^2)^2\notin\cO(V)^2$, so $\sigma\circ\sigma\notin[G_V,G_V]$ by (1).
 
-(3) By (2), $G_V^{\ab}$ is a torsion group, which gives the first statement. For the second we may assume $u=0$, as in Section~\ref{sec:stabiliser}. Let $a$ be a homomorphism from $G_{V,0}$ to a torsion-free abelian group. If $\sigma\in N_0$, then $\sigma^{16}\in N_0\cap G_V^{(5)}$, which is contained in $[G_{V,0},G_{V,0}]$ by Proposition~\ref{prop:stabproduct}; so $16\,a(\sigma)=0$ and $a(\sigma)=0$. Hence $a$ factors through $\chi_0$.
+(5) By (3) and (4), $G_V^{\ab}$ is a torsion group, which gives the first statement. For the second we may assume $u=0$, as in Section~\ref{sec:stabiliser}. Let $a$ be a homomorphism from $G_{V,0}$ to a torsion-free abelian group. If $\sigma\in N_0$, then, by Lemma~\ref{lem:filtration}(2), $\sigma^{16}\in N_0\cap G_V^{(5)}$, which is contained in $[G_{V,0},G_{V,0}]$ by Proposition~\ref{prop:stabproduct}; so $16\,a(\sigma)=0$ and $a(\sigma)=0$. Hence $a$ factors through $\chi_0$.
 \end{proof}
 
 \section{Questions}\label{sec:questions}
 
 \begin{question}
-Compute $G_V^{\ab}$ for $p=2$. Is its exponent $4$, $8$ or $16$, and what is the least $n$ with $G_V^{(n)}\subseteq[G_V,G_V]$? By Theorem~C, $3\le n\le5$.
+Let $k=\mathbb F_2$ and $r\le1$. Which elements of $G_V^{(3)}$ lie in $[G_V,G_V]$? By Theorem~C it remains to find the image of $[G_V,G_V]\cap G_V^{(3)}$ in $G_V^{(3)}/G_V^{(4)}$, which Lemma~\ref{lem:schwarz} shows to be a proper subgroup.
 \end{question}
 
 \begin{question}
@@ -498,12 +553,12 @@ For real manifolds, Herman \cite{herman} proved that the group of $C^\infty$ dif
 
 For germs of holomorphic diffeomorphisms of $(\mathbb C^n,0)$, Cerveau and Déserti \cite{cerveau} prove that the group $G^n_k$ of germs tangent to the identity to order $k$ satisfies $[G^n_0,G^n_k]=G^n_k$ for $k\ge1$, and deduce that the commutator subgroup of $G^n_0$ is the subgroup of germs with $\det Df(0)=1$; the proof uses Poincaré linearisation of a contracting element. For $p$ odd, Theorem~B is a $p$-adic integral analogue for $n=1$: the multiplier plays the part of the determinant, and the integral structure adds the $\mathbb F_p$-vector space $\cO(V)_{\bar u,2}$, which is invisible over $\mathbb C$. In our setting no element of $G_V$ is contracting, all being congruent to the identity modulo $p$, so linearisation is replaced by the Newton step.
 
-For formal power series, Johnson \cite{johnson} studies the group of series $x+a_2x^2+\cdots$ under substitution over a commutative ring, first studied by Jennings \cite{jennings}. His Lemma~2 is the commutator formula $[x+ax^m+\cdots,x+bx^n+\cdots]=x+ab(m-n)x^{m+n-1}+\cdots$, the formal counterpart of Lemma~\ref{lem:bracket}, and over $\Q$ he shows that for $n\ge3$ every series $x+cx^{n+1}+\cdots$ is a commutator of $x+x^2$ with a series $x+bx^n+\cdots$, by solving the commutator equation coefficient by coefficient. In the formal setting this recursion needs no estimate; in ours the solution must converge on an affinoid, which is what Sections~\ref{sec:linear}--\ref{sec:proofA} provide. Over $\Z$ the abelianisation of this group is $\Z^2\oplus(\Z/2)^2$, by Babenko and Bogatyi \cite{bb}, so there too the prime $2$ leaves torsion; Pavez-Cornejo \cite{pavez} computes the abelianisation for the subgroups of series $x+a_kx^k+\cdots$, after showing that the closure of the commutator subgroup contains all series of sufficiently high order, which is the part played here by $G_V^{(5)}\subseteq[G_V,G_V]$. Over finite fields the substitution group is the Nottingham group; D'Alessandro and Szechtman \cite{dalessandro} compute exponents of its truncations in characteristic $p$, and their introduction surveys the subject.
+For formal power series, Johnson \cite{johnson} studies the group of series $x+a_2x^2+\cdots$ under substitution over a commutative ring, first studied by Jennings \cite{jennings}. His Lemma~2 is the commutator formula $[x+ax^m+\cdots,x+bx^n+\cdots]=x+ab(m-n)x^{m+n-1}+\cdots$, the formal counterpart of Lemma~\ref{lem:bracket}, and over $\Q$ he shows that for $n\ge3$ every series $x+cx^{n+1}+\cdots$ is a commutator of $x+x^2$ with a series $x+bx^n+\cdots$, by solving the commutator equation coefficient by coefficient. In the formal setting this recursion needs no estimate; in ours the solution must converge on an affinoid, which is what Sections~\ref{sec:linear}--\ref{sec:proofA} provide. Over $\Z$ the abelianisation of this group is $\Z^2\oplus(\Z/2)^2$, by Babenko and Bogatyi \cite{bb}, so there too the prime $2$ leaves torsion; Pavez-Cornejo \cite{pavez} computes the abelianisation for the subgroups of series $x+a_kx^k+\cdots$, after showing that the closure of the commutator subgroup contains all series of sufficiently high order, which is the part played here by $G_V^{(5)}\subseteq[G_V,G_V]$ for $p=2$. Over finite fields the substitution group is the Nottingham group; D'Alessandro and Szechtman \cite{dalessandro} compute exponents of its truncations in characteristic $p$, and their introduction surveys the subject.
 
 In the $p$-adic setting, Lu \cite{lu} studies the group of locally analytic diffeomorphisms of a $p$-adic ball as an infinite-dimensional $p$-adic Lie group, with Lie algebra the analytic vector fields vanishing at the centre; as far as we read it, the abelianisation is not considered there.
 
 \subsection*{Use of language models}
-The question, the proofs and the text were worked out with language models (Claude, Anthropic), under the author's direction. As a check, the contraction for $p=2$ was run in exact integer arithmetic on six elements of $G_V^{(5)}$, three for the affine line and three for the line with one point removed, until the two sides agreed modulo $2^9$, and the first assertion of Theorem~C was tested on random commutators in both cases.
+The question, the proofs and the text were worked out with language models (Claude, Anthropic), under the author's direction. As a check, the contraction for $p=2$ was run in exact integer arithmetic on six elements of $G_V^{(5)}$, three for the affine line and three for the line with one point removed, until the two sides agreed modulo $2^9$, and the first assertion of Theorem~C was tested on random commutators in both cases. A second language-model reader, working from the article alone, rechecked the proof of Theorem~C, found the explicit commutators and the homomorphism of Lemma~\ref{lem:schwarz}, and tested them in exact arithmetic over $\Z_2$ and $W(\mathbb F_4)$.
 
 \begin{thebibliography}{99}
 \bibitem{bb} I.~K.~Babenko and S.~A.~Bogatyi, On the group of substitutions of formal power series with integer coefficients, \emph{Izv.\ Math.} 72 (2008), no.~2, 241--264; \href{https://doi.org/10.1070/IM2008v072n02ABEH002399}{doi:10.1070/IM2008v072n02ABEH002399}.

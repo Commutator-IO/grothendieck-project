@@ -29,4 +29,6 @@ Working draft by an AI reader (Claude Opus 5.6), for the author to verify. The s
 
 - Whether Theorems A to C are known.
 - Lemma 6.2 and the passage to the coordinate 1/(t − u).
-- The value of G_V^ab for p = 2, which stays open.
+- The value of G_V^ab for p = 2 when k = F_2 and at most one point is removed, which stays open.
+
+Theorem C was then checked by a second reader, see `theorem-c-2026-12-26.md`.
