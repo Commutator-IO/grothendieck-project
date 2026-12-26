@@ -319,3 +319,60 @@ Deux pistes, ni l'une ni l'autre tentée :
 | contraction de $J_0$ par $\mathbb A$ | **échoue** : $\mathbb A$ n'est pas représentable, et l'invariance par $\mathbb A$ n'est pas connue |
 | filtration par l'ordre de nilpotence et suite de Milnor | **échoue** : régression en $h$, pas d'objet universel |
 | condition (ii), $E_1^{1,1}=0$ | **ouvert** |
+
+## 10. Un analogue de U pour $H^1(h_P^2,\mathcal O_K)$
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. On obtient l'**unicité** et la **trivialité formelle**. L'**existence**, c'est-à-dire $E_1^{1,1}=0$, se ramène à un problème de prolongement de même nature que l'analyticité (a). Elle n'est pas démontrée.*
+
+On note $C'=C/h_P^2$. Par (R2), une classe de $H^1(h_P^2,\mathcal O_K)$ est un torseur $\mathcal T$ sous $\mathcal O_K$ sur $C'$ (préfaisceaux) tel que $\mathcal T(T)\neq\varnothing$ pour tout $T$. Une flèche $f : T'\to T$ de $C'$ donne $f^* : \mathcal T(T)\to\mathcal T(T')$, compatible à $B_{T,K}\to B_{T',K}$.
+
+### 10.1 La sous-catégorie infinitésimale a un objet final ind-représentable
+
+Soit $\mathcal D\subset C'$ la sous-catégorie pleine des $(T,b_0,b_1)$ où $u=b_1-b_0$ est **nilpotent** dans $B_T$, et pas seulement modulo $p$.
+
+- *Les $D_m$ en font partie.* Les quotients donnent des flèches $D_m\to D_{m+1}$.
+- *Flèches vers les $D_m$.* Pour $T\in\mathcal D$ et $m$ au moins l'indice de nilpotence de $u$, il y a **une seule** flèche $T\to D_m$ : l'homomorphisme $t\mapsto b_0$, $\varepsilon\mapsto u$. Ces flèches sont compatibles aux $D_m\to D_{m+1}$.
+- *Conséquence sur les limites.* La catégorie des $m$ tels que $T\to D_m$ existe est l'ensemble ordonné $\{m\ge m_T\}$, qui est contractile. Le foncteur $\mathbb N\to\mathcal D$, $m\mapsto D_m$, est donc homotopiquement cofinal. Par suite, $R\lim_{\mathcal D^{\mathrm{op}}}F=R\lim_mF(D_m)$ pour tout préfaisceau $F$.
+- *Application à $\mathcal O_K$.* La tour $K\langle t\rangle^\dagger[\varepsilon]/(\varepsilon^m)$ a des transitions surjectives. Donc
+$$\Gamma(\mathcal D,\mathcal O_K)=K\langle t\rangle^\dagger[[\varepsilon]],\qquad H^1(\mathcal D,\mathcal O_K)={\lim_m}^1=0.$$
+
+### 10.2 Trivialité formelle et unicité
+
+**Proposition.**
+
+(1) *Trivialité formelle.* Tout torseur $\mathcal T$ de $H^1(h_P^2,\mathcal O_K)$ est trivial sur $\mathcal D$. Il admet donc une section formelle $\sigma\in\Gamma(\mathcal D,\mathcal T)$, unique à $\Theta\in K\langle t\rangle^\dagger[[\varepsilon]]$ près.
+
+(2) *Unicité.* Une section globale de $\mathcal T$ qui prolonge $\sigma$ est unique.
+
+(3) *Critère.* $\mathcal T$ est trivial si et seulement s'il existe $\Theta$ tel que $\sigma+\Theta$ se prolonge en une section globale.
+
+*Preuve.*
+- (1) découle de $H^1(\mathcal D,\mathcal O_K)=0$ (§ 10.1).
+- (2) Deux prolongements diffèrent d'une section globale de $\mathcal O_K$ sur $C'$, c'est-à-dire d'un élément de $\Gamma(h_P^2,\mathcal O_K)$, nul sur les $D_m$. Le théorème U (§ 7.1) dit qu'il est nul.
+- (3) Une section globale se restreint à $\mathcal D$ en une section formelle, de la forme $\sigma+\Theta$. $\square$
+
+C'est l'analogue de U pour les classes de degré 1 : **une classe est déterminée par l'obstruction à prolonger sa trivialisation formelle, et un prolongement, s'il existe, est unique.**
+
+### 10.3 Où l'existence bloque
+
+On peut tenter de reprendre la preuve de U objet par objet. Pour un objet $T$, on choisit $s\in\mathcal T(T)$. Les quotients $T_m=(U_0,B/u^mB)\to D_m$ (§ 3 de `calcul-droite-affine.md`) donnent des éléments $\sigma|_{T_m}$. Les différences $s|_{T_m}-\sigma|_{T_m}\in B_K/u^mB_K$ sont compatibles en $m$ et définissent
+$$d_T\in\widehat{B_K}=\lim_mB_K/u^mB_K.$$
+
+**Ce qu'il faudrait.** Pour corriger $s$ en un prolongement de $\sigma+\Theta$, il faut que $d_T-\Theta(b_0,u)$ appartienne à l'image de $B_K$ dans $\widehat{B_K}$, avec **le même** $\Theta$ pour tous les objets.
+
+**Ce que la méthode de U donne, et ce qu'elle ne donne pas.**
+- Sur une courbe épaissie $\Gamma$ (§ 8), $\widehat{B_K}$ est le complété en $y=0$, c'est-à-dire des séries formelles en $y$ (et $v$). La condition demande que $d_\Gamma-\Theta$ soit une série **convergente** sur le disque $|y|\le|p|^{1/M}$.
+- C'est la même condition de convergence que dans l'analyticité (a) (§§ 6–7), transportée de la section $\psi$ au cocycle de recollement.
+- Le théorème U donnait une **annulation**, qui passe des courbes aux lignes, puis aux points, par des zéros en nombre infini. Ici il faut une **existence**, et aucun argument de zéros ne la produit.
+
+**Bilan.** Le terme $E_1^{1,1}$ est nul si et seulement si, pour chaque torseur, il existe un $\Theta$ formel universel tel que les obstructions $d_T-\Theta(b_0,u)$ soient toutes convergentes. Les deux conditions qui restent pour $H^2$ sur $\mathbb A^1$ :
+- (a) : la primitive formelle d'un cocycle naturel est-elle naturelle ?
+- (ii), via $E_1^{1,1}$ : la trivialisation formelle d'un torseur se prolonge-t-elle ?
+
+sont donc deux formes d'une même question : **une donnée formelle à la diagonale, compatible à tous les objets, est-elle convergente sur le tube ?** Le théorème U en donne l'unicité, pas l'existence.
+
+| | état |
+|---|---|
+| $H^1(\mathcal D,\mathcal O_K)=0$, $\Gamma(\mathcal D,\mathcal O_K)=K\langle t\rangle^\dagger[[\varepsilon]]$ | établi |
+| toute classe de $H^1(h_P^2)$ est formellement triviale ; prolongement unique (analogue de U) | établi |
+| $E_1^{1,1}=0$ ($\iff$ prolongement des trivialisations formelles) | **ouvert** ; même type d'obstacle que (a) : convergence sur le tube |
