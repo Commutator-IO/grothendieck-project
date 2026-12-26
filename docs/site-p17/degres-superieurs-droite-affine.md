@@ -1331,7 +1331,7 @@ Le champ `settle` (i) de la trouvaille `7-noninfinitesimal-site` la citait de Gr
 
 ## 27. La condition (ii) sur un ouvert fixé : réduction à un $\lim^1$ explicite
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **La condition (ii) n'est toujours pas établie.** Les §§ 9–10 ont donné l'unicité et la trivialité formelle. On calcule ici exactement la partie « à ouvert fixé » de $E_1^{1,1}=H^1(C',\mathcal O_K)$, où $C'=C/h_P^2$ : c'est un $\lim^1$ sur un système explicite d'objets principaux. On montre pourquoi l'argument de Mittag-Leffler n'y suffit pas, et pourquoi le passage d'un ouvert à l'ouvert total n'est pas fait.*
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **La condition (ii) n'est toujours pas établie.** Les §§ 9–10 ont donné l'unicité et la trivialité formelle. On calcule ici exactement le $H^1$ de la sous-catégorie à ouvert fixé $C'_U$ de $C'=C/h_P^2$, but d'une restriction depuis $E_1^{1,1}=H^1(C',\mathcal O_K)$ : c'est un $\lim^1$ sur un système explicite d'objets principaux. *(Corrigé au § 28, point 5.)* On montre pourquoi l'argument de Mittag-Leffler n'y suffit pas, et pourquoi le passage d'un ouvert à l'ouvert total n'est pas fait.*
 
 ### 27.1 Les objets principaux
 
@@ -1369,11 +1369,18 @@ où $A$ est constant, et le fait que $R\lim$ d'un système constant sur un préo
   - en effet, un élément de l'intersection est divisible par tous les $w-p\lambda$, $\lambda\in W$ ;
   - sur chaque fibre $t=a$, il a donc une infinité de zéros dans $|w|\le|p|$ ;
   - il est donc nul.
-- **degré 1** : $H^1(C'_U,\mathcal O_K)=\lim^1_F\Pi_{F,K}\simeq\lim^2_F F\!A$. Chaque $F\!A\simeq A$, puisque $A$ est intègre et $F\neq0$.
+- **degré 1** : $H^1(C'_U,\mathcal O_K)=\lim^1_F\Pi_{F,K}\simeq\lim^2_F F\!A$. Chaque $F\!A\simeq A$, puisque $A$ est intègre et $F\neq0$ ; mais les transitions deviennent alors la multiplication par $F'/F$, et le système n'est pas constant. *(Corrigé au § 28, point 6.)*
 
 **Lecture.**
-- Le degré 0 est la question (a) restreinte à un ouvert : $\Gamma(C'_U,\mathcal O_K)$ est l'algèbre des fonctions sur la « réunion » des courbes $\{F=0\}$, et (a) demande si ce sont des fonctions sur le tube. C'est la forme du § 13.2, avec ici des courbes et non le polydisque $Q_N$.
-- Le degré 1 est la partie à ouvert fixé de $E_1^{1,1}$. Les deux conditions qui restent pour $H^2$ deviennent, sur $U$, la nullité de $\lim^1$ et de $\lim^2$ d'un même système d'idéaux principaux $(F\!A)_F$ de $A$.
+- **$\lim^1_FF\!A\neq0$ (établi).** $\Gamma(C'_U,\mathcal O_K)$ contient strictement $A$.
+  - *La section.* On prend $g=\log(1+w)=\sum_n(-1)^{n+1}w^n/n$. Sur un objet où $u^M=ph$, on a $u^{qM+r}=p^qh^qu^r$, de coefficient $p^q/n$, de valuation $\ge q-\log_pn$. La série converge donc dans $B_{T,K}$ par complétude faible, et elle est naturelle par continuité.
+  - *Elle ne vient pas de $A$.* Supposons $G\in A$ avec $G\equiv g$ modulo tout $F$. Avec $F=w-p\lambda$, on a $G(a,p\lambda)=\log(1+p\lambda)$ pour tout $\lambda\in W$. Par Strassman sur $|w|\le|p|$, $G(a,\cdot)=\log(1+\cdot)$, dont les coefficients $\pm1/n$ ne sont pas bornés : $G(a,\cdot)$ ne peut pas être dans $L\langle w\rangle^\dagger$.
+  - *Plus généralement.* Toute fonction du tube $\{|w|<1\}$, uniformément surconvergente en $t$, donne une section, et $\lim^1_FF\!A$ contient leur quotient par $A$.
+  - La version antérieure de ce paragraphe confondait le disque fermé surconvergent $A$ et le tube ouvert, en prenant « $\lim^1_FF\!A=0$ » pour la question (A). *(Corrigé au § 28, point 1.)*
+- **Le bon système constant.** Il faut remplacer $A$ par $A_\tau$, l'algèbre des séries $\sum a_n(t)w^n$, $a_n\in K\langle t\rangle^\dagger_f$, uniformément surconvergentes sur chaque $|w|\le r<1$.
+  - Il faudrait démontrer que $A_\tau\to\Pi_{F,K}$ a pour noyau $F A_\tau$. Cela demande une division par $F$ dans $A_\tau$, raisonnable puisque les zéros de $F(a,\cdot)$ sont dans $|w|\le|p|^{1/N}$, mais non faite.
+  - On aurait alors : (A) du § 6 sur $U$ (et non (a), qui porte sur les primitives de 2-cocycles) équivaut à $\lim^1_FF A_\tau=0$, et $H^1(C'_U)\simeq\lim^2_FF A_\tau$.
+- **Le degré 1.** $H^1(C'_U)=\lim^1_F\Pi_{F,K}$ est le $H^1$ de la sous-catégorie $C'_U$, but d'une restriction depuis $E_1^{1,1}$, et non un sous-quotient de $E_1^{1,1}$.
 
 ### 27.4 Pourquoi Mittag-Leffler ne suffit pas : pas de sous-système dénombrable cofinal
 
@@ -1386,14 +1393,18 @@ Un système à transitions surjectives indexé par $\mathbb N$ a $\lim^1=0$ (Mit
 - Sur chaque fibre $t=a$, $F_i(a,\cdot)$ a alors une infinité de zéros dans le disque fermé $|w|\le|p|$, donc $F_i(a,\cdot)=0$. Ceci vaut pour tout $a$, donc $F_i=0$.
 - Or $F_i\equiv w^{N_i}\not\equiv0$ modulo $p$. Contradiction. $\square$
 
-Pour les systèmes indexés par un ensemble ordonné filtrant de cardinal $\aleph_n$, les $\lim^{s}$ peuvent être non nuls jusqu'en degré $s=n+1$ (Goblot, 1970, cité de mémoire, non vérifié). L'ensemble d'indices a ici la puissance du continu. La surjectivité des transitions ne donne donc, à elle seule, **ni $\lim^1=0$, ni $\lim^2=0$**.
+Au-delà du dénombrable, la surjectivité des transitions ne suffit plus.
+- Goblot (*Bull. Sci. Math.* 94, 1970, cité de mémoire) donne l'annulation des $\lim^s$, $s\ge n+2$, sur un ensemble filtrant de cofinalité $\aleph_n$. Pour des transitions surjectives, la borne s'améliore à $s\ge n+1$ (Jensen, *Les foncteurs dérivés de lim*, LNM 254, 1972, cité de mémoire).
+- Les exemples de non-nullité sont dus à Mitchell (1972, cité de mémoire).
+- Ici, la cofinalité est non dénombrable et au plus égale au continu.
+- **La surjectivité ne donne donc pas $\lim^1_F\Pi_{F,K}=0$.** *(Corrigé au § 28, point 2.)*
 
-Fibre à fibre, en un point $a$ de $\operatorname{Sp}K\langle t\rangle^\dagger_f$, le système devient un système de $L$-espaces de dimension finie à transitions surjectives. Ses $\lim^s$, $s\ge1$, sont nuls, par compacité linéaire (cité de mémoire). L'obstruction éventuelle est donc **globale en $t$**. Nous n'avons pas su passer des fibres au module.
+Fibre à fibre, en un point $a$ de $\operatorname{Sp}K\langle t\rangle^\dagger_f$, le système devient un système de $L$-espaces de dimension finie à transitions surjectives. Ses $\lim^s$, $s\ge1$, sont nuls : c'est un système de modules linéairement compacts (Jensen, LNM 254, numéro non vérifié). Mais $R\lim$ ne commute pas à la réduction en un point. L'obstruction éventuelle n'est donc globale en $t$ qu'**heuristiquement**. *(Corrigé au § 28, point 3.)*
 
 ### 27.5 Ce qui manque pour passer à $C'$ tout entier
 
 - **Le changement d'ouvert.** $E_1^{1,1}=H^1(C',\mathcal O_K)$ porte sur $C'$ entier, avec les flèches au-dessus des inclusions d'ouverts. Le § 22.2 montre que des objets au-dessus de $D(t)$, comme $w^2=p/t$, ne s'envoient vers aucun objet au-dessus de $\mathbb A^1$. Les catégories $C'_U$ ne se recollent donc pas simplement, et $H^1(C')$ n'est pas $H^1(C'_{\mathbb A^1})$.
-- **Une voie possible, non faite.** On considère la projection $T\mapsto U_{0,T}$ vers les ouverts de Zariski de $\mathbb A^1$, et la suite spectrale de Leray correspondante. L'espace de Zariski de $\mathbb A^1$ est noethérien de dimension $1$. La suite aurait donc deux colonnes, faites de $H^0$ et $H^1$ de Zariski des faisceaux $V\mapsto H^q(C'_{\subset V},\mathcal O_K)$. Il faudrait vérifier que cette projection définit bien un morphisme de topos, et calculer les fibres au point générique.
+- **Une voie possible, non faite.** On considère la projection $T\mapsto U_{0,T}$ vers les ouverts de Zariski de $\mathbb A^1$, et la suite spectrale de Leray correspondante. L'espace de Zariski de $\mathbb A^1$ est noethérien de dimension $1$. La suite aurait donc deux colonnes, faites de $H^0$ et $H^1$ de Zariski des faisceaux $V\mapsto H^q(C'_{\subset V},\mathcal O_K)$. Il faudrait vérifier que cette projection définit bien un morphisme de topos, et utiliser que la cohomologie de préfaisceaux de $C'$ est sa cohomologie de faisceaux (l'argument de Cartan du § 2 s'applique à $C'$) : la version préfaisceaux est vide, $\mathbb A^1$ étant final parmi les ouverts. Il faudrait aussi calculer les tiges au point générique et aux points fermés. **Les termes de cette suite portent sur $C'_{\subset V}$, avec toutes les flèches, et non sur la catégorie $C'_U$ calculée ici ; aucun lien n'est établi entre les deux.** *(Corrigé au § 28, point 4.)*
 - **Le sens de l'implication.** La restriction $H^1(C')\to H^1(C'_U)$ va dans le mauvais sens. Un $\lim^1$ non nul sur un $U$ ne donnerait pas $E_1^{1,1}\neq0$, et un $\lim^1$ nul pour tout $U$ ne donnerait pas $E_1^{1,1}=0$ sans la Leray ci-dessus.
 
 ### 27.6 Bilan
@@ -1405,6 +1416,46 @@ Fibre à fibre, en un point $a$ de $\operatorname{Sp}K\langle t\rangle^\dagger_f
 | $H^b(C'_U,\mathcal O_K)=R^b\lim_F\Pi_{F,K}$ | établi |
 | $\Gamma(C'_U)/A\simeq\lim^1_FF\!A$ ; $H^1(C'_U)\simeq\lim^1_F\Pi_{F,K}\simeq\lim^2_FF\!A$ | établi |
 | pas de partie dénombrable cofinale (Mittag-Leffler dénombrable inapplicable) | établi |
-| nullité de ces $\lim^1$, $\lim^2$ | **ouvert** ; fibre à fibre, nulle (cité de mémoire) |
+| $\lim^1_FF\!A\neq0$ (via $\log(1+w)$) ; le bon système constant est $A_\tau$ | établi ; la division par $F$ dans $A_\tau$ est non faite |
+| $\lim^1_F\Pi_{F,K}$ ($=H^1(C'_U)$) | **ouvert** ; fibre à fibre, nul (Jensen, cité de mémoire) |
 | passage de $C'_U$ à $C'$ (Leray sur les ouverts de Zariski) | **non fait** |
 | condition (ii) | **ouverte** |
+
+## 28. Relecture adverse du § 27
+
+*Même jour. La relecture est faite par une autre instance de la même machine. Opus 5.5, vérifié par personne.* Les §§ 27.1, 27.2, l'algèbre homologique du § 27.3 et la preuve du § 27.4 tiennent. **Une erreur réelle a été trouvée et corrigée sur place**, comme les autres points (« Corrigé au § 28, point n »).
+
+1. **§ 27.3, la « Lecture », erreur.**
+   - Elle disait la nullité de $\lim^1_FF\!A$ ouverte et l'identifiait à la question (A) sur $U$.
+   - En fait $\lim^1_FF\!A\neq0$ : $\log(1+w)$ est une section sur $C'_U$ qui ne vient pas de $A=K\langle t,w\rangle^\dagger_f$, par Strassman sur les droites $w=p\lambda$.
+   - L'erreur confondait le disque fermé surconvergent et le tube ouvert.
+   - Le bon système constant est $A_\tau$, les fonctions du tube. La division par $F$ dans $A_\tau$, nécessaire pour la suite exacte, n'est pas faite.
+2. **§ 27.4, citation.** Le théorème de Goblot porte sur l'annulation, pas sur la non-nullité. On a ajouté la borne de Jensen pour les systèmes surjectifs et la mention de Mitchell, tous deux cités de mémoire. La cofinalité de l'ensemble d'indices n'est pas forcément un $\aleph_n$.
+3. **§ 27.4, fibres.** $R\lim$ ne commute pas à la réduction en un point. La phrase « l'obstruction est globale en $t$ » devient une heuristique. Jensen est cité pour la compacité linéaire.
+4. **§ 27.5, Leray.** Ses termes portent sur $C'_{\subset V}$, avec toutes les flèches, et non sur $C'_U$. Il faut la version faisceautique, puisque la version préfaisceaux est vide. Aucun lien n'est établi avec le calcul du § 27.
+5. **Chapeau du § 27.** $H^1(C'_U)$ est le but d'une restriction depuis $E_1^{1,1}$, et non sa « partie à ouvert fixé ».
+6. **§ 27.3, mineur.**
+   - $F\!A\simeq A$ terme à terme, mais les transitions sont des multiplications.
+   - Le degré 0 renvoie à (A) du § 6, et non à (a).
+
+**Confirmé par la relecture.**
+- **§ 27.1.**
+  - $\Pi_F$ est un objet.
+  - $F$ est $w$-distingué même si $h$ dépend de $w$.
+  - $\Pi_{F,K}$ est libre de rang $N$, par l'indépendance fibre à fibre (Jacobson).
+  - Les flèches vont dans le bon sens, elles sont uniques, et la formule de $h''$ est juste.
+- **§ 27.2.**
+  - $R_T$, (MW) et Artin–Rees sont correctement utilisés.
+  - $T/\mathcal P_U$ est filtrante.
+  - Le théorème A est appliqué dans le bon sens.
+- **§ 27.3.**
+  - La suite exacte de systèmes et les décalages sont exacts.
+  - On a bien $\bigcap_FF\!A=0$.
+- **§ 27.4.**
+  - Il n'y a pas de partie dénombrable cofinale.
+  - Les fibres sont de dimension finie, à transitions surjectives.
+- **§ 27.5.** Le sens de la restriction est correct.
+
+**Ce que cela change pour (ii).**
+- Sur un ouvert fixé, (ii) reste ramenée à $\lim^1_F\Pi_{F,K}=0$, ce qui est ouvert.
+- La reformulation par les idéaux principaux doit se faire dans $A_\tau$ et non dans $A$ : avec $A$, le $\lim^1$ est déjà non nul en degré 0, et aucune annulation générale n'est à espérer pour ce système-là.
