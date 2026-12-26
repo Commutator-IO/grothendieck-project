@@ -1249,3 +1249,46 @@ C'est exactement ce dont le § 23.2 a besoin : $T\langle y\rangle^\dagger/(\tild
 | (D) sur un corps | localisée : Grosse-Klönne, § 1.3 (i), qui l'attribue à Güntzer (non lu) |
 | (D) sur $W$, sous la forme utilisée au § 23.2 | **démontrée** (§ 24.2) à partir de la précédente |
 | (MW), donc § 22 | ne reposent plus que sur des énoncés localisés et lus : van der Put (2.2) pour (N), Lazda (lemme 5.2), Grosse-Klönne (§ 1.3 (i)), Artin–Rees et SGA 4 I 8.3.3 |
+
+## 25. Le théorème de finitude et le lemme de Poincaré surconvergent de `calcul-droite-affine.md` : localisés, ou démontrés
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne.*
+
+`calcul-droite-affine.md` (§§ 5, 7 et 10.2) s'appuie sur trois énoncés attribués à Monsky–Washnitzer, *Formal cohomology I*. Nous n'avons pas pu lire cet article (§ 23.1). Voici où en est chacun.
+
+### 25.1 Le « théorème de finitude » (§ 5, étape 1)
+
+**C'est le lemme (MW)**, démontré au § 23 (avec la division du § 24). Le § 5 en tire de plus que $B''$ est engendré sur $R$ par les monômes $y^\alpha$, $\alpha_i<M$. Il y a deux façons de le voir :
+- par (MW), $B''$ est un $R$-module fini. Ces monômes engendrent $B''/p=A_0[y]/(y^M)$, et $p$ est dans le radical de Jacobson de $R$, puisque $1+pR$ est formé d'unités. Nakayama conclut ;
+- ou directement : on applique $r$ fois le § 24.2, aux éléments $y_i^M-pH_i$, qui sont $y_i$-distingués de degré $M$ sur $R\langle y_j : j\ne i\rangle^\dagger$.
+
+### 25.2 Le lemme de Poincaré surconvergent sur $\mathbb A^n$ (§ 7)
+
+**Énoncé.** Le complexe de de Rham $\Omega^\bullet$ de $K\langle x_1,\dots,x_n\rangle^\dagger$ est acyclique en degrés $\ge1$, et $H^0=K$.
+
+**Dans la littérature lue.**
+- Kedlaya, *Weil cohomology*, chapitre 13, preuve du théorème 13.1.11. Il esquisse, sous le nom de « form of the Poincaré lemma », l'isomorphisme $H^i_{\mathrm{MW}}(X)\simeq H^i_{\mathrm{MW}}(X\times\mathbb A^1)$, attribué à Monsky–Washnitzer. Avec $X$ un point, on obtient l'énoncé par récurrence. Ce n'est qu'une esquisse, sans numéro propre.
+- Grosse-Klönne (arXiv:1408.3329), preuve du lemme 4.7 : « In this case $\Omega^\bullet_X(X)$ is acyclic in positive degrees ». Le cas visé y est l'espace affine analytique entier, pas le polydisque surconvergent : ce passage ne s'applique donc pas.
+
+**Preuve directe.** Elle reprend le § 21 dans le cas sans $\varepsilon$.
+- *Le cas homogène.* Soit $\omega$ une $k$-forme, $k\ge1$, à coefficients polynomiaux homogènes de degré $m$. Soit $E=\sum x_i\partial_i$ le champ d'Euler. Sa dérivée de Lie vérifie $L_E\,\omega=(m+k)\,\omega$, et la formule de Cartan donne $L_E=d\,\iota_E+\iota_E\,d$. Si $d\omega=0$, alors $\omega=d\bigl(\iota_E\omega/(m+k)\bigr)$.
+- *Le cas général.* Une forme fermée $\omega$ à coefficients dans $K\langle x\rangle^\dagger$ est la somme de ses composantes homogènes $\omega_m$. Chacune est fermée, car $d$ préserve le degré total en $x$ augmenté du degré de la forme. On pose
+$$\eta=\sum_m\frac{\iota_E\,\omega_m}{m+k}.$$
+- *Surconvergence.* Si les coefficients de $\omega$ vérifient $|c_\alpha|\le C\rho^{|\alpha|}$ avec $\rho<1$, ceux de $\eta$ vérifient $|c'_\beta|\le C\,|\beta|\,\rho^{|\beta|-1}$, puisque $|1/N|_p\le N$. On a $|\beta|\rho^{|\beta|}\le C'\rho'^{|\beta|}$ pour tout $\rho'\in(\rho,1)$. Donc $\eta$ est surconvergente, et $d\eta=\omega$.
+- *Degré $0$.* $df=0$ force $m\,f_m=0$ pour $m\ge1$, donc $f$ est constante. $\square$
+
+Le cas $n=1$ est celui du § 2 de `calcul-droite-affine.md` et du § 21 : une série surconvergente a une primitive surconvergente.
+
+### 25.3 L'acyclicité de Tate pour les algèbres dagger (§ 1)
+
+`settle` (i) la citait de Grosse-Klönne « cité, non lu ». Elle est maintenant lue : c'est la **proposition 2.6** de Grosse-Klönne (arXiv:1408.3329) :
+
+> « Let A be a dagger algebra and M an A-module. Every finite covering $X=\mathrm{Sp}(A)=\cup_{i=1}^n U_i$ by affinoid subdomains […] is acyclic for the presheaf $U\mapsto\mathcal O_X(U)\otimes_A M$. »
+
+### 25.4 Bilan
+
+| énoncé utilisé dans `calcul-droite-affine.md` | état |
+|---|---|
+| finitude (§ 5) | démontrée (§§ 23–24, 25.1) ; numéro dans Monsky–Washnitzer non localisé |
+| lemme de Poincaré surconvergent sur $\mathbb A^n$ (§ 7) | démontré (§ 25.2) ; esquissé chez Kedlaya (preuve du th. 13.1.11) ; numéro dans Monsky–Washnitzer non localisé |
+| acyclicité de Tate dagger (§ 1) | localisée et lue : Grosse-Klönne, prop. 2.6 |
