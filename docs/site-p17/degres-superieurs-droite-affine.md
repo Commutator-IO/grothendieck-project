@@ -1328,3 +1328,83 @@ Le champ `settle` (i) de la trouvaille `7-noninfinitesimal-site` la citait de Gr
 - § 25.1 : la première voie.
 - § 25.2 : l'argument d'Euler–Cartan.
 - Les citations de Kedlaya (th. 13.1.11), de Grosse-Klönne (lemme 4.7 et prop. 2.6) et de van der Put (2.2).
+
+## 27. La condition (ii) sur un ouvert fixé : réduction à un $\lim^1$ explicite
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **La condition (ii) n'est toujours pas établie.** Les §§ 9–10 ont donné l'unicité et la trivialité formelle. On calcule ici exactement la partie « à ouvert fixé » de $E_1^{1,1}=H^1(C',\mathcal O_K)$, où $C'=C/h_P^2$ : c'est un $\lim^1$ sur un système explicite d'objets principaux. On montre pourquoi l'argument de Mittag-Leffler n'y suffit pas, et pourquoi le passage d'un ouvert à l'ouvert total n'est pas fait.*
+
+### 27.1 Les objets principaux
+
+On fixe $U=D(f)\subset\mathbb A^1$. On note $C'_U$ la catégorie des objets $(T,b_0,u)$ de $C'$ au-dessus de $U$, avec les seules flèches au-dessus de $\mathrm{id}_U$. Pour $N\ge1$ et $h\in W\langle t,w\rangle^\dagger_f$, on pose
+$$F=w^N-p\,h,\qquad \Pi_F=\bigl(U,\ W\langle t,w\rangle^\dagger_f/(F),\ b_0=t,\ u=w\bigr).$$
+
+- **C'est un objet.** Modulo $p$, on obtient $k[t]_f[w]/(w^N)$, et le noyau $(w)$ est nilpotent.
+- **Sa fibre générique est libre de rang $N$.** $\Pi_{F,K}$ est libre de base $1,w,\dots,w^{N-1}$ sur $K\langle t\rangle^\dagger_f$.
+  - La division du § 24.2, appliquée à un relèvement de $F$ dans $W\langle t,s,w\rangle^\dagger$, donne la génération : $F$ est $w$-distingué de degré $N$.
+  - L'indépendance s'obtient fibre à fibre. En un point $a$, $F(a,w)$ est distingué de degré $N$ en une variable, donc le quotient est de dimension $N$. Un $\sum_{i<N}a_iw^i\in(F)$ a donc tous ses $a_i(a)=0$, et $a_i=0$ car $K\langle t\rangle^\dagger_f$ est réduit et de Jacobson.
+- **Les flèches entre objets principaux.** Une flèche $\Pi_F\to\Pi_{F'}$ de $C'_U$ existe si et seulement si $F'\in(F)$ dans $W\langle t,w\rangle^\dagger_f$. Elle est alors unique : un morphisme entre algèbres w.c.f.g. qui fixe $t$ et $w$ est déterminé, par continuité (§ 26, point 7).
+
+La sous-catégorie pleine $\mathcal P_U$ des $\Pi_F$ est donc un préordre. Elle est **filtrante** : $\Pi_F$ et $\Pi_{F'}$ s'envoient tous deux dans $\Pi_{FF'}$, puisque
+$$FF'=w^{N+N'}-p\,h'',\qquad h''=w^Nh'+w^{N'}h-p\,hh'.$$
+
+### 27.2 Les objets principaux sont cofinaux
+
+**Lemme.** Pour tout objet $T$ de $C'_U$, la catégorie $T/\mathcal P_U$ des flèches $T\to\Pi_F$ est non vide et filtrante. En particulier, elle est contractile.
+
+*Preuve.*
+- *Non vide.* Soit $R_T$ l'image de $W\langle t,w\rangle^\dagger_f\to B_T$, $t\mapsto b_0$, $w\mapsto u$. $B_T$ est fini sur $W\langle t\rangle^\dagger_f$ par (MW) (§§ 22.1, 23), donc sur $R_T$, qui est noethérien. On a $u^M\in pB_T$ pour un $M$. Artin–Rees donne un $c$ avec $p^{c+1}B_T\cap R_T\subset pR_T$, donc $u^{M(c+1)}=p\,r$ avec $r\in R_T$. On relève $r$ en $h$, et $F=w^{M(c+1)}-ph$ s'annule en $(b_0,u)$. D'où une flèche $T\to\Pi_F$.
+- *Filtrante.* Deux flèches $T\to\Pi_{F_1}$ et $T\to\Pi_{F_2}$ disent que $F_1$ et $F_2$ s'annulent en $(b_0,u)$. Alors $F_1F_2$ aussi, et $T\to\Pi_{F_1F_2}$ est compatible aux deux, par l'unicité du § 27.1. $\square$
+
+**Conséquence.** Par le théorème A de Quillen, sous la forme : une inclusion $\iota$ telle que toutes les $T/\iota$ soient contractiles est homotopiquement cofinale et ne change pas $R\lim$, on obtient, pour tout $b\ge0$,
+$$H^b(C'_U,\mathcal O_K)=R^b\lim_{F\in\mathcal P_U^{\mathrm{op}}}\Pi_{F,K}.$$
+Les transitions $\Pi_{F',K}\to\Pi_{F,K}$, pour $F'\in(F)$, sont des surjections entre $K\langle t\rangle^\dagger_f$-modules libres de rang fini. Ce calcul n'utilise pas la filtrance de $C'_U$ esquissée au § 22.5 : il suffit du lemme.
+
+### 27.3 Le dictionnaire
+
+On pose $A=K\langle t,w\rangle^\dagger_f$. La suite exacte de systèmes
+$$0\to(F\!A)_F\to A\to(\Pi_{F,K})_F\to0,$$
+où $A$ est constant, et le fait que $R\lim$ d'un système constant sur un préordre filtrant se réduit à $A$ en degré $0$ donnent :
+
+- **degré 0** : $0\to\bigcap_F F\!A\to A\to\Gamma(C'_U,\mathcal O_K)\to\lim^1_F F\!A\to0$, avec $\bigcap_FF\!A=0$ ;
+  - en effet, un élément de l'intersection est divisible par tous les $w-p\lambda$, $\lambda\in W$ ;
+  - sur chaque fibre $t=a$, il a donc une infinité de zéros dans $|w|\le|p|$ ;
+  - il est donc nul.
+- **degré 1** : $H^1(C'_U,\mathcal O_K)=\lim^1_F\Pi_{F,K}\simeq\lim^2_F F\!A$. Chaque $F\!A\simeq A$, puisque $A$ est intègre et $F\neq0$.
+
+**Lecture.**
+- Le degré 0 est la question (a) restreinte à un ouvert : $\Gamma(C'_U,\mathcal O_K)$ est l'algèbre des fonctions sur la « réunion » des courbes $\{F=0\}$, et (a) demande si ce sont des fonctions sur le tube. C'est la forme du § 13.2, avec ici des courbes et non le polydisque $Q_N$.
+- Le degré 1 est la partie à ouvert fixé de $E_1^{1,1}$. Les deux conditions qui restent pour $H^2$ deviennent, sur $U$, la nullité de $\lim^1$ et de $\lim^2$ d'un même système d'idéaux principaux $(F\!A)_F$ de $A$.
+
+### 27.4 Pourquoi Mittag-Leffler ne suffit pas : pas de sous-système dénombrable cofinal
+
+Un système à transitions surjectives indexé par $\mathbb N$ a $\lim^1=0$ (Mittag-Leffler). Ici, l'ensemble d'indices n'a **aucune partie dénombrable cofinale**.
+
+*Preuve.*
+- Supposons que $(F_i)_{i\in\mathbb N}$ soit cofinale : pour tout $F$, il existe $i$ avec $F_i\in(F)$.
+- On prend $F=w-p\lambda$, pour $\lambda\in W$. Pour chaque $\lambda$, un $F_i$ s'annule sur la droite $\{w=p\lambda\}$.
+- $W$ n'est pas dénombrable, même si $k$ est fini. Un même $F_i$ s'annule donc sur une infinité de ces droites.
+- Sur chaque fibre $t=a$, $F_i(a,\cdot)$ a alors une infinité de zéros dans le disque fermé $|w|\le|p|$, donc $F_i(a,\cdot)=0$. Ceci vaut pour tout $a$, donc $F_i=0$.
+- Or $F_i\equiv w^{N_i}\not\equiv0$ modulo $p$. Contradiction. $\square$
+
+Pour les systèmes indexés par un ensemble ordonné filtrant de cardinal $\aleph_n$, les $\lim^{s}$ peuvent être non nuls jusqu'en degré $s=n+1$ (Goblot, 1970, cité de mémoire, non vérifié). L'ensemble d'indices a ici la puissance du continu. La surjectivité des transitions ne donne donc, à elle seule, **ni $\lim^1=0$, ni $\lim^2=0$**.
+
+Fibre à fibre, en un point $a$ de $\operatorname{Sp}K\langle t\rangle^\dagger_f$, le système devient un système de $L$-espaces de dimension finie à transitions surjectives. Ses $\lim^s$, $s\ge1$, sont nuls, par compacité linéaire (cité de mémoire). L'obstruction éventuelle est donc **globale en $t$**. Nous n'avons pas su passer des fibres au module.
+
+### 27.5 Ce qui manque pour passer à $C'$ tout entier
+
+- **Le changement d'ouvert.** $E_1^{1,1}=H^1(C',\mathcal O_K)$ porte sur $C'$ entier, avec les flèches au-dessus des inclusions d'ouverts. Le § 22.2 montre que des objets au-dessus de $D(t)$, comme $w^2=p/t$, ne s'envoient vers aucun objet au-dessus de $\mathbb A^1$. Les catégories $C'_U$ ne se recollent donc pas simplement, et $H^1(C')$ n'est pas $H^1(C'_{\mathbb A^1})$.
+- **Une voie possible, non faite.** On considère la projection $T\mapsto U_{0,T}$ vers les ouverts de Zariski de $\mathbb A^1$, et la suite spectrale de Leray correspondante. L'espace de Zariski de $\mathbb A^1$ est noethérien de dimension $1$. La suite aurait donc deux colonnes, faites de $H^0$ et $H^1$ de Zariski des faisceaux $V\mapsto H^q(C'_{\subset V},\mathcal O_K)$. Il faudrait vérifier que cette projection définit bien un morphisme de topos, et calculer les fibres au point générique.
+- **Le sens de l'implication.** La restriction $H^1(C')\to H^1(C'_U)$ va dans le mauvais sens. Un $\lim^1$ non nul sur un $U$ ne donnerait pas $E_1^{1,1}\neq0$, et un $\lim^1$ nul pour tout $U$ ne donnerait pas $E_1^{1,1}=0$ sans la Leray ci-dessus.
+
+### 27.6 Bilan
+
+| | état |
+|---|---|
+| objets principaux $\Pi_F$, $F=w^N-ph$ : objets, de fibre générique libre de rang $N$ | établi |
+| $\mathcal P_U$ préordre filtrant ; $T/\mathcal P_U$ contractile pour tout $T$ de $C'_U$ | établi (avec (MW) et Artin–Rees) |
+| $H^b(C'_U,\mathcal O_K)=R^b\lim_F\Pi_{F,K}$ | établi |
+| $\Gamma(C'_U)/A\simeq\lim^1_FF\!A$ ; $H^1(C'_U)\simeq\lim^1_F\Pi_{F,K}\simeq\lim^2_FF\!A$ | établi |
+| pas de partie dénombrable cofinale (Mittag-Leffler dénombrable inapplicable) | établi |
+| nullité de ces $\lim^1$, $\lim^2$ | **ouvert** ; fibre à fibre, nulle (cité de mémoire) |
+| passage de $C'_U$ à $C'$ (Leray sur les ouverts de Zariski) | **non fait** |
+| condition (ii) | **ouverte** |
