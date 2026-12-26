@@ -34,8 +34,8 @@
 %   Čech-Alexander complex of a stratified module.
 %
 % Substantive departures from the pages, each footnoted where it occurs:
-%   - p. 13-15: the formal Poincaré lemma needs S of characteristic 0 (the
-%     word is illegible on p. 13; p. 15 says it); it is false in char. p;
+%   - p. 13-15: the formal Poincaré lemma needs S of characteristic 0 (pp. 13
+%     and 15 say it); it is false in char. p;
 %   - p. 21: the comparison theorem needs X smooth (the parenthesis says only
 %     « loc. de type fini »);
 %   - p. 40: the overconvergence bound is |a_n| <= C rho^{-n}, not O(1) rho^n;
@@ -53,6 +53,7 @@
 % Pass: Opus 5.5 (claude-opus-5-5), 2026-10-03 — first pass, unchecked against
 % the pages by a human.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — p. 16: follows the revised transcription (#145).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-26 — pp. 2-20: follows the transcription made again from the facsimile (#273).
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-26 — pp. 61-71: follows the transcription made again from the facsimile (#273).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
@@ -186,7 +187,7 @@ schéma au-dessus de $S$).
   complété $X^{\widehat{[n]}}$ ; les pages 59 et 60 écrivent $X^{\nu+1}$ et
   $X^{(\nu+1)}/X$. Le décalage d'une unité entre l'exposant et le nombre de
   facteurs est la source d'erreur qu'il se signale lui-même en marge de la
-  page 9 (« Mention $+1$ ! »). On compte ici les facteurs, partout.}
+  page 9 (« Attention — $+1$ sous le $\wedge$ ! »). On compte ici les facteurs, partout.}
 \item $\mathcal{P}^{\nu} = \varprojlim_{i} \mathcal{O}_{\Delta^{(\nu)}(i)}$,
   vu comme pro-objet de la catégorie des faisceaux d'anneaux sur l'espace de
   $X$ : c'est le faisceau des \emph{parties principales} d'ordre infini.
@@ -245,8 +246,7 @@ final.}
 
 La rédaction de l'été 1967 s'ouvre sur un avertissement : formellement, ce
 qui suit ne dépend pas des « histoires de sites cristallins ou
-stratifiants ».\footnote{« stratifiants » est une lecture incertaine ; le
-sens n'en dépend pas.} C'est de l'algèbre cosimpliciale sur l'espace de $X$,
+stratifiants ». C'est de l'algèbre cosimpliciale sur l'espace de $X$,
 et c'est ce qui permet ensuite d'en tirer des sites.
 
 Pour $\nu$ variable, les complétés $X^{\nu+1}/X$ forment un schéma formel
@@ -270,11 +270,11 @@ L'inclusion $I \to I \sqcup e$ donne un morphisme d'anneaux cosimpliciaux
   \qquad \alpha^{\nu} : \mathcal{P}^{\nu} \to \mathcal{P}^{\nu+1} .
 \]
 Exemple : $S = \operatorname{Spec} k$, $X = \operatorname{Spec} A$, la
-diagonale $X \to X \times_S X$ étant une immersion nilpotente (par exemple
-$X$ radiciel sur $S$), de sorte qu'aucune complétion n'est
-nécessaire.\footnote{L'hypothèse est en partie illisible à la page 3
-(« immersion nil-[\ldots] ») ; « nilpotente » est la seule lecture qui rende
-juste la formule qui suit.} Alors
+diagonale $X \to X \times_S X$ étant une immersion nilpotente (par exemple $X$ radiciel et de type fini sur $S$), de sorte qu'aucune complétion n'est
+nécessaire.\footnote{La page 3 écrit « une nil-immersion [p.\,ex.\ $X$ radiciel
+de t.f.\ sur $S$] » ; nous demandons que l'idéal de la diagonale soit
+nilpotent, ce que donne l'exemple lorsque $S$ est noethérien, et qui rend exacte
+la formule qui suit.} Alors
 \[
   \Gamma \mathcal{P}^{\nu} = A^{\otimes_k (\nu+1)} ,
   \qquad
@@ -289,12 +289,15 @@ les opérations cosimpliciales étant celles du nerf de Čech de $k \to A$.
 Soit $M$ un $\mathcal{O}_X$-Module. On pose $\mathcal{P}^{\nu}[M] =
 \mathcal{P}^{\nu} \otimes_{\mathcal{O}_X} M$, pour la structure
 extrême-droite. Par définition c'est un pro-objet ; on peut le remplacer par
-sa limite, un vrai faisceau, sous des conditions de finitude — $X$ localement
-noethérien, $\Omega^{1}_{X/S}$ et $M$ de type fini — qui rendent ce passage à
-la limite inoffensif.\footnote{La page 4 est très lacunaire à cet endroit ;
-les conditions sont celles qu'on peut lire entre les mots illisibles, et
-leur rôle (remplacer les profaisceaux par leur limite) est explicite. Nous ne
-prétendons pas les avoir restituées entièrement.} C'est un
+sa limite, un vrai faisceau, sous des
+conditions exceptionnelles — $M$ libre de type fini, ou bien $X$ localement
+noethérien, $\Omega_{X/S}$ cohérent et $M$ de type fini — qui rendent ce passage à
+la limite inoffensif.\footnote{Ce sont les deux exemples de la page 4, qui ajoute
+la raison : « dans ces cas, on récupère les pro-faisceaux à partir de leurs
+$\varprojlim$ ». La page s'interrompt sur « Si on prend comme homs de $M$ dans $N$ »,
+et la page 5 commence au milieu d'une autre phrase ; un feuillet manque peut-être,
+où $\mathcal{Q}^{*}$ et la fonctorialité en opérateurs différentiels étaient
+introduits.} C'est un
 $\mathcal{P}^{\nu}$-Module, fonctoriel en $M$.
 
 Le point est dans les $\mathcal{Q}^{\nu}[M] = \mathcal{Q}^{\nu}
@@ -302,7 +305,11 @@ Le point est dans les $\mathcal{Q}^{\nu}[M] = \mathcal{Q}^{\nu}
 ne touchent pas au dernier facteur, celui du point ajouté ; elles sont donc
 linéaires pour la structure extrême-droite, et les $\mathcal{Q}^{\nu}[M]$
 forment un \emph{Module cosimplicial} $\mathcal{Q}^{*}[M]$ sur l'anneau
-cosimplicial $\mathcal{Q}^{*}$.
+cosimplicial $\mathcal{Q}^{*}$.\footnote{La page 5 le dit sur $\mathcal{P}^{*}$,
+par restriction des scalaires le long de $\alpha$. C'est sur $\mathcal{P}^{*}$
+qu'elle énonce la propriété qui compte : les $\mathcal{Q}^{\nu}[M]$ se déduisent les
+uns des autres par changement de base le long des $\mathcal{P}^{\nu} \to
+\mathcal{P}^{\mu}$ ; autrement dit, $\mathcal{Q}^{0}[M]$ est stratifié.}
 
 \emph{Fonctorialité en opérateurs différentiels.} Le terme
 $\mathcal{Q}^{0}[M] = \mathcal{P}^{1} \otimes_{\mathcal{O}_X} M$ est le
@@ -322,11 +329,9 @@ sections.\footnote{C'est ce qu'on appelle aujourd'hui la
 \emph{linéarisation} des opérateurs différentiels : EGA~IV, 16.8, pour la
 correspondance entre opérateurs différentiels et applications linéaires sur
 les parties principales, et Berthelot (1974), où le foncteur $L$ joue le même
-rôle sur le site cristallin. Les pages 6 et 7 sont très lacunaires : la
-récupération de $M$ par les sections horizontales est lisible, l'énoncé
-exact sur $D$ l'est à peine. La mention « (Artin-Rees) » de la page 6, lue
-sous réserve, porte sans doute sur le contrôle du passage à la limite dans
-les pro-Modules.}
+rôle sur le site cristallin. Les pages 6 et 7 disent « sections stationnaires » pour les sections
+horizontales, et prennent pour homomorphismes de pro-objets « ceux au sens de
+Artin-Riesz » (\emph{sic}, pour Artin--Rees).}
 
 \emph{Une résolution canonique.} On obtient autrement $\mathcal{Q}^{*}$ en
 regardant
@@ -348,8 +353,8 @@ catégorie abélienne commode que sous des conditions de type Artin--Rees, et
 c'est pour la \emph{limite} $\varprojlim \mathcal{Q}^{*}[M]$ qu'on veut une
 résolution. On a la résolution limite sous une hypothèse de
 quasi-cohérence sur $M$, et de Mittag-Leffler sur les systèmes
-projectifs.\footnote{L'hypothèse est nommée à la page 8, « hypothèse de
-quasi-cohérence sur $M$ », au milieu de mots illisibles ; la condition de
+projectifs.\footnote{La page 8 demande si les « A.R.-pro-modules » forment une catégorie
+abélienne, et énonce la résolution limite « si $M$ quasi-coh. » ; la condition de
 Mittag-Leffler, que la page ne nomme pas, est ce qui la rend suffisante :
 elle assure que la limite des complexes exacts reste exacte. Nous
 l'ajoutons.}
@@ -377,7 +382,7 @@ aura, sous des conditions convenables,
 le terme de droite étant la cohomologie du $n$-ème voisinage de la diagonale
 dans $X^{\nu+2}$.\footnote{La page précise : $X^{\nu+2}$, et non $X^{\nu+1}$,
 puisque $\mathcal{Q}^{\nu} = \mathcal{P}^{\nu+1}$ ; c'est l'objet de la note
-en marge, « Mention $+1$ ! », et d'un « $= H^{q}(X^{[i]}, M)$ » biffé au bout
+en marge, « Attention — $+1$ sous le $\wedge$ ! », et d'un « $= H^{q}(X^{\widehat{[i]}}, M)$ » biffé au bout
 de la ligne. Les « conditions convenables » ne sont pas précisées ; ce sont
 celles qui annulent le $\varprojlim^{1}$.}
 
@@ -417,10 +422,13 @@ structure extrême-droite. On en prend les faisceaux de cohomologie
 \]
 et l'on suppose que leur formation commute aux changements de base
 $\mathcal{P}^{0} \to \mathcal{P}^{\nu}$ par les cofaces. C'est une hypothèse
-de platitude ; elle est satisfaite, par exemple, quand $X$ est lisse sur
-$S$.\footnote{La page 11 est lacunaire ; on y lit une « platitude
-infinitésimale de $X/S$ », une platitude de $X^{2}/X \to X$, et « p.\,ex.\
-$X/S$ lisse ». Nous ne retenons que l'exemple, qui suffit à la suite.}
+de platitude, sur les $\mathcal{Q}^{0}[M^{\cdot}]$ et leurs faisceaux de
+cohomologie, ou seulement sur $X/S$ : la \emph{platitude différentielle}, c'est-à-dire
+celle de $X^{2}/X \to X$. Celle-ci est satisfaite, par exemple, quand $X$ est lisse
+sur $S$.\footnote{La page 11 écrit « p.\,ex.\ $X/S$ plat » et « critères à
+dégager ». Pour $X$ plat et de type fini sur $S$ noethérien, $X^{2}/X \to X$ est
+bien plat, comme complété d'un schéma noethérien plat sur $X$ ; nous gardons le cas
+lisse, qui suffit à la suite.}
 Alors :
 
 \begin{enumerate}
@@ -446,9 +454,7 @@ La suite spectrale du 3°) s'écrit alors
   \Longrightarrow \mathbb{H}^{p+q}(X, M^{\cdot})
   \;}
 \]
-\footnote{La page 12 ajoute « vérif.\ à EGA $0_{\mathrm{III}}$ ? » : il
-renvoie au formalisme des suites spectrales de complexes doubles d'EGA~0$_{\mathrm{III}}$,
-§\,11, pour la vérification. « EGA » est lu sous réserve.}
+\footnote{La page 12 ajoute « réf.\ à EGA $0_{\mathrm{III}}$ ? » : il renvoie au formalisme des suites spectrales de complexes doubles d'EGA~0$_{\mathrm{III}}$, §\,11.}
 
 \emph{Corollaire.} Si $V^{q}(M^{\cdot}) = 0$ pour $q \neq q_0$, on a des
 isomorphismes canoniques
@@ -474,9 +480,9 @@ complexe d'opérateurs différentiels d'ordre $1$. Lorsque $X$ est lisse sur
 $S$ et que $S$ est de caractéristique nulle, ce complexe est une
 « résolution différentielle » de $\underline{V}$ au sens de la section
 précédente : c'est le \emph{lemme de Poincaré formel}, que la page 13 nomme
-en marge.\footnote{La condition sur $S$ est illisible à la page 13 (« et $S$
-[\ldots] de [\ldots] ») ; la page 15 la donne : « $X/S$ différentiellement
-lisse et $S$ de car.\ nulle ». Elle est nécessaire : en caractéristique $p$,
+en marge.\footnote{La page 13 demande $X$ « différentiellement lisse sur $S$ », ce qui est un
+peu plus général que lisse, et $S$ « de car.\ nulle » ; la page 15 répète les deux
+conditions. La seconde est nécessaire : en caractéristique $p$,
 le complété formel du complexe de De Rham d'une droite n'est pas exact
 ($t^{p-1}\,dt$ n'a pas de primitive), et c'est précisément ce que
 répareront les puissances divisées.} Le corollaire précédent, avec $q_0 = 0$,
@@ -519,13 +525,14 @@ voir l'article d'A.~Ogus, « The cohomology of the infinitesimal site ».}
 
 \emph{Remarque.} L'intérêt de ce lien est que la cohomologie stratifiante
 s'interprète, à son tour, comme la cohomologie d'un « site stratifiant », et
-qu'une variante convenable de ce site pourrait conduire à la cohomologie
+qu'une variante de ce site va conduire à la cohomologie
 $p$-adique cherchée en caractéristique $p$. Une note en marge, dans un cadre,
-y répond : « C'est sûrement faux ! », avec un renvoi à des calculs sur les
-variétés abéliennes.\footnote{La première ligne de la note est au crayon, les
-suivantes à l'encre bleue : elle a été ajoutée après coup, sans doute après
-le calcul de la page 16. « $p$-adique » et « abélien » sont lus sous
-réserve.}
+répond au doute sur l'isomorphisme : « C'est en effet faux ! Calculs très amusants pour $X/S$ schéma
+abélien ! »\footnote{Un trait relie cette note au mot « doute », entouré : ce qui
+est faux, c'est que l'homomorphisme ci-dessus soit toujours un isomorphisme en
+caractéristique $p$, et non la remarque sur la cohomologie $p$-adique. La première
+ligne de la note est au crayon, les suivantes à l'encre bleue : elle a été ajoutée
+après coup, sans doute après le calcul de la page 16.}
 
 \pagerange{16}{18}
 \section*{Commentaires sur une cohomologie $p$-adique en caractéristique $p$ (pages 16 à 18)}
@@ -565,9 +572,9 @@ $H^{*}_{\mathrm{cris}}(X_0/W) \simeq H^{*}_{\mathrm{DR}}(X/W)$. Le dossier ne
 contient pas cette idée.}
 
 \emph{Une proposition.} Remplacer le site par un site plus gros, formé
-d'épaississements \emph{pas forcément infinitésimaux} : les objets sont les
+d'épaississements \emph{pas purement infinitésimaux} : les objets sont les
 triples $(U_0, \mathcal{W}, i)$ où $U_0$ est un ouvert affine de $X_0$,
-$\mathcal{W}$ un « affine de Washnitzer--Monsky sur $W$ », correspondant à une
+$\mathcal{W}$ un « espace affine de Washnitzer--Monsky sur $W$ », correspondant à une
 algèbre de Washnitzer--Monsky $B$ sur $W$ (faiblement complète, de type fini
 en ce sens),
 et $i : U_0 \to \mathcal{W}$ un morphisme qui identifie $U_0$ à un
@@ -575,10 +582,9 @@ sous-schéma fermé de la fibre spéciale $\mathcal{W} \times_S S_0$, défini
 par un idéal nilpotent — en termes d'anneaux, un $W$-homomorphisme surjectif
 $B \to A_0$ dont le noyau, réduit modulo $p$, est nilpotent. Topologie : une
 variante convenable de la topologie de Zariski, les recouvrements se
-lisant sur les traces dans $X_0$.\footnote{La page 17 écrit « isomorphisme
-nilpotent » ; nous l'entendons comme immersion fermée définie par un idéal
-nilpotent, ce que confirme la parenthèse sur $B/pB \to A_0$. La page écrit
-« affine de W-M sur $W$ » et « alg.\ de W.-M.\ $B$ sur $W$ » : les algèbres $B$
+lisant sur les traces dans $X_0$.\footnote{La page 17 écrit « imm.\ nilpotente », et note $\mathcal{V}$ ce que nous
+notons $\mathcal{W}$. Elle écrit « espace affine de W-M sur $W$ » et
+« Alg.\ de W.M.\ $B$ sur $W$ » : les algèbres $B$
 sont celles de Washnitzer--Monsky, et non des algèbres $p$-adiquement
 complètes. La distinction compte : avec des $B$ $p$-adiquement complètes, on
 obtiendrait le site convergent d'Ogus (« $F$-isocrystals and de Rham
@@ -595,11 +601,10 @@ Washnitzer--Monsky.
 b) Si $X_0$ est lisse et propre et se relève en $X$ lisse et propre, on doit
 retrouver, au moins modulo torsion, $H^{*}_{\mathrm{DR}}(X/W)$.
 
-« Il s'agit d'une première [tentative]. » Même si elle réussit, il faudra
-beaucoup pour en faire la théorie cohomologique désirée.\footnote{La fin de
-la page 18 est presque entièrement illisible ; « [tentative] » est notre
-restitution d'un mot biffé, « W.M. » (au test a) et « accomplir » sont lus
-sous réserve. Le dossier ne revient pas sur ces tests.}
+« Il s'agit d'une première approche. » Même si elle réussit, il faudra beaucoup
+l'assouplir : on désire une théorie cohomologique sans supposer $k$ parfait, « et en
+fait sans qu'il y ait de corps de base du tout ».\footnote{Le dossier ne revient pas
+sur ces tests.}
 
 \pagerange{20}{21}
 \section*{Le « yoga » de la cohomologie de De Rham (pages 20 à 26)}
@@ -624,8 +629,7 @@ de Stein. En général il faut l'hypercohomologie :
   (*)\quad E_{1}^{pq} = H^{q}(X, \Omega^{p}_X) \Longrightarrow
   \mathbb{H}^{p+q}(X, \Omega^{\cdot}_X) ,
 \]
-la suite spectrale de Hodge vers De Rham.\footnote{Un « 12 » de lecture
-douteuse surmonte la première égalité ; nous ne l'interprétons pas.}
+la suite spectrale de Hodge vers De Rham.
 
 \emph{Variétés algébriques non singulières} sur $\mathbb{C}$, avec la
 topologie de Zariski. On a toujours un homomorphisme
