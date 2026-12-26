@@ -302,11 +302,11 @@ $$0\to{\lim_N}^1H^{b-1}(J_0^{(N)})\to H^b(J_0)\to\lim_NH^b(J_0^{(N)})\to0.$$
 - Un élément $u$ de $J_0^{(N)}$ vérifie $u^N=ph$, mais $h$ n'est pas contrôlé modulo $p$ : il faut relever son image dans $A_0$, puis recommencer avec $h-g(t)\in J_0$.
 - C'est la régression du § 5 de `calcul-droite-affine.md`. Elle ne s'arrête que par la finitude de chaque $B$, objet par objet, et pas uniformément.
 - Il n'y a donc pas d'objet universel $W\langle t,u,h\rangle^\dagger/(u^N-ph)$ : ce n'est pas un objet, car $h$ n'est pas nilpotent modulo $p$.
-- Pour la même raison, $J_0$ n'est pas ind-représentable : sa catégorie d'éléments, $C/h_P^2$, est cofiltrante (§ 1) et non filtrante.
+- $J_0$ n'est pas ind-représentable : sa catégorie d'éléments, $C/h_P^2$, n'est pas filtrante. La raison donnée ici à l'origine (caractère cofiltrant, « pour la même raison ») était fausse ; la preuve est au § 22.
 
 ### 9.4 Ce qui manque
 
-Pour $E^{1,1}$, il faudrait un énoncé d'annulation de $H^1$ sur une catégorie sans objet final ni objet faiblement final. Sur $C$ lui-même, c'est $P$ qui jouait ce rôle (§ 1 de `calcul-droite-affine.md`), et rien ne le remplace au-dessus de $h_P^2$.
+Pour $E^{1,1}$, il faudrait un énoncé d'annulation de $H^1$ sur une catégorie sans objet final ni objet faiblement final (l'absence d'objet faiblement final est démontrée au § 22.4). Sur $C$ lui-même, c'est $P$ qui jouait ce rôle (§ 1 de `calcul-droite-affine.md`), et rien ne le remplace au-dessus de $h_P^2$.
 
 Deux pistes, ni l'une ni l'autre tentée :
 - un analogue de U **pour les cocycles sur les flèches** : un cocycle nul sur les flèches entre objets infinitésimaux serait-il nul ? La preuve de U utilise des produits fibrés et des points, qu'il faudrait ici appliquer à des flèches et non à des éléments ;
@@ -1011,7 +1011,7 @@ Ce n'est pas un objet : dans $X/p$, le noyau vers $k[t]$ contient $v-g(t)$, qui 
 **Lacunes et imprécisions signalées, non comblées.**
 
 12. **§§ 4 et 8.1(2) : la comparaison avec De Rham est citée hors de ses hypothèses.** *(Comblée au § 21 par un calcul direct.)* « Ce complexe calcule la cohomologie de De Rham de $K\langle t\rangle^\dagger$ » renvoie à une comparaison démontrée pour les algèbres lisses **de type fini**. Pour $K\langle t\rangle^\dagger$, il faut vérifier directement que le complexe de Čech–Alexander formel $K\langle t\rangle^\dagger[[\varepsilon_1,\dots,\varepsilon_n]]$ est acyclique en tout degré. C'est probablement facile en une variable, mais ce n'est pas fait. La trivialité formelle $\varphi=\delta\Theta$ (§ 4) et la ligne « $K,0,0,\dots$ » du § 8.1(2) en dépendent.
-13. **§ 9.3.** « $J_0$ n'est pas ind-représentable, car $C/h_P^2$ est cofiltrante et non filtrante » mélange deux choses : le critère d'ind-représentabilité porte sur le caractère filtrant, et « non filtrante » n'est pas démontré. De même, « sans objet faiblement final » (§ 9.4) n'est pas démontré. Un argument de degré le donnerait : un objet faiblement final serait fini sur $R$, alors que les objets du lemme 2 atteignent des $c$ de degré arbitraire.
+13. *(Comblée au § 22.)* **§ 9.3.** « $J_0$ n'est pas ind-représentable, car $C/h_P^2$ est cofiltrante et non filtrante » mélange deux choses : le critère d'ind-représentabilité porte sur le caractère filtrant, et « non filtrante » n'est pas démontré. De même, « sans objet faiblement final » (§ 9.4) n'est pas démontré. Un argument de degré le donnerait : un objet faiblement final serait fini sur $R$, alors que les objets du lemme 2 atteignent des $c$ de degré arbitraire.
 14. **§ 3, § 9.** $d_1$ est la somme alternée des trois faces, pas une seule restriction.
 15. **§ 4(b).** « L'idéal $(\lambda_2a,\lambda_1b)$ n'est contenu dans aucun idéal propre » est faux pour $a=b=u$. L'énoncé voulu est : « contenu dans aucun $g_i^mB_K$ ». De plus, l'échec n'est montré que pour cette subdivision. Cela n'a plus d'incidence depuis le § 8.
 16. **§ 7.3.** Un contre-exemple à (A) n'a pas forcément une série $\Phi$ divergente : $\Phi$ pourrait converger point par point sans fournir de section. **§ 7.2** : l'indépendance vis-à-vis de $N$ n'a pas été vérifiée, ni le traitement de la $p$-torsion de $h$.
@@ -1070,3 +1070,81 @@ Pour $A=K\langle t\rangle^\dagger$, on a $\ker(d/dt)=K$, puisque la caractérist
 - **La trivialité formelle $\varphi=\delta\Theta$ du § 4 est acquise**, comme la ligne « $K,0,0,\dots$ » du § 8.1(2). Elles ne reposent plus sur une comparaison citée hors de ses hypothèses.
 - **Vérification sur $\mathbb G_m$.** Le même calcul pour $A=K\langle t,t^{-1}\rangle^\dagger$ donne $\operatorname{Ext}^1=A/(d/dt)A=K\cdot t^{-1}$. C'est bien $H^1_{\mathrm{MW}}(\mathbb G_m)$, en accord avec `calcul-droite-affine.md`.
 - **Ce que ce calcul ne couvre pas.** Il porte seulement sur le complexe **formel**, c'est-à-dire sur la ligne $b=0$ restreinte aux objets infinitésimaux. Il ne dit rien de l'analyticité (a) ni de $E_1^{1,1}$.
+
+## 22. Les lacunes « non filtrante » et « faiblement final » (§ 20, point 13) : comblées
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. Les deux énoncés du § 9.3–9.4 sont démontrés ; au § 9.3, la raison donnée est remplacée. Les preuves utilisent un seul fait de Monsky–Washnitzer, dont nous n'avons pas relu l'énoncé et qu'il reste à localiser par numéro, comme ceux de `settle` (i) :*
+
+> **(MW)** Soit $B$ faiblement complète, de type fini sur $W$, munie d'un morphisme $W\langle t\rangle^\dagger_g\to B$. Si $B/pB$ est fini sur $k[t]_g$, alors $B$ est fini sur $W\langle t\rangle^\dagger_g$.
+
+On rappelle la convention (H1) : une flèche $T\to S$ de $C$ est un carré commutatif au-dessus d'une inclusion d'ouverts $U_{0,T}\subset U_{0,S}$. Elle correspond à un morphisme d'anneaux $B_S\to B_T$ compatible à $A_{0,S}\to A_{0,T}$. Dans $C/h_P^2$, ce morphisme envoie de plus $b_0\mapsto b_0$ et $u\mapsto u$.
+
+### 22.1 Lemme : $u$ est entier sur $W\langle t\rangle^\dagger_g$
+
+Soit $S$ un objet de $C/h_P^2$ au-dessus de $U_{0,S}=D(g)$.
+
+**$B_S/p$ est fini sur $A_0=k[t]_g$.**
+- Le noyau $J$ de $B_S/p\to A_0$ est nilpotent ($J^r=0$) et de type fini, puisque $B_S/p$ est noethérien.
+- Chaque $J^i/J^{i+1}$ est un $B_S/p$-module de type fini tué par $J$, donc un $A_0$-module de type fini.
+- $B_S/p$ est donc fini sur $A_0$, via $t\mapsto b_0$. En effet, $g(b_0)$ est inversible modulo le nilpotent $J$, donc inversible dans $B_S/p$.
+
+**Conclusion.** $g(b_0)$ est inversible dans $B_S$ : il l'est modulo $p$, et $1+pB_S$ est formé d'unités dans une algèbre faiblement complète. Par (MW), $B_S$ est fini sur $W\langle t\rangle^\dagger_g$. En particulier, $u_S$ annule un polynôme unitaire
+$$Q(X)=X^d+c_1(t)X^{d-1}+\dots+c_d(t),\qquad c_i\in W\langle t\rangle^\dagger_g.\qquad\square$$
+
+### 22.2 Un objet qui n'a de flèche vers aucun objet au-dessus d'un ouvert contenant $0$
+
+On pose
+$$T_1=\Bigl(D(t),\ B_1=W\langle t,t^{-1}\rangle^\dagger[w]/(w^2-p\,t^{-1}),\ b_0=t,\ u=w\Bigr).$$
+
+**C'est un objet.** Modulo $p$, on obtient $k[t,t^{-1}][w]/(w^2)$, et le noyau $(w)$ est nilpotent. De plus, $B_1$ est libre de base $1,w$ sur $W\langle t,t^{-1}\rangle^\dagger$.
+
+**Proposition.** Il n'existe aucune flèche $T_1\to S$ dans $C/h_P^2$ avec $0\in U_{0,S}$.
+
+*Preuve.*
+- *Hypothèses.* On suppose qu'il existe une telle flèche. On a $U_{0,S}=D(g)$ avec $g(0)\neq0$, et le morphisme $B_S\to B_1$ envoie $t\mapsto t$ et $u_S\mapsto w$. Par le § 22.1, $Q(w)=0$ dans $B_1$.
+- *Séparation des parties paire et impaire.* On écrit $Q(w)=A(t)+wB(t)$ dans la base $1,w$, en utilisant $w^2=p/t$. Le terme dominant $w^d$ tombe :
+  - dans $A$ si $d$ est pair, avec la contribution $(p/t)^{d/2}$ ;
+  - dans $B$ si $d$ est impair, avec la contribution $(p/t)^{(d-1)/2}$.
+- *Cas $d$ pair.* On multiplie $A=0$ par $t^{d/2}$ :
+$$\sum_{0\le j\le d/2}c_{d-2j}(t)\,p^{j}\,t^{d/2-j}=0,\qquad c_0=1.$$
+C'est une identité dans $W\langle t\rangle^\dagger_g$, qui s'injecte dans $W\langle t,t^{-1}\rangle^\dagger_g$. Comme $g(0)$ est une unité de $W$, on peut évaluer en $t=0$. Seul le terme $j=d/2$ survit, et l'on obtient $p^{d/2}=0$, ce qui est absurde.
+- *Cas $d$ impair.* Le même calcul sur $B=0$, multiplié par $t^{(d-1)/2}$, donne $p^{(d-1)/2}=0$. $\square$
+
+### 22.3 $C/h_P^2$ n'est pas filtrante, et $J_0$ n'est pas ind-représentable
+
+On note $T_2=(\mathbb A^1,W\langle t\rangle^\dagger,b_0=t,u=0)$, la diagonale.
+
+**Pas de but commun.** Un but commun $S$ à $T_1$ et $T_2$ devrait vérifier $U_{0,S}\supset\mathbb A^1\ni0$, ce que la proposition du § 22.2 interdit. La catégorie $C/h_P^2$ n'est donc **pas filtrante**.
+
+**Conséquence.** Un préfaisceau est ind-représentable si et seulement si sa catégorie d'éléments est filtrante (SGA 4, exposé I, 8.3.3, cité de mémoire). La catégorie d'éléments de $h_P^2$ sur $C$, comme celle de $J_0$ sur $C/P$, est $C/h_P^2$. **Ni $h_P^2$ ni $J_0$ ne sont donc ind-représentables.**
+
+**Correction au § 9.3.** Le texte donnait pour raison le caractère cofiltrant, qui n'a rien à voir avec la question. La raison est celle-ci : l'absence de but commun, qui tient à ce que $u$ est entier sur $W\langle t\rangle^\dagger_g$ alors que $w^2=p/t$ a un pôle en $0$.
+
+### 22.4 Pas d'objet faiblement final, même au-dessus d'un ouvert fixé
+
+**Sur toute la catégorie.** Un objet faiblement final $S$ de $C/h_P^2$ recevrait des flèches de $T_1$ et de $T_2$. Il n'en existe donc pas (§ 22.3).
+
+**Au-dessus d'un ouvert fixé.** On restreint aux objets au-dessus de $\mathbb A^1$, et l'on suppose que $S$ y est faiblement final.
+- Soit $d$ le degré de $Q$ (§ 22.1). On prend $c$ algébrique sur $K$, de degré $>d$, dans un ordre de corps résiduel $k$ (§ 11.1). On note $T_c=(\mathbb A^1,W[c]\langle t\rangle^\dagger,b_0=t,u=c)$, la ligne du § 6.2.
+- Une flèche $T_c\to S$ envoie $u_S\mapsto c$. On a donc $Q(c)=\sum_ic_i(t)c^{d-i}=0$ dans $K(c)\langle t\rangle^\dagger$.
+- En évaluant en $t=0$, on trouve que $c$ annule un polynôme unitaire de degré $d$ à coefficients dans $W$. C'est absurde.
+
+C'est l'argument de degré que proposait la relecture.
+
+### 22.5 Remarque : au-dessus d'un ouvert fixé, des buts communs existent (esquisse)
+
+Pour mémoire, la non-filtrance vient du changement d'ouvert, et pas seulement de la nilpotence. Soient $T_1,T_2$ deux objets au-dessus du **même** ouvert $D(f)$.
+- *La construction.* On prend pour $R$ l'image de $W\langle t,w\rangle^\dagger_f$ dans $B_1\times B_2$, par $t\mapsto(b_0,b_0)$ et $w\mapsto(u_1,u_2)$.
+- *$R$ est un objet.* Par (MW), $B_1\times B_2$ est fini sur $W\langle t\rangle^\dagger_f$, donc sur $R$, qui est noethérien. Par Artin–Rees, $R\cap p^nB\subset p^{n-c}R$. Donc $w^{N(c+1)}\in p^{c+1}(B_1\times B_2)\cap R\subset pR$, et $R$ est un objet.
+- *Conséquences.* $R$ reçoit des flèches de $T_1$ et de $T_2$. Le même argument, appliqué à l'image de $W\langle t,w\rangle^\dagger_f$ dans $B_T$, coégalise deux flèches parallèles $T'\rightrightarrows T$, puisque cette image est contenue dans l'égalisateur.
+- *Statut.* Les sous-catégories à ouvert fixé seraient ainsi filtrantes. Nous ne l'utilisons pas, et nous ne l'avons pas vérifié en détail.
+
+### 22.6 Bilan
+
+| | état |
+|---|---|
+| $u$ entier sur $W\langle t\rangle^\dagger_g$ (§ 22.1) | établi, sous (MW) (à localiser) |
+| $T_1$ n'a de flèche vers aucun objet au-dessus d'un ouvert contenant $0$ | établi, sous (MW) |
+| $C/h_P^2$ non filtrante ; $h_P^2$ et $J_0$ non ind-représentables | établi, sous (MW) et SGA 4 I 8.3.3 |
+| pas d'objet faiblement final, ni globalement ni au-dessus de $\mathbb A^1$ | établi, sous (MW) |
+| filtrance des sous-catégories à ouvert fixé | esquissé, non utilisé |
