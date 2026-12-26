@@ -425,3 +425,55 @@ C'est la complétude faible, et non une propriété de $k$, qui écarte ce type 
 | contre-exemple | **non trouvé** |
 
 **Correction au § 7.3.** La dernière ligne de son tableau (« seule piste restante : $k$ fini ») est caduque. Il ne reste aucune piste propre à $k$ fini.
+
+## 12. Rendre les constantes uniformes : réduction à une borne locale
+
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. On montre que l'uniformité des constantes équivaut à une seule hypothèse : $\psi^{\mathrm{pt}}$ est **localement bornée** sur le tube. Sous cette hypothèse, l'analyticité suit sur le disque fermé en $t$. **La borne elle-même n'est pas démontrée**, et la surconvergence en $t$ reste à part.*
+
+On sépare l'énoncé (A) du § 6 en deux :
+
+- **(A1)** La série $\Phi=\sum a_k(t)u^k$ converge sur $\{|t|\le1\}\times\{|u|<1\}$, et $\psi^{\mathrm{pt}}=\Phi$ en tout point.
+- **(A2)** $\Phi$ est uniformément surconvergente en $t$ sur chaque $\{|u|\le r\}$, $r<1$.
+
+### 12.1 L'hypothèse de borne locale
+
+**(B)** Pour tout $r<1$, il existe $C_r$ tel que $|\psi^{\mathrm{pt}}(a,c)|\le C_r$ pour tous les points algébriques avec $|a|\le1$ et $|c|\le r$.
+
+### 12.2 Proposition : (B) entraîne (A1), et (A) entraîne (B)
+
+*Preuve de (B) ⟹ (A1).* On fixe $M$ et l'on pose $r_M=|p|^{1/M}$.
+
+1. **Borne sur chaque courbe.** Soit $E=E_{a,\gamma,M}$, la courbe $y^M=p\gamma(t-a)$. Les paramètres $a$ et $\gamma$ sont pris dans des ordres locaux de corps résiduel $k$, ramifiés au besoin (§ 11.1).
+   - Les points de $E$ sont dans $\{|t|\le1,\ |u|\le r_M\}$. Par (B), la fonction $G_E=\psi_E$ est bornée par $C_{r_M}$ sur le disque $|y|\le r_M$.
+   - Sur un disque fermé, la norme sup est $\max_n|c_n|r_M^n$, où les $c_n$ sont les coefficients de Taylor de $G_E$. Donc $|c_n(a,\gamma)|\le C_{r_M}r_M^{-n}$, **avec la même constante pour toutes les courbes de niveau $M$**.
+
+2. **Séparation des termes.** On a $c_n(a,\gamma)=\sum_j\frac{a_{n-Mj}^{(j)}(a)}{j!}(p\gamma)^{-j}$, qui est un polynôme en $\gamma^{-1}$. Le paramètre $\gamma$ parcourt toutes les unités algébriques de résidu dans $k^\times$, c'est-à-dire une réunion de disques résiduels ouverts. Le sup d'un polynôme sur un tel disque est sa norme de Gauss (§ 11.1). Chaque terme est donc borné séparément. Pour $j=0$, on obtient $|a_n(a)|\le C_{r_M}r_M^{-n}$.
+
+3. **Passage aux normes de Gauss.** Le paramètre $a$ parcourt un disque résiduel ouvert, et le sup d'une fonction de $K\langle t\rangle$ sur un tel disque est sa norme de Gauss (translation entière). Donc $\|a_n\|_{\mathrm{Gauss}}\le C_{r_M}r_M^{-n}$.
+   - Les points $t$ dont le résidu n'est pas dans $k$ se traitent avec les courbes $y^M=p\gamma\mu(t)$, où $\mu$ est un polynôme minimal. Nous ne l'avons pas écrit en détail.
+   - Conclusion : $\Phi$ converge sur $\{|t|\le1\}\times\{|u|<r_M\}$. Comme $r_M\to1$ quand $M$ croît, elle converge sur $\{|t|\le1\}\times\{|u|<1\}$.
+
+4. **Identification.** La série double converge maintenant absolument, on peut donc la réordonner. Sur chaque courbe, $G_E$ et $\Phi$ restreinte ont la même série de Taylor, qui converge sur le disque : elles coïncident. Tout point est sur une courbe (lemme 2 du § 6.1, ou les courbes du § 8). Donc $\psi^{\mathrm{pt}}=\Phi$. $\square$
+
+*Preuve de (A) ⟹ (B).* Si (A) vaut, $\Phi$ est bornée sur chaque polydisque compact $\{|t|\le1,\ |u|\le r\}$. $\square$
+
+**Conséquence.** Le problème des constantes uniformes est **équivalent** à la borne locale (B), à la surconvergence (A2) près. Il n'y a plus rien à rendre uniforme « le long des courbes » : tout tient dans une seule borne ponctuelle.
+
+### 12.3 Pourquoi (B) n'est pas démontrée
+
+- **Pas d'objet de dimension 2.** Un objet a une fibre générique finie sur le disque en $t$. Une courbe comme $E_{a,M}$ balaie bien tout le disque en $u$, $|u|\le r_M$, mais avec $t$ lié à $u$. Aucun objet ne contient tous les points d'un polydisque. On ne peut donc pas lire (B) sur un seul objet.
+- **Pas de cible commune.** On pourrait borner les dénominateurs de manière uniforme : si $p^N\psi_T$ était entier, à torsion près, pour tous les objets de « niveau » $u^{N_0}\in pB$, cela donnerait (B). Les dénominateurs décroissent le long des flèches. Mais il faudrait un objet vers lequel tous les objets de niveau $N_0$ envoient une flèche, et il n'y en a pas : c'est la régression en $h$ du § 9.3.
+- **Pas de Baire.** Les points algébriques ne forment pas un espace complet. Le $\log(1+u)$, qui est naturel, montre que les dénominateurs ne sont pas bornés sur tout le tube ; seule une borne par niveau $r$ est plausible.
+
+### 12.4 La surconvergence (A2) reste à part
+
+(A1) suffit à identifier $\psi$ : sur chaque objet, $\psi_T$ est à la fois dans $B_K$ et égal à $\Phi(b_0,u)$ point par point.
+
+Mais l'étape (a) du § 4 construit la primitive $\Theta$ à partir de $\Phi$, par intégration en $u$ et substitution. Pour que $\Theta(b_0,u)$ soit dans $B_K$, il faut la surconvergence de $\Theta$ en $t$, et (A1) ne la donne pas. Les points des objets vérifient $|t|\le1$, et la surconvergence ne se lit sur aucun point. Il faudrait la tirer des objets eux-mêmes, par exemple des lignes $\psi(\cdot,c)\in K(c)\langle t\rangle^\dagger$, de manière uniforme en $c$. C'est le même type de difficulté que (B).
+
+| | état |
+|---|---|
+| (B) ⟹ (A1) ; (A) ⟹ (B) | établi (points de résidu hors de $k$ : esquissé) |
+| uniformité des constantes ⟺ borne locale (B) | établi |
+| (B) | **ouvert** : pas d'objet de dimension 2, pas de cible commune, pas de Baire |
+| (A2), surconvergence en $t$, nécessaire pour la primitive $\Theta$ | **ouvert**, même type d'obstacle |
