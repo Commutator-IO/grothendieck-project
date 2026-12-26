@@ -54,13 +54,13 @@ counterexample not yet merged, to think it false as written).
 ### Totals
 
 Counted from the status table (GAP #416, 26 December 2026: 83.10, 83.24, 83.25, 83.32, 83.34,
-83.36, 83.37 partial → proved, 83.136 not formalised → partial); [`scripts/check_register.py`](../../../scripts/check_register.py)
+83.36, 83.37, 83.28 partial → proved, 83.136 not formalised → partial); [`scripts/check_register.py`](../../../scripts/check_register.py)
 checks the row against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 83 | 54 | 9 | 4 | 51 | 42 | 2 | 6 | · | · | · | 168 |
-| **Total** | **54** | **9** | **4** | **51** | **42** | **2** | **6** | **·** | **·** | **·** | **168** |
+| 83 | 55 | 9 | 4 | 50 | 42 | 2 | 6 | · | · | · | 168 |
+| **Total** | **55** | **9** | **4** | **50** | **42** | **2** | **6** | **·** | **·** | **·** | **168** |
 
 ## Errata and review
 
