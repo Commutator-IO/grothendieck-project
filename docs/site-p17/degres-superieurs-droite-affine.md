@@ -1331,7 +1331,7 @@ Le champ `settle` (i) de la trouvaille `7-noninfinitesimal-site` la citait de Gr
 
 ## 27. La condition (ii) sur un ouvert fixé : réduction à un $\lim^1$ explicite
 
-*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **La condition (ii) n'est toujours pas établie.** Les §§ 9–10 ont donné l'unicité et la trivialité formelle. On calcule ici exactement le $H^1$ de la sous-catégorie à ouvert fixé $C'_U$ de $C'=C/h_P^2$, but d'une restriction depuis $E_1^{1,1}=H^1(C',\mathcal O_K)$ : c'est un $\lim^1$ sur un système explicite d'objets principaux. *(Corrigé au § 28, point 5.)* On montre pourquoi l'argument de Mittag-Leffler n'y suffit pas, et pourquoi le passage d'un ouvert à l'ouvert total n'est pas fait.*
+*Ajout du même jour, sur demande. Opus 5.5, vérifié par personne. **La condition (ii) n'est toujours pas établie.** Les §§ 9–10 ont donné l'unicité et la trivialité formelle. On calcule ici exactement le $H^1$ de la sous-catégorie à ouvert fixé $C'_U$ de $C'=C/h_P^2$, but d'une restriction depuis $E_1^{1,1}=H^1(C',\mathcal O_K)$ : c'est un $\lim^1$ sur un système explicite d'objets principaux. *(Corrigé au § 28, point 5.)* On montre pourquoi l'argument de Mittag-Leffler n'y suffit pas, et pourquoi le passage d'un ouvert à l'ouvert total n'est pas fait.* *(Le passage de l'ouvert fixé à $C'$ tout entier est fait au § 31.)*
 
 ### 27.1 Les objets principaux
 
@@ -1405,7 +1405,7 @@ Fibre à fibre, en un point $a$ de $\operatorname{Sp}K\langle t\rangle^\dagger_f
 
 - **Le changement d'ouvert.** $E_1^{1,1}=H^1(C',\mathcal O_K)$ porte sur $C'$ entier, avec les flèches au-dessus des inclusions d'ouverts. Le § 22.2 montre que des objets au-dessus de $D(t)$, comme $w^2=p/t$, ne s'envoient vers aucun objet au-dessus de $\mathbb A^1$. Les catégories $C'_U$ ne se recollent donc pas simplement, et $H^1(C')$ n'est pas $H^1(C'_{\mathbb A^1})$.
 - **Une voie possible, non faite.** On considère la projection $T\mapsto U_{0,T}$ vers les ouverts de Zariski de $\mathbb A^1$, et la suite spectrale de Leray correspondante. L'espace de Zariski de $\mathbb A^1$ est noethérien de dimension $1$. La suite aurait donc deux colonnes, faites de $H^0$ et $H^1$ de Zariski des faisceaux $V\mapsto H^q(C'_{\subset V},\mathcal O_K)$. Il faudrait vérifier que cette projection définit bien un morphisme de topos, et utiliser que la cohomologie de préfaisceaux de $C'$ est sa cohomologie de faisceaux (l'argument de Cartan du § 2 s'applique à $C'$) : la version préfaisceaux est vide, $\mathbb A^1$ étant final parmi les ouverts. Il faudrait aussi calculer les tiges au point générique et aux points fermés. **Les termes de cette suite portent sur $C'_{\subset V}$, avec toutes les flèches, et non sur la catégorie $C'_U$ calculée ici ; aucun lien n'est établi entre les deux.** *(Corrigé au § 28, point 4.)*
-- **Le sens de l'implication.** La restriction $H^1(C')\to H^1(C'_U)$ va dans le mauvais sens. Un $\lim^1$ non nul sur un $U$ ne donnerait pas $E_1^{1,1}\neq0$, et un $\lim^1$ nul pour tout $U$ ne donnerait pas $E_1^{1,1}=0$ sans la Leray ci-dessus.
+- **Le sens de l'implication.** La restriction $H^1(C')\to H^1(C'_U)$ va dans le mauvais sens. Un $\lim^1$ non nul sur un $U$ ne donnerait pas $E_1^{1,1}\neq0$, et un $\lim^1$ nul pour tout $U$ ne donnerait pas $E_1^{1,1}=0$ sans la Leray ci-dessus. *(Le passage à $C'$ est fait au § 31, sans Leray ; § 32, point 7.)*
 
 ### 27.6 Bilan
 
@@ -1579,10 +1579,10 @@ On note $\mathcal O$ l'ensemble ordonné par inclusion des ouverts non vides de 
 On note $\mathcal P\subset C'$ la sous-catégorie pleine des objets principaux $\Pi_{V,F}=\bigl(V,\ W\langle t,w\rangle^\dagger_V/(F)\bigr)$, avec $V\in\mathcal O$ et $F=w^N-ph$, $h\in W\langle t,w\rangle^\dagger_V$ (§ 27.1).
 
 **Les flèches.**
-- Comme au § 27.1, une flèche $T\to\Pi_{V,F}$ de $C'$ existe si et seulement si $U_T\subset V$ et $F(b_0,u)=0$ dans $B_T$. Elle est alors unique.
+- Comme aux §§ 27.1–27.2, une flèche $T\to\Pi_{V,F}$ de $C'$ existe si et seulement si $U_T\subset V$ et $F(b_0,u)=0$ dans $B_T$. Elle est alors unique. L'existence vient de ce que $B_T$ est faiblement complète : on envoie $t\mapsto b_0$, $w\mapsto u$, $s\mapsto g_V(b_0)^{-1}$. *(Corrigé au § 32, point 5.)*
   - En effet, $g_V(b_0)$ est inversible dès que $U_T\subset V$ : il l'est modulo le noyau nilpotent, puis par $1+pB$.
   - L'unicité vient de la continuité (§ 26, point 7).
-- En particulier, $\mathcal P$ est un préordre : $(V'',F'')\le(V,F)$ si et seulement si $V''\subset V$ et $F\in F''\,W\langle t,w\rangle^\dagger_{V''}$.
+- En particulier, $\mathcal P$ est un préordre : $(V'',F'')\le(V,F)$ si et seulement si $V''\subset V$ et $F|_{V''}\in F''\,W\langle t,w\rangle^\dagger_{V''}$. Deux $F$ qui engendrent le même idéal donnent le même objet : le préordre des couples est équivalent à la sous-catégorie pleine, ce qui suffit pour les nerfs. $\mathcal P$ est un ensemble.
 - La restriction $(V,F)\mapsto(V'',F|_{V''})$, pour $V''\subset V$, donne un élément $\le(V,F)$.
 
 **$\mathcal P$ n'est pas filtrant.**
@@ -1597,11 +1597,11 @@ On note $\mathcal P\subset C'$ la sous-catégorie pleine des objets principaux $
 - *Les objets de $T/\mathcal P$.* Ce sont les couples $(V,F)$ avec $U_T\subset V$ et $F(b_0,u)=0$, ordonnés comme dans $\mathcal P$.
 - *La sous-catégorie $P_0$.* Soit $P_0$ la partie des couples avec $V=U_T$. Elle est non vide et filtrante, par le § 27.2.
 - *La rétraction.* On pose $r(V,F)=(U_T,F|_{U_T})$. C'est bien un élément de $T/\mathcal P$, puisque $F|_{U_T}(b_0,u)=F(b_0,u)=0$, et $r(V,F)\le(V,F)$.
-  - $r$ est croissante : si $(V,F)\le(V',F')$, alors $F'\in F\,W\langle t,w\rangle^\dagger_V$, donc $F'|_{U_T}\in F|_{U_T}\,W\langle t,w\rangle^\dagger_{U_T}$.
+  - $r$ est croissante : si $(V,F)\le(V',F')$, alors $F'|_V\in F\,W\langle t,w\rangle^\dagger_V$, donc $F'|_{U_T}\in F|_{U_T}\,W\langle t,w\rangle^\dagger_{U_T}$.
   - On a $r\circ i=\mathrm{id}_{P_0}$, en notant $i : P_0\hookrightarrow T/\mathcal P$, et une transformation naturelle $i\circ r\Rightarrow\mathrm{id}$.
 - *Conclusion.* $i$ est donc une équivalence d'homotopie des nerfs, et $P_0$, filtrante, est contractile. $\square$
 
-**Conséquence.** Par le théorème A de Quillen (sous la même forme qu'au § 27.2), on obtient
+**Conséquence.** Par le théorème de cofinalité des limites homotopiques (Bousfield–Kan, LNM 304, XI.9.2, cité de mémoire, non vérifié : si toutes les catégories $u\downarrow j$ sont contractiles, $R\lim$ se restreint le long de $u$), appliqué à $u=\iota^{\mathrm{op}}:\mathcal P^{\mathrm{op}}\to C'^{\mathrm{op}}$, pour lequel $u\downarrow T=(T/\mathcal P)^{\mathrm{op}}$, on obtient *(Corrigé au § 32, point 3.)*
 $$H^b(C',\mathcal O_K)=R^b\lim_{\mathcal P^{\mathrm{op}}}\Pi_{V,F,K}\qquad(b\ge0).$$
 
 ### 31.3 La projection vers les ouverts est cofinale
@@ -1614,7 +1614,7 @@ Soit $\pi : \mathcal P\to\mathcal O$, $(V,F)\mapsto V$.
 
 **Conséquence.** Soit $G$ un préfaisceau sur $\mathcal O$. Alors
 $$R\lim_{\mathcal P^{\mathrm{op}}}\pi^*G=R\lim_{\mathcal O^{\mathrm{op}}}G=G(\mathbb A^1),$$
-concentré en degré $0$. La première égalité est le théorème A. La seconde vient de ce que $\mathbb A^1$ est initial dans $\mathcal O^{\mathrm{op}}$.
+concentré en degré $0$. La première égalité est le même théorème de cofinalité, avec $u\downarrow V=V/\pi$. La seconde vient de ce que $\mathbb A^1$ est initial dans $\mathcal O^{\mathrm{op}}$.
 
 ### 31.4 La suite exacte globale
 
@@ -1624,11 +1624,12 @@ On applique ce qui précède à $G=A_\tau$, le préfaisceau $V\mapsto A_\tau(V)$
 - Pour chaque $(V,F)$, le § 29 donne la suite exacte
 $$0\to F\,A_\tau(V)\to A_\tau(V)\xrightarrow{\rho_{V,F}}\Pi_{V,F,K}\to0.$$
 - **Compatibilité aux flèches de $\mathcal P$.** Soit $(V'',F'')\le(V,F)$.
-  - $\rho$ est la substitution $G\mapsto G(t,w)$ (§ 29.3), et les morphismes d'anneaux commutent à l'évaluation. Donc $\rho_{V'',F''}(G|_{V''})$ est l'image de $\rho_{V,F}(G)$.
+  - On écrit $G=FQ+R$ dans $A_\tau(V)$, avec $\deg_wR<N$. Sur $V''$, $F|_{V''}=F''E$ donne $G|_{V''}=F''(E\,Q|_{V''})+R|_{V''}$. On divise $R|_{V''}$ par $F''$ dans $A(V'')$. Donc $\rho_{V'',F''}(G|_{V''})$ est l'image de $\rho_{V,F}(G)$, par un argument purement algébrique. *(Corrigé au § 32, point 2.)*
+  - Le préfaisceau $V\mapsto A_\tau(V)$ est bien défini : la restriction $K'\langle t,s,w'\rangle^\dagger/(sg_V-1)\to K'\langle t,s'',w'\rangle^\dagger/(s''g_{V''}-1)$, $s\mapsto s''g_{V''}/g_V$ (où $g_V\mid g_{V''}$ à une unité près, quitte à relever), préserve la surconvergence conjointe ; et $A_\tau(V)$ ne dépend pas du relèvement de $g_V$, deux relèvements donnant des algèbres dagues canoniquement isomorphes.
   - $F\in F''\,W\langle t,w\rangle^\dagger_{V''}$ donne $F\,A_\tau(V)|_{V''}\subset F''A_\tau(V'')$.
 - On obtient donc une suite exacte de préfaisceaux sur $\mathcal P$ :
 $$0\to\mathfrak F\to\pi^*A_\tau\to\Pi\to0,\qquad\mathfrak F(V,F)=F\,A_\tau(V).$$
-- **Annulation de la limite.** $\lim_{\mathcal P^{\mathrm{op}}}\mathfrak F$ est contenu dans $\bigcap_FF\,A_\tau(\mathbb A^1)$, qui est nul : on prend les $F=w-p\lambda$ au-dessus de $\mathbb A^1$, comme au § 29.3.
+- **Annulation de la limite.** $\lim_{\mathcal P^{\mathrm{op}}}\mathfrak F$ est contenu dans $\bigcap_FF\,A_\tau(\mathbb A^1)$ : par exactitude à gauche de $\lim$, il s'injecte dans $\lim\pi^*A_\tau=A_\tau(\mathbb A^1)$ (§ 31.3), et son image est dans chaque $F\,A_\tau(\mathbb A^1)$. *(Corrigé au § 32, point 6.)* Cette intersection est nulle : on prend les $F=w-p\lambda$ au-dessus de $\mathbb A^1$, comme au § 29.3.
 
 **Théorème.** On a
 $$0\to A_\tau(\mathbb A^1)\to\Gamma(h_P^2,\mathcal O_K)\to{\lim}^1_{\mathcal P^{\mathrm{op}}}\mathfrak F\to0,\qquad H^b(h_P^2,\mathcal O_K)\simeq{\lim}^{b+1}_{\mathcal P^{\mathrm{op}}}\mathfrak F\quad(b\ge1).$$
@@ -1640,18 +1641,40 @@ En particulier,
 
 ### 31.5 Ce que cela change, et ce qui reste
 
-- **Les deux conditions qui restent pour $H^2$ sur $\mathbb A^1$** portent maintenant sur un seul système de $\mathcal P$, $\mathfrak F=(F\,A_\tau(V))_{(V,F)}$. Ce sont la nullité de ${\lim}^1$ (pour (A)) et celle de ${\lim}^2$ (pour $E_1^{1,1}$). Les §§ 27–29 en étaient la restriction aux $\mathcal P_U$.
+- **Ce que le système $\mathfrak F=(F\,A_\tau(V))_{(V,F)}$ contrôle.** *(Corrigé au § 32, point 1.)*
+  - (ii) est ramenée à ${\lim}^2\mathfrak F=0$, condition suffisante, pas nécessaire.
+  - ${\lim}^1\mathfrak F=0$ équivaut à (A) pour $h_P^2$. C'est une étape vers (i), pas (i) : $E_2^{2,0}$ demande aussi l'analogue de (A) pour $h_P^3$, puis l'analyticité (a) de la primitive formelle (§ 4). Et ${\lim}^1\mathfrak F=0$ n'est pas connu comme nécessaire pour $H^2=0$. Les §§ 27–29 en étaient la restriction aux $\mathcal P_U$.
 - **Les objets à pôles** du § 22 entrent dans $\mathcal P$ au-dessus des petits ouverts. Ils n'empêchent pas la réduction, car l'algèbre du tube vit au-dessus de $\mathbb A^1$ grâce à la cofinalité de $\pi$.
 - **Ce qui reste ouvert.** La nullité de ${\lim}^1$ et ${\lim}^2$ de $\mathfrak F$. Ni Mittag-Leffler ni la filtrance ne s'appliquent : $\mathcal P$ n'est pas filtrant, et même ses fibres $\mathcal P_V$ n'ont pas de partie dénombrable cofinale (§ 27.4).
-- **Le cas de $h_P^{n+1}$**, $n\ge2$, se traiterait de même, avec des objets principaux à $n$ variables $w_1,\dots,w_n$ et des idéaux engendrés par des $w_i^{N}-ph_i$. Ce n'est pas fait.
+- **Le cas de $h_P^{n+1}$**, $n\ge2$, devrait se traiter de façon analogue, mais pas à l'identique : le noyau de $A_\tau^{(n)}\to\Pi$ est l'idéal $(F_1,\dots,F_n)$, qui n'est plus principal ; l'ordre est l'inclusion d'idéaux ; et la division successive demande chaque $F_i$ distingué en $w_i$ alors que les $h_i$ dépendent de tous les $w_j$. La cofinalité, elle, passe. Objets principaux *(Corrigé au § 32, point 8.)*, à $n$ variables $w_1,\dots,w_n$ et des idéaux engendrés par des $w_i^{N}-ph_i$. Ce n'est pas fait.
 
 ### 31.6 Bilan
 
 | | état |
 |---|---|
-| $\mathcal P$ (objets principaux sur tous les ouverts) cofinal dans $C'$ | établi (rétraction sur l'ouvert de l'objet) |
+| $\mathcal P$ (objets principaux sur tous les ouverts) cofinal dans $C'$ | établi sous (MW) (§ 23), via le § 27.2 (rétraction sur l'ouvert de l'objet) |
 | $\pi : \mathcal P\to\mathcal O$ cofinal ; $R\lim\pi^*G=G(\mathbb A^1)$ | établi |
 | $\Gamma(h_P^2)/A_\tau(\mathbb A^1)\simeq\lim^1\mathfrak F$ ; $H^b(h_P^2)\simeq\lim^{b+1}\mathfrak F$ ($b\ge1$) | établi |
-| (A) $\iff\lim^1\mathfrak F=0$ ; $E_1^{1,1}\simeq\lim^2\mathfrak F$ | établi |
+| (A) $\iff\lim^1\mathfrak F=0$ ; $E_1^{1,1}\simeq\lim^2\mathfrak F$ | établi, sous (MW) et la division de Grosse-Klönne 1.3 (i) (§ 29 ; preuve chez Güntzer, non lue) *(Corrigé au § 32, point 4.)* |
 | nullité de $\lim^1\mathfrak F$, $\lim^2\mathfrak F$ | **ouvert** |
 | condition (ii) | **ouverte**, ramenée à $\lim^2\mathfrak F=0$ (suffisant) |
+
+## 32. Relecture adverse du § 31
+
+*Même jour. La relecture est faite par une autre instance de la même machine. Opus 5.5, vérifié par personne.* **Aucune erreur n'invalide le théorème du § 31.4.** Les deux cofinalités vont dans le bon sens, la rétraction est correcte, et l'application de la suite longue est bien la substitution de (A). Les corrections sont faites sur place (« Corrigé au § 32, point n »).
+
+1. **Surénoncé (§ 31.5).** Le texte présentait ${\lim}^1\mathfrak F=0$ et ${\lim}^2\mathfrak F=0$ comme « les deux conditions qui restent pour $H^2$ ». Or (A) pour $h_P^2$ n'est pas la condition (i) : $E_2^{2,0}$ demande aussi (A) pour $h_P^3$ et l'analyticité (a) de la primitive (§ 4). Et ${\lim}^2\mathfrak F=0$ est seulement suffisant pour (ii). Corrigé.
+2. **Lacune mineure : compatibilité de $\rho$ aux changements d'ouvert.** Le renvoi à la continuité ne couvrait pas les séries à coefficients dans $K$. L'argument est maintenant algébrique, par la division. On a ajouté la définition du préfaisceau $V\mapsto A_\tau(V)$.
+3. **Citation.** L'énoncé utilisé n'est pas le théorème A sur les nerfs, mais la cofinalité des limites homotopiques (Bousfield–Kan, XI.9.2, cité de mémoire, non vérifié). La même remarque vaut pour le § 27.2.
+4. **Dépendances.** Le tableau du § 31.6 indique maintenant qu'il repose sur (MW) et sur la division de Grosse-Klönne, dont la preuve est chez Güntzer, non lue.
+5. **Rédaction (§ 31.1).** Renvoi aux §§ 27.1–27.2, existence de la flèche par faible complétude, notation $F|_{V''}$, couples et sous-catégorie pleine.
+6. **Rédaction (§ 31.4).** On justifie que $\lim\mathfrak F$ s'injecte dans $\bigcap_FF\,A_\tau(\mathbb A^1)$.
+7. **Cohérence.** Le chapeau du § 27 et le § 27.5 renvoient maintenant au § 31.
+8. **$h_P^{n+1}$.** « Se traiterait de même » devient « devrait se traiter de façon analogue », avec les différences : idéaux non principaux, ordre par inclusion, division successive.
+
+**Confirmé par la relecture.**
+- Les flèches vers $\Pi_{V,F}$, leur unicité, et le sens de l'ordre sur $\mathcal P$ ; la non-filtrance par $T_1$ et $T_2$.
+- La contractilité de $T/\mathcal P$ et de $V/\pi$, et le sens des catégories $u\downarrow j$.
+- $R\lim_{\mathcal O^{\mathrm{op}}}G=G(\mathbb A^1)$.
+- La suite exacte longue, $\Gamma(C')=\Gamma(h_P^2)$ et $H^b(C')=E_1^{1,b}$.
+- $A_\tau(\mathbb A^1)$ est l'algèbre de (A) au § 6, et l'application est la substitution, y compris sur les objets à pôles.
