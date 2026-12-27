@@ -978,7 +978,7 @@ export const THREADS: Thread[] = [
     id: "teichmuller-long-march",
     title: "Teichmüller and the Long March",
     intro:
-      "This thread starts from the exact sequence 0 → ℤ^I → TS → T → 𝔖_I → 1 (132, 1974). It passes through the « operations » on maps (138) and the « variant » π₁ of the trinion and the equivariant trivialisation exponents (146, June 1978). Then come the equivariant Picard group of U₀,₃ (140-1), the Spring 81 exercise (145), the weightings of triangulations (144) and the Galois–Teichmüller category (142). The thread continues with anabelian faithfulness and the specialisation of cusps (149), the class of M₁,₁ over ℤ (147), and ends on the multimarked Teichmüller groupoid and the chart of special structures of M₀,₅ (148, October-November 1983). The readings of folders 142 to 149 almost all refer to 141 and 145.",
+      "This thread starts from the exact sequence 0 → ℤ^I → TS → T → 𝔖_I → 1 (132, 1974). It passes through the « operations » on maps (138) and the « mixte » (mixed) π₁ of the trinion and the equivariant trivialisation exponents (146, June 1978). Then come the equivariant Picard group of U₀,₃ (140-1), the Spring 81 exercise (145), the weightings of triangulations (144) and the Galois–Teichmüller category (142). The thread continues with anabelian faithfulness and the specialisation of cusps (149), the class of M₁,₁ over ℤ (147), and ends on the multimarked Teichmüller groupoid and the chart of special structures of M₀,₅ (148, October-November 1983). The readings of folders 142 to 149 almost all refer to 141 and 145.",
     steps: [
       { id: "132-teichmuller-boundary-sequence" },
       {
@@ -993,7 +993,7 @@ export const THREADS: Thread[] = [
         id: "146-variant-pi1-trinion",
         from: {
           sentence:
-            "The « variant » fundamental group of the trinion, an extension of 𝔖_I by ℤ^I, redoes the sequence of step 1 on three points. (Same object: ℤ^I and 𝔖_I; the pairing is the edition's.)",
+            "The « mixte » (mixed) fundamental group of the trinion, an extension of 𝔖_I by ℤ^I, redoes the sequence of step 1 on three points. (Same object: ℤ^I and 𝔖_I; the pairing is the edition's.)",
           basis: "edition",
         },
       },
