@@ -22,6 +22,7 @@
 %
 % Dating copied verbatim from src/content/catalogue.ts.
 
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — read again on the facsimile (#145), not checked by a reader. Pp. 35, 37, 39: Lemmas 1 to 3; the hypothesis of Lemma 1 is read. See docs/review/revision-145/146.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -227,20 +228,20 @@ Q \arrow[r, bend left=40, "\mu'"] \arrow[r, bend left=15, "\mu"'] & Q^\vee \arro
 \section{Lemmes sur les homotopies linéaires}
 
 \page{35}
-\textbf{Lemme 1.} Soit $\overrightarrow{[x,y]}$ un \uncertain{segment orienté} \struck{\ill{} tel que la droite \ill{}} \struck{$\Delta$ \ill{} droite \ill{} qui \ill{}} $\Delta_0$ \ill{}, \uncertain{orienté}, \uncertain{ne contienne pas l'origine}, \struck{\ill{} $x, y$, on suppose que} \ill{} \uncertain{orientation} \ill{} de $\Delta$ \struck{\ill{}} (tel que l'orientation de $\Delta$ \uncertain{induite} \uncertain{par la} \ill{} \uncertain{aille} de $x$ vers $y$).
+\textbf{Lemme 1.} Soit $\overrightarrow{[x,y]}$ un segment \struck{\ill{}} orienté, tel que la droite $\Delta_0$ d'appui \struck{\ill{}} \struck{$\Delta$ une droite hom.\ qui ne contient pas $x, y$, on suppose que} ne contienne pas l'origine, d'où une orientation $\omega$ de $V$ \struck{\ill{}} (tel que l'orientation de $\Delta_0$ \uncertain{déduite} par le ½ plan contenant $0$ \add{soit} \struck{\ill{}} de $x$ vers $y$).
 \note{les premières lignes du lemme sont plusieurs fois reprises et biffées ; on n'en donne que ce qui se lit.}
 
-Soit $\Delta$ une droite \uncertain{horizontale} \struck{\ill{}} telle que $\Delta\cap\{x,y\} = \emptyset$. Considérons
+Soit $\Delta$ une droite homogène \add{de $V$} \struck{\ill{}} telle que $\Delta\cap\{x,y\} = \emptyset$. Considérons
 \[
-f_{x,y}(s,t) = (1-s)\,\varphi_\omega\,\ell_{y,x}(t) + s\,\ell_{y,x}(t),
+f_{x,y}(s,t) = (1-s)\,\varphi_\omega\,\Re\,\ell_{y,x}(t) + s\,\ell_{y,x}(t),
 \]
-qui, pour $t$ fixé, parcourt le segment $\varphi_\omega\ell_{y,x}(t) : \ell_{y,x}(t)$. Alors $f_{x,y}([0,1]\times[0,1])$ ne rencontre pas $\Delta_{\mathbb C}$.
+qui, pour $t$ fixé, parcourt le segment joignant $\varphi_\omega\,\Re\,\ell_{y,x}(t)$ à $\ell_{y,x}(t)$. Alors $f_{x,y}([0,1]\times[0,1])$ ne rencontre pas $\Delta_{\mathbb C}$.
 
 \marginal{$\ell_{y,x}(t) = \frac{x+y}{2} + e(t)\frac{x-y}{2}$, \quad $e(t) = \exp i\pi t$.}
-\marginal{$L_{y,x}(t) = \uncertain{(1-t)x + ty}$}
+\marginal{$L_{y,x}(t) = (1-t)x + ty$}
 \note{en marge gauche, une note oblique de plusieurs lignes, en partie biffée, commençant par « ici » : illisible.}
 
-\textbf{Corollaire.} Si $x, y\in V^{**}$ \struck{\ill{}} (cf. \ill{}) \uncertain{i.e.} $x, y$ correspondent à \ill{} de $\Sigma^*$) dans $\Pi_1 V^{**}$, \ill{} :
+\textbf{Corollaire.} Si $x, y\in V^{**}$ \struck{\ill{}} (et $x, y$ non homothétiques, i.e.\ $x, y$ correspondent à des pts diff.\ de $\Sigma^*$), alors on a commutativité dans $\Pi_1 V^{**}$ :
 
 \begin{tikzcd}[column sep=huge, row sep=large]
 x \arrow[r, "\ell_{y,x}"] \arrow[d, leftrightarrow, "L_{x,\varphi_\omega(x)}"'] & y \arrow[d, leftrightarrow, "L_{y,\varphi_\omega(y)}"] \\
@@ -248,30 +249,29 @@ x \arrow[r, "\ell_{y,x}"] \arrow[d, leftrightarrow, "L_{x,\varphi_\omega(x)}"'] 
 \end{tikzcd}
 
 \[
-\varphi_\omega(\ell_{y,x}) = \ell_{\varphi_\omega(y),\varphi_\omega(x)}
+\varphi_\omega(\uncertain{L_{y,x}}) = L_{\varphi_\omega(y),\varphi_\omega(x)}
 \]
-\note{les flèches verticales ont une tête à chaque bout sur la page.}
+\note{la dernière égalité est l'étiquette de la flèche du bas ; la lettre surchargée, avant $y,x$, est $L$ ou $\ell$, et le chemin de droite est un $L$, un segment ($\varphi_\omega$ est $\mathbb R$-linéaire : l'image du segment $L_{y,x}$ est un segment). Les flèches verticales ont une tête à chaque bout sur la page.}
 
 \page{37}
 \textbf{Lemme 2} (trivial). \struck{\ill{}} Posons, pour $x, y\in V$ et un chemin $\ell : x\to y$ dans $V$,
 \[
-g(s,t) = \text{\struck{$1$}}\ (1-s)\,\varphi_\omega\,\ell(t) + s\,\ell(t).
+g(s,t) = \text{\struck{$1$}}\ (1-s)\,\varphi_\omega\,\ell(t) + \ell(t).
 \]
-\note{le facteur $s$ du second terme ne se distingue pas nettement ; on le lit par analogie avec le lemme 1.}
+\note{le second terme est $\ell(t)$, sans le facteur $s$ que porte la formule du lemme 1. Il faut $s\,\ell(t)$ : c'est à cette condition que $\Re\, g = \ell$, comme il est dit deux lignes plus bas.}
 Soit $\Delta$ une droite de $V$ telle que \struck{$\ell[0,1]$} $|\ell|\cap\Delta = \emptyset$. Alors $g([0,1]\times[0,1])\cap\Delta_{\mathbb C} = \emptyset$.
 En effet, $\Re\, g([0,1]\times[0,1]) = |\ell|$, et $\Re\,\Delta_{\mathbb C} = \Delta$.
 
-\textbf{Corollaire.} \struck{\ill{}} Si $\ell$ est un chemin dans $V^{**}$, \ill{} \uncertain{commutatif} dans \ill{} :
+\textbf{Corollaire.} \struck{\ill{}} \struck{Si} $\ell$ est un chemin de $V^{**}$, on a commutativité dans :
 
 \begin{tikzcd}[column sep=huge, row sep=large]
 \varphi_\omega(x) \arrow[r, "\varphi_\omega(\ell)"] \arrow[d, "L_{x,\varphi_\omega(x)}"'] & \varphi_\omega(y) \arrow[d, "L_{y,\varphi_\omega(y)}"] \\
 x \arrow[r, "\ell"] & y
 \end{tikzcd}
 
-\textbf{Lemme 3} ($\pm$ trivial). $|\ell_{y,x}|\cap\Delta_{\mathbb C} = \emptyset$ pour \uncertain{toute} droite $\Delta$ qui ne rencontre pas $\{x,y\}$.
-\note{sous « Lemme 3 », une ligne courte entre parenthèses, illisible.}
+\textbf{Lemme 3} ($\pm$ trivial). $|\ell_{y,x}|\cap\Delta_{\mathbb C} = \emptyset$ pour tte droite $\Delta$ \add{(\uncertain{hom.\ ou non})} qui ne rencontre pas $\{x,y\}$.
 
-Car on a $\Re\,\ell_{y,x} = [x,y]$, \ill{} \ill{} $|\ell_{y,x}|\cap\Delta_{\mathbb C}\neq\emptyset$ \uncertain{pour} \ill{} ($\Delta\cap\{x,y\} = \emptyset$) \uncertain{donc} $\Delta\cap[x,y]\neq\emptyset$, \ill{}, $\Delta\cap[x,y] = \{a\}$, $a\neq x,y$, \ill{}, $a = \Re\,\ell_{x,y}(t)$, \uncertain{avec} $t\neq 0,1$ ; \uncertain{alors} $\operatorname{Im}\ell_{x,y}(t) = (\sin t)\,\frac{y-x}{2}$ dans \ill{} $y - x\in$ \ill{} \ill{} $\Delta$ \ill{} $x, y\in\Delta$ \ill{}.
+Car comme $\Re\,\ell_{y,x} = [x,y]$, on ne peut avoir $|\ell_{y,x}|\cap\Delta_{\mathbb C}\neq\emptyset$ \uncertain{que si} $\Delta\cap[x,y]\neq\emptyset$, donc (comme $\Delta\cap\{x,y\} = \emptyset$) $\Delta\cap[x,y] = \{a\}$, $a\neq x,y$, mais on aurait alors \struck{\ill{}} $a = \Re\,\ell_{x,y}(t)$, avec $t\neq 0,1$ ; $\operatorname{Im}\ell_{x,y}(t) = (\sin t)\,\frac{y-x}{2}$, donc $y - x\in$ espace vect.\ des translations de $\Delta$, donc $x, y\in\Delta$, absurde.
 \note{le $\sin t$ (sans le facteur $\pi$ de $e(t) = \exp i\pi t$, page 35) est lu tel qu'écrit.}
 
 \page{39}
@@ -290,10 +290,10 @@ Alors pour toute droite hom. $\Delta$ de $V$ telle que $x\notin\Delta$, on a
 \[
 h([0,1]\times[0,1])\cap\Delta_{\mathbb C} = \emptyset.
 \]
-En effet, $h(s,t)\in\Delta_{\mathbb C}$ $\Longleftrightarrow$ $(1-s)\varphi(x) + s x\in\Delta_{\mathbb C}$ $\Longrightarrow$ $(1-s)x + s x\in\Delta$ i.e. $x\in\Delta$ \uncertain{pour} \ill{} $\Re$.
-\note{dans la définition de $h$, un premier essai est biffé et illisible ; à la dernière ligne, l'implication passe à la partie réelle ; le mot qui précède $\Re$ est illisible.}
+En effet, $h(s,t)\in\Delta_{\mathbb C}$ $\Longleftrightarrow$ $(1-s)\varphi(x) + s x\in\Delta_{\mathbb C}$ $\Longrightarrow$ $(1-s)x + s x\in\Delta$ i.e. $x\in\Delta$ (\uncertain{passant} à $\Re$).
+\note{dans la définition de $h$, un premier essai est biffé et illisible ; « passant à $\Re$ » est écrit sous le signe $\Longrightarrow$ : on prend les parties réelles.}
 
-\textbf{Corollaire.} \uncertain{Le} \ill{} \uncertain{commutatif} dans $\Pi_1 V^{**}$, si $x\in V^{**}$ :
+\textbf{Corollaire.} On a commutativité dans $\Pi_1 V^{**}$, si $x\in V^{**}$ :
 
 \begin{tikzcd}[column sep=huge, row sep=large]
 \varphi_\omega(x) \arrow[r, "\ell_{\varphi_\omega(x)}"] \arrow[d, "L_{x,\varphi_\omega(x)}"'] & -\varphi_\omega(x) \arrow[d, "L_{-x,\varphi_\omega(x)}"] \\
