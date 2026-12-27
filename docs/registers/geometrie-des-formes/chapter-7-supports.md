@@ -10,7 +10,8 @@ this mouture, the Théorème-Scholie, pp. 3–37 and 84–98), `Grothendieck/Ord
 spécial), `Grothendieck/Order/Folder156_234.lean` (7.15 sufficiency, 7.1 converse refuted),
 `Grothendieck/Order/Folder156_7Answers.lean` (At D from At L 2 + At L 3, the hypothesis of
 Lemme 1 of p. 25, statements of pp. 8–20), `Grothendieck/Order/Folder156_7Finish.lean` (7.42–7.46,
-7.49–7.53, 7.58).
+7.49–7.53, 7.58), `Grothendieck/Order/Folder156_7Points.lean` (7.27–7.28 for a realisation by
+points).
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -490,7 +491,18 @@ satisfies At L 1–At L 3, At CL, At D, and the orthomodular law fails in its su
 **7.27 — Lemme (p. 99).** For a subdivision $F \preccurlyeq X$ of a multistrate, $X^\circ$ is
 the supremum, in the supports, of the $X'^\circ$, $X'$ the interior strates of $F$.
 **Lean:** `Atelier.Lemme99`, `Atelier.Lemme99Int`, `Atelier.Subdiv`, `Atelier.interiorStrates`,
-`Atelier.ombIntM`, `lemme99_false`, `N9`, `D9` in `Grothendieck/Order/Folder156_7Supports.lean`. Status: *refuted*. False with
+`Atelier.ombIntM`, `lemme99_false`, `N9`, `D9` in `Grothendieck/Order/Folder156_7Supports.lean`;
+`Atelier.SubdivPts`, `Atelier.lemme99_points`, `Atelier.img_subset_of_ll`,
+`Atelier.exists_lieu_mem` in `Grothendieck/Order/Folder156_7Points.lean`. Status: *corrected*
+(#234). For a realisation by points, the setting where the page stops, it holds:
+`lemme99_points`, with `Supp¹_P`, `Supp²_P` (p. 80), At L 2, At L 3 and $F \preccurlyeq X$ read
+as $F \ll X$, $\vert F \vert = \vert X \vert$ (p. 100), for $X^\circ = \mathrm{Supp}\,
+\mathrm{omb}(X)^\circ$ (p. 99). Conditions (i)$_\mathcal{M}$ and (v)$_\mathcal{M}$ of p. 73 follow
+from these (`img_subset_of_ll`, `exists_lieu_mem`). Our proof: a point of an interior lieu $V$ of
+$X$ lies in $\vert F \vert$, hence in $\vert w \vert$ for a lieu $w$ interior to the least strate
+$X'$ of $F$ above it (At 6); if $X' \mathring{\ll} X$ it is in $\vert \mathrm{omb}(X')^\circ
+\vert$, otherwise $w$ is interior to a strate of $X$ other than $X$ and At L 3 makes $V \parallel
+w$. For ateliers, without a realisation, it is false with
 either reading of $X^\circ$ (the $\mathrm{Supp}\,\mathrm{omb}(X)^\circ$ of p. 99, or the
 $X^\circ$ of p. 89). The counterexample is the atelier $\Phi$ of a nine-element ML datum
 (`N9`, `D9`), with At L 1–At L 3, At CL, At D: $X_1 < X$, $Q < P$, $P \ll X$, $Q \ll X_1$, lieux
@@ -500,17 +512,20 @@ $y$ interior to $X$ and $u$, $p$, $q$, $z$; the disjunctions $u \parallel y$, $u
 \{\tilde p\}$, but $\tilde y \in \tilde X^\circ$, and $\tilde z$ is disjoint from $\tilde p$
 but not from $\tilde y$. $F \preccurlyeq X$ is encoded as $F \ll X$ with the same support (p. 100,
 `Atelier.Subdiv`). The page proves $\supset$, reduces $\subset$ to lieux and to points, and stops;
-it checks the lemma only on a realisation by points, and that version is not settled. The
+it checks the lemma only on a realisation by points, and that version holds (above). The
 witness is degenerate in one respect: $F = \tilde P \preccurlyeq \tilde X$ holds because the
 cosupports of $\tilde P$ and $\tilde X$ are both empty ($\tilde z$ meets $\tilde q$, $\tilde u$,
 $\tilde y$), so « same support » carries no information there. The definition of p. 100 is met
-as written; the author's intended reading by points ($\vert F \vert = \vert X \vert$) is not
-tested by it.
+as written; the reading by points ($\vert F \vert = \vert X \vert$) is not tested by it, and
+by `lemme99_points` this atelier has no realisation by points with $\vert \tilde P \vert =
+\vert \tilde X \vert$.
 
 **7.28 — Corollaire (p. 100).** If $Z$ is disjoint from all $\mathrm{omb}(X')^\circ$, $X'$ the
 interior strates of $F$, it is disjoint from $\mathrm{omb}(X)^\circ$.
-**Lean:** `Atelier.Cor100`, `lemme99_false` in `Grothendieck/Order/Folder156_7Supports.lean`. Status: *refuted*. The same
-counterexample ($Z = \tilde z$).
+**Lean:** `Atelier.Cor100`, `lemme99_false` in `Grothendieck/Order/Folder156_7Supports.lean`;
+`Atelier.cor100_points` in `Grothendieck/Order/Folder156_7Points.lean`. Status: *corrected*
+(#234). For a realisation by points it holds, under the hypotheses of 7.27
+(`cor100_points`). For ateliers it is refuted by the same counterexample ($Z = \tilde z$).
 
 **7.29 — Proposition 1 (pp. 101–103).** In a magasin spécial, $X \parallel Y$ iff all their
 strates are pairwise interiorly disjoint.
@@ -607,8 +622,8 @@ even with divisibility, in the same magasin `N6`.
 | 7.25 | 93–95 | Lemme 4 | At D | `Atelier.lemme4_95` | proved | His proof; needs `Y′ ≪ Y` on p. 95. |
 | 7.60 | 97 | Lemmes 1 and 2 | formal lemma | `lemme97_1`, `lemme97_2` | proved | His proofs. |
 | 7.26 | 97 | Lemme 3 | symmetric relation; At L 1–3 | `path_lemma3_false`, `lemme3_97_false_atelier` | refuted | Refuted on p. 98 by the author. At L 1 does not restore it (`lemme3_97_false_atelier`). |
-| 7.27 | 99 | Lemme | At L 1–3, At CL, At D | `lemme99_false`, `Atelier.Lemme99`, `Atelier.Lemme99Int` | refuted | False for ateliers, either `X°`: nine-element ML datum. The realisation-by-points version is not settled. |
-| 7.28 | 100 | Corollaire | At L 1–3, At CL, At D | `lemme99_false`, `Atelier.Cor100` | refuted | Same counterexample. |
+| 7.27 | 99 | Lemme | At L 1–3, At CL, At D | `lemme99_false`, `Atelier.Lemme99`, `Atelier.Lemme99Int`, `Atelier.lemme99_points` | corrected | False for ateliers, either `X°`: nine-element ML datum. Holds for a realisation by points (Supp¹_P, Supp²_P, $\vert F \vert = \vert X \vert$) under At L 2, At L 3 (#234). |
+| 7.28 | 100 | Corollaire | At L 1–3, At CL, At D | `lemme99_false`, `Atelier.Cor100`, `Atelier.cor100_points` | corrected | Same counterexample; holds for a realisation by points, as 7.27 (#234). |
 | 7.29 | 101–103 | Proposition 1 | Mag 5″ | `MagSpec.prop1_103` | proved | « Tautologique ». |
 | 7.61 | 102 | Cor. de Mag 4″ | Mag 4″ | `MagSpec.io_of_compat` | proved | Compatible distinct elements are interiorly disjoint. |
 | 7.30 | 103–104 | Proposition 2 (?) | Mag 1″, 2″, 5″ | `MagSpec.prop2_103_mp`, `prop2_103_mpr_false` | corrected | `⇒` his proof. `⇐` false even with divisibility (`N6`). |
@@ -632,8 +647,9 @@ struck statements of pp. 7, 8 (Cor 1, Cor 2) and 44 stay out.
 3. **False** (7.26, p. 97). Refuted by the author himself on p. 98 (`path_lemma3_false`); At L 1
    does not restore it (`lemme3_97_false_atelier`).
 4. **False** (7.27, 7.28, pp. 99–100). The page proves one inclusion and checks the rest on a
-   realisation by points; for ateliers both fail (`lemme99_false`). The realisation-by-points
-   version is not settled.
+   realisation by points; for ateliers both fail (`lemme99_false`). For a realisation by points
+   with `Supp¹_P`, `Supp²_P` and $\vert F \vert = \vert X \vert$, both hold under At L 2, At L 3
+   (`Atelier.lemme99_points`, `Atelier.cor100_points`, #234).
 5. **False** (7.30, 7.32, pp. 103–105). The converse directions, wished for on the page, are
    false even with divisibility (`prop2_103_mpr_false`, `prop104_mpr_false`).
 6. **Misprint** (numbering, pp. 29–34). Page 29 calls the symmetry of $\parallel$ « ML 0 » and

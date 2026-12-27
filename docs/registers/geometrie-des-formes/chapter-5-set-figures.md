@@ -6,7 +6,7 @@ Lean: `Grothendieck/Order/Folder156_5.lean` (pp. 12–14, 38–48),
 (pp. 1–11 and the true parts of p. 31), `Grothendieck/Order/Folder156_5Contree.lean` (pp. 7–46:
 compatibility, refinement, subdivision, intersection, the Lemme of p. 40 for topological spaces,
 and the set model of the axioms C), `Grothendieck/Order/Folder156_234.lean` (point (d) of the
-Lemme of p. 40).
+Lemme of p. 40), `Grothendieck/Order/Folder156_5Weak.lean` (weak contractibility, p. 46).
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -227,7 +227,7 @@ of $S$.
 quotient of that of $\mathcal{J}$ ($\varphi^*$ surjective), then so for $\varphi$ (the conclusion is
 partly illegible).
 **Lean:** none. Status: *not formalised*: the conclusion is not read, and the quotients $I$, $I'$
-of the poset encoding are not built (as for 5.13).
+of the poset encoding are not built (5.13 is stated in the preorder encoding instead).
 
 **5.20 — Corollaire (p. 46, second).** (Ultra-topological case.) If $\varphi^*$ is surjective with
 0-connected fibres, so is $\varphi$.
@@ -246,12 +246,22 @@ strata; p. 24, NB.
 
 **5.13 — Corollaire (p. 46).** If the fibres $\varphi^{*-1}(J_{\le x})$ are weakly contractible,
 so are the $\varphi^{-1}(I_{\le x})$.
-**Lean:** `cor_p46` in `Grothendieck/Order/Folder156_5Contree.lean`. Status: *partial*. In the preorder encoding of
-`Folder156_5.lean` ($I$, $I'$ replaced by $S$ with $r$ and with `glue r T r₀`), for every property
-of preordered parts that depends only on the induced preorder and holds when the part has a
-greatest element. The page's step is the proof: over $x \notin J$ the fibre has the greatest
-element $x$. Weak contractibility and the quotients $I$, $I'$ need the homotopy theory of posets
-(nerves), which Mathlib does not have; not encoded.
+**Lean:** `cor_p46` in `Grothendieck/Order/Folder156_5Contree.lean`; `cor_p46_weak`,
+`WeaklyContractible`, `ultraTop`, `FaiblementContractile`, `faiblementContractile_congr`,
+`faiblementContractile_of_greatest`, `weaklyContractible_of_generic`,
+`weaklyContractible_separationQuotient_iff` in `Grothendieck/Order/Folder156_5Weak.lean`.
+Status: *proved* (#234). In the preorder encoding of `Folder156_5.lean` ($I$, $I'$ replaced by
+$S$ with $r$ and with `glue r T r₀`). The page is in the ultra-topological case, so « faiblement
+contractile » is read on the spaces: the part with the ultra-topology of its preorder (open sets
+closed upwards, `ultraTop`) is non-empty and every map from a sphere $S^n$ extends to the ball
+(`WeaklyContractible`, equivalently path-connected with trivial homotopy groups). It depends only
+on the induced preorder, and a part with a greatest element is weakly contractible, its greatest
+element lying in every non-empty open set (`faiblementContractile_of_greatest`); `cor_p46`, the
+page's step (over $x \notin J$ the fibre has the greatest element $x$), then gives the
+statement. The passage to the ordered quotients $I$, $I'$ does not change weak contractibility:
+it is the Kolmogorov quotient (`weaklyContractible_separationQuotient_iff`). For finite posets
+this is the weak contractibility of the nerve by McCord's theorem, not formalised; no nerve is
+needed.
 
 ## 4. Status table
 
@@ -269,7 +279,7 @@ element $x$. Weak contractibility and the quotients $I$, $I'$ need the homotopy 
 | 5.10 | 29 | Corollaire | admissible | `cor_p29`, `eq_trace`, `setFig_c6a` | proved | Not detailed on the page. |
 | 5.11 | 31 | Corollaire | admissible | `Sets.not_corP31`, `Sets.example1_p31`, `Sets.example2_p31`, `Sets.condB_iff_condC`, `Sets.condC_condD_iff`, `Sets.subd_extended` | corrected | b) ⇔ c) ⇔ d) ⇔ `F″ = F′` is false on two points. True: b) ⇔ c); c) ∧ d) ⇔ `F″ = F′`; the struck a). |
 | 5.12 | 40 | Lemme | topology | `glue_admits`, `le_glue`, `lemma_p40_a`, `lemma_p40_b`, `lemma_p40_c`, `lemma_p40_d`, `specRel_glueTop`, `specializationPreorder_glueTop`, `isClosed_glueTop_iff_downClosed` | proved | (a)–(c) for any topological space; (d): `glue` is the specialisation preorder of `glueTop`, and for Alexandrov `τ`, `τ′₀` its closed sets are the `glue`-down-closed parts (#255). |
-| 5.13 | 46 | Corollaire | finite posets | `cor_p46` | partial | In the preorder encoding, for properties holding with a greatest element. Weak contractibility not encoded (no nerves in Mathlib). |
+| 5.13 | 46 | Corollaire | finite posets | `cor_p46`, `cor_p46_weak`, `FaiblementContractile` | proved | In the preorder encoding; weak contractibility of the ultra-topological spaces (spheres extend to balls), invariant under the Kolmogorov quotient (#234). |
 | 5.14 | 13 | Prop. | sets | `sameComp_univ`, `not_C4` | refuted | `card L ≤ 1` half right; for two points `{L}` is alone in its component and `𝓜` is not connected, so C 4 is not automatic. |
 | 5.15 | 21 | Corollaire | admissible | `prop_p19` | proved | b) ⇔ b′) of 5.5. |
 | 5.16 | 23 | Corollaire | admissible | `raff_union` | proved | Used in 5.6. |
@@ -300,5 +310,6 @@ element $x$. Weak contractibility and the quotients $I$, $I'$ need the homotopy 
 8. **Gap, closed** (5.12 (d), pp. 40–41). The page states (d) without proof. That `glue` is the
    specialisation preorder of `glueTop` is proved by #255 (`specRel_glueTop`,
    `isClosed_glueTop_iff_downClosed`).
-9. **Gap** (5.13, p. 46). Weak contractibility is not encoded; only the page's step is
-   (`cor_p46`). Checked by hand.
+9. **Gap, closed** (5.13, p. 46). The page gives only the step to a greatest element; weak
+   contractibility is now encoded on the ultra-topological spaces and the Corollaire proved
+   (`cor_p46_weak`, #234).
