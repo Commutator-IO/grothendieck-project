@@ -81,8 +81,8 @@
 %     correct statement is Brown's groupoid van Kampen theorem, which is the
 %     page's own « résultat un peu plus général » with I_alpha = I cap T_alpha.
 %   - p. 86: Belyi needs the curve defined over a number field.
-%   - p. 114, (9): a^i_r : R^{i+1,i+2}_r -> R^{i+2,i+1}_r (the arc along the
-%     side opposite i, as (10) requires); then (12) is the boundary of the
+%   - p. 114, (9): a^i_r : R^{i+1,i+2}_r -> R^{i+2,i+1}_r, as (12), (16), (18)
+%     require (the page has the inverse arc); then (12) is the boundary of the
 %     truncated triangle, a loop at R^{01}_r.
 %   - p. 120, (21): A^{01}_r = (a^inf_{tau_0 r})^-1 Lambda'^1_r a^inf_r (the
 %     page's inverse on Lambda'^1_r does not compose).
@@ -105,6 +105,7 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — p. 52: the graph of the isomorphisms (30) is a triangular bipyramid (transcription corrected, #145), not an octahedron; named as the bipartite graph K_{2,3} it composes on.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145): p. 85 quoted as read; p. 89, I = f^-1(I_0) ∩ C(K) with I -> I_0 surjective as a hypothesis (was f^-1(I_0) ⊂ C(K)); p. 97, the second necessary condition, equal cardinals of the fibres of (51), added.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145), pp. 69-83, 91-93: p. 72 « le cas injectif » (was « la conjugaison »); p. 70 quoted as read; pp. 92-93, the lemma assumes the covering connected (margin of p. 92), and the remark on outer automorphisms added.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145), pp. 114-120: (9) of p. 114 is the same arc in the opposite direction (not an arc around a vertex); (16) of p. 117 without the struck exponent -1, checked as a loop; (15) with the prime on the second Lambda.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1677,12 +1678,12 @@ triangles partagent ce côté. Les arcs sont
 où $i + 1$, $i + 2$ sont les successeurs de $i$ dans l'ordre circulaire $(0,
 1, \infty)$ : $\lambda^i_r$ est la portion, intérieure à $r$, du petit cercle
 autour du sommet d'indice $i$, et $a^i_r$ longe le côté opposé à ce sommet, de
-sorte que $a^i_r = a^i_{\tau_i(r)}$ (10)\footnote{La page écrit (9) $a^i_r :
-R^{i+1,i}_r \to R^{i+1,i+2}_r$ (lecture surchargée), qui serait un arc autour
-du sommet d'indice $i + 1$, comme $\lambda^{i+1}$, et rendrait (10) et (12)
-incohérentes. L'arc le long du côté opposé au sommet $i$ est ce qu'exige
-(10), et ce que dit le texte : les $a^i_r$ « entourent » le milieu du repère
-« en formant un contour fermé dans le sens défini par l'orientation de $r$ ».}.
+sorte que $a^i_r = a^i_{\tau_i(r)}$ (10)\footnote{La page écrit (9) $a^i_r : R^{i+2,i+1}_r \to R^{i+1,i+2}_r$
+(premier exposant surchargé) : le même arc, parcouru en sens inverse. C'est le
+sens que dit le texte — les $a^i_r$ « entourent » le repère « en formant un
+contour fermé dans le sens de l'orientation de $r$ », et le bord de l'hexagone
+se lit alors $\lambda^0, a^1, \lambda^\infty, a^0, \lambda^1, a^\infty$. Mais
+(12), (16) et (18) demandent le sens opposé, retenu ici.}.
 Le triangle tronqué est un hexagone, dont le bord donne la relation
 \[
 (12)\qquad \underbrace{(\lambda^0_r)^{-1} a^1_r}_{b^\infty_r}\ \underbrace{(\lambda^\infty_r)^{-1} a^0_r}_{b^1_r}\ \underbrace{(\lambda^1_r)^{-1} a^\infty_r}_{b^0_r} = 1 ,
@@ -1714,8 +1715,7 @@ d'une carte. On introduit les « rotations d'un double cran »
 qui font le tour du sommet d'indice $i$ à travers deux triangles, et
 satisfont $\Lambda^i_r\Lambda^i_{\tau_{i+1}(r)} = 1$,
 $\Lambda'^i_r\Lambda'^i_{\tau_{i-1}(r)} = 1$ (14) — des relations de
-redondance\footnote{Vérifié sur (13) ; les indices $\tau_{i\pm 1}$ sont lus
-avec hésitation.}.
+redondance\footnote{Vérifié sur (13).}.
 
 \pagerange{117}{120}
 \subsection*{Présentations réduites (pages 117 à 120)}
@@ -1723,16 +1723,17 @@ avec hésitation.}.
 En éliminant les sommets sur les côtés de type $1$ (joignant un sommet et un
 centre de face) et les arcs $a^1_r$ qui les joignent, on garde les $R^{ij}_r$
 avec $1 \in \{i, j\}$, les arcs $\lambda^1_r$, $\Lambda^0_r$,
-$\Lambda^\infty_r$, $a^0_r$, $a^\infty_r$, les relations de redondance (14), et
+$\Lambda'^\infty_r$, $a^0_r$, $a^\infty_r$, les relations de redondance (14), et
 une relation par quadrilatère $r \cup \tau_1(r)$ :
 \[
-(16)\qquad \Lambda'^\infty_{\tau_1(r)}\,(\beta^1_{\tau_1(r)})^{-1}\,\Lambda^0_r\,(\beta^1_r)^{-1} = 1, \qquad \beta^1_r = a^0_r(\lambda^1_r)^{-1}a^\infty_r ,
+(16)\qquad \Lambda'^\infty_{\tau_1(r)}\,\beta^1_{\tau_1(r)}\,\Lambda^0_r\,(\beta^1_r)^{-1} = 1, \qquad \beta^1_r = a^0_r(\lambda^1_r)^{-1}a^\infty_r ,
 \]
 stable par $r \mapsto \tau_1(r)$, de sorte qu'on peut se borner, si $X$ est
 orientable, aux repères d'une orientation\footnote{Une première version de
-(16) est barrée. L'exposant de la première parenthèse est surchargé, lu $-1$
-avec hésitation ; on rapporte la relation sans l'avoir reconstruite pas à
-pas. La marge propose de voir le résultat comme une décomposition en « hexagones », les sommets de type $1$ étant arrondis.}.
+(16) est barrée. Un exposant $-1$ de $\beta^1_{\tau_1(r)}$ est biffé sur la
+page, à juste titre : composé de droite à gauche, le produit part de
+$R^{\infty,1}_r$, passe par $R^{0,1}_r$, $R^{0,1}_{\tau_1(r)}$ et
+$R^{\infty,1}_{\tau_1(r)}$, et revient à $R^{\infty,1}_r$. La marge propose de voir le résultat comme une décomposition en « hexagones », les sommets de type $1$ étant arrondis.}.
 
 En ne gardant que les arcs $a^\infty_r$ et les sommets $R^{0,1}_r$,
 $R^{1,0}_r$ qu'ils joignent, avec les doubles crans autour des sommets de type
@@ -1751,8 +1752,8 @@ $R^{0,1}_r$, on obtient un groupoïde libre engendré par
 \]
 avec les seules relations de redondance $\Lambda^0_r\Lambda^0_{\tau_1(r)} = 1$,
 $A^{0,1}_r A^{0,1}_{\tau_0(r)} = 1$ (22)\footnote{La page écrit
-$(\Lambda'^1_r)^{-1}$ au milieu de $A^{0,1}_r$ (définition surchargée, lue
-avec hésitation). Pour que le chemin se compose, il faut aller de $R^{1,0}_r$
+$(\Lambda'^1_r)^{-1}$ au milieu de $A^{0,1}_r$ (définition surchargée ;
+l'exposant se lit). Pour que le chemin se compose, il faut aller de $R^{1,0}_r$
 à $R^{1,0}_{\tau_0(r)}$, ce que fait $\Lambda'^1_r$ ; son inverse va dans
 l'autre sens.}. Au total, $10 = 1 + 3 + 3 + 3$ présentations, selon les
 ensembles de sommets retenus.
