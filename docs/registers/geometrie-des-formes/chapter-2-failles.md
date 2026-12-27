@@ -80,9 +80,12 @@ embedding (`Cone.isClosedEmbedding_map`).
 
 **2.3 — Lemme (p. 7).** For two lieux $C \neq D$ of a faille, distinct from its ends, $D$ is a
 lieu of $F_{B,C}$ iff $C$ is a lieu of $F_{A,D}$ (and symmetrically with $A$, $B$ exchanged).
-**Lean:** `lemme_p7`, `lieuInt_xSide_iff`, `swap_aux` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *partial*. Proved
-for the lieux of p. 4. For the lieux of p. 6 the regular immersion of $C$ in $X_{A,D}$ would follow
-from the locality of regular immersion (p. 2, NB (1)), not formalised. His decomposition $X =
+**Lean:** `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `swap_aux`, `regImm_local` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *partial*. Proved
+for the lieux of p. 4 (`lemme_p7`). For the lieux of p. 6, proved when $X/C$ and $X/D$ are
+Hausdorff (`lemme_p7_reg`), a separation the page does not state: the regular immersion of $C$
+in $X_{A,D}$ comes from the locality of regular immersion (p. 2, NB (1)), proved with $X/A$
+Hausdorff (`regImm_local`; from $X$ to an open $X' \supseteq A$ no hypothesis is needed,
+`regImm_of_relOpen`). His decomposition $X =
 X_{a,c} \sqcup_c X_{c,d} \sqcup_d X_{d,b}$, in the form: $C$ is a lieu of $F_{A,D}$ iff $C \subset
 U_{A,D}$ and $U_{A,C} \subset U_{A,D}$ (`lieuInt_xSide_iff`); the two sides of the lemma are then
 complementary inclusions of sides (`swap_aux`). The same locality NB (1) makes our reading of
@@ -111,27 +114,44 @@ with least element $A$ and greatest element $B$ (a); b), b′), c): dense, local
 ways (b), b′)), and c) dense — the structure of a segment of chapter I. NB (1): two lieux are
 disjoint iff $x < y$ or $y < x$, and then the lieux between them are those of $F_{x,y}$; NB (2):
 reversing the orientation reverses the order.
-**Lean:** `PropP9`, `PropP9Page`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_refl`,
-`lieuLe_antisymm`, `lieuLe_trans`, `prop_p9_a`, `nb1_p9`, `Cone.exists_level_subset`,
-`Cone.not_exists_level_subset_nat` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *partial*. `PropP9` is the
+**Lean:** `PropP9`, `PropP9Page`, `propP9_false`, `propP9Page_box_false`,
+`propP9Page_box_swap_false`, `propP9Page_cross_false`, `not_filtrantP9b_box`,
+`not_filtrantP9b'_box`, `not_denseP9c_cross`, `prop_p9_refl_antisymm_a`, `prop_p9_order_a`,
+`lieuLe_iff`, `lieuLe_trans`, `lieuLeReg_trans`, `nb1_p9`, `Cone.exists_level_subset`,
+`Cone.not_exists_level_subset_nat` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *refuted*. `PropP9` is the
 page's statement with its hypothesis, `∀ X A B, Faille X A B → PropP9Page X A B`; `PropP9Page`
-has the three order axioms (transitivity included) and a), b), b′), c). Proved: $\le$ is
-reflexive and antisymmetric and a) holds (`prop_p9_refl_antisymm_a`); for the lieux of p. 4 also
-transitivity, the explicit form ($C \le D$ iff $C = A$, $D = B$, $C = D$, or $C \subset U_{A,D}$
-and $U_{A,C} \subset U_{A,D}$, `lieuLe_iff`) and NB (1) (`nb1_p9`); NB (2) is the second conjunct of
-`lemme_p7` for interior lieux, so it holds for the lieux of p. 4. Not proved: b), b′), c), and
-transitivity for the lieux of p. 6. No
-proof on the page; the reading derives them from the Example of p. 6 (the boundaries of small
-conical neighbourhoods are lieux). What is missing (divergence 6): (1) the $V_t$ must form a
-fundamental system of neighbourhoods of the vertex — true for a compact base
-(`Cone.exists_level_subset`), false without it (`Cone.not_exists_level_subset_nat`, the cone on
-$\mathbb{N}$), so « compact » on p. 1 is needed; (2) the boundary $S_t$ must be a lieu, regularly
-immersed; (3) the locality of regular immersion (p. 2, NB (1)), for c) inside $F_{x,y}$ and for
-transitivity on the lieux of p. 6. (2) and (3) are not formalised; no counterexample.
+has the three order axioms (transitivity included) and a), b), b′), c). It is false
+(`propP9_false`): b), b′) and c) fail in finite graphs of the plane, for the lieux of p. 4 and for
+those of p. 6 (the regular immersions of the finite sets involved are proved, cones on finitely
+many points, `regImm_of_segments`).
+- b), b′): a square frame with a tail from $A$ (`boxX`). The lieu $x = \{(1,0), (3,0)\}$ is
+  disconnected, and its point $(3,0)$ joins $A$ only around the frame; the lieux $y$, $z$ above $x$
+  keep the upper and the lower way respectively, and no lieu lies strictly above $x$ and below both
+  (`box_no_common`; `not_filtrantP9b_box`, `propP9Page_box_false`; b′) by reversing the orientation,
+  `not_filtrantP9b'_box`, `propP9Page_box_swap_false`). It holds as well for the first definition of
+  the order of p. 8, $\mathcal{F}_C \subset \mathcal{F}_D$ (checked by hand).
+- c): a cross $[-2,2] \times \{0\} \cup \{0\} \times [-1,1]$ with ends $(-2,0)$, $(2,0)$
+  (`crsX`). The lieu $x = \{(-1,0), (0,1)\}$ holds the free end of the upper branch, the lieu
+  $y = \{(0,-1), (1,0)\}$ that of the lower one, $x < y$, and no lieu lies strictly between them:
+  it would meet the vertical branch and cut off a piece reaching neither end (`crs_no_between`;
+  `not_denseP9c_cross`, `propP9Page_cross_false`).
+The page asks lieux neither connected (p. 11 lists connectedness among the conditions one may add)
+nor without free ends. Proved: $\le$ is reflexive and antisymmetric and a) holds
+(`prop_p9_refl_antisymm_a`); for the lieux of p. 4 also transitivity, the explicit form ($C \le D$
+iff $C = A$, $D = B$, $C = D$, or $C \subset U_{A,D}$ and $U_{A,C} \subset U_{A,D}$, `lieuLe_iff`)
+and NB (1) (`nb1_p9`); for the lieux of p. 6, transitivity when the $X/C$ are Hausdorff
+(`lieuLeReg_trans`, `prop_p9_order_a`). NB (2) is the second conjunct of `lemme_p7` for interior
+lieux, so it holds for the lieux of p. 4. No proof on the page; the reading derives b), c) from the
+Example of p. 6 (the boundaries of small conical neighbourhoods are lieux), which the examples
+above defeat for an interior $x$. Open: b), b′) at the ends $x = A$, $x = B$ (the Example of p. 6
+itself), which needs (1) the $V_t$ to form a fundamental system of neighbourhoods of the vertex —
+true for a compact base (`Cone.exists_level_subset`), false without it
+(`Cone.not_exists_level_subset_nat`, the cone on $\mathbb{N}$), so « compact » on p. 1 is needed —
+and (2) the boundary $S_t$ to be a lieu, regularly immersed; (2) is not formalised.
 
 *Unlabelled, pp. 2–13 (not in the count).* Not formalised, with the reason:
-- p. 2, NB (1), locality of regular immersion: the missing tool of 2.3 and 2.4 (divergence 6).
-  NB (2), the case $A = \emptyset$: note that `RegImm X ∅` is false in Lean (it asks for a point of
+- p. 2, NB (1), locality of regular immersion: formalised with $X/A$ Hausdorff
+  (`regImm_local`, see 2.3); without separation not settled (divergence 6). NB (2), the case $A = \emptyset$: note that `RegImm X ∅` is false in Lean (it asks for a point of
   $A$), while NB (2) says the hypothesis holds for $A = \emptyset$; harmless, since p. 1 adds
   « non vide ». NB (3): see `review/transcriptions.md` (Book V's reading, « sous-espace modéré
   compact », is the true one). Margin NB (4), « $A$ ouvert ⇔ $a$ isolé ⇔ $S = \emptyset$ »
@@ -163,10 +183,15 @@ margin NB of p. 15 as Book V reads it, and makes the remark on bi-rives right as
 « si $A$ n'est pas ouvert, $\rho \neq \rho'$ » (« vide » in our transcription, « ouvert » on the
 facsimile; divergence 3).
 **Lean:** `toComp_injective`, `riv_one_eq_zero_iff` (also `toComp_mul`, `toComp_one`,
-`isOpen_toSpecSet`) in `Grothendieck/Order/Folder156_2.lean`. The bijectivity for $X$
-paracompact (Godement's theorem: R. Godement, *Topologie algébrique et théorie des faisceaux*,
-II, Théorème 3.3.1; G. Bredon, *Sheaf Theory*, 2nd ed., Theorem II.9.5; both for $A$ closed in
-$X$ paracompact, and the page's $A$ is closed, heading of p. 14) is not formalised. Nor are
+`isOpen_toSpecSet`) in `Grothendieck/Order/Folder156_2.lean`; `toComp_surjective`,
+`toComp_bijective`, `exists_local_rep` in `Grothendieck/Order/Folder156_2Godement.lean`. The
+bijectivity for $X$ paracompact (Godement's theorem: R. Godement, *Topologie algébrique et théorie
+des faisceaux*, II, Théorème 3.3.1; G. Bredon, *Sheaf Theory*, 2nd ed., Theorem II.9.5; both for
+$A$ closed in $X$ paracompact, and the page's $A$ is closed, heading of p. 14) is proved for $A$
+closed in $X$ paracompact Hausdorff (`toComp_bijective`): the fibres of $\tilde A$ are compact, an
+open and closed part of $\tilde A$ is locally the generating set of one function
+(`exists_local_rep`), and the pieces are glued over a locally finite shrunk refinement. Not
+formalised:
 p. 14, NB 1) $\mathrm{Riv}(A, X) \simeq \mathrm{Comp}(S_{A,X})$ for $A$ regularly immersed, and
 $\mathrm{Comp}(\tilde A) \simeq \Gamma(A, i_*\mathbb{F}_2)$. The proof separates distinct germs by an
 ultrafilter finer than the punctured neighbourhood filter, so no prime ideal theorem is invoked
@@ -178,15 +203,18 @@ separately.
 |---|---|---|---|---|---|---|
 | 2.1 | 5 | Proposition | faille a)–c) | `prop_p5` | proved | His proof, without contracting. d) not used. |
 | 2.2 | 6 | Lemme | closed parts meeting in `c` | `lemmeP6Page_false`, `lemme_p6` | corrected | False without `Z = Z′ ∪ Z″` (`Z = ℚ`); true with it, cones with compact base. |
-| 2.3 | 7 | Lemme | faille, lieu | `lemme_p7`, `lieuInt_xSide_iff` | partial | Proved for the lieux of p. 4; those of p. 6 need the locality NB (1) of p. 2. |
-| 2.4 | 9 | Proposition | faille, lieu | `PropP9`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_trans`, `prop_p9_a`, `nb1_p9`, `Cone.not_exists_level_subset_nat` | partial | Stated with its hypothesis (`PropP9`). Reflexivity, antisymmetry, a), NB (1) proved; transitivity for the lieux of p. 4. b), b′), c) not: they need « compact » (p. 1), boundaries of cones as lieux, and locality of regular immersion. |
+| 2.3 | 7 | Lemme | faille, lieu | `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `regImm_local` | partial | Proved for the lieux of p. 4; for those of p. 6 with $X/C$, $X/D$ Hausdorff (locality NB (1) of p. 2, `regImm_local`), not on the page. |
+| 2.4 | 9 | Proposition | faille, lieu | `PropP9`, `propP9_false`, `propP9Page_box_false`, `propP9Page_box_swap_false`, `propP9Page_cross_false`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_trans`, `prop_p9_order_a`, `nb1_p9` | refuted | Stated with its hypothesis (`PropP9`), false: b), b′) in a frame with a tail, c) in a cross, for the lieux of p. 4 and of p. 6. Order, a), NB (1) proved (transitivity on the lieux of p. 6 with the $X/C$ Hausdorff). Open: b), b′) at the ends (Example of p. 6). |
 
 ## 5. Divergences and doubts
 
 1. **False** (2.2, p. 6). Without the hypothesis $Z = Z' \cup Z''$ the lemma fails
    (`lemmeP6Page_false`); with it, it holds (`lemme_p6`).
-2. **Gap** (2.4, p. 9). No proof on the page; order, a) and NB (1) are proved, b), b′), c) are not
-   (divergence 6).
+2. **False** (2.4, p. 9). No proof on the page; order, a) and NB (1) are proved; b), b′) fail
+   in a frame with a tail (`propP9Page_box_false`, `propP9Page_box_swap_false`), c) in a cross
+   (`propP9Page_cross_false`), so `PropP9` is false (`propP9_false`). Both counterexamples use
+   lieux the page allows but its argument does not foresee: a disconnected lieu one of whose points
+   joins $A$ only through the side of $B$, and lieux holding a free end of a branch.
 3. **Reading** (remark on bi-rives, p. 15). Our transcription reads that the two elements of a
    bi-rive are distinct « si $A$ n'est pas vide », which would be false ($A$ open, closed and
    non-empty). Book V reads « si $A$ n'est pas ouvert », and the facsimile has « ouvert » (a
@@ -205,13 +233,13 @@ separately.
    does not preserve lieux: contracting $D$ closes the « T » into a loop in which $C$ is a lieu.
    His own quick remark, not a theorem; Lemme 2.3 is unaffected.
 5. (Merged into 4.)
-6. **Gap** (2.4 b), b′), c), p. 9). The fundamental system of cone neighbourhoods needs the base
-   compact (« compact » on p. 1, doubtful in our transcription): `Cone.exists_level_subset`, and
-   without it `Cone.not_exists_level_subset_nat`. That $S_t$ is a lieu regularly immersed, and the
-   locality of regular immersion (p. 2, NB (1)), are not formalised. With `IsConeNbhd` asking the
-   neighbourhood closed in $X/A$, the locality needs a small level $V_t$ closed in $X/A$: clear if
-   $X/A$ is Hausdorff, not clear in general, so it may need a separation hypothesis and not only
-   effort. Not settled.
+6. **Gap** (2.4 b), b′) at the ends, p. 9; p. 2, NB (1)). The fundamental system of cone
+   neighbourhoods needs the base compact (« compact » on p. 1, doubtful in our transcription):
+   `Cone.exists_level_subset`, and without it `Cone.not_exists_level_subset_nat`. That $S_t$ is a
+   lieu regularly immersed is not formalised. The locality of regular immersion (p. 2, NB (1)) is
+   proved with $X/A$ Hausdorff (`regImm_local`): `IsConeNbhd` asks the neighbourhood closed in
+   $X/A$, and a conical neighbourhood found in $X'/A$, compact, is closed in $X/A$ once $X/A$ is
+   Hausdorff. Without separation not settled.
 7. **Misprint** (2.1, p. 5). Both transcriptions conclude « $X \smallsetminus \{c\}$ ne serait pas
    connexe »; the contradiction is with $(X \smallsetminus A)/B$ connected (`prop_p5`). Checked by
    hand.
