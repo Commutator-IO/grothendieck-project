@@ -40,6 +40,7 @@
 % is unsearched, so none is cited.
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 15, 90, 99: follows the revised transcription (#145).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-06 — readings checked by Michel Hua (#35): p. 99, second Cor.: « d'ordre 2 exactement, et distinctes de {−1} », as the reader reads it; footnote added.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — p. 85: characteristic 5 excluded for c), as in folder 64; characteristic 3 for the number of centres (#145).
 %
 % Page numbers. Every page reference is the transcription's \page{}: the
 % leaf's rank in the folder, confirmed by the Montpellier footer. From p. 22
@@ -1844,7 +1845,8 @@ simplement transitivement sur $I(V)$, qui devient un $V$-torseur.
 
 \emph{Proposition} (page 85). Soit $k$ un corps de caractéristique
 différente de $2$ où tout élément est un carré, $X$ une droite projective sur
-$k$ et $G = \mathrm{Aut}_k X$. Il y a des correspondances biunivoques entre :
+$k$ et $G = \mathrm{Aut}_k X$. Il y a une correspondance biunivoque entre a) et b)
+et, si la caractéristique n'est pas $5$, entre a), b) et c) :
 \begin{itemize}
   \item[a)] les sous-groupes $V$ de $G$ isomorphes au groupe de Klein ;
   \item[b)] les sous-groupes $\Gamma$ de $G$ isomorphes à $\mathfrak{S}_4$ ;
@@ -1854,7 +1856,13 @@ $k$ et $G = \mathrm{Aut}_k X$. Il y a des correspondances biunivoques entre :
 On passe de l'une à l'autre par $\Gamma = \operatorname{Nor}_G(V)$ ; par
 « $V$ = l'unique sous-groupe distingué de $\Gamma$ isomorphe au groupe de
 Klein » ; et par « $S$ = l'ensemble des points fixes des éléments non
-triviaux de $V$ ».\footnote{L'hypothèse sur le corps est en partie
+triviaux de $V$ ».\footnote{La page n'excepte pas la caractéristique $5$. Pour
+$\{0,\infty,\pm 1,\pm i\}$, on y trouve $i = \pm 2$ et $S = \mathbb{P}^1(\mathbb{F}_5)$, dont le
+stabilisateur est $\mathrm{PGL}_2(\mathbb{F}_5) \simeq \mathfrak{S}_5$, d'ordre $120$ et non
+$24$ ; ce groupe contient cinq sous-groupes $V$ d'ensemble $S$, et $V \mapsto S$ est de
+cinq en un. Le dossier 64 rencontre la même exception (section du groupe
+$\mathrm{Aut}(X, \Delta)$), vérifiée en Lean
+(lean/Grothendieck/AlgebraicGeometry/Folder64.lean, \texttt{fixer\_nontrivial\_char5}).}\footnote{L'hypothèse sur le corps est en partie
 illisible ; la page parle de racines carrées et de caractéristique
 différente de $2$, et c'est ce qu'il faut pour que les points fixes des
 involutions et les éléments du normalisateur soient rationnels. Le mot lu
@@ -1863,7 +1871,10 @@ $\mathbb{R}$, $\mathrm{PGL}_2(\mathbb{R})$ ne contient pas de
 $\mathfrak{S}_4$, et le groupe $\{z, -z, 1/z, -1/z\}$ a deux points fixes non
 réels.} L'ensemble des points fixes d'éléments non triviaux de $\Gamma$ est
 plus grand : outre les six sommets, il comprend les douze milieux d'arêtes et
-les huit centres de faces, les orbites exceptionnelles du groupe octaédral.
+les huit centres de faces, les orbites exceptionnelles du groupe octaédral\footnote{En
+caractéristique $3$, un élément d'ordre $3$ n'a qu'un point fixe : il n'y a que quatre
+centres, chacun commun à deux faces opposées, et les milieux d'arêtes se
+confondent avec eux. Remarque de l'édition.}.
 La page 86 caractérise les structures octaédrales sur un ensemble $S$ de six
 points muni d'une action de $V$. Pour chaque $\sigma \in V$ non trivial,
 $S^{\sigma}$ doit avoir deux éléments, $S$ doit être la réunion, forcément
