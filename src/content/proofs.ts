@@ -2732,4 +2732,134 @@ export const PROOFS: Proof[] = [
     lean: 'lean/Literature/Combinatorics/Alderliefste2612_00475ContactCounts.lean',
     theorems: ['alt_cocircuit', 'alt_order', 'IsPosition.neg', 'IsPosition.ne_neg', 'c_eq_zero', 'orientedCount_seven', 'c_table', 'c_eq_cFormula', 'c_specialisations', 'F_neg_one', 'F_deriv_neg_one', 'crosscap_table'],
   },
+  {
+    folder: "156-1",
+    batch: 1,
+    page: "15–17",
+    name: "The orientation theorem of one-dimensional forms: a non-orientable model",
+    statement:
+      "A regular connected model of the axioms F1–F5, with F′3, is orientable. The page adds « Si c’était faux, il faudrait le mettre en axiome ».",
+    found:
+      "False. A Möbius band of rational points, ordered by open cones and glued by an order-reversing map, satisfies every axiom, is regular and connected, and carries a loop of segments that exchanges the two ends of a segment. It works because a segment need not be totally ordered. So orientability has to be an axiom, as the page allowed.",
+    verdict: "conjecture of the page refuted",
+    lean: "lean/Grothendieck/Order/Folder156_1Moebius.lean",
+    theorems: ["Moebius.axioms", "Moebius.isRegularModel", "Moebius.isConnectedModel", "Moebius.not_orientable", "Moebius.not_theorem16"],
+  },
+  {
+    folder: "156-2",
+    batch: 1,
+    page: "15",
+    name: "Riv(A, X) → Comp(Ã) is bijective for X paracompact",
+    statement:
+      "For A closed in X, the canonical map from the sides of A to the clopen parts of the space of local sides is injective, and bijective if X is paracompact.",
+    found:
+      "Holds, with paracompact taken to include Hausdorff, as in Bourbaki. The proof first represents a clopen part near each point of A, then glues over a locally finite refinement, as in Godement’s theorem II.3.3.1, which the page quotes.",
+    verdict: "holds",
+    lean: "lean/Grothendieck/Order/Folder156_2Godement.lean",
+    theorems: ["toComp_surjective", "toComp_bijective"],
+  },
+  {
+    folder: "156-6",
+    batch: 4,
+    page: "76, 86",
+    name: "Two questions on the axioms of ateliers: Cor. Main and At 14",
+    statement:
+      "Page 76 asks whether the two « Cor. Main » follow from the other axioms. Page 86 introduces At 14: a subdivision of a sub-figure extends to a subdivision of the figure.",
+    found:
+      "The first answer is no: an atelier with six multistrates and thirteen figures satisfies At 1 to At 11, and At 13, but neither Cor. Main, nor At 12. The second is yes for finite ateliers: At 14 follows from At 9, At 10, At 11 and At 13, and more generally whenever pairwise compatible families of figures are bounded above. The infinite case without that hypothesis is not settled here.",
+    verdict: "partly proved",
+    lean: "lean/Grothendieck/Order/Folder156_6Open.lean",
+    theorems: ["Ex6.not_corMain", "Ex6.not_corMainMult", "Ex6.not_at12", "Atelier.at14_of_coherent", "Atelier.at14_of_finite"],
+  },
+  {
+    folder: "161-2",
+    batch: 3,
+    page: "47–49",
+    name: "Rings of definite characteristic are not classified by a subtopos",
+    statement:
+      "Morphisms to a topos that factor locally through a subtopos V or a subtopos W are classified by a subtopos under a gluing condition on opens; the page checks the condition for the rings of positive characteristic and the ℚ-algebras and concludes « Donc OK ».",
+    found:
+      "The criterion holds, for presheaf topoi. The condition fails in the page’s example: a finitely generated ring that maps to ℚ also maps to almost every 𝔽_p, so no open separates the two subtopoi. No subtopos of the topos of rings classifies the rings locally of definite characteristic.",
+    verdict: ["holds", "false on the page"],
+    lean: "lean/Grothendieck/CategoryTheory/Folder161_2Gluing.lean",
+    theorems: ["classifies_iff", "exists_classifies_iff", "not_classifies_carPos_carZero"],
+  },
+  {
+    folder: "123",
+    batch: 2,
+    page: "21–22",
+    name: "Kostant’s question for all pairs of Borel subgroups, in small rank",
+    statement:
+      "For maximal tori T, T′ in apposition and Borel subgroups B ⊃ T, B′ ⊃ T′, are B and B′ in general position, « for some or for all » such quadruples? Here in flag form.",
+    found:
+      "For all, in types B₂ = C₂ and G₂. Not for all in types B₃ and C₃: an explicit pair of flags over ℤ[√−3] is not opposite. The passage from Borel subgroups to flags is used, not proved.",
+    verdict: "partly proved",
+    lean: "lean/Grothendieck/RepresentationTheory/Folder123KostantB3.lean",
+    theorems: ["not_kostantAllPairsOppositeTypeB3"],
+  },
+  {
+    folder: "11",
+    batch: 2,
+    page: "37, 41",
+    name: "Special simplicial Poincaré algebras with signs",
+    statement:
+      "Evaluation at a one-element set is an equivalence between special simplicial bivariant algebras whose value at a point is a Poincaré algebra, and Poincaré algebras.",
+    found:
+      "Holds in the graded case, with Koszul signs, for algebras of even degree. No sign has to be computed: the argument works in any category with binary products, a special object being the system of powers of its value at a point.",
+    verdict: "holds, more generally",
+    lean: "lean/Grothendieck/AlgebraicGeometry/Folder11SpecialSimplicial.lean",
+    theorems: ["P0.eq_of_app_pt", "P0.exists_natTrans", "P0.exists_special", "P0.evaluation_equivalence"],
+  },
+  {
+    folder: "16",
+    batch: 1,
+    page: "13–16",
+    name: "The universal Lefschetz ring over ℤ",
+    statement:
+      "The ring Φ₀ with basis φ^{β,α}_i is generated by L₀ and Λ₀, and a graded ring map Φ₀ → ℰ sending L₀ to L exists exactly when L satisfies the Lefschetz conditions in ℰ.",
+    found:
+      "Holds for the ring defined by the page’s basis and table, over ℤ, with uniqueness. It is not the subring of endomorphisms of the exterior algebra from which the page starts: over ℤ and for n ≥ 2 that realisation fails.",
+    verdict: "partly proved",
+    lean: "lean/Grothendieck/AlgebraicGeometry/Folder16Phi.lean",
+    theorems: ["Phi0.phi_mul_phi", "Phi0.closure_L₀_Λ₀", "Phi0.universel", "Phi0.universel_unique"],
+  },
+  {
+    folder: "74",
+    batch: 6,
+    page: "106–107",
+    name: "The symmetries σ_t of a generalised cubic complex",
+    statement:
+      "σ_t fixes a triangle t and exchanges the other two vertices of each triangle meeting it. Proposition b): the σ_t are the involutive automorphisms with exactly three fixed points. Theorem: they generate a group transitive on ordered edges.",
+    found:
+      "Proposition a) holds. Proposition b) is false for c = 1, 2 and 4: each graph has another involution with three fixed points. It becomes true if every other vertex is moved to a vertex linked to it. The theorem holds for c = 2 and 4, and fails for c = 1, the exception written in the margin.",
+    verdict: ["holds", "false on the page"],
+    lean: "lean/Grothendieck/Combinatorics/Folder74Symmetries.lean",
+    theorems: ["Config.page106a", "page106b_fails_c1", "page106b_fails_c2", "page106b_fails_c4", "Config.eq_sym_of_fix_adj", "page107_c2", "page107_c4", "page107_c1"],
+  },
+  {
+    folder: "91",
+    batch: 1,
+    page: "11",
+    name: "Corollaire 3: flat factorisation through an immersion",
+    statement:
+      "For f : X → S of finite presentation, pr₁ : X ×_S X → X is flat iff f factors as a faithfully flat map followed by an immersion.",
+    found:
+      "False as written: for 𝔾_m ⊔ {0} → 𝔸¹ over a field, the projection is an isomorphism and there is no such factorisation. The proof on page 12 gives a monomorphism S′ → S, and « immersion » should read so.",
+    verdict: "false on the page",
+    lean: "lean/Grothendieck/AlgebraicGeometry/Folder91FlatFactorisation.lean",
+    theorems: ["page11_mono", "page11_ii", "page11_not_i", "page11_not_i_bis"],
+  },
+  {
+    folder: "18",
+    batch: 2,
+    page: "35, 37",
+    name: "Trivial real Frobenius: a counterexample",
+    statement:
+      "For a motive over ℝ, three conditions are equivalent: f_∞ = 1; it is generated by the even Tate twists; its group is G_m or trivial.",
+    found:
+      "False, on Artin–Tate motives: ℚ(−1) ⊗ ε has f_∞ = 1 and is not generated by even twists, and ℚ(−2) ⊗ ε has group G_m and f_∞ = −1. The description of these motives as representations of G_m × ℤ/2 is the input.",
+    verdict: "false on the page",
+    lean: "lean/Grothendieck/AlgebraicGeometry/Folder18RealFrobenius.lean",
+    theorems: ["frob_counterexample", "frob_counterexample_converse"],
+  },
 ];
