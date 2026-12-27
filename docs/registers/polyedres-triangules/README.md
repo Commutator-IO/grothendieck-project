@@ -33,7 +33,9 @@ are in [GrothendieckArchivesProofs](https://github.com/Commutator-IO/Grothendiec
    replaces the statement.
 4. The facsimile, for disputed places: the register takes the verdicts of the pass of #273
    (pp. 44, 63, 80–81, 149, 154, 175, 182, 188, 228–234, 242, 277: see
-   [review/transcriptions.md](review/transcriptions.md)); the readings of pp. 136 (« m° », #35),
+   [review/transcriptions.md](review/transcriptions.md)) and of the machine re-read of
+   27 December 2026, #360 (pp. 44, 68, 98–99, 123, 125, 212, 272, 290, 294; not checked by a
+   reader); the readings of pp. 136 (« m° », #35),
    275 and 277 quoted by the reading were checked on it before.
 
 The page decides what a statement is; sources 1 and 2 are two machine readings of it. The
@@ -80,17 +82,17 @@ not answer stays *not formalised* (79.174).
 Counted from the status tables (inventory and proofs pass, 23 December 2026, GAP #360 and the
 pull request of `Folder79Matrices.lean`; answers to the review, GAP #395; GAP #417, 26 December
 2026: 79.36 not formalised → partial, 79.95 partial → proved, 79.23 stays partial; GAP #428,
-26 December 2026: 79.23 and 79.36 partial → proved);
+26 December 2026: 79.23 and 79.36 partial → proved; machine re-read of the six places *reading to check* on the facsimile, 27 December 2026, not checked by a reader: 79.69, 79.125, 79.196, 79.228, 79.241, 79.245 reading to check → not formalised);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row against its
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 79, ch. 1 | 11 | 0 | 0 | 14 | 12 | 0 | 0 | · | · | · | 37 |
-| 79, ch. 2 | 9 | 2 | 1 | 17 | 35 | 0 | 1 | · | · | · | 65 |
-| 79, ch. 3 | 6 | 1 | 0 | 9 | 50 | 0 | 1 | · | · | · | 67 |
-| 79, ch. 4 | 16 | 0 | 0 | 10 | 48 | 0 | 4 | · | · | · | 78 |
-| **Total** | **42** | **3** | **1** | **50** | **145** | **0** | **6** | **·** | **·** | **·** | **247** |
+| 79, ch. 2 | 9 | 2 | 1 | 17 | 36 | 0 | 0 | · | · | · | 65 |
+| 79, ch. 3 | 6 | 1 | 0 | 9 | 51 | 0 | 0 | · | · | · | 67 |
+| 79, ch. 4 | 16 | 0 | 0 | 10 | 52 | 0 | 0 | · | · | · | 78 |
+| **Total** | **42** | **3** | **1** | **50** | **151** | **0** | **0** | **·** | **·** | **·** | **247** |
 
 ## Errata and review
 
