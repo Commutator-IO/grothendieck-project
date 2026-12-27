@@ -24,5 +24,9 @@ Not counted false, and why: the identities `σ₂σ₁ = id`, … of p. 10 (74.8
 admitted on p. 8 (`page10_needs_page8`, `page10_needs_page8_sigma` show a)–c) alone do not give
 them); the sentence of p. 97 (74.96) holds with the bracketed (**) and the margin's condition (Ka),
 braced to (*) and (**) (`page97`; `ka_needed` without (Ka)); p. 128 (74.133) is right as the
-facsimile reads it, and so is the order « `3⁴ 2⁴` » of p. 52 (74.53). The corrections the modern
+facsimile reads it, and so is the order « `3⁴ 2⁴` » of p. 52 (74.53). The hexagon of types of p. 60 b)
+(74.60) is not counted either. The types are matched with the orbits by a reading, the only one
+under which the sentence on contiguous triads holds. Under that matching the pattern is `(I, II, I,
+I, II, I)` (`page60_contig`), which differs from the drawing as read, `(I, II, II, I, II, II)`; the
+hexagon of p. 61 has four I and two II. The corrections the modern
 reading makes without Lean (pp. 26, 27, 33, 87) are noted in their rows.
