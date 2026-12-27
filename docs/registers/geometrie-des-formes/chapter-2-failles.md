@@ -80,12 +80,11 @@ embedding (`Cone.isClosedEmbedding_map`).
 
 **2.3 — Lemme (p. 7).** For two lieux $C \neq D$ of a faille, distinct from its ends, $D$ is a
 lieu of $F_{B,C}$ iff $C$ is a lieu of $F_{A,D}$ (and symmetrically with $A$, $B$ exchanged).
-**Lean:** `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `swap_aux`, `regImm_local` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *partial*. Proved
-for the lieux of p. 4 (`lemme_p7`). For the lieux of p. 6, proved when $X/C$ and $X/D$ are
-Hausdorff (`lemme_p7_reg`), a separation the page does not state: the regular immersion of $C$
-in $X_{A,D}$ comes from the locality of regular immersion (p. 2, NB (1)), proved with $X/A$
-Hausdorff (`regImm_local`; from $X$ to an open $X' \supseteq A$ no hypothesis is needed,
-`regImm_of_relOpen`). His decomposition $X =
+**Lean:** `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `swap_aux`, `regImm_of_relOpen_subset` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *proved*. Proved
+for the lieux of p. 4 (`lemme_p7`) and for those of p. 6 (`lemme_p7_reg`), with no separation
+hypothesis. The regular immersion of $C$ in $X_{A,D}$ comes from the downward locality of
+regular immersion (p. 2, NB (1)): it passes from $X$ to any $Y \subset X$ containing an open
+neighbourhood of $C$ (`regImm_of_relOpen_subset`), here $U_{A,D} \subset X_{A,D}$. His decomposition $X =
 X_{a,c} \sqcup_c X_{c,d} \sqcup_d X_{d,b}$, in the form: $C$ is a lieu of $F_{A,D}$ iff $C \subset
 U_{A,D}$ and $U_{A,C} \subset U_{A,D}$ (`lieuInt_xSide_iff`); the two sides of the lemma are then
 complementary inclusions of sides (`swap_aux`). The same locality NB (1) makes our reading of
@@ -141,7 +140,7 @@ The page asks lieux neither connected (p. 11 lists connectedness among the condi
 nor without free ends. Proved: $\le$ is reflexive and antisymmetric and a) holds
 (`prop_p9_refl_antisymm_a`); for the lieux of p. 4 also transitivity, the explicit form ($C \le D$
 iff $C = A$, $D = B$, $C = D$, or $C \subset U_{A,D}$ and $U_{A,C} \subset U_{A,D}$, `lieuLe_iff`)
-and NB (1) (`nb1_p9`); for the lieux of p. 6, transitivity when the $X/C$ are Hausdorff
+and NB (1) (`nb1_p9`); for the lieux of p. 6, transitivity, with no separation hypothesis
 (`lieuLeReg_trans`, `prop_p9_order_a`). NB (2) is the second conjunct of `lemme_p7` for interior
 lieux, so it holds for the lieux of p. 4. No proof on the page; the reading derives b), c) from the
 Example of p. 6 (the boundaries of small conical neighbourhoods are lieux), which the examples
@@ -164,7 +163,9 @@ containing an open neighbourhood (`regImm_of_relOpen_subset`, no separation eith
 
 *Unlabelled, pp. 2–13 (not in the count).* Not formalised, with the reason:
 - p. 2, NB (1), locality of regular immersion: formalised with $X/A$ Hausdorff
-  (`regImm_local`, see 2.3); without separation not settled (divergence 6). NB (2), the case $A = \emptyset$: note that `RegImm X ∅` is false in Lean (it asks for a point of
+  (`regImm_local`); downwards (from $X$ to a $Y$ containing an open neighbourhood) with no
+  hypothesis (`regImm_of_relOpen_subset`, see 2.3); upwards it fails without separation
+  (`regImm_local_false`, divergence 6). NB (2), the case $A = \emptyset$: note that `RegImm X ∅` is false in Lean (it asks for a point of
   $A$), while NB (2) says the hypothesis holds for $A = \emptyset$; harmless, since p. 1 adds
   « non vide ». NB (3): see `review/transcriptions.md` (Book V's reading, « sous-espace modéré
   compact », is the true one). Margin NB (4), « $A$ ouvert ⇔ $a$ isolé ⇔ $S = \emptyset$ »
@@ -216,8 +217,8 @@ separately.
 |---|---|---|---|---|---|---|
 | 2.1 | 5 | Proposition | faille a)–c) | `prop_p5` | proved | His proof, without contracting. d) not used. |
 | 2.2 | 6 | Lemme | closed parts meeting in `c` | `lemmeP6Page_false`, `lemme_p6` | corrected | False without `Z = Z′ ∪ Z″` (`Z = ℚ`); true with it, cones with compact base. |
-| 2.3 | 7 | Lemme | faille, lieu | `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `regImm_local` | partial | Proved for the lieux of p. 4; for those of p. 6 with $X/C$, $X/D$ Hausdorff (locality NB (1) of p. 2, `regImm_local`), not on the page. |
-| 2.4 | 9 | Proposition | faille, lieu | `PropP9`, `propP9_false`, `propP9Page_box_false`, `propP9Page_box_swap_false`, `propP9Page_cross_false`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_trans`, `prop_p9_order_a`, `nb1_p9` | refuted | Stated with its hypothesis (`PropP9`), false: b), b′) in a frame with a tail, c) in a cross, for the lieux of p. 4 and of p. 6. Order, a), NB (1) proved (transitivity on the lieux of p. 6 with the $X/C$ Hausdorff). b), b′) hold at the ends, from the Example of p. 6, for the lieux of p. 4 (`filtrantP9b_left`, `filtrantP9b'_right`) and of p. 6 (`filtrantP9b_left_reg`, `filtrantP9b'_right_reg`; $S_t$ regularly immersed, `regImm_cone_level`, no separation hypothesis). |
+| 2.3 | 7 | Lemme | faille, lieu | `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `regImm_of_relOpen_subset` | proved | For the lieux of p. 4 and of p. 6, with no separation hypothesis (the downward locality NB (1) of p. 2, `regImm_of_relOpen_subset`). |
+| 2.4 | 9 | Proposition | faille, lieu | `PropP9`, `propP9_false`, `propP9Page_box_false`, `propP9Page_box_swap_false`, `propP9Page_cross_false`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_trans`, `prop_p9_order_a`, `nb1_p9` | refuted | Stated with its hypothesis (`PropP9`), false: b), b′) in a frame with a tail, c) in a cross, for the lieux of p. 4 and of p. 6. Order, a), NB (1) proved (for the lieux of p. 6 too, no separation hypothesis). b), b′) hold at the ends, from the Example of p. 6, for the lieux of p. 4 (`filtrantP9b_left`, `filtrantP9b'_right`) and of p. 6 (`filtrantP9b_left_reg`, `filtrantP9b'_right_reg`; $S_t$ regularly immersed, `regImm_cone_level`, no separation hypothesis). |
 
 ## 5. Divergences and doubts
 
@@ -256,8 +257,13 @@ separately.
    proved with $X/A$ Hausdorff (`regImm_local`): `IsConeNbhd` asks the neighbourhood closed in
    $X/A$, and a conical neighbourhood found in $X'/A$, compact, is closed in $X/A$ once $X/A$ is
    Hausdorff. Without separation, the passage from $X$ down to any $Y$ between an open neighbourhood
-   and $X$ holds (`regImm_of_relOpen_subset`); the passage from an open $X'$ up to $X$ is not
-   settled.
+   and $X$ holds (`regImm_of_relOpen_subset`), and it is all that 2.3 and the transitivity of
+   $\le$ on the lieux of p. 6 use; the passage from an open $X'$ up to $X$ fails
+   (`regImm_local_false`: in the Sierpiński space $\{\text{False}, \text{True}\}$, open parts
+   $\emptyset$, $\{\text{True}\}$, everything, $A = X' = \{\text{True}\}$ is regularly immersed in
+   $X'$ but not in $X$, since every closed neighbourhood of $a$ in $X/A$ contains the point
+   False, not separated from $a$, while a cone separates its vertex from its other points; here
+   $A$ is open in $X$).
 7. **Misprint** (2.1, p. 5). Both transcriptions conclude « $X \smallsetminus \{c\}$ ne serait pas
    connexe »; the contradiction is with $(X \smallsetminus A)/B$ connected (`prop_p5`). Checked by
    hand.
