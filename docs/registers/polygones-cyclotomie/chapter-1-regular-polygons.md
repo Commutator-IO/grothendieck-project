@@ -12,7 +12,7 @@ GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Fol
 GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455),
 `Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472), `Folder78Psi.lean`
 (pp. 12–15, 34–36, 42–44, GAP #482), `Folder78Pinned.lean` (pp. 13–16, 24, 52, GAP #492),
-`Folder78Table.lean` (p. 120, GAP #498), `Folder78ContourCat.lean` (pp. 54–55, GAP #501), `Folder78Triples.lean` (p. 61, GAP #509);
+`Folder78Table.lean` (p. 120, GAP #498), `Folder78ContourCat.lean` (pp. 54–55, GAP #501), `Folder78Triples.lean` (p. 61, GAP #509), `Folder78Incidence.lean` (p. 50, GAP #511);
 `Grothendieck/Geometry/Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -307,8 +307,8 @@ Status: *not formalised*. Group schemes and torsors over `ℤ[1/n]` are not in M
 Status: *partial*. Questions. Over `𝔽_p` the parabola `p`-gon and the strip `2p`-gon exist; `k'_4 = ℤ` (p. 116) answers b) for `n = 4`. The rest open on the page.
 
 **78.54 — réalisation fidèle (p. 50).** A faithful realisation has `φ_S`, `φ_A` injective and its image is a polygon; if adjacent vertices have distinct images, `φ_A` is determined by `φ_S`, which is arbitrary.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Incidence.phiA_of_phiS`, `Grothendieck.Folder78Incidence.IsFaithful`, `Grothendieck.Folder78Incidence.faithful_spec`.
+Status: *proved*. GAP #511, on the contours `(S, A, R)` of `Folder78ContourCat`, lines being affine subspaces with a direction of dimension 1. If `φ_S` separates adjacent vertices, `φ_A` compatible with incidence exists and is unique: the line through the images of the two ends (`phiA_of_phiS`). A faithful realisation (`IsFaithful`) has `φ_S`, `φ_A` injective and `φ_S(s) ∈ φ_A(a) ⟺ R(s, a)`, so its image is a copy of `Π` (`faithful_spec`). This assumes that two distinct vertices share at most one edge (`n ≥ 3`). For the digon every realisation is faithful.
 
 **78.55 — metric viewpoint (p. 51).** With a metric over ℝ: the displacements preserving `P` have a fixed point (centre of gravity), are rotations, `S` and `A` are torsors; all isometries act simply transitively on flags.
 **Lean:** none.
@@ -687,7 +687,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.51 | 45 | Remarque |  | `Grothendieck.Folder78Polygons.page43_check` | partial | An extra symmetry beyond `D_n` exists for the parabola `5`-gon; the full `Aff(S)` not shown. |
 | 78.52 | 46–47 | descent, a) | `n ≥ 3` | — | not formalised | Group schemes and torsors over `ℤ[1/n]` are not in Mathlib in this form. |
 | 78.53 | 47–48 | b), c) |  | `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder85Factorisation.Psi_four` | partial | Questions. |
-| 78.54 | 50 | réalisation fidèle |  | — | ready |  |
+| 78.54 | 50 | réalisation fidèle |  | `Grothendieck.Folder78Incidence.phiA_of_phiS`, `Grothendieck.Folder78Incidence.IsFaithful`, `Grothendieck.Folder78Incidence.faithful_spec` | proved | Both claims proved (#511); faithfulness for `n ≥ 3` (the digon is excepted). |
 | 78.55 | 51 | metric viewpoint |  | — | not formalised | Classical Euclidean geometry. |
 | 78.56 | 52 | choice of definition |  | `Grothendieck.Folder78Pinned.triangle_isRegular`, `Grothendieck.Folder78Pinned.parallelogram_isRegular`, `Grothendieck.Folder78Pinned.IsRegular.map` | partial | Triangles (`α = −1`) and parallelograms (`α = 0`) regular (#492); the metric recovery not in Lean. |
 | 78.57 | 55 | Prop |  | `Grothendieck.Folder78Contours.admissible_iff`, `Grothendieck.Folder78ContourCat.Contour`, `Grothendieck.Folder78ContourCat.AdmSet`, `Grothendieck.Folder78ContourCat.functor`, `Grothendieck.Folder78ContourCat.prop55` | proved | Equivalence contours ≃ admissible `𝔊₁`-sets (#501); morphisms of contours chosen (not on the page). |

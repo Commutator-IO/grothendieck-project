@@ -63,14 +63,14 @@ Counted from the status table of chapter 1 after the answers to the fresh-reader
 78.62 ready → proved, 78.57 ready → partial; GAP #455: 78.3, 78.17, 78.26, 78.29, 78.34,
 78.36, 78.81 partial → proved; GAP #472: 78.2, 78.23, 78.33, 78.74, 78.77 partial → proved,
 78.75, 78.76 ready → proved; GAP #482: 78.18, 78.20, 78.40, 78.41, 78.46, 78.48 ready →
-proved; GAP #492: 78.19, 78.21, 78.30 ready → proved, 78.56 ready → partial; GAP #498: 78.117 ready → partial; GAP #501: 78.57 partial → proved; GAP #509: 78.63 partial → proved);
+proved; GAP #492: 78.19, 78.21, 78.30 ready → proved, 78.56 ready → partial; GAP #498: 78.117 ready → partial; GAP #501: 78.57 partial → proved; GAP #509: 78.63 partial → proved; GAP #511: 78.54 ready → proved);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 78 | 70 | 6 | 3 | 26 | 21 | · | 4 | 1 | 2 | · | 133 |
-| **Total** | **70** | **6** | **3** | **26** | **21** | **·** | **4** | **1** | **2** | **·** | **133** |
+| 78 | 71 | 6 | 3 | 26 | 21 | · | 4 | · | 2 | · | 133 |
+| **Total** | **71** | **6** | **3** | **26** | **21** | **·** | **4** | **·** | **2** | **·** | **133** |
 
 ## Errata and review
 
