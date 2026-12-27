@@ -124,10 +124,11 @@ for (const [id, dir] of Object.entries(COURSES)) {
     re.lastIndex = i;
   }
   // Chalk timing (#109): an entry is played from when he starts writing it, where the chalk
-  // shows it, and from when he says it otherwise. Entries are grouped by video, in order.
+  // shows it, and from when he says it otherwise. Entries are grouped by video, in the order of
+  // the recording: the July tapes of the topos course are indexed in the order of the lectures.
   let timed = 0;
   for (const v of new Set(items.filter((x) => x.k === 'entry').map((x) => x.v))) {
-    timed += setWritingTimes(items.filter((x) => x.k === 'entry' && x.v === v), bursts.get(v));
+    timed += setWritingTimes(items.filter((x) => x.k === 'entry' && x.v === v).sort((x, y) => x.t - y.t), bursts.get(v));
   }
   console.log(`${id}: ${timed} entries timed by the chalk`);
   const st = leanStatus(dir);

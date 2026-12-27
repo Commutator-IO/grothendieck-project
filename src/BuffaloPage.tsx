@@ -88,8 +88,12 @@ interface Segment {
   date: string | null;
   tape: string;
   bad: boolean;
-  /** Set where the edition dated a new session found inside a side. */
+  /** Set where the date is the edition's, not the description's. */
   note?: string;
+  /** The date on the tape's label, where the edition gives another. */
+  label?: string;
+  /** The place of the side in the lectures, where the recording has another order. */
+  seq?: number;
 }
 interface Video {
   id: string;
@@ -630,8 +634,13 @@ export function BuffaloPage() {
                           YouTube ↗
                         </a>
                       </p>
+                      {v.segments.some((s) => s.seq) && (
+                        <p className="mt-1 text-[12px] text-ink-500">
+                          Listed in the order of the lectures, which is not that of the recording; the times are those of the video.
+                        </p>
+                      )}
                       <ul className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
-                        {v.segments.map((s) => (
+                        {[...v.segments].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0)).map((s) => (
                           <li key={s.start}>
                             <button
                               type="button"
@@ -643,7 +652,7 @@ export function BuffaloPage() {
                               <span>
                                 <span className="font-medium text-ink-900">{s.date ? day(s.date) : 'Undated'}</span> · {s.tape}
                                 {s.bad && <span className="text-ink-400"> · bad tape</span>}
-                                {s.note && <span className="text-ink-400"> · new session</span>}
+                                {s.note && <span className="text-ink-400">{s.label ? ` · labelled ${s.label}` : ' · new session'}</span>}
                               </span>
                               <span className="tabular shrink-0 text-[11px] text-ink-400">{hms(s.start)}</span>
                             </button>
