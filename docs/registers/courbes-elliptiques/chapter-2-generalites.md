@@ -3,7 +3,8 @@
 *Courbes elliptiques (généralités – vieille rédaction)*: handwritten notes, undated (the archive:
 « à partir de 1963 »; the typed versos are Bourbaki drafts of 1957), folder 62, 96 pages. Lean:
 `Grothendieck/AlgebraicGeometry/Folder62.lean`, `Folder62Formulaire.lean`,
-`Folder62Classical.lean` (GAP #317).
+`Folder62Classical.lean` (GAP #317), `Folder62Zeta.lean` (GAP #473, #477), `Folder62Jacobi.lean`,
+`Folder62JacobiModulus.lean`, `Folder62JacobiTheta.lean`, `Folder62JacobiReal.lean` (GAP #572).
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -33,15 +34,23 @@ recapitulation of `g₂`, `g₃`, `J` at the hexagonal lattice, the case `k = 1`
 consistency of the addition formulas. The second pass (GAP #426, #430, #443, #446, #449, #457,
 #459, #466, #473, #477) added the values and closure of elliptic functions (p. 60), the derivatives of `℘`
 and its uniqueness by Liouville (p. 61), Weierstrass `ζ`, defined by its series, with the
-quasi-periods (pp. 61–62, 80; Legendre's relation excepted), Weierstrass `σ` as a product with
+quasi-periods (pp. 61–62, 80), Weierstrass `σ` as a product with
 its quasi-periodicity (pp. 63, 81–82), the series of `℘` and the coefficients (7) from it (pp. 78–80),
 the homogeneity and modular invariance of `J`, the holomorphy in `τ` of `g₂`, `g₃` through
 Mathlib's Eisenstein series, `Δ ≠ 0` through Mathlib's `η²⁴` and so the holomorphy of `J`
 (p. 91), `J(i) = 1` (p. 92), `Θ` through Mathlib's `jacobiTheta₂` with (6), (7), the heat
 equation (9) and (10)–(12 bis) (pp. 86–87), and the six automorphisms of `P¹` over a field
-(p. 27). Eight formulas are false as written and corrected or refuted in Lean (pp. 18, 20,
-63, 69, 82, 90, 92, 93); on pp. 86–88 three more fail as read or as written and are corrected in Lean;
-five slips found by the reading stay *suspect*.
+(p. 27). Mathlib still has no `σᵢ`, `sn`, `cn`, `dn`: GAP #572 defines them from its own `ζ` and
+`σ`, for a lattice with half-periods `ω₁`, `ω₂`, `ω₃`, as on the pages (`σᵢ` by (25), p. 83,
+`sn₁ = σ/σ₁`, `cn₁ = σ₂/σ₁`, `dn₁ = σ₃/σ₁`; `sn`, `cn`, `dn` when `e₂ − e₁ = 1`), and proves
+Legendre's relation (pp. 62, 80), `℘u − ℘v` through `σ` (pp. 64, 82), the properties of `σᵢ`
+(pp. 83–84), the tables, zeros, poles, residues, values and derivatives (pp. 65–73, 93–94), the
+uniqueness of `sn` (p. 65), the Taylor coefficients (p. 93), the passages to `℘`, `σ` and `Θ`
+(pp. 85, 88, 95, 96), the zeros of `Θ` (p. 85), `K` and `K'` as integrals in the real case (pp. 93–95)
+and the addition formulas (p. 96). All this starts from a lattice; that every `k` with `k² ≠ 0, 1`
+comes from one is not proved (62.84). Ten formulas are false as written and corrected or refuted in
+Lean (pp. 18, 20, 63, 69, 71, 72, 82, 90, 92, 93); on pp. 68, 86–88 and 94 five more fail as read or as
+written and are corrected in Lean; two slips found by the reading stay *suspect* (pp. 64, 89).
 
 ### Not his text, or no statement (outside the count)
 
@@ -67,6 +76,10 @@ five slips found by the reading stay *suspect*.
 | `𝔓`, `ωᵢ` (pp. 74–96) | lattice `2ω₁ℤ + 2ω₂ℤ`, half-periods | `PeriodPair` (Mathlib) |
 | `cₖ` | Laurent coefficients of `℘`, `c₁ = 3G₄`, `c₂ = 5G₆` | `PeriodPair.G` |
 | `Θ(v|t)` | Jacobi's `ϑ₁` up to normalisation | `Θ` |
+| `Θ₁`, `Θ₂`, `Θ₃` (pp. 88–96) | Jacobi's `ϑ₂`, `ϑ₀`, `ϑ₃` | `Θ₁`, `Θ₂`, `Θ₃` |
+| `ω₁`, `ω₂`, `ω₃ = −ω₁ − ω₂`; `eᵢ`, `ηᵢ` | half-periods, `℘ωᵢ`, `ζωᵢ` | `hω₁`, `hω₂`, `hω₃`; `e₁`, `e₂`, `e₃`, `η` |
+| `σᵢ` (p. 83) | Weierstrass's `σᵢ` | `sigmaAt` |
+| `sn₁`, `cn₁`, `dn₁`, `k₁` (pp. 70–73); `sn`, `cn`, `dn`, `k` | Jacobi's functions, any lattice; the same for `e₂ − e₁ = 1`, with `ω₁ = iK'`, `ω₂ = K` | `sn₁`, `cn₁`, `dn₁`, `k₁`; `IsLegendre` |
 
 The invariant `j` of pp. 18–53 is his: `j = 0` on the orbit `{−1, 2, ½}`, `j = 1` at the roots of
 `t² − t + 1`, `j = ∞` at `{0, 1, ∞}`; it is `1 − j_cl/1728`. Page 24 uses the classical one.
@@ -392,8 +405,8 @@ Off the lattice, from `derivWeierstrassP_sq` and the identity theorem; $\wp^{(2n
 $\zeta = 1/z + \sum'(1/(z-w) + 1/w + z/w^2)$, locally uniformly convergent (GAP #473); $\zeta' = -\wp$, odd, residue 1 at each period, $\zeta(z + 2\omega_i) - \zeta z = 2\zeta\omega_i$ (Mathlib's periods are the page's $2\omega_i$).
 
 **62.78 (p. 62).** $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$.
-**Lean:** `p62_eta_sum`, `p61_zeta`. Status: *partial*.
-$\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473. Legendre's relation needs the integral of $\zeta$ round a parallelogram (Mathlib has Cauchy's theorem only for rectangles with sides parallel to the axes): not formalised. Orientation fixed on p. 80.
+**Lean:** `p62_legendre`, `p62_eta_sum`, `p61_zeta`. Status: *proved*.
+$\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$ for $(\omega_1, \omega_2)$ direct, as p. 80 says (p. 62 does not say it), by integrating $\zeta$ along the sides of the period parallelogram (`p62_legendre`, GAP #572); $\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473.
 
 **62.79 — Hermite (p. 62).** Decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$.
 **Lean:** none. Status: *not formalised*.
@@ -412,48 +425,48 @@ $\sigma = z\prod'(1 - z/w)e^{z/w + z^2/2w^2}$, locally uniformly convergent, ent
 The sign of the exponent should be $-$ (reading, checked numerically); not in Lean.
 
 **62.83 — addition (p. 64).** $\wp u - \wp v = -\sigma(u+v)\sigma(u-v)/\sigma^2u\sigma^2v$; $\zeta(u+v)$; $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p64_p_sub`. Status: *partial*.
+The first formula, for $u$, $v$ not periods (`p64_p_sub`, GAP #572). The formula for $\zeta(u+v)$ and that for $\wp(u+v) + \wp u + \wp v$ are not formalised.
 
 **62.84 — 1°, (1) (p. 65).** $\mathrm{sn}\,z = \frac{12\wp(z-z_0) - (5-k^2)}{12\wp(z-z_0) - (5k^2-1)}$, $e_i$, $\wp z_0 = \frac{5-k^2}{12}$, $\wp'z_0 = -\frac{1-k^2}{2}$.
-**Lean:** `p65_sn_first`, `p65_sn_initial`. Status: *partial*.
-The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$; existence and uniqueness of $\mathrm{sn}$ not formalised.
+**Lean:** `p65_sn_first`, `p65_sn_initial`, `p72_sn`, `p65_unique`. Status: *partial*.
+The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$ (GAP #317). GAP #572: for a lattice with $e_2 - e_1 = 1$ and its $k$ ($k^2 = e_3 - e_1$), $\mathrm{sn}$ is a function with this equation and these initial values (`p72_sn`), the only analytic one near 0 (`p65_unique`). Not formalised: that every $k$ with $k^2 \neq 0, 1$ comes from such a lattice (the inversion problem), so the existence of $\mathrm{sn}$ for a given $k$; and formula (1) for the function itself. The rows below on $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ start from the lattice.
 
 **62.85 — 2°, (2), (3) (p. 66).** $Z^2 = k^{-2}[\wp(z-z_0) - e_1]$, $e_1 = -\frac{1+k^2}3$, $e_2 = \frac{2-k^2}3$, $e_3 = \frac{2k^2-1}3$; $\mathrm{sn}^2 z = k^{-2}[\wp(z-\omega_1) - e_1]$.
-**Lean:** `p66_sn_second`. Status: *partial*.
-The differential identity.
+**Lean:** `p72_sn`, `p66_sn_second`. Status: *proved*.
+$\mathrm{sn}^2z = k^{-2}[\wp(z-\omega_1) - e_1]$ off the poles and the three $e_i$, for a lattice with $e_2 - e_1 = 1$ and its $k$ (`p72_sn`, GAP #572; for a given $k$, see 62.84); the general $Z^2$ solves the equation (`p66_sn_second`).
 
 **62.86 — 3°, (4) (p. 66).** $\mathrm{sn}^2 z = 1/(\wp z - e_1)$.
-**Lean:** `p66_sn_third`. Status: *partial*.
-The differential identity.
+**Lean:** `p72_sn`, `p66_sn_third`. Status: *proved*.
+$\mathrm{sn}^2z = 1/(\wp z - e_1)$ off the periods, for a lattice with $e_2 - e_1 = 1$ (`p72_sn`, GAP #572); the general $Z^2$ solves the equation (`p66_sn_third`).
 
 **62.87 (p. 66).** $(\wp z - e_1)(\wp(z-\omega_1) - e_1) = k^2$; $e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$.
-**Lean:** `p66_product`. Status: *partial*.
-The constant $(e_1-e_2)(e_1-e_3) = 3e_1^2 - g_2/4 = k^2$; the $\sigma$ formula not formalised.
+**Lean:** `p66_identity`, `p66_product`. Status: *proved*.
+For every lattice, $(\wp z - e_1)(\wp(z-\omega_1) - e_1)$ is the constant $k_1^2 = e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$ (`p66_identity`, GAP #572); $k_1 = k$ when $e_2 - e_1 = 1$.
 
 **62.88 — (5) (p. 66).** $\mathrm{sn}(z+\omega_1)\,\mathrm{sn}\,z = 1/k$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p72_sn`. Status: *proved*.
+Where $z$ and $z + \omega_1$ are not periods, for the choice $k = -e^{\eta_1\omega_1}/\sigma^2\omega_1$ of p. 72 (`p72_sn`, GAP #572).
 
 **62.89 — (6), (7) (p. 67).** $\mathrm{sn}$ through $\sigma$; the period table; poles, zeros, residues; $\mathrm{sn}$ odd; values at $\omega_2$, $\omega_3$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) Indices of the poles and zeros read badly.
+**Lean:** `p70_sn₁`, `p70_table`, `p70_zeros_poles`, `p67_values`, `p67_choice`. Status: *proved*.
+(6), (7), oddness, poles, zeros and residues are those of $\mathrm{sn}_1$, proved for every lattice (`p70_sn₁`, `p70_table`, `p70_zeros_poles`); $\mathrm{sn}\,\omega_2 = 1$ for a suitable sign of $\omega_2$, $\mathrm{sn}\,\omega_3 = -1/k$, $\mathrm{sn}'\omega_2 = \mathrm{sn}'\omega_3 = 0$ (`p67_choice`, `p67_values`), GAP #572. The indices of the poles and zeros are hard to read; as read the poles are at $\omega_2$, in Lean they are at $\omega_1$, as on pp. 70 and 72, and $\mathrm{sn}^2\omega_2 = 1$, where the overwritten denominator is read $k$.
 
 **62.90 — (8)–(10) (p. 68).** $\mathrm{cn}^2$, $\mathrm{dn}^2$ through $\wp$; $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$; parities and periods; poles and zeros of $\mathrm{cn}$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p68_cn_dn`, `p71_cn₁_dn₁`, `p68_cn_table_fails`, `p71_table`, `p71_zeros_poles`, `p68_values`. Status: *corrected*.
+(8) and (9) hold (`p68_cn_dn`, `p71_cn₁_dn₁`). As read, (10) gives $\mathrm{cn}$ the period $2\omega_2$ and a change of sign under $2\omega_3$: this fails for every lattice (`p68_cn_table_fails`), but the transcription says that several of these indices are hard to read, so this bears on the reading, not surely on the page. With $\omega_2$ and $\omega_3$ exchanged the table holds, as on p. 71 (`p71_table`). As read, the poles of $\mathrm{cn}$ are at $\omega_2$; they are at $\pm\omega_1$, with residues $\pm i/k$ for $(\omega_1, \omega_2)$ direct, and the zeros at $\pm\omega_2$ (`p71_zeros_poles`, `p68_values`). GAP #572. Not formalised: $\mathrm{cn}'\omega_2$ and $\mathrm{cn}\,\omega_3$ through $\sigma\omega_2$.
 
 **62.91 (p. 69).** Poles and zeros of $\mathrm{dn}$, its values.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p71_zeros_poles`, `p68_values`. Status: *partial*.
+Poles at $\pm\omega_1$ (read $\omega_2$) with residues $\pm i$, zeros at $\pm\omega_3$, derivative $k\,\mathrm{cn}\,\omega_3 = -i\,\mathrm{cn}'\omega_2$ at $\omega_3$, $\mathrm{dn}\,\omega_2 = -\mathrm{cn}'\omega_2$, $\mathrm{dn}^2\omega_2 = 1 - k^2$, $\mathrm{dn}'\omega_2 = 0$, for $(\omega_1, \omega_2)$ direct and $\mathrm{sn}\,\omega_2 = 1$ (GAP #572). Not formalised: the value $\mathrm{dn}\,\omega_2 = e^{\eta_2\omega_2}/\sigma^2\omega_2$ (right by a numerical check).
 
 **62.92 — (11) (p. 69).** $\mathrm{sn}' = \mathrm{cn}\,\mathrm{dn}$, $\mathrm{cn}' = -\mathrm{sn}\,\mathrm{dn}$, $\mathrm{dn}' = -k^2\mathrm{sn}\,\mathrm{cn}$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p69_derivatives`. Status: *proved*.
+Off the poles (GAP #572).
 
 **62.93 — (12) boxed (p. 69).** $\mathrm{cn}^2 + \mathrm{sn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$, $\mathrm{dn}^2 - k^2\mathrm{cn}^2 = 1 - k^2$. Assumes: (8).
-**Lean:** `p69_thirteen`. Status: *partial*.
-The third from the first two; the first two are the definitions (8).
+**Lean:** `p69_derivatives`, `p69_thirteen`. Status: *proved*.
+For the functions, off the poles (`p69_derivatives`, GAP #572); the third also follows from the first two (`p69_thirteen`).
 
 **62.94 — (13) (p. 69).** $\mathrm{cn}'^2 = (1-\mathrm{cn}^2)(1-k^2+k^2\mathrm{cn}^2)$, $\mathrm{dn}'^2 = (1-\mathrm{dn}^2)(\mathrm{dn}^2 - (1-k^2))$. Assumes: (11), (12).
 **Lean:** `p69_thirteen`. Status: *proved*.
@@ -463,28 +476,28 @@ The third from the first two; the first two are the definitions (8).
 For $\mathrm{cn}$, $\rho = ik/\sqrt{1-k^2}$; for $\mathrm{dn}$ right.
 
 **62.96 — (1)–(4) (p. 70).** $\mathrm{sn}_1$: $\mathrm{sn}_1^2 = 1/(\wp - e_1)$, through $\sigma$, $k_1^2 = (e_3-e_1)(e_2-e_1)$, periods, poles, zeros, $\mathrm{sn}_1\omega_2 = \pm1/\sqrt{e_2-e_1}$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p70_sn₁`, `p70_table`, `p70_zeros_poles`, `p70_values`. Status: *proved*.
+For every lattice (GAP #572), with $\mathrm{sn}_1 = \sigma/\sigma_1$; the poles and zeros are simple, with the page's residues $\pm1/k_1$ and derivatives $\pm1$. The transcription reads « $\sigma'\omega_1$ » for $\sigma^2\omega_1$ in $k_1$ and $\sigma(\omega_1+\omega_2)$ for $\sigma(\omega_1+\omega_3)$ in $\mathrm{sn}_1\omega_3$ (last line, cut by the foot of the sheet).
 
 **62.97 — (5)–(7) (p. 71).** $\mathrm{cn}_1$, $\mathrm{dn}_1$; residues at $\omega_1$: $\pm i\sqrt{e_3-e_1}$, $\pm i\sqrt{e_2-e_1}$.
-**Lean:** none. Status: *suspect*.
-The reading finds $\pm i/\sqrt{e_3 - e_1}$ (expansion at the pole); not in Lean.
+**Lean:** `p71_cn₁_dn₁`, `p71_table`, `p71_zeros_poles`, `p71_residue_fails`, `p71_residues`. Status: *corrected*.
+(5), (6), (7), the poles and the zeros hold for every lattice. The residues at $\omega_1$, $i/(k_1\mathrm{sn}_1\omega_2)$ and $-i/(k_1\mathrm{sn}_1\omega_3)$ for $(\omega_1, \omega_2)$ direct, are $\pm i/\sqrt{e_3-e_1}$ and $\pm i/\sqrt{e_2-e_1}$ (`p71_residues`); the page's last members, with the root in the numerator, each fail for some direct lattice (`p71_residue_fails`). GAP #572. That the order is 2 is not stated.
 
 **62.98 — (1), (2) (p. 72).** $\mathrm{sn}'^2 = (1-z^2)(1-k^2z^2)$; $\mathrm{sn}^2 = 1/(\wp - e_1)$, $e_2 - e_1 = 1$, $e_3 - e_1 = k^2$.
-**Lean:** `p72_e`. Status: *partial*.
-$z$ for $\mathrm{sn}\,z$ on the right (slip).
+**Lean:** `p72_sn`, `p72_e`. Status: *proved*.
+For a lattice with $e_2 - e_1 = 1$ and its $k$ (`p72_sn`, GAP #572; for a given $k$, see 62.84). On the right of (1) the page has $z$ for $\mathrm{sn}\,z$ (slip); the equation proved is that of p. 65.
 
 **62.99 — (5) (p. 72).** « $\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$ ».
-**Lean:** none. Status: *suspect*.
-Contradicted by the next sentence and by p. 67 (7): $-\mathrm{sn}\,z$ (Legendre's relation); not in Lean.
+**Lean:** `p72_period_fails`, `p72_period_corrected`. Status: *corrected*.
+Contradicted by the next sentence of the page and by p. 67 (7) and p. 70 (4). It fails for every lattice, at $z = \omega_2$ (`p72_period_fails`); $\mathrm{sn}(z + 2\omega_2) = -\mathrm{sn}\,z$ (`p72_period_corrected`). GAP #572.
 
 **62.100 — (3), (4), (6) (p. 72).** $\mathrm{sn}$ through $\sigma$, $\mathrm{sn}\,z\,\mathrm{sn}(z+\omega_1) = 1/k$, poles and zeros, $\mathrm{sn}\,\omega_2 = 1$, $\mathrm{sn}\,\omega_3 = -1/k$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p70_sn₁`, `p72_sn`, `p70_zeros_poles`, `p67_choice`, `p67_values`. Status: *proved*.
+$\mathrm{sn}\,\omega_2 = 1$ for a suitable sign of $\omega_2$, as the page says (GAP #572).
 
 **62.101 — (8), (9) (p. 73).** Derivatives of $\mathrm{sn}_1$, $\mathrm{cn}_1$, $\mathrm{dn}_1$; $\mathrm{sn}_1'^2 = (1-(e_2-e_1)\mathrm{sn}_1^2)(1-(e_3-e_1)\mathrm{sn}_1^2)$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p73_derivatives`. Status: *proved*.
+For every lattice, off the poles (GAP #572).
 
 **62.102 — 1) généralités (p. 74).** Periods independent over $\mathbb{R}$, the period group discrete of rank 2; $E$ the field of meromorphic functions on $\mathbb{C}/\mathfrak{P}$, of finite degree over $\mathbb{C}(f)$.
 **Lean:** none. Status: *not formalised*.
@@ -531,8 +544,8 @@ The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in 
 (6) proved (GAP #426); (7) from the series (`p80_series_coefficients`, GAP #459): the derivatives of order 6 and 8 at 0 of $z^2F'' - 12F - 6z^2F^2 + (g_2/2)z^2$, with $F = \wp - z^{-2}$, give the coefficient equations solved by `p80_coefficients`.
 
 **62.113 — 3) $\zeta$, (7)–(11) (p. 80).** $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$. Assumes: direct orientation.
-**Lean:** `p80_zeta`. Status: *partial*.
-$\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ not formalised.
+**Lean:** `p80_zeta`, `p62_legendre`. Status: *proved*.
+$\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (`p80_zeta`, GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ for $(\omega_1, \omega_2)$ direct (`p62_legendre`, GAP #572).
 
 **62.114 — (12) Hermite (p. 81).** The formula of Hermite.
 **Lean:** none. Status: *not formalised*.
@@ -547,28 +560,28 @@ $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros exactly at the perio
 As written, with $+2i\pi$, (16) loses the sign ($e^{2i\pi} = 1$) and fails at $u = \omega_1$ (`p82_sigma_page_false`); with $+i\pi$, as in (26) and on p. 84, it holds (`p82_sigma_corrected`, GAP #477).
 
 **62.117 — (17)–(20 bis) (p. 82).** Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p64_p_sub`. Status: *partial*.
+(18), for $u$, $v$ not periods (`p64_p_sub`, GAP #572). Jacobi's formula (17), the logarithmic derivatives (19), (20) and (20 bis) are not formalised.
 
 **62.118 — (21), (21 bis), (22) (p. 83).** $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$; duplication; $4\wp(2u) = \sum\wp(u+\omega_i)$.
 **Lean:** none. Status: *not formalised*.
 Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
 
 **62.119 — (23)–(25) (p. 83).** $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p83_inverse`, `p83_sigma_i`, `p84_sigma_i`. Status: *proved*.
+(23) for $u$, $u + \omega_i$ not periods; (24), (25) for each half-period; $\sigma_iu/\sigma u$ has the period $2\omega_i$ and changes sign under $2\omega_j$, $j \neq i$ (`p84_sigma_i`), so it has the period $4\omega_j$ and not $2\omega_j$. GAP #572.
 
 **62.120 — (26) (p. 84).** Quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p84_sigma_i`. Status: *partial*.
+(26), $\sigma_i$ even, $\sigma_i(0) = 1$, the period $2\omega_i$ and the change of sign under $2\omega_j$ (GAP #572). Not formalised: that $2\omega_i$, $4\omega_j$ is a fundamental system, i.e. that there are no other periods.
 
 **62.121 (p. 84).** Fourier expansion of $\sigma$, $A_{n+1} = -h^{2n}A_n$, $h = e^{i\pi\omega_2/\omega_1}$.
 **Lean:** none. Status: *not formalised*.
 Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
 
 **62.122 — (1)–(3) (p. 85).** $\Theta(v|t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$. Assumes: $\mathrm{Im}\,t > 0$.
-**Lean:** `Θ_eq_jacobiTheta₂`, `p86_sine_form`. Status: *partial*.
-$\Theta(v|t) = i\,e^{i\pi t/4 - i\pi v}\,\theta(v + \frac12 - \frac t2|t)$ with Mathlib's `jacobiTheta₂`, and the sine form (GAP #430); (3) needs $\sigma$.
+**Lean:** `Θ_eq_jacobiTheta₂`, `p86_sine_form`, `p85_sigma_theta`. Status: *proved*.
+$\Theta(v|t) = i\,e^{i\pi t/4 - i\pi v}\,\theta(v + \frac12 - \frac t2|t)$ with Mathlib's `jacobiTheta₂`, and the sine form (GAP #430); (3) for the pair $(\omega_1, \omega_2)$ or $(\omega_2, \omega_1)$ that is direct, with $\Theta'_v(0) \neq 0$ (`p85_sigma_theta`, GAP #572).
 
 **62.123 — (4) (p. 85).** $\Theta(v+1|t) = -\Theta$, $\Theta(v+2|t) = \Theta$, $\Theta(v+t|t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$.
 **Lean:** `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`, `p85_theta_odd`. Status: *proved*.
@@ -578,8 +591,8 @@ Term by term, with no summability needed (oddness: GAP #321).
 **Lean:** `p85_theta_t_add_four`, `p85_theta_t_add_eight`. Status: *proved*.
 
 **62.125 (p. 85).** The zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant.
-**Lean:** `p85_theta_zeros`. Status: *partial*.
-$\Theta$ vanishes at every $m_1 + m_2t$ (GAP #443); that there are no other zeros, and the characterisation by (4), are not formalised.
+**Lean:** `p85_theta_zeros`, `p85_theta_eq_zero_iff`. Status: *partial*.
+For $\mathrm{Im}\,t > 0$ the zeros are exactly the $m_1 + m_2t$ (`p85_theta_eq_zero_iff`, GAP #572); the characterisation of $\Theta$ by (4) up to a constant is not formalised.
 
 **62.126 — (6), (7) (p. 86).** The forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$.
 **Lean:** `p86_sine_form`, `p86_sum`. Status: *proved*.
@@ -602,8 +615,8 @@ Termwise differentiation of Mathlib's `jacobiTheta₂` (GAP #457): $\partial_v^2
 The alternative as written (« on a » uncertain, « ou $\mathrm{Re}\,T > 1$ » added) fails for complex $T$: $T = \frac12 + 10i$ (`p88_reduction_fails`, same statement as `p88_reduction_false`); it holds for real $T > 0$ (`p88_reduction_real`), GAP #430, #449. $e^{-\pi} \approx 1/23$.
 
 **62.131 — (13), (14) (p. 88).** $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$.
-**Lean:** `p88_Θ₂_page_false`, `p88_Θ₂_cos`. Status: *corrected*.
-The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it; the transcription notes the line is so on the page): false at $v = 0$, $t = i$ (`p88_Θ₂_page_false`); with $(-1)^n$ it holds (`p88_Θ₂_cos`), GAP #430.
+**Lean:** `p88_Θ₂_page_false`, `p88_Θ₂_cos`, `p88_sigma_i_theta`. Status: *corrected*.
+The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it; the transcription notes the line is so on the page): false at $v = 0$, $t = i$ (`p88_Θ₂_page_false`); with $(-1)^n$ it holds (`p88_Θ₂_cos`), GAP #430. (13), with the exponential series (14) of $\Theta_1$, $\Theta_2$, $\Theta_3$, is `p88_sigma_i_theta` (GAP #572); the cosine forms of $\Theta_1$ and $\Theta_3$ are not formalised.
 
 **62.132 — (15) (p. 89).** $e_i$ through the $\Theta_i(0)$; $2\eta_1\omega_1 = -\Theta'''0/6\Theta'0$, $\Theta'0 = \pi\Theta_10\Theta_20\Theta_30$.
 **Lean:** none. Status: *suspect*.
@@ -634,40 +647,40 @@ As above.
 Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`) and $g_2 \neq 0$ since $\Delta \neq 0$, so $J(i) = 1$ (`p92_J_square`, GAP #466): the page's $J(i) = 0$ is refuted in Lean too.
 
 **62.139 — (1), (2) (p. 93).** $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p93_inverse`, `p71_table`, `p70_table`, `p69_derivatives`, `p72_sn`. Status: *partial*.
+For the $k$ of a normalised lattice (see 62.84): near 0, $\mathrm{sn}$ of the integral from 0 to $w$ is $w$ (`p93_inverse`); $\mathrm{sn}$ odd, $\mathrm{cn}$, $\mathrm{dn}$ even, the relations (1) and the equations (2), in the form of the squares and of the products, off the poles. GAP #572. Not formalised: the inversion of the integral away from 0 (for $0 < k < 1$, the value $K$ at 1 is in 62.142).
 
 **62.140 — (3) (p. 93).** The Taylor expansions of $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$, $\alpha = \frac12(k + 1/k)$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) The reading checked the coefficients.
+**Lean:** `p93_taylor_sn`, `p93_taylor_cn`, `p93_taylor_dn`. Status: *proved*.
+All the coefficients written on the page, as derivatives at 0, up to order 7 for $\mathrm{sn}$ and 6 for $\mathrm{cn}$, $\mathrm{dn}$, for the $k$ of a normalised lattice (see 62.84), GAP #572.
 
 **62.141 — Dégénérescence (p. 93).** $k = 0$: $\sin$, $\cos$, 1; $k = 1$: $\mathrm{th}$, $1/\mathrm{ch}$, $\mathrm{dn} = 1/\mathrm{th}$.
-**Lean:** `p93_dn_page_false`, `p93_dn_corrected`. Status: *corrected*.
-$\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$.
+**Lean:** `p93_dn_page_false`, `p93_dn_corrected`, `p93_k_zero`, `p93_k_one`, `p93_degenerate_cn`. Status: *corrected*.
+$\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$. GAP #572: the solution of the equation of p. 65 is $\sin$ for $k = 0$ and $\mathrm{th}$ for $k = 1$ near 0 (`p93_k_zero`, `p93_k_one`), hence $\mathrm{cn} = \cos$, and $\mathrm{cn} = \mathrm{dn} = 1/\mathrm{ch}$ (`p93_degenerate_cn`); $\mathrm{dn} = 1$ for $k = 0$ is not stated.
 
 **62.142 — Périodes (p. 93).** $K$, $K'$, $K''$; periods $4K$, $4iK'$; the table of periods, zeros and poles; the margin for $k < 1$; orders 2 and 4.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) « $2m'iK$ » for $2m'iK'$; « pôles » missing for $\mathrm{dn}$.
+**Lean:** `p93_periods`, `p94_real`, `p94_margin_sn_fails`, `p94_double_shifts`, `p70_zeros_poles`, `p71_zeros_poles`. Status: *partial*.
+GAP #572: for a normalised lattice with $\omega_2 = K$ real and $\omega_1 = iK'$ purely imaginary, $0 < k < 1$ and $K$, $K'$ are the two integrals (`p93_periods`); the periods (`p94_double_shifts`), the zeros and the poles, for every lattice; the margin (`p94_real`), except « pas de zéros » for $\mathrm{sn}$, which fails at $u = 0$ (`p94_margin_sn_fails`; the zeros are the $2mK$, as in the page's table). Not formalised: the orders 2 and 4; the case of a given $k$ (see 62.84). « $2m'iK$ » for $2m'iK'$; « pôles » missing for $\mathrm{dn}$.
 
 **62.143 (p. 94).** The shifts by $2K$, $2iK'$, $2K''$ and by $K$, $iK'$, $K''$.
-**Lean:** none. Status: *suspect*.
-$\mathrm{dn}(u+K'') = -ik'\,\mathrm{sn}/\mathrm{cn}$, not $+$ (reading, checked numerically); not in Lean.
+**Lean:** `p94_double_shifts`, `p94_shifts`, `p94_dn_shift_fails`. Status: *corrected*.
+All hold off the poles, for $\mathrm{sn}\,K = 1$, $\mathrm{Im}(iK'/K) > 0$, $k' = \mathrm{dn}\,K$ (`p94_double_shifts`, `p94_shifts`), except the last: as read (its numerator is overwritten), $\mathrm{dn}(u+K'') = ik'\,\mathrm{sn}\,u/\mathrm{cn}\,u$ fails (`p94_dn_shift_fails`); the sign is $-$. GAP #572.
 
 **62.144 (p. 94).** $\mathrm{sn}(iu|k) = i\,\mathrm{sn}(u|k')/\mathrm{cn}(u|k')$, …; the table of values.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p94_imaginary`, `p94_values`, `p71_zeros_poles`. Status: *proved*.
+For the $k$ of a normalised lattice $\Lambda$ (see 62.84), $\mathrm{sn}\,K = 1$, $\mathrm{Im}(iK'/K) > 0$; the functions of $k'$ are those of the lattice $i\Lambda$ (`p94_imaginary`). The finite values of the table and the poles of $\mathrm{sn}$ are in `p94_values`, the poles of $\mathrm{cn}$, $\mathrm{dn}$ at $iK'$, $3iK'$ in `p71_zeros_poles` with the period $4iK'$. GAP #572.
 
 **62.145 (p. 95).** Weierstrass and Legendre: $k = \sqrt{(e_3-e_2)/(e_1-e_2)}$, $M = \sqrt{e_1-e_2}$, $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$, $\sigma_i$; $\wp = e_2 + M^2/\mathrm{sn}^2(Mu)$; $K = M\omega_1$, …; $3e_i$ in $k'$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p95_weierstrass_legendre`, `p95_real`. Status: *proved*.
+For every lattice and $M^2 = e_1 - e_2$ (`p95_weierstrass_legendre`); for $\omega_1$ real and $\omega_2$ purely imaginary, $e_2 < e_3 < e_1$, $0 < k < 1$, and $M\omega_1$, $M\omega_2/i$ are the integrals $K$, $K'$ of p. 93 (`p95_real`). GAP #572. The index of $\sigma_2$ under $\mathrm{dn}$ and the first term of $3e_2$ ($-2$) are hard to read. The page's remark that one may start from a given $k$ is 62.84.
 
 **62.146 (p. 96).** $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\Theta$.
-**Lean:** none. Status: *not formalised*.
-Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib)
+**Lean:** `p96_theta`. Status: *proved*.
+For the $k$ of a normalised lattice (see 62.84), $\mathrm{sn}\,K = 1$, $\mathrm{Im}(iK'/K) > 0$, with the determinations $\sqrt k = \Theta_1(0)/\Theta_3(0)$, $\sqrt{k'} = \Theta_2(0)/\Theta_3(0)$, which the page does not specify (GAP #572).
 
 **62.147 — Formules d'addition (p. 96).** $\mathrm{sn}(u+v)$, $\mathrm{cn}(u+v)$, $\mathrm{dn}(u+v)$.
-**Lean:** `p96_addition_consistent`. Status: *partial*.
-Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$ proved; the formulas themselves need the functions.
+**Lean:** `p96_addition`, `p96_addition_mul`, `p96_addition_consistent`. Status: *proved*.
+For the $k$ of a normalised lattice (see 62.84), $u$, $v$, $u + v$ not poles and $1 - k^2\mathrm{sn}^2u\,\mathrm{sn}^2v \neq 0$, conditions the page leaves out (`p96_addition`); without the last one, multiplied by the denominator (`p96_addition_mul`), GAP #572.
 
 ## 4. Status table
 
@@ -753,30 +766,30 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.75 | 61 | — | $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$ | — | `p61_derivWeierstrassP_half`, `p61_e_root` | partial | $\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); the inversion of the integral is not formalised. |
 | 62.76 | 61 | — | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials | — | `p61_second_derivative`, `p61_third_derivative`, `p61_higher_derivatives` | proved | Off the lattice, from `derivWeierstrassP_sq` and the identity theorem; $\wp^{(2n)} = P(\wp)$ with $\deg P = n+1$, $\wp^{(2n+1)} = \wp' P'(\wp)$ (GAP #426). |
 | 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | `p61_zeta` | proved | $\zeta = 1/z + \sum'(1/(z-w) + 1/w + z/w^2)$, locally uniformly convergent (GAP #473); $\zeta' = -\wp$, odd, residue 1 at each period, $\zeta(z + 2\omega_i) - \zeta z = 2\zeta\omega_i$ (Mathlib's periods are the page's $2\omega_i$). |
-| 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | `p62_eta_sum`, `p61_zeta` | partial | $\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473. Legendre's relation needs the integral of $\zeta$ round a parallelogram (Mathlib has Cauchy's theorem only for rectangles with sides parallel to the axes): not formalised. Orientation fixed on p. 80. |
+| 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | `p62_legendre`, `p62_eta_sum`, `p61_zeta` | proved | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$ for $(\omega_1, \omega_2)$ direct, as p. 80 says (p. 62 does not say it), by integrating $\zeta$ along the sides of the period parallelogram (`p62_legendre`, GAP #572); $\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473. |
 | 62.79 | 62 | Hermite | decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.80 | 63 | $\sigma$ | Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ | — | `p63_sigma`, `p61_differential_equation` | proved | $\sigma = z\prod'(1 - z/w)e^{z/w + z^2/2w^2}$, locally uniformly convergent, entire, zero exactly at the periods, $\sigma'/\sigma = \zeta$, $\sigma(z + 2\omega_i) = -e^{2\eta_i(z+\omega_i)}\sigma z$ (`p63_sigma`, GAP #477); $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ as in `p61_differential_equation`. |
 | 62.81 | 63 | — | « $\sigma z$ est une fonction paire » | — | `p63_sigma_even_false`, `p81_sigma` | corrected | « $\sigma z$ est une fonction paire » is written on the page and false: $\sigma$ is odd (`p81_sigma`, as p. 81 says) and $\sigma(\omega_1) \neq 0$ (`p63_sigma_even_false`, GAP #477). |
 | 62.82 | 64 | Jacobi | $a + \cdots + l = a_1 + \cdots + l_1 + \Omega$ and $f = c\prod\sigma(z-a_i)/\prod\sigma(z-b_i)$ with the factor $e^{2(n_1\eta_1 + n_2\eta_2)z}$ | — | — | suspect | The sign of the exponent should be $-$ (reading, checked numerically); not in Lean. |
-| 62.83 | 64 | addition | $\wp u - \wp v = -\sigma(u+v)\sigma(u-v)/\sigma^2u\sigma^2v$; $\zeta(u+v)$; $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.84 | 65 | 1°, (1) | $\mathrm{sn}\,z = \frac{12\wp(z-z_0) - (5-k^2)}{12\wp(z-z_0) - (5k^2-1)}$, $e_i$, $\wp z_0 = \frac{5-k^2}{12}$, $\wp'z_0 = -\frac{1-k^2}{2}$ | — | `p65_sn_first`, `p65_sn_initial` | partial | The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$; existence and uniqueness of $\mathrm{sn}$ not formalised. |
-| 62.85 | 66 | 2°, (2), (3) | $Z^2 = k^{-2}[\wp(z-z_0) - e_1]$, $e_1 = -\frac{1+k^2}3$, $e_2 = \frac{2-k^2}3$, $e_3 = \frac{2k^2-1}3$; $\mathrm{sn}^2 z = k^{-2}[\wp(z-\omega_1) - e_1]$ | — | `p66_sn_second` | partial | The differential identity. |
-| 62.86 | 66 | 3°, (4) | $\mathrm{sn}^2 z = 1/(\wp z - e_1)$ | — | `p66_sn_third` | partial | The differential identity. |
-| 62.87 | 66 | — | $(\wp z - e_1)(\wp(z-\omega_1) - e_1) = k^2$; $e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$ | — | `p66_product` | partial | The constant $(e_1-e_2)(e_1-e_3) = 3e_1^2 - g_2/4 = k^2$; the $\sigma$ formula not formalised. |
-| 62.88 | 66 | (5) | $\mathrm{sn}(z+\omega_1)\,\mathrm{sn}\,z = 1/k$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.89 | 67 | (6), (7) | $\mathrm{sn}$ through $\sigma$; the period table; poles, zeros, residues; $\mathrm{sn}$ odd; values at $\omega_2$, $\omega_3$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) Indices of the poles and zeros read badly. |
-| 62.90 | 68 | (8)–(10) | $\mathrm{cn}^2$, $\mathrm{dn}^2$ through $\wp$; $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$; parities and periods; poles and zeros of $\mathrm{cn}$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.91 | 69 | — | poles and zeros of $\mathrm{dn}$, its values | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.92 | 69 | (11) | $\mathrm{sn}' = \mathrm{cn}\,\mathrm{dn}$, $\mathrm{cn}' = -\mathrm{sn}\,\mathrm{dn}$, $\mathrm{dn}' = -k^2\mathrm{sn}\,\mathrm{cn}$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.93 | 69 | (12) boxed | $\mathrm{cn}^2 + \mathrm{sn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$, $\mathrm{dn}^2 - k^2\mathrm{cn}^2 = 1 - k^2$ | (8) | `p69_thirteen` | partial | The third from the first two; the first two are the definitions (8). |
+| 62.83 | 64 | addition | $\wp u - \wp v = -\sigma(u+v)\sigma(u-v)/\sigma^2u\sigma^2v$; $\zeta(u+v)$; $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$ | — | `p64_p_sub` | partial | The first formula, for $u$, $v$ not periods (`p64_p_sub`, GAP #572). The formula for $\zeta(u+v)$ and that for $\wp(u+v) + \wp u + \wp v$ are not formalised. |
+| 62.84 | 65 | 1°, (1) | $\mathrm{sn}\,z = \frac{12\wp(z-z_0) - (5-k^2)}{12\wp(z-z_0) - (5k^2-1)}$, $e_i$, $\wp z_0 = \frac{5-k^2}{12}$, $\wp'z_0 = -\frac{1-k^2}{2}$ | — | `p65_sn_first`, `p65_sn_initial`, `p72_sn`, `p65_unique` | partial | The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$ (GAP #317). GAP #572: for a lattice with $e_2 - e_1 = 1$ and its $k$ ($k^2 = e_3 - e_1$), $\mathrm{sn}$ is a function with this equation and these initial values (`p72_sn`), the only analytic one near 0 (`p65_unique`). Not formalised: that every $k$ with $k^2 \neq 0, 1$ comes from such a lattice (the inversion problem), so the existence of $\mathrm{sn}$ for a given $k$; and formula (1) for the function itself. The rows below on $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ start from the lattice. |
+| 62.85 | 66 | 2°, (2), (3) | $Z^2 = k^{-2}[\wp(z-z_0) - e_1]$, $e_1 = -\frac{1+k^2}3$, $e_2 = \frac{2-k^2}3$, $e_3 = \frac{2k^2-1}3$; $\mathrm{sn}^2 z = k^{-2}[\wp(z-\omega_1) - e_1]$ | — | `p72_sn`, `p66_sn_second` | proved | $\mathrm{sn}^2z = k^{-2}[\wp(z-\omega_1) - e_1]$ off the poles and the three $e_i$, for a lattice with $e_2 - e_1 = 1$ and its $k$ (`p72_sn`, GAP #572; for a given $k$, see 62.84); the general $Z^2$ solves the equation (`p66_sn_second`). |
+| 62.86 | 66 | 3°, (4) | $\mathrm{sn}^2 z = 1/(\wp z - e_1)$ | — | `p72_sn`, `p66_sn_third` | proved | $\mathrm{sn}^2z = 1/(\wp z - e_1)$ off the periods, for a lattice with $e_2 - e_1 = 1$ (`p72_sn`, GAP #572); the general $Z^2$ solves the equation (`p66_sn_third`). |
+| 62.87 | 66 | — | $(\wp z - e_1)(\wp(z-\omega_1) - e_1) = k^2$; $e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$ | — | `p66_identity`, `p66_product` | proved | For every lattice, $(\wp z - e_1)(\wp(z-\omega_1) - e_1)$ is the constant $k_1^2 = e^{2\eta_1\omega_1}/\sigma^4\omega_1 = 3e_1^2 - g_2/4$ (`p66_identity`, GAP #572); $k_1 = k$ when $e_2 - e_1 = 1$. |
+| 62.88 | 66 | (5) | $\mathrm{sn}(z+\omega_1)\,\mathrm{sn}\,z = 1/k$ | — | `p72_sn` | proved | Where $z$ and $z + \omega_1$ are not periods, for the choice $k = -e^{\eta_1\omega_1}/\sigma^2\omega_1$ of p. 72 (`p72_sn`, GAP #572). |
+| 62.89 | 67 | (6), (7) | $\mathrm{sn}$ through $\sigma$; the period table; poles, zeros, residues; $\mathrm{sn}$ odd; values at $\omega_2$, $\omega_3$ | — | `p70_sn₁`, `p70_table`, `p70_zeros_poles`, `p67_values`, `p67_choice` | proved | (6), (7), oddness, poles, zeros and residues are those of $\mathrm{sn}_1$, proved for every lattice (`p70_sn₁`, `p70_table`, `p70_zeros_poles`); $\mathrm{sn}\,\omega_2 = 1$ for a suitable sign of $\omega_2$, $\mathrm{sn}\,\omega_3 = -1/k$, $\mathrm{sn}'\omega_2 = \mathrm{sn}'\omega_3 = 0$ (`p67_choice`, `p67_values`), GAP #572. The indices of the poles and zeros are hard to read; as read the poles are at $\omega_2$, in Lean they are at $\omega_1$, as on pp. 70 and 72, and $\mathrm{sn}^2\omega_2 = 1$, where the overwritten denominator is read $k$. |
+| 62.90 | 68 | (8)–(10) | $\mathrm{cn}^2$, $\mathrm{dn}^2$ through $\wp$; $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$; parities and periods; poles and zeros of $\mathrm{cn}$ | — | `p68_cn_dn`, `p71_cn₁_dn₁`, `p68_cn_table_fails`, `p71_table`, `p71_zeros_poles`, `p68_values` | corrected | (8) and (9) hold (`p68_cn_dn`, `p71_cn₁_dn₁`). As read, (10) gives $\mathrm{cn}$ the period $2\omega_2$ and a change of sign under $2\omega_3$: this fails for every lattice (`p68_cn_table_fails`), but the transcription says that several of these indices are hard to read, so this bears on the reading, not surely on the page. With $\omega_2$ and $\omega_3$ exchanged the table holds, as on p. 71 (`p71_table`). As read, the poles of $\mathrm{cn}$ are at $\omega_2$; they are at $\pm\omega_1$, with residues $\pm i/k$ for $(\omega_1, \omega_2)$ direct, and the zeros at $\pm\omega_2$ (`p71_zeros_poles`, `p68_values`). GAP #572. Not formalised: $\mathrm{cn}'\omega_2$ and $\mathrm{cn}\,\omega_3$ through $\sigma\omega_2$. |
+| 62.91 | 69 | — | poles and zeros of $\mathrm{dn}$, its values | — | `p71_zeros_poles`, `p68_values` | partial | Poles at $\pm\omega_1$ (read $\omega_2$) with residues $\pm i$, zeros at $\pm\omega_3$, derivative $k\,\mathrm{cn}\,\omega_3 = -i\,\mathrm{cn}'\omega_2$ at $\omega_3$, $\mathrm{dn}\,\omega_2 = -\mathrm{cn}'\omega_2$, $\mathrm{dn}^2\omega_2 = 1 - k^2$, $\mathrm{dn}'\omega_2 = 0$, for $(\omega_1, \omega_2)$ direct and $\mathrm{sn}\,\omega_2 = 1$ (GAP #572). Not formalised: the value $\mathrm{dn}\,\omega_2 = e^{\eta_2\omega_2}/\sigma^2\omega_2$ (right by a numerical check). |
+| 62.92 | 69 | (11) | $\mathrm{sn}' = \mathrm{cn}\,\mathrm{dn}$, $\mathrm{cn}' = -\mathrm{sn}\,\mathrm{dn}$, $\mathrm{dn}' = -k^2\mathrm{sn}\,\mathrm{cn}$ | — | `p69_derivatives` | proved | Off the poles (GAP #572). |
+| 62.93 | 69 | (12) boxed | $\mathrm{cn}^2 + \mathrm{sn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$, $\mathrm{dn}^2 - k^2\mathrm{cn}^2 = 1 - k^2$ | (8) | `p69_derivatives`, `p69_thirteen` | proved | For the functions, off the poles (`p69_derivatives`, GAP #572); the third also follows from the first two (`p69_thirteen`). |
 | 62.94 | 69 | (13) | $\mathrm{cn}'^2 = (1-\mathrm{cn}^2)(1-k^2+k^2\mathrm{cn}^2)$, $\mathrm{dn}'^2 = (1-\mathrm{dn}^2)(\mathrm{dn}^2 - (1-k^2))$ | (11), (12) | `p69_thirteen` | proved |  |
 | 62.95 | 69 | — | $\mathrm{cn}$, $\mathrm{dn}$ are the $\mathrm{sn}$ of $\rho = k/\sqrt{1-k^2}$, resp. $1/\sqrt{1-k^2}$ | — | `p69_rho_page_false`, `p69_rho_corrected` | corrected | For $\mathrm{cn}$, $\rho = ik/\sqrt{1-k^2}$; for $\mathrm{dn}$ right. |
-| 62.96 | 70 | (1)–(4) | $\mathrm{sn}_1$: $\mathrm{sn}_1^2 = 1/(\wp - e_1)$, through $\sigma$, $k_1^2 = (e_3-e_1)(e_2-e_1)$, periods, poles, zeros, $\mathrm{sn}_1\omega_2 = \pm1/\sqrt{e_2-e_1}$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.97 | 71 | (5)–(7) | $\mathrm{cn}_1$, $\mathrm{dn}_1$; residues at $\omega_1$: $\pm i\sqrt{e_3-e_1}$, $\pm i\sqrt{e_2-e_1}$ | — | — | suspect | The reading finds $\pm i/\sqrt{e_3 - e_1}$ (expansion at the pole); not in Lean. |
-| 62.98 | 72 | (1), (2) | $\mathrm{sn}'^2 = (1-z^2)(1-k^2z^2)$; $\mathrm{sn}^2 = 1/(\wp - e_1)$, $e_2 - e_1 = 1$, $e_3 - e_1 = k^2$ | — | `p72_e` | partial | $z$ for $\mathrm{sn}\,z$ on the right (slip). |
-| 62.99 | 72 | (5) | « $\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$ » | — | — | suspect | Contradicted by the next sentence and by p. 67 (7): $-\mathrm{sn}\,z$ (Legendre's relation); not in Lean. |
-| 62.100 | 72 | (3), (4), (6) | $\mathrm{sn}$ through $\sigma$, $\mathrm{sn}\,z\,\mathrm{sn}(z+\omega_1) = 1/k$, poles and zeros, $\mathrm{sn}\,\omega_2 = 1$, $\mathrm{sn}\,\omega_3 = -1/k$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.101 | 73 | (8), (9) | derivatives of $\mathrm{sn}_1$, $\mathrm{cn}_1$, $\mathrm{dn}_1$; $\mathrm{sn}_1'^2 = (1-(e_2-e_1)\mathrm{sn}_1^2)(1-(e_3-e_1)\mathrm{sn}_1^2)$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
+| 62.96 | 70 | (1)–(4) | $\mathrm{sn}_1$: $\mathrm{sn}_1^2 = 1/(\wp - e_1)$, through $\sigma$, $k_1^2 = (e_3-e_1)(e_2-e_1)$, periods, poles, zeros, $\mathrm{sn}_1\omega_2 = \pm1/\sqrt{e_2-e_1}$ | — | `p70_sn₁`, `p70_table`, `p70_zeros_poles`, `p70_values` | proved | For every lattice (GAP #572), with $\mathrm{sn}_1 = \sigma/\sigma_1$; the poles and zeros are simple, with the page's residues $\pm1/k_1$ and derivatives $\pm1$. The transcription reads « $\sigma'\omega_1$ » for $\sigma^2\omega_1$ in $k_1$ and $\sigma(\omega_1+\omega_2)$ for $\sigma(\omega_1+\omega_3)$ in $\mathrm{sn}_1\omega_3$ (last line, cut by the foot of the sheet). |
+| 62.97 | 71 | (5)–(7) | $\mathrm{cn}_1$, $\mathrm{dn}_1$; residues at $\omega_1$: $\pm i\sqrt{e_3-e_1}$, $\pm i\sqrt{e_2-e_1}$ | — | `p71_cn₁_dn₁`, `p71_table`, `p71_zeros_poles`, `p71_residue_fails`, `p71_residues` | corrected | (5), (6), (7), the poles and the zeros hold for every lattice. The residues at $\omega_1$, $i/(k_1\mathrm{sn}_1\omega_2)$ and $-i/(k_1\mathrm{sn}_1\omega_3)$ for $(\omega_1, \omega_2)$ direct, are $\pm i/\sqrt{e_3-e_1}$ and $\pm i/\sqrt{e_2-e_1}$ (`p71_residues`); the page's last members, with the root in the numerator, each fail for some direct lattice (`p71_residue_fails`). GAP #572. That the order is 2 is not stated. |
+| 62.98 | 72 | (1), (2) | $\mathrm{sn}'^2 = (1-z^2)(1-k^2z^2)$; $\mathrm{sn}^2 = 1/(\wp - e_1)$, $e_2 - e_1 = 1$, $e_3 - e_1 = k^2$ | — | `p72_sn`, `p72_e` | proved | For a lattice with $e_2 - e_1 = 1$ and its $k$ (`p72_sn`, GAP #572; for a given $k$, see 62.84). On the right of (1) the page has $z$ for $\mathrm{sn}\,z$ (slip); the equation proved is that of p. 65. |
+| 62.99 | 72 | (5) | « $\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$ » | — | `p72_period_fails`, `p72_period_corrected` | corrected | Contradicted by the next sentence of the page and by p. 67 (7) and p. 70 (4). It fails for every lattice, at $z = \omega_2$ (`p72_period_fails`); $\mathrm{sn}(z + 2\omega_2) = -\mathrm{sn}\,z$ (`p72_period_corrected`). GAP #572. |
+| 62.100 | 72 | (3), (4), (6) | $\mathrm{sn}$ through $\sigma$, $\mathrm{sn}\,z\,\mathrm{sn}(z+\omega_1) = 1/k$, poles and zeros, $\mathrm{sn}\,\omega_2 = 1$, $\mathrm{sn}\,\omega_3 = -1/k$ | — | `p70_sn₁`, `p72_sn`, `p70_zeros_poles`, `p67_choice`, `p67_values` | proved | $\mathrm{sn}\,\omega_2 = 1$ for a suitable sign of $\omega_2$, as the page says (GAP #572). |
+| 62.101 | 73 | (8), (9) | derivatives of $\mathrm{sn}_1$, $\mathrm{cn}_1$, $\mathrm{dn}_1$; $\mathrm{sn}_1'^2 = (1-(e_2-e_1)\mathrm{sn}_1^2)(1-(e_3-e_1)\mathrm{sn}_1^2)$ | — | `p73_derivatives` | proved | For every lattice, off the poles (GAP #572). |
 | 62.102 | 74 | 1) généralités | periods independent over $\mathbb{R}$, the period group discrete of rank 2; $E$ the field of meromorphic functions on $\mathbb{C}/\mathfrak{P}$, of finite degree over $\mathbb{C}(f)$ | — | — | not formalised | Riemann surfaces are not in Mathlib. |
 | 62.103 | 74 | a') | sum of residues 0, as many zeros as poles, « immédiat par Liouville » | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.104 | 74 | b), (2), (3) | $\wp$ by Mittag-Leffler, $\wp'$; $\wp'$ elliptic, $\wp$ periodic and even; the unique function with these poles | — | `p61_even`, `p61_unique` | proved | Mathlib's `weierstrassP`, `derivWeierstrassP`, `periodic_weierstrassP`; uniqueness, the constant being fixed by $\wp - z^{-2} \to 0$ at 0, by Liouville (`p61_unique`, GAP #457). |
@@ -788,25 +801,25 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.110 | 78 | boxed | the zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct | — | `p61_derivWeierstrassP_half` | partial | That they are zeros is in Lean (GAP #321); that there are no others, and the $e_i$ distinct, need the order of an elliptic function. |
 | 62.111 | 79 | boxed (two) | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$ | — | `p61_differential_equation` | partial | The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip). |
 | 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p61_second_derivative`, `p61_third_derivative`, `p80_coefficients`, `p80_series_coefficients` | proved | (6) proved (GAP #426); (7) from the series (`p80_series_coefficients`, GAP #459): the derivatives of order 6 and 8 at 0 of $z^2F'' - 12F - 6z^2F^2 + (g_2/2)z^2$, with $F = \wp - z^{-2}$, give the coefficient equations solved by `p80_coefficients`. |
-| 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | `p80_zeta` | partial | $\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ not formalised. |
+| 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | `p80_zeta`, `p62_legendre` | proved | $\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (`p80_zeta`, GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ for $(\omega_1, \omega_2)$ direct (`p62_legendre`, GAP #572). |
 | 62.114 | 81 | (12) Hermite | the formula of Hermite | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.115 | 81 | (13)–(15) | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ | — | `p81_sigma` | partial | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros exactly at the periods (GAP #477); the expansion (15) $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ not formalised. |
 | 62.116 | 82 | (16) | $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$ | — | `p82_sigma_page_false`, `p82_sigma_corrected` | corrected | As written, with $+2i\pi$, (16) loses the sign ($e^{2i\pi} = 1$) and fails at $u = \omega_1$ (`p82_sigma_page_false`); with $+i\pi$, as in (26) and on p. 84, it holds (`p82_sigma_corrected`, GAP #477). |
-| 62.117 | 82 | (17)–(20 bis) | Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.117 | 82 | (17)–(20 bis) | Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$ | — | `p64_p_sub` | partial | (18), for $u$, $v$ not periods (`p64_p_sub`, GAP #572). Jacobi's formula (17), the logarithmic derivatives (19), (20) and (20 bis) are not formalised. |
 | 62.118 | 83 | (21), (21 bis), (22) | $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$; duplication; $4\wp(2u) = \sum\wp(u+\omega_i)$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.119 | 83 | (23)–(25) | $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.120 | 84 | (26) | quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
+| 62.119 | 83 | (23)–(25) | $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$ | — | `p83_inverse`, `p83_sigma_i`, `p84_sigma_i` | proved | (23) for $u$, $u + \omega_i$ not periods; (24), (25) for each half-period; $\sigma_iu/\sigma u$ has the period $2\omega_i$ and changes sign under $2\omega_j$, $j \neq i$ (`p84_sigma_i`), so it has the period $4\omega_j$ and not $2\omega_j$. GAP #572. |
+| 62.120 | 84 | (26) | quasi-periodicity of $\sigma_i$; $\sigma_i$ even, $\sigma_i(0) = 1$; the periods of $\sqrt{\wp - e_i}$ | — | `p84_sigma_i` | partial | (26), $\sigma_i$ even, $\sigma_i(0) = 1$, the period $2\omega_i$ and the change of sign under $2\omega_j$ (GAP #572). Not formalised: that $2\omega_i$, $4\omega_j$ is a fundamental system, i.e. that there are no other periods. |
 | 62.121 | 84 | — | Fourier expansion of $\sigma$, $A_{n+1} = -h^{2n}A_n$, $h = e^{i\pi\omega_2/\omega_1}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.122 | 85 | (1)–(3) | $\Theta(v\vert t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$ | $\mathrm{Im}\,t > 0$ | `Θ_eq_jacobiTheta₂`, `p86_sine_form` | partial | $\Theta(v\vert t) = i\,e^{i\pi t/4 - i\pi v}\,\theta(v + \frac12 - \frac t2\vert t)$ with Mathlib's `jacobiTheta₂`, and the sine form (GAP #430); (3) needs $\sigma$. |
+| 62.122 | 85 | (1)–(3) | $\Theta(v\vert t) = -\frac1i\sum(-1)^n e^{(n-\frac12)^2i\pi t+(2n-1)i\pi v}$, its sine form, $\sigma$ through $\Theta$ | $\mathrm{Im}\,t > 0$ | `Θ_eq_jacobiTheta₂`, `p86_sine_form`, `p85_sigma_theta` | proved | $\Theta(v\vert t) = i\,e^{i\pi t/4 - i\pi v}\,\theta(v + \frac12 - \frac t2\vert t)$ with Mathlib's `jacobiTheta₂`, and the sine form (GAP #430); (3) for the pair $(\omega_1, \omega_2)$ or $(\omega_2, \omega_1)$ that is direct, with $\Theta'_v(0) \neq 0$ (`p85_sigma_theta`, GAP #572). |
 | 62.123 | 85 | (4) | $\Theta(v+1\vert t) = -\Theta$, $\Theta(v+2\vert t) = \Theta$, $\Theta(v+t\vert t) = \Theta\,e^{-2i\pi v - i\pi t - i\pi}$; $\Theta$ odd in $v$ | — | `p85_theta_add_one`, `p85_theta_add_two`, `p85_theta_add_t`, `p85_theta_odd` | proved | Term by term, with no summability needed (oddness: GAP #321). |
 | 62.124 | 85 | (5) | $\Theta(v\vert t+4) = -\Theta(v\vert t)$, $\Theta(v\vert t+8) = \Theta(v\vert t)$ | — | `p85_theta_t_add_four`, `p85_theta_t_add_eight` | proved |  |
-| 62.125 | 85 | — | the zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant | — | `p85_theta_zeros` | partial | $\Theta$ vanishes at every $m_1 + m_2t$ (GAP #443); that there are no other zeros, and the characterisation by (4), are not formalised. |
+| 62.125 | 85 | — | the zeros of $\Theta$ are $v = m_1 + m_2t$; (4) characterises $\Theta$ up to a constant | — | `p85_theta_zeros`, `p85_theta_eq_zero_iff` | partial | For $\mathrm{Im}\,t > 0$ the zeros are exactly the $m_1 + m_2t$ (`p85_theta_eq_zero_iff`, GAP #572); the characterisation of $\Theta$ by (4) up to a constant is not formalised. |
 | 62.126 | 86 | (6), (7) | the forms in $h$; $\sum e^{-an^2+bn+c}$ through $\Theta$ | — | `p86_sine_form`, `p86_sum` | proved | The forms in $h$ are $h^{(n-\frac12)^2} = e^{(n-\frac12)^2i\pi t}$ in the sine form (`p86_sine_form`); (7) term by term (`p86_sum`), GAP #430. |
 | 62.127 | 86 | (8) | the transformation $t \to -1/t$ from $\sigma(u\vert \omega_1,\omega_2) = \sigma(u\vert \omega_2,-\omega_1)$ | — | `p86_eq8_fails`, `p86_eq8_corrected` | corrected | As read (the sign before the ratio, which looks like a $+$, read as a product), (8) fails at $t = i$, where the ratio is 1 and (10) gives the factor $i$, with $\Theta(\frac12\vert i) > 0$ (`p86_eq8_fails`, same statement as `p86_eq8_false`); with the factor $t$ it holds, from (10) and (11) (`p86_eq8_corrected`), GAP #446, #449. |
 | 62.128 | 86 | (9) | the heat equation $\partial_v^2\Theta = 4i\pi\partial_t\Theta$ | — | `p86_heat` | proved | Termwise differentiation of Mathlib's `jacobiTheta₂` (GAP #457): $\partial_v^2\Theta = 4i\pi\,\partial_t\Theta$. |
 | 62.129 | 87 | (10)–(12 bis) | $\Theta(v\vert t) = e^{-i\pi v^2/t}\Theta(v/t\vert -1/t)\,i\sqrt{i/t}$; $\Theta'_v(0\vert t)$; the identity of the two series in $T$ | — | `p87_transformation`, `p87_derivative`, `p87_derivative_cos`, `p87_series_identity` | proved | (10), with the principal determination of $\sqrt{i/t}$ as on the page, from `jacobiTheta₂_functional_equation`, and (11) (GAP #430); (12), the cosine series of $\Theta'_v$, and (12 bis), the identity of the two series in $T$ for $\operatorname{Re} T > 0$ (GAP #457). |
 | 62.130 | 88 | — | numerical use: one of $\mathrm{Re}\,T$, $\mathrm{Re}\,1/T$ exceeds 1; $\vert h\vert  \leq e^{-\pi} \approx \frac1{10}$ | — | `p88_reduction_fails`, `p88_reduction_real` | corrected | The alternative as written (« on a » uncertain, « ou $\mathrm{Re}\,T > 1$ » added) fails for complex $T$: $T = \frac12 + 10i$ (`p88_reduction_fails`, same statement as `p88_reduction_false`); it holds for real $T > 0$ (`p88_reduction_real`), GAP #430, #449. $e^{-\pi} \approx 1/23$. |
-| 62.131 | 88 | (13), (14) | $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$ | — | `p88_Θ₂_page_false`, `p88_Θ₂_cos` | corrected | The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it; the transcription notes the line is so on the page): false at $v = 0$, $t = i$ (`p88_Θ₂_page_false`); with $(-1)^n$ it holds (`p88_Θ₂_cos`), GAP #430. |
+| 62.131 | 88 | (13), (14) | $\Theta_i$, $\vartheta_i$; $\Theta_2 = 1 + 2\sum e^{n^2i\pi t}\cos 2n\pi v$ | — | `p88_Θ₂_page_false`, `p88_Θ₂_cos`, `p88_sigma_i_theta` | corrected | The cosine form of $\Theta_2$ lacks $(-1)^n$ (its exponential form has it; the transcription notes the line is so on the page): false at $v = 0$, $t = i$ (`p88_Θ₂_page_false`); with $(-1)^n$ it holds (`p88_Θ₂_cos`), GAP #430. (13), with the exponential series (14) of $\Theta_1$, $\Theta_2$, $\Theta_3$, is `p88_sigma_i_theta` (GAP #572); the cosine forms of $\Theta_1$ and $\Theta_3$ are not formalised. |
 | 62.132 | 89 | (15) | $e_i$ through the $\Theta_i(0)$; $2\eta_1\omega_1 = -\Theta'''0/6\Theta'0$, $\Theta'0 = \pi\Theta_10\Theta_20\Theta_30$ | — | — | suspect | « $\frac12$ » before $e_3$ for $\frac13$ (reading, checked numerically); not in Lean. |
 | 62.133 | 90 | recapitulation | $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$ | — | `p61_differential_equation`, `p79_g` | partial | The boxed relations as in 62.74, with $c_1$, $c_2$ the coefficients of `p78_series` (`p79_g`, GAP #426); $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms. |
 | 62.134 | 90 | — | $g_2 = 4(e_2e_3 + e_3e_1 + e_1e_2)$, $g_3 = 4e_1e_2e_3$ | $\sum e_i = 0$ | `p90_g`, `p90_page_false` | corrected | The sign of $g_2$ is missing. |
@@ -814,15 +827,15 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.136 | 91 | Fonction modulaire | $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group | — | `p91_homogeneous`, `p91_modular`, `p91_J_eq`, `p91_holomorphic`, `p91_J_holomorphic` | partial | Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. For the lattice of 1, $\tau$: $g_2$, $g_3$ holomorphic on the upper half-plane through Mathlib's Eisenstein series (`p91_holomorphic`, GAP #459); $g_2^3 - 27g_3^2 = (2\pi)^{12}\eta^{24} \ne 0$ for every lattice (`disc_ne_zero`, from Mathlib's discriminant), so $J$ is holomorphic on the whole upper half-plane (`p91_J_holomorphic`, GAP #466). « prend toutes les valeurs » not formalised. |
 | 62.137 | 92 | — | $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$ | — | — | not formalised | As above. |
 | 62.138 | 92 | — | $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$) | — | `p92_J_hexagonal`, `p92_g₃_square`, `p92_J_square` | refuted | Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`) and $g_2 \neq 0$ since $\Delta \neq 0$, so $J(i) = 1$ (`p92_J_square`, GAP #466): the page's $J(i) = 0$ is refuted in Lean too. |
-| 62.139 | 93 | (1), (2) | $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.140 | 93 | (3) | the Taylor expansions of $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$, $\alpha = \frac12(k + 1/k)$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) The reading checked the coefficients. |
-| 62.141 | 93 | Dégénérescence | $k = 0$: $\sin$, $\cos$, 1; $k = 1$: $\mathrm{th}$, $1/\mathrm{ch}$, $\mathrm{dn} = 1/\mathrm{th}$ | — | `p93_dn_page_false`, `p93_dn_corrected` | corrected | $\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$. |
-| 62.142 | 93 | Périodes | $K$, $K'$, $K''$; periods $4K$, $4iK'$; the table of periods, zeros and poles; the margin for $k < 1$; orders 2 and 4 | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) « $2m'iK$ » for $2m'iK'$; « pôles » missing for $\mathrm{dn}$. |
-| 62.143 | 94 | — | the shifts by $2K$, $2iK'$, $2K''$ and by $K$, $iK'$, $K''$ | — | — | suspect | $\mathrm{dn}(u+K'') = -ik'\,\mathrm{sn}/\mathrm{cn}$, not $+$ (reading, checked numerically); not in Lean. |
-| 62.144 | 94 | — | $\mathrm{sn}(iu\vert k) = i\,\mathrm{sn}(u\vert k')/\mathrm{cn}(u\vert k')$, …; the table of values | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.145 | 95 | — | Weierstrass and Legendre: $k = \sqrt{(e_3-e_2)/(e_1-e_2)}$, $M = \sqrt{e_1-e_2}$, $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$, $\sigma_i$; $\wp = e_2 + M^2/\mathrm{sn}^2(Mu)$; $K = M\omega_1$, …; $3e_i$ in $k'$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.146 | 96 | — | $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\Theta$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
-| 62.147 | 96 | Formules d'addition | $\mathrm{sn}(u+v)$, $\mathrm{cn}(u+v)$, $\mathrm{dn}(u+v)$ | — | `p96_addition_consistent` | partial | Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathrm{sn}^2 = 1$ proved; the formulas themselves need the functions. |
+| 62.139 | 93 | (1), (2) | $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations | — | `p93_inverse`, `p71_table`, `p70_table`, `p69_derivatives`, `p72_sn` | partial | For the $k$ of a normalised lattice (see 62.84): near 0, $\mathrm{sn}$ of the integral from 0 to $w$ is $w$ (`p93_inverse`); $\mathrm{sn}$ odd, $\mathrm{cn}$, $\mathrm{dn}$ even, the relations (1) and the equations (2), in the form of the squares and of the products, off the poles. GAP #572. Not formalised: the inversion of the integral away from 0 (for $0 < k < 1$, the value $K$ at 1 is in 62.142). |
+| 62.140 | 93 | (3) | the Taylor expansions of $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$, $\alpha = \frac12(k + 1/k)$ | — | `p93_taylor_sn`, `p93_taylor_cn`, `p93_taylor_dn` | proved | All the coefficients written on the page, as derivatives at 0, up to order 7 for $\mathrm{sn}$ and 6 for $\mathrm{cn}$, $\mathrm{dn}$, for the $k$ of a normalised lattice (see 62.84), GAP #572. |
+| 62.141 | 93 | Dégénérescence | $k = 0$: $\sin$, $\cos$, 1; $k = 1$: $\mathrm{th}$, $1/\mathrm{ch}$, $\mathrm{dn} = 1/\mathrm{th}$ | — | `p93_dn_page_false`, `p93_dn_corrected`, `p93_k_zero`, `p93_k_one`, `p93_degenerate_cn` | corrected | $\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$. GAP #572: the solution of the equation of p. 65 is $\sin$ for $k = 0$ and $\mathrm{th}$ for $k = 1$ near 0 (`p93_k_zero`, `p93_k_one`), hence $\mathrm{cn} = \cos$, and $\mathrm{cn} = \mathrm{dn} = 1/\mathrm{ch}$ (`p93_degenerate_cn`); $\mathrm{dn} = 1$ for $k = 0$ is not stated. |
+| 62.142 | 93 | Périodes | $K$, $K'$, $K''$; periods $4K$, $4iK'$; the table of periods, zeros and poles; the margin for $k < 1$; orders 2 and 4 | — | `p93_periods`, `p94_real`, `p94_margin_sn_fails`, `p94_double_shifts`, `p70_zeros_poles`, `p71_zeros_poles` | partial | GAP #572: for a normalised lattice with $\omega_2 = K$ real and $\omega_1 = iK'$ purely imaginary, $0 < k < 1$ and $K$, $K'$ are the two integrals (`p93_periods`); the periods (`p94_double_shifts`), the zeros and the poles, for every lattice; the margin (`p94_real`), except « pas de zéros » for $\mathrm{sn}$, which fails at $u = 0$ (`p94_margin_sn_fails`; the zeros are the $2mK$, as in the page's table). Not formalised: the orders 2 and 4; the case of a given $k$ (see 62.84). « $2m'iK$ » for $2m'iK'$; « pôles » missing for $\mathrm{dn}$. |
+| 62.143 | 94 | — | the shifts by $2K$, $2iK'$, $2K''$ and by $K$, $iK'$, $K''$ | — | `p94_double_shifts`, `p94_shifts`, `p94_dn_shift_fails` | corrected | All hold off the poles, for $\mathrm{sn}\,K = 1$, $\mathrm{Im}(iK'/K) > 0$, $k' = \mathrm{dn}\,K$ (`p94_double_shifts`, `p94_shifts`), except the last: as read (its numerator is overwritten), $\mathrm{dn}(u+K'') = ik'\,\mathrm{sn}\,u/\mathrm{cn}\,u$ fails (`p94_dn_shift_fails`); the sign is $-$. GAP #572. |
+| 62.144 | 94 | — | $\mathrm{sn}(iu\vert k) = i\,\mathrm{sn}(u\vert k')/\mathrm{cn}(u\vert k')$, …; the table of values | — | `p94_imaginary`, `p94_values`, `p71_zeros_poles` | proved | For the $k$ of a normalised lattice $\Lambda$ (see 62.84), $\mathrm{sn}\,K = 1$, $\mathrm{Im}(iK'/K) > 0$; the functions of $k'$ are those of the lattice $i\Lambda$ (`p94_imaginary`). The finite values of the table and the poles of $\mathrm{sn}$ are in `p94_values`, the poles of $\mathrm{cn}$, $\mathrm{dn}$ at $iK'$, $3iK'$ in `p71_zeros_poles` with the period $4iK'$. GAP #572. |
+| 62.145 | 95 | — | Weierstrass and Legendre: $k = \sqrt{(e_3-e_2)/(e_1-e_2)}$, $M = \sqrt{e_1-e_2}$, $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\sigma$, $\sigma_i$; $\wp = e_2 + M^2/\mathrm{sn}^2(Mu)$; $K = M\omega_1$, …; $3e_i$ in $k'$ | — | `p95_weierstrass_legendre`, `p95_real` | proved | For every lattice and $M^2 = e_1 - e_2$ (`p95_weierstrass_legendre`); for $\omega_1$ real and $\omega_2$ purely imaginary, $e_2 < e_3 < e_1$, $0 < k < 1$, and $M\omega_1$, $M\omega_2/i$ are the integrals $K$, $K'$ of p. 93 (`p95_real`). GAP #572. The index of $\sigma_2$ under $\mathrm{dn}$ and the first term of $3e_2$ ($-2$) are hard to read. The page's remark that one may start from a given $k$ is 62.84. |
+| 62.146 | 96 | — | $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ through $\Theta$ | — | `p96_theta` | proved | For the $k$ of a normalised lattice (see 62.84), $\mathrm{sn}\,K = 1$, $\mathrm{Im}(iK'/K) > 0$, with the determinations $\sqrt k = \Theta_1(0)/\Theta_3(0)$, $\sqrt{k'} = \Theta_2(0)/\Theta_3(0)$, which the page does not specify (GAP #572). |
+| 62.147 | 96 | Formules d'addition | $\mathrm{sn}(u+v)$, $\mathrm{cn}(u+v)$, $\mathrm{dn}(u+v)$ | — | `p96_addition`, `p96_addition_mul`, `p96_addition_consistent` | proved | For the $k$ of a normalised lattice (see 62.84), $u$, $v$, $u + v$ not poles and $1 - k^2\mathrm{sn}^2u\,\mathrm{sn}^2v \neq 0$, conditions the page leaves out (`p96_addition`); without the last one, multiplied by the denominator (`p96_addition_mul`), GAP #572. |
 
 ## 5. Divergences and doubts
 
@@ -841,11 +854,15 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 6. **False** (62.138, p. 92). `J(i)` and `J(½ + i√3/2)` swapped; both halves in Lean
    (`J(ρ) = 0` on the hexagonal lattice, `J(i) = 1` on the square lattice from `Δ ≠ 0`).
 7. **False** (62.141, p. 93). `dn = 1/th` for `k = 1`; `1/ch`.
-8. **Suspect, by hand** (rows marked *suspect*): the sign of Jacobi's exponential (p. 64), the
-   residues of `cn₁`, `dn₁` (p. 71), `sn(z + 2ω₂)` without the sign (p. 72), `½` for `⅓` in (15)
-   (p. 89), `dn(u + K'')` (p. 94). All are slips, most contradicted by the page itself
-   elsewhere, all found and checked numerically by the modernised reading; they stay *suspect*
-   until Jacobi's theorem, the `Θᵢ` at `0` and `sn` are in Lean. With `σ` in Lean (GAP #477),
+8. **Suspect, by hand** (rows marked *suspect*): the sign of Jacobi's exponential (p. 64) and `½`
+   for `⅓` in (15) (p. 89), slips found and checked numerically by the modernised reading; they stay
+   *suspect* until Jacobi's theorem and the `eᵢ` through the `Θᵢ` at `0` are in Lean. Three former
+   suspects are corrected in Lean since GAP #572: the residues of `cn₁`, `dn₁` (p. 71,
+   `p71_residue_fails`), `sn(z + 2ω₂)` without the sign (p. 72, `p72_period_fails`) and, as read (the
+   numerator is overwritten), `dn(u + K'')` (p. 94, `p94_dn_shift_fails`). GAP #572 also shows that
+   the period table of `cn` on p. 68, as read, fails (`p68_cn_table_fails`): its indices are hard to
+   read and p. 71 has them right, so the page itself may be right; and that « pas de zéros » for
+   `sn` in the margin of p. 94 fails at `0` (`p94_margin_sn_fails`). With `σ` in Lean (GAP #477),
    `σ` « paire » (p. 63, `p63_sigma_even_false`) and `2iπ` in (16) (p. 82,
    `p82_sigma_page_false`) are now corrected in Lean. Two former
    suspects are now corrected in Lean (GAP #430, #446): (8) of p. 86, read with a product before

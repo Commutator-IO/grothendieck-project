@@ -29,11 +29,12 @@ are already found and checked in the modernised reading.
 | 62.64 | 62, 59 | « deux périodes distinctes » and a non-real ratio. | `p59_exp_periods` | His own addition: a primitive pair. |
 | 62.81 | 62, 63 | « `σ z` est une fonction paire ». | `p63_sigma_even_false` | Odd (p. 81; `p81_sigma`). |
 | 62.82 | 62, 64 | Jacobi's formula with `e^{+2(n₁η₁+n₂η₂)z}`. | — | `e^{−2(n₁η₁+n₂η₂)z}` (the reading, numerically). *Suspect*. |
+| 62.90 | 62, 68 | (10), as read: `cn(z + 2ω₂) = cn z`, `cn(z + 2ω₃) = −cn z`, the period `2ω₂`. The transcription marks several of these indices as hard to read; the page itself may be right. | `p68_cn_table_fails` | `ω₂` and `ω₃` exchanged, as on p. 71 (`p71_table`). |
 | 62.95 | 62, 69 | `ρ = k/√(1 − k²)` for `cn`. | `p69_rho_page_false` | `ρ = ik/√(1 − k²)` (`p69_rho_corrected`). |
-| 62.97 | 62, 71 | Residues of `cn₁`, `dn₁` at `ω₁`: `±i√(e₃ − e₁)`, `±i√(e₂ − e₁)`. | — | `±i/√(e₃ − e₁)`, `±i/√(e₂ − e₁)` (the reading). *Suspect*. |
-| 62.98 | 62, 72 | (1) `sn'² = (1 − z²)(1 − k²z²)`. | — | `sn z` for `z`. |
-| 62.99 | 62, 72 | (5) `sn(z + 2ω₂) = sn z`, against the next sentence. | — | `−sn z`. *Suspect*. |
-| 62.113 | 62, 80 | (8) `ζ = u⁻¹ − (c₂/3)u³ − ⋯`. | — | `c₁/3`. |
+| 62.97 | 62, 71 | Residues of `cn₁`, `dn₁` at `ω₁`: `±i√(e₃ − e₁)`, `±i√(e₂ − e₁)`. | `p71_residue_fails` | `±i/√(e₃ − e₁)`, `±i/√(e₂ − e₁)` (`p71_residues`). |
+| 62.98 | 62, 72 | (1) `sn'² = (1 − z²)(1 − k²z²)`. | — | `sn z` for `z` (`p72_sn`). |
+| 62.99 | 62, 72 | (5) `sn(z + 2ω₂) = sn z`, against the next sentence. | `p72_period_fails` | `−sn z` (`p72_period_corrected`). |
+| 62.113 | 62, 80 | (8) `ζ = u⁻¹ − (c₂/3)u³ − ⋯` (index overwritten). | — | `c₁/3` (`p80_zeta`). |
 | 62.116 | 62, 82 | (16) `e^{2ηᵢ(u+ωᵢ)+2iπ}`. | `p82_sigma_page_false` | `+iπ`, as (26) (`p82_sigma_corrected`). |
 | 62.127 | 62, 86 | (8) without the factor `t`, read with a product before the ratio (the sign looks like a `+`): the formula as read fails at `t = i`, where the ratio is 1 and (10) gives `i`, with `Θ(½\|i) > 0`. | `p86_eq8_fails` (= `p86_eq8_false`) | The ratio times `t` (`p86_eq8_corrected`, from (10) and (11)). |
 | 62.130 | 62, 88 | « si donc `Re T ≯ 1`, alors on a `Re 1/T > 1` [ou `Re T > 1`] » (« on a » uncertain, the alternative added): as written it fails for complex `T`, e.g. `T = ½ + 10i`. | `p88_reduction_fails` (= `p88_reduction_false`) | True for real `T > 0` (`p88_reduction_real`). |
@@ -43,5 +44,5 @@ are already found and checked in the modernised reading.
 | 62.134 | 62, 90 | `g₂ = 4(e₂e₃ + e₃e₁ + e₁e₂)`. | `p90_page_false` | `−4(…)` (`p90_g`). |
 | 62.138 | 62, 92 | `J(i) = 0` (`g₂ = 0`), `J(½ + i√3/2) = 1` (`g₃ = 0`). | `p92_J_hexagonal`, `p92_J_square` | Swapped: `J(ρ) = 0`; `J(i) = 1` (`g₃ = 0` on the square lattice, `p92_g₃_square`, and `g₂ ≠ 0` since `Δ ≠ 0`, `disc_ne_zero`). |
 | 62.141 | 62, 93 | `k = 1`: `dn = 1/th`. | `p93_dn_page_false` | `1/ch` (`p93_dn_corrected`). |
-| 62.142 | 62, 93 | Zeros of `cn`, `dn` « `2m'iK` ». | — | `2m'iK'`. |
-| 62.143 | 62, 94 | `dn(u + K'') = ik' sn u/cn u`. | — | `−ik' sn u/cn u` (the reading, numerically). *Suspect*. |
+| 62.142 | 62, 93 | Zeros of `cn`, `dn` « `2m'iK` »; in the margin, for `k < 1` and `u` real, « pas de zéros » for `sn`, against the table. | `p94_margin_sn_fails` (the margin) | `2m'iK'` (`p71_zeros_poles`); the zeros `2mK` (`p94_real`). |
+| 62.143 | 62, 94 | `dn(u + K'') = ik' sn u/cn u`, as read (numerator overwritten). | `p94_dn_shift_fails` | `−ik' sn u/cn u` (`p94_shifts`). |
