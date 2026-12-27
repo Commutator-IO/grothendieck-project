@@ -9,7 +9,8 @@ Lean: `Grothendieck/NumberTheory/Folder78.lean` (pp. 84–113, before this regis
 `Folder78Polygons.lean` (pp. 7–100, GAP #312), `Folder78Faithful.lean` (pp. 22–31, 97–106,
 GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Folder78Flags.lean` (pp. 2–11, GAP #419,
 #423), `Folder78Invariants.lean` (pp. 65–73, GAP #419, #423), `Folder78Contours.lean` (pp. 54–61,
-GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455);
+GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455),
+`Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472);
 `Grothendieck/Geometry/Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -95,8 +96,8 @@ given in that row's note and not counted apart (pp. 42, 109, 126).
 Status: *not formalised*. Definition; the generation claim is the dihedral group's. No notion of regular polygon is set up in Lean.
 
 **78.2 — unimodularity (p. 2–3).** The rotations are asked to be unimodular; this is the same as asking `σ_a` (or `σ_s`, conjugate) to be a reflection (to fix a line).
-**Lean:** `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Realisations.IsRegular.exists_coords`, `Grothendieck.Folder78Realisations.det_of_conj`.
-Status: *partial*. A finite regular polygon is unimodular iff `β = 0` in the frame of a vertex (`IsRegular.exists_coords`, GAP #455, the reduction of p. 83; the determinant of `u` is `1 + β`, (24), `det_of_conj`). In the universal coordinates `β = 0 ⇔ σ₀` fixes the line (27), except `p = 2`, `α = 0`, where `σ₀` is a translation (78.84); the improper `σ₀` is a point symmetry. « Reflection » for the `σ_a` of an arbitrary polygon is not stated.
+**Lean:** `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Realisations.IsRegular.exists_coords`, `Grothendieck.Folder78Realisations.det_of_conj`, `Grothendieck.Folder78Programme.IsRegular.reflection`, `Grothendieck.Folder78Programme.isReflection_of_coords`, `Grothendieck.Folder78Programme.σ₀_translation`.
+Status: *proved*. For every finite regular polygon (`IsRegular.reflection`, GAP #472): at a vertex `s`, with `σ_s = σ₁` and `σ_a = σ₀` the affinities extending the symmetries in `s` and in the side `{s, us}`, of type `(α, β)`, the polygon is unimodular iff `β = 0`, `σ_s` is always a reflection (its fixed points form a line, `IsReflection`), and `σ_a` is a reflection iff the polygon is unimodular, except in characteristic `2` with `α = 0` (the square), where `σ_a` is the translation by `s₁ − s₀` and has no fixed point (`σ₀_translation`, p. 86). For the improper `2p`-gons `σ_a` is a point symmetry (78.3).
 
 **78.3 — exception (p. 3).** The unimodular restriction is automatic « sauf » for the regular polygons with `2p` sides in characteristic `p` odd, e.g. the hexagon in characteristic 3.
 **Lean:** `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Realisations.IsRegular.card_of_not_unimodular`.
@@ -179,8 +180,8 @@ Status: *ready*. A restatement of the definitions.
 Status: *partial*. In the universal coordinates: the lines `2x − αy = 1` and `x = y`; the torsor statement is not in Lean.
 
 **78.23 — Prop 3 (p. 18–19).** 1°) if `D_σ ∩ D_σ' = {c}`, `c` is the only fixed point and `𝔊 = k*` (homotheties); 2°) if parallel, `𝔊 = T ≅ k`; in both cases `D*_σ` is a `𝔊`-torsor. *Assumes:* `σ, σ'` reflections, distinct lines.
-**Lean:** `Grothendieck.Folder78Polygons.existsUnique_centre_iff`, `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`.
-Status: *partial*. The centre (unique fixed point, iff `α ≠ 2`) is in Lean, for the universal realisation and for every finite unimodular regular polygon (`IsRegular.unimodular_vertex`, GAP #455); the commutants are not.
+**Lean:** `Grothendieck.Folder78Polygons.existsUnique_centre_iff`, `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`, `Grothendieck.Folder78Programme.prop3_centre`, `Grothendieck.Folder78Programme.prop3_parallel`, `Grothendieck.Folder78Programme.prop3_torsor`.
+Status: *proved*. For every unimodular realisation, coordinates of type `(α, 0)` (GAP #472; `IsRegular.reflection` gives them for every finite unimodular regular polygon): if `α ≠ 2` the lines meet, their point `c` is the only point fixed by `σ₀` and `σ₁`, and `𝔊` is the group of homotheties of centre `c` and non-zero ratio (`prop3_centre`); if `α = 2`, `𝔊` is the group of translations by the vectors fixed by the linear part of `σ₁` (`prop3_parallel`); in both cases `𝔊` acts simply transitively on `D*_σ`, the points fixed by `σ₁` and not by `σ₀` (`prop3_torsor`). Computed in the coordinates (`commute_coords_iff`), not by his « formal » argument.
 
 **78.24 — Cor 1 (p. 20).** Two pinned regular `n`-gons with isomorphic representations are isomorphic; classifying admissible affine representations of `D_n` is classifying regular `n`-gons.
 **Lean:** none.
@@ -219,8 +220,8 @@ Status: *not formalised*. No morphisms of combinatorial polygons in Lean (he not
 Status: *corrected*. False at `n = 6`: `α = −1`, the triangle traversed twice (and the square twice at `n = 8`). Corrected: automatic exactly for `n` prime or `n = 4`. Book IV agrees (and adds « même »).
 
 **78.33 — (17)–(22), Prop 5 (p. 29–30).** Regular realisations of `Π₀(∞)` in `E` ↔ triples `(σ_E, σ'_E, s₀)`: 1°) `σ² = σ'² = id`, 2°) `σ s₀ = s₀`, 3°) `s₀, s₁, s₂` not aligned; unimodular if 4°).
-**Lean:** `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`.
-Status: *partial*. The triples are the definition `IsRealisation` (GAP #455), classified by `(α, β)` in `prop83`; the coordinate form is (p. 83). The bijection between realisations `(φ, s₀)` of `Π₀(∞)` and triples is not stated.
+**Lean:** `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`, `Grothendieck.Folder78Programme.homEquiv`, `Grothendieck.Folder78Programme.equivariantEquiv`, `Grothendieck.Folder78Programme.prop5`.
+Status: *proved*. GAP #472: a homomorphism `φ_Γ : D_∞ → Aff(E)` is a pair of involutions (`homEquiv`, 1°); an equivariant `φ_S` from the vertices `D_∞/⟨σ⟩` is a point `s₀` with `σ_E s₀ = s₀` (`equivariantEquiv`, (21), 2°); and (19) « `S_E` not in a line » ⟺ (22) « `s₀, s₁, s₂` not aligned » (`prop5`, 3°). The triples are then classified by `(α, β)` in `Folder78Realisations.prop83`.
 
 **78.34 — Scholie (p. 31).** This studies all pinned regular `n`-gons at once: `u_E` of finite order `n`, `n` the order of `u_E`; and the new `∞`-polygons.
 **Lean:** `Grothendieck.Folder78Faithful.order_facts`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`, `Grothendieck.Folder78Realisations.IsRegular.card_of_not_unimodular`.
@@ -384,20 +385,20 @@ Status: *not formalised*.
 Status: *partial*. In degree ≤ 2 (#419): for `n ≥ 5` the eigenvalues `ζ^{−2}, …, ζ²` of `u` are distinct (`eigen_injective`); for `n = 4`, `u` and `σ` change the sign of `x² − y²`, which vanishes at the vertices `(i^m, i^{−m})` (`four_quasi`); the invariants for `n = 3` and `n ≥ 5` are 78.70. The ring `k[x, y]^{G⁺} = k[xy, xⁿ, yⁿ]` (`rot_eq_self_iff_mem_adjoin`, #423). Not formalised: the relation `UV = Wⁿ` as a presentation, the components `⟨x^d, y^{n−d}⟩`, and `x² + y²` for `n = 4`.
 
 **78.74 — programme (p. 74–76).** Two `Π`-isomorphic realisations are isomorphic by a unique isomorphism; `Π_n` is a quotient of `Π_∞`; steps a)–c), « c) essentiellement triviale ».
-**Lean:** `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.iso_iff`, `Grothendieck.Folder78Realisations.IsRealisation.rigid`.
-Status: *partial*. Two realisations of `Π_∞` of the same type `(α, β)` are isomorphic (`iso_iff`), by a unique isomorphism (`IsRealisation.rigid`, GAP #455); an affinity is determined on the frame `s₀, s₁, s₋₁`. `Π_n` as a quotient of `Π_∞` and steps a)–c) are not stated.
+**Lean:** `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.iso_iff`, `Grothendieck.Folder78Realisations.IsRealisation.rigid`, `Grothendieck.Folder78Programme.piMap_quotient`, `Grothendieck.Folder78Programme.vert_periodic_iff`.
+Status: *proved*. Two realisations of `Π_∞` of the same type `(α, β)` are isomorphic (`iso_iff`), by a unique isomorphism (`IsRealisation.rigid`, GAP #455). `Π_n` is a quotient of `Π_m` for `n ∣ m`, as `D_∞`-sets (`piMap_quotient`, GAP #472). Step a) is the classification by `(α, β)` (78.81); step b): a realisation factors through `Π_n` iff `uⁿ = 1` (`vert_periodic_iff`), iff `F_n(α) = 0` in the unimodular case (`IsRegular.unimodular_vertex`); step c), for arbitrary polygons, is the reduction `IsRegular.exists_coords`.
 
 **78.75 — (2), (3), (8) (p. 77–78).** `φ_rep` passes to the quotient iff `σ₁s₀ = s₀` and `σ₀a₀ = a₀`.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Programme.homEquiv`, `Grothendieck.Folder78Programme.vertex_passes_iff`, `Grothendieck.Folder78Programme.side_passes_iff`.
+Status: *proved*. GAP #472: (1) ⟺ (2) (`homEquiv`); `g ↦ g s₀` passes to `S(Π_∞) = Rep/σ₁` iff `σ₁ s₀ = s₀` (`vertex_passes_iff`), `g ↦ g a₀` passes to `A(Π_∞) = Rep/σ₀` iff `σ₀ a₀ = a₀` (`side_passes_iff`).
 
 **78.76 — Lemme (p. 79).** Given (2), (3), (8): (a) the `s_n` span `E` ⟺ (b) `s₀, s₁, s₋₁` affinely independent ⟺ (c) `φ_S`, `φ_A` not constant.
-**Lean:** none.
-Status: *ready*. His proof; the page writes « affinement indépendants » for « engendrent ».
+**Lean:** `Grothendieck.Folder78Programme.lemma79`, `Grothendieck.Folder78Programme.side_eq_line`.
+Status: *proved*. His proof (`lemma79`, GAP #472), with (a) read as « the `s_n` span `E` »; « non constant » as `∃ n, s_n ≠ s₀`, `∃ n, a_n ≠ a₀`. (9), `a₀ = dr(s₀, s₁)`, is `side_eq_line`.
 
 **78.77 — Proposition (p. 80).** Regular realisations of `Π_∞` in `E` ↔ triples `(σ₀, σ₁, s₀)`: a) involutions, b) `σ₁s₀ = s₀`, c) `s₀, s₁ = σ₀s₀, s₋₁ = σ₁s₁` an affine frame.
-**Lean:** `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`.
-Status: *partial*. The triples are the definition `IsRealisation` (GAP #455), classified in `prop83`; the bijection with the data `(φ_G, φ_S, φ_A)` of pp. 77–79 is not stated.
+**Lean:** `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`, `Grothendieck.Folder78Programme.prop80`, `Grothendieck.Folder78Programme.side_eq`.
+Status: *proved*. GAP #472: the data `(σ₀, σ₁, s₀, a₀)` with (2), (3), (8) and the conditions of the Lemme correspond 1-1 to the triples `IsRealisation σ₀ σ₁ s₀` (`prop80`: a triple determines `a₀ = dr(s₀, s₁)`); `a_n = dr(s_n, s_{n+1})`, (13) (`side_eq`). Classified by `(α, β)` in `prop83` (GAP #455).
 
 **78.78 — Ex. (p. 82).** For `s_i = (ζ^i, ζ^{−i})`: `s₂ − s₋₁ = (1 + ζ + ζ⁻¹)(s₁ − s₀)`. *Assumes:* `ζ ≠ ±1`.
 **Lean:** `Grothendieck.Folder78Polygons.four_consecutive`.
@@ -632,7 +633,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
 | 78.1 | 2 | Déf, re-Déf | `k` a field | — | not formalised | Definition; the generation claim is the dihedral group's. |
-| 78.2 | 2–3 | unimodularity |  | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Realisations.IsRegular.exists_coords`, `Grothendieck.Folder78Realisations.det_of_conj` | partial | Unimodular iff `β = 0` for every finite regular polygon (#455); in the universal coordinates `β = 0 ⇔ σ₀` fixes the line (27), except `p = 2`, `α = 0`. |
+| 78.2 | 2–3 | unimodularity |  | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Realisations.IsRegular.exists_coords`, `Grothendieck.Folder78Realisations.det_of_conj`, `Grothendieck.Folder78Programme.IsRegular.reflection`, `Grothendieck.Folder78Programme.isReflection_of_coords`, `Grothendieck.Folder78Programme.σ₀_translation` | proved | For every finite regular polygon (#472): unimodular iff `σ_a` is a reflection, except `p = 2`, `α = 0`, where `σ_a` is a translation (`σ₀_translation`); `σ_s` is always a reflection. |
 | 78.3 | 3 | exception |  | `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Realisations.IsRegular.card_of_not_unimodular` | proved | « sauf » checked on the facsimile by a reader (#35). Non-unimodular ⇒ `2p` vertices, `p` odd (#455). |
 | 78.4 | 3–4 | NB, propre |  | — | not formalised | Proved by the conic argument of pp. |
 | 78.5 | 4 | Δ |  | `Grothendieck.Folder78Flags.unique_iff_affineSpan`, `Grothendieck.Folder78Flags.IsRegular.affineSpan_eq_top`, `Grothendieck.Folder78Flags.IsRegular.not_collinear`, `Grothendieck.Folder78.affine_eq_of_frame` | proved | The definition of p. 2 is `Folder78Flags.IsRegular` (#423). Uniqueness of the extensions ⟺ `S` spans `E` affinely, for any affine space and any `S` with two distinct points (`unique_iff_affineSpan`; a transvection fixing `S` otherwise); three consecutive vertices of a regular polygon are not aligned (`IsRegular.not_collinear`), by his argument: otherwise the line `s₀s₁` is stable under `u`, so it contains every vertex. That three non-aligned points span a plane is immediate and not stated apart. |
@@ -653,7 +654,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.20 | 15 | (10) |  | — | ready |  |
 | 78.21 | 16 | Prop 2 | `n ≥ 3` | — | ready | A restatement of the definitions. |
 | 78.22 | 16–17 | « on verra » |  | `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.fixed_σ1_iff`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff` | partial | In the universal coordinates: the lines `2x − αy = 1` and `x = y`; the torsor statement is not in Lean. |
-| 78.23 | 18–19 | Prop 3 | `σ, σ'` reflections, distinct lines | `Grothendieck.Folder78Polygons.existsUnique_centre_iff`, `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex` | partial | The centre (unique fixed point, iff `α ≠ 2`) is in Lean, for every finite unimodular regular polygon (#455); the commutants are not. |
+| 78.23 | 18–19 | Prop 3 | `σ, σ'` reflections, distinct lines | `Grothendieck.Folder78Polygons.existsUnique_centre_iff`, `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`, `Grothendieck.Folder78Programme.prop3_centre`, `Grothendieck.Folder78Programme.prop3_parallel`, `Grothendieck.Folder78Programme.prop3_torsor` | proved | For every unimodular realisation (#472): `k*` (homotheties of centre `c`) if `α ≠ 2`, translations `T` if `α = 2`, `D*_σ` a torsor; by computation in coordinates. |
 | 78.24 | 20 | Cor 1 |  | — | not formalised | Page writes `□` for `D_n`. |
 | 78.25 | 20–21 | Cor 2 |  | — | not formalised | « ((19) disait que c'était une surjection) »: the reference is not found. |
 | 78.26 | 22 | Prop 4 (a) | (13) | `Grothendieck.Folder78.zpow_fix_iff`, `Grothendieck.Folder78.zpow_eq_one_iff`, `Grothendieck.Folder78Realisations.IsRealisation.zpow_eq_one_iff` | proved | For every regular realisation, his argument (#455); the data (13) give the triple `σ₁ = φ(σ)`, `σ₀ = φ(uσ)`. |
@@ -663,7 +664,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.30 | 24 | Cor 2 |  | — | ready |  |
 | 78.31 | 24 | Scholie |  | — | not formalised | No morphisms of combinatorial polygons in Lean (he notes the gap himself, p. |
 | 78.32 | 27 | (15) |  | `Grothendieck.Folder78Polygons.page27_fails`, `Grothendieck.Folder78Polygons.faithful_of_prime_or_four`, `Grothendieck.Folder78Polygons.exists_not_faithful` | corrected | False at `n = 6`: `α = −1`, the triangle traversed twice (and the square twice at `n = 8`). |
-| 78.33 | 29–30 | (17)–(22), Prop 5 |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83` | partial | The triples are `IsRealisation`, classified by `prop83` (#455); the bijection with realisations `(φ, s₀)` is not stated. |
+| 78.33 | 29–30 | (17)–(22), Prop 5 |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`, `Grothendieck.Folder78Programme.homEquiv`, `Grothendieck.Folder78Programme.equivariantEquiv`, `Grothendieck.Folder78Programme.prop5` | proved | `homEquiv`, `equivariantEquiv`, `prop5` (#472): the realisations `(φ_Γ, φ_S)` of `Π₀(∞)` correspond to the triples. |
 | 78.34 | 31 | Scholie |  | `Grothendieck.Folder78Faithful.order_facts`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`, `Grothendieck.Folder78Realisations.IsRegular.card_of_not_unimodular` | proved | Number of vertices = exact order of `u_α` for every finite unimodular regular polygon, `2p` otherwise (#455). |
 | 78.35 | 31–32 | Remarque |  | — | not formalised |  |
 | 78.36 | 32–33 | NB |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.universal`, `Grothendieck.Folder78Realisations.IsRealisation.rigid` | proved | `α` free (`universal`); rigidity for every realisation (`IsRealisation.rigid`, #455). |
@@ -704,10 +705,10 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.71 | 67–68 | `q₀` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul` | partial | `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean. |
 | 78.72 | 69–70 | Remarque |  | — | not formalised |  |
 | 78.73 | 71–73 | semi-invariants |  | `Grothendieck.Folder78Invariants.eigen_injective`, `Grothendieck.Folder78Invariants.four_quasi`, `Grothendieck.Folder78Invariants.rot_eq_self_iff_mem_adjoin` | partial | In degree ≤ 2 (#419): for `n ≥ 5` the eigenvalues `ζ^{−2}, …, ζ²` of `u` are distinct (`eigen_injective`); for `n = 4`, `u` and `σ` change the sign of `x² − y²`, which vanishes at the vertices `(i^m, i^{−m})` (`four_quasi`); the invariants for `n = 3` and `n ≥ 5` are 78.70. The ring `k[x, y]^{G⁺} = k[xy, xⁿ, yⁿ]` (`rot_eq_self_iff_mem_adjoin`, #423). Not formalised: the relation `UV = Wⁿ` as a presentation, the components `⟨x^d, y^{n−d}⟩`, and `x² + y²` for `n = 4`. |
-| 78.74 | 74–76 | programme |  | `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.iso_iff`, `Grothendieck.Folder78Realisations.IsRealisation.rigid` | partial | Isomorphic iff same type, uniquely (#455); `Π_n` as a quotient and steps a)–c) not stated. |
-| 78.75 | 77–78 | (2), (3), (8) |  | — | ready |  |
-| 78.76 | 79 | Lemme |  | — | ready | His proof; the page writes « affinement indépendants » for « engendrent ». |
-| 78.77 | 80 | Proposition |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83` | partial | The triples are `IsRealisation` (#455); the bijection with `(φ_G, φ_S, φ_A)` is not stated. |
+| 78.74 | 74–76 | programme |  | `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.iso_iff`, `Grothendieck.Folder78Realisations.IsRealisation.rigid`, `Grothendieck.Folder78Programme.piMap_quotient`, `Grothendieck.Folder78Programme.vert_periodic_iff` | proved | Uniquely isomorphic iff same type (#455); `Π_n` a quotient of `Π_m`, factorisation iff `uⁿ = 1` (#472). |
+| 78.75 | 77–78 | (2), (3), (8) |  | `Grothendieck.Folder78Programme.homEquiv`, `Grothendieck.Folder78Programme.vertex_passes_iff`, `Grothendieck.Folder78Programme.side_passes_iff` | proved | `homEquiv`, `vertex_passes_iff`, `side_passes_iff` (#472). |
+| 78.76 | 79 | Lemme |  | `Grothendieck.Folder78Programme.lemma79`, `Grothendieck.Folder78Programme.side_eq_line` | proved | His proof (#472); the page writes « affinement indépendants » for « engendrent ». |
+| 78.77 | 80 | Proposition |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`, `Grothendieck.Folder78Programme.prop80`, `Grothendieck.Folder78Programme.side_eq` | proved | `prop80`, `side_eq` (#472): the data `(φ_G, φ_S, φ_A)` ↔ the triples. |
 | 78.78 | 82 | Ex. | `ζ ≠ ±1` | `Grothendieck.Folder78Polygons.four_consecutive` | proved | Each coordinate is the identity of p. |
 | 78.79 | 82–84 | Proposition (i)–(v) | (22) | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.four_vertices` | proved | (iii′) is written as (iii) on the page. |
 | 78.80 | 83 | (17)–(22) |  | `Grothendieck.Folder78Polygons.σ0_sq_iff` | proved | Page 81 writes `s₂ = (0, 1)` for `s₋₁` (both transcriptions). |
