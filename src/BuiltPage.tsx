@@ -352,10 +352,15 @@ const DRAFTS: ArticleItem[] = [
 /** Our pull requests to LeanPool/lean-pool whose results the proofs of a folder, or of Pursuing Stacks (no folder), rest on. */
 const LEAN_POOL: { what: string; folders: string[]; pr: number; state: 'merged' | 'under review' }[] = [
   { what: 'ToposTheoreticBridges: classifying topoi of geometric theories, Morita equivalence, and bridges between theories', folders: ['161-2'], pr: 923, state: 'merged' },
+  { what: 'ToposTheoreticBridges: many-sorted geometric theories and their models in a category', folders: ['161-2'], pr: 1572, state: 'merged' },
   { what: 'HomotopyTheoryOfCategories: basic localizers and the homotopy theory of small categories', folders: [], pr: 947, state: 'merged' },
+  { what: 'FundamentalLocalizers: duality, W-equivalences over a base, and localizations', folders: ['157-2'], pr: 1656, state: 'merged' },
+  { what: 'ClassicalEllipticFunctions: identities for ℘, ζ, σ and Jacobi’s θ₁', folders: ['62'], pr: 1662, state: 'merged' },
   { what: 'ComoduleReconstruction: comodule categories recover coalgebra maps, multiplications and braidings', folders: ['10'], pr: 1509, state: 'merged' },
   { what: 'OrthogonalitySpaces: orthogonality spaces, complete ortholattices and the orthomodular law', folders: ['156-9'], pr: 1466, state: 'merged' },
   { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folders: ['74'], pr: 1570, state: 'merged' },
+  { what: 'TwentySevenLines: the relative positions of trihedral pairs, and the stabiliser of three of them with its orbits', folders: ['74'], pr: 1667, state: 'merged' },
+  { what: 'LinearGroupsZModN: the orders of GL(n, ℤ/N) and SL(n, ℤ/N), and the surjectivity of SL(n, ℤ) → SL(n, ℤ/N)', folders: ['79'], pr: 1658, state: 'under review' },
   { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folders: ['93'], pr: 1457, state: 'merged' },
   { what: 'CommutativeAlgebraToolkit: Hasse derivatives, semilocal rings, Baer’s criterion for torsion modules and other lemmas', folders: ['2', '21', '42', '44', '79', '93'], pr: 832, state: 'merged' },
   { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folders: ['29'], pr: 1431, state: 'merged' },
