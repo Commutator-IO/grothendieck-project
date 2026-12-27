@@ -129,7 +129,7 @@ Pour un morphisme de topos $f$, l'image directe $f_*$ peut-elle avoir un adjoint
 
 \emph{Le devenir.} C'est faux, même pour une immersion ouverte dense, le cas qu'il examinait \ed. L'espace de Sierpi\'nski $S$ a deux points, dont un seul est ouvert. Un faisceau sur $S$ est la donnée d'une application $A\to B$ : $A$ est l'ensemble des sections sur $S$ tout entier, $B$ celui des sections sur le point ouvert. Pour l'inclusion $j$ du point ouvert, $j_*$ envoie un ensemble $A$ sur l'identité $A\to A$ ; c'est le foncteur faisceau constant de $S$, et son adjoint à droite est le foncteur $\Gamma$ des sections globales, qui envoie $A\to B$ sur $A$. Pourtant $j$ n'est pas une équivalence. Plus généralement, pour une petite catégorie $C$ qui a un objet final, le foncteur $\Gamma\colon\widehat C\to\Set$ a un adjoint à droite : $\widehat C$ est un topos local, et ces morphismes sont les morphismes locaux étudiés par Johnstone et Moerdijk.
 
-\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{Pushforward\hspace{0pt}With\hspace{0pt}Right\hspace{0pt}Adjoint\hspace{0pt}Is\hspace{0pt}Equivalence}.
+\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{Pushforward\hspace{0pt}With\hspace{0pt}Right\hspace{0pt}Adjoint\hspace{0pt}Is\hspace{0pt}Equivalence}, et il est réfuté (fichier \lean{PushforwardRightAdjoint.lean}), avec les préfaisceaux sur la chaîne à deux éléments : l'image directe $F\mapsto$ (préfaisceau constant $F(\top)$) a un adjoint à droite et n'est pas une équivalence.
 
 \begin{probleme}[\ts{PqCQM3Pcl6Q}{5h18m59s}{5:18:59}]\label{p:classifying}
 Tout type de structure algébrique, en un sens large, devrait avoir un topos classifiant muni d'un modèle universel ; l'ajout d'axiomes devrait correspondre aux sous-topos ; et le type d'homotopie du topos classifiant devrait être un espace classifiant de la structure.
@@ -151,7 +151,7 @@ Toute propriété d'exactitude s'écrit-elle « tout $D$-foncteur $I\to C$ se fa
 
 La seconde question a une réponse simple \ed : « tout objet semi-groupe est un monoïde » n'est vrai que dans la catégorie triviale. Sur tout objet $X$ (d'une catégorie à produits finis), la multiplication $X\times X\to X$, $(x,y)\mapsto x$, est associative. Si elle a une unité $e\colon 1\to X$, alors $x=e\cdot x=e$ pour tout $x$, ce qui s'écrit $\mathrm{id}_X=e\circ{!}$, où $!$ est l'unique flèche $X\to1$ ; donc $X\cong1$. Comme tout objet porte cette multiplication, tous les objets sont finaux, et la catégorie est triviale.
 
-\emph{En Lean.} L'énoncé est posé sous le nom \lean{Exactness\hspace{0pt}Properties\hspace{0pt}Are\hspace{0pt}Factorisation\hspace{0pt}Conditions}. Lue pour toutes les propriétés à la fois, la question est réfutée, toute condition de factorisation étant vraie dans la catégorie triviale ; elle est donc énoncée propriété par propriété, et démontrée pour l'existence d'un objet final. Les conditions de factorisation au sens de Jacqmin et Janelidze sont définies dans \lean{ExactnessSequents.lean}. Le fait sur les semi-groupes est démontré dans \lean{SemigroupObjects.lean}, avec des unités d'un seul côté.
+\emph{En Lean.} L'énoncé est posé sous le nom \lean{Exactness\hspace{0pt}Properties\hspace{0pt}Are\hspace{0pt}Factorisation\hspace{0pt}Conditions}. Lue pour toutes les propriétés à la fois, la question est réfutée, toute condition de factorisation étant vraie dans la catégorie triviale ; elle est donc énoncée propriété par propriété, et démontrée pour l'existence d'un objet final. Les conditions de factorisation au sens de Jacqmin et Janelidze sont définies dans \lean{ExactnessSequents.lean}. Le fait sur les semi-groupes est démontré dans \lean{SemigroupObjects.lean}, avec des unités d'un seul côté ; on en déduit (\lean{SemigroupFactorisation.lean}) que « tout semi-groupe est un monoïde » est une propriété de factorisation, ce qui démontre l'énoncé posé sous le nom \lean{Semigroups\hspace{0pt}Are\hspace{0pt}Monoids\hspace{0pt}Is\hspace{0pt}Factorisation\hspace{0pt}Property}.
 
 \subsection*{Deux questions réglées sur le champ}
 
@@ -169,7 +169,7 @@ Il faut lire $\Hom_D(R,C)$ comme « les modèles de la théorie $R$ dans la cat�
 
 \emph{Le devenir.} Réglé. Oui pour $R$ petite : c'est son propre argument, et c'est la présentation moderne des petites catégories à limites par générateurs et relations (esquisses, théories essentiellement algébriques, au chapitre~3 du livre d'Adámek et Rosický). Non en général. Pour $D$ formée des petites limites, $R=\Set$ est représentable, avec $\Set^{\mathrm{op}}$ pour catégorie de modèles dans $\Set$, et $\Set^{\mathrm{op}}$ n'est pas accessible, alors que les théories construites étape par étape ont des catégories de modèles localement présentables. Il donne lui-même cet exemple le 10 juillet. Pour $D$ formée de toutes les petites limites, les $R$ algébriques sont, à dualité près, les opposées des catégories localement présentables, la forme que donne la dualité de Gabriel et Ulmer.
 
-\emph{En Lean.} Posé sous le nom \lean{AlgebraicTheoriesAreRepresentable}.
+\emph{En Lean.} Posé sous le nom \lean{AlgebraicTheoriesAreRepresentable}, et réfuté modulo l'énoncé \lean{SetIsNotAlgebraic} ($\Set$ n'est pas algébrique relativement aux petites limites), qui n'est pas démontré en Lean.
 
 \begin{probleme}[\ts{PqCQM3Pcl6Q}{10h3m6s}{10:03:06}]\label{p:envelope}
 Pour quelles classes $D$ le problème de l'enveloppe (la complétion libre d'une catégorie par $D$-limites) et le problème de localisation dans $\Cat_D$ ont-ils une solution ? Il les connaît pour les limites finies et pour les topos, non pour les catégories additives, abéliennes ou karoubiennes.
@@ -177,7 +177,7 @@ Pour quelles classes $D$ le problème de l'enveloppe (la complétion libre d'une
 
 \emph{Le devenir.} Réglé pour toute petite classe $D$, par les constructions transfinies de Kelly et la théorie des 2-monades (Blackwell, Kelly et Power), et pour les classes mixtes par la monadicité des limites et colimites choisies (Kelly et Lack) et les coproduits de 2-monades (Kelly et Lack ; Lack), comme le rassemble l'article compagnon. Les réponses sont explicites dans les cas qu'il citait : la complétion idempotente pour les catégories karoubiennes ; pour les catégories additives, la complétion par biproduits de la catégorie préadditive libre ; la catégorie abélienne libre de Freyd et d'Adelman ; la complétion exacte de Carboni et Celia Magno. Pour une grande classe, comme toutes les petites limites, les réponses dépendent de questions de taille, comme il le remarquait le 10 juillet : les localisations de grandes catégories peuvent ne pas être localement petites.
 
-\emph{En Lean.} Posé sous le nom \lean{EnvelopesAndLocalisationsExist}.
+\emph{En Lean.} Posé sous le nom \lean{EnvelopesAndLocalisationsExist} pour une classe $D$ donnée ; la réponse pour les classes petites est \lean{EnvelopeLocalisationSmallClasses}. Ni l'un ni l'autre n'est démontré en Lean.
 
 \begin{probleme}[vidéo \texttt{4gynb9uTEE4}, \ts{4gynb9uTEE4}{2h3m54s}{2:03:54} et \ts{4gynb9uTEE4}{2h10m23s}{2:10:23}]\label{p:three}
 Le « problème trois » : $I\to R$ est-il basique si et seulement si toute sous-catégorie strictement pleine de $R$, stable par $D$-limites et contenant l'image de $I$, est $R$ tout entière ? Et, conjecturalement, peut-on agrandir $I$ de sorte qu'il ne reste plus de flèches à adjoindre, seulement des axiomes ?
@@ -220,7 +220,7 @@ Une petite 2-colimite dans $\Cat$ de catégories accessibles est-elle accessible
 
 Dans un cas particulier, la réponse est positive : les colimites dirigées de catégories accessibles le long de plongements pleins accessibles sont accessibles (Paré et Rosický). Le côté des limites, qu'il rappelle d'après SGA~4, est juste sous sa forme moderne (Makkai et Paré, chapitre~5).
 
-\emph{En Lean.} Un cas particulier est posé sous le nom \lean{Colimit\hspace{0pt}Of\hspace{0pt}Small\hspace{0pt}Accessible\hspace{0pt}Is\hspace{0pt}Accessible}.
+\emph{En Lean.} Un cas particulier, les colimites strictes de petites catégories, est posé sous le nom \lean{Colimit\hspace{0pt}Of\hspace{0pt}Small\hspace{0pt}Accessible\hspace{0pt}Is\hspace{0pt}Accessible}. Il est réfuté dans le premier univers (\lean{ColimitAccessible.lean}), par un coégalisateur de chaînes finies qui contient un idempotent non scindé ; ce n'est pas exactement la somme amalgamée du texte.
 
 \begin{probleme}[\ts{4gynb9uTEE4}{1h51m31s}{1:51:31}]\label{p:reflective}
 Une sous-catégorie pleine d'une catégorie accessible, stable par limites et dont l'inclusion a un adjoint à gauche, est-elle accessible ?
@@ -238,7 +238,7 @@ Une sous-catégorie réflexive, stable par limites et non accessible, dans un mo
 
 Une prépublication d'Alderliefste annonce que la question équivaut au principe de Vop\v{e}nka : toute sous-catégorie pleine réflexive d'une catégorie accessible est accessible si et seulement si le principe a lieu, et les groupes abéliens suffisent comme catégorie ambiante. Si c'est juste, ZFC seul ne démontre pas la réponse positive qu'il envisageait. L'article ne l'a pas vérifié.
 
-\emph{En Lean.} Posé sous le nom \lean{ReflectiveLimitClosedIsAccessible}.
+\emph{En Lean.} Posé sous le nom \lean{ReflectiveLimitClosedIsAccessible} ; ni démontré ni réfuté.
 
 \begin{probleme}[\ts{4gynb9uTEE4}{4h48m17s}{4:48:17}]\label{p:dual}
 Si $E$ et $E^{\mathrm{op}}$ sont toutes deux accessibles, $E$ est-elle équivalente au point ?
@@ -246,7 +246,7 @@ Si $E$ et $E^{\mathrm{op}}$ sont toutes deux accessibles, $E$ est-elle équivale
 
 \emph{Le devenir.} Non : la chaîne à deux éléments, comme son opposée, est petite et idempotente-complète, donc accessible. Si $E$ a de plus les petites colimites, comme il le suppose pour son théorème principal, alors $E$ et $E^{\mathrm{op}}$ sont localement présentables, et dans ce cas $E$ est un préordre, donc un treillis complet (Gabriel et Ulmer, Satz~7.13).
 
-\emph{En Lean.} Posé sous le nom \lean{AccessibleSelfDualIsPoint}.
+\emph{En Lean.} Posé sous le nom \lean{Accessible\hspace{0pt}Self\hspace{0pt}Dual\hspace{0pt}Is\hspace{0pt}Point} et réfuté par la catégorie discrète à deux objets, qui est accessible et isomorphe à son opposée (\lean{Short\hspace{0pt}Refutations.lean}).
 
 \section{Géométrie algébrique et schémas en groupes}
 
@@ -260,7 +260,7 @@ Les immersions non quasi-compactes se descendent-elles le long d'un morphisme fi
 
 Le contre-exemple est la réunion disjointe des $\Spec\F_p$, pour $p$ premier, envoyée dans $\Spec\Z$. Ce n'est pas une immersion. Mais elle le devient après le changement de base fidèlement plat $\Spec\prod_p\Z_{(p)}\to\Spec\Z$, où $\Z_{(p)}$ désigne les fractions dont le dénominateur est premier à $p$ ; le calcul repose sur $\prod_q\Z_{(q)}/p\cong\F_p$. Le même sous-schéma répond à la seconde question. C'est, après changement de base, le sous-schéma même qu'il utilisait en classe, les points fermés. L'exemple, changement de base compris, figure dans un commentaire d'août 2026 sur la page 02YL du Stacks Project ; l'article l'a vérifié, mais ce commentaire n'est pas relu par des pairs, et l'article n'a trouvé aucun contre-exemple publié antérieur.
 
-\emph{En Lean.} La première question est posée sous le nom \lean{ImmersionDescendsFpqc}.
+\emph{En Lean.} La première question est posée sous le nom \lean{ImmersionDescendsFpqc}, la seconde sous le nom \lean{SubschemeDescentExact}. Les deux énoncés sont faux, mais leur réfutation n'est pas formalisée.
 
 \begin{probleme}[vidéo \texttt{3ULFIl\_2Wis}, \ts{3ULFIl_2Wis}{5h4m48s}{5:04:48}]\label{p:perrin}
 « La conjecture principale » : un schéma en groupes connexe séparable sur un corps est une extension d'un groupe de type fini par un groupe affine, le morphisme quotient étant fidèlement plat et quasi-compact ; de façon équivalente, c'est une limite filtrante de groupes de type fini avec des morphismes de transition affines.
@@ -268,7 +268,7 @@ Le contre-exemple est la réunion disjointe des $\Spec\F_p$, pour $p$ premier, e
 
 \emph{Le devenir.} Démontrée par Perrin, dans un résumé de son travail d'Orsay publié en 1976 au \emph{Bulletin de la SMF} : tout schéma en groupes quasi-compact sur un corps est limite filtrante de quotients algébriques à noyaux affines, avec des morphismes de transition affines à partir d'un certain rang. Perrin note que l'énoncé avait été conjecturé dans EGA~IV. Un schéma en groupes connexe sur un corps est quasi-compact, comme Grothendieck le rappelle juste après l'énoncé ; le théorème de Perrin s'applique donc. Perrin donne aussi un contre-exemple, fait de variétés abéliennes de dimensions croissantes ; c'est le phénomène que Grothendieck voulait exclure à \ts{3ULFIl_2Wis}{5h11m21s}{5:11:21}, les dimensions des quotients abéliens étant bornées.
 
-\emph{En Lean.} Posée sous les noms \lean{PerrinExtension} et \lean{PerrinApproximation} ; les extensions et approximations de schémas en groupes, par le morphisme quotient et son noyau, sont définies dans \lean{GroupSchemeApproximation.lean}.
+\emph{En Lean.} Posée sous les noms \lean{PerrinExtension} et \lean{PerrinApproximation} ; les extensions et approximations de schémas en groupes, par le morphisme quotient et son noyau, sont définies dans \lean{GroupSchemeApproximation.lean}. Le théorème de Perrin n'est pas démontré en Lean.
 
 \subsection*{Des questions plus petites}
 
@@ -298,7 +298,7 @@ Un \emph{faisceau quasi-cohérent} sur $\Spec A$ est un $A$-module, et sur un sc
 \end{itemize}
 Une prépublication d'Alderliefste de décembre 2026 annonce que remplacer l'ultrafiltre par un filtre règle la question dans ZFC : elle range les nombres premiers en une infinité de colonnes infinies. Elle annonce aussi qu'après l'ajout de $\aleph_2$ réels de Cohen, la descente est effective le long de tout ultrafiltre libre.
 
-\emph{En Lean.} Le fichier \lean{BuffaloQcoh.lean} pose l'énoncé \lean{Qcoh\hspace{0pt}Descent\hspace{0pt}Effective} et deux autres. Le noyau affine de la pleine fidélité est démontré, avec les seuls axiomes standard, dans \texttt{Buffalo/\allowbreak AlgebraicGeometry/\allowbreak QcohDescent.lean} : si $N\to B\otimes_AN\rightrightarrows B\otimes_AB\otimes_AN$ est un égaliseur, l'extension des scalaires \[\Hom_A(M,N)\to\Hom_{\mathrm{Des}}(B\otimes_AM,\,B\otimes_AN)\] est bijective pour tout $A$-module $M$ ; réciproquement, la bijectivité pour $M=A$ donne la condition d'égaliseur pour $N$, et cette condition pour tous les modules équivaut à la pureté de $A\to B$ (Stacks Project, 08WE). Pour le filtre en colonnes, il est démontré en Lean que la donnée de descente n'est pas effective et que tout $\Z$-module est l'égaliseur de ses localisés (fichiers \texttt{Alderliefste2612\_04455\allowbreak Descent.lean} et \texttt{Alderliefste2612\_04455\allowbreak Equalizer.lean}) ; le passage de là à un épimorphisme effectif universel de schémas n'est pas formalisé. Ne sont pas formalisés non plus le passage des épimorphismes effectifs universels à la condition d'égaliseur, l'effectivité, ni le cas non affine.
+\emph{En Lean.} Le fichier \lean{BuffaloQcoh.lean} pose l'énoncé \lean{Qcoh\hspace{0pt}Descent\hspace{0pt}Effective} et deux autres. Le noyau affine de la pleine fidélité est démontré, avec les seuls axiomes standard, dans \texttt{Buffalo/\allowbreak AlgebraicGeometry/\allowbreak QcohDescent.lean} : si $N\to B\otimes_AN\rightrightarrows B\otimes_AB\otimes_AN$ est un égaliseur, l'extension des scalaires \[\Hom_A(M,N)\to\Hom_{\mathrm{Des}}(B\otimes_AM,\,B\otimes_AN)\] est bijective pour tout $A$-module $M$ ; réciproquement, la bijectivité pour $M=A$ donne la condition d'égaliseur pour $N$, et cette condition pour tous les modules équivaut à la pureté de $A\to B$ (Stacks Project, 08WE). Pour le filtre en colonnes, il est démontré en Lean que la donnée de descente n'est pas effective et que tout $\Z$-module est l'égaliseur de ses localisés (fichiers \texttt{Alderliefste2612\_04455\allowbreak Descent.lean} et \texttt{Alderliefste2612\_04455\allowbreak Equalizer.lean}) ; le passage de là à un épimorphisme effectif universel de schémas n'est pas formalisé. Pour un épimorphisme effectif universel de schémas affines, la pleine fidélité et l'effectivité sont démontrées toutes deux dans le langage des modules (\texttt{QcohDescent\allowbreak Affine.lean}, d'après le Stacks Project, 0EUA et 08XA). Ne sont formalisés ni le passage de ces modules aux faisceaux quasi-cohérents, ni le cas non affine.
 
 \section{L'effectivité}\label{sec:eff}
 
@@ -308,16 +308,18 @@ Rappelons le sens des mots. Une relation d'équivalence $R$ sur un schéma fini 
 
 La réponse était déjà négative, sur tout corps, depuis 1971 : le corollaire~3.1 d'une note de Venken aux \emph{Comptes rendus} sur la descente des modules plats donne une relation d'équivalence non effective sur le spectre d'une algèbre locale artinienne de dimension~$33$. Un article compagnon vérifie cet exemple par machine et en donne un second, de longueur~$15$ ($16$ en caractéristique~$2$), en restreignant une relation de Raicu sur le plan ; il a sa propre note de lecture. Des exemples de longueur~$12$ ont été donnés par Alderliefste, dans une prépublication ; l'un d'eux, tiré de sa version de travail, est démontré non effectif en Lean.
 
-\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{FiniteEquivalenceRelationsEffective}.
+\emph{En Lean.} L'énoncé positif est posé sous le nom \lean{FiniteEquivalenceRelationsEffective}, et il est réfuté deux fois : par l'algèbre de Venken, de dimension $33$, et par une algèbre de dimension $12$ (\lean{EffectiveVenkenQuestion.lean}, \lean{EffectiveNagata12Question.lean}).
 
 \section{Les énoncés en Lean}
 
-L'article range ses énoncés dans le fichier \texttt{OpenProblems/Buffalo.lean} du dépôt \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}, la descente des faisceaux quasi-cohérents étant dans \lean{BuffaloQcoh.lean}. Il faut lire ces énoncés avec deux conventions.
+L'article range ses énoncés dans le fichier \texttt{OpenProblems/Buffalo.lean} du dépôt \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}, la descente des faisceaux quasi-cohérents étant dans \lean{BuffaloQcoh.lean}. Il faut lire ces énoncés avec deux conventions ; l'état donné ici est celui du 27 décembre 2026.
 \begin{itemize}
-\item Chaque question y est \emph{posée} comme une proposition, et aucune de ces propositions n'est démontrée ; ce sont des parties de plusieurs questions qui le sont.
+\item Chaque question y est \emph{posée} comme une proposition, ce qui n'affirme rien ; la proposition peut ensuite être démontrée, réfutée (sa négation est démontrée), réfutée modulo un énoncé admis, ou rester ouverte en Lean, même quand la littérature a répondu.
 \item Quand la réponse est négative, la proposition est l'énoncé positif demandé, que Grothendieck attendait sauf pour l'effectivité, et elle est fausse.
 \end{itemize}
-Les notions dont les énoncés ont besoin et que les bibliothèques n'ont pas sont définies dans des fichiers compagnons : \lean{RelativeLimits.lean} pour les théories relatives à une classe de limites, \lean{GroupSchemeApproximation.lean} pour les schémas en groupes, \lean{ExactnessSequents.lean} pour les conditions de factorisation. Les parties démontrées sont, en résumé : les deux premiers points du programme des topos classifiants pour les théories géométriques ; la propriété d'exactitude « objet final » et le fait sur les semi-groupes ; les moitiés concrètes du contre-exemple $\{2\}\to\Set$ et le sens « basique entraîne (G) » du problème trois ; le noyau affine de la pleine fidélité pour les faisceaux quasi-cohérents.
+Les notions dont les énoncés ont besoin et que les bibliothèques n'ont pas sont définies dans des fichiers compagnons : \lean{Relative\hspace{0pt}Limits.lean} pour les théories relatives à une classe de limites, \lean{Group\hspace{0pt}Scheme\hspace{0pt}Approximation.lean} pour les schémas en groupes, \lean{Exactness\hspace{0pt}Sequents.lean} pour les conditions de factorisation. Sont réfutés : \lean{Presheaf\hspace{0pt}Topos\hspace{0pt}Conjecture}, \lean{Pushforward\hspace{0pt}With\hspace{0pt}Right\hspace{0pt}Adjoint\hspace{0pt}Is\hspace{0pt}Equivalence}, \lean{Accessible\hspace{0pt}Self\hspace{0pt}Dual\hspace{0pt}Is\hspace{0pt}Point}, \lean{Exactness\hspace{0pt}Properties\hspace{0pt}Are\hspace{0pt}Factorisation\hspace{0pt}Conditions} (lue pour toutes les propriétés), \lean{Colimit\hspace{0pt}Of\hspace{0pt}Small\hspace{0pt}Accessible\hspace{0pt}Is\hspace{0pt}Accessible} (premier univers) et \lean{Finite\hspace{0pt}Equivalence\hspace{0pt}Relations\hspace{0pt}Effective}. Sont réfutés modulo \lean{Set\hspace{0pt}Is\hspace{0pt}Not\hspace{0pt}Algebraic} : \lean{Algebraic\hspace{0pt}Theories\hspace{0pt}Are\hspace{0pt}Representable} et \lean{Problem\hspace{0pt}Three\hspace{0pt}Unconditional}. Un énoncé est démontré tel quel, \lean{Semigroups\hspace{0pt}Are\hspace{0pt}Monoids\hspace{0pt}Is\hspace{0pt}Factorisation\hspace{0pt}Property}. Les autres sont ouverts en Lean.
+
+Les autres parties démontrées sont, en résumé : les deux premiers points du programme des topos classifiants pour les théories géométriques ; la propriété d'exactitude « objet final » et le fait sur les semi-groupes ; les moitiés concrètes du contre-exemple $\{2\}\to\Set$ et le sens « basique entraîne (G) » du problème trois ; le cas affine, pour les modules, de la descente des faisceaux quasi-cohérents.
 
 \section{Le bilan}
 
