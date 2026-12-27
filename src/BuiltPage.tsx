@@ -287,6 +287,15 @@ const DRAFTS: ArticleItem[] = [
     ],
   },
   {
+    id: 'article-ega-10105',
+    title: "Grothendieck's counterexample to EGA I 10.10.5 without noetherian hypotheses: a letter to Dieudonné of 1967",
+    lang: 'English',
+    what: "Draft, not yet deposited; page 92 not yet checked on the facsimile by a reader. Folder 37, p. 92: a typed letter to Dieudonné of 27 August 1967 shows that over A = B[[T]], B = k[X₀, X₁, …], the finitely presented modules Mₙ = Aₙ/(X₀, X₁T, …, XₙTⁿ), Aₙ = B[T]/(T^{n+1}), fit together but come from no finitely presented A-module, so condition b) of a non-noetherian 10.10.5 does not imply c). The letter's minimality argument (independence over B in Jₙ/TJₙ) is false; the note repairs it (independence over k modulo the maximal ideal), supplies the Schanuel step, and states the result, checked in Lean, for any ring mapping to the Aₙ. Whether the 1971 edition of EGA I prints the counterexample is not known: we could not read it. Already published by the edition in French; no priority claimed.",
+    pdf: '/article/grothendieck-ega-10105.pdf',
+    src: 'docs/ega-10105/article.tex',
+    more: [{ label: 'Note de lecture (fr)', href: '/article/grothendieck-ega-10105-note-fr.pdf' }],
+  },
+  {
     id: 'article-motives-conjectures',
     title: "The conjectures on motives in Grothendieck's Montpellier notes (folders 10–18): a map, with Lean checks",
     lang: 'English',

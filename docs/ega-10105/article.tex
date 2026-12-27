@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+% pdfLaTeX. Build: cd docs/ega-10105 && pdflatex article.tex (twice), or tectonic -X compile article.tex.
+% Page design of docs/lemma9/article.tex: Charter, 27 mm margins, 1.1 spacing.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{XCharter}
+\usepackage[french,english]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{setspace}\setstretch{1.1}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex}{1.2ex}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{framed}
+\setlength{\FrameSep}{8pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.35em}
+\newcommand{\q}[1]{«\,#1\,»}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\DeclareMathOperator{\Spf}{Spf}
+\DeclareMathOperator{\Spec}{Spec}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{Grothendieck's counterexample to EGA~I 10.10.5 without noetherian hypotheses: a letter to Dieudonné of 1967}
+\author{Michel Hua\\ \small Independent researcher, Paris\\ \small ORCID 0009-0002-8304-0683}
+\date{27 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+On page~92 of folder~37 of the Grothendieck fonds of Montpellier, a typed letter to Dieudonné dated 27 August 1967, Grothendieck shows that a non-noetherian version of EGA~I 10.10.5 fails: over $A = B[[T]]$, $B = k[X_0, X_1, \dots]$, the modules $M_n = A_n/(X_0, X_1T, \dots, X_nT^n)$, $A_n = B[T]/(T^{n+1})$, are finitely presented and fit together, but come from no finitely presented $A$-module. The letter's proof that the $n+1$ generators are minimal rests on a false claim (their independence over $B$ in $J_n/TJ_n$) and leaves the last step implicit. This note gives the repaired proof (independence over $k$ modulo the maximal ideal, and Schanuel's lemma), a slightly more general statement checked in Lean, and its reading in the language of formal schemes. The argument is elementary and the edition has published it before, in French; the note claims no priority. We could not read the second edition of EGA~I (1971), and do not know whether it prints this counterexample.
+\end{abstract}
+
+\section{The letter}
+
+Folder~37 (99 pages) is a working dossier of the Springer re-editions of SGA and EGA, with letters of 1967--1971. Pages~92--93 are a typed letter of Grothendieck to Dieudonné, dated by hand \q{27.8.1967}; Dieudonné answers on 11 September (p.~95), and Grothendieck again on 15 September 1967 (pp.~96--97) \cite{fac,transcr}. The letter of 27 August begins (the missing letter of a word supplied, the edition's words in brackets):
+\begin{framed}\itshape\selectlanguage{french}
+Tu as bien fait de tiquer sur la généralisation que je suggérai de EGA~I 10.10.5. [\ldots] en tous cas ces conditions ne son[t] pas impliquées par b).
+\end{framed}
+\noindent It then defines the $M_n$ above, says that $B$ and the $X_i$ must be chosen so that the written generators of $J_n = (X_0, X_1T, \dots, X_nT^n)$ are minimal in number, takes $B = k[(X_i)_{i \ge 0}]$, and claims that the generators are \q{linéairement indépendants sur $A_0 = A/TA = B$} in $J_n/TJ_n$, proved by reducing modulo the ideal of the $X_j$, $j \ne i$. It proposes to restate 10.10.5 as two equivalent conditions implying a third, equivalent to them in the noetherian case, and to print the counterexample. The page was read by a model and has not yet been checked on the facsimile by a reader.
+
+\emph{What 10.10.5 is.} In the first edition \cite[I, 10.10.5]{ega1}, $A$ is a noetherian adic ring with ideal of definition $\mathfrak J$, $\mathfrak X = \Spf A$, $X_n = \Spec A/\mathfrak J^{n+1}$, and for an $\mathcal O_{\mathfrak X}$-module $\mathcal F$ the conditions are equivalent: a) $\mathcal F$ is coherent; b) $\mathcal F$ is the projective limit of coherent $\mathcal O_{X_n}$-modules $\mathcal F_n$ with $\mathcal F_m$ induced by $\mathcal F_n$ on $X_m$ for $m \le n$; c) $\mathcal F \simeq M^\Delta$ for a finitely generated $A$-module $M$, where $M^\Delta = \varprojlim_n (M \otimes_A A_n)^\sim$ \cite[I, 10.10.1, 10.8.4]{ega1}, and we keep this definition of $M^\Delta$ for any adic ring. The letter answers Dieudonné's objection to a generalisation Grothendieck had suggested for the re-edition; the folder does not give its wording. From the letters, it concerns modules of finite presentation over adic rings that need not be noetherian. We read c) as \q{$\mathcal F \simeq M^\Delta$ with $M$ a finitely presented $A$-module}, and b) as in the first edition with \q{coherent} replaced by \q{finitely presented}.
+
+\section{The statement and its proof}
+
+Let $k$ be a field, $B = k[X_0, X_1, \dots]$, $A = B[[T]]$, $A_n = B[T]/(T^{n+1}) = A/T^{n+1}A$,
+\[
+J_n = (X_0,\ X_1T,\ \dots,\ X_nT^n) \subset A_n, \qquad M_n = A_n/J_n .
+\]
+$M_n$ is finitely presented over $A_n$, and the reduction $A_{n+1} \to A_n$ maps $J_{n+1}$ onto $J_n$, since $X_{n+1}T^{n+1} = 0$ in $A_n$; so $M_{n+1} \otimes_{A_{n+1}} A_n = M_n$.
+
+\begin{proposition}\label{prop:min}
+$J_n$ cannot be generated by fewer than $n+1$ elements.
+\end{proposition}
+
+\begin{proof}
+Let $\n \subset A_n$ be the ideal of $T$ and the $X_j$, so that $A_n/\n = k$ and $\n J_n = TJ_n + \m J_n$, $\m = (X_j)_{j \ge 0}$. Any generating family of $J_n$ spans the $k$-vector space $J_n/\n J_n$, so it suffices to show that the images of $X_0, X_1T, \dots, X_nT^n$ in $J_n/\n J_n$ are linearly independent over $k$. For $0 \le i \le n$ and $f \in B[T]$, let $\lambda_i(f) \in k$ be the coefficient of the monomial $X_iT^i$. It vanishes on $T^{n+1}B[T]$, whose monomials have degree $\ge n+1 > i$ in $T$, hence is defined on $A_n$. A monomial of $a \cdot X_lT^l$ is divisible by $X_lT^l$, and $X_iT^i$ is divisible by $X_lT^l$ only if $l = i$; so $\lambda_i(a \cdot X_lT^l) = \delta_{il}\,\varepsilon(a)$, $\varepsilon(a)$ the constant term of $a$. As $\varepsilon$ vanishes on $\n$, $\lambda_i$ vanishes on $\n J_n$, and induces on $J_n/\n J_n$ a linear form with $\lambda_i(X_lT^l) = \delta_{il}$.
+\end{proof}
+
+\begin{lemma}[Schanuel step]\label{lem:sch}
+Let $S$ be a commutative ring, $J \subset S$ an ideal, and $S^p \to S^q \to N \to 0$ an exact sequence of $S$-modules. If $N \simeq S/J$, then $J$ is generated by $p+1$ elements.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be the kernel of $S^q \to N$; it is the image of $S^p$, so it is generated by $p$ elements. Schanuel's lemma, applied to the surjections $S^q \to N$ and $S \to S/J \simeq N$, gives $K \oplus S \simeq J \oplus S^q$. So $J$ is a quotient of $K \oplus S$, which is generated by $p + 1$ elements.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $R$ be any commutative ring and $f_n \colon R \to A_n$ any ring homomorphisms. There is no finitely presented $R$-module $M$ with $A_n \otimes_R M \simeq M_n$ as $A_n$-modules for every $n$. In particular this holds for $R = A$ and its reductions.
+\end{theorem}
+
+\begin{proof}
+Let $R^p \to R^q \to M \to 0$ be a presentation. Tensor product is right exact, so $A_n^p \to A_n^q \to A_n \otimes_R M \to 0$ is exact. If $A_n \otimes_R M \simeq A_n/J_n$, Lemma~\ref{lem:sch} generates $J_n$ by $p+1$ elements, and Proposition~\ref{prop:min} gives $n + 1 \le p + 1$. This fails for $n = p + 1$.
+\end{proof}
+
+Neither the completeness of $A$, nor the surjectivity of $A \to A_n$, nor the compatibility of the isomorphisms with the transition maps is used. To read the theorem in the terms of 10.10.5, put $\mathfrak X = \Spf A$ ($T$-adic topology), $\mathcal F_n = \widetilde{M_n}$ on $X_n = \Spec A_n$ and $\mathcal F = \varprojlim \mathcal F_n$. The system $(\mathcal F_n)$ satisfies b).
+
+\begin{corollary}\label{cor:ega}
+There is no finitely presented $A$-module $M$ with $\mathcal F \simeq M^\Delta$. So, without noetherian hypotheses, b) does not imply c).
+\end{corollary}
+
+\begin{proof}
+Global sections commute with projective limits, and $\Gamma(\mathfrak X, \mathcal F_n) = M_n$; so an isomorphism $\mathcal F \simeq M^\Delta$ gives an isomorphism of $A$-modules $\varprojlim_n M_n \simeq \varprojlim_n (M \otimes_A A_n)$. Both systems satisfy $N_n = N_{n+1}/T^{n+1}N_{n+1}$, and $(T)$ is finitely generated; by \cite[Tag~09B8]{stacks} (after a shift of index), reducing the two limits modulo $T^{n+1}$ gives back $M_n$ and $M \otimes_A A_n$. So $M \otimes_A A_n \simeq M_n$ for every $n$, which Theorem~\ref{thm:main} excludes.
+\end{proof}
+
+\begin{remark}
+The letter says that a) and c) are not implied by b), and expects their equivalence to \q{sortir sans mal}. Dieudonné doubted that a) implies c), and the letter of 15 September leaves the implication a)~$\Rightarrow$~c) open \cite{transcr}. We do not decide whether $\mathcal F$ is of finite presentation as an $\mathcal O_{\mathfrak X}$-module, and claim only b)~$\not\Rightarrow$~c).
+\end{remark}
+
+\begin{remark}
+Since $J_{n+1} \to J_n$ is onto, $\varprojlim^1 J_n = 0$ and $\varprojlim M_n = A/J'$ with $J' = \varprojlim J_n$; by \cite[Tag~09B8]{stacks}, $J'$ is not finitely generated, otherwise $A/J'$ would contradict Theorem~\ref{thm:main}. Fujiwara and Kato \cite[0.7.4.19]{fk} prove: if $A$ is $I$-adically Zariskian and satisfies their condition (AP), a finitely generated $M$ is finitely presented if and only if every $M/I^nM$ is. Applied to $A/J'$, this shows that $B[[T]]$ with $I = (T)$ does not satisfy (AP). This agrees with their results, which assume (AP) or a noetherian-type hypothesis, and their pages we read print no example of this kind.
+\end{remark}
+
+\section{What is the letter's and what is the edition's}
+
+The construction, the minimality of the $n + 1$ generators, the conclusion and the proposal to restate 10.10.5 are the letter's. Its proof of minimality claims more than is true. In $J_n/TJ_n$ the generators are not independent over $B$: $X_0 \cdot X_1T = T \cdot X_1X_0 \in TJ_n$, a relation with coefficient $X_0 \ne 0$ on $X_1T$. The letter reduces modulo the $X_j$, $j \ne i$, and gets $a_iX_iT^i = F'_iX_iT^{i+1}$ in $k[X_i, T]$, hence $a_i = F'_iT$, and concludes \q{évidemment $a_i = 0$}. What the reduction shows is that the image of $a_i$ in $k[X_i]$ is $0$, that is, $a_i \in (X_j)_{j \ne i}$, which lies in the maximal ideal. That is enough for minimality, as in Proposition~\ref{prop:min}. The modernised reading of the folder makes this repair \cite{transcr}. The letter also leaves implicit the step from a finitely presented $M$ to a bound on the generators of $J_n$; Lemma~\ref{lem:sch} supplies it, with the bound $p+1$. The edition published both, in French, in \cite[§15]{hua00125} and \cite[App.~B, Prop.~B.1]{hua00859}. Corollary~\ref{cor:ega} and the second remark are added here.
+
+\section{What Lean checks}
+
+The file \texttt{Grothendieck/AlgebraicGeometry/Folder37.lean} of GrothendieckArchivesProofs \cite{leanfile} defines, for a field $k$, $A_n = k[X_0, X_1, \dots][T]/(T^{n+1})$ (\texttt{An}), $J_n$ as the ideal spanned by the classes of $X_lT^l$, $l \le n$ (\texttt{Jn}), and proves:
+\begin{itemize}
+\item \texttt{Jn\_spanRank}: $J_n$ is spanned by a family of $n+1$ elements, and every family of $m$ elements that spans $J_n$ has $n + 1 \le m$;
+\item \texttt{Mn\_finitePresentation}: $A_n/J_n$ is a finitely presented $A_n$-module; and \texttt{Jn\_map\_succ}: the reduction $A_{n+1} \to A_n$ maps $J_{n+1}$ onto $J_n$;
+\item \texttt{ideal\_spanRank\_le\_of\_presentation}: if $N \simeq S/J$ is the quotient of a projective $S$-module $F$ by the image of a module generated by $p$ elements, then $J$ is spanned by $p+1$ elements;
+\item \texttt{no\_finitePresentation\_inducing}: for any commutative ring $R$, any ring homomorphisms $f_n \colon R \to A_n$ and any finitely presented $R$-module $M$, it is not the case that for every $n$ there is an $A_n$-linear isomorphism $A_n \otimes_R M \simeq A_n/J_n$ (with $A_n$ an $R$-algebra through $f_n$).
+\end{itemize}
+The last is Theorem~\ref{thm:main}; like it, it is more general than the letter, which has $R = B[[T]]$ and compatible isomorphisms. The proof of \texttt{Jn\_spanRank} is that of Proposition~\ref{prop:min} put in matrix form: two families that span each other give matrices $E$, $L$ over $k$ with $EL = 1$ of size $n + 1$. Formal schemes, the conditions of 10.10.5 and Corollary~\ref{cor:ega} are not formalised. The repository's continuous integration builds the file.
+
+\section{What was searched}
+
+\begin{itemize}
+\item \emph{EGA~I, second edition} \cite{ega1second}. We could not read the text. The review in zbMATH \cite{zbl} lists changes from the first edition and says nothing of 10.10. Fujiwara and Kato cite the second edition at 10.10.2.7, 10.10.2.9 and §10.12 \cite{fk}; the first edition has no 10.10.2.7, so §10.10 was rewritten, and we cannot say where the statement of 10.10.5 now stands. Stacks cites it five times, never in §10 \cite{stacks}. Whether Dieudonné printed this counterexample, or another showing b)~$\not\Rightarrow$~c), is \emph{not found in the sources listed}.
+\item \emph{EGA~I, first edition} \cite[I, 10.10.1--10.10.6]{ega1}, read on Numdam: noetherian throughout, no counterexample.
+\item \emph{Fujiwara--Kato} \cite{fk}: 0.7.4.19 and the conditions (AP), (AP$_f$) of 0, §7.4; the introduction of 0, §8; the introduction of ch.~I; I.3.2.7, I.3.4.1, I.3.5.4 on adically quasi-coherent sheaves and finitely presented $\mathcal O_{\mathfrak X}$-modules, the last for rigid-noetherian rings. No counterexample of this form in the pages read; see the second remark of §2.
+\item \emph{Stacks Project}: Tag~09B8, used above; Tag~031D (finiteness over a complete ring); Tag~0D4B (compatible finite projective modules come from a finite projective module), the locally free corollary that the letter of 15 September proposes after EGA~IV 18.3.2.1.
+\item \emph{hexagon:2612.00979} \cite{w00979}, an AI-produced preprint that no person has checked, by its own statement. For a countable tower of surjective ring maps with limit $A$, and a compatible system $(M_n)$, it proves that a finitely presented $A$-module realising the system exists if and only if the $M_n$ have $(p, q)$-presentations with $p, q$ independent of $n$ (Theorem~1.1, Lemma~2.1). Its introduction cites this letter and \cite{hua00125}. The letter's system is the case where no bound exists (Proposition~\ref{prop:min}, Lemma~\ref{lem:sch}); necessity is the argument of Theorem~\ref{thm:main}. The converse, parts (i) and (ii), is checked in Lean \cite{leanfile00979}.
+\item The edition's earlier texts \cite{hua00125,hua00859}, which give the proof of §2 in French, and the searches recorded with the edition's finding on this page (TheoremSearch, 11 December 2026: no counterexample of this form).
+\end{itemize}
+
+\section{What this note claims}
+
+It claims no novelty and no priority. The counterexample and its conclusion are Grothendieck's, in a letter of 1967. The repair of the minimality argument and the Schanuel step are elementary and were published by the edition before. Two things remain open: whether EGA~I (1971) prints the counterexample, and whether, without noetherian hypotheses, a)~$\Rightarrow$~c), the question the folder leaves open.
+
+\subsection*{Use of language models}
+The transcription of pages~92--97, the literature search, the repaired proof, its Lean formalisation and a first draft of this text were made with a language model, Claude Opus~5.5 (Anthropic), under the author's direction. The author is responsible for the text; the reading of page~92 has not yet been checked on the facsimile, and the proofs of Proposition~\ref{prop:min}, Lemma~\ref{lem:sch} and Theorem~\ref{thm:main} are checked by Lean.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{fac} A.~Grothendieck, Fonds Grothendieck, Université de Montpellier, cote 37, pp.~92--97, facsimile \url{https://grothendieck.umontpellier.fr/37.pdf}.
+\bibitem{transcr} Transcription and modernised reading of folder 37, section \q{EGA~I 10.10.5 sans hypothèse noethérienne}, pp.~92--97, \url{https://github.com/Commutator-IO/grothendieck-project/tree/main/transcripts/37}.
+\bibitem{leanfile} M.~Hua, \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder37.lean}{\nolinkurl{Grothendieck/AlgebraicGeometry/Folder37.lean}}, in \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}.
+\bibitem{leanfile00979} \href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Literature/RingTheory/Alderliefste2612_00979SurjectiveTowers.lean}{\nolinkurl{Literature/RingTheory/Alderliefste2612_00979SurjectiveTowers.lean}}, in \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}.
+\bibitem{ega1} A.~Grothendieck, J.~Dieudonné, Éléments de géométrie algébrique I, \emph{Publ.\ Math.\ IHÉS} 4 (1960), \href{http://www.numdam.org/item/PMIHES_1960__4__5_0/}{Numdam}; I, 10.10.1--10.10.6, pp.~201--203, and 10.8.4.
+\bibitem{ega1second} A.~Grothendieck, J.~Dieudonné, \emph{Éléments de géométrie algébrique I}, 2nd ed., Grundlehren der math.\ Wiss.\ 166, Springer, 1971. Not read.
+\bibitem{zbl} U.~Storch, review of \cite{ega1second}, Zbl 0203.23301.
+\bibitem{fk} K.~Fujiwara, F.~Kato, \emph{Foundations of Rigid Geometry I}, EMS Monographs in Math., 2018; arXiv:1308.4734; 0, §7.4 and 0.7.4.19, introductions of 0, §8 and of ch.~I, I.3.2.7, I.3.4.1, I.3.5.4, Exercise I.3.7.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \url{https://stacks.math.columbia.edu}; Tags 09B8, 031D, 0D4B.
+\bibitem{w00979} F.~Alderliefste (contributor; AI-produced, checked by no person), Uniform presentation bounds characterize ordinary finite-presentation effectivity on countable surjective ring towers, Hexagon 2612.00979, v.~1 (10 December 2026), \url{https://hexagonmath.org/2612.00979v1}; Theorem~1.1, Lemma~2.1. Not refereed.
+\bibitem{hua00125} M.~Hua, Grothendieck Montpellier. Énoncés des lectures modernisées démontrés, Hexagon 2611.00125, v.~4, \url{https://hexagonmath.org/2611.00125v4}; §15, Théorème~15.2, Lemme~15.3, Théorème~15.4.
+\bibitem{hua00859} M.~Hua, Dater, reprendre, déplacer. Les notes de travail d'Alexandre Grothendieck et une pratique mathématique, Hexagon 2612.00859, v.~1, \url{https://hexagonmath.org/2612.00859v1}; Appendix~B, Proposition~B.1.
+\end{thebibliography}
+\endgroup
+
+\end{document}
