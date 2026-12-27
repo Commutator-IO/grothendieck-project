@@ -592,9 +592,9 @@ Status: *proved*. For every `r ≥ 1` (#519): 1) `Psi_mod_prime_pow`, 2) `Psi_pr
 Status: *corrected*. False at `p = 3`; the general formula of the same page gives `T ∓ 2`. Both transcriptions read `T − 1`, `T + 1`. It fails at every odd `p` (`1 ≢ 2 mod p`); `page124_fails` takes `p = 3`.
 
 **78.125 — `A_p`, `B_p` normal (p. 125).** `A_p = ℤ[T]/Φ_p` and `B_p = ℤ[U]/Ψ_p` are normal.
-**Lean:** none.
-Mathlib: `IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime`.
-Status: *partial*. Mathlib gives `ℤ[ζ_p]` as the ring of integers; the real subring `B_p` is not in Mathlib.
+**Lean:** `Grothendieck.Folder78Normality.page125`, `Grothendieck.Folder78Normality.An_equiv_ringOfIntegers`, `Grothendieck.Folder78Normality.isIntegrallyClosed_of_fixed`.
+Mathlib: `IsPrimitiveRoot.integralPowerBasis`.
+Status: *proved*. GAP #533, for every `n ≥ 3`. `A_n = ℤ[T]/Φ_n ≃ 𝓞(ℚ(ζ_n))` (`An_equiv_ringOfIntegers`, through Mathlib's integral power basis), so `A_n` is normal. `B_n = A_n^σ` (`page128_fixed`, row 78.132), and the invariants of an involution of an integrally closed domain are integrally closed (`isIntegrallyClosed_of_fixed`), so `B_n` is normal (`page125`).
 
 **78.126 — ramification (p. 125).** `A_p`, `B_p` are étale over `ℤ` outside `p` (distinct roots), ramified at `p` (one root in char `p`).
 **Lean:** `Grothendieck.Folder78Cyclotomic.Phi_mod_p`, `Grothendieck.Folder78Reductions.Psi_separable`, `Grothendieck.Folder78Reductions.page125_etale`.
@@ -612,7 +612,7 @@ Status: *proved*. The question whether `B[T]/(T² − αT + 1) → A` is an isom
 **78.129 — `B_{p^r}` (p. 126–127).** `(α − 2)^{φ'} = pε'`, `N(α − 2) = ±Ψ_{p^r}(2) = ±Φ_{p^r}(1) = ±p`, `Φ_{p^r}(1) = p`. *Assumes:* `p^r ≠ 2`.
 **Lean:** `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`.
 Mathlib: `Polynomial.eval_one_cyclotomic_prime_pow`.
-Status: *partial*. `Ψ_p(2) = p` and `Φ_{p^r}(1) = p` in Lean; `(α − 2)^{φ'} = pε'` is not. The page also says `A_{p^r}`, `B_{p^r}` are normal (« normaux ou Dedekind » in ours, « anneaux de Dedekind » in Book IV): true, as rings of integers; not counted apart, not in Lean (Mathlib lacks the ring of integers of `ℚ(ζ + ζ⁻¹)`).
+Status: *partial*. `Ψ_p(2) = p` and `Φ_{p^r}(1) = p` in Lean; `(α − 2)^{φ'} = pε'` is not. The page also says `A_{p^r}`, `B_{p^r}` are normal (« normaux ou Dedekind » in ours, « anneaux de Dedekind » in Book IV): true, as rings of integers; not counted apart, not in Lean (Mathlib lacks the ring of integers of `ℚ(ζ + ζ⁻¹)`); since #533 they are, by `Folder78Normality.page125` (every `n ≥ 3`).
 
 **78.130 — « `F_p(2) = p` ? » (p. 127).** His question, and the check `Ψ₇(2) = 8 + 4 − 4 − 1 = 7`. *Assumes:* `p` odd prime.
 **Lean:** `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`, `Grothendieck.Folder78Cyclotomic.Psi_seven_eval_two`.
@@ -758,7 +758,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.122 | 123 | `Φ_n` mod `p` |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | proved | The page writes `(n, n') = 1` for `(p, n') = 1`. |
 | 78.123 | 123–124 | `Ψ_n` mod `p` | `n ≥ 3` | `Grothendieck.Folder78Reductions.Psi_mod_prime_pow`, `Grothendieck.Folder78Reductions.Psi_prime_pow_mod`, `Grothendieck.Folder78Reductions.Psi_two_mul_prime_pow_mod` | proved | Every `r ≥ 1` (#519); Literature has `r = 1`. |
 | 78.124 | 124 | « en particulier » | `p` odd prime | `Grothendieck.Folder78Cyclotomic.page124_fails`, `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | corrected | False at `p = 3`; the general formula of the same page gives `T ∓ 2`. |
-| 78.125 | 125 | `A_p`, `B_p` normal |  | Mathlib: `IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime` | partial | Mathlib gives `ℤ[ζ_p]` as the ring of integers; the real subring `B_p` is not in Mathlib. |
+| 78.125 | 125 | `A_p`, `B_p` normal |  | `Grothendieck.Folder78Normality.page125`, `Grothendieck.Folder78Normality.An_equiv_ringOfIntegers` | proved | `A_n`, `B_n` integrally closed domains for every `n ≥ 3` (#533). |
 | 78.126 | 125 | ramification |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p`, `Grothendieck.Folder78Reductions.page125_etale` | proved | Separable outside `p`, one root mod `p` (#519). |
 | 78.127 | 125 | `(ζ − 1)^{p−1} = pε` |  | Mathlib: `IsCyclotomicExtension.Rat.associated_zeta_sub_one_pow_prime`, `Polynomial.eval_one_cyclotomic_prime`, `IsPrimitiveRoot.zeta_sub_one_prime'` | proved | « totalement ramifié » is the reading's word. |
 | 78.128 | 125–127 | `2 − α` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul` | proved | The question whether `B[T]/(T² − αT + 1) → A` is an isomorphism is answered on p. |
