@@ -57,7 +57,7 @@ started in Lean, **ready**, **gap**, **suspect**.
 
 ### Totals
 
-Counted from the status table of chapter 1 (GAP #362, #393, #427, #438, #451, #454, #456, #458, #462, #467, #469, #471, #476, #481, #483, #485, #489, #491, #500, 27 December 2026);
+Counted from the status table of chapter 1 (GAP #362, #393, #427, #438, #451, #454, #456, #458, #462, #467, #469, #471, #476, #481, #483, #485, #489, #491, #500, #505, 27 December 2026);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
