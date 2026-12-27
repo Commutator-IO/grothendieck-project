@@ -92,4 +92,24 @@ c) On prolonge $I$ en $x$, ce qui donne $J_1$ de bord $\{y', y\}$, puis $J_1$ en
 Le point~b) est ce que l'esquisse de la page~7 établit, et a) est ce dont elle a besoin. L'écart se comble par une hypothèse que la page n'énonce pas : un segment issu de $x$ qui se sépare de $I$ au départ peut être raccourci de façon à ne rencontrer $I$ qu'en $x$. Sous cette hypothèse, les deux corollaires sont démontrés (\texttt{cor1At\_of\_shrink}, \texttt{cor2\_of\_cor1}). Nous ne connaissons pas de modèle des axiomes où le corollaire~1 tombe ; la question reste ouverte.
 \end{remarque}
 
-\rubrique{Non démontré ici} Les corollaires de F1 et F2 hors du modèle-segment et la transitivité de \q{même branche} ; le corollaire~1 de F4 sans l'hypothèse ajoutée, et l'équivalence F5~$\Leftrightarrow$~F$'$5 ; la restriction (pages~8 et~9) ; l'orientation (pages~14 à~17) ; le contre-exemple de la page~21 et F6 ; les réseaux (pages~23 et~24) ; les pages~24 à~26.
+\noindent\emph{L'orientation, pages~14 à~17.} Orienter un segment, c'est choisir laquelle de ses deux extrémités est son origine. Le choix passe d'un segment à un autre quand l'un est contenu dans l'autre, et de proche en proche à tous les segments d'un modèle connexe. La page~15 énonce que les orientations ainsi transportées sont toujours au nombre de deux, et ajoute : \q{Si c'était faux, il faudrait le mettre en axiome} (\lot{156-1}{1}{15}). C'est faux, et le contre-exemple est un ruban de Möbius.
+
+\begin{encadre}
+\begin{contrexemple}[Pages 15 à 17, l'orientation]\label{ctr:156-1-moebius}\verifie[\leanblobmain]{Order/Folder156_1Moebius}
+Il existe un modèle régulier et connexe de F1 à F5 et de F$'$3 qui n'est pas orientable : aucun choix d'une origine pour chaque segment n'est compatible avec les inclusions.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+Dans la bande $B = \{(t, y) \in \mathbf Q^2 \mid |t| < \tfrac14\}$, posons $p \prec q$ quand $|y_q - y_p| < t_q - t_p$ : $q$ est à droite de $p$, dans un cône ouvert. L'application $g(t, y) = (-t, y + 1)$ renverse cet ordre. Les lieux du modèle sont les points du quotient $B/g$, et ses segments les images des intervalles $[a, b]$, $a \prec b$, avec pour extrémités les images de $a$ et de $b$.
+
+Un intervalle $[a, b]$ a une hauteur inférieure à $\tfrac12$. L'application $g$, qui déplace les points d'une hauteur~$1$, n'identifie donc jamais deux points d'un même intervalle, ni de deux intervalles qui ont un point commun. Les axiomes, qui portent chacun sur des segments ayant un point commun, se vérifient alors dans la bande, sur les intervalles d'un ordre (\texttt{Moebius.\allowbreak{}axioms}, \texttt{isRegularModel}, \texttt{isConnectedModel}).
+
+Soit $D_y$ le segment horizontal de $(-\tfrac18, y)$ à $(\tfrac18, y)$. Pour deux hauteurs voisines, $D_y$ et $D_{y'}$ se comparent par des segments qui les rencontrent tous deux, et l'extrémité gauche de l'un correspond à celle de l'autre. De $y = 0$ à $y = 1$, on fait correspondre l'extrémité gauche de $D_0$ à celle de $D_1$. Mais $g(D_0) = D_1$, et $g$ envoie l'extrémité droite de $D_0$ sur l'extrémité gauche de $D_1$ : dans le quotient, les deux extrémités de $D_0$ se correspondent, et l'on ne peut choisir l'une sans l'autre (\texttt{not\_orientable}, \texttt{not\_theorem16}).
+\end{proof}
+
+\begin{remarque}
+Un intervalle de la bande est épais : ses lieux ne sont pas totalement ordonnés, et les axiomes F1 à F5 et F$'$3 l'admettent. Le modèle a ainsi la forme d'une surface, là où la page pense à des courbes. L'orientabilité équivaut, sous les axiomes, à ce que la relation de la page ait exactement deux classes (\texttt{Data.\allowbreak{}Axioms.\allowbreak{}orientable\_iff}). Suivant la réserve de la page, c'est elle qu'il faut prendre comme axiome.
+\end{remarque}
+
+\rubrique{Non démontré ici} Les corollaires de F1 et F2 hors du modèle-segment et la transitivité de \q{même branche} ; le corollaire~1 de F4 sans l'hypothèse ajoutée, et l'équivalence F5~$\Leftrightarrow$~F$'$5 ; la restriction (pages~8 et~9) ; les modèles orientables des pages~14 à~17, au-delà de l'équivalence citée ; le contre-exemple de la page~21 et F6 ; les réseaux (pages~23 et~24) ; les pages~24 à~26.

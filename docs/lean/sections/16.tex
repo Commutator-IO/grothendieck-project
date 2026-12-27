@@ -138,7 +138,7 @@ Dans un anneau, si $\Lambda L \Lambda = \Lambda$, $\Lambda' L \Lambda' = \Lambda
 $\Lambda = (\Lambda L)\Lambda = \Lambda'(L\Lambda) = \Lambda'(L\Lambda') = \Lambda'$.
 \end{proof}
 
-\noindent Le lemme~\ref{lem:16-pseudo} dit qu'un pseudo-inverse est déterminé par les deux idempotents $\Lambda L$ et $L\Lambda$ ; ni l'existence de l'homomorphisme $\Phi_0 \to \mathcal E$ ni son unicité ne sont démontrées ici.
+\noindent Le lemme~\ref{lem:16-pseudo} dit qu'un pseudo-inverse est déterminé par les deux idempotents $\Lambda L$ et $L\Lambda$ ; il sert à l'unicité de l'homomorphisme $\Phi_0 \to \mathcal E$ (théorème~\ref{thm:16-phi}).
 
 Les pages~24 à~28, sous le titre \q{Algèbres de Hodge d'ordre 2} (\lot{16}{2}{24}), dégagent l'ossature d'un anneau de cohomologie de surface à partir de trois données ; la page~26 la reformule en faisant de la polarisation un paramètre (\lot{16}{2}{26}).
 
@@ -331,4 +331,43 @@ Soient des $k$-modules et des sous-modules de classes algébriques. En dimension
 \end{enonce}
 {\small L'idée est simple : on remonte une classe algébrique de $H^{2m+2}(X)$ en une classe de $Y$ par $A''^0$, on l'abaisse de deux degrés par $L_Y^{-1}$ (c'est là que sert $A^0(Y)$), on la relève sur $X$ par $\varphi^*$ et l'on conclut par $A'^0$. En dimension impaire, il n'y a pas de $L_Y$ à inverser, et la seule façon de revenir est l'inverse de $L$ lui-même : la réduction tourne en rond. Le point ouvert du problème~5 de l'article sur les problèmes est de savoir si $A^0(Y_T)$, pour une section hyperplane de $X \times X$, est fourni par la récurrence. Lean : \texttt{split\_even}, \texttt{split\_odd}, \texttt{split\_odd\_circular}.\par}
 
-\rubrique{Non démontré ici} Le théorème de Lefschetz difficile par $\mathfrak{sl}_2$ et la représentation de $\mathfrak{sl}_2$ engendrée par $(L_0, \Lambda_0)$ ; dans le théorème du n\textsuperscript{o}~6, les énoncés sur un module, $(6.1)$ et $(6.2)$ eux-mêmes (le modèle est l'anneau $E$, qu'ils sont pour $E = \mathrm{End}(M)$), et la Remarque de la page~12, qui détermine $\Lambda$ et les $\pi_{i,\alpha}$ à partir de $L$ et des $\pi_i$ par les formules~(6.14) et sa variante~(6.15), la réciproque (3)~$\Rightarrow$~(1) étant réfutée pour l'inverse de $L$ ; l'existence et l'unicité de l'homomorphisme $\Phi_0 \to \mathcal E$ et le corollaire de la page~16\piste{16-universal-lefschetz-ring} ; le contre-exemple de la page~21 ; dans les algèbres de Hodge, l'exemple $\chi = \varphi^2$ de la page~28 et la question, restée sans réponse, de la finitude d'une orbite sous $u$ ; les pages~2 à~5, 29 à~46 et~48 à~54, dont les sections hyperplanes, le corollaire de la page~48, les variantes de la page~49 et le lemme.
+\noindent\emph{L'anneau universel des pages~13 à~16.} La page~14 donne à $\Phi_0$ une base $\varphi^{\beta,\alpha}_j$, l'opérateur qui envoie $L^\alpha P^j$ sur $L^\beta P^j$ dans la chaîne $P^j, LP^j, \dots, L^{n-j}P^j$, avec une table de multiplication (\lot{16}{1}{14}). La base et la table définissent à elles seules un anneau, un produit d'anneaux de matrices, et celui-ci a la propriété universelle de la page. Seule sa réalisation dans $\operatorname{End}(\Lambda M_0)$ échoue sur $\mathbf Z$.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 13 à 16, l'anneau universel\piste{16-universal-lefschetz-ring}]\label{thm:16-phi}\verifie[\leanblobmain]{AlgebraicGeometry/Folder16Phi}
+Soit $\Phi_n = \prod_{j \leq n} \mathrm M_{n-j+1}(\mathbf Z)$, où $\varphi^{\beta,\alpha}_j$ est l'unité matricielle $(\beta, \alpha)$ du facteur~$j$.
+\begin{enumerate}
+\item Les $\varphi^{\beta,\alpha}_j$, $\alpha, \beta \leq n - j$, forment une base de $\Phi_n$ sur $\mathbf Z$ et ont la table de la page~14. L'anneau $\Phi_n$ est engendré par $L_0 = \sum \varphi^{\beta+1,\beta}_j$ et $\Lambda_0 = \sum \varphi^{\beta,\beta+1}_j$.
+\item Soient $E$ un anneau gradué par des projecteurs $\pi_i$, $0 \leq i \leq 2n$, $\mathcal E$ un sous-anneau et $L \in \mathcal E$ de degré~$2$. Il existe un morphisme d'anneaux $\Phi_n \to \mathcal E$ qui envoie $L_0$ sur $L$ et les projecteurs de $\Phi_n$ sur les $\pi_i$ si et seulement si $L$ satisfait la condition de Lefschetz avec des inverses dans~$\mathcal E$. Ce morphisme est unique.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+(1) La table est celle des unités matricielles. Dans le facteur~$j$, $L_0$ et $\Lambda_0$ sont le décalage d'une chaîne de longueur $n - j + 1$ et le décalage inverse. Le produit $\Lambda_0^k L_0^k$ est le projecteur sur les termes qui ont au moins $k$ successeurs, et des différences de tels produits isolent un terme d'une chaîne de longueur donnée ; les décalages donnent ensuite les autres unités (\texttt{phi\_mul\_phi}, \texttt{closure\_L₀\_Λ₀}). (2) Un morphisme $\Phi_n \to \mathcal E$ est une famille d'éléments de $\mathcal E$ qui vérifie la table. Si $L$ est de Lefschetz avec des inverses dans $\mathcal E$, la décomposition primitive fournit cette famille ; réciproquement les images des puissances de $\Lambda_0$ donnent les inverses. L'image de $\Lambda_0$ est alors l'opérateur $\Lambda$ de $L$, que le lemme~\ref{lem:16-pseudo} détermine, d'où l'unicité (\texttt{Phi0.\allowbreak{}universel}, \texttt{universel\_unique}).
+\end{proof}
+
+\noindent Que $\Phi_n \otimes \mathbf Q$ soit le sous-anneau de $\operatorname{End}(\Lambda\mathbf Q^{2n})$ engendré par $L_0$ et son pseudo-inverse demande la décomposition primitive de l'algèbre extérieure, et n'est pas démontré.
+
+\medskip
+\noindent\emph{Une implication de la page~49.} Soit $\varphi : Y \to X$ une section hyperplane lisse de $X$, de dimension~$n$. La variante A$''$ demande qu'une classe algébrique de degré assez grand sur $X$ soit l'image par $\varphi_*$ d'une classe algébrique sur $Y$. La lettre de janvier 1967 la dit \q{trivially implied} par la conjecture C($Y$), en prenant $y = \Lambda_Y\varphi^*(x)$ (\lot{16}{3}{49}).
+
+\begin{encadre}
+\begin{theoreme}[Page 49, la portée de l'argument\piste{16-weak-variants-imply-strong}]\label{thm:16-p49}\verifie[\leanblobmain]{AlgebraicGeometry/Folder16DoublePrime}
+Pour $x$ de degré $a > n$, soit $t(x)$ sa composante dans $L^{a-n}P^{2n-a}(X)$, le sommet de la chaîne de Lefschetz. Alors $\varphi_*\Lambda_Y\varphi^*x = x - t(x)$. Le choix de la page convient donc pour $x$ si et seulement si $t(x) = 0$, et, sous C($Y$), la classe algébrique $x$ est l'image d'une classe algébrique si et seulement si $t(x)$ l'est. La conjecture C($X$) entraîne A$''$.
+\end{theoreme}
+
+\begin{contrexemple}[Page 49, l'implication n'est pas formelle]\label{ctr:16-p49}
+Il existe un modèle d'algèbre linéaire, avec les groupes $H^2$ et $H^4$ d'une variété de dimension~$3$, ceux de sa section et les opérateurs $\varphi^*$, $\varphi_*$, $L$ et $\Lambda_Y$, où C($Y$) est vraie et A$''$ fausse.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+En degré $a > n$, la formule~(5) de la page~32, $\varphi_*\Lambda_Y\varphi^* = \mathrm{id} - \sum p_i$, ne garde qu'un terme de la somme, la projection sur $L^{a-n}P^{2n-a}(X)$. C'est la première formule, et les deux équivalences en suivent (\texttt{candidat\_eq\_self\_iff}, \texttt{aDoublePrime\_iff\_sommet}). Sous C($X$), on prend $y = \varphi^*\Lambda_X x$ : $\varphi_*\varphi^*\Lambda_X x = L_X\Lambda_X x = x$ (\texttt{aDoublePrime\_of\_cX}).
+
+Dans le modèle, $H^2(X)$ contient une classe primitive $p$ qui n'est pas algébrique alors que $L_X p$ l'est. Comme $\varphi^*L_X p = 0$, le choix de la page donne $0$, et aucune autre classe algébrique de $Y$ n'a $L_X p$ pour image (\texttt{contreExemple\_cY\_not\_aDoublePrime}).
+\end{proof}
+
+\noindent Le modèle n'est pas une variété, et il ne réfute aucun énoncé géométrique. Il dit seulement que l'implication demande autre chose que les propriétés formelles de $\varphi^*$, $\varphi_*$, $L$ et $\Lambda_Y$.
+
+\rubrique{Non démontré ici} Le théorème de Lefschetz difficile par $\mathfrak{sl}_2$ et la représentation de $\mathfrak{sl}_2$ engendrée par $(L_0, \Lambda_0)$ ; dans le théorème du n\textsuperscript{o}~6, les énoncés sur un module, $(6.1)$ et $(6.2)$ eux-mêmes (le modèle est l'anneau $E$, qu'ils sont pour $E = \mathrm{End}(M)$), et la Remarque de la page~12, qui détermine $\Lambda$ et les $\pi_{i,\alpha}$ à partir de $L$ et des $\pi_i$ par les formules~(6.14) et sa variante~(6.15), la réciproque (3)~$\Rightarrow$~(1) étant réfutée pour l'inverse de $L$ ; la réalisation de $\Phi_n \otimes \mathbf Q$ dans l'algèbre extérieure et le corollaire de la page~16 ; le contre-exemple de la page~21 ; dans les algèbres de Hodge, l'exemple $\chi = \varphi^2$ de la page~28 et la question, restée sans réponse, de la finitude d'une orbite sous $u$ ; les pages~2 à~5, 29 à~46 et~48 à~54, dont les sections hyperplanes, le corollaire de la page~48, les autres variantes de la page~49 et le lemme.

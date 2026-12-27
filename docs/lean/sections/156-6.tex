@@ -186,4 +186,32 @@ On rétablit dans At$^*$2 la clause \q{$\Phi_A$ est dans la famille} de la page~
 
 \noindent\emph{L'idée.} Dans l'atelier reconstruit, les multistrates sont les figures $\Phi_A$ : il faut donc qu'elles soient dans la famille. Un point $p$ de $\mathcal M$ se retrouve alors comme la multistrate $\Phi_{A(p)}$, où $A(p)$ est la plus petite strate contenant $p$. Pour le premier point, At~6 donne la clause et At~7 le carré commutatif de la page~25. Dans l'autre sens, At~6 et At~7 se déduisent des conditions sans At$^*$3, qui ne sert, avec At$^*$5, qu'à retrouver les points. L'énoncé est vérifié en Lean : \texttt{theoremeScholie\_corrige}, dans \href{\leanblobmain/Order/Folder156_6Scholie.lean}{\texttt{Folder156\_6Scholie.\allowbreak{}lean}}.
 
-\rubrique{Non démontré ici} La catégorie du théorème-scholie des pages~32 et~33, que la page ne précise pas, et la fonctorialité des deux constructions ; les ateliers ensemblistes ; l'équivalence, annoncée à la page~49, entre la surjectivité de (1.54) et la condition sur les topologies ; le corollaire~4 de la page~67, énoncé sans démonstration ; les subdivisions et l'axiome At\,13 (pages~74 à~93), qui demandent que la disjonction passe aux raffinements. La seule piste ouverte pour cette cote dans le tableau des pistes porte sur les dates du dossier ; elle est codicologique, et la formalisation n'en dit rien.
+\noindent\emph{Une question de la page~76.} Une figure $F$ et une de ses sous-figures $G$ sont raffinées séparément, $F' \ll F$ et $G' \ll G$. Si la trace de $F'$ sur $G$ est une partie de $G'$, les deux raffinements vont-ils ensemble ? La page le demande sous le nom de \q{Cor. Main}, d'abord pour les figures, avec $F' \cap G' = F'|G$, puis pour les multistrates. Elle poursuit : \q{Est-ce que ça résulte des autres axiomes ?}, et pose l'axiome At\,12, qui entraîne les deux formes (\lot{156-6}{4}{76}).
+
+\begin{encadre}
+\begin{contrexemple}[Réponse à la question de la page 76]\label{ctr:156-6-main}\verifie[\leanblobmain]{Order/Folder156_6Open}
+Il existe un atelier à six multistrates et treize figures qui satisfait At\,1 à At\,11, ainsi que At\,13, et où les deux formes du \q{Cor. Main} sont fausses. L'axiome At\,12 y est donc faux aussi, et il ne résulte pas des autres.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+Les multistrates sont $x$, sa face $y < x$, trois lieux et un raffinement $u$ de $x$. Le lieu $w$ est sur la face, $w < y$ ; le lieu $f$ est intérieur à $y$, et $d$ à $x$ ; $u \mathrel{\mathring\ll} x$ a $w$ pour face et $d$ pour lieu intérieur. La figure $u$ raffine $x$, et sa trace sur $y$ est le lieu $w$, qui est une sous-figure de $y$. L'énoncé appliqué à $u \ll x$ et à $y \ll y$ rendrait $u$ et $y$ compatibles, et ils ne le sont pas (\texttt{Ex6.\allowbreak{}not\_corMain}, \texttt{not\_corMainMult}, \texttt{not\_at12}).
+
+Les autres axiomes ne l'empêchent pas. L'axiome At\,9 ne dit rien de $u$ et $y$, qui ont le lieu $w$ en commun ; At\,10 ne concerne que des lieux ; At\,11 recolle des raffinements portés par des strates différentes d'une figure, et n'en produit pas ici. Leur vérification est un calcul fini.
+\end{proof}
+
+\noindent Une recherche par ordinateur, faite hors de Lean, n'a trouvé aucun contre-exemple à moins de six multistrates.
+
+\begin{encadre}
+\begin{theoreme}[Page 86, l'axiome At\,14 dans le cas fini]\label{thm:156-6-at14}\verifie[\leanblobmain]{Order/Folder156_6Open}
+Soit un atelier qui satisfait At\,9, At\,10, At\,11 et At\,13, et où toute famille de figures deux à deux compatibles est majorée ; c'est le cas de tout atelier fini. Alors At\,14 est vrai : pour $G \leq F$, toute subdivision de $G$ est induite par une subdivision de $F$.
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+Soit $G'$ une subdivision de $G$. Parmi les familles de lieux de $F$ deux à deux compatibles dont aucun ne raffine $G$, prenons-en une maximale. Ces lieux sont portés par des strates de $F$ hors de $G$, ceux de $G'$ par des strates de $G$ : ils sont disjoints par At\,10, donc compatibles avec $G'$ par At\,9. La réunion $F'$ de $G'$ et de la famille est une figure qui raffine $F$, et sa trace sur $G$ est $G'$. Enfin c'est une subdivision. Un lieu de $F$ disjoint de $F'$ qui raffinerait $G$ contredirait que $G'$ est une subdivision de $G$ ; sinon il serait compatible avec toute la famille, et celle-ci ne serait pas maximale (\texttt{at14\_of\_coherent}, \texttt{at14\_of\_finite}).
+\end{proof}
+
+\noindent La démonstration ne passe pas par la réduction de la page au cas où $F$ est une multistrate. Pour un atelier infini où une famille compatible peut n'avoir pas de majorant, la question reste ouverte.
+
+\rubrique{Non démontré ici} La catégorie du théorème-scholie des pages~32 et~33, que la page ne précise pas, et la fonctorialité des deux constructions ; les ateliers ensemblistes ; l'équivalence, annoncée à la page~49, entre la surjectivité de (1.54) et la condition sur les topologies ; le corollaire~4 de la page~67, énoncé sans démonstration ; les subdivisions et l'axiome At\,13 (pages~74 à~93), qui demandent que la disjonction passe aux raffinements, sauf les deux énoncés des pages~76 et~86 qui précèdent. La seule piste ouverte pour cette cote dans le tableau des pistes porte sur les dates du dossier ; elle est codicologique, et la formalisation n'en dit rien.

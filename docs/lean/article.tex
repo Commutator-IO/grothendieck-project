@@ -156,28 +156,64 @@
 \maketitle
 
 \begin{abstract}
-\noindent Les lectures modernisées du fonds Grothendieck de Montpellier reformulent les notes de travail en langage actuel. Elles dérivent de la transcription et peuvent se tromper. Cette annexe démontre des énoncés de ces lectures dans quatre-vingt-six cotes, en algèbre commutative, géométrie algébrique, géométrie affine plane, topologie générale, topologie modérée, théorie des catégories et des groupes, algèbre homotopique, théorie des ordres, algèbre et combinatoire finie. Chaque démonstration suit une preuve vérifiée dans l'assistant de preuve Lean~4 \cite{lean4}, avec sa bibliothèque mathlib \cite{mathlib2020} et la bibliothèque Stacks d'AxiomMath \cite{axiomstacks}. Pour chaque énoncé, l'annexe donne le contexte du feuillet, la démonstration, les hypothèses superflues ou nécessaires et les corrections apportées à la lecture ou à la page. Elle se clôt sur la liste des énoncés que les sections rapportent sans vérification en Lean.
+\noindent Les lectures modernisées du fonds Grothendieck de Montpellier reformulent les notes de travail en langage actuel. Elles dérivent de la transcription et peuvent se tromper. Cette annexe démontre des énoncés de ces lectures dans quatre-vingt-neuf cotes, en algèbre commutative, géométrie algébrique, géométrie affine plane, topologie générale, topologie modérée, théorie des catégories et des groupes, algèbre homotopique, théorie des ordres, algèbre et combinatoire finie. Chaque démonstration suit une preuve vérifiée dans l'assistant de preuve Lean~4 \cite{lean4}, avec sa bibliothèque mathlib \cite{mathlib2020} et la bibliothèque Stacks d'AxiomMath \cite{axiomstacks}. Pour chaque énoncé, l'annexe donne le contexte du feuillet, la démonstration, les hypothèses superflues ou nécessaires et les corrections apportées à la lecture ou à la page. Elle se clôt sur la liste des énoncés que les sections rapportent sans vérification en Lean.
 \end{abstract}
 
 \tableofcontents
 
 \section*{Introduction}\addcontentsline{toc}{section}{Introduction}
 
-Les lectures modernisées du fonds Grothendieck de Montpellier restituent en notation actuelle le contenu de la transcription. Cette annexe en démontre des énoncés, dans quatre-vingt-six cotes. Chaque démonstration suit une preuve vérifiée mécaniquement en Lean~4, avec mathlib et, pour \nbpreuvesstacks{} des \nbpreuves{} preuves qu'elle cite, la bibliothèque Stacks d'AxiomMath \cite{axiomstacks} (le décompte est donné au mode d'emploi) ; le fichier de la preuve est cité en note au titre de la section. Cette preuve établit que l'énoncé tient sous les hypothèses écrites. Elle ne dit pas que la lecture est fidèle à la page.
+Les lectures modernisées du fonds Grothendieck de Montpellier restituent en notation actuelle le contenu de la transcription. Cette annexe en démontre des énoncés, dans quatre-vingt-neuf cotes. Chaque démonstration suit une preuve vérifiée mécaniquement en Lean~4, avec mathlib et, pour \nbpreuvesstacks{} des \nbpreuves{} preuves qu'elle cite, la bibliothèque Stacks d'AxiomMath \cite{axiomstacks} (le décompte est donné au mode d'emploi) ; le fichier de la preuve est cité en note au titre de la section. Cette preuve établit que l'énoncé tient sous les hypothèses écrites. Elle ne dit pas que la lecture est fidèle à la page.
 
-Les quatre-vingt-six cotes sont celles où une lecture énonce un résultat net dans un domaine élémentaire. L'énoncé démontré y est le plus souvent une piste de l'onglet Findings, parfois un énoncé détaché d'une théorie plus vaste (comonades et topos, catégories localement présentables, conjectures standard, localisation homotopique), un lemme de la lecture ou une correction. Dans vingt-deux cotes (16, 19, 29, 63, 72, 78, 80, 81, 90, 93, 118, 150, 156-3, 156-4, 156-5, 156-6, 156-7, 156-8, 156-9, 158, 160 et 161-6), plus une page de notes pour SGA~6 du fonds Grothendieck--Illusie (IHÉS SGA~6 2/5), un contre-exemple réfute une affirmation ou une présomption du feuillet ; ce sont les lignes \emph{faux sur la page} et \emph{conjecture de la page réfutée} du tableau récapitulatif. Motifs, catégories tannakiennes, schémas abéliens, dérivateurs et cohomologie étale sont exclus en tant que théories : un énoncé qui s'y rattache n'est retenu que s'il se ramène à de l'algèbre locale ou à un calcul en coordonnées, comme le lemme de platitude de la cote~49, énoncé pour la variété abélienne duale et démontré sous sa forme locale. Les énoncés de l'annexe sont élémentaires, le plus souvent classiques, et aucun n'est une conjecture de Grothendieck.
+Les quatre-vingt-neuf cotes sont celles où une lecture énonce un résultat net dans un domaine élémentaire. L'énoncé démontré y est le plus souvent une piste de l'onglet Findings, parfois un énoncé détaché d'une théorie plus vaste (comonades et topos, catégories localement présentables, conjectures standard, localisation homotopique), un lemme de la lecture ou une correction. Dans vingt-neuf cotes (16, 18, 19, 29, 63, 72, 74, 78, 80, 81, 85, 90, 91, 93, 118, 150, 156-1 à 156-9, 158, 160, 161-2 et 161-6), plus une page de notes pour SGA~6 du fonds Grothendieck--Illusie (IHÉS SGA~6 2/5), un contre-exemple réfute une affirmation ou une présomption du feuillet ; ce sont, pour la plupart, les lignes \emph{faux sur la page} et \emph{conjecture de la page réfutée} du tableau récapitulatif. Motifs, catégories tannakiennes, schémas abéliens, dérivateurs et cohomologie étale sont exclus en tant que théories : un énoncé qui s'y rattache n'est retenu que s'il se ramène à de l'algèbre locale ou à un calcul en coordonnées, comme le lemme de platitude de la cote~49, énoncé pour la variété abélienne duale et démontré sous sa forme locale. Les énoncés de l'annexe sont élémentaires, le plus souvent classiques, et aucun n'est une conjecture de Grothendieck.
 
-Le tableau récapitulatif qui suit donne le verdict de chaque section. Les sections sont rangées par thème, une partie par thème, et les thèmes vont dans l'ordre chronologique. Toutes suivent le même plan, que décrit le mode d'emploi placé après le tableau, avec le sens des encadrés et des losanges. La section~\ref{sec:reste} fait le bilan des erreurs trouvées et des pistes démontrées ; l'annexe des énoncés non vérifiés clôt le document.
+Les résultats qui comptent le plus sont ceux que la littérature lue ne donne pas, marqués d'un losange rouge \textcolor{piste}{\ensuremath{\blacklozenge}}, et ceux qui répondent à une question du fonds. Parmi les derniers venus : la question que Grothendieck pose à Kostant sur les tores en position d'apposition a pour réponse oui en types $B_2$ et $G_2$ et non en types $B_3$ et $C_3$ (section~\ref{sec:123}) ; la pseudo-cohérence se développe relativement à une classe d'objets sans supposer qu'ils soient projectifs (section~\ref{sec:ihes-sga6-1-4}) ; un critère d'effaçabilité dit quand un foncteur exact préserve tous les groupes $\mathrm{Ext}$ (section~\ref{sec:ihes-sga6-2-4}) ; et la réduction \q{par raison de continuité} de la cote~1 ne peut pas s'appuyer sur la norme trace (contre-exemple~\ref{ctr:1-continuite}).
+
+Le tableau récapitulatif qui suit donne le verdict de chaque section. Les sections sont rangées par thème, une partie par thème, et les thèmes vont dans l'ordre chronologique ; une dernière partie, les compléments, vient après le bilan. Toutes suivent le même plan, que décrit le mode d'emploi placé après le tableau, avec le sens des encadrés et des losanges. La section~\ref{sec:reste} fait le bilan des erreurs trouvées et des pistes démontrées ; l'annexe des énoncés non vérifiés clôt le document.
 
 L'annexe laisse au lecteur trois questions : si l'énoncé démontré est juste tel qu'il est écrit (Lean n'établit que sa validité sous les hypothèses écrites) ; s'il lui manque une hypothèse ou s'il en porte une de trop ; s'il figure déjà dans la littérature, et où. Pour les pistes, seule la troisième se pose. La fidélité de la lecture au feuillet demande le fac-similé et relève d'un autre travail.
 
 \input{recapitulatif}
 
+\section*{Concordance des numéros}\addcontentsline{toc}{section}{Concordance des numéros}\label{sec:concordance}
+
+Les numéros de la version~4 (\href{https://hexagonmath.org/2611.00125v4}{hexagon:2611.00125v4}) sont conservés : les sections et leurs énoncés numérotés gardent le leur. Les énoncés ajoutés à une section existante viennent à sa fin, et les sections nouvelles après la section~\ref{sec:reste}. Quelques démonstrations longues des sections~\ref{sec:84}, \ref{sec:93} et~\ref{sec:79} sont réduites à leurs étapes et renvoient à la version~4 pour le détail.
+
+Une référence à la version~3 se convertit par le tableau suivant. Le numéro d'un énoncé suit celui de sa section : l'énoncé 74.3 de la version~3 est ici l'énoncé~78.3.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Section, version 3 & Section, versions 4 et suivantes & Décalage \\
+\midrule
+1 à 27 & 1 à 27 & aucun \\
+28 à 34 & 29 à 35 & $+1$ \\
+35 à 42 & 37 à 44 & $+2$ \\
+43 à 45 & 46 à 48 & $+3$ \\
+46 à 89 & 50 à 93 & $+4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Les sections~28, 36, 45 et~49 sont apparues avec la version~4. Trois sections ont aussi changé de numérotation interne entre ces deux versions :
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Section & Version 3 & Versions 4 et suivantes \\
+\midrule
+Cote 77 & 58.1, 58.2, 58.4, 58.5 & 62.1, 62.2, 62.3, 62.4 \\
+Cote 156-7 & 86.1, 86.2, 86.3 & 90.1, 90.2, 90.7 \\
+Cote 156-9 & 88.1, 88.2 & 92.3, 92.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Le contre-exemple 58.3 de la version~3 est retiré ; la section~\ref{sec:77} dit pourquoi.
+
 \section*{Mode d'emploi}\addcontentsline{toc}{section}{Mode d'emploi}\label{sec:mode}
 
 \rubrique{Le plan d'une section} Chaque section suit les mêmes rubriques, dans cet ordre, chacune quand elle a lieu. \emph{Le feuillet} : le contenu des pages. \emph{Contexte} : l'histoire du dossier et la littérature. \emph{Conventions} : les définitions que la lecture laisse implicites et le cadre de la formalisation. \emph{Énoncés} : les énoncés tels que la lecture les donne, leurs démonstrations et des remarques, sur les hypothèses superflues ou nécessaires, les contre-exemples, les corrections de la lecture ou de la page. \emph{La preuve en Lean} : la portée de la preuve vérifiée. \emph{Non démontré ici} : les énoncés de la cote qui restent.
 
-\rubrique{Le rangement} Chaque cote a sa section, et les sections suivent l'ordre chronologique des thèmes. Les thèmes sont ceux de la carte des mathématiques du fonds que publie le site (\q{A map of the mathematics in the fonds}), qui classe les mots-clés des lectures sous une trentaine de sujets. Une cote est rangée sous le sujet qui porte le plus de ses mots-clés et, à égalité, sous celui dont relève l'énoncé démontré. La date d'un thème est celle de la carte : la moyenne, sur ses cotes, du milieu de leur datation par l'inventaire. Cette moyenne indique une tendance. Dans un thème, les cotes suivent leur propre datation, et les cotes non datées viennent en dernier. Le rangement suit le vocabulaire de la carte : l'invariance de Morita de la cote~113 relève par exemple de l'analyse fonctionnelle, par le produit tensoriel des catégories linéaires. Les énoncés lus dans les rédactions des archives Bourbaki, qui ne sont pas des cotes du fonds, sont démontrés à part, dans le document \href{https://grothendieck.commutator.io/article/bourbaki-lean.pdf}{\texttt{bourbaki-lean.pdf}}. Cinq pièces du fonds Grothendieck--Illusie de l'IHÉS, qui n'ont pas de lecture modernisée, ont de même leur section : un tapuscrit sur les modules à $n$-présentation finie en algèbre commutative (§\,\ref{sec:ihes-sga6-1-5}), des notes sur le groupe $K$ d'une catégorie triangulée et de son quotient de Verdier en K-théorie (§\,\ref{sec:ihes-sga6-2-3}), dont les énoncés sont lus sur la transcription, une page isolée de notes pour SGA~6 sur les sous-catégories abéliennes pleines et les catégories dérivées, rangée à leur suite (§\,\ref{sec:ihes-sga6-2-5}), une lettre à Verdier sur les invariants des catégories de Picard en catégories et foncteurs (§\,\ref{sec:ihes-sga4-1-4}), dont les énoncés sont ceux des fiches de l'onglet Findings, et la définition des objets \q{sereins} du manuscrit \q{Motifs} en catégories tensorielles (§\,\ref{sec:ihes-2ill5}).
+\rubrique{Le rangement} Chaque cote a sa section, et les sections suivent l'ordre chronologique des thèmes, sauf celles des compléments (cotes~123, 91 et~18, et deux pièces de l'IHÉS), placées en dernier. Les thèmes sont ceux de la carte des mathématiques du fonds que publie le site (\q{A map of the mathematics in the fonds}), qui classe les mots-clés des lectures sous une trentaine de sujets. Une cote est rangée sous le sujet qui porte le plus de ses mots-clés et, à égalité, sous celui dont relève l'énoncé démontré. La date d'un thème est celle de la carte : la moyenne, sur ses cotes, du milieu de leur datation par l'inventaire. Cette moyenne indique une tendance. Dans un thème, les cotes suivent leur propre datation, et les cotes non datées viennent en dernier. Le rangement suit le vocabulaire de la carte : l'invariance de Morita de la cote~113 relève par exemple de l'analyse fonctionnelle, par le produit tensoriel des catégories linéaires. Les énoncés lus dans les rédactions des archives Bourbaki, qui ne sont pas des cotes du fonds, sont démontrés à part, dans le document \href{https://grothendieck.commutator.io/article/bourbaki-lean.pdf}{\texttt{bourbaki-lean.pdf}}. Sept pièces du fonds Grothendieck--Illusie de l'IHÉS, qui n'ont pas de lecture modernisée, ont de même leur section : un tapuscrit sur les modules à $n$-présentation finie en algèbre commutative (§\,\ref{sec:ihes-sga6-1-5}), des notes sur le groupe $K$ d'une catégorie triangulée et de son quotient de Verdier en K-théorie (§\,\ref{sec:ihes-sga6-2-3}), dont les énoncés sont lus sur la transcription, une page isolée de notes pour SGA~6 sur les sous-catégories abéliennes pleines et les catégories dérivées, rangée à leur suite (§\,\ref{sec:ihes-sga6-2-5}), une lettre à Verdier sur les invariants des catégories de Picard en catégories et foncteurs (§\,\ref{sec:ihes-sga4-1-4}), dont les énoncés sont ceux des fiches de l'onglet Findings, et la définition des objets \q{sereins} du manuscrit \q{Motifs} en catégories tensorielles (§\,\ref{sec:ihes-2ill5}), et, dans les compléments, des notes sur la pseudo-cohérence relative à une classe d'objets (§\,\ref{sec:ihes-sga6-1-4}) et sur la comparaison des groupes $\mathrm{Ext}$ (§\,\ref{sec:ihes-sga6-2-4}).
 
 Trois thèmes de la carte n'ont pas de section de cote ici ; deux n'ont aucun énoncé vérifié, le troisième, les motifs, un énoncé démontré en partie (cote~12). Chacun garde sa partie, à sa place chronologique : elle le dit, nomme les théories qui manquent à la bibliothèque, donne les cotes du thème et la liste de leurs pistes ouvertes.
 
@@ -397,12 +433,21 @@ Un registre, tenu avec les preuves, suit le texte chapitre par chapitre et dit d
 \part*{Bilan}
 \input{sections/reste}
 
+\part{Compléments}
+Les sections de cette partie sont postérieures à la version~4. Elles sont placées après le bilan pour que les numéros des autres sections ne changent pas. Les trois premières portent sur des énoncés que l'onglet Findings retient comme pistes ou que la littérature laissait ouverts : une question posée à Kostant (cote~123) et deux lemmes généraux de notes pour SGA~6. Les deux dernières réfutent une affirmation de la page (cotes~91 et~18).
+
+\input{sections/123}
+\input{sections/ihes-sga6-1-4}
+\input{sections/ihes-sga6-2-4}
+\input{sections/91}
+\input{sections/18}
+
 \gdef\partiecourante{}
 \input{annexe-nonverifies}
 
 \section*{Déclaration sur l'usage de l'intelligence artificielle}\addcontentsline{toc}{section}{Déclaration sur l'usage de l'intelligence artificielle}
 
-Les énoncés démontrés ici sont tirés des lectures modernisées du fonds. Celles-ci dérivent de transcriptions produites par des modèles de langage (Claude Opus~5, Opus~5.5, Fable~5 et Fable~5.1, d'Anthropic) sous des règles éditoriales écrites par l'auteur ; ces transcriptions n'ont pas été relues en entier par une personne. Les preuves formelles ont été écrites en Lean~4 par Claude Opus~5.5, sous la direction de l'auteur, et Lean en vérifie mécaniquement la correction contre les bibliothèques mathlib et Stacks d'AxiomMath. Le même modèle en a tiré les démonstrations rédigées de cette annexe. L'auteur a relu le choix des énoncés, les corrections apportées aux lectures et le texte, et en assume l'entière responsabilité. Lean garantit qu'un énoncé tient sous les hypothèses écrites. Il ne garantit ni que l'énoncé rend fidèlement le feuillet, ni qu'il est nouveau.
+Les énoncés démontrés ici sont tirés des lectures modernisées du fonds. Celles-ci dérivent de transcriptions produites par des modèles de langage (Claude Opus~5, Opus~5.5, Fable~5 et Fable~5.1, d'Anthropic) sous des règles éditoriales écrites par l'auteur ; ces transcriptions n'ont pas été relues en entier par une personne. Les preuves formelles ont été écrites en Lean~4 par Claude Opus~5.5, sous la direction de l'auteur, et Lean en vérifie mécaniquement la correction contre les bibliothèques mathlib et Stacks d'AxiomMath. Le même modèle en a tiré les démonstrations rédigées de cette annexe ; Claude Opus~5.6 a rédigé les compléments et les énoncés ajoutés depuis la version~4. L'auteur a relu le choix des énoncés, les corrections apportées aux lectures et le texte, et en assume l'entière responsabilité. Lean garantit qu'un énoncé tient sous les hypothèses écrites. Il ne garantit ni que l'énoncé rend fidèlement le feuillet, ni qu'il est nouveau.
 
 
 \section*{Remerciements}\addcontentsline{toc}{section}{Remerciements}
@@ -415,6 +460,8 @@ L'auteur remercie tout particulièrement M.~Planat, qui a lu plusieurs parties d
 \bibitem{alderliefste2612b} Alderliefste, « Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3, N\}$ are recovered from their planes exactly for $N = 3, 5, 7$ », prépublication Hexagon \href{https://hexagonmath.org/2612.00011v3}{hexagon:2612.00011v3}, 7 décembre 2026.
 \bibitem{alderliefste2612c} Alderliefste, « Sharp two-point concentration bounds for convolutions of finite sets in groups, with all equality cases », prépublication Hexagon \href{https://hexagonmath.org/2612.00472v3}{hexagon:2612.00472v3}, décembre 2026.
 \bibitem{alderliefste2612d} Alderliefste, « Contact positions in the alternating arrangement are half the Boolean intervals of the higher Bruhat order $B(n, n-3)$, rank by rank », prépublication Hexagon \href{https://hexagonmath.org/2612.00475v2}{hexagon:2612.00475v2}, décembre 2026.
+\bibitem{alderliefste2612e} Alderliefste, « Grothendieck's elementary operations: continuum index and the tetrahedral action », prépublication Hexagon \href{https://hexagonmath.org/2612.00006v3}{hexagon:2612.00006v3}, 1\textsuperscript{er} décembre 2026.
+\bibitem{alderliefste2612kostant} Alderliefste, « Every Borel pair through Kostant's tori in apposition is opposite exactly in types $A_{p-1}$ for prime $p$, $B_2$ and $G_2$ », prépublication Hexagon \href{https://hexagonmath.org/2612.01515v1}{hexagon:2612.01515v1}, 13 décembre 2026.
 \bibitem{andre2004} Y.~André, « Sur la conjecture des $p$-courbures de Grothendieck--Katz et un problème de Dwork », dans \emph{Geometric aspects of Dwork theory}, vol.~I, Walter de Gruyter, Berlin, 2004, 55--112 ; doi:10.1515/9783110198133.1.55.
 \bibitem{antieaumeier2020} B.~Antieau et L.~Meier, « The Brauer group of the moduli stack of elliptic curves », \emph{Algebra \& Number Theory} 14 (2020), 2295--2333 ; doi:10.2140/ant.2020.14.2295 ; arXiv:1608.00851.
 \bibitem{ara2013} D.~Ara, « On homotopy types modelized by strict $\infty$-groupoids », \emph{Theory and Applications of Categories} 28 (2013), 552--576 ; doi:10.70930/tac/50iqmupv.
@@ -442,6 +489,7 @@ L'auteur remercie tout particulièrement M.~Planat, qui a lu plusieurs parties d
 \bibitem{brown1973} K.~S.~Brown, « Abstract homotopy theory and generalized sheaf cohomology », \emph{Transactions of the American Mathematical Society} 186 (1973), 419--458 ; doi:10.1090/S0002-9947-1973-0341469-9.
 \bibitem{cadman2007} C.~Cadman, « Using stacks to impose tangency conditions on curves », \emph{American Journal of Mathematics} 129 (2007), 405--427 ; doi:10.1353/ajm.2007.0007 ; arXiv:math/0312349.
 \bibitem{cahen1997} P.-J.~Cahen et J.-L.~Chabert, \emph{Integer-Valued Polynomials}, Mathematical Surveys and Monographs 48, American Mathematical Society, Providence, 1997.
+\bibitem{caramellojohnstone2009} O.~Caramello et P.~Johnstone, « De Morgan's law and the theory of fields », \emph{Advances in Mathematics} 222 (6) (2009), 2145--2152 ; arXiv:0808.1972.
 \bibitem{cartaneilenberg1956} H.~Cartan et S.~Eilenberg, \emph{Homological Algebra}, Princeton Mathematical Series 19, Princeton University Press, Princeton, 1956.
 \bibitem{chase1960} S.~U.~Chase, « Direct products of modules », \emph{Transactions of the American Mathematical Society} 97 (1960), 457--473 ; doi:10.1090/S0002-9947-1960-0120260-3.
 \bibitem{chudnovsky1985} D.~V.~Chudnovsky et G.~V.~Chudnovsky, « Applications of Padé approximations to the Grothendieck conjecture on linear differential equations », dans \emph{Number Theory (New York, 1983--84)}, Lecture Notes in Mathematics 1135, Springer, 1985, 52--100 ; doi:10.1007/BFb0074601.
@@ -467,6 +515,7 @@ L'auteur remercie tout particulièrement M.~Planat, qui a lu plusieurs parties d
 \bibitem{fan1951} K.~Fan, « Maximum properties and inequalities for the eigenvalues of completely continuous operators », \emph{Proceedings of the National Academy of Sciences of the USA} 37 (1951), 760--766 ; doi:10.1073/pnas.37.11.760.
 \bibitem{ferrand1966} D.~Ferrand, « Sur les modules qui sont limite projective de leurs localisés », \emph{Comptes rendus de l'Académie des sciences, Paris, série~A} 262 (1966), 609--611.
 \bibitem{friedmanlaza} R.~Friedman et R.~Laza, « The higher Du Bois and higher rational properties for isolated singularities », \emph{Journal of Algebraic Geometry} 33 (2024), n\textsuperscript{o}\,3, 493--520 ; doi:10.1090/jag/824 ; arXiv:2207.07566.
+\bibitem{fugledekadison1952} B.~Fuglede et R.~V.~Kadison, « Determinant theory in finite factors », \emph{Annals of Mathematics} (2) 55 (1952), 520--530.
 \bibitem{fultonolsson2010} W.~Fulton et M.~Olsson, « The Picard group of $\mathcal M_{1,1}$ », \emph{Algebra \& Number Theory} 4 (2010), 87--104 ; doi:10.2140/ant.2010.4.87 ; arXiv:0704.2214.
 \bibitem{furusho2010} H.~Furusho, « Pentagon and hexagon equations », \emph{Annals of Mathematics} (2) 171 (2010), 545--556 ; doi:10.4007/annals.2010.171.545.
 \bibitem{gabberorgogozo2008} O.~Gabber et F.~Orgogozo, « Sur la $p$-dimension des corps », \emph{Inventiones mathematicae} 174 (2008), 47--80 ; doi:10.1007/s00222-008-0133-y ; arXiv:0706.0671.
@@ -475,6 +524,7 @@ L'auteur remercie tout particulièrement M.~Planat, qui a lu plusieurs parties d
 \bibitem{gabrielzisman1967} P.~Gabriel et M.~Zisman, \emph{Calculus of Fractions and Homotopy Theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete 35, Springer, Berlin, 1967 ; doi:10.1007/978-3-642-85844-4.
 \bibitem{formalconjectures} Google DeepMind, \emph{Formal Conjectures}, dépôt GitHub, fichier \texttt{FormalConjectures/\allowbreak Wikipedia/\allowbreak ResolutionOfSingularities.lean}, consulté le 17 octobre 2026, \url{https://github.com/google-deepmind/formal-conjectures}.
 \bibitem{gierz2003} G.~Gierz, K.~H.~Hofmann, K.~Keimel, J.~D.~Lawson, M.~Mislove et D.~S.~Scott, \emph{Continuous Lattices and Domains}, Encyclopedia of Mathematics and its Applications 93, Cambridge University Press, 2003 ; doi:10.1017/CBO9780511542725.
+\bibitem{godement1958} R.~Godement, \emph{Topologie algébrique et théorie des faisceaux}, Hermann, Paris, 1958.
 \bibitem{gorchinskiyviviani2008} S.~Gorchinskiy et F.~Viviani, « Picard group of moduli of hyperelliptic curves », \emph{Mathematische Zeitschrift} 258 (2008), 319--331 ; doi:10.1007/s00209-007-0173-9.
 \bibitem{ega4-1} A.~Grothendieck, avec la collaboration de J.~Dieudonné, « Éléments de géométrie algébrique IV. Étude locale des schémas et des morphismes de schémas (première partie) », \emph{Publications mathématiques de l'IHÉS} 20 (1964), 5--259 ; doi:10.1007/BF02684747.
 \bibitem{ega4-3} A.~Grothendieck, avec la collaboration de J.~Dieudonné, « Éléments de géométrie algébrique IV. Étude locale des schémas et des morphismes de schémas (troisième partie) », \emph{Publications mathématiques de l'IHÉS} 28 (1966), 5--255 ; doi:10.1007/BF02684343.

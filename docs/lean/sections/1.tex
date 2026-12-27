@@ -296,4 +296,32 @@ et, en développant $\Lambda^n(u+v)$, obtient la formule encadrée~(14),
 (p.~71). La proposition~3 écrit $\sigma_n^m(u)$ comme borne supérieure de $|\alpha_m(wu)|$ sur les $w$ de norme $\leq 1$ et de rang $\leq n$ (p.~72). La formule~(14) appliquée à $wu + wv$, puis la proposition~3, donnent~(16), d'où~(15) coefficient par coefficient. La prose de la page~72 n'est lue, pour l'essentiel, qu'avec doute, et la page~71 porte en marge \q{à réviser}. En dimension finie complexe, l'énoncé est le théorème précédent ; pour des opérateurs compacts, il s'en déduirait en approchant $u$ et $v$ par des opérateurs de rang fini, ce que Lean ne fait pas.
 \end{demopage}
 
+\begin{contrexemple}[Page 29, le passage à la limite\piste{1-prop8-continuity-step}]\label{ctr:1-continuite}
+Pour $f \in L^\infty([0,1])$ d'inverse borné, posons $\Delta(f) = \exp \int_0^1 \log |f|$, le déterminant de Fuglede et Kadison de cette algèbre pour la trace $\int_0^1$. Soit $a_n = e^{-n}$ sur $[0, 1/n]$ et $a_n = 1$ ailleurs, pour $n \geq 1$. Alors $\|a_n - 1\|_1 \to 0$, et $\Delta(a_n) = e^{-1}$ pour tout~$n$, alors que $\Delta(1) = 1$ : $\Delta$ n'est pas continu pour la norme trace.
+\end{contrexemple}
+
+\begin{proof}
+On a $\|a_n - 1\|_1 = (1 - e^{-n})/n \leq 1/n$, et $\log a_n$ vaut $-n$ sur un intervalle de longueur $1/n$ et $0$ ailleurs, d'où $\int_0^1 \log a_n = -1$ (\texttt{not\_continuous\_fkDet}).
+\end{proof}
+
+\begin{remarque}
+La page~29 démontre la proposition~8, $\Delta(AB) = \Delta(A)\Delta(B)$ pour $A$, $B$ dans $1 + \mathfrak a$, en se ramenant \q{par raison de continuité} à une projection de trace finie, sans nommer la topologie. L'exemple exclut la plus naturelle, celle de la norme trace. C'est une lacune de la réduction ; il ne met pas en cause l'énoncé de la proposition~8. Une perturbation très petite en norme trace peut en effet rendre $f$ presque nul sur un petit ensemble, et le logarithme y voit une contribution fixe.
+\end{remarque}
+
+\begin{theoreme}[Énoncé de l'édition, le modèle commutatif]\label{thm:1-semicontinuite}
+Soit $\mu$ une mesure. Pour $f$ mesurable, non nulle presque partout et de logarithme intégrable, posons $\Delta(f) = \exp \int \log |f|\,d\mu$.
+\begin{enumerate}
+\item Si $|f| \geq \delta > 0$ presque partout et si $g - f$ est intégrable, alors $\Delta(g) \leq \Delta(f)\,\exp(\|g - f\|_1/\delta)$. En particulier $\Delta$ est semi-continu supérieurement en~$f$ pour la norme trace.
+\item $\Delta(fg) = \Delta(f)\,\Delta(g)$. C'est la proposition~8 dans ce modèle, y compris pour $1 + L^1$ sur $[0, \infty[$, dont la trace n'est pas finie.
+\end{enumerate}
+\end{theoreme}
+
+\begin{proof}
+(1) De $|g| \leq |f| + |g - f|$ on tire $|g|/|f| \leq 1 + |g - f|/\delta \leq \exp(|g - f|/\delta)$. On prend le logarithme et on intègre (\texttt{fkDet$\mu$\_le}). (2) $\log|fg| = \log|f| + \log|g|$, et les deux termes sont intégrables (\texttt{fkDet$\mu$\_mul}, \texttt{fkDetS\_mul}).
+\end{proof}
+
+\begin{remarque}
+La semi-continuité supérieure est tout ce qui reste de la continuité : le contre-exemple montre que l'inégalité inverse tombe. Elle ne donne que des inégalités d'un seul côté et ne répare donc pas, à elle seule, la réduction de la page~29. Fuglede et Kadison \cite{fugledekadison1952} démontrent la multiplicativité dans le cas d'une trace finie. La preuve en Lean de ce paragraphe est dans \href{\leanblobmain/LinearAlgebra/Folder1DeterminantContinuity.lean}{\texttt{Folder1DeterminantContinuity.lean}} ; elle ne traite pas les algèbres de von Neumann non commutatives, donc ni la proposition~8 en général ni sa réduction.
+\end{remarque}
+
 \rubrique{Non démontré ici} La borne $p!\,q!/(p+q)!$ de la page~71 sur $\|(\Lambda^p u) \wedge (\Lambda^q v)\|_1$ et la formule~(14) pour des opérateurs à trace ; la seconde forme de la proposition~3, $\sup \alpha_m(|v_n u|)$, et la proposition~3 sur $\mathbb R$ (sur $\mathbb C$ en dimension finie, voir plus haut) ; le passage de la dimension finie aux opérateurs compacts entre espaces de Hilbert ; l'assertion de la page~73 sur l'optimalité du système ; la proposition~4 ; les pages~74 et~75, sur la sous-additivité des fonctions concaves des valeurs singulières ; les corollaires~2 et~3 des pages~123 et~124 pour des opérateurs nucléaires ; l'inégalité de Weyl, formule~(5) de la page~126, $\sum |\alpha_i|^p \leq S_p$ pour les valeurs propres $\alpha_i$, par la formule de Jensen et l'inégalité de Hölder des pages~130 à~139.

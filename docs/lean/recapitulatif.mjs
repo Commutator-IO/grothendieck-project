@@ -29,7 +29,9 @@ const VERDICT = {
 // their cards in proofs.ts carry the IHÉS identifier as folder.
 const IHES = {
   'ihes-sga6-1-5': 'FG_IL_5_SGA6_1_5',
+  'ihes-sga6-1-4': 'FG_IL_5_SGA6_1_4',
   'ihes-sga6-2-3': 'FG_IL_5_SGA6_2_3',
+  'ihes-sga6-2-4': 'FG_IL_5_SGA6_2_4',
   'ihes-sga6-2-5': 'FG_IL_5_SGA6_2_5',
   'ihes-sga4-1-4': 'FG_IL_5_SGA4_1_4',
   'ihes-2ill5': '2ILL5',

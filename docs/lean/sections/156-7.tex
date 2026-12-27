@@ -279,4 +279,34 @@ Dans le graphe de gauche, le seul voisin commun de $0$ et $1$ est $2$, dont les 
 Les contre-exemples portent sur l'énoncé formel de la page~96. Ils ne disent pas encore que la page~93 est fausse pour les figures d'un atelier : il faudrait vérifier que ces graphes proviennent d'ateliers satisfaisant les axiomes du chapitre, ce qui n'est pas fait en Lean. Le cinq-cycle met aussi (c) en défaut (\texttt{thm93\_diff\_false\_cycle}). L'hypothèse du dernier point est un corollaire de la page~89, que la page~94 emploie et que nous ne démontrons pas.
 \end{remarque}
 
-\rubrique{Non démontré ici} Le théorème-scholie des pages~33 à~37 (la construction de l'atelier et la réciproque) et les restrictions des pages~8 à~21 ; l'identification de $\Sigma_{\mathfrak F}$ à $\Sigma_{\mathcal M}$ (page~61) ; le changement d'ensemble de référence $\Lambda$ (pages~64 à~68) ; les lemmes des pages~76 à~79 sous les seules hypothèses (iii)$_{\mathcal M}$, (vi\,a)$_{\mathcal M}$ et Hyp. ; l'unicité de $P$ annoncée page~81 ; le lemme~4 de la page~93, que le théorème formel prend pour hypothèse, et ce que la page~98 espère sous At\,L1 ; pour la ficelle, les grilles dont un côté vaut~$1$, la lecture de $z < z'$ stricte sur les deux coordonnées hors de la grille $5 \times 5$, et, pour les brins denses $]0, 1[$, l'orthomodularité et la modularité ; les magasins (pages~101 à~113).
+\noindent\emph{Recoller des raffinements, page~17.} L'axiome At\,C de la page~14 est un critère de compatibilité : deux raffinements $X' \ll X$ et $Y' \ll Y$ de multistrates compatibles sont compatibles dès que leurs traces sur $X \cap Y$ le sont. La page~17 en tire un corollaire : si $F$ est la borne supérieure de sous-figures $F_i$, des raffinements $F'_i \ll F_i$ qui ont deux à deux la même trace sur $F_i \cap F_j$ proviennent d'un unique $F' \ll F$ (\lot{156-7}{1}{17}).
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, page 17, le recollement des raffinements, familles finies]\label{thm:156-7-recol}\verifie[\leanblobmain]{Order/Folder156_7Finish}
+Sous At\,C, l'énoncé est vrai pour une famille finie. Sans At\,C, il l'est pour toute famille dont les $F'_i$ ont un majorant commun.
+\end{theoreme}
+
+\begin{contrexemple}[Page 17, les familles infinies]\label{ctr:156-7-recol}
+Il existe un atelier infini qui satisfait At\,C et At\,0 à At\,7 et où l'énoncé est faux pour une famille infinie.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+Si les $F'_i$ ont un majorant commun, leur borne supérieure existe et convient. Sous At\,C, les strates des $F'_i$ sont deux à deux compatibles, et At\,3 majore une famille finie de multistrates compatibles (\texttt{glue\_of\_bddAbove}, \texttt{corMain1\_17}).
+
+Pour l'infini, prenons des points $x_n$ et $y_n$, $n \in \mathbf N$, où $y_n$ raffine $x_n$. Les figures sont les ensembles de points qui ne contiennent jamais $x_n$ et $y_n$ à la fois, et n'ont qu'un nombre fini de $y_n$. La figure $F = \{x_n \mid n \in \mathbf N\}$ est la borne supérieure des $\{x_n\}$, et les raffinements $\{y_n\} \ll \{x_n\}$ n'ont aucune trace commune à accorder. Un raffinement de $F$ qui les induirait contiendrait tous les $y_n$ : ce n'est pas une figure (\texttt{not\_corMain1\_17\_infinite}).
+\end{proof}
+
+\noindent\emph{Une question de la page~18.} Soient $G \ll F$ et $Y$ une multistrate disjointe de $G$ et non disjointe de $F$. Existe-t-il $Y' \ll Y$ avec $Y' \ll F$ ? La page note que oui sous l'axiome At\,ens (\lot{156-7}{1}{18}).
+
+\begin{encadre}
+\begin{contrexemple}[Réponse à la question de la page 18]\label{ctr:156-7-q18}\verifie[\leanblobmain]{Order/Folder156_7Finish}
+La réponse est oui si $Y$ et $F$ sont compatibles, et oui sous At\,ens. Elle est non en général : un atelier à trois figures satisfait At\,1 à At\,7, At\,L1 à At\,L3, At\,D et At\,supp, et la réponse y est non.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+L'atelier a pour figures la figure vide et deux points $F$ et $Y$, incompatibles sans être disjoints, chacun n'ayant que lui-même pour raffinement non vide. Avec $G = \emptyset$, $Y$ est disjointe de $G$ et non de $F$ ; un $Y' \ll Y$ non vide est $Y$, qui ne raffine pas $F$. Les axiomes se vérifient par un calcul fini (\texttt{Ex45.\allowbreak{}axioms}, \texttt{not\_question\_18}). Les deux cas positifs sont \texttt{question\_18\_of\_compat} et \texttt{question\_18\_of\_atEns}.
+\end{proof}
+
+\rubrique{Non démontré ici} Le théorème-scholie des pages~33 à~37 (la construction de l'atelier et la réciproque) et les restrictions des pages~8 à~21, sauf les énoncés des pages~17 et~18 qui précèdent ; l'identification de $\Sigma_{\mathfrak F}$ à $\Sigma_{\mathcal M}$ (page~61) ; le changement d'ensemble de référence $\Lambda$ (pages~64 à~68) ; les lemmes des pages~76 à~79 sous les seules hypothèses (iii)$_{\mathcal M}$, (vi\,a)$_{\mathcal M}$ et Hyp. ; l'unicité de $P$ annoncée page~81 ; le lemme~4 de la page~93, que le théorème formel prend pour hypothèse, et ce que la page~98 espère sous At\,L1 ; pour la ficelle, les grilles dont un côté vaut~$1$, la lecture de $z < z'$ stricte sur les deux coordonnées hors de la grille $5 \times 5$, et, pour les brins denses $]0, 1[$, l'orthomodularité et la modularité ; les magasins (pages~101 à~113).

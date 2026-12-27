@@ -1,0 +1,55 @@
+\section[IHÉS SGA\,6 2/4 : comparer les groupes $\mathrm{Ext}$ par effaçabilité]{IHÉS SGA\,6 2/4 : un critère d'effaçabilité pour comparer les groupes $\mathrm{Ext}$\protect\verifie[\leanblobmain]{CategoryTheory/IhesSGA6_2_4}}\label{sec:ihes-sga6-2-4}
+
+\rubrique{Le feuillet} La pièce \texttt{FG\_IL\_5\_SGA6\_2\_4} du fonds Grothendieck--Illusie (\href{https://grothendieck.commutator.io/illusie/\#FG_IL_5_SGA6_2_4/1/p1}{vue~1}) réunit des notes manuscrites qui comparent la catégorie dérivée des modules quasi-cohérents à celle de tous les modules. Les vues~1 et~2 énoncent un lemme général sur un foncteur exact, puis en esquissent une meilleure rédaction, à objet fixé. Les énoncés sont lus sur la transcription.
+
+\rubrique{Contexte} \emph{L'idée.} Un foncteur exact $F : \mathcal C \to \mathcal D$ entre catégories abéliennes envoie une extension de $X$ par $Y$ sur une extension de $FX$ par $FY$, et de même en tout degré : il induit $\mathrm{Ext}^n(X, Y) \to \mathrm{Ext}^n(FX, FY)$. Quand ces applications sont-elles bijectives ? La section~\ref{sec:ihes-sga6-2-5} montre que la pleine fidélité de $F$, qui règle le degré~$0$, ne suffit pas : pour la restriction des scalaires de $\mathbf F_p$ à $\mathbf Z$, des extensions apparaissent dans $\mathcal D$ que $\mathcal C$ ne connaît pas. Le lemme dit quelle condition ajouter.
+
+Une classe $\xi \in \mathrm{Ext}^n(X, Y)$ est \emph{effacée} par un monomorphisme $u : Y \to Y'$ si son image dans $\mathrm{Ext}^n(X, Y')$ est nulle. Dans une catégorie qui a assez d'injectifs, toute classe de degré $> 0$ est effacée : on plonge $Y$ dans un injectif. L'effaçabilité est ce qui, dans l'article de Tôhoku, caractérise les foncteurs dérivés parmi les suites exactes de foncteurs. Ici elle permet de comparer deux telles suites de proche en proche.
+
+L'équivalence entre la bijectivité sur les $\mathrm{Ext}$ et la pleine fidélité sur les catégories dérivées bornées est connue, pour une inclusion pleine et exacte (Coulembier et Mazorchuk, arXiv:1404.3401, proposition~8). Le critère d'effaçabilité, sous cette forme, n'a pas été trouvé dans les sources lues ; restent à lire Beilinson, Bernstein et Deligne, 3.1.16, et Kashiwara et Schapira, \emph{Categories and Sheaves}, §\,13.
+
+\rubrique{Énoncés} \emph{L'idée.} On monte d'un degré à l'autre par les suites exactes longues : une classe effacée vient du degré précédent, où la comparaison est déjà faite.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, lemme des vues 1 et 2\piste{FG_IL_5_SGA6_2_4-ext-effaceability-criterion}]\label{thm:sga624}
+Soit $F : \mathcal C \to \mathcal D$ un foncteur additif exact entre catégories abéliennes. On suppose que dans $\mathcal C$ toute classe de degré $> 0$ est effacée par un monomorphisme, ce qui est le cas si $\mathcal C$ a assez d'injectifs. Soit $X$ un objet de $\mathcal C$. Les conditions suivantes sont équivalentes :
+\begin{enumerate}
+\item $\mathrm{Ext}^n(X, Y) \to \mathrm{Ext}^n(FX, FY)$ est bijectif pour tout objet $Y$ et tout $n \geq 0$ ;
+\item $\mathrm{Hom}(X, Y) \to \mathrm{Hom}(FX, FY)$ est bijectif pour tout $Y$, et toute classe de $\mathrm{Ext}^n(FX, FY)$, $n > 0$, est effacée par $F(u)$ pour un monomorphisme $u : Y \to Y'$ de~$\mathcal C$.
+\end{enumerate}
+L'énoncé dual vaut à $Y$ fixé, avec des épimorphismes $X' \to X$, si dans $\mathcal C$ toute classe de degré $> 0$ est effacée par un épimorphisme.
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+(1)~$\Rightarrow$~(2). Une classe $\eta \in \mathrm{Ext}^n(FX, FY)$ s'écrit $F(\xi)$. Un monomorphisme $u$ de $\mathcal C$ efface $\xi$, et $F(u)$ efface $F(\xi) = \eta$ (\texttt{mapEffacedByMono\_of\_bijective}).
+
+(2)~$\Rightarrow$~(1). On raisonne par récurrence sur $n$, pour tous les $Y$ à la fois ; $n = 0$ est l'hypothèse. À un monomorphisme $u : Y \to Y'$, de conoyau $Y''$, est attaché le diagramme commutatif à lignes exactes
+\[
+\begin{tikzcd}[column sep=small]
+\mathrm{Ext}^n(X, Y') \arrow[r] \arrow[d, "\simeq"] & \mathrm{Ext}^n(X, Y'') \arrow[r, "\delta"] \arrow[d, "\simeq"] & \mathrm{Ext}^{n+1}(X, Y) \arrow[r] \arrow[d] & \mathrm{Ext}^{n+1}(X, Y') \arrow[d] \\
+\mathrm{Ext}^n(FX, FY') \arrow[r] & \mathrm{Ext}^n(FX, FY'') \arrow[r, "\delta"] & \mathrm{Ext}^{n+1}(FX, FY) \arrow[r] & \mathrm{Ext}^{n+1}(FX, FY')
+\end{tikzcd}
+\]
+où les deux premières flèches verticales sont bijectives par récurrence.
+
+\emph{Surjectivité.} Soit $\eta \in \mathrm{Ext}^{n+1}(FX, FY)$, et soit $u$ tel que $F(u)$ l'efface. Alors $\eta = \delta(\eta')$ avec $\eta' \in \mathrm{Ext}^n(FX, FY'')$, et $\eta' = F(\zeta)$. Donc $\eta = F(\delta\zeta)$.
+
+\emph{Injectivité.} Soit $\xi \in \mathrm{Ext}^{n+1}(X, Y)$ avec $F(\xi) = 0$, et soit $u$ un monomorphisme de $\mathcal C$ qui efface $\xi$. Alors $\xi = \delta(\zeta)$, et $\delta(F\zeta) = 0$ : $F\zeta$ vient d'un élément de $\mathrm{Ext}^n(FX, FY')$, qui s'écrit $F(\theta)$. L'image de $\theta$ dans $\mathrm{Ext}^n(X, Y'')$ et $\zeta$ ont même image par~$F$, donc sont égales, et $\xi = \delta(\zeta) = 0$ (\texttt{bijective\_of\_mapEffacedByMono}).
+\end{proof}
+
+\begin{corollaire}[Grothendieck, (i) $\Leftrightarrow$ (iii) $\Leftrightarrow$ (iv) du lemme]\label{cor:sga624}
+Sous l'hypothèse d'effaçabilité dans $\mathcal C$, le foncteur $F$ induit des bijections sur tous les $\mathrm{Ext}^n$ si et seulement s'il est pleinement fidèle et si toute classe de degré $> 0$ entre objets $FX$, $FY$ est effacée par l'image d'un monomorphisme $Y \to Y'$. De même avec les épimorphismes $X' \to X$.
+\end{corollaire}
+
+\begin{proof}
+On applique le théorème à tous les $X$, ou son dual à tous les $Y$ (\texttt{forall\_bijective\_iff\_mono}, \texttt{forall\_bijective\_iff\_epi}).
+\end{proof}
+
+\begin{remarque}
+Les notes prennent pour connue l'effaçabilité dans~$\mathcal C$. Elle ne sert, dans (2)~$\Rightarrow$~(1), qu'à l'injectivité. Si $\mathcal C$ a assez d'injectifs et si $F$ les conserve, la condition~(2) se réduit à la bijectivité sur les $\mathrm{Hom}$ : le plongement de $Y$ dans un injectif de $\mathcal C$ reste, après $F$, un plongement dans un injectif, et il efface tout. C'est un énoncé déjà présent dans mathlib, que le critère contient.
+\end{remarque}
+
+\rubrique{La preuve en Lean} Elle prend l'effaçabilité dans $\mathcal C$ pour hypothèse, et la démontre quand $\mathcal C$ a assez d'injectifs, ou assez de projectifs pour l'énoncé dual (\texttt{effaceableByMono\_of\_enoughInjectives}, \texttt{effaceableByEpi\_of\_enoughProjectives}).
+
+\rubrique{Non démontré ici} La condition~(ii) du lemme, la pleine fidélité de $D^b(F)$, et son équivalence avec les autres ; les variantes où l'on se borne à des générateurs et à des cogénérateurs ; l'image essentielle de $D^b(F)$ ; l'effaçabilité des classes d'$\mathrm{Ext}$ dans une catégorie abélienne quelconque ; la suite des notes, sur les faisceaux quasi-cohérents.

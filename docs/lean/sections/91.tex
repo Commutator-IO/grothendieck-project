@@ -1,0 +1,36 @@
+\section[Cote 91 : factoriser un morphisme par un morphisme plat et une immersion]{Cote 91 : factoriser un morphisme par un morphisme plat et une immersion\protect\verifie[\leanblobmain]{AlgebraicGeometry/Folder91FlatFactorisation}}\label{sec:91}
+
+\rubrique{Le feuillet} La page~11 de la cote 91 énonce un corollaire~3 sur un morphisme de présentation finie $f : X \to S$. Il dit équivalentes trois conditions : (i)~$f$ se factorise en $X \to S' \to S$, où $X \to S'$ est fidèlement plat et $S' \to S$ une immersion ; (i~bis)~la même chose avec $X \to S'$ plat ; (ii)~la première projection $X \times_S X \to X$ est plate (\lot{91}{1}{11}). Le mot \q{imm.} est souligné sur la page. La démonstration, page~12, ne construit qu'un monomorphisme $S' \to S$.
+
+\rubrique{Énoncés}
+
+\noindent\emph{L'idée.} Un monomorphisme peut réunir deux morceaux de $S$ en oubliant que l'un adhère à l'autre ; une immersion garde la topologie de $S$ et ne peut pas l'oublier.
+
+\begin{encadre}
+\begin{contrexemple}[Page 11, corollaire 3]\label{ctr:91-cor3}
+Soient $k$ un corps, $S = \mathbf A^1_k$ et $X = \mathbf G_m \sqcup \{0\}$. Le morphisme évident $f : X \to S$ est de présentation finie et vérifie (ii). Il ne vérifie ni (i) ni (i~bis).
+\end{contrexemple}
+\end{encadre}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\small,inner sep=2pt}]
+\draw[line width=0.9pt] (-2,1.3) -- (2,1.3); \fill[white] (0,1.3) circle (3pt); \draw (0,1.3) circle (3pt);
+\fill (0,2) circle (2pt); \node[lab,right] at (0.1,2) {$0$}; \node[lab,right] at (2.1,1.3) {$\mathbf G_m$}; \node[lab,left] at (-2.4,1.6) {$X$};
+\draw[->,>=stealth] (0,1) -- node[lab,right] {$f$} (0,0.35);
+\draw[line width=0.9pt] (-2,0) -- (2,0); \fill (0,0) circle (2pt); \node[lab,left] at (-2.4,0) {$S$}; \node[lab,right] at (2.1,0) {$\mathbf A^1$};
+\end{tikzpicture}
+
+{\small Dans $X$, le point $0$ est isolé ; dans $S$, il est dans l'adhérence du point générique.\par}
+\end{center}
+
+\begin{proof}
+Le morphisme $k[t] \to k[t, t^{-1}] \times k[t]/(t)$ est un épimorphisme d'anneaux de présentation finie. Donc $f$ est un monomorphisme, la projection $X \times_S X \to X$ est un isomorphisme, et (ii) est vraie (\texttt{page11\_isEpi}, \texttt{page11\_mono}, \texttt{page11\_ii}).
+
+Supposons que $f$ se factorise en $X \xrightarrow{g} S' \xrightarrow{h} S$, avec $g$ plat et $h$ une immersion. Soit $\eta$ le point générique de $\mathbf G_m$. Dans $S$, l'origine $f(0)$ est une spécialisation de $f(\eta)$, et une immersion reflète les spécialisations : $g(\eta)$ est une générisation de $g(0)$ dans $S'$. Un morphisme plat relève les générisations, donc $g(\eta)$ est l'image d'une générisation du point $0$ de $X$. Mais $0$ est isolé dans $X$ et n'a pas d'autre générisation que lui-même. On aurait $g(\eta) = g(0)$, donc $f(\eta) = f(0)$, ce qui est faux (\texttt{page11\_not\_i\_bis}, \texttt{page11\_not\_i}).
+\end{proof}
+
+\begin{remarque}
+Si l'on lit \emph{monomorphisme} à la place d'\emph{immersion}, l'exemple rentre dans l'ordre : $S' = X$ convient. C'est la forme que donne la lecture, et celle que la démonstration de la page~12 vise.
+\end{remarque}
+
+\rubrique{Non démontré ici} L'équivalence des trois conditions avec \emph{monomorphisme}, qui demande la représentabilité du quotient de $X$ par une relation d'équivalence plate. Les autres énoncés de la cote sont dans la partie sur les schémas en groupes.

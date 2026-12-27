@@ -41,4 +41,63 @@ Pour toute partie $A$ de tout espace $X$, l'image de chaque rive par $(*)$ est o
 
 \rubrique{La preuve en Lean} L'énoncé tient, sans hypothèse : voir les théorèmes \texttt{toComp\_injective}, \texttt{toComp\_mul}, \texttt{toComp\_one}, \texttt{toSpecSet\_compl} et \texttt{riv\_one\_eq\_zero\_iff} dans \href{\leanblob/Order/Folder156_2.lean}{\texttt{Folder156\_2.\allowbreak{}lean}}. La fermeture de $A$ ne sert pas. Deux germes distincts en $x$ sont séparés par un point du spectre de $B_x$, obtenu ici comme évaluation le long d'un ultrafiltre plus fin que le filtre des voisinages de $x$ dans $X \smallsetminus A$. La dernière assertion est la correction \q{$A$ non ouvert} que la lecture apporte au \q{si $A$ n'est pas vide} de la remarque sur les bi-rives.
 
-\rubrique{Non démontré ici} La bijectivité pour $X$ paracompact, l'identification $\mathrm{Comp}(\widetilde A) \simeq \Gamma(A, (j_*\mathbf F_2)|_A)$, le cas régulièrement immergé et l'espace découpé $\overline X$ des pages~16 et~17.
+\noindent\emph{La bijection de la page~15.} La page dit l'application $(*)$ \q{injective, et bijective si $X$ paracompact} ; la seconde moitié tient comme elle est écrite.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, page 15, la bijectivité\piste{156-2-rives-cut-along-closed-set}]\label{thm:156-2-bij}\verifie[\leanblobmain]{Order/Folder156_2Godement}
+Soient $X$ un espace paracompact séparé et $A$ une partie fermée de $X$. L'application $(*) : \mathrm{Riv}(A, X) \to \mathrm{Comp}(\widetilde A)$ est bijective.
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+L'injectivité est acquise ; soit $K$ une partie ouverte et fermée de $\widetilde A$. \emph{Près d'un point.} La fibre de $\widetilde A$ au-dessus de $x \in A$ est compacte, comme spectre d'un anneau booléen. Les ensembles $\{(y, \chi) \mid y \in W,\ \chi(f_y) = 1\}$, pour $W$ ouvert et $f$ localement constante sur $W \smallsetminus A$, forment une base stable par intersections finies et, sur une fibre, par réunions finies. Un nombre fini d'entre eux suffit donc à décrire $K$ sur la fibre, et $K$ est donné par une seule fonction $f$ au-dessus d'un voisinage de $x$ (\texttt{isCompact\_fiber}, \texttt{exists\_local\_rep}).
+
+\emph{Recollement.} On a ainsi un recouvrement de $A$ par des ouverts $W_i$ et des fonctions $f_i$ qui décrivent $K$ au-dessus de $W_i$. Comme $X$ est paracompact et $A$ fermé, on peut le supposer localement fini et le rétrécir en des fermés $F_i \subset W_i$ qui recouvrent encore $A$. En un point de $A$ situé dans $F_i \cap F_j$, $f_i$ et $f_j$ décrivent la même partie de la fibre : elles ont donc le même germe. Il n'y a qu'un nombre fini de $F_i$ près d'un point, de sorte que les $f_i$ se recollent sur un voisinage de $A$, en une rive d'image $K$ (\texttt{toComp\_surjective}, \texttt{toComp\_bijective}).
+\end{proof}
+
+\noindent C'est la démonstration du théorème de Godement que cite la page~14, $\Gamma(A, \mathbf F|_A) = \varinjlim_{V \supset A} \mathbf F(V)$ (\cite[II, 3.3.1]{godement1958}), pour $\mathbf F = j_*\mathbf F_2$. \q{Paracompact} s'entend au sens de Godement, espace séparé compris.
+
+\medskip
+\noindent\emph{L'ordre des lieux, page~9.} Une faille orientée de $A$ vers $B$ est coupée par ses \emph{lieux}, qu'on ordonne : $C \leq D$ si $C$ est un lieu du côté de $A$ par rapport à $D$, ou si $C = D$. La proposition de la page~9 dit que c'est un ordre, où a)~$A$ est le plus petit élément et $B$ le plus grand ; b)~si $x < y$ et $x < z$, il existe $w$ avec $x < w \leq y$ et $w \leq z$ ; b$'$)~l'énoncé symétrique ; c)~entre deux lieux distincts comparables, il y en a un troisième (\lot{156-2}{1}{9}). L'ordre et a) sont démontrés (\texttt{prop\_p9\_order\_a}). Les autres conditions sont fausses dès que l'espace est un graphe.
+
+\begin{encadre}
+\begin{contrexemple}[Page 9, les conditions b), b$'$) et c)]\label{ctr:156-2-p9}\verifie[\leanblobmain]{Order/Folder156_2Failles}
+Dans le plan, les conditions b) et b$'$) sont fausses pour un cadre prolongé par une queue, et la condition c) l'est pour une croix.
+\end{contrexemple}
+\end{encadre}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.95cm,lab/.style={font=\small,inner sep=1.5pt}]
+\draw[line width=0.9pt] (0,0) -- (1,0) (1,-1) -- (1,1) (3,-1) -- (3,1) (1,1) -- (4,1) (1,-1) -- (4,-1);
+\fill (0,0) circle (1.8pt) node[lab,left] {$A$};
+\fill (4,1) circle (1.8pt) node[lab,right] {$B$}; \fill (4,-1) circle (1.8pt) node[lab,right] {$B$};
+\foreach \p in {(1,0),(3,0)} \fill[black] \p circle (2.2pt);
+\node[lab,above left] at (1,0) {$x$}; \node[lab,right] at (3,0) {$x$};
+\foreach \p in {(1,-0.5),(3,-0.5),(3.5,1)} \fill[blue!65!black] \p circle (2.2pt);
+\node[lab,blue!65!black,left] at (1,-0.5) {$y$}; \node[lab,blue!65!black,right] at (3,-0.5) {$y$}; \node[lab,blue!65!black,above] at (3.5,1) {$y$};
+\foreach \p in {(1,0.5),(3,0.5),(3.5,-1)} \fill[red!65!black] \p circle (2.2pt);
+\node[lab,red!65!black,left] at (1,0.55) {$z$}; \node[lab,red!65!black,right] at (3,0.5) {$z$}; \node[lab,red!65!black,below] at (3.5,-1) {$z$};
+\begin{scope}[shift={(8,0)}]
+\draw[line width=0.9pt] (-2,0) -- (2,0) (0,-1) -- (0,1);
+\fill (-2,0) circle (1.8pt) node[lab,left] {$A$}; \fill (2,0) circle (1.8pt) node[lab,right] {$B$};
+\foreach \p in {(-1,0),(0,1)} \fill[blue!65!black] \p circle (2.2pt);
+\node[lab,blue!65!black,above] at (-1,0) {$x$}; \node[lab,blue!65!black,right] at (0,1) {$x$};
+\foreach \p in {(0,-1),(1,0)} \fill[red!65!black] \p circle (2.2pt);
+\node[lab,red!65!black,right] at (0,-1) {$y$}; \node[lab,red!65!black,above] at (1,0) {$y$};
+\end{scope}
+\end{tikzpicture}
+
+{\small À gauche, le cadre et sa queue, où b) tombe ; à droite, la croix, où c) tombe. Chaque lieu est l'ensemble des points marqués de sa lettre.\par}
+\end{center}
+
+\begin{proof}
+\emph{Le cadre.} Il est formé de la queue $[0, 1] \times \{0\}$, des deux montants $\{1, 3\} \times [-1, 1]$ et des deux bords $[1, 4] \times \{\pm 1\}$, avec $A = \{(0, 0)\}$ et $B = \{(4, 1), (4, -1)\}$. Les lieux $x = \{(1, 0), (3, 0)\}$, $y = \{(1, -\tfrac12), (3, -\tfrac12), (\tfrac72, 1)\}$ et $z = \{(1, \tfrac12), (3, \tfrac12), (\tfrac72, -1)\}$ vérifient $x < y$ et $x < z$. Un lieu $w$ avec $x < w$, $w \leq y$ et $w \leq z$ devrait séparer le point $(3, 0)$ de $A$, ce que ces trois conditions interdisent ensemble : b) est fausse, et b$'$) l'est dans le cadre retourné (\texttt{propP9Page\_box\_false}, \texttt{propP9Page\_box\_swap\_false}).
+
+\emph{La croix.} C'est $[-2, 2] \times \{0\} \cup \{0\} \times [-1, 1]$, avec $A = \{(-2, 0)\}$ et $B = \{(2, 0)\}$. On prend $x = \{(-1, 0), (0, 1)\}$ et $y = \{(0, -1), (1, 0)\}$. On a $x < y$, et aucun lieu n'est strictement entre les deux (\texttt{propP9Page\_cross\_false}).
+\end{proof}
+
+\begin{remarque}
+Les conditions b) et b$'$) tiennent aux extrémités, pour $x = A$ dans l'une et $x = B$ dans l'autre (\texttt{filtrantP9b\_left\_reg}, \texttt{filtrantP9b'\_right\_reg}). Les lieux des contre-exemples ne sont pas connexes ; la page~11 cite la connexité parmi les conditions qu'on pourrait ajouter, et la question sous cette hypothèse n'est pas traitée ici.
+\end{remarque}
+
+\rubrique{Non démontré ici} L'identification $\mathrm{Comp}(\widetilde A) \simeq \Gamma(A, (j_*\mathbf F_2)|_A)$, le cas régulièrement immergé et l'espace découpé $\overline X$ des pages~16 et~17.

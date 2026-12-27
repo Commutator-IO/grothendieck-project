@@ -1,0 +1,40 @@
+\section[Cote 18 : le Frobenius réel d'un motif]{Cote 18 : le Frobenius réel d'un motif\protect\verifie[\leanblobmain]{AlgebraicGeometry/Folder18RealFrobenius}}\label{sec:18}
+
+\rubrique{Le feuillet} Soit $M$ un motif sur $\mathbf R$, de groupe de Galois motivique $G$. La conjugaison complexe agit sur les points complexes des variétés, et donne un élément $f_\infty \in G(\mathbf Q)$ d'ordre~$2$, le Frobenius réel. La page~35 donne, pour un $M$ qui ne contient pas le motif de Tate, et moyennant la conjecture de Hodge, une chaîne d'équivalences entre quatre conditions : $f_\infty = 1$ ; les périodes $\alpha$ de $M$ sont réelles ; $M$ est engendré par des $\mathbf Q(-2n)$ ; $G$ est $\mathbf G_m$ ou trivial. La remarque de la page~37 en tire que $M$ est alors somme de puissances tensorielles de $\mathbf Q(2)$ (\lot{18}{2}{35}, \lot{18}{2}{37}).
+
+\rubrique{Conventions} On se place parmi les motifs d'Artin--Tate sur $\mathbf R$. Ils correspondent aux représentations de $\mathbf G_m \times \mathbf Z/2$, et $f_\infty$ y est l'élément $(-1, -1)$ : ce fait est admis, et Lean part de lui. On note $\varepsilon$ le motif d'Artin de rang~$1$ sur lequel $\mathbf Z/2 = \mathrm{Gal}(\mathbf C/\mathbf R)$ agit par le signe. Le Frobenius réel agit par $(-1)^n$ sur $\mathbf Q(-n)$ et par $-1$ sur $\varepsilon$.
+
+\rubrique{Énoncés}
+
+\noindent\emph{L'idée.} Deux signes se compensent : $f_\infty$ agit par $-1$ sur $\mathbf Q(-1)$ et par $-1$ sur $\varepsilon$, donc trivialement sur leur produit.
+
+\begin{encadre}
+\begin{contrexemple}[Pages 35 et 37, les motifs de Frobenius réel trivial\pisteresolue{18-real-frobenius-trivial-converse}]\label{ctr:18-frob}
+\begin{enumerate}
+\item Le motif $\mathbf Q(-1) \otimes \varepsilon$ vérifie $f_\infty = 1$. Aucune de ses puissances tensorielles non triviales ne contient $\mathbf Q(1)$, il n'est pas engendré par les $\mathbf Q(-2n)$, et n'est pas somme de puissances de $\mathbf Q(2)$.
+\item Le motif $\mathbf Q(-2) \otimes \varepsilon$ a pour groupe $\mathbf G_m$ et vérifie $f_\infty = -1$.
+\end{enumerate}
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+Le motif $\mathbf Q(-n) \otimes \varepsilon^s$ est le caractère $(z, e) \mapsto z^n e^s$ de $\mathbf G_m \times \{\pm 1\}$, et sa valeur en $(-1, -1)$ est $(-1)^{n+s}$. (1) Pour $n = s = 1$, elle vaut~$1$. Les puissances de ce caractère sont les $z^m e^m$. Les motifs engendrés par les $\mathbf Q(-2n)$ sont ceux où $e$ n'intervient pas, et $z e$ n'en est pas (\texttt{frob\_counterexample}). (2) Pour $n = 2$ et $s = 1$, elle vaut $-1$ (\texttt{frob\_counterexample\_converse}). L'image du caractère $z^2 e$ est $\mathbf G_m$ tout entier ; ce dernier point est vérifié à la main, hors de Lean.
+\end{proof}
+
+\noindent Le premier motif se rencontre en géométrie : c'est un facteur du $H^2$ de la droite projective complexe, vue comme variété sur $\mathbf R$. Elle a deux composantes après extension à $\mathbf C$, que la conjugaison échange.
+
+\begin{encadre}
+\begin{enonce}[Page 35, l'équivalence qui tient]
+On a $f_\infty = 1$ si et seulement si les périodes de $M$ sont réelles.
+\end{enonce}
+\end{encadre}
+
+\begin{proof}
+L'isomorphisme $\alpha$ entre les réalisations de Betti et de de~Rham vérifie $\overline\alpha = f_\infty\,\alpha$, et le groupe agit librement sur ces isomorphismes : $\overline\alpha = \alpha$ équivaut à $f_\infty = 1$ (\texttt{real\_iff\_frob\_eq\_one}).
+\end{proof}
+
+\begin{remarque}
+La première équivalence de la chaîne est donc juste. La troisième condition doit être élargie : parmi les motifs d'Artin--Tate, $f_\infty = 1$ caractérise ceux qu'engendrent les $\mathbf Q(-n) \otimes \varepsilon^n$. La quatrième, sur le groupe seul, n'équivaut pas aux autres. La page suppose que $M$ ne contient pas le motif de Tate ; les deux exemples respectent cette hypothèse.
+\end{remarque}
+
+\rubrique{Non démontré ici} L'équivalence entre motifs d'Artin--Tate sur $\mathbf R$ et représentations de $\mathbf G_m \times \mathbf Z/2$, et l'existence des réalisations, qui sont des hypothèses ; la comparaison des réseaux de Betti des pages~56 et~61, traitée en partie dans la partie sur la théorie de Hodge.

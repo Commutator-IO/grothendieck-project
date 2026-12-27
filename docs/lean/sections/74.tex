@@ -202,4 +202,28 @@ L'énoncé de la page~116 suppose dès le départ que le carré latin est la tab
 Le groupe des autotopies de la table de Klein est d'ordre~$96$. Soit $V = (\mathbb Z/2)^2$. Trois permutations $f$, $g$, $h$ de $V$ vérifient $f(x) + g(y) = h(x + y)$ pour tous $x$, $y$ si et seulement s'il existe un automorphisme $\varphi$ de $V$ et $c_f, c_g \in V$ tels que $f = \varphi + c_f$, $g = \varphi + c_g$ et $h = \varphi + c_f + c_g$. En effet, $y = 0$ et $x = 0$ donnent $h(z) = f(z) + g(0) = f(0) + g(z)$ : les normalisées $f + f(0)$, $g + g(0)$ et $h + f(0) + g(0)$ coïncident, et l'égalité de départ dit que cette application commune est additive. L'énoncé vaut pour tout groupe commutatif, avec $f - f(0)$. Comme $V$ a six automorphismes, les autotopies sont au nombre de $6 \cdot 4 \cdot 4 = 96$ ; une énumération des $24^3$ triplets de permutations le confirme. Ce nombre redonne l'ordre $1152 = 32 \cdot 36$ que la cote~69 trouve pour le stabilisateur d'un triangle dans le graphe des vingt-sept droites : $96$ autotopies, deux relèvements chacune et les $6$ permutations du triangle donnent $1152 = |W(F_4)|$. Cette décomposition et le nom $W(F_4)$ sont de l'édition ; le relèvement n'est pas formalisé.
 \end{remarque}
 
+\noindent\emph{Les symétries des pages~106 et~107.} Soit $S$ un graphe qui vérifie les axiomes~1 et~2. À un triangle $t$ de $S$, la page~106 attache une application $\sigma_t$ : elle est l'identité sur $t$, et envoie un sommet $x$ hors de $t$, lié à un unique sommet $a$ de $t$, sur le troisième sommet du triangle qui contient $a$ et $x$. La proposition de la page dit que a)~$\sigma_t$ est un automorphisme, dont $t$ est l'ensemble des points fixes ; b)~les $\sigma_t$ sont exactement les automorphismes involutifs qui ont trois points fixes (\lot{74}{6}{106}). Notons $c$ le nombre de triangles autres que $t$ passant par un sommet de $t$. Les trois graphes du dossier ont $c = 1$, $2$ et~$4$ : le pavé $3 \times 3$, où deux cases sont liées si elles sont sur une même ligne ou une même colonne, les quinze paires d'un ensemble à six éléments, liées quand elles sont disjointes, et les vingt-sept droites.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, pages 106 et 107, les symétries $\sigma_t$]\label{thm:74-sym}\verifie[\leanblobmain]{Combinatorics/Folder74Symmetries}
+\begin{enumerate}
+\item Sous les axiomes 1 et 2, $\sigma_t$ est un automorphisme de $S$, et ses points fixes sont les sommets de $t$.
+\item Un automorphisme qui fixe chaque sommet de $t$ et envoie tout autre sommet sur un sommet qui lui est lié est~$\sigma_t$.
+\item Pour les quinze paires et pour les vingt-sept droites, le groupe engendré par les $\sigma_t$ est transitif sur les arêtes orientées. Pour le pavé, il ne l'est pas.
+\end{enumerate}
+\end{theoreme}
+
+\begin{contrexemple}[Page 106, la partie b)]\label{ctr:74-sym}
+Chacun des trois graphes a un automorphisme involutif à trois points fixes qui n'est pas un~$\sigma_t$.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+(1) Soient $x$ et $y$ deux sommets liés hors de $t$. S'ils sont liés au même sommet $a$ de $t$, le triangle $\{a, x, y\}$ est conservé, $\sigma_t$ échangeant $x$ et~$y$. Sinon, l'axiome~2 appliqué au triangle de $\sigma_t(x)$ et à $y$, puis l'axiome~1, donnent que $\sigma_t(x)$ et $\sigma_t(y)$ sont liés (\texttt{Config.\allowbreak{}page106a}). (2) Soit $u$ un tel automorphisme, et $x$ lié à $a \in t$. Alors $u(x)$ est lié à $x$ et à $u(a) = a$ : c'est le troisième sommet du triangle de $a$ et $x$, soit $\sigma_t(x)$ (\texttt{Config.\allowbreak{}eq\_sym\_of\_fix\_adj}). (3) Un mot d'au plus trois symétries mène d'une arête orientée fixée à chaque autre, ce que Lean vérifie arête par arête (\texttt{page107\_c2}, \texttt{page107\_c4}). Dans le pavé, chaque $\sigma_t$ conserve la direction d'une arête, ligne ou colonne (\texttt{page107\_c1}).
+
+Pour le contre-exemple, on prend une involution qui envoie un sommet sur un sommet qui ne lui est pas lié, ce qu'aucun $\sigma_t$ ne fait. Dans le pavé, c'est la transposition $(i, j) \mapsto (j, i)$, qui fixe la diagonale. Sur les paires de $\{0, \dots, 5\}$, c'est l'effet de la double transposition $(0\,1)(2\,3)$, qui fixe $\{0, 1\}$, $\{2, 3\}$ et $\{4, 5\}$. Sur les vingt-sept droites, c'est l'une des $540$ involutions du groupe de Weyl de type $E_6$ qui fixent les droites d'un triangle sans être un $\sigma_t$ (\texttt{page106b\_fails\_c1}, \texttt{\_c2}, \texttt{\_c4}).
+\end{proof}
+
+\noindent L'énoncé~2 est la forme que l'édition donne à b). L'exception du pavé dans l'énoncé~3 est celle que fait la marge de la page~107.
+
 \rubrique{Non démontré ici} La classification des graphes vérifiant les axiomes~1 à~3 et leur identification aux quadrangles généralisés d'ordre $(2, c)$, la description des carrés latins du problème~I et la classification des revêtements doubles du problème~II, leur lien avec les extensions centrales des pages~32 à~39, l'affirmation de la lecture que le carré latin est en général la table d'un $\mathbb F_2$-espace vectoriel, et les nombres de la page~104 pour $|S|$, $|A|$ et $|T|$. L'identification des $\widetilde E_\alpha$ du graphe des données aux ensembles de départ, qui achèverait l'équivalence dans le sens réciproque, n'est démontrée que pour les triangles supérieurs. La fin de la marge (Ka) reste à lire sur le fac-similé.

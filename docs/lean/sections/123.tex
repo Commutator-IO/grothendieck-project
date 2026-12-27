@@ -1,0 +1,43 @@
+\section[Cote 123 : la question à Kostant sur les tores en apposition]{Cote 123 : la question à Kostant sur les tores en apposition\protect\verifie[\leanblobmain]{RepresentationTheory/Folder123KostantB3}}\label{sec:123}
+
+\rubrique{Le feuillet} La cote 123 garde une lettre à Kostant du 22 octobre 1969. Pour un groupe algébrique complexe simple adjoint $G$, Kostant a défini en 1959 deux tores maximaux \emph{en apposition} : l'un, $T'$, est le centralisateur d'un élément cyclique attaché à l'autre \cite{kostant1959}. Grothendieck considère les quadruplets $(T, B, T', B')$, où $T$ et $T'$ sont en apposition et où $B \supset T$ et $B' \supset T'$ sont des sous-groupes de Borel, et demande : \q{is it true that for some, or for all, such quadruples, $B$ and $B'$ are \q{in general position}} (\lot{123}{2}{21}).
+
+\rubrique{Contexte} La réponse au premier cas, \q{for some}, est oui dans tous les types : le Borel qui définit l'élément cyclique est opposé à tout Borel contenant $T'$ (hexagon:2611.01016 \cite{huakostant}). Pour le second, \q{for all}, Alderliefste donne la liste des types où la réponse est oui : $A_{p-1}$ avec $p$ premier, $B_2$ et $G_2$ (\cite{alderliefste2612kostant}, théorème~A). Lean a établi le type $A$ : toutes les paires de $\mathrm{PGL}_n$ sont opposées si et seulement si $n$ est premier. Cette section ajoute les types $B_2$, $G_2$, $B_3$ et~$C_3$.
+
+\rubrique{Conventions} Un sous-groupe de Borel d'un groupe classique est le stabilisateur d'un drapeau, isotrope pour la forme quadratique ou symplectique. Deux Borels sont en position générale quand leurs drapeaux sont \emph{opposés} : l'étage de dimension $k$ de l'un ne rencontre qu'en $0$ l'étage de codimension $k$ de l'autre. Les énoncés portent sur ces drapeaux, $V_\bullet$ pour les coordonnées et $F^\pi_\bullet$ pour les vecteurs propres de l'élément cyclique rangés dans l'ordre~$\pi$, l'ordre devant respecter la forme.
+
+\rubrique{Énoncés}
+
+\noindent\emph{L'idée.} Les vecteurs propres de l'élément cyclique s'écrivent avec des racines de l'unité, et l'opposition de deux drapeaux se lit sur des mineurs de leur matrice. En type $A_{n-1}$ cette matrice est celle de Fourier, dont les mineurs sont tous non nuls quand $n$ est premier. Pour $B_2$ et $G_2$, un calcul fini montre qu'aucun des mineurs utiles ne s'annule ; pour $B_3$ et $C_3$, il en trouve qui s'annulent.
+
+\begin{encadre}
+\begin{theoreme}[Réponse à la question de la lettre, types $B_2$ et $G_2$]\label{thm:123-oui}
+En type $B_2 = C_2$ et en type $G_2$, tout drapeau isotrope complet stable par un élément cyclique est opposé au drapeau des coordonnées et à tous ceux qu'on en déduit par le groupe de Weyl.
+\end{theoreme}
+
+\begin{contrexemple}[Réponse à la question de la lettre, types $B_3$ et $C_3$]\label{ctr:123-non}
+En type $B_3$ et en type $C_3$, il existe un quadruplet dont les deux drapeaux ne sont pas opposés.
+\end{contrexemple}
+\end{encadre}
+
+\begin{proof}
+\emph{Les cas positifs.} En type $C_2$, le groupe de Weyl a huit éléments ; Lean examine les $8 \times 8$ paires de drapeaux, par un calcul exact sur les entiers de Gauss. En type $G_2$, vu dans $\mathrm{SO}_7$ avec la forme trilinéaire qui le définit, il y a douze drapeaux de coordonnées.
+
+\emph{Type $B_3$.} Dans $\mathrm{SO}_7$, prenons l'élément cyclique de coefficients $(1, 1, 1, 32)$. Ses valeurs propres sont $0$ et les $2\zeta$ avec $\zeta^6 = 1$. On les range dans l'ordre
+\[ 2,\quad -1 + \sqrt{-3},\quad 1 + \sqrt{-3},\quad 0,\quad -1 - \sqrt{-3},\quad 1 - \sqrt{-3},\quad -2, \]
+et l'on prend la permutation $\pi = (4, 1, 0, 3, 6, 5, 2)$ des indices de $0$ à~$6$. Le vecteur
+\[ v = \bigl(-3 - \sqrt{-3},\ -4\sqrt{-3},\ 0,\ -24 - 8\sqrt{-3},\ 32\sqrt{-3},\ 0,\ 96 + 32\sqrt{-3}\bigr) \]
+est non nul, combinaison de deux vecteurs propres, donc dans $V_2$, et ses coordonnées d'indices $\pi(5) = 5$ et $\pi(6) = 2$ sont nulles, donc il est dans $F^\pi_5$. Comme $2 + 5 = 7$, deux drapeaux opposés auraient $V_2 \cap F^\pi_5 = 0$.
+
+\emph{Type $C_3$.} Dans $\mathrm{Sp}_6$, avec les coefficients $(1, 1, 1, 64)$, les valeurs propres $2,\ -1 + \sqrt{-3},\ 1 + \sqrt{-3},\ -1 - \sqrt{-3},\ 1 - \sqrt{-3},\ -2$ dans cet ordre et $\pi = (0, 3, 1, 4, 2, 5)$, le vecteur
+\[ v = \bigl(-3 + \sqrt{-3},\ -6 - 2\sqrt{-3},\ 0,\ -24 + 8\sqrt{-3},\ 48 + 16\sqrt{-3},\ 0\bigr) \]
+est de même dans $V_2 \cap F^\pi_4$, avec $2 + 4 = 6$.
+\end{proof}
+
+\begin{remarque}
+La liste des types de rang au plus~$3$ est ainsi complète, et s'accorde avec celle d'Alderliefste. Un décompte fait hors de Lean trouve $960$ triplets en défaut (un drapeau de chaque sorte et un étage) en type $B_3$ et $672$ en type $C_3$ : le contre-exemple n'a rien d'exceptionnel.
+\end{remarque}
+
+\rubrique{La preuve en Lean} Les énoncés sont \texttt{kostantAllPairsOppositeTypeB2}, \texttt{kostantAllPairsOppositeTypeG2}, \texttt{not\_kostantAllPairsOppositeTypeB3} et \texttt{not\_kostantAllPairsOppositeTypeC3}, dans quatre fichiers : \href{\leanblobmain/RepresentationTheory/Folder123KostantB2.lean}{\texttt{Folder123KostantB2}}, \href{\leanblobmain/RepresentationTheory/Folder123KostantG2.lean}{\texttt{Folder123KostantG2}}, \href{\leanblobmain/RepresentationTheory/Folder123KostantB3.lean}{\texttt{Folder123KostantB3}} et \href{\leanblobmain/RepresentationTheory/Folder123KostantC3.lean}{\texttt{Folder123KostantC3}}. Les calculs se font sur $\mathbf Z[\sqrt{-3}]$ et $\mathbf Z[i]$, sans valeur approchée. Le type $A$ est dans \href{\leanblobmain/RepresentationTheory/Folder123KostantAllPairs.lean}{\texttt{Folder123KostantAllPairs}}.
+
+\rubrique{Non démontré ici} Pour les énoncés de cette section, le passage des drapeaux aux sous-groupes de Borel ; la liste complète des types d'Alderliefste, au-delà du rang~$3$ hors du type~$A$ ; la seconde question de la lettre, sur une classe de quadruplets distinguée ; le nombre de classes de quadruplets que la lettre annonce, dont l'arithmétique est traitée dans la partie sur les groupes algébriques.

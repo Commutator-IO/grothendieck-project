@@ -1,0 +1,80 @@
+\section[IHÉS SGA\,6 1/4 : pseudo-cohérence relative à une classe d'objets]{IHÉS SGA\,6 1/4 : la pseudo-cohérence relative à une classe d'objets\protect\verifie[\leanblobmain]{CategoryTheory/IhesSGA6_1_4}}\label{sec:ihes-sga6-1-4}
+
+\rubrique{Le feuillet} Cette section porte sur deux états manuscrits d'un même texte du fonds Grothendieck--Illusie de l'IHÉS, \texttt{FG\_IL\_5\_SGA6\_1\_3} et \texttt{FG\_IL\_5\_SGA6\_1\_4} (\href{https://grothendieck.commutator.io/illusie/\#FG_IL_5_SGA6_1_4/1/p1}{vue~1}), des notes sur les conditions de finitude dans les catégories dérivées. Elles n'ont pas de lecture modernisée ; les énoncés sont lus sur la transcription, dont les dernières vues du premier état sont en grande partie illisibles.
+
+\rubrique{Contexte} \emph{L'idée.} Un module de présentation finie est décrit par des générateurs en nombre fini et des relations en nombre fini. On peut demander davantage : que les relations entre les relations soient aussi de type fini, et ainsi de suite jusqu'à un certain rang. C'est la $n$-présentation finie de la section~\ref{sec:ihes-sga6-1-5}, où les modules libres de type fini servent de briques. Les notes demandent ce qui, dans cette théorie, tient vraiment aux modules libres. La réponse est qu'on peut prendre pour briques une classe $C_0$ quelconque d'objets d'une catégorie abélienne, pourvu qu'elle vérifie trois conditions. Aucune ne demande que les briques soient projectives. Or c'est la projectivité qui, d'ordinaire, permet de relever les flèches et de comparer deux résolutions.
+
+SGA~6 traite de la pseudo-cohérence des complexes de modules dans son exposé~I. La version relative à une classe abstraite n'a pas été trouvée dans les sources lues ; la comparaison avec l'exposé~I reste à faire.
+
+\rubrique{Conventions} On travaille avec les modules à gauche sur un anneau~$R$, et $C_0$ est une classe de tels modules. Un module $A$ est dans $\mathrm{PC}_n$ s'il existe une suite exacte $L_n \to \cdots \to L_0 \to A \to 0$ avec les $L_i$ dans~$C_0$. Autrement dit : $A$ est dans $\mathrm{PC}_0$ s'il est quotient d'un objet de $C_0$, et dans $\mathrm{PC}_{n+1}$ s'il existe une surjection $L \to A$, $L \in C_0$, dont le noyau est dans $\mathrm{PC}_n$. Les conditions sont :
+\begin{itemize}
+\item[(A)] $C_0$ contient $0$ et est stable par somme directe de deux objets ;
+\item[(B)] pour toute surjection $u : A \to B$ avec $B \in C_0$, il existe $B' \in C_0$ et $w : B' \to A$ tels que $uw$ soit surjectif ;
+\item[(C)] dans une suite exacte $L_k \to \cdots \to L_0 \to 0$ à termes dans $C_0$, le noyau de la dernière flèche à gauche est quotient d'un objet de $C_0$.
+\end{itemize}
+La condition~(B) remplace la projectivité : on ne relève pas l'identité de $B$, on la relève après être passé à un objet qui couvre~$B$.
+
+\rubrique{Énoncés} \emph{L'idée.} Dans une suite exacte courte, si deux des trois termes sont assez bien présentés, le troisième l'est aussi. Tout revient à comparer deux présentations d'un même module. Sans projectivité, aucune ne s'envoie dans l'autre ; mais leur produit fibré les domine toutes deux, et (B) permet de le couvrir par un objet de~$C_0$.
+
+\begin{encadre}
+\begin{theoreme}[Grothendieck, théorème de la vue 5 et ses corollaires\piste{FG_IL_5_SGA6_1_4-relative-pseudo-coherence}]\label{thm:sga614}
+Supposons (A), (B) et (C), et soit $0 \to A' \to A \to A'' \to 0$ une suite exacte de modules.
+\begin{enumerate}
+\item Si $A'$ est dans $\mathrm{PC}_n$, alors $A$ est dans $\mathrm{PC}_n$ si et seulement si $A''$ l'est.
+\item Si $A$ est dans $\mathrm{PC}_{n+1}$, alors $A''$ est dans $\mathrm{PC}_{n+1}$ si et seulement si $A'$ est dans $\mathrm{PC}_n$.
+\item Si $A''$ est dans $\mathrm{PC}_{n+1}$, alors $A'$ est dans $\mathrm{PC}_n$ si et seulement si $A$ l'est.
+\item Si $g : P \to A$ est une surjection avec $P \in C_0$, alors $A$ est dans $\mathrm{PC}_{n+1}$ si et seulement si $\mathrm{Ker}\,g$ est dans $\mathrm{PC}_n$. La présentation peut donc commencer par n'importe quelle surjection.
+\item $A \oplus B$ est dans $\mathrm{PC}_n$ si et seulement si $A$ et $B$ y sont.
+\item Soit $C_1 \supseteq C_0$ une classe stable par sommes finies, dont les objets sont dans $\mathrm{PC}_n$ pour tout~$n$. Alors $C_1$ vérifie (B) et (C), et définit les mêmes classes $\mathrm{PC}_n$.
+\end{enumerate}
+\end{theoreme}
+\end{encadre}
+
+\begin{proof}
+On démontre ensemble, par récurrence sur $n$, les deux assertions
+\begin{center}
+$(\mathrm T_n)$ : $A'$ et $A$ dans $\mathrm{PC}_n$ entraînent $A''$ dans $\mathrm{PC}_n$ ;\\ $(\mathrm T'_n)$ : $A'$ et $A''$ dans $\mathrm{PC}_n$ entraînent $A$ dans $\mathrm{PC}_n$.
+\end{center}
+
+\emph{Le cas $n = 0$.} $(\mathrm T_0)$ est clair, un quotient d'un quotient étant un quotient. Pour $(\mathrm T'_0)$, soient $L' \to A'$ et $L'' \to A''$ surjectifs, $L', L'' \in C_0$. La projection $A \times_{A''} L'' \to L''$ est surjective ; par~(B), un $L_2 \in C_0$ s'envoie dans $A \times_{A''} L''$ en couvrant $L''$, donc dans $A$ en couvrant $A''$. Alors $L' \oplus L_2 \to A$ est surjectif, et (A) conclut.
+
+\emph{Le noyau.} Montrons que $(\mathrm T_n)$ et $(\mathrm T'_n)$ entraînent :
+\begin{center}
+$(\mathrm K_n)$ : si $g : P \to A''$ est surjectif, $P \in C_0$ et $A'' \in \mathrm{PC}_{n+1}$, alors $\mathrm{Ker}\,g \in \mathrm{PC}_n$.
+\end{center}
+Soit $f : L \to A''$ surjectif, $L \in C_0$, de noyau $M \in \mathrm{PC}_n$, et soit $E = L \times_{A''} P$. Ses deux projections sont surjectives. En appliquant (B) à chacune et en faisant la somme, on obtient $Q \in C_0$ et une flèche $Q \to E$ dont les composées $\alpha : Q \to L$ et $\gamma : Q \to P$ sont surjectives.
+\[
+\begin{tikzcd}
+Q \arrow[dr] \arrow[drr, bend left=20, "\alpha"] \arrow[ddr, bend right=20, "\gamma"'] & & \\
+ & E \arrow[r] \arrow[d] & L \arrow[d, "f"] \\
+ & P \arrow[r, "g"'] & A''
+\end{tikzcd}
+\]
+Par~(C), appliquée de proche en proche, $\mathrm{Ker}\,\alpha$ et $\mathrm{Ker}\,\gamma$ sont dans $\mathrm{PC}_m$ pour tout~$m$. Soit $N$ le noyau de $Q \to A''$. On a deux suites exactes
+\[
+0 \to \mathrm{Ker}\,\alpha \to N \to M \to 0, \qquad 0 \to \mathrm{Ker}\,\gamma \to N \to \mathrm{Ker}\,g \to 0 .
+\]
+La première et $(\mathrm T'_n)$ donnent $N \in \mathrm{PC}_n$ ; la seconde et $(\mathrm T_n)$ donnent $\mathrm{Ker}\,g \in \mathrm{PC}_n$.
+
+\emph{De $n$ à $n + 1$.} Notons que $\mathrm{PC}_{n+1} \subseteq \mathrm{PC}_n$. Pour $(\mathrm T_{n+1})$, soit $P \to A$ surjectif, $P \in C_0$, de noyau $K \in \mathrm{PC}_n$. Le noyau $N$ de $P \to A''$ entre dans la suite $0 \to K \to N \to A' \to 0$, donc $N \in \mathrm{PC}_n$ par $(\mathrm T'_n)$ et $A'' \in \mathrm{PC}_{n+1}$. Pour $(\mathrm T'_{n+1})$, on reprend la surjection $L' \oplus L_2 \to A$ du cas $n = 0$. Son noyau $N$ entre dans la suite exacte $0 \to \mathrm{Ker}(L' \to A') \to N \to \mathrm{Ker}(L_2 \to A'') \to 0$ ; les deux termes extrêmes sont dans $\mathrm{PC}_n$ par $(\mathrm K_n)$, donc $N$ aussi par $(\mathrm T'_n)$.
+
+(1) est la réunion de $(\mathrm T_n)$ et $(\mathrm T'_n)$ (\texttt{pc\_iff\_of\_isSES}), et (4) est $(\mathrm K_n)$ avec sa réciproque, qui est la définition (\texttt{pc\_succ\_iff\_ker}). Dans (2), le sens $\Leftarrow$ est l'argument de $(\mathrm T_{n+1})$, qui n'utilise que $A' \in \mathrm{PC}_n$. Pour (3), le sens $\Rightarrow$ est $(\mathrm T'_n)$ ; pour l'autre, soit $P \to A$ surjectif, $P \in C_0$, et soit $N$ le noyau de $P \to A''$, qui est dans $\mathrm{PC}_n$ par~(4). $A'$ est le quotient de $N$ par $\mathrm{Ker}(P \to A)$. Si $n = 0$, c'est fini ; sinon ce noyau est dans $\mathrm{PC}_{n-1}$, par (4) encore, et le sens $\Leftarrow$ de~(2) conclut. Le sens $\Rightarrow$ de (2) en résulte, puisque $A \in \mathrm{PC}_n$. Pour (5), le sens $\Leftarrow$ est $(\mathrm T'_n)$. L'autre se fait par récurrence : si $A \oplus B$ est dans $\mathrm{PC}_{n+1}$, l'hypothèse de récurrence met $A$ et $B$ dans $\mathrm{PC}_n$, et (2), appliqué aux deux suites $0 \to B \to A \oplus B \to A \to 0$ et $0 \to A \to A \oplus B \to B \to 0$, les met dans $\mathrm{PC}_{n+1}$ (\texttt{pc\_prod\_iff}). Enfin (6) se démontre par récurrence sur $n$ à l'aide de~(2) (\texttt{cor8\_pc\_iff}, \texttt{cor8\_condB}, \texttt{cor8\_condC}).
+\end{proof}
+
+\begin{remarque}
+Une note marginale de la vue~7 remplace (C) par une condition plus simple, (C~ter) : le noyau d'une surjection entre objets de $C_0$ est dans $C_0$. Elle entraîne bien (C), de proche en proche (\texttt{condC\_of\_condCter}).
+\end{remarque}
+
+\begin{exemple}[Vue 4 du premier état, une résolution infinie]\label{ex:sga614-z4}
+Soit $R = \mathbf Z/4$ et soit $C_0$ la classe des modules libres de type fini. L'idéal $2R$ est dans $\mathrm{PC}_n$ pour tout~$n$, mais il n'a pas de résolution finie par des objets de~$C_0$.
+\end{exemple}
+
+\begin{proof}
+La multiplication par $2$ envoie $R$ sur $2R$, avec pour noyau $2R$ : on peut donc continuer indéfiniment (\texttt{zmod4\_pc}). Dans une résolution finie, l'ordre de $2R$ serait un quotient de puissances de~$4$, donc une puissance de~$4$ ; or il vaut~$2$ (\texttt{zmod4\_not\_finRes}).
+\end{proof}
+
+\noindent L'exemple montre qu'être pseudo-cohérent à tout ordre n'est pas être parfait : l'anneau $\mathbf Z/4$ est noethérien et n'est pas régulier.
+
+\rubrique{La preuve en Lean} Elle porte sur les modules à gauche sur un anneau quelconque, et sur des objets placés en degré~$0$.
+
+\rubrique{Non démontré ici} Les énoncés pour les complexes et les triangles distingués quelconques, dont le lemme~1 et les corollaires~4, 6, 7 et~9 ; les équivalences entre catégories dérivées du corollaire~8 ; l'application aux groupes~$K$ ; le cas d'une catégorie abélienne quelconque.
