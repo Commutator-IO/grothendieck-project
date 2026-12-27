@@ -119,7 +119,8 @@ reversing the orientation reverses the order.
 `not_filtrantP9b'_box`, `not_denseP9c_cross`, `prop_p9_refl_antisymm_a`, `prop_p9_order_a`,
 `lieuLe_iff`, `lieuLe_trans`, `lieuLeReg_trans`, `nb1_p9`, `Cone.exists_level_subset`,
 `Cone.not_exists_level_subset_nat`, `filtrantP9b_left`, `filtrantP9b'_right`,
-`exists_lieu_near_left` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *refuted*. `PropP9` is the
+`exists_lieu_near_left`, `filtrantP9b_left_reg`, `filtrantP9b'_right_reg`, `regImm_cone_level`,
+`regImm_of_relOpen_subset` in `Grothendieck/Order/Folder156_2Failles.lean`. Status: *refuted*. `PropP9` is the
 page's statement with its hypothesis, `∀ X A B, Faille X A B → PropP9Page X A B`; `PropP9Page`
 has the three order axioms (transitivity included) and a), b), b′), c). It is false
 (`propP9_false`): b), b′) and c) fail in finite graphs of the plane, for the lieux of p. 4 and for
@@ -152,9 +153,14 @@ connected modulo $A$ through the rays of the cone, its side of $B$ modulo $B$ by
 $X \smallsetminus A$, which is everything by c) of the faille). « Small » needs the $V_t$ to form
 a fundamental system of neighbourhoods of the vertex — true for a compact base
 (`Cone.exists_level_subset`), false without it (`Cone.not_exists_level_subset_nat`, the cone on
-$\mathbb{N}$), so « compact » on p. 1 is needed. Open: the same at the ends for the lieux of p. 6,
-which needs $S_t$ regularly immersed in $X$ and in $X_{A,y}$ ($X/S_t$ locally the cone on
-$S \sqcup S$), not formalised.
+$\mathbb{N}$), so « compact » on p. 1 is needed. The same holds at the ends for the lieux of p. 6
+and the order of `PropP9Page` (`filtrantP9b_left_reg`, `filtrantP9b'_right_reg`), with no
+separation hypothesis. $S_t$ is regularly immersed in $X$ (`regImm_cone_level`): the band
+$t/2 \le u \le 3t/2$ of the cone, with its level $t$ contracted, is a cone on $S \sqcup S$ around
+the point $S_t$ of $X/S_t$. The topologies of $X/A$ and $X/S_t$ are compared on the band by hand,
+the fold of the band being a continuous left inverse of the cone map on the open band. It is
+then regularly immersed in $X_{A,y}$, since regular immersion passes from $X$ to any $Y \subset X$
+containing an open neighbourhood (`regImm_of_relOpen_subset`, no separation either).
 
 *Unlabelled, pp. 2–13 (not in the count).* Not formalised, with the reason:
 - p. 2, NB (1), locality of regular immersion: formalised with $X/A$ Hausdorff
@@ -211,7 +217,7 @@ separately.
 | 2.1 | 5 | Proposition | faille a)–c) | `prop_p5` | proved | His proof, without contracting. d) not used. |
 | 2.2 | 6 | Lemme | closed parts meeting in `c` | `lemmeP6Page_false`, `lemme_p6` | corrected | False without `Z = Z′ ∪ Z″` (`Z = ℚ`); true with it, cones with compact base. |
 | 2.3 | 7 | Lemme | faille, lieu | `lemme_p7`, `lemme_p7_reg`, `lieuInt_xSide_iff`, `regImm_local` | partial | Proved for the lieux of p. 4; for those of p. 6 with $X/C$, $X/D$ Hausdorff (locality NB (1) of p. 2, `regImm_local`), not on the page. |
-| 2.4 | 9 | Proposition | faille, lieu | `PropP9`, `propP9_false`, `propP9Page_box_false`, `propP9Page_box_swap_false`, `propP9Page_cross_false`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_trans`, `prop_p9_order_a`, `nb1_p9` | refuted | Stated with its hypothesis (`PropP9`), false: b), b′) in a frame with a tail, c) in a cross, for the lieux of p. 4 and of p. 6. Order, a), NB (1) proved (transitivity on the lieux of p. 6 with the $X/C$ Hausdorff). b), b′) hold at the ends for the lieux of p. 4 (`filtrantP9b_left`, `filtrantP9b'_right`, the Example of p. 6); open for those of p. 6. |
+| 2.4 | 9 | Proposition | faille, lieu | `PropP9`, `propP9_false`, `propP9Page_box_false`, `propP9Page_box_swap_false`, `propP9Page_cross_false`, `prop_p9_refl_antisymm_a`, `lieuLe_iff`, `lieuLe_trans`, `prop_p9_order_a`, `nb1_p9` | refuted | Stated with its hypothesis (`PropP9`), false: b), b′) in a frame with a tail, c) in a cross, for the lieux of p. 4 and of p. 6. Order, a), NB (1) proved (transitivity on the lieux of p. 6 with the $X/C$ Hausdorff). b), b′) hold at the ends, from the Example of p. 6, for the lieux of p. 4 (`filtrantP9b_left`, `filtrantP9b'_right`) and of p. 6 (`filtrantP9b_left_reg`, `filtrantP9b'_right_reg`; $S_t$ regularly immersed, `regImm_cone_level`, no separation hypothesis). |
 
 ## 5. Divergences and doubts
 
@@ -243,11 +249,15 @@ separately.
 6. **Gap** (2.4 b), b′) at the ends, p. 9; p. 2, NB (1)). The fundamental system of cone
    neighbourhoods needs the base compact (« compact » on p. 1, doubtful in our transcription):
    `Cone.exists_level_subset`, and without it `Cone.not_exists_level_subset_nat`. That $S_t$ is a
-   lieu is proved (`exists_lieu_near_left`, giving b), b′) at the ends for the lieux of p. 4);
-   that it is regularly immersed is not formalised. The locality of regular immersion (p. 2, NB (1)) is
+   lieu is proved (`exists_lieu_near_left`, giving b), b′) at the ends for the lieux of p. 4),
+   and that it is regularly immersed, with no separation hypothesis (`regImm_cone_level`,
+   `regImm_of_relOpen_subset`, giving them for the lieux of p. 6). The locality of regular
+   immersion (p. 2, NB (1)) is
    proved with $X/A$ Hausdorff (`regImm_local`): `IsConeNbhd` asks the neighbourhood closed in
    $X/A$, and a conical neighbourhood found in $X'/A$, compact, is closed in $X/A$ once $X/A$ is
-   Hausdorff. Without separation not settled.
+   Hausdorff. Without separation, the passage from $X$ down to any $Y$ between an open neighbourhood
+   and $X$ holds (`regImm_of_relOpen_subset`); the passage from an open $X'$ up to $X$ is not
+   settled.
 7. **Misprint** (2.1, p. 5). Both transcriptions conclude « $X \smallsetminus \{c\}$ ne serait pas
    connexe »; the contradiction is with $(X \smallsetminus A)/B$ connected (`prop_p5`). Checked by
    hand.
