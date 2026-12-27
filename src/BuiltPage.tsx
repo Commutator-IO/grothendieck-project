@@ -340,15 +340,22 @@ const DRAFTS: ArticleItem[] = [
   },
 ];
 
-/** General results first proved for a folder, then contributed to Lean Pool (pull requests of LeanPool/lean-pool). */
-const LEAN_POOL: { what: string; folder: string; pr: number; state: 'merged' | 'under review' }[] = [
-  { what: 'ComoduleReconstruction: comodule categories recover coalgebra maps, multiplications and braidings', folder: '10', pr: 1509, state: 'merged' },
-  { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folder: '29', pr: 1431, state: 'merged' },
-  { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folder: '74', pr: 1570, state: 'merged' },
-  { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folder: '93', pr: 1457, state: 'merged' },
-  { what: 'LinearAlgebraCombinatoricsAndAnalysis: a real matrix with a complex eigenvector has an invariant plane', folder: '123', pr: 1350, state: 'merged' },
-  { what: 'NumberTheoryToolkit: Chebotarev’s theorem on the minors of the prime Fourier matrix', folder: '123', pr: 1433, state: 'merged' },
-  { what: 'OrthogonalitySpaces: orthogonality spaces, complete ortholattices and the orthomodular law', folder: '156-9', pr: 1466, state: 'merged' },
+/** Our pull requests to LeanPool/lean-pool whose results the proofs of a folder, or of Pursuing Stacks (no folder), rest on. */
+const LEAN_POOL: { what: string; folders: string[]; pr: number; state: 'merged' | 'under review' }[] = [
+  { what: 'ToposTheoreticBridges: classifying topoi of geometric theories, Morita equivalence, and bridges between theories', folders: ['161-2'], pr: 923, state: 'merged' },
+  { what: 'HomotopyTheoryOfCategories: basic localizers and the homotopy theory of small categories', folders: [], pr: 947, state: 'merged' },
+  { what: 'ComoduleReconstruction: comodule categories recover coalgebra maps, multiplications and braidings', folders: ['10'], pr: 1509, state: 'merged' },
+  { what: 'OrthogonalitySpaces: orthogonality spaces, complete ortholattices and the orthomodular law', folders: ['156-9'], pr: 1466, state: 'merged' },
+  { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folders: ['74'], pr: 1570, state: 'merged' },
+  { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folders: ['93'], pr: 1457, state: 'merged' },
+  { what: 'CommutativeAlgebraToolkit: Hasse derivatives, semilocal rings, Baer’s criterion for torsion modules and other lemmas', folders: ['2', '21', '42', '44', '79', '93'], pr: 832, state: 'merged' },
+  { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folders: ['29'], pr: 1431, state: 'merged' },
+  { what: 'CategoryTheoryToolkit: idempotent adjunctions, Karoubi envelopes and the semi-simplex category', folders: ['104', '113', '161-1'], pr: 834, state: 'merged' },
+  { what: 'NumberTheoryToolkit: Chebotarev’s theorem on the minors of the prime Fourier matrix', folders: ['123'], pr: 1433, state: 'merged' },
+  { what: 'NumberTheoryToolkit: the minimal polynomial of 2cos(2π/n)', folders: ['70', '85'], pr: 1288, state: 'merged' },
+  { what: 'LinearAlgebraCombinatoricsAndAnalysis: a real matrix with a complex eigenvector has an invariant plane', folders: ['123'], pr: 1350, state: 'merged' },
+  { what: 'LinearAlgebraCombinatoricsAndAnalysis: the Fuglede–Kadison determinant in the commutative case', folders: ['1'], pr: 1291, state: 'merged' },
+  { what: 'LinearAlgebraCombinatoricsAndAnalysis: core-compact and quasi-sober spaces, binomial coefficients modulo a prime', folders: ['136', '161-3'], pr: 833, state: 'merged' },
 ];
 
 const link = 'font-medium text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-brand-700';
@@ -406,15 +413,27 @@ export function BuiltPage() {
         <section className="mt-16">
           <H2 id="lean-pool">Given to Lean Pool</H2>
           <P id="lean-pool-why" className="mt-2 max-w-[48em] text-[15px] leading-relaxed text-ink-700">
-            General results first proved for a folder of the archives, then moved to{' '}
+            General results behind the proofs of a folder of the archives or of <em>Pursuing Stacks</em>, contributed to{' '}
             <a href="https://github.com/LeanPool/lean-pool" className={link}>Lean Pool</a>, a shared library, where others can use them.
           </P>
           <ul className="mt-4 divide-y divide-ink-200 rounded-lg border border-ink-200 bg-white">
             {LEAN_POOL.map((c) => (
               <li key={c.pr} className="flex flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-3 text-[14px]">
                 <span className="min-w-0 flex-1 basis-[18rem] break-words text-ink-900">{c.what}</span>
-                <span className="whitespace-nowrap text-ink-500">
-                  from <a href={`/fonds/#${c.folder}`} className={link}>folder {c.folder}</a>
+                <span className="text-ink-500">
+                  {c.folders.length === 0 ? (
+                    <>for <a href="https://arxiv.org/abs/2111.01000" className={link}><em>Pursuing Stacks</em></a></>
+                  ) : (
+                    <>
+                      for folder{c.folders.length > 1 && 's'}{' '}
+                      {c.folders.map((f, i) => (
+                        <span key={f} className="whitespace-nowrap">
+                          {i > 0 && ', '}
+                          <a href={`/fonds/#${f}`} className={link}>{f}</a>
+                        </span>
+                      ))}
+                    </>
+                  )}
                 </span>
                 <a href={`https://github.com/LeanPool/lean-pool/pull/${c.pr}`} className={`${link} whitespace-nowrap`}>{c.state} &#8599;</a>
               </li>
