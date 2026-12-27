@@ -11,8 +11,8 @@ the expansion of p. 48, the halves `L'`, the centre on pp. 52–53) and
 `⟨s₀, c̃⟩`, the antipodism of p. 53) and `Grothendieck/Geometry/Folder72InvariantForm.lean`
 (GAP #546: the invariance criterion of p. 16, the canonical form of `E` of p. 39),
 `Grothendieck/Geometry/Folder72Subspaces.lean` (GAP #550: the two chains of pp. 79–81, the
-count `2(n + 2)`, the Remarque of p. 81). Issue #304 (folder 72) and #347, method of #203 and
-#235.
+count `2(n + 2)`, the Remarque of p. 81) and `Grothendieck/Geometry/Folder72Flags.lean` (GAP
+#551: the flag `ℰᵢ` of pp. 96–100). Issue #304 (folder 72) and #347, method of #203 and #235.
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -200,7 +200,10 @@ the strict sense of « libre » (`condAs_iff_condBs`, any module), and for `E` f
 with bases (`condA_iff_condB`, the Remarque of p. 102); `not_condAw_imp` shows that the weak
 sense (independence only) does not suffice. The Proposition of pp. 102–103 (local existence of
 `s₀`) is proved over a local ring (`exists_condB'_iff`, `exists_condA_iff`). (14) is written
-`ℰᵢ = k(s₀, …, s_{i−1})` for `k(s₀, …, sᵢ)` (an index slip; p. 98 has it right).
+`ℰᵢ = k(s₀, …, s_{i−1})` for `k(s₀, …, sᵢ)` (an index slip; p. 98 has it right). The flag
+`ℰᵢ`, (14)–(16), the Corollaire (A′) ⇔ (B′) of p. 97 and (21)–(23) of Corollaire 2 are in
+`Folder72Flags.lean` (72.170, 72.171, 72.173, 72.174); (15) for `j < i` needs `τⱼ` invertible,
+as a pseudo-reflection of the theorem is.
 
 ### IX. Stiefel-Whitney classes and Brauer class (pp. 107–112): 72.179–72.191
 
@@ -388,11 +391,11 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.167 | 94 | Lemme a): `rk ℰ ≥ 3`: every pseudo-reflection of `P(ℰ)` comes from a unique one of `ℰ`, proper if it is; b) centre in `C = P(V)`: identity on `ℰ/V`; the action on `X ∖ C` is that on `π⁻¹(1)` | | — | not formalised | No proof on the page; the programme « Dégager » that follows is outside the count. |
 | 72.168 | 96 | Théorème 1°): (5) `sᵢ ∈ ℰᵢ`; (6) `sᵢ ≡ λ_{i−1}a_{i−1}` mod `ℰ_{i−1}` if `a'ᵢ∣ℰ_{i−1} = 0` | | `Folder72.sv_eq_sum`, `Folder72.d_eq_ν` | proved | His proof (p. 97). |
 | 72.169 | 96 | 2°) (A) [(7), (8), (9)] ⇔ (B) [(10), (11), (12), (13) `λₙ ∈ k*`] | `k` a ring | `Folder72.condAs_iff_condBs`, `Folder72.condA_iff_condB`, `Folder72.not_condAw_imp` | proved | In the strict sense of « libre »: p. 98 passes from « `s_{n+1}` libre mod `ℰₙ` » to « `aₙ` libre mod `ℰₙ` » and `λₙ ∈ k*`, which holds only in that sense, and p. 103 corrects « libre » to « strictement libre »; any module; with bases for `ℰ` free of rank `n + 2`; the weak sense fails (`not_condAw_imp`). His induction (pp. 98–99) followed. |
-| 72.170 | 96 | 3°) (14) `ℰᵢ = k(s₀, …, s_{i−1})`, (15) `τⱼℰᵢ = ℰᵢ` (`j ≠ i`), (16) `τᵢℰᵢ ≠ ℰᵢ` (`k ≠ 0`) | | — | not formalised | (14): `k(s₀, …, sᵢ)` (index slip; p. 98 has it right). (15), (16) proved on p. 100, not in Lean. |
-| 72.171 | 97 | Corollaire: (A′) [(15), (15′)] ⇔ (B′) [(17), (18), (19)], implying (14) | | `Folder72.condB_iff_condB'`, `Folder72.condB'_iff_of_basis` | partial | Number (15) used twice on the page. |
+| 72.170 | 96 | 3°) (14) `ℰᵢ = k(s₀, …, s_{i−1})`, (15) `τⱼℰᵢ = ℰᵢ` (`j ≠ i`), (16) `τᵢℰᵢ ≠ ℰᵢ` (`k ≠ 0`) | | `Folder72.Ef_eq_span_sv`, `Folder72.sv_mem_Ef`, `Folder72.map_ps_Ef_of_lt`, `Folder72.map_ps_Ef_of_gt`, `Folder72.map_ps_Ef_le_of_gt`, `Folder72.map_ps_Ef_self_ne` | proved | (14): `k(s₀, …, sᵢ)` (index slip; p. 98 has it right). (15) for `j < i` with `τⱼ` invertible, as the theorem's pseudo-reflections are (`μⱼ = −1` gives `τⱼaⱼ = 0`); without it only `τⱼℰᵢ ⊂ ℰᵢ` (`map_ps_Ef_le_of_gt`). Under (B′), any commutative ring (GAP #551). |
+| 72.171 | 97 | Corollaire: (A′) [(15), (15′)] ⇔ (B′) [(17), (18), (19)], implying (14) | | `Folder72.condA'_iff_condB'`, `Folder72.Ef_eq_span_sv`, `Folder72.condB_iff_condB'`, `Folder72.condB'_iff_of_basis` | proved | (15′) « libre » read as a basis, as in (Ā) (GAP #551). Number (15) used twice on the page. |
 | 72.172 | 97–99 | Dém. of 2°): (A″) ⇔ (B″) by induction on `n`, « cqfd » | | `Folder72.condA_iff_condB` | proved | |
-| 72.173 | 100 | 3°): proofs of (15), (16) (`τᵢℰᵢ = ℰ_{i−1} + kaᵢ`) | | — | not formalised | The term in `a_{i−1}` is omitted; the conclusion is the same. |
-| 72.174 | 100 | Corollaire 2: (21) `Hᵢ = ℰ^{τᵢ} = Ker a'ᵢ`, `hᵢ = Im(τᵢ − id) = kaᵢ`; (22) `ℰᵢ ⊂ Hⱼ` (`i < j`); (23) `ℰᵢ ∩ Hᵢ = ℰ_{i−1}`; (25) `⟨aᵢ, a'_{i+1}⟩ ∈ k*`; (25′) `hᵢ ⊄ H_{i+1}` | | `Folder72.isUnit_pair`, `Folder72.pair_zero` | partial | (25) in Lean; (21)–(23) not. |
+| 72.173 | 100 | 3°): proofs of (15), (16) (`τᵢℰᵢ = ℰ_{i−1} + kaᵢ`) | | `Folder72.map_ps_Ef_of_lt`, `Folder72.map_ps_Ef_of_gt`, `Folder72.map_ps_Ef_self_ne`, `Folder72.map_ps_Ef_succ_self`, `Folder72.map_ps_Ef_zero` | proved | The term in `a_{i−1}` is omitted: `τᵢℰᵢ = ℰ_{i−1} + k τᵢa_{i−1}` (`map_ps_Ef_succ_self`), not `ℰ_{i−1} + kaᵢ`; the conclusion is the same (GAP #551). |
+| 72.174 | 100 | Corollaire 2: (21) `Hᵢ = ℰ^{τᵢ} = Ker a'ᵢ`, `hᵢ = Im(τᵢ − id) = kaᵢ`; (22) `ℰᵢ ⊂ Hⱼ` (`i < j`); (23) `ℰᵢ ∩ Hᵢ = ℰ_{i−1}`; (25) `⟨aᵢ, a'_{i+1}⟩ ∈ k*`; (25′) `hᵢ ⊄ H_{i+1}` | | `Folder72.ker_ps_sub_one`, `Folder72.range_ps_sub_one`, `Folder72.Ef_le_ker`, `Folder72.Ef_inf_ker_succ`, `Folder72.Ef_zero_inf_ker`, `Folder72.isUnit_pair`, `Folder72.pair_zero` | partial | (21)–(23) (GAP #551) and (25) in Lean; (25′) not stated. |
 | 72.175 | 100–101 | (24) `τᵢτ_{i+1} ≠ τ_{i+1}τᵢ` even modulo `k*` (`k ≠ 0`); the commutator; the surjectivity of `(a'ᵢ, a'_{i+1})` by the triangular matrix on `ka_{i−1} ⊕ kaᵢ` | | `Folder72.pair_surjective`, `Folder72.pair_det`, `Folder72.surjective_of_triangular` | partial | The surjectivity is in Lean; the commutator formula lacks the `(1 − r)` term, and « `∈ k*` » is marked under `βᵢ`, not assumed (the reading). |
 | 72.176 | 102 | Remarque: `ℰ` locally free of rank `n + 2`: (Ā) ⇔ (B̄) with (9′) `(sᵢ)` a basis, (12′) `(aᵢ)_{−1≤i≤n}` a basis; ⇔ (A), (B), (26) `ℰ_{n+1} = ℰ`; same for the corollary | | `Folder72.condA_iff_condB`, `Folder72.free_of_condA` | partial | For `ℰ` free (over a local ring the same); not for a locally free non-free module. |
 | 72.177 | 102–103 | Proposition: `ℰ` loc. free of rank `n + 2`, pseudo-reflections `zᵢ`: an `s₀` satisfying (Ā), (B̄) exists locally iff a) `(aᵢ)` strictly free, a′) `(a'ᵢ)` strictly free, b) `⟨aᵢ, a'ⱼ⟩ = 0` (`i < j`, `j ≠ i + 1`), c) `⟨aᵢ, a'_{i+1}⟩ ∈ k*` | local ring | `Folder72.exists_condB'_iff`, `Folder72.exists_condA_iff`, `Folder72.exists_condB'_of_strict`, `Folder72.exists_completion` | proved | « localement » read as over a local ring. |

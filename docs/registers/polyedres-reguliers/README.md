@@ -39,7 +39,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Regular polyhedra and hyperpolyhedra | 72 | [chapter-1-regular-polytopes.md](chapter-1-regular-polytopes.md) | [`Grothendieck/Geometry/Folder72.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72.lean), [`Grothendieck/Geometry/Folder72Continuants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Continuants.lean), [`Grothendieck/Geometry/Folder72Expansion.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Expansion.lean), [`Grothendieck/Geometry/Folder72Antipode.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Antipode.lean), [`Grothendieck/Geometry/Folder72InvariantForm.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72InvariantForm.lean), [`Grothendieck/Geometry/Folder72Subspaces.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Subspaces.lean) |
+| 1. Regular polyhedra and hyperpolyhedra | 72 | [chapter-1-regular-polytopes.md](chapter-1-regular-polytopes.md) | [`Grothendieck/Geometry/Folder72.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72.lean), [`Grothendieck/Geometry/Folder72Continuants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Continuants.lean), [`Grothendieck/Geometry/Folder72Expansion.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Expansion.lean), [`Grothendieck/Geometry/Folder72Antipode.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Antipode.lean), [`Grothendieck/Geometry/Folder72InvariantForm.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72InvariantForm.lean), [`Grothendieck/Geometry/Folder72Subspaces.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Subspaces.lean), [`Grothendieck/Geometry/Folder72Flags.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Flags.lean) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -58,13 +58,13 @@ started in Lean, **ready**, **gap**, **suspect**.
 ### Totals
 
 Counted from the status table of chapter 1 (GAP #346 and #350, 23 December 2026, after the
-answers to the fresh-reader review; GAP #434, 26 December 2026, and #539, #540, #543, #546, #548, #550, 27 December 2026, step 3 of #347); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+answers to the fresh-reader review; GAP #434, 26 December 2026, and #539, #540, #543, #546, #548, #550, #551, 27 December 2026, step 3 of #347); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 72 | 51 | 5 | 1 | 65 | 66 | 3 | 0 | · | · | · | 191 |
-| **Total** | **51** | **5** | **1** | **65** | **66** | **3** | **0** | **·** | **·** | **·** | **191** |
+| 72 | 54 | 5 | 1 | 64 | 64 | 3 | 0 | · | · | · | 191 |
+| **Total** | **54** | **5** | **1** | **64** | **64** | **3** | **0** | **·** | **·** | **·** | **191** |
 
 ## Errata and review
 
