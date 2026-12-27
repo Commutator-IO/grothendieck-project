@@ -246,15 +246,16 @@
   "key": "4gynb9uTEE4-16782",
   "line": 824,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.sheaf_isLocallyPresentable",
    "Buffalo.Topos.Part06.presheaf_isAccessibleCategory"
   ],
   "mathlib": [
    "IsLocallyPresentable",
    "IsAccessibleCategory"
   ],
-  "note": "Presheaf topoi are accessible (Mathlib); sheaf topoi as such are not covered."
+  "note": "The category of sheaves of sets on a small site is locally presentable, hence accessible."
  },
  {
   "key": "4gynb9uTEE4-16782",
@@ -262,6 +263,7 @@
   "kind": "cex",
   "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.sheaf_isLocallyPresentable",
    "Buffalo.Topos.Part06.not_isCardinalPresentable_op",
    "Buffalo.Topos.Part06.not_isAccessibleCategory_typeOp",
    "Buffalo.Topos.Part06.typeOp_hasColimits",
@@ -271,7 +273,7 @@
    "IsCardinalPresentable.exists_hom_of_isColimit",
    "isSeparator_op_iff"
   ],
-  "note": "A set with two distinct points is κ-presentable in Set^op for no regular κ, so Set^op (small colimits, separator) is not accessible."
+  "note": "The category of sheaves of sets on a small site is locally presentable, hence accessible."
  },
  {
   "key": "4gynb9uTEE4-16845",
@@ -362,28 +364,31 @@
   "key": "4gynb9uTEE4-17684",
   "line": 834,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.ind_universal",
    "Buffalo.Topos.Part06.ind_yoneda_filtered"
   ],
   "mathlib": [
    "Ind.yoneda"
   ],
-  "note": "C → Ind(C) fully faithful and Ind(C) has filtered colimits (Mathlib); the universal property of Ind is not in Mathlib."
+  "note": "The universal property as an equivalence of categories."
  },
  {
   "key": "4gynb9uTEE4-17880",
   "line": 835,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.ind_hasColimits",
+   "Buffalo.Topos.Envelope.ind_cocontinuous_universal",
    "Buffalo.Topos.Part06.ind_hasColimits",
    "Buffalo.Topos.Part06.isIndObject_iff_lex"
   ],
   "mathlib": [
    "isIndObject_iff_preservesFiniteLimits"
   ],
-  "note": "Small colimits in Ind(C) (Mathlib) and Ind(C) = left exact presheaves; the identification of colimit-preserving functors with right exact functors is not in Mathlib."
+  "note": "Existence of small colimits and the universal property."
  },
  {
   "key": "4gynb9uTEE4-18008",
@@ -401,14 +406,15 @@
   "key": "4gynb9uTEE4-18331",
   "line": 837,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.indCard_isCardinalPresentable_iff",
    "Buffalo.Topos.Part06.retract_isCardinalPresentable"
   ],
   "mathlib": [
    "Retract.isCardinalPresentable"
   ],
-  "note": "The second half (a retract of a π-accessible object is π-accessible) is Mathlib; the characterization of the π-accessible objects of Ind_π(C) is not formalised. \"Direct summand\" means retract."
+  "note": "Characterization as retracts of objects of C."
  },
  {
   "key": "4gynb9uTEE4-18396",
@@ -431,37 +437,42 @@
   "key": "4gynb9uTEE4-18460",
   "line": 839,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.toIndCardPresentable_isEquivalence",
+   "Buffalo.Topos.Envelope.accessibleEquivIndCard"
+  ],
   "mathlib": [],
-  "note": "Needs the category Ind_π(C) and its π-accessible objects (only the predicate IsIndPi is defined here)."
+  "note": "C is equivalent to E_pi for C Karoubian, and E to Ind_pi(E_pi) for every pi-accessible E."
  },
  {
   "key": "4gynb9uTEE4-18524",
   "line": 841,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.indFil_filtration",
    "Buffalo.Topos.Part06.exists_top_of_dominates",
    "Buffalo.Topos.Part06.isColimitOfTop"
   ],
   "mathlib": [
    "colimitOfDiagramTerminal"
   ],
-  "note": "An ordered set dominating π of cardinality ≤ π has a largest element, so Fil^π ≃ C (up to isomorphism); the essential smallness of the Fil^π' is not formalised."
+  "note": "Essentially small, increasing, exhaustive, and Fil^pi equivalent to C."
  },
  {
   "key": "4gynb9uTEE4-18589",
   "line": 842,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.indFil_presentable",
    "Buffalo.Topos.Part06.fil_isCardinalPresentable"
   ],
   "mathlib": [
    "isCardinalPresentable_of_isColimit"
   ],
-  "note": "First half proved; the second (π'^π = π') is not formalised."
+  "note": "Both statements, the second under pi'^pi = pi'."
  },
  {
   "key": "4gynb9uTEE4-18652",
@@ -478,17 +489,21 @@
   "key": "4gynb9uTEE4-18847",
   "line": 844,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.indFil_isCardinalFiltration",
+   "Buffalo.Topos.Envelope.indFil_eq"
+  ],
   "mathlib": [],
-  "note": "The cardinal estimates of SGA 4 I 9 for the Ind_{π,π'}(C) are not formalised (Mathlib has the cardinal arithmetic but not this construction). The board (t = 18847) says the SGA bound π''^π' is unnecessary, the entry that one restricts to cardinals with π''^π' = π'': what was said cannot be checked here."
+  "note": "Proved for the filtration of Ind_pi(C); if pi'^pi = pi', Fil^pi' is the subcategory of the pi'-presentable objects, without direct summands."
  },
  {
   "key": "4gynb9uTEE4-18911",
   "line": 845,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isCardinalAccessibleCategory_iff_indCard",
    "Buffalo.Topos.Part06.locallyPresentable_iff_dense",
    "Buffalo.Topos.Part06.isStrongGenerator_of_le_isoClosure"
   ],
@@ -496,7 +511,7 @@
    "IsCardinalLocallyPresentable.iff_exists_isStrongGenerator",
    "Functor.isStrongGenerator_of_isDense"
   ],
-  "note": "a ⇔ c proved for E with small colimits (π-accessible = Mathlib's locally π⁺-presentable); b (E ≃ Ind_π(C)) not formalised."
+  "note": "a) iff b); a) iff c) was already proved (Buffalo.Topos.Part06.locallyPresentable_iff_dense)."
  },
  {
   "key": "4gynb9uTEE4-19371",
@@ -564,34 +579,37 @@
   "key": "4gynb9uTEE4-19978",
   "line": 850,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isAccessible_iff_exists_indExtension",
    "Buffalo.Topos.Part06.uniformization"
   ],
   "mathlib": [
    "IsCardinalAccessibleCategory.uniformization"
   ],
-  "note": "Forward direction: by Mathlib's uniformization theorem an accessible F is κ-accessible and preserves κ-presentable objects for some κ, hence restricts to f : E_κ → E'_κ; the identification F ≃ Ind_κ(f) is not formalised."
+  "note": "Both directions."
  },
  {
   "key": "4gynb9uTEE4-20626",
   "line": 890,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isDense_iff",
    "Buffalo.Topos.Part06.isDense_iff_fullyFaithful"
   ],
   "mathlib": [
    "Functor.isDense_iff_fullyFaithful_restrictedULiftYoneda"
   ],
-  "note": "Mathlib proves the equivalence for i full (and dense ⇒ fully faithful for any i); the general case holds by the same argument."
+  "note": "Both directions, for any functor i."
  },
  {
   "key": "4gynb9uTEE4-20819",
   "line": 891,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isDense_of_effectiveEpiFamily",
    "Buffalo.Topos.Part06.effectiveEpiFamilyStructOfIsDense",
    "Buffalo.Topos.Part06.effectiveEpiFamily_of_isDense"
   ],
@@ -599,34 +617,36 @@
    "EffectiveEpiFamily",
    "Functor.denseAt"
   ],
-  "note": "First half proved for any dense i (all arrows i(Y) → X form a strictly epimorphic family). The converse (universal families) is not formalised."
+  "note": "The converse half; the first half was already proved (Buffalo.Topos.Part06.effectiveEpiFamily_of_isDense)."
  },
  {
   "key": "4gynb9uTEE4-21008",
   "line": 892,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isDense_iff_isLocalization",
    "Buffalo.Topos.Part06.isLocalization_of_isDense"
   ],
   "mathlib": [
    "Presheaf.uliftYonedaAdjunction",
    "Adjunction.isLocalization"
   ],
-  "note": "i_! = Lan_y i ⊣ restricted Yoneda; if i is strictly generating, i_! is a localization. The converse is not formalised."
+  "note": "The equivalence; the extension i_! is Buffalo.Topos.Envelope.exists_presheaf_extension."
  },
  {
   "key": "4gynb9uTEE4-21139",
   "line": 893,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.hasColimits_and_dense_iff_reflective",
    "Buffalo.Topos.Part06.reflective_of_isDense"
   ],
   "mathlib": [
    "Presheaf.uliftYonedaAdjunction"
   ],
-  "note": "Direct half: a small dense i makes E → Ĉ a reflective full embedding. Converse not formalised."
+  "note": "Both directions, for categories with small Hom-sets."
  },
  {
   "key": "4gynb9uTEE4-21201",
@@ -679,32 +699,38 @@
   "key": "4gynb9uTEE4-21923",
   "line": 899,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.limEnvelope",
+   "Buffalo.Topos.Envelope.limEnvelope_universal",
    "Buffalo.Topos.Part06.coyoneda_fullyFaithful"
   ],
   "mathlib": [
    "coyoneda"
   ],
-  "note": "C embeds fully in Hom(C, Set)^op (coYoneda); the Δ_D-envelope (free completion under limits of type D') is not in Mathlib."
+  "note": "The subcategory generated by I under iterated limits of the given types, and its universal property."
  },
  {
   "key": "4gynb9uTEE4-22054",
   "line": 900,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.modelsOp_universal"
+  ],
   "mathlib": [],
-  "note": "Needs the free completion of a category under limits of a given type (Δ-envelope); not in Mathlib."
+  "note": "Universal property and full faithfulness of R_0 -> R."
  },
  {
   "key": "4gynb9uTEE4-22118",
   "line": 901,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.models_universal"
+  ],
   "mathlib": [],
-  "note": "Needs the free cocompletion keeping colimits of type D' (envelope); not in Mathlib."
+  "note": "S is the envelope of Sigma_0 under small colimits, keeping the given colimits of Sigma_0."
  },
  {
   "key": "4gynb9uTEE4-22244",
@@ -738,8 +764,9 @@
   "key": "4gynb9uTEE4-22438",
   "line": 905,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.toLexPresheaf_isEquivalence",
    "Buffalo.Topos.Part06.lex_iff_isIndObject",
    "Buffalo.Topos.Part06.representable_isFinitelyPresentable",
    "Buffalo.Topos.Part06.coyoneda_fullyFaithful"
@@ -747,7 +774,7 @@
   "mathlib": [
    "isIndObject_iff_preservesFiniteLimits"
   ],
-  "note": "S = Lex(R₀, Set) ≃ Ind(Σ₀) (Mathlib) and R₀^op ⊂ S_fp; the equality Σ₀ ≃ S_fp (idempotents split in R₀) is not formalised."
+  "note": "Sigma_0 (with finite colimits) is equivalent to S_fp; S equivalent to Ind(Sigma_0) was already available."
  },
  {
   "key": "4gynb9uTEE4-22501",
@@ -771,27 +798,30 @@
   "key": "4gynb9uTEE4-22570",
   "line": 907,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.grp_isFinitelyPresentable_iff",
+   "Buffalo.Topos.Envelope.module_isFinitelyPresentable_iff",
    "Buffalo.Topos.Part06.commRing_fp"
   ],
   "mathlib": [
    "CommRingCat.isFinitelyPresentable_under"
   ],
-  "note": "Mathlib has one direction for commutative algebras (finitely presented algebra ⇒ finitely presentable object); groups and modules are not in Mathlib."
+  "note": "Groups, and modules over any ring."
  },
  {
   "key": "4gynb9uTEE4-22638",
   "line": 908,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isLocallyFinitelyPresentable_iff_lex",
    "Buffalo.Topos.Part06.locallyFinitelyPresentable_iff"
   ],
   "mathlib": [
    "IsCardinalLocallyPresentable.iff_exists_isStrongGenerator"
   ],
-  "note": "Locally finitely presentable ⇔ S_fp essentially small and dense (proved); the identification with categories T(Set) of finite-limit theories (Gabriel–Ulmer duality) is not in Mathlib."
+  "note": "Both directions."
  },
  {
   "key": "4gynb9uTEE4-22766",
@@ -808,23 +838,34 @@
   "key": "4gynb9uTEE4-22960",
   "line": 910,
   "kind": "rem",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.generation_tfae",
+   "Buffalo.Topos.Envelope.faithful_not_conservative",
+   "Buffalo.Topos.Envelope.conservative_not_faithful",
+   "Buffalo.Topos.Envelope.conservativeOnMono_not_conservative",
+   "Buffalo.Topos.Envelope.faithful_conservative_not_full",
    "Buffalo.Topos.Part06.isDetecting_iff_isSeparating'"
   ],
   "mathlib": [
    "ObjectProperty.isDetecting_iff_isSeparating"
   ],
-  "note": "Precise claim treated as a prop: in a balanced category with equalizers (every topos), conservative ⇔ faithful generation; full faithfulness in a topos (Giraud) is not formalised."
+  "note": "The four notions are equivalent for a full subcategory of a topos, and pairwise distinct in general. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "4gynb9uTEE4-22960",
   "line": 911,
   "kind": "disc",
-  "status": "n/a",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.generation_tfae",
+   "Buffalo.Topos.Envelope.faithful_not_conservative",
+   "Buffalo.Topos.Envelope.conservative_not_faithful",
+   "Buffalo.Topos.Envelope.conservativeOnMono_not_conservative",
+   "Buffalo.Topos.Envelope.faithful_conservative_not_full"
+  ],
   "mathlib": [],
-  "note": "Discussion; see 4gynb9uTEE4-22766, -23147 and ORG14LNb5gE-2248."
+  "note": "The four notions are equivalent for a full subcategory of a topos, and pairwise distinct in general. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "4gynb9uTEE4-23147",
@@ -844,19 +885,23 @@
   "key": "4gynb9uTEE4-23211",
   "line": 913,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.lexTheory_morphisms"
+  ],
   "mathlib": [],
-  "note": "Needs the 2-category of finite-limit theories and their categories of models. Variance consistent with line 749 (a morphism T → T' gives T(C) → T'(C), i.e. R'₀ → R₀ left exact; its left adjoint S' → S)."
+  "note": "An equivalence of categories between right exact functors C' -> C and the functors Ind(C') -> Ind(C) commuting with small colimits and preserving finitely presented objects."
  },
  {
   "key": "4gynb9uTEE4-23465",
   "line": 915,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.setLT_universal"
+  ],
   "mathlib": [],
-  "note": "Free completion under finite products not in Mathlib."
+  "note": "For products of cardinality < kappa, kappa regular; kappa = aleph_0 gives finite sets, kappa = pi^+ the second clause."
  },
  {
   "key": "4gynb9uTEE4-23662",
@@ -895,28 +940,38 @@
   "key": "4gynb9uTEE4-23917",
   "line": 919,
   "kind": "cex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.freeModel_coproduct",
+   "Buffalo.Topos.Envelope.freeModels_isDense",
+   "Buffalo.Topos.Envelope.torsionFree_not_models"
+  ],
   "mathlib": [],
-  "note": "A non-characterization statement about all pairs (S, Σ₀); needs the theory of Lawvere theories, not in Mathlib."
+  "note": "Stability and strict generation are proved, and the pair (torsion-free abelian groups, free groups of finite rank) has both properties without being a category of models. The counterexample is ours."
  },
  {
   "key": "4gynb9uTEE4-24044",
   "line": 920,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "imprecise",
+  "lean": [
+   "Buffalo.Topos.Envelope.models_characterization",
+   "Buffalo.Topos.Envelope.ordAlg_not_models",
+   "Buffalo.Topos.Envelope.models_exactness"
+  ],
   "mathlib": [],
-  "note": "Lawvere's characterization of algebraic categories is not in Mathlib. \"With small limits\" presumably means small colimits as well (categories of models are complete and cocomplete); not corrected."
+  "note": "Proved as an equivalence when S has small limits and small colimits. With the small limits only, as the entry says, \"if\" is false: a counterexample of ours is proved, in which the coproduct of two copies of the base object does not exist."
  },
  {
   "key": "4gynb9uTEE4-24233",
   "line": 921,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.baseValues_monadic"
+  ],
   "mathlib": [],
-  "note": "Monadicity of S → Set^I needs the category of models of a theory with base objects; not formalised."
+  "note": "Left adjoint and monadicity, by Beck's theorem."
  },
  {
   "key": "4gynb9uTEE4-24364",
@@ -931,32 +986,44 @@
   "key": "4gynb9uTEE4-24608",
   "line": 925,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "imprecise",
+  "lean": [
+   "Buffalo.Topos.Envelope.birkhoff_finite",
+   "Buffalo.Topos.Envelope.birkhoff_iff_isUnionStable",
+   "Buffalo.Topos.Envelope.birkhoff",
+   "Buffalo.Topos.Envelope.SortTheory.birkhoff_fails_infinitely_many_sorts"
+  ],
   "mathlib": [],
-  "note": "Birkhoff's HSP theorem (equational classes) is not in Mathlib."
+  "note": "Proved for finitely many base objects. For infinitely many, false as stated (counterexample proved), and proved exactly when the class is moreover stable under directed unions. The need for a further condition is known (Adamek, Rosicky, Vitale, Algebra Universalis 68, 2012)."
  },
  {
   "key": "4gynb9uTEE4-24608",
   "line": 926,
   "kind": "disc",
-  "status": "n/a",
-  "lean": [],
+  "status": "imprecise",
+  "lean": [
+   "Buffalo.Topos.Envelope.birkhoff_finite",
+   "Buffalo.Topos.Envelope.birkhoff_iff_isUnionStable",
+   "Buffalo.Topos.Envelope.birkhoff",
+   "Buffalo.Topos.Envelope.SortTheory.birkhoff_fails_infinitely_many_sorts"
+  ],
   "mathlib": [],
-  "note": "Discussion; see 4gynb9uTEE4-24737."
+  "note": "Proved for finitely many base objects. For infinitely many, false as stated (counterexample proved), and proved exactly when the class is moreover stable under directed unions. The need for a further condition is known (Adamek, Rosicky, Vitale, Algebra Universalis 68, 2012)."
  },
  {
   "key": "4gynb9uTEE4-24671",
   "line": 927,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.birkhoff_reflection",
+   "Buffalo.Topos.Envelope.birkhoff_isRightAdjoint",
    "Buffalo.Topos.Part06.abelian_reflective"
   ],
   "mathlib": [
    "GrpCat.abelianizeAdj"
   ],
-  "note": "Special case: commutative groups in groups, reflection = largest abelian quotient (Mathlib)."
+  "note": "Stability under products and subobjects is enough."
  },
  {
   "key": "4gynb9uTEE4-24737",
@@ -976,10 +1043,13 @@
   "key": "4gynb9uTEE4-24866",
   "line": 929,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "imprecise",
+  "lean": [
+   "Buffalo.Topos.Envelope.birkhoff_quotient_models_isEquivalence",
+   "Buffalo.Topos.Envelope.quotient_models_isEquivalence"
+  ],
   "mathlib": [],
-  "note": "Needs the correspondence between Birkhoff subcategories and quotient theories (Lawvere theories not in Mathlib)."
+  "note": "Proved for a Birkhoff subcategory when the base objects are finitely many, or when it is stable under directed unions; without one of these conditions it need not be defined by equations (24608)."
  },
  {
   "key": "4gynb9uTEE4-25511",
@@ -1006,12 +1076,14 @@
   "key": "4gynb9uTEE4-25649",
   "line": 932,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.birkhoff_monadic",
+   "Buffalo.Topos.Envelope.groups_reflective_monadic_not_birkhoff",
    "Buffalo.Topos.Part06.submonoid_not_group"
   ],
   "mathlib": [],
-  "note": "Groups in monoids are reflective with monadic forgetful functor but not Birkhoff (not stable under submonoids); reflectivity and monadicity of groups over monoids/sets are not formalised."
+  "note": "Birkhoff subcategories belong to the class, and groups in monoids belong to it without being Birkhoff."
  },
  {
   "key": "4gynb9uTEE4-25846",
@@ -1032,14 +1104,15 @@
   "key": "4gynb9uTEE4-25975",
   "line": 935,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.isInverseImage_iff",
    "Buffalo.Topos.Part06.topMorOfLex"
   ],
   "mathlib": [
    "Presheaf.isLeftAdjoint_of_preservesColimits"
   ],
-  "note": "For presheaf topoi Ĉ: a functor Ĉ → E commuting with small colimits and finite limits is f^* for a morphism of topoi f : E → Ĉ."
+  "note": "Commutation with small colimits and finite limits characterizes inverse images. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "4gynb9uTEE4-26048",
@@ -1060,10 +1133,11 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Topos.Envelope.presheaf_restrict_isEquivalence",
    "Buffalo.Topos.Part06.yoneda_comp_inv_lex"
   ],
   "mathlib": [],
-  "note": "One direction of the universal property: a morphism of topoi E → Ĉ restricts along Yoneda to a left exact C → E. The extension of lex functors to pseudo-topoi is not formalised."
+  "note": "Universal property with values in topoi. Topoi are categories of sheaves of sets on small sites. Pseudo-topoi are not formalised: only topoi are allowed as targets."
  },
  {
   "key": "4gynb9uTEE4-26508",
@@ -1083,10 +1157,12 @@
   "key": "4gynb9uTEE4-26575",
   "line": 940,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.cocontinuous_sheaf_isEquivalence"
+  ],
   "mathlib": [],
-  "note": "Universal property of C̃ among cocomplete categories relative to continuous functors (SGA 4 III) not in Mathlib."
+  "note": "For every target with small colimits and small Hom-sets."
  },
  {
   "key": "4gynb9uTEE4-26704",
@@ -1119,30 +1195,34 @@
   "key": "4gynb9uTEE4-26767",
   "line": 943,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.isContinuous_iff_isColimit"
+  ],
   "mathlib": [],
-  "note": "Continuity criterion via colimits of sheaves over sieves; Mathlib has continuity via cover preservation only for flat functors."
+  "note": "Both directions."
  },
  {
   "key": "4gynb9uTEE4-26832",
   "line": 944,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.mem_iff_isColimit",
    "Buffalo.Topos.Part06.covering_sieve_W"
   ],
   "mathlib": [
    "Sieve.W_shrinkFunctor_ι_of_mem"
   ],
-  "note": "\"Only if\": a covering sieve's inclusion becomes an isomorphism after sheafification. The converse is not formalised."
+  "note": "Both directions."
  },
  {
   "key": "4gynb9uTEE4-27021",
   "line": 945,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.lex_sheafPullback_iff",
    "Buffalo.Topos.Part06.morphismOfSites"
   ],
   "mathlib": [
@@ -1150,7 +1230,7 @@
    "Functor.sheafAdjunctionContinuous",
    "Buffalo.Topos.Part03.lan_lex"
   ],
-  "note": "\"If\" half, small sites: a continuous lex functor induces a morphism of topoi (pullback ⊣ pushforward, pullback lex). The \"only if\" (subcanonical) is not formalised."
+  "note": "Both directions."
  },
  {
   "key": "4gynb9uTEE4-27085",
@@ -1168,10 +1248,12 @@
   "key": "4gynb9uTEE4-27151",
   "line": 947,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.topMor_equiv"
+  ],
   "mathlib": [],
-  "note": "Diaconescu's theorem for sites (morphisms into C̃ ≃ lex cover-preserving functors) not in Mathlib (even for E = Set)."
+  "note": "An equivalence of categories. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "4gynb9uTEE4-27279",
@@ -1179,6 +1261,7 @@
   "kind": "prop",
   "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.topMor_presheaf_equiv",
    "Buffalo.Topos.Part06.isSheaf_bot",
    "Buffalo.Topos.Part06.bot_covers_iff"
   ],
@@ -1186,26 +1269,28 @@
    "Presieve.isSheaf_bot",
    "GrothendieckTopology.bot_covering"
   ],
-  "note": "Every presheaf is a ⊥-sheaf; a family covers for ⊥ iff some member has a section."
+  "note": "The second entry with this key (C with finite limits). Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "4gynb9uTEE4-27279",
   "line": 942,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.topMor_presheaf_equiv",
    "Buffalo.Topos.Part06.classifying_toLex",
    "Buffalo.Topos.Part06.classifying_ofLex"
   ],
   "mathlib": [],
-  "note": "As ORG14LNb5gE-5."
+  "note": "The second entry with this key (C with finite limits). Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "ORG14LNb5gE-5",
   "line": 955,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.topMor_presheaf_equiv",
    "Buffalo.Topos.Part06.classifying_toLex",
    "Buffalo.Topos.Part06.classifying_ofLex",
    "Buffalo.Topos.Part06.yoneda_comp_inv_lex"
@@ -1213,7 +1298,7 @@
   "mathlib": [
    "Buffalo.Topos.Part03.presheafMorOp"
   ],
-  "note": "A morphism E → Ĉ gives a lex functor C → E; a lex φ : C → D gives D̂ → Ĉ. Diaconescu's equivalence for an arbitrary topos is not in Mathlib."
+  "note": "An equivalence of categories. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "ORG14LNb5gE-131",
@@ -1241,31 +1326,36 @@
   "key": "ORG14LNb5gE-325",
   "line": 958,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.lexEnvelope_universal",
    "Buffalo.Topos.Part06.coyoneda_fullyFaithful",
    "Buffalo.Topos.Part06.representable_isFinitelyPresentable"
   ],
   "mathlib": [],
-  "note": "C → Hom(C, Set)^op is fully faithful and the representables are finitely presentable; the free finite-limit completion is not in Mathlib."
+  "note": "Finite limits and universal property of the opposite of the category of finitely presented functors; full faithfulness was already proved (Buffalo.Topos.Part06.coyoneda_fullyFaithful)."
  },
  {
   "key": "ORG14LNb5gE-388",
   "line": 959,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.lexEnvelope_universal"
+  ],
   "mathlib": [],
-  "note": "Universal property of the free finite-limit completion; not in Mathlib."
+  "note": "An equivalence of categories."
  },
  {
   "key": "ORG14LNb5gE-454",
   "line": 960,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.envelopingTopos_universal"
+  ],
   "mathlib": [],
-  "note": "Needs the free finite-limit completion C̃ of C."
+  "note": "The universal property of the presheaf topos on the envelope under finite limits. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "ORG14LNb5gE-603",
@@ -1282,10 +1372,14 @@
   "key": "ORG14LNb5gE-736",
   "line": 963,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Envelope.subtoposSaturatedOrderIso",
+   "Buffalo.Topos.Envelope.subtopos_isLocal_iff",
+   "Buffalo.Topos.Envelope.IsSaturatedClass.isStableUnderLimitsOfShape"
+  ],
   "mathlib": [],
-  "note": "Subtopoi of a general topos and saturated families: Grothendieck topoi as such are not in Mathlib."
+  "note": "Saturated means: containing the isomorphisms, two out of three, stable under base change, local on the target; stability under finite limits follows. An order isomorphism, S corresponding to the arrows inverted by its inverse image functor. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "ORG14LNb5gE-801",
@@ -1320,15 +1414,16 @@
   "key": "ORG14LNb5gE-997",
   "line": 966,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.topologyOrderIso",
    "Buffalo.Topos.Part06.sheafSubtopos",
    "Buffalo.Topos.Part06.sheafSubtopos_isEmbedding"
   ],
   "mathlib": [
    "sheafificationAdjunction"
   ],
-  "note": "Sh(C, J) is a subtopos of Ĉ; injectivity and surjectivity of J ↦ Sh(C, J) are not formalised."
+  "note": "An order-reversing bijection with the subtopoi, taken as in lean-pool."
  },
  {
   "key": "ORG14LNb5gE-1059",
@@ -1336,26 +1431,28 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Topos.Envelope.isEmbedding_iff_isInducing",
    "Buffalo.Topos.Part06.opens_map_surjective_of_isInducing"
   ],
   "mathlib": [
    "Topology.IsInducing.isOpen_iff"
   ],
-  "note": "If f is inducing, O(Y) → O(X) is surjective; the topos-theoretic embedding is not formalised."
+  "note": "The criterion is proved in both directions. Not formalised: that not all subtopoi of Sh(Y) come from subspaces."
  },
  {
   "key": "ORG14LNb5gE-1124",
   "line": 968,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.factors_tfae",
    "Buffalo.Topos.Part06.factors_through_embedding"
   ],
   "mathlib": [
    "Functor.essImage.liftFunctor",
    "Adjunction.restrictFullyFaithful"
   ],
-  "note": "If f_* lands in the subtopos, f factors through it (inverse image i_* ⋙ f^*); the inverse-image formulation is not formalised."
+  "note": "The three conditions are equivalent. Topoi are categories of sheaves of sets on small sites."
  },
  {
   "key": "ORG14LNb5gE-1189",
@@ -1375,15 +1472,17 @@
   "key": "ORG14LNb5gE-1320",
   "line": 970,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Envelope.invertingSubtopos_inverts",
+   "Buffalo.Topos.Envelope.factors_invertingSubtopos_iff",
    "Buffalo.Topos.Part06.subtopos_eq_local",
    "Buffalo.Topos.Part06.inverted_eq_isLocal"
   ],
   "mathlib": [
    "ObjectProperty.isLocal_adj_unit_app"
   ],
-  "note": "Second half: a subtopos is the category of objects local for the arrows inverted by i^*. Existence of E[Σ^{-1}] as a subtopos is not formalised."
+  "note": "Existence and universal property among morphisms of topoi; the second clause was already proved (Buffalo.Topos.Part06.subtopos_eq_local)."
  },
  {
   "key": "ORG14LNb5gE-1382",
@@ -1391,11 +1490,12 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Topos.Envelope.finerTopologyOrderIso",
    "Buffalo.Topos.Part06.isSheaf_of_le"
   ],
   "mathlib": [
    "Presieve.isSheaf_of_le"
   ],
-  "note": "Finer topologies give smaller categories of sheaves; the bijection is not formalised."
+  "note": "The first clause, on topologies finer than J. The clause on subtheories is not formalised as a statement."
  }
 ]
