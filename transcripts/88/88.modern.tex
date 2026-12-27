@@ -77,6 +77,7 @@
 % the determination of the pi of page 15.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcription (#145): pp. 10-11, « le gpe fondamental mixte de (X, G) s'identifie à Gamma_{p,q} », read and no longer reconstructed; p. 11 margin « espace sphérique ».
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcription (#145): pp. 5, 13, 14, 15.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcription (#145): p. 10, (2) and (4); footnotes p. 13 on b), c) and the corollary for the types (1,2) and (infinity,2).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -411,9 +412,8 @@ standard} --- est déterminée à isomorphisme près par son type $(p, q)$, et
 tous les types sont atteints sauf $(1, p)$ et $(p, 1)$ pour $p \neq 2$. On
 note $(C_{p,q}, r_{p,q})$ la carte standard épinglée par un repère, définie à
 isomorphisme unique près dans la catégorie des cartes à isotopie
-près.\footnote{« Isotopique » est lu avec doute. La page écrit « correspondant à
-$(q,p)$ » avec les indices dans l'autre ordre, et biffe « homéomorphisme près »
-pour « isomorphisme près ».}
+près.\footnote{La page dit « à isom. unique près dans la catégorie isotopique des
+cartes », où « isom. unique » remplace « homéomorphisme » biffé.}
 \item[(3)] $\mathrm{Aut}(C_{p,q}) \simeq \widehat{\Gamma}/\langle \rho_{s}^{p},
 \rho_{f}^{q} \rangle = \Gamma_{p,q}$, le sous-groupe distingué engendré par
 $\rho_{s}^{p}$ et $\rho_{f}^{q}$ étant sous-entendu, et aucune relation n'étant
@@ -422,7 +422,8 @@ réflexions triangulaire étendu $[q, p]$, engendré par trois réflexions dont
 les produits deux à deux sont d'ordres $2$, $p$ et $q$ ; le nom n'est pas sur la
 page. Un second numéral cerclé, entre (3) et (4), est noirci.}
 \item[(4)] \textbf{Corollaire.} Pour une carte cellulaire complète connexe
-quasi-régulière $\mathcal{C}$ de type $(p,q)$, le groupe fondamental de sa
+quasi-régulière $\mathcal{C}$ de type $(p,q)$, le revêtement universel est une
+carte standard, et le groupe fondamental de sa
 surface s'identifie à un sous-groupe de $\Gamma_{p,q}$ ; si $\mathcal{C}$ est
 régulière et épinglée, de groupe d'automorphismes $G$, le groupe fondamental
 mixte de $(X, G)$ --- l'extension de $G$ par $\pi_1(X)$ --- s'identifie à
@@ -473,10 +474,18 @@ géodésique standard $(X_{0}, K_{0}, S_{0})$ ;
 \item[b)] entre deux cartes géodésiques standard, il y a dans chaque classe
 d'isotopie d'isomorphismes topologiques un unique isomorphisme qui soit une
 similitude --- donc une isométrie si les surfaces sont sphériques ou
-hyperboliques, et normalisées ;
+hyperboliques, et normalisées ;\footnote{Il faut écarter le type $(1,2)$, que la
+page 14 range parmi les sphériques : la carte y est un arc avec ses deux
+extrémités, et deux arcs de grand cercle de longueurs différentes donnent deux
+cartes géodésiques standard qu'aucune similitude n'échange. Vérifié en Lean
+(\texttt{p13\_similarity\_fails}). La remarque est de l'édition.}
 \item[c)] le groupe des automorphismes métriques d'une carte géodésique standard
 opère proprement sur la surface : c'est un sous-groupe discret du groupe des
-isométries.
+isométries.\footnote{Il faut écarter le type $(\infty,2)$, que la page 14 range
+parmi les euclidiens : le graphe est une famille de droites parallèles sans
+sommet, que toutes les translations le long de ces droites conservent, et le
+groupe n'est pas discret. Vérifié en Lean (\texttt{p13\_properly\_fails}). La
+remarque est de l'édition.}
 \end{enumerate}
 
 Une carte géodésique standard est \emph{normalisée} si, dans les cas sphérique
@@ -491,7 +500,9 @@ est de l'édition.}
 \textbf{Corollaire.} Le foncteur « oubli de la métrique » de la catégorie des cartes
 géodésiques standard normalisées --- les morphismes étant les isométries qui
 respectent la carte --- dans la catégorie des cartes standard est
-une équivalence de catégories. Épinglées, les cartes géodésiques standard
+une équivalence de catégories.\footnote{Aux deux types $(1,2)$ et $(\infty,2)$
+près, pour les raisons données en b) et c). La remarque est de l'édition.}
+Épinglées, les cartes géodésiques standard
 normalisées vivent canoniquement sur $S^{2}$, $\mathbb{R}^{2} = \mathbb{C}$ et
 $\mathbb{H}$ munis de leur repère habituel, et on les note encore
 $C_{p,q}$.
