@@ -112,11 +112,12 @@ p. 6, the schematic closure argument, for a quasi-compact `U` (91.4, `page6_clos
 `page6_closed_eq_cover`, GAP #541, *partial*: on `Spec B`, for `Y` closed). Condition R (p. 8) and the corollary of p. 9 for centralisers are stated in
 `OpenProblems.Findings.Folder91` (`SatisfiesConditionR`, and `CentraliserRepresentablePage9` with
 `G` locally noetherian as on the page; the earlier `CentraliserRepresentable` asks `S` locally
-noetherian instead, a stronger claim), not proved. In Cor. 3 of p. 11 the reading replaces
-« `f'` imm. » by « monomorphism » and gives the example `𝔾_m ⊔ {0} → 𝔸¹`; in Lean (GAP #439,
-`Folder91FlatFactorisation.lean`) it is of finite presentation, satisfies (ii) and admits no
-factorisation (i) or (i bis) with `f'` an immersion (`page11_not_i`, `page11_not_i_bis`): the
-statement as written fails for `𝔾_m ⊔ {0} → 𝔸¹` (91.19, *partial*, not counted *refuted*, § 5.2).
+noetherian instead, a stronger claim), not proved. Cor. 3 of p. 11 asks `f'` a
+monomorphism (« mon », read again on the facsimile on 27 December 2026; both transcriptions had
+« imm. »). In Lean (GAP #439, `Folder91FlatFactorisation.lean`) the example `𝔾_m ⊔ {0} → 𝔸¹` is of
+finite presentation and satisfies (ii), and (i) with `S' = X`; it admits no factorisation with
+`f'` an immersion (`page11_not_i`, `page11_not_i_bis`), which the page does not claim (91.19,
+*partial*).
 The first corollary of p. 13 already says « un mono de préschémas » (facsimile; our transcription
 first read « sous-préschéma »). The corollaries of pp. 8 and 13 do not ask `X` (resp. `G`) flat
 and seem to need it (a non-flat `G = ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, by hand, not in Lean);
@@ -237,7 +238,7 @@ hypothesis on `S`, turn on doubtful words (91.150, 91.152).
 | 91.16 | 11 | 8°, and the meaning (L) of the condition; margin N.B.: one may take `dim T = 1`, then `T_réd` the spectrum of a DVR | 91.13 | — | not formalised | The N.B. also asks `T` « irrédondant » and « `Ass 𝒪_T` réduit », both doubtful, with one word unread (question 1, 2). |
 | 91.17 | 11 | Cor. 1: O.K. if `f` proper | 91.13 | — | not formalised | |
 | 91.18 | 11 | Cor. 2: O.K. for `E = 𝒪_X`, `X` a group satisfying R | 91.10 | — | not formalised | |
-| 91.19 | 11–12 | Cor. 3: `f` of finite presentation; (i) `f = f' f''`, `f''` faithfully flat, `f'` imm.; (i bis) `f''` flat; (ii) `pr₁ : X ×_S X → X` flat — equivalent; the factorisation unique, `S'` of finite presentation | | `page11_not_i`, `page11_not_i_bis`, `page11_ii`, `page11_lofp` | partial | The statement as written fails for `𝔾_m ⊔ {0} → 𝔸¹` (GAP #439): over a field, `X = Spec(k[t, t⁻¹] × k[t]/(t)) → 𝔸¹` is of finite presentation, satisfies (ii) (`f` is a monomorphism, `page11_mono`, so `pr₁` is an isomorphism) and has no factorisation with `X → S'` flat and `S' → S` an immersion: neither (i) nor (i bis) as written. Not counted *refuted*: « imm » in (i), unflagged in both transcriptions and doubly underlined, is not certain to be his final word — Book I reads (i bis) « imm » or « mono », the « monom. » / « imm. » of p. 9 is unsettled, the proof of p. 12 gives a monomorphism and the next corollary (p. 13) says « mono ». With « monomorphism » (the reading) the example satisfies (i) with `S' = X`; (ii) ⇒ (i) in general and the uniqueness are not formalised. |
+| 91.19 | 11–12 | Cor. 3: `f` of finite presentation; (i) `f = f' f''`, `f''` faithfully flat, `f'` a monomorphism (« mon »); (i bis) `f''` flat; (ii) `pr₁ : X ×_S X → X` flat — equivalent; the factorisation unique, `S'` of finite presentation | | `page11_mono`, `page11_ii`, `page11_lofp` | partial | Only an example is in Lean (GAP #439): over a field, `X = Spec(k[t, t⁻¹] × k[t]/(t)) → 𝔸¹` is of finite presentation and a monomorphism, so (ii) holds and (i) holds with `S' = X`. It has no factorisation through an immersion (`page11_not_i`, `page11_not_i_bis`): these two concern the earlier reading « imm. », which the facsimile does not bear out (« mon » in (i) and (i bis), 27 December 2026), and not the page. (i bis) ⇒ (ii), the uniqueness and (ii) ⇒ (i) are not in Lean on main. |
 | 91.20 | 13 | Cor.: `P` formally principal homogeneous under `G`: `P → S` factors through a monomorphism `S' ↪ S` with `P → S'` faithfully flat, `S'` unique, of finite presentation | 91.19 | — | not formalised | The page says « un mono de préschémas » (facsimile and Book I; our transcription first read « sous-préschéma », corrected): nothing to correct. `G` flat seems needed and is not asked (`P = G = ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, by hand); not counted false (§ 5.2). |
 | 91.21 | 13 | Cor.: `u : G → H` of finite presentation with `N = Ker u` flat: `G/N` exists | 91.19 | — | not formalised | |
 | 91.22 | 15 | a) the subfunctor of `Hom_S(X, Y)` where it is unramified over `Hom_S(Z, Y)` is open: `M_v ⊗ k(s) → M_u ⊗ k(s)` surjective, open by Nakayama | `f, h` flat proper, `g` of finite type | — | not formalised | `M_u`, `M_v` of EGA III 7.7.6 are not in Mathlib. |
@@ -408,12 +409,8 @@ written as a programme); the title p. 123; the unfinished computation of p. 139.
    91.150, 91.152 and the finding `91-greenberg-rational-maps-constructible` wait for questions
    28, 29 and 31.
 2. **What is false, and what is not.** No statement is refuted. The Remarque of p. 48 is his own
-   negative statement, and the Lean confirms his example. Not counted false: Cor. 3 (i) of p. 11
-   (« `f'` imm. », where the reading puts « monomorphism »; the statement as written fails for
-   `𝔾_m ⊔ {0} → 𝔸¹`, in Lean since GAP #439, 91.19 *partial*: Book I reads (i bis) « imm » or
-   « mono », p. 9's « monom. » / « imm. » is unsettled, the proof of p. 12 gives a monomorphism
-   and the first corollary of p. 13 already says « mono », so « imm. » is not certain to be his
-   final word); the flatness that the
+   negative statement, and the Lean confirms his example. Cor. 3 (i) of p. 11
+   is not false either: the page has « mon », not « imm. » (91.19). Not counted false: the flatness that the
    corollaries of p. 8 (`X`) and p. 13 (`G`) leave implicit (counterexamples by hand with
    `ker(t : 𝔾_a → 𝔾_a)` over `k[t]`, not in Lean; on p. 9 he adds « plat » for `H`); `D(s) = n D'(s)` of p. 51, a
    slip that its own conclusion corrects (errata); the « (2) est cartésien » of p. 18, proved

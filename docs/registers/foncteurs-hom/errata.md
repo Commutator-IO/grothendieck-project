@@ -15,11 +15,11 @@ is refuted in Lean.
 | — | 72 | `W(T_i) → W(X_i) → X_i`. | — | `→ 𝔛_i`. |
 | — | 134 | Th. (iii): `𝒢_n^i → 𝒢_{n'}^i` « n'est pas un isomorphisme » for `n' ≥ n ≥ ∣i∣`; for `n' = n` it is the identity. | `page134_transition_not_iso` | `n' > n` (91.158). |
 
-Not counted false, and why: Cor. 3 (i) of p. 11 asks `f'` an immersion; the reading puts
-« monomorphism » and gives `𝔾_m ⊔ {0} → 𝔸¹`, which satisfies (ii) and has no factorisation (i)
-through an immersion — not refuted in Lean. The first corollary of p. 13 says « un mono de
+Not counted false, and why: Cor. 3 (i) of p. 11 asks `f'` a monomorphism (« mon », read again on the
+facsimile on 27 December 2026; both transcriptions had « imm. »). It is not contradicted: the example
+`𝔾_m ⊔ {0} → 𝔸¹` only shows that « immersion » would be too much. The first corollary of p. 13 says « un mono de
 préschémas » (facsimile; our transcription first read « sous-préschéma »), so nothing there needs
-the reading's change. The corollary of p. 8 (91.11) does not ask `X` flat, which the Theorem of
+a change. The corollary of p. 8 (91.11) does not ask `X` flat, which the Theorem of
 p. 4 assumes, and the first corollary of p. 13 (91.20) does not ask `G` flat; both seem to need
 it: with `G = ker(t : 𝔾_a → 𝔾_a) = Spec k[t, x]/(tx)` over `k[t]`, of finite presentation and not
 flat, `G` satisfies R and the locus `Y = X` for the unit section is the open `D(t)`, and `P = G`

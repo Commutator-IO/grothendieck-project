@@ -2840,12 +2840,12 @@ export const PROOFS: Proof[] = [
     folder: "91",
     batch: 1,
     page: "11",
-    name: "Corollaire 3: flat factorisation through an immersion",
+    name: "Corollaire 3: flat factorisation through a monomorphism",
     statement:
-      "For f : X → S of finite presentation, pr₁ : X ×_S X → X is flat iff f factors as a faithfully flat map followed by an immersion.",
+      "For f : X → S of finite presentation, pr₁ : X ×_S X → X is flat iff f factors as a faithfully flat map followed by a monomorphism.",
     found:
-      "False as written: for 𝔾_m ⊔ {0} → 𝔸¹ over a field, the projection is an isomorphism and there is no such factorisation. The proof on page 12 gives a monomorphism S′ → S, and « immersion » should read so.",
-    verdict: "false on the page",
+      "An example, which is the edition's: 𝔾_m ⊔ {0} → 𝔸¹ over a field is a monomorphism, so both conditions hold with S′ = X, and it has no such factorisation through an immersion. « Monomorphism » cannot be strengthened. The page has « mon »; an earlier version of this card, on the reading « imm. », called the statement false. The equivalence itself is not proved.",
+    verdict: "partly proved",
     lean: "lean/Grothendieck/AlgebraicGeometry/Folder91FlatFactorisation.lean",
     theorems: ["page11_mono", "page11_ii", "page11_not_i", "page11_not_i_bis"],
   },

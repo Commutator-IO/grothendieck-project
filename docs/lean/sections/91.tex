@@ -1,14 +1,14 @@
-\section[Cote 91 : factoriser un morphisme par un morphisme plat et une immersion]{Cote 91 : factoriser un morphisme par un morphisme plat et une immersion\protect\verifie[\leanblobmain]{AlgebraicGeometry/Folder91FlatFactorisation}}\label{sec:91}
+\section[Cote 91 : factoriser un morphisme par un morphisme plat et un monomorphisme]{Cote 91 : factoriser un morphisme par un morphisme plat et un monomorphisme\protect\verifie[\leanblobmain]{AlgebraicGeometry/Folder91FlatFactorisation}}\label{sec:91}
 
-\rubrique{Le feuillet} La page~11 de la cote 91 énonce un corollaire~3 sur un morphisme de présentation finie $f : X \to S$. Il dit équivalentes trois conditions : (i)~$f$ se factorise en $X \to S' \to S$, où $X \to S'$ est fidèlement plat et $S' \to S$ une immersion ; (i~bis)~la même chose avec $X \to S'$ plat ; (ii)~la première projection $X \times_S X \to X$ est plate (\lot{91}{1}{11}). Le mot \q{imm.} est souligné sur la page. La démonstration, page~12, ne construit qu'un monomorphisme $S' \to S$.
+\rubrique{Le feuillet} La page~11 de la cote 91 énonce un corollaire~3 sur un morphisme de présentation finie $f : X \to S$. Il dit équivalentes trois conditions : (i)~$f$ se factorise en $X \to S' \to S$, où $X \to S'$ est fidèlement plat et $S' \to S$ un monomorphisme ; (i~bis)~la même chose avec $X \to S'$ plat ; (ii)~la première projection $X \times_S X \to X$ est plate (\lot{91}{1}{11}). Le mot \q{mon} est souligné sur la page ; notre transcription lisait d'abord \q{imm.}, et une version antérieure de cette section donnait à tort le corollaire pour faux (relecture du 27~décembre 2026 sur le fac-similé, passe machine non vérifiée par un lecteur). On montre ici que \emph{monomorphisme} ne peut pas être remplacé par \emph{immersion}.
 
 \rubrique{Énoncés}
 
 \noindent\emph{L'idée.} Un monomorphisme peut réunir deux morceaux de $S$ en oubliant que l'un adhère à l'autre ; une immersion garde la topologie de $S$ et ne peut pas l'oublier.
 
 \begin{encadre}
-\begin{contrexemple}[Page 11, corollaire 3]\label{ctr:91-cor3}
-Soient $k$ un corps, $S = \mathbf A^1_k$ et $X = \mathbf G_m \sqcup \{0\}$. Le morphisme évident $f : X \to S$ est de présentation finie et vérifie (ii). Il ne vérifie ni (i) ni (i~bis).
+\begin{contrexemple}[Le corollaire 3 ne vaut pas avec une immersion]\label{ctr:91-cor3}
+Soient $k$ un corps, $S = \mathbf A^1_k$ et $X = \mathbf G_m \sqcup \{0\}$. Le morphisme évident $f : X \to S$ est de présentation finie et vérifie (ii). Il vérifie (i) avec $S' = X$. Il n'a aucune factorisation $X \to S' \to S$ où $X \to S'$ soit plat et $S' \to S$ une immersion.
 \end{contrexemple}
 \end{encadre}
 
@@ -24,13 +24,9 @@ Soient $k$ un corps, $S = \mathbf A^1_k$ et $X = \mathbf G_m \sqcup \{0\}$. Le m
 \end{center}
 
 \begin{proof}
-Le morphisme $k[t] \to k[t, t^{-1}] \times k[t]/(t)$ est un épimorphisme d'anneaux de présentation finie. Donc $f$ est un monomorphisme, la projection $X \times_S X \to X$ est un isomorphisme, et (ii) est vraie (\texttt{page11\_isEpi}, \texttt{page11\_mono}, \texttt{page11\_ii}).
+Le morphisme $k[t] \to k[t, t^{-1}] \times k[t]/(t)$ est un épimorphisme d'anneaux de présentation finie. Donc $f$ est un monomorphisme, la projection $X \times_S X \to X$ est un isomorphisme, et (i) et (ii) sont vraies (\texttt{page11\_isEpi}, \texttt{page11\_mono}, \texttt{page11\_ii}).
 
 Supposons que $f$ se factorise en $X \xrightarrow{g} S' \xrightarrow{h} S$, avec $g$ plat et $h$ une immersion. Soit $\eta$ le point générique de $\mathbf G_m$. Dans $S$, l'origine $f(0)$ est une spécialisation de $f(\eta)$, et une immersion reflète les spécialisations : $g(\eta)$ est une générisation de $g(0)$ dans $S'$. Un morphisme plat relève les générisations, donc $g(\eta)$ est l'image d'une générisation du point $0$ de $X$. Mais $0$ est isolé dans $X$ et n'a pas d'autre générisation que lui-même. On aurait $g(\eta) = g(0)$, donc $f(\eta) = f(0)$, ce qui est faux (\texttt{page11\_not\_i\_bis}, \texttt{page11\_not\_i}).
 \end{proof}
 
-\begin{remarque}
-Si l'on lit \emph{monomorphisme} à la place d'\emph{immersion}, l'exemple rentre dans l'ordre : $S' = X$ convient. C'est la forme que donne la lecture, et celle que la démonstration de la page~12 vise.
-\end{remarque}
-
-\rubrique{Non démontré ici} L'équivalence des trois conditions avec \emph{monomorphisme}, qui demande la représentabilité du quotient de $X$ par une relation d'équivalence plate. Les autres énoncés de la cote sont dans la partie sur les schémas en groupes.
+\rubrique{Non démontré ici} L'équivalence des trois conditions, qui demande la représentabilité du quotient de $X$ par une relation d'équivalence plate. Les autres énoncés de la cote sont dans la partie sur les schémas en groupes.
