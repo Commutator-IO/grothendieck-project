@@ -58,13 +58,13 @@ started in Lean, **ready**, **gap**, **suspect**.
 ### Totals
 
 Counted from the status table of chapter 1 (GAP #346 and #350, 23 December 2026, after the
-answers to the fresh-reader review; GAP #434, 26 December 2026, and #539, #540, #543, #546, 27 December 2026, step 3 of #347); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+answers to the fresh-reader review; GAP #434, 26 December 2026, and #539, #540, #543, #546, #548, 27 December 2026, step 3 of #347); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 72 | 46 | 5 | 1 | 67 | 69 | 3 | 0 | · | · | · | 191 |
-| **Total** | **46** | **5** | **1** | **67** | **69** | **3** | **0** | **·** | **·** | **·** | **191** |
+| 72 | 47 | 5 | 1 | 66 | 69 | 3 | 0 | · | · | · | 191 |
+| **Total** | **47** | **5** | **1** | **66** | **69** | **3** | **0** | **·** | **·** | **·** | **191** |
 
 ## Errata and review
 
