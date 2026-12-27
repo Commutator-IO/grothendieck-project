@@ -340,6 +340,17 @@ const DRAFTS: ArticleItem[] = [
   },
 ];
 
+/** General results first proved for a folder, then contributed to Lean Pool (pull requests of LeanPool/lean-pool). */
+const LEAN_POOL: { what: string; folder: string; pr: number; state: 'merged' | 'under review' }[] = [
+  { what: 'ComoduleReconstruction: comodule categories recover coalgebra maps, multiplications and braidings', folder: '10', pr: 1509, state: 'merged' },
+  { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folder: '29', pr: 1431, state: 'merged' },
+  { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folder: '74', pr: 1570, state: 'merged' },
+  { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folder: '93', pr: 1457, state: 'merged' },
+  { what: 'LinearAlgebraCombinatoricsAndAnalysis: a real matrix with a complex eigenvector has an invariant plane', folder: '123', pr: 1350, state: 'merged' },
+  { what: 'NumberTheoryToolkit: Chebotarev’s theorem on the minors of the prime Fourier matrix', folder: '123', pr: 1433, state: 'merged' },
+  { what: 'OrthogonalitySpaces: orthogonality spaces, complete ortholattices and the orthomodular law', folder: '156-9', pr: 1466, state: 'merged' },
+];
+
 const link = 'font-medium text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-brand-700';
 
 export function BuiltPage() {
@@ -391,6 +402,25 @@ export function BuiltPage() {
         <p className="mt-2 text-[12.5px] text-ink-500">
           Stars give our estimate of each draft's interest, from ★ to ★★★: what it adds that is new or solid, not how finished it is
         </p>
+
+        <section className="mt-16">
+          <H2 id="lean-pool">Given to Lean Pool</H2>
+          <P id="lean-pool-why" className="mt-2 max-w-[48em] text-[15px] leading-relaxed text-ink-700">
+            General results first proved for a folder of the archives, then moved to{' '}
+            <a href="https://github.com/LeanPool/lean-pool" className={link}>Lean Pool</a>, a shared library, where others can use them.
+          </P>
+          <ul className="mt-4 divide-y divide-ink-200 rounded-lg border border-ink-200 bg-white">
+            {LEAN_POOL.map((c) => (
+              <li key={c.pr} className="flex flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-3 text-[14px]">
+                <span className="min-w-0 flex-1 basis-[18rem] break-words text-ink-900">{c.what}</span>
+                <span className="whitespace-nowrap text-ink-500">
+                  from <a href={`/fonds/#${c.folder}`} className={link}>folder {c.folder}</a>
+                </span>
+                <a href={`https://github.com/LeanPool/lean-pool/pull/${c.pr}`} className={`${link} whitespace-nowrap`}>{c.state} &#8599;</a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="mt-16 max-w-[48em] text-[15px] leading-relaxed text-ink-700">
           <H2 id="reading-ega-sga">Reading EGA and SGA</H2>
