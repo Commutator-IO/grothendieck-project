@@ -157,12 +157,17 @@ reflexive, which the page needs for $\ll$ to be an order (its Corollaire 2) but 
 
 **4.41 — Cor (p. 49).** For disjoint $F$, $G$ and $F' \ll F$, $G' \ll G$: $F'$, $G'$ are disjoint
 and $F' \cup G' \ll F \cup G$; for subdivisions, $F' \cup G'$ subdivides $F \cup G$.
-**Lean:** `Depart4.cor_p49`, `Depart4.cor_p49_sd`, `Depart4.exists_glue_disj` in `Grothendieck/Order/Folder156_4Finish.lean`. Status:
-*partial*. Disjointness by C 5 (twice), and $F' \cup G' \ll F \cup G$ by gluing with C 7 (a
+**Lean:** `Depart4.cor_p49`, `Depart4.cor_p49_sd`, `Depart4.exists_glue_disj`,
+`Depart4.Glue.not_cor_p49_sd`, `Depart4.cor_p49_sd_union_false` in
+`Grothendieck/Order/Folder156_4Finish.lean`. Status: *corrected*. Disjointness by C 5 (twice), and $F' \cup G' \ll F \cup G$ by gluing with C 7 (a
 subdivision of $\emptyset$ is empty, by C 5). For subdivisions, the glued subdivision of $F \cup
 G$ contains $F' \cup G'$ and induces $F'$ and $G'$ (C 6); that it is $F' \cup G'$ itself is what
 the page draws from C 4 as first written (« $G' \cup (F \smallsetminus G)$ est une
-subdivision »), which the margin corrects; it is not derived from the corrected C 4. The page
+subdivision »), which the margin corrects; under the corrected C 4 it is false (divergence 12):
+in the contrée `Depart4.Glue` (C 1–C 7; three points $2 < 1$ and $0$, six figures, $\Sigma$ the
+function sending $\{2, 1\}$ to $\{2\}$ and fixing the others) $\{0\} \preccurlyeq \{0\}$ and
+$\{2\} \preccurlyeq \{2, 1\}$, the two figures being disjoint, but $\{0, 2\}$ is not a
+subdivision of $\{0, 2, 1\}$. The corrected form is the glued subdivision above. The page
 writes $G' \ll F$ for $G' \ll G$.
 
 **4.6 — Proposition (p. 50).** For $G \le F$ and $F' \ll F$,
@@ -491,7 +496,7 @@ it, so a) fails. 156-6 p. 45 turns it into the axiom At 8.
 | 4.38 | 41 | Cor. 1 | third start | — | not formalised | Lieux and open shadows not encoded. |
 | 4.39 | 43 | Cor | third start | — | not formalised | Open shadows not encoded. |
 | 4.40 | 47 | Cor. 1 | C 4 (corrected) | `Depart4.cor1_p47` | proved | The first clause of the corrected C 4. |
-| 4.41 | 49 | Cor | C 5, C 7 | `Depart4.cor_p49`, `Depart4.cor_p49_sd` | partial | Disjointness and `F' ∪ G' ≪ F ∪ G` proved; `F' ∪ G'` itself a subdivision rests on C 4 as first written, not derived. |
+| 4.41 | 49 | Cor | C 5, C 7 | `Depart4.cor_p49`, `Depart4.cor_p49_sd`, `Depart4.Glue.not_cor_p49_sd` | corrected | Disjointness and `F' ∪ G' ≪ F ∪ G` proved; `F' ∪ G'` itself a subdivision rests on C 4 as first written and is false under the corrected C 4 (`Glue`); a glued subdivision contains it and induces `F'`, `G'`. |
 | 4.42 | 50 | Cor | C 3, C 6, C 7 | `Depart4.cor_p50` | proved | From the uniqueness in C 7. |
 | 4.43 | 53 | Corollaire | C 1 | `Depart5.cor_p53` | proved | Least figure, the supremum of `∅`. |
 | 4.44 | 58 | Cor (margin) | C 3 | `Depart5.cor_p58_compat` | proved | Compatible iff strata pairwise compatible. |
@@ -538,3 +543,9 @@ it, so a) fails. 156-6 p. 45 turns it into the axiom At 8.
     of $F'$ cover $\mathcal{L}_{F'}$, which no axiom Cont 1–Cont 8 states; not formalised. Nor is
     the Remarque (ii), (iii) of pp. 84–85. The Proposition of pp. 62–63 (4.11) is now proved
     under sup-primeness (`Depart5.prop_p62`).
+12. **False** (4.41, p. 49), under C 1–C 7 with C 4 corrected. For subdivisions $F' \preccurlyeq
+    F$, $G' \preccurlyeq G$ of disjoint figures, $F' \cup G'$ need not subdivide $F \cup G$
+    (`Depart4.Glue.not_cor_p49_sd`, `Depart4.cor_p49_sd_union_false`); the page draws it from C 4
+    as first written, which fails in `Glue`. A subdivision of $F \cup G$ containing $F' \cup G'$
+    and inducing $F'$, $G'$ exists (`Depart4.cor_p49_sd`). Found by an exhaustive search over
+    posets of at most three points with $\Sigma$ a function; none on two points.
