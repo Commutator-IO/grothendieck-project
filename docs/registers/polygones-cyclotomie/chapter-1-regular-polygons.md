@@ -11,7 +11,7 @@ GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Fol
 #423), `Folder78Invariants.lean` (pp. 65–73, GAP #419, #423), `Folder78Contours.lean` (pp. 54–61,
 GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455),
 `Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472), `Folder78Psi.lean`
-(pp. 12–15, 34–36, 42–44, GAP #482);
+(pp. 12–15, 34–36, 42–44, GAP #482), `Folder78Pinned.lean` (pp. 13–16, 24, 52, GAP #492);
 `Grothendieck/Geometry/Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -165,16 +165,16 @@ Status: *proved*. Answered on pp. 111–112: in the frame `(s, us, u⁻¹s)` of 
 Status: *proved*. GAP #482: for a regular `n`-gon, the affinities inducing an automorphism of `(S, ω)` form a subgroup `Γ ⊂ Aff(E)` (`affGroup`), isomorphic to `Aut(S, ω)` by restriction (`affEquiv`) and to `D_n` (`autEquiv`, `u ↦ r 1`, a reflection fixing a vertex `↦ sr 0`; not canonical); `S` is an orbit (`page12`); `ω^(r)`, `(r, n) = 1`, has the same group, and `ω^(r) ≠ ω` unless `r ≡ ±1` (`page13`).
 
 **78.19 — (6)–(9) (p. 13–14).** Conditions (6)–(9) on `(Γ, ω, S)` suffice to recover a regular polygon.
-**Lean:** none.
-Status: *ready*. His justification is partly illegible; the reading gives the argument.
+**Lean:** `Grothendieck.Folder78Pinned.page14`, `Grothendieck.Folder78Pinned.isRegular`, `Grothendieck.Folder78Pinned.eq_of_induces`.
+Status: *proved*. GAP #492: `Γ ⊂ Aff(E)` with `u, σ ∈ Γ`, (6) `Γ = ⟨u⟩ ∪ σ⟨u⟩`, `σ² = 1`, `σuσ⁻¹ = u⁻¹`, (7) `u` of order `n`, (8), (9) the orbit `S = {uʲ s₀}` not in a line, and c) `S` stable under `Γ`: the vertices `uʲ s₀`, `j ∈ ℤ/n`, with `ω`, form a regular `n`-gon with vertex set `S`, and `Γ` is exactly its group (`page14`). The argument: a conjugate `u^{−m}σ` of `σ` fixes `s₀` (`isRegular`, `eq_of_induces`). In the plane (8) follows from (7) and (9).
 
 **78.20 — (10) (p. 15).** `S` is a `Γ`-orbit iff some `σ_{s₀} ≠ 1` in `Γ` fixes `s₀`; it is unique a posteriori.
 **Lean:** `Grothendieck.Folder78Psi.orbit_iff`.
 Status: *proved*. GAP #482: for `Γ⁰ = ⟨u⟩` of index `2` in `Γ`, the elements outside `Γ⁰` inverting `u` ((6)), and `S = Γ⁰s₀` a `Γ⁰`-torsor ((8), c')), `S` is `Γ`-stable iff some `σ ≠ 1` of `Γ` fixes `s₀`, and such a `σ` is unique (`orbit_iff`); for an abstract action of `Γ`.
 
 **78.21 — Prop 2 (p. 16).** A pinned regular `n`-gon in `E` is a pair `(φ, s₀)`, `φ : D_n → Aff(E)`, `σ s₀ = s₀`, `s₀, us₀, u²s₀` not aligned, `φ` faithful, `u` unimodular. *Assumes:* `n ≥ 3`.
-**Lean:** none.
-Status: *ready*. A restatement of the definitions.
+**Lean:** `Grothendieck.Folder78Pinned.prop2`, `Grothendieck.Folder78Pinned.prop2_converse`.
+Status: *proved*. GAP #492: from `(φ, s₀)` (`φ : D_n → Aff(E)` faithful, `σ s₀ = s₀`, `s₀, us₀, u²s₀` not aligned) to a regular `n`-gon pinned at `s₀`, unimodular iff `u` is (`prop2`, `n ≥ 3` follows); conversely a regular polygon pinned at a vertex gives such a `φ` (`prop2_converse`, through `Folder78Psi.autEquiv`, `affEquiv`).
 
 **78.22 — « on verra » (p. 16–17).** `σ` and `σ'` are reflections with distinct lines; the admissible `s₀` form a torsor under the commutant `𝔊` of `φ(Γ)`.
 **Lean:** `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.fixed_σ1_iff`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff`.
@@ -209,8 +209,8 @@ Status: *corrected*. As written false (both transcriptions): for the triangle th
 Status: *proved*. For every regular realisation (`IsRealisation.zpow_mul_ne_one`, GAP #455): the reflections are the `uⁿσ₁`; if one acted trivially, `uⁿ = σ₁` would fix `s₀`, so `uⁿ = id` by Prop 4 (a) and `σ₁ = id`, against `s₁ ≠ s₋₁`. Not his argument (it reverses the circular orders). Universal realisation: `reflection_ne_one`.
 
 **78.30 — Cor 2 (p. 24).** In (c), `(φ', s₀)` defines a pinned `n'`-gon.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Pinned.cor2`.
+Status: *proved*. GAP #492: `φ : D_n → Aff(E)` not necessarily faithful, `σ s₀ = s₀`, `s₀, us₀, u²s₀` not aligned: the order `n'` of `u` in `Aff(E)` divides `n`, `n' ≥ 3`, and `(φ', s₀)` is a pinned regular `n'`-gon (`cor2`); stated with the vertices `uʲ s₀`, `j ∈ ℤ/n'`, rather than through a factorisation `D_n → D_{n'}`.
 
 **78.31 — Scholie (p. 24).** `(φ, s₀)` is a geometric realisation of `Π₀(n)` that is a `d`-sheeted covering of that of `Π₀(n')`.
 **Lean:** none.
@@ -314,8 +314,8 @@ Status: *ready*.
 Status: *not formalised*. Classical Euclidean geometry.
 
 **78.56 — choice of definition (p. 52).** Without a metric: the metric is recovered up to homothety, sometimes degenerate; all triangles and all parallelograms are regular; the degenerate cases are « les seuls cas vraiment nouveaux ».
-**Lean:** none.
-Status: *ready*. Triangles: `α = −1`; parallelograms: `α = 0`; degenerate metric: `α = ±2` (rows 78.96–78.97).
+**Lean:** `Grothendieck.Folder78Pinned.triangle_isRegular`, `Grothendieck.Folder78Pinned.parallelogram_isRegular`, `Grothendieck.Folder78Pinned.IsRegular.map`.
+Status: *partial*. GAP #492: every triangle (type `α = −1`) and every parallelogram (type `α = 0`) of an affine plane is a regular polygon (`triangle_isRegular`, `parallelogram_isRegular`). The recovery of the metric up to homothety and its degenerate cases `α = ±2` (rows 78.96–78.97) are not in Lean.
 
 **78.57 — Prop (p. 55).** Contours ≃ `𝔊₁`-sets on which `σ₀`, `σ₁` act without fixed point and `σ₀x ≠ σ₁x` (« tautologie »).
 **Lean:** `Grothendieck.Folder78Contours.admissible_iff`.
@@ -651,9 +651,9 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.16 | 11 | Scholie |  | `Grothendieck.Folder78Flags.scholie` | proved | From Cor 2 (#423): if `P ≅ P'`, for flags `r` of `P` and `r'` of `P'` there is exactly one isomorphism carrying `r` to `r'`. That the classes of pinned and unpinned polygons correspond is immediate and not stated apart. |
 | 78.17 | 11 | NB, question |  | `Grothendieck.Folder78.vertex`, `Grothendieck.Folder78.u_zpow_apply`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex` | proved | Every finite unimodular regular polygon has `s_n = (F_nF_{n+1}(α), F_{n−1}F_n(α))` in the frame of a vertex (#455). |
 | 78.18 | 12–13 | (1)–(5) |  | `Grothendieck.Folder78Psi.page12`, `Grothendieck.Folder78Psi.page13`, `Grothendieck.Folder78Psi.autEquiv`, `Grothendieck.Folder78Psi.affEquiv` | proved | `Γ ≅ Aut(S, ω) ≅ D_n`, `S` an orbit, same group for `ω^(r)` (#482). |
-| 78.19 | 13–14 | (6)–(9) |  | — | ready | His justification is partly illegible; the reading gives the argument. |
+| 78.19 | 13–14 | (6)–(9) |  | `Grothendieck.Folder78Pinned.page14`, `Grothendieck.Folder78Pinned.isRegular`, `Grothendieck.Folder78Pinned.eq_of_induces` | proved | `page14` (#492): regular, vertex set `S`, group `Γ`; (8) follows from (7), (9) in the plane. |
 | 78.20 | 15 | (10) |  | `Grothendieck.Folder78Psi.orbit_iff` | proved | `orbit_iff` (#482), with uniqueness. |
-| 78.21 | 16 | Prop 2 | `n ≥ 3` | — | ready | A restatement of the definitions. |
+| 78.21 | 16 | Prop 2 | `n ≥ 3` | `Grothendieck.Folder78Pinned.prop2`, `Grothendieck.Folder78Pinned.prop2_converse` | proved | `prop2`, `prop2_converse` (#492). |
 | 78.22 | 16–17 | « on verra » |  | `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.fixed_σ1_iff`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff` | partial | In the universal coordinates: the lines `2x − αy = 1` and `x = y`; the torsor statement is not in Lean. |
 | 78.23 | 18–19 | Prop 3 | `σ, σ'` reflections, distinct lines | `Grothendieck.Folder78Polygons.existsUnique_centre_iff`, `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`, `Grothendieck.Folder78Programme.prop3_centre`, `Grothendieck.Folder78Programme.prop3_parallel`, `Grothendieck.Folder78Programme.prop3_torsor` | proved | For every unimodular realisation (#472): `k*` (homotheties of centre `c`) if `α ≠ 2`, translations `T` if `α = 2`, `D*_σ` a torsor; by computation in coordinates. |
 | 78.24 | 20 | Cor 1 |  | — | not formalised | Page writes `□` for `D_n`. |
@@ -662,7 +662,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.27 | 22 | Prop 4 (b) | (13) | — | reading to check | As read, `d = n` is not excluded (and `u^n s₀ = s₀` always); ours notes an unread sign under `ℕ*` (perhaps « `d ≠ n` »), Book IV has none; the facsimile does not decide at our resolution. |
 | 78.28 | 22–23 | Prop 4 (c) | (13) | `Grothendieck.Folder78Faithful.prop4c_fails`, `Grothendieck.Folder78Faithful.order_facts` | corrected | As written false (both transcriptions): for the triangle the kernel is `3ℤ`, `d = 3`, `n/d = 1`. |
 | 78.29 | 24 | Cor 1 |  | `Grothendieck.Folder78Faithful.reflection_ne_one`, `Grothendieck.Folder78Realisations.IsRealisation.zpow_mul_ne_one` | proved | For every regular realisation (#455), through Prop 4 (a); not his argument (it reverses the circular orders). |
-| 78.30 | 24 | Cor 2 |  | — | ready |  |
+| 78.30 | 24 | Cor 2 |  | `Grothendieck.Folder78Pinned.cor2` | proved | `cor2` (#492). |
 | 78.31 | 24 | Scholie |  | — | not formalised | No morphisms of combinatorial polygons in Lean (he notes the gap himself, p. |
 | 78.32 | 27 | (15) |  | `Grothendieck.Folder78Polygons.page27_fails`, `Grothendieck.Folder78Polygons.faithful_of_prime_or_four`, `Grothendieck.Folder78Polygons.exists_not_faithful` | corrected | False at `n = 6`: `α = −1`, the triangle traversed twice (and the square twice at `n = 8`). |
 | 78.33 | 29–30 | (17)–(22), Prop 5 |  | `Grothendieck.Folder78Polygons.σ0_sq_iff`, `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.IsRealisation`, `Grothendieck.Folder78Realisations.prop83`, `Grothendieck.Folder78Programme.homEquiv`, `Grothendieck.Folder78Programme.equivariantEquiv`, `Grothendieck.Folder78Programme.prop5` | proved | `homEquiv`, `equivariantEquiv`, `prop5` (#472): the realisations `(φ_Γ, φ_S)` of `Π₀(∞)` correspond to the triples. |
@@ -688,7 +688,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.53 | 47–48 | b), c) |  | `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder85Factorisation.Psi_four` | partial | Questions. |
 | 78.54 | 50 | réalisation fidèle |  | — | ready |  |
 | 78.55 | 51 | metric viewpoint |  | — | not formalised | Classical Euclidean geometry. |
-| 78.56 | 52 | choice of definition |  | — | ready | Triangles: `α = −1`; parallelograms: `α = 0`; degenerate metric: `α = ±2` (rows 78.96–78.97). |
+| 78.56 | 52 | choice of definition |  | `Grothendieck.Folder78Pinned.triangle_isRegular`, `Grothendieck.Folder78Pinned.parallelogram_isRegular`, `Grothendieck.Folder78Pinned.IsRegular.map` | partial | Triangles (`α = −1`) and parallelograms (`α = 0`) regular (#492); the metric recovery not in Lean. |
 | 78.57 | 55 | Prop |  | `Grothendieck.Folder78Contours.admissible_iff` | partial | The contours are taken on the `𝔊₁`-set side (#431): `𝔊₁ = D_∞` is mathlib's `DihedralGroup 0`, `σ = σ₁`, `u = σ₁σ₀`, a contour an admissible `𝔊₁`-set (`Admissible`); the page's transcription of the conditions as `Card {x, σx, ux} = 3` is proved (`admissible_iff`). Not formalised: the equivalence of categories itself (contours `(S, A, R)` ⟶ admissible `𝔊₁`-sets), « une tautologie ». |
 | 78.58 | 56 | Cor |  | `Grothendieck.Folder78Contours.subgroup_iff`, `Grothendieck.Folder78Contours.stabilizer_eq`, `Grothendieck.Folder78Contours.admissible_Pi` | proved | His proof (conjugates of `u^mσ`). In Lean (#431): the subgroups of `D_∞` no conjugate of which contains `σ`, `u` or `σu` are the `⟨uⁿ⟩`, `n ≠ 1`, `n = 0` standing for `n = ∞` (`subgroup_iff`); every stabiliser of an admissible `𝔊₁`-set is one of them (`stabilizer_eq`), and `Π_n = D_∞/⟨uⁿ⟩` is admissible (`admissible_Pi`). |
 | 78.59 | 57 | Cor 2 |  | `Grothendieck.Folder78Contours.cor2`, `Grothendieck.Folder78Contours.existsUnique_iso`, `Grothendieck.Folder78Contours.stabilizer_normal` | proved | For transitive admissible `𝔊₁`-sets `Π ≅ Π'` and a flag `r` of `Π` (#431): `φ ↦ φ(r)` is a bijection from the equivariant bijections onto the flags of `Π'` (`cor2`). The « théorème sur les espaces homogènes réguliers »: two flags with the same stabiliser are exchanged by a unique isomorphism (`existsUnique_iso`), and the stabilisers are normal (`stabilizer_normal`). |
