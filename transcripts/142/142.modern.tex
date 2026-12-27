@@ -71,11 +71,10 @@
 %     cross-caps; « genre 2 » is its first rational Betti number.
 %   - p. 51: the incisions of Sigma~_eps are the d^{eps'} (as drawn), and the
 %     arcs b_j are equatorial (the page writes supp c_j).
-%   - p. 54: tau_inf(l_inf) = l_0 l_1 (page 23), not l_0^-1 l_inf^-1 l_0;
-%     Pi~_{0,3} is PGL_2(Z) (as page 53 writes), not SL_2(Z).
+%   - p. 23: rho^-1 = eps_0 sigma_inf does not agree with eps_0^2 = l_0 and
+%     l_inf l_1 l_0 = 1; p. 54 has eps_0 = sigma_inf rho, which does.
+%   - p. 54: Pi~_{0,3} is PGL_2(Z) (as page 53 writes), not SL_2(Z).
 %   - p. 55: with Sigma oriented, 3 resp. 2 épinglages, not « trois resp. ».
-%   - pp. 35-36, (60)/(63): alpha' = zeta' rho(zeta')^-1, as the derivation of
-%     p. 35 and (78) of p. 40 give, not rho^-1.
 %   - p. 74, (26): the transition iso goes pi_alpha -> pi_beta.
 %   - pp. 75-76: the subdivision argument needs K-points everywhere; the
 %     correct statement is Brown's groupoid van Kampen theorem, which is the
@@ -106,6 +105,7 @@
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145): p. 85 quoted as read; p. 89, I = f^-1(I_0) ∩ C(K) with I -> I_0 surjective as a hypothesis (was f^-1(I_0) ⊂ C(K)); p. 97, the second necessary condition, equal cardinals of the fibres of (51), added.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145), pp. 69-83, 91-93: p. 72 « le cas injectif » (was « la conjugaison »); p. 70 quoted as read; pp. 92-93, the lemma assumes the covering connected (margin of p. 92), and the remark on outer automorphisms added.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145), pp. 114-120: (9) of p. 114 is the same arc in the opposite direction (not an arc around a vertex); (16) of p. 117 without the struck exponent -1, checked as a loop; (15) with the prime on the second Lambda.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145): (63) without a correction, and its right margin; (32) of p. 53; pp. 54 and 57; a footnote on (9) of p. 23.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -698,7 +698,14 @@ Avec $\tilde b_i^{\omega} = a^{\omega'}_{\omega' i} b_i^{\omega}$, la relation
 \[
 (8)\qquad \tilde b^{\omega}_{\omega^2 i}\, \tilde b^{\omega}_{\omega i}\, \tilde b_i^{\omega} = 1 ,
 \]
-et $\tilde b$ transporte par $\rho^{-1}$ (9).
+et $\tilde b$ transporte par $\rho^{-1}$ (9)\footnote{La page 23 écrit
+$\rho^{-1} = \varepsilon_0\sigma_\infty$. Cela ne va pas avec $l_\infty l_1 l_0
+= 1$ et $\varepsilon_0^2 = \mathrm{int}(l_0)$ : on trouverait
+$\mathrm{int}(l_0^{-1})$. Les formules de la page s'accordent toutes si la
+relation entre les lacets est $l_0 l_1 l_\infty = 1$ ; avec $l_\infty l_1 l_0 =
+1$ il faut $\varepsilon_0 = \sigma_\infty\rho$, comme à la page 54. Vérifié en
+Lean (\texttt{p23\_fails}, \texttt{p23\_other\_order}). La remarque est de
+l'édition.}.
 
 Un automorphisme $u$ du complété $\widehat{\mathrm{I}}_J$ commutant à
 $\mathfrak{S}_J$, fixant les sommets et respectant les sous-groupoïdes
@@ -864,16 +871,21 @@ lacets}}
 (63)\qquad \boxed{\ \beta' = \alpha'\, \sigma_\infty(\lambda), \qquad \alpha' = \zeta'\, \rho(\zeta')^{-1}, \qquad \beta' = \eta\, \sigma_\infty(\eta)^{-1}\ }
 \]
 avec $\sigma_\infty(\lambda) = l_1^{\gamma}$ quand $\lambda =
-l_0^{\gamma}$, dans la forme qu'on retient ici\footnote{La page écrit, en (60) et (63),
-$\alpha' = \zeta'\rho^{-1}(\zeta')^{-1}$, l'exposant de $\rho$ étant surchargé
-et lu $-1$. Mais la dérivation qu'elle donne à la page 35 — (25\,bis) passé
+l_0^{\gamma}$\footnote{En (60) et (63) la page avait d'abord écrit
+$\zeta'\rho^{-1}(\zeta')^{-1}$ ; l'exposant de $\rho$ est biffé. La dérivation
+de la page 35 — (25\,bis) passé
 aux inverses, $\alpha' = \eta\,\rho(\tilde\alpha')\,\rho(\eta)^{-1}$, puis
-$\rho(\tilde\alpha') = \zeta\rho(\zeta)^{-1}$ — aboutit à
-$\alpha' = (\eta\zeta)\,\rho(\eta\zeta)^{-1}$, et c'est ce que réécrit (78) à
-la page 40. C'est aussi la forme qui donne la relation « habituelle »
-$\alpha'\rho(\alpha')\rho^2(\alpha') = 1$ par télescopage. On l'adopte. Les
+$\rho(\tilde\alpha') = \zeta\rho(\zeta)^{-1}$ — donne bien
+$\alpha' = (\eta\zeta)\,\rho(\eta\zeta)^{-1}$, que réécrit (78) à
+la page 40, et la relation « habituelle »
+$\alpha'\rho(\alpha')\rho^2(\alpha') = 1$ en suit par télescopage. Les
 autres pas de (57) à (63) ont été vérifiés ; la formule (25\,bis), qui dépend
-des conventions perdues, est reprise de la page.}.
+des conventions perdues, est reprise de la page.}. La marge ajoute que
+l'ensemble des solutions est stable par $\zeta' \mapsto l_0^{n}\zeta'$, $\eta
+\mapsto l_0^{n}\eta$, c'est-à-dire $\alpha' \mapsto l_0^{n}\alpha' l_1^{-n}$,
+$\beta' \mapsto l_0^{n}\beta' l_1^{-n}$\footnote{C'est juste quand $\lambda$
+commute à $l_0$, par exemple $\lambda = l_0^{\gamma}$, puisque $\rho(l_0) =
+\sigma_\infty(l_0) = l_1$ ; vérifié en Lean (\texttt{equation\_translate}).}.
 
 Les quantités $\alpha', \beta', \zeta'$ ont été introduites « par le pur
 calcul », comme donnant les formules les plus sympathiques ; il leur donne
@@ -914,8 +926,7 @@ tandis que ceux de $\mathrm{II}$ correspondent aux $(\lambda, \eta)$ — « donc
 $\alpha'$ inutile ! » — avec $\beta' = \eta\sigma_\infty(\eta)^{-1} =
 \alpha'\sigma_\infty(\lambda)$ et $\alpha'\rho(\alpha')\rho^2(\alpha') = 1$
 (70$'$)\footnote{Les deux formes de la seconde ligne de (70) sont équivalentes
-($\sigma_\infty$ est involutif) ; vérifié. Même remarque qu'en (63) sur
-l'exposant de $\rho$.}. Les pages 39 à 41 explicitent le cas de
+($\sigma_\infty$ est involutif) ; vérifié.}. Les pages 39 à 41 explicitent le cas de
 $\mathrm{VII}$, présenté par les chemins $\tilde d_i^{\omega} : P^{\omega} \to
 R_i^{\omega}$, $\tilde d_i'^{\omega} : P^{\omega} \to R_i^{\omega'}$ et les
 $a_i^{\omega}$, avec deux familles de relations (72), dont trois seulement
@@ -1093,7 +1104,7 @@ On repère tout par le groupe standard
 — le groupe fondamental équivariant, formé des couples d'une symétrie et d'un
 chemin de $P^{+}$ à son image, celui de la page 14 du dossier 141 —, avec
 \[
-\widetilde\Pi_{0,3} = \langle\, \rho, \sigma_\infty, \tilde\sigma_\infty \mid \rho^3 = \sigma_\infty^2 = \tilde\sigma_\infty^2 = 1,\ \sigma_\infty\rho\,\sigma_\infty^{-1} = \rho^{-1},\ (\sigma_\infty\tilde\sigma_\infty)^2 = 1 \,\rangle
+\widetilde\Pi_{0,3} = \langle\, \rho, \sigma_\infty, \tilde\sigma_\infty \mid \rho^3 = \sigma_\infty^2 = \tilde\sigma_\infty^2 = 1,\ \tilde\sigma_\infty\rho\,\tilde\sigma_\infty^{-1} = \rho^{-1},\ (\sigma_\infty\tilde\sigma_\infty)^2 = 1 \,\rangle
 \]
 \[
 \simeq GL(2, \mathbb{Z})/\{\pm 1\} = PGL_2(\mathbb{Z}) .
@@ -1115,14 +1126,11 @@ $PGL_2(\mathbb{Z})$.}. Le « formulaire familier » (33) :
 l_i = \varepsilon_i^2, \qquad l_\infty l_1 l_0 = 1, \qquad \rho(l_i) = l_{\rho(i)},
 \]
 avec les valeurs de $\sigma_\infty$, $\tilde\sigma_\infty$, $\tau_\infty$ sur les
-$l_i$ données dans les conventions\footnote{La page 54 donne
-$\tau_\infty(l_\infty) = l_0^{-1}l_\infty^{-1}l_0$ (lecture douteuse) ; les
-valeurs $\tau_\infty(l_0) = l_0^{-1}$, $\tau_\infty(l_1) = l_1^{-1}$, qui sont
-sûres, imposent $\tau_\infty(l_\infty) = l_0 l_1 = l_0\, l_\infty^{-1}\,
-l_0^{-1}$, comme l'écrit la page 23. Les $\varepsilon_i$ sont les éléments
+$l_i$ données dans les conventions\footnote{Les
+$\varepsilon_i$ sont les éléments
 paraboliques de $\widetilde\Pi_{0,3}$ que le dossier 145 appelle racines
-quasi-carrées ; la lecture $\varepsilon_0 = \sigma_\infty\rho$ est douteuse,
-mais elle s'accorde avec celle de 145, $\varepsilon_1 = \sigma_0\rho$, par
+quasi-carrées ; la définition $\varepsilon_0 = \sigma_\infty\rho$ donne bien
+$l_\infty l_1 l_0 = 1$, et elle s'accorde avec celle de 145, $\varepsilon_1 = \sigma_0\rho$, par
 conjugaison par $\rho$.}.
 
 \emph{Épinglages.} Un \emph{repère} de la situation est un élément
@@ -1150,7 +1158,7 @@ même $\varepsilon$, et
 \[
 (39)\qquad \psi_{r g_0} = \psi_r \circ \pi_1(g_0; P^{+}), \qquad
 \psi_\varepsilon^{\omega i, \omega} = \psi_\varepsilon^{i,\omega} \circ \rho, \qquad
-\psi_\varepsilon^{\omega' i, \omega'} = \psi_\varepsilon^{i,\omega} \circ \tilde\sigma_\infty ,
+\psi_\varepsilon^{i, \omega'} = \psi_\varepsilon^{i,\omega} \circ \tilde\sigma_\infty ,
 \]
 $\rho$ s'interprétant comme la rotation d'un tiers de tour autour de l'axe
 polaire, $\tilde\sigma_i$ comme la symétrie par rapport au méridien de $Q_i$.
