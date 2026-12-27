@@ -37,6 +37,7 @@ are already found and checked in the modernised reading.
 | 62.99 | 62, 72 | (5) `sn(z + 2ω₂) = sn z`, against the next sentence. Doubtful on the facsimile: a short stroke touching the `s` may be the sign. | `p72_period_fails` | `−sn z` (`p72_period_corrected`). |
 | 62.113 | 62, 80 | (8) `ζ = u⁻¹ − (c₂/3)u³ − ⋯` (index overwritten). | — | `c₁/3` (`p80_zeta`). |
 | 62.116 | 62, 82 | (16) `e^{2ηᵢ(u+ωᵢ)+2iπ}`. | `p82_sigma_page_false` | `+iπ`, as (26) (`p82_sigma_corrected`). |
+| 62.121 | 62, 84 | `Aₙ₊₁ = −hⁿAₙ`, `h = e^{iπω₂/ω₁}`, for the Fourier coefficients of `σ` (the exponent is clear on the facsimile). | `p84_recurrence_exponent_fails` | `Aₙ₊₁ = −h²ⁿAₙ` (`p84_recurrence`). |
 | 62.127 | 62, 86 | (8) without the factor `t`, read with a product before the ratio (the sign looks like a `+`): the formula as read fails at `t = i`, where the ratio is 1 and (10) gives `i`, with `Θ(½\|i) > 0`. | `p86_eq8_fails` (= `p86_eq8_false`) | The ratio times `t` (`p86_eq8_corrected`, from (10) and (11)). |
 | 62.130 | 62, 88 | « si donc `Re T ≯ 1`, alors on a `Re 1/T > 1` [ou `Re T > 1`] » (« on a » uncertain, the alternative added): as written it fails for complex `T`, e.g. `T = ½ + 10i`. | `p88_reduction_fails` (= `p88_reduction_false`) | True for real `T > 0` (`p88_reduction_real`). |
 | 62.131 | 62, 88 | The cosine form of `Θ₂` without `(−1)ⁿ` (so on the page, per the transcription): false at `v = 0`, `t = i`. | `p88_Θ₂_page_false` | `1 + 2Σ(−1)ⁿ e^{n²iπt} cos 2nπv` (`p88_Θ₂_cos`). |
