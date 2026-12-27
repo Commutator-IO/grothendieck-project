@@ -15,6 +15,7 @@ facsimile agree; none is struck.
 | 74.115 | 110 | Cor.: the even products of vertical symmetries are transitive on the upper triangles `Γ̃`, under `c ≠ 1`. Fails for `c = 2` (four of the eight upper triangles of the duad graph are stable under every vertical symmetry). | `page110_fails_c2` | True for `c ≥ 3` (`Config.page110`). |
 | 74.125 | 119 | `c_{0,γ} = c²(c+1)(c−1)(2c+1)/6` gives `0` and `360` for `c = 1, 4`, against `1` and `120` in the table below it. | `page119_120` | `c_{0,γ} = c'_{0,γ}/72 = c²(c+1)(2c+1)/6`. |
 | 74.127 | 120 | The closed formulas `c(c+1)(2c+1)/6` (embedded bitriangles) and `c(c+1)(2c+1)(c−1)/30` (embedded `T₁`) give `5, 30` and `18`, against `10, 120` and `36` in the same table. | `page119_120` | `c²(c+1)(2c+1)/6` and `c²(c−1)(c+1)(2c+1)/60` (the latter is p. 119's). |
+| — | 53 | The two triads biliées with `τ_{i,α}`: « `τ_{j,β}`, `τ_{k,β}` », the indices of the linked ones (*sic* in the transcription). | `page53_bilie` | `τ_{j,α}`, `τ_{k,α}`, as the hexagon of p. 55 shows. |
 | — | 72 | « 720 : `Hex` » in the list of cardinalities. | — | 120: `Hex` is « ≃ ens. des pavés », and the diagram on the same page gives `Tria' (360) →³ Hex →³ triHex (40)`. |
 | — | 92 | Triangle: « `t ∈ 𝔓₃(A)` ». | — | `𝔓₃(S)`. |
 | — | 93 | Prop. 1 ends « lié à `α` ». | — | Linked to `s` (the third vertex of the triangle on `{α, s}`). |
