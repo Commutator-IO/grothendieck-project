@@ -29,7 +29,7 @@ are already found and checked in the modernised reading.
 | 62.64 | 62, 59 | « deux périodes distinctes » and a non-real ratio. | `p59_exp_periods` | His own addition: a primitive pair. |
 | 62.81 | 62, 63 | « `σ z` est une fonction paire ». | `p63_sigma_even_false` | Odd (p. 81; `p81_sigma`). |
 | 62.82 | 62, 64 | Jacobi's formula with `e^{+2(n₁η₁+n₂η₂)z}` (the sign is clear on the facsimile). | `p64_jacobi_exponent_fails`, `p64_jacobi_exponent_fails_simple` | `e^{−2(n₁η₁+n₂η₂)z}` (`p64_jacobi`). |
-| 62.90 | 62, 68 | The periods of `dn`, « `2ω₃, 4ω₁, 4ω₂` » (two indices overwritten), against the page's own table, where `2ω₃` changes the sign. (The table of `cn` is right; its exchange of `ω₂` and `ω₃` was our transcription's.) | `p71_table`, `p94_periods` | `2ω₂, 4ω₁, 4ω₃`. |
+| 62.90 | 62, 68 | The periods of `dn`, « `2ω₃, 4ω₁, 4ω₂` » (two indices overwritten), against the page's own table, where `2ω₃` changes the sign. (The table of `cn` is right; its exchange of `ω₂` and `ω₃` was our transcription's.) | `p68_dn_list_fails` | `2ω₂, 4ω₁, 4ω₃` (`p71_table`, `p94_periods`). |
 | 62.95 | 62, 69 | `ρ = k/√(1 − k²)` for `cn`. | `p69_rho_page_false` | `ρ = ik/√(1 − k²)` (`p69_rho_corrected`). |
 | 62.96 | 62, 70 | Misprints: `k₁² = (e₃ − e₁)(e₃ − e₁)`; `σ(ω₁ + ω₂)` in `sn₁ω₃`. | — | `(e₃ − e₁)(e₂ − e₁)` (`p70_sn₁`); `σ(ω₁ + ω₃)` (`p70_values`). |
 | 62.97 | 62, 71 | Residues of `cn₁`, `dn₁` at `ω₁`: `±i√(e₃ − e₁)`, `±i√(e₂ − e₁)`. | `p71_residue_fails` | `±i/√(e₃ − e₁)`, `±i/√(e₂ − e₁)` (`p71_residues`). |
