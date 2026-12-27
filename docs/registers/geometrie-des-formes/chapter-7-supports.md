@@ -132,20 +132,28 @@ At CL (spéc), p. 20.
 
 **7.42 — Cor. Main 1 (p. 17).** Under At C, gluing of refinements over $F = \mathrm{Sup}\,F_i$.
 **Lean:** `Atelier.AtC`, `Atelier.corMain1_17`, `Atelier.glue_of_bddAbove`,
-`Atelier.compat_strates_of_atC` in `Grothendieck/Order/Folder156_7Finish.lean`. Status: *partial*. The version that glues on
-sub-figures: a compatible system $F'_i \ll F_i$ ($F'_i$, $F'_j$ inducing the same refinement of
-$F_i \cap F_j$) is induced by a unique $F' \ll F$ as soon as the $F'_i$ are majorised, with no
-further axiom; under At C this holds for a finite family (At C makes the strates of the $F'_i$
-pairwise compatible, At 3 then bounds a finite family). Missing: infinite families, where At C
-gives only pairwise compatibility and At 1 needs a bound; and the version that glues on the
-strates (At 11 of 156-6), for which the compatibility condition differs. The page gives no
-proof; the route is ours.
+`Atelier.compat_strates_of_atC`, `Atelier.not_corMain1_17_infinite`,
+`Atelier.corMain1_17_infinite_false`, `Atelier.not_corMain1_17_strates`, `ExInf.atelier`,
+`ExInf.atC` in `Grothendieck/Order/Folder156_7Finish.lean`. Status: *corrected*. The version
+that glues on sub-figures: a compatible system $F'_i \ll F_i$ ($F'_i$, $F'_j$ inducing the same
+refinement of $F_i \cap F_j$) is induced by a unique $F' \ll F$ as soon as the $F'_i$ are
+majorised, with no further axiom; under At C this holds for a finite family (At C makes the
+strates of the $F'_i$ pairwise compatible, At 3 then bounds a finite family). For an infinite
+family the statement is false under At C. In the infinite atelier `ExInf` the points are $x_n$
+and $y_n$ ($n \in \mathbb{N}$), with $y_n$ refining $x_n$, and all points are compatible except
+$x_n$ and $y_n$. The figures are the sets of points that contain no pair $x_n$, $y_n$ and only
+finitely many $y_n$. At 0 to At 7 and At C hold. The refinements $\{y_n\} \ll \{x_n\}$ of the
+strates of $F_0 = \{x_n \mid n \in \mathbb{N}\}$ are compatible, and pairwise compatible as At C
+requires, but no refinement of $F_0$ induces them, since it would contain every $y_n$. The
+version that glues on the strates (the form of At 11 of 156-6) fails in the same atelier: two
+distinct strates of $F_0$ are never comparable, so its condition is empty. The page gives no
+proof; the route for finite families is ours.
 
 **7.43 — Corollaire 2 (p. 18).** As At fil, for families filtering for $\ll$ and $\le$.
 **Lean:** none. Status: *not formalised*. The page writes only « Énoncé analogue à At fil »;
 which order the family filters for (the margin of At fil asks whether $i \le j$ should give $F_i
 \ll F_j$ and « prendre Sup pour $\ll$ ??») is not fixed, and the infinite gluing it would rest
-on is the open part of 7.42.
+on fails in general (7.42).
 
 **7.44 — Prop. (p. 18).** At supp with a figure $F$ in place of $X$. **Lean:**
 `Atelier.AtSupp`, `Atelier.prop_18` in `Grothendieck/Order/Folder156_7Finish.lean`. Status: *proved*, from At supp and At D. A
@@ -555,8 +563,8 @@ even with divisibility, in the same magasin `N6`.
 | 7.39 | 16 | Cor. Main 1 (At D₀) | At D | `Atelier.corMain1_8` | proved | The statement of 7.33. |
 | 7.40 | 16 | Prop. | At pol 1 | — | not formalised | At pol 1 not encoded; the margin rejects it (« On ne veut pas cet axiome »). |
 | 7.41 | 17 | Proposition | At spéc | — | not formalised | At spéc not encoded (its lieux form is At CL, p. 20). |
-| 7.42 | 17 | Cor. Main 1 | At C | `Atelier.corMain1_17`, `Atelier.glue_of_bddAbove` | partial | Gluing on sub-figures: finite families under At C; any majorised family. Infinite families under At C, and the gluing on strates, open. |
-| 7.43 | 18 | Corollaire 2 | At fil | — | not formalised | Only « Énoncé analogue à At fil »: the filtering order is not fixed, and it rests on the open part of 7.42. |
+| 7.42 | 17 | Cor. Main 1 | At C | `Atelier.corMain1_17`, `Atelier.glue_of_bddAbove`, `Atelier.not_corMain1_17_infinite`, `Atelier.not_corMain1_17_strates` | corrected | Gluing on sub-figures: finite families under At C; any majorised family. False for infinite families under At C, on sub-figures and on strates (infinite atelier `ExInf`). |
+| 7.43 | 18 | Corollaire 2 | At fil | — | not formalised | Only « Énoncé analogue à At fil »: the filtering order is not fixed, and the infinite gluing it rests on fails in general (7.42). |
 | 7.44 | 18 | Prop. | At supp, At D | `Atelier.prop_18` | proved | With At D, which the page's Question invokes for this step; At supp alone not settled. |
 | 7.45 | 18 | Question | At D, At L 1 | `Ex45.not_question_18`, `Atelier.question_18_of_compat`, `Atelier.question_18_of_atEns` | refuted | No in general (`Ex45`, with At L 1–3, At D, At supp); yes for `Y ≬ F` and under At ens. |
 | 7.46 | 19 | Cor 1–3 | At ens | `Atelier.cor1_19`, `Atelier.cor2_19`, `Atelier.cor3_19`, `Atelier.atSupp_of_atEns` | proved | Direct, and the NB At ens ⇒ At supp. |
