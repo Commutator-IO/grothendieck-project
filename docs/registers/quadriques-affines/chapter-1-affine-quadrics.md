@@ -126,24 +126,27 @@ is outside the count.
 
 The local identities of §§ 2–4 are proved with Mathlib's `QuadraticAlgebra`: trace and norm in a
 splitting (77.28), the change of splitting `b' = b + 2τ`, `c' = c + τb + τ²` and the invariance of
-`𝔇 = b² − 4c` (77.29–77.30), the polar form `tr ξ tr η − tr(ξη)` of the norm and
-`δ(N) = −𝔇` (77.31), the basis `(1, t)` (77.32). The translation formula (33) for elementary
-symmetric functions, `σᵢ(x + τ) = Σ C(n − p, i − p) τ^{i−p} σ_p(x)`, is `esymm_map_add` (77.34).
-The scheme-level statements (affine envelope, `Σⁿ(F)` as an affine bundle, the obstructions in
-`H¹`, Propositions 61 and p. 38) are not formalised. The Theorem of pp. 39–40 is checked in the
-free case: a form with `q(e) = 1` is the norm of exactly one algebra structure with unit `e`
-(77.43). The canonical involution, Hamilton–Cayley and `uσ(u) = N(u)` are in Mathlib (77.48); the
-pseudo-reflection computation and the Proposition of p. 46 (`σ = id` iff `2 = 0` and `tr = 0`)
-are proved (77.49–77.50). For `2` invertible, the canonical splitting `t − b/2` (77.51) and, on
-objects, Mathlib's `algEquivDiscrZero` (77.52); in characteristic `2`, `𝔇 = b²` and the involution
-is a translation (77.54–77.55). In the mixed case the affine content is proved: uniqueness of
-`b₀` on a reduced `S₀` (77.58), the affine correction `ϖ` (77.59), and the Theorem of p. 58 for
-`S` affine and `L` trivial — exactly one isomorphism between two covers with the same `𝔇` and
-`b ≡ b'` mod 2 (`iso_unique`), the image `4 ∣ b² − 𝔇` (77.60–77.67, *partial*). Through the Lean
-of folder 84 (its p. 48), the same holds with `L` invertible over an affine base (`page56_theorem`,
-`page58_full_faithful`, `page61_cor1`), and Corollary 2 of p. 61 for `L` trivial and `A/2A`
-reduced (`page61_cor2`), all in `Folder77Mixed.lean` (GAP #433). The gluing over `S`, the density
-corollaries and Corollary 3 of p. 63 are not formalised.
+`𝔇 = b² − 4c` (77.29–77.30), the polar form `tr ξ tr η − tr(ξη)` of the norm and `δ(N) = −𝔇`
+(77.31), the basis `(1, t)` (77.32). The translation formula (33) for elementary symmetric
+functions, `σᵢ(x + τ) = Σ C(n − p, i − p) τ^{i−p} σ_p(x)`, is `esymm_map_add` (77.34). The
+scheme-level statements (affine envelope, `Σⁿ(F)` as an affine bundle, the obstructions in `H¹`,
+Propositions 61 and p. 38) are not formalised. The Theorem of pp. 39–40 is checked in the free case:
+a form with `q(e) = 1` is the norm of exactly one algebra structure with unit `e` (77.43). In rank
+`n`, (74)–(75) for `R[T]/(f)` are proved over any ring, for `v` a unit (77.45, GAP #542). The
+canonical involution, Hamilton–Cayley and `uσ(u) = N(u)` are in Mathlib (77.48); the
+pseudo-reflection computation and the Proposition of p. 46 (`σ = id` iff `2 = 0` and `tr = 0`) are
+proved (77.49–77.50). For `2` invertible, the canonical splitting `t − b/2` (77.51), the Theorem of
+p. 48 over an affine base with `L` invertible (`page48_theorem`, 77.52), and `σ = −1` on `t − b/2`
+(77.53); in characteristic `2`, `𝔇 = b²` and the involution is a translation (77.54–77.55). In the
+mixed case the affine content is proved: uniqueness of `b₀` on a reduced `S₀` (77.58), the affine
+correction `ϖ` (77.59), and the Theorem of p. 58 for `S` affine and `L` trivial — exactly one
+isomorphism between two covers with the same `𝔇` and `b ≡ b'` mod 2 (`iso_unique`), the image `4 ∣
+b² − 𝔇` (77.60–77.67, *partial*). Through the Lean of folder 84 (its p. 48), the same holds with `L`
+invertible over an affine base (`page56_theorem`, `page58_full_faithful`, `page61_cor1`), and
+Corollary 2 of p. 61 for `L` trivial and `A/2A` reduced (`page61_cor2`), all in `Folder77Mixed.lean`
+(GAP #433); with `L` invertible, `φ(𝔇) = 𝔇'` alone lifts uniquely when `A/2A` is reduced
+(`page61_cor2_invertible`, #542). The gluing over `S`, the density corollaries and Corollary 3 of p.
+63 are not formalised.
 
 ### IV. The discriminant of quadratic forms (pp. 65–87): 77.70–77.82
 
@@ -255,15 +258,15 @@ first Proposition and Corollary of p. 156. Margins that are only fragments (pp. 
 | 77.42 | 38 | Proposition: `M_D` is a supplement of `Sym^{n−1}`; `Div^{+n} ≃ Σⁿ ≃ Scind`; (62) a divisor of degree `n` on `F` = a form of degree `n` on `B` with value `1` at `e` |  | — | not formalised |  |
 | 77.43 | 39–40 | Theorem: a) algebra structures on `B` with unit `e` ↔ b) divisors of degree 2 ↔ c) sections of `Σ²(F)` ↔ d) quadratic forms with `q(e) = 1`; (65) `q = N_{B/𝒪}` | `B` locally free of rank 2, `e` nowhere zero | `Grothendieck.Folder77Extensions.norm_eq_form`, `Grothendieck.Folder77Extensions.norm_determines` | partial | a) ⇔ d) with a basis `(e, t)`: every form with `q(e) = 1` is the norm of exactly one structure; the direct converse `x² = tr(x)x − q(x)e` is Mathlib's `QuadraticAlgebra.sq_eq_trace_smul_sub_norm`. b), c) and the gluing are not formalised. |
 | 77.44 | 40–42 | (66)–(70): rank `n`: `n`-forms with `f(e) = 1` ↔ algebras `Cₙ` with `g : B → Cₙ`, `f = N ∘ g` « sauf erreur » |  | — | not formalised | The page writes « `q(e_B) = 1_{C_n}` » for `g(e_B) = 1`. (73), marked « formule à prouver », is off by the sign `ε` (as written `f_n(e_B) = ε`); not counted. |
-| 77.45 | 41–42 | (74): `N(u + vt) = (−v)ⁿ f(−u/v)`, `N(t) = (−1)ⁿ aₙ`; via `N(w) = Π ρᵢ(w)` for the split algebra | `f` monic | — | not formalised | Mathlib has the norm of a power basis generator over a field (`Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly`), not (74) over a ring. A line has `f(1 − u/v)` with the `1` overwritten. |
+| 77.45 | 41–42 | (74): `N(u + vt) = (−v)ⁿ f(−u/v)`, `N(t) = (−1)ⁿ aₙ`; via `N(w) = Π ρᵢ(w)` for the split algebra | `f` monic | `Grothendieck.Folder77Extensions.norm_root_add`, `Grothendieck.Folder77Extensions.norm_root`, `Grothendieck.Folder77Extensions.charpoly_leftMulMatrix_root` | partial | Over any commutative ring, in `R[T]/(f)`, `f` monic: (74) `N(u + vt) = (−v)ⁿ f(−u/v)` for `v` a unit, and (75) `N(t) = (−1)ⁿ aₙ`, through the companion matrix as on the page (GAP #542). The middle, polynomial form for `v` not a unit is not stated. A line has `f(1 − u/v)` with the `1` overwritten. |
 | 77.46 | 43 | Proposition: `b̲(q) : x ↦ φ(e, x) = tr(x)`, `b̲(q)(e) = 2`; it is the `b̲(Ω)` of § 5 |  | `Grothendieck.Folder77Extensions.polar_norm` | partial | `φ(ξ, 1) = tr ξ` with a basis (`polar_norm` at `η = 1`); the identification with § 5 is not formalised. |
 | 77.47 | 44 | forms of given trace: a torsor under `q₀ = c₀π₁²`, (83) `c₀ ∈ Γ(L^{⊗−2})` |  | — | reading to check | The exponent is read « `⊗−2` » with a doubt; a form on `Ľ` is a section of `L^{⊗2}`, which pp. 55–56 use. |
 | 77.48 | 45 | Proposition: `σ : u ↦ (tr u)e − u` is an involutive algebra automorphism, `u + σu = (tr u)e`; (86)–(87) `uσ(u) = N(u)e`, `u² − (tr u)u + N(u) = 0` |  | Mathlib (`QuadraticAlgebra.starAlgEquiv`, `QuadraticAlgebra.sq_sub_trace_smul_add_norm_eq_zero`) | proved | In Mathlib for `QuadraticAlgebra` (`starAlgEquiv`, `algebraMap_trace_eq_add_star`, `algebraMap_norm_eq_mul_star`, `sq_sub_trace_smul_add_norm_eq_zero`); local identities. |
 | 77.49 | 45–46 | `−σ = id − tr ⊗ e` is a pseudo-reflection; `id + a ⊗ e` is involutive iff `a(e) = −2`, `σ² = id + (2 + ⟨a, π₁⟩) π₁ ⊗ a` |  | `Grothendieck.Folder77Extensions.pseudo_refl_sq` | proved | `(id + a⊗e)² = id + (2 + a(e)) a⊗e` for any linear form and vector; « involutive iff `a(e) = −2` » then needs, for « only if », `a ⊗ e` nowhere zero, which the page has (`a ≠ 0` on each fibre): by hand. The margin along the edge is mostly illegible. |
 | 77.50 | 46 | Proposition: a pseudo-reflection is the identity iff `2 = 0` and its section vanishes; so `σ ≠ id` on a fibre iff the residue characteristic is not 2 or `tr ≠ 0` |  | `Grothendieck.Folder77Extensions.star_eq_self_iff` | proved | For the canonical involution of a free quadratic algebra: `σ = id` iff `b = 0` and `2 = 0`. |
 | 77.51 | 47–48 | `2` invertible: `b̲ = tr` gives the origin `s₀ = ½b̲`, `B = 𝒪 ⊕ ker(tr)`; (90) `b(s₀) = 0`, (91) `𝔇 = −4c₀` |  | `Grothendieck.Folder77Extensions.two_inv_splitting` | proved | `t − b/2` has trace 0 and square `𝔇/4`. |
-| 77.52 | 48 | Theorem: `2` invertible: quadratic algebras ≃ pairs `(L, 𝔇)`, `𝔇 ∈ Γ(L^{⊗2})`; (92) `Ω = ½Ω(𝔇)` |  | `Grothendieck.Folder77Extensions.two_inv_splitting` | partial | On objects, with `L` trivial, Mathlib's `QuadraticAlgebra.algEquivDiscrZero`; the equivalence of categories and `L` non-trivial are not formalised. |
-| 77.53 | 49 | Corollary: `μ₂` acts on `Ω(𝔇)` by `y ↦ −y`, inducing the canonical involution, (94) `σx = b − x`; `B = Sym(Ľ)/(w − ¼𝔇(w))` | `2` invertible | — | not formalised | In the canonical splitting `σ` is `y ↦ −y` (Mathlib's `star_mk` with `b = 0`). The page writes « `(1 − 4∂)L^{−2}` » after a partly blackened (93). |
+| 77.52 | 48 | Theorem: `2` invertible: quadratic algebras ≃ pairs `(L, 𝔇)`, `𝔇 ∈ Γ(L^{⊗2})`; (92) `Ω = ½Ω(𝔇)` |  | `Grothendieck.Folder77Extensions.two_inv_splitting`, `Grothendieck.Folder77Mixed.page48_theorem` | partial | `S` affine, `L` invertible, `2` invertible: every quadratic algebra is a cover `(L, b, c)`, every `𝔇` is the discriminant of the canonical cover `b = 0`, `c = −𝔇/4` (92), and isomorphisms of pairs `(L, 𝔇)` lift to unique isomorphisms of algebras (`page48_theorem`, GAP #542, folder 84's Theorem with `L/2L = 0`). The gluing over a non-affine `S` is not formalised. |
+| 77.53 | 49 | Corollary: `μ₂` acts on `Ω(𝔇)` by `y ↦ −y`, inducing the canonical involution, (94) `σx = b − x`; `B = Sym(Ľ)/(w − ¼𝔇(w))` | `2` invertible | `Grothendieck.Folder77Extensions.page49_star_omega`, `Grothendieck.Folder77Extensions.page49_star_half` | partial | (94) `σt = b − t`, and with `2` invertible `σ(t − b/2) = −(t − b/2)`: the involution is `y ↦ −y` in the canonical splitting (GAP #542). The action of `μ₂` on `Ω(𝔇)` as a scheme and `B = Sym(Ľ)/(…)` are not formalised. The page writes « `(1 − 4∂)L^{−2}` » after a partly blackened (93). |
 | 77.54 | 50 | `2 = 0`: `2F ≃ 𝕍̌(L)`, (97) `b̲ = tr ∈ Γ(L)` equal to `b(s)` for every splitting (99), (98) `𝔇 = b̲²` |  | `Grothendieck.Folder77Extensions.char_two_disc` | proved | Local identities. |
 | 77.55 | 51 | (100) the class `γ ∈ H¹(S, L)` of `F`; the involution is the translation by `b̲`; a reflection iff `b̲` invertible iff `𝔇` invertible iff `Ω` étale | `2 = 0` | `Grothendieck.Folder77Extensions.char_two_star` | partial | The translation is in Lean; « étale » is not formalised. |
 | 77.56 | 51–52 | (101) Artin–Schreier `0 → ℤ/2 → 𝕍̌(L) → 𝕍̌(L^{⊗2}) → 0`; covers of trace `b̲` ↔ sections of `C`; « il faudrait vérifier » the torsor structures agree | `2 = 0`, `b̲` invertible | — | not formalised | He flags the check himself. Folder 84 (pp. 56–57) states the same theorem. |
@@ -277,7 +280,7 @@ first Proposition and Corollary of p. 156. Margins that are only fragments (pp. 
 | 77.64 | 58–60 | Theorem b): if `b₀` lifts (« `S` affine », « `H¹(S, L) → H¹(S ∖ S₀, L)` injectif »), `(L, 𝔇, b₀)` is in the image iff `𝔇 = b² − 4c` with `b` lifting `b₀` |  | `Grothendieck.Folder77Extensions.exists_c_iff`, `Grothendieck.Folder77Extensions.gamma_well_defined`, `Grothendieck.Folder77Mixed.page61_cor1` | partial | Affine case: `L` trivial (`exists_c_iff`) and `L` invertible (`page61_cor1`: `(L, 𝔇, b₀)` is in the image iff some lift `b` of `b₀` has `b² ≡ 𝔇 (mod 4)`). Page 60 writes « `(L, ∂, c₀)` » for `b₀`, and states the `H¹` condition twice in different forms; the reading states the condition itself (2 injective on `H¹(S, L)`). |
 | 77.65 | 58–60 | Theorem c): in any case, the image is `𝔇₁ = γ(b₀)`, `γ : L₀ → L₁^{⊗2}` the square of a lift |  | `Grothendieck.Folder77Extensions.gamma_well_defined`, `Grothendieck.Folder77Extensions.exists_c_iff`, `Grothendieck.Folder77Mixed.page61_cor1` | partial | `γ` well defined and the affine case, `L` trivial and `L` invertible (`page61_cor1`); the gluing (« la condition devient locale par a) ») is not formalised. |
 | 77.66 | 61 | Corollary 1: in the image if some `b₁ ∈ Γ(S₁, L₁)` lifts `b₀` with `b₁² = 𝔇₁`, and only if when `H¹(S₀, L₀) = 0` |  | `Grothendieck.Folder77Extensions.exists_c_iff`, `Grothendieck.Folder77Mixed.page61_cor1` | partial | Affine case: with `L` invertible, `(L, 𝔇, b₀)` is in the image iff a lift `b` of `b₀` has `b² ≡ 𝔇 (mod 4)` (`page61_cor1`; `H¹(S₀, L₀) = 0` on an affine base). The `H¹(S₀, L₀)` obstruction over a general `S` is not in Lean. |
-| 77.67 | 61–62 | Corollary 2: `S₀` reduced: `Ω ↦ (L, 𝔇)` fully faithful, image the `(L, 𝔇)` with `𝔇₁` locally a square; the criteria with `b₁` and with `b, c` | `S₀` reduced | `Grothendieck.Folder77Extensions.iso_unique`, `Grothendieck.Folder77Extensions.sq_inj_char_two`, `Grothendieck.Folder77Mixed.page61_cor2` | partial | Affine case, `L` trivial: with `2` regular and `A/2A` reduced, `A[U]/(U² + bU + c) ≃ A[U]/(U² + b'U + c')` iff `𝔇' = ε²𝔇` for a unit `ε` (`page61_cor2`, GAP #433): `b₀` is determined by `𝔇`. `L` invertible and the criteria with `b₁` and `b, c` over `S` not formalised. |
+| 77.67 | 61–62 | Corollary 2: `S₀` reduced: `Ω ↦ (L, 𝔇)` fully faithful, image the `(L, 𝔇)` with `𝔇₁` locally a square; the criteria with `b₁` and with `b, c` | `S₀` reduced | `Grothendieck.Folder77Extensions.iso_unique`, `Grothendieck.Folder77Extensions.sq_inj_char_two`, `Grothendieck.Folder77Mixed.page61_cor2`, `Grothendieck.Folder77Mixed.page61_cor2_invertible` | partial | Affine case: with `2` regular and `A/2A` reduced, for `L` trivial `A[U]/(U² + bU + c) ≃ A[U]/(U² + b'U + c')` iff `𝔇' = ε²𝔇` for a unit `ε` (`page61_cor2`, GAP #433), and for `L` invertible an isomorphism `φ : L ≅ L'` with `φ(𝔇) = 𝔇'` lifts to exactly one morphism of covers (`page61_cor2_invertible`, GAP #542): `b₀` is determined by `𝔇`, `Ω ↦ (L, 𝔇)` is fully faithful. The image (`𝔇₁` locally a square) and the criteria with `b₁` and `b, c` over `S` are not formalised. |
 | 77.68 | 62 | NB: the condition splits into a) `𝔇₀ = b₀²` and b) `α(𝔇₁) = 0`, `β : L₀^{⊗2} ≃ Ker(L₁^{⊗2} → L₀^{⊗2})`; « la classe `∂(b₀) ∈ H¹(S₀, μ₂)` est nulle ! » |  | — | not formalised | The page writes `L₀`, `L₁` for their squares; the class `∂(b₀)` is not identified (the reading). |
 | 77.69 | 63 | Corollary 3: `S₀` reduced and normal: `(L, 𝔇)` comes from a cover iff it does at the maximal points of `S₀` |  | — | not formalised | No proof on the page (the reading supplies one). The local version is the Proposition of p. 85 (77.80). |
 | 77.70 | 65–67 | the universal form over `AQ_I = ℤ[Y_J]`, `Δ` its determinant; expansion over permutations, `ε_σ = (−1)^{ν₂ + ν*⁺}`; the sum over graphs `Δ = Σ_γ (−1)^{…} 2^{ν₁ + ν*} M_γ` |  | — | not formalised | The graph expansion itself is not in Lean (its consequences 77.71–77.72 are, by another route). The page's bound « 2 » in `ν*⁺`, `ν*` is `3` (and `4` for even cycles). |
