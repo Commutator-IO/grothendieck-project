@@ -41,6 +41,7 @@
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 15, 90, 99: follows the revised transcription (#145).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-06 — readings checked by Michel Hua (#35): p. 99, second Cor.: « d'ordre 2 exactement, et distinctes de {−1} », as the reader reads it; footnote added.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — p. 85: characteristic 5 excluded for c), as in folder 64; characteristic 3 for the number of centres (#145).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised p. 85 and pp. 94-98 (#145); the Lean statements of p. 85 and p. 97 cited.
 %
 % Page numbers. Every page reference is the transcription's \page{}: the
 % leaf's rank in the folder, confirmed by the Montpellier footer. From p. 22
@@ -1862,11 +1863,14 @@ stabilisateur est $\mathrm{PGL}_2(\mathbb{F}_5) \simeq \mathfrak{S}_5$, d'ordre 
 $24$ ; ce groupe contient cinq sous-groupes $V$ d'ensemble $S$, et $V \mapsto S$ est de
 cinq en un. Le dossier 64 rencontre la même exception (section du groupe
 $\mathrm{Aut}(X, \Delta)$), vérifiée en Lean
-(lean/Grothendieck/AlgebraicGeometry/Folder64.lean, \texttt{fixer\_nontrivial\_char5}).}\footnote{L'hypothèse sur le corps est en partie
-illisible ; la page parle de racines carrées et de caractéristique
-différente de $2$, et c'est ce qu'il faut pour que les points fixes des
+(lean/Grothendieck/AlgebraicGeometry/Folder64.lean, \texttt{fixer\_nontrivial\_char5}).
+Les énoncés de la page sont vérifiés en Lean, eux aussi : a) et b) en toute caractéristique
+différente de $2$ (\texttt{page85\_ab}), a) et c) avec cette exception
+(\texttt{page85\_ac}, \texttt{page85\_fails}).}\footnote{La page prend $k$ algébriquement clos,
+et remarque qu'il suffit qu'il soit stable par extraction de racines carrées, de caractéristique
+différente de $2$ ; c'est ce qu'il faut pour que les points fixes des
 involutions et les éléments du normalisateur soient rationnels. Le mot lu
-« réelle » devant « droite projective » ne peut pas être gardé : sur
+« réelle » après « droite projective » ne peut pas être gardé, $k$ étant algébriquement clos ; et sur
 $\mathbb{R}$, $\mathrm{PGL}_2(\mathbb{R})$ ne contient pas de
 $\mathfrak{S}_4$, et le groupe $\{z, -z, 1/z, -1/z\}$ a deux points fixes non
 réels.} L'ensemble des points fixes d'éléments non triviaux de $\Gamma$ est
@@ -2057,7 +2061,7 @@ un torseur sous $G^{+}$. Deux structures réelles sont isomorphes si elles
 sont conjuguées par $G^{+}$, qui agit à travers $G^{+}/\pm 1$. Il y a
 toujours exactement deux orbites.
 \begin{itemize}
-  \item Pour $n = 2$ (cas non harmonique), $G^{+} = \{\pm 1\}$ est central
+  \item Pour $n = 2$ (« cas non anharmonique »), $G^{+} = \{\pm 1\}$ est central
   et les deux orbites sont $\{\sigma\}$ et $\{-\sigma\}$.
   \item Pour $n = 4$ et $n = 6$, ce sont les réflexions par rapport aux
   sommets et par rapport aux côtés du polygone fondamental, carré ou
@@ -2071,8 +2075,8 @@ quadratique par $-1$. La classification des courbes elliptiques réelles est
 exposée par N. Alling, \emph{Real elliptic curves} (1981). La page ne la
 cite pas.}
 
-La page 94 présume ensuite que l'une des deux orbites est formée de
-structures $E_a$ et l'autre de structures $E'_a$, avec le même $a$. La
+La page 94 présume ensuite que, si l'une des deux orbites est formée de
+structures $E_a$, l'autre l'est de structures $E'_a$, avec le même $a$. La
 suite du calcul la contredit. Le passage de $\sigma$ à $-\sigma$ échange
 $\Pi_{+}$ et $\Pi_{-}$, conserve le type ($E$ ou $E'$), et donne
 \[
@@ -2095,13 +2099,14 @@ et $-\sigma$ donne $E'_{1/3}$.\footnote{La page écrit $a = \sqrt{3}$, d'où
 $E'_{\sqrt{3}}$ et $E'_{1/\sqrt3}$. Mais $Q$ est une forme quadratique,
 $Q(u) = Q(v) = 1$ et $u\cdot v = \frac12$ donnent $Q(2v - u) = 4 - 2 + 1 =
 3$ ; c'est d'ailleurs $a = 3$ que demande la formule de la page 98,
-$\tau = \frac12(1 + \sqrt{a}\, i) = e^{i\pi/3}$.}
+$\tau = \frac12(1 + \sqrt{a}\, i) = e^{i\pi/3}$. La valeur $\sqrt3$ est le
+rapport des longueurs. Vérifié en Lean (\texttt{p97\_fails}).}
 
 \emph{En résumé} (page 97). Sauf dans le cas carré, les deux structures
 réelles de $X$ sont soit $\{E_a, E_{1/a}\}$, soit $\{E'_a, E'_{1/a}\}$, avec
 $a > 1$ ; le cas hexagonal est $\{E'_3, E'_{1/3}\}$. Dans le cas carré, elles
 sont $\{E_1, E'_1\}$. Le lien avec l'invariant modulaire reste une question
-en marge (« $j = \frac12 \log a$ ? ») ; l'invariant est $j(\tau)$, avec le
+de la page 96 (« serait-ce $j = \frac12 \log a$ ? ») ; l'invariant est $j(\tau)$, avec le
 $\tau$ de la page 98, et il est réel sur les deux familles. La page 95 est un
 feuillet de dessins : des sphères découpées par des arcs de grands cercles.
 
