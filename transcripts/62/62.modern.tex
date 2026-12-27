@@ -80,10 +80,13 @@
 %     pages 65-69 force (ω_1 = iK', ω_2 = K) are the other orientation;
 %   - p. 63: σ is odd, not even;
 %   - p. 64: Jacobi's formula with exponent -2(n_1η_1+n_2η_2)z (sign);
-%   - p. 67-69: poles of sn, cn, dn are at ±ω_1 (not ω_2), zeros of sn at 0,
-%     2ω_2; cn(z+2ω_2) = -cn, cn(z+2ω_3) = cn; periods of cn 4ω_2, 2ω_3, of dn
-%     2ω_2, 4ω_1; residues of cn at ω_1 is -i/k, of dn -i (checked
-%     numerically); k = ± e^{η_1ω_1}/σ(ω_1)^2 (page reads σ'ω_2);
+%   - p. 67-69: the page is right on the poles of sn, cn, dn (±ω_1), the
+%     zeros of sn and the table of cn; its list of periods of dn (2ω_3, 4ω_1,
+%     4ω_2) is wrong: 2ω_2, 4ω_1, 4ω_3; residue of cn at ω_1 = iK' is -i/k, of
+%     dn -i (checked numerically), the page's i/k and i being those of
+%     ω_1 = -iK' (direct orientation); k = ± e^{η_1ω_1}/σ(ω_1)^2 (p. 67 has a
+%     prime for the square; pp. 70, 72 have the square);
+%   - p. 70: k_1^2 = (e_2-e_1)(e_3-e_1) (page e_3 twice);
 %   - p. 69: cn solves the sn-equation for ρ^2 = -k^2/(1-k^2), not
 %     ρ = k/sqrt(1-k^2);
 %   - p. 74: a') is the residue theorem on a period parallelogram, not
@@ -113,7 +116,7 @@
 % of p. 16; « Prouver : le normalisateur ... » (p. 29); the supplementary data
 % needed when j is not invertible (p. 45); the elimination « on peut aussi
 % éliminer ... » (p. 53); the quotients by κ « il serait facile de ... »
-% (p. 39); the value of sn ω_2 on p. 67 (denominator illegible).
+% (p. 39).
 %
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-18 — refined with the Lean
 % check (lean/Grothendieck/AlgebraicGeometry/Folder62.lean): fibre by fibre, over a field with
@@ -134,6 +137,7 @@
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-12 — brought in line with the revised transcriptions (#145):
 %   p. 46, first marginal jotting now « (2, 1/2, -1) » (doubtful), footnote updated.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — p. 68, footnote brought in line with the revised transcription: the page has cn'^2ω_2 = -sn''ω_2 (second derivative), which is right for sn ω_2 = 1.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcription of pp. 67-72: footnotes on the poles, zeros, table of cn, normalisation of k and k_1, sn ω_2; the slips that were the transcription's are gone, those of the page stay. The mathematics of the text is unchanged.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1438,15 +1442,15 @@ enfin $\mathrm{sn}\,\omega_2 = 1$, $\mathrm{sn}'\omega_2 = 0$, $\mathrm{sn}(\ome
 étiquettes, $\Im(\omega_2/\omega_1) < 0$, et la relation de Legendre de la page
 62 prend le signe $-i\pi/2$. Sur la page, les pôles sont écrits $\omega_1 +
 2n_1\omega_1 + 4n_2\omega_2$ et les zéros $2n_1\omega_1 + 4n_2\omega_2$ --- ce qui
-n'en donne que la moitié --- ; les zéros sont dits homologues de « $0$ ou
-$2\omega_1$ » et les pôles de « $\omega_2$ et $\omega_2 + 2\omega_1$ » :
-$\omega_1$ et $\omega_2$ y sont échangés, contre (3), (5), (6) et (7) de la même
-page, qu'on suit. La normalisation du signe de $k$ est donnée sous la forme
-« $k = -e^{\eta_1\omega_2}/\sigma'\omega_2$ », indices lus sous réserve ; ce qui
-vaut est $k = \pm e^{\eta_1\omega_1}/\sigma(\omega_1)^2$, le carré de la formule
-précédente. La valeur « $\mathrm{sn}\,\omega_2 = 1/?$ » a un dénominateur
-illisible ; c'est $1$. Le raisonnement sur la parité, à la page 67, se lit mal ;
-la conclusion, $\mathrm{sn}$ impaire, est juste.}
+n'en donne que la moitié --- ; la phrase suivante donne les deux classes de
+chaque sorte, comme ici. La normalisation du signe de $k$ y est donnée sous la
+forme « $k = -e^{\eta_1\omega_1}/\sigma'\omega_1$ », avec un prime pour le
+carré : il faut $\sigma(\omega_1)^2$, qu'ont les pages 70 et 72. Les valeurs de
+$\mathrm{sn}^2\omega_2$ et de $\mathrm{sn}\,\omega_2$ ont d'abord eu un
+dénominateur, biffé. La page exclut que $\mathrm{sn}$ soit paire : on aurait à
+la fois $\mathrm{sn}\,\omega_2 = \mathrm{sn}(-\omega_2)$ et, par la période
+$2\omega_2$ au signe près, $\mathrm{sn}\,\omega_2 = -\mathrm{sn}(-\omega_2)$,
+donc $\mathrm{sn}\,\omega_2 = 0$.}
 
 On pose (page 68)
 \[
@@ -1482,17 +1486,16 @@ $\mathrm{cn}$ sont homologues de $\pm\omega_2$, avec $\mathrm{cn}'\omega_2 = -k'
 ceux de $\mathrm{dn}$ de $\pm\omega_3$, avec $\mathrm{dn}'\omega_3 = -ik'$, où
 $k' = \sqrt{1 - k^2}$ ; enfin $\mathrm{cn}\,\omega_3 = -ik'/k$, $\mathrm{dn}\,\omega_2 =
 k'$, $\mathrm{cn}'\omega_3 = \mathrm{dn}'\omega_2 = 0$.\footnote{Vérifié
-numériquement. La page donne $\mathrm{cn}(z + 2\omega_2) = \mathrm{cn}\,z$ et
-$\mathrm{cn}(z + 2\omega_3) = -\mathrm{cn}\,z$, d'où les périodes « $2\omega_2$,
-$4\omega_1$, $4\omega_3$ » pour $\mathrm{cn}$ et « $2\omega_3$, $4\omega_1$,
-$4\omega_2$ » pour $\mathrm{dn}$ : $\omega_2$ et $\omega_3$ y sont échangés, et la
-transcription signale plusieurs indices mal lisibles dans ces lignes. La
-quasi-périodicité de $\sigma$ appliquée à la formule de $\mathrm{cn}$ par
-$\sigma$, qui est sur la page, donne ce qu'on écrit. Les pôles de $\mathrm{cn}$
-et de $\mathrm{dn}$ sont dits homologues de $\omega_2$ (et les zéros de
-$\mathrm{cn}$ aussi) ; il faut $\omega_1$. Les valeurs y sont données au signe
+numériquement. Le tableau (10) de la page est celui-ci ; mais, à côté, les
+périodes de $\mathrm{dn}$ sont écrites « $2\omega_3$, $4\omega_1$,
+$4\omega_2$ », deux indices étant surchargés : $\omega_2$ et $\omega_3$ y sont
+échangés, contre le tableau. Les résidus en $\omega_1$ y sont $i/k$ et $i$, et
+$\mathrm{cn}\,\omega_3 = -\frac{i}{k}\mathrm{cn}'\omega_2$ : ce sont les signes
+de l'autre orientation, $\omega_1 = -iK'$, pour laquelle $\omega_1$, $\omega_2$
+est directe. Les valeurs y sont aussi données au signe
 près ($\pm\sqrt{1-k^2}$, $\pm\frac{i}{k}\sqrt{1-k^2}$), avec la remarque que
-l'ambiguïté se lève par les formules par $\sigma$ ; on donne les signes. La
+l'ambiguïté se lève par les formules par $\sigma$ ; on donne les signes pour
+$\omega_1 = iK'$. La
 page tire $\mathrm{cn}'\omega_2 = \pm\sqrt{1-k^2}$ de la relation
 $\mathrm{cn}'^2\omega_2 = -\mathrm{sn}''\omega_2$, juste pour
 $\mathrm{sn}\,\omega_2 = 1$ : en dérivant deux fois
@@ -1519,7 +1522,7 @@ donc solutions de l'équation de $\mathrm{sn}$ pour les modules $\rho$ tels que
 $\rho^2 = -k^2/(1-k^2)$ et $\rho^2 = 1/(1-k^2)$ respectivement.\footnote{La page
 écrit $\rho = k/\sqrt{1-k^2}$ pour $\mathrm{cn}$ : il manque le facteur $i$, que
 le signe $+$ dans $k'^2 + k^2\mathrm{cn}^2$ impose. Pour $\mathrm{dn}$, $\rho =
-1/\sqrt{1-k^2}$ est juste. Le numéro « (12) » de la page se lit « (11) ».}
+1/\sqrt{1-k^2}$ est juste.}
 
 \pagerange{70}{73}
 \subsection*{Seconde reprise : $\mathrm{sn}_1$, $\mathrm{cn}_1$, $\mathrm{dn}_1$ (pages 70 à 73)}
@@ -1539,13 +1542,12 @@ $4\omega_2$, $4\omega_3$, change de signe par $z \mapsto z + 2\omega_2$ ou $z
 $1/k_1$) et de $\omega_1 + 2\omega_2$ (résidu $-1/k_1$), ses zéros de $0$
 (dérivée $1$) et de $2\omega_2$ (dérivée $-1$) ; $\mathrm{sn}_1\omega_2 =
 \pm 1/\sqrt{e_2 - e_1}$, $\mathrm{sn}_1\omega_3 = \pm 1/\sqrt{e_3 - e_1}$, et
-$\mathrm{sn}_1'$ s'annule en ces deux points.\footnote{Le second facteur de
-$k_1^2$ se lit « $(e_3 - e_1)$ » une seconde fois, un indice étant peu net ; la
-normalisation est donnée par « $k_1 = -e^{\eta_1\omega_1}/\sigma'\omega_1$ », où
-il faut lire $\sigma(\omega_1)^2$, comme plus haut. Dans la formule par
+$\mathrm{sn}_1'$ s'annule en ces deux points.\footnote{La page écrit
+$k_1^2 = (e_3 - e_1)(e_3 - e_1)$, le même facteur deux fois ; c'est un lapsus. La
+normalisation est donnée par $k_1 = -e^{\eta_1\omega_1}/\sigma^2\omega_1$. Dans la formule par
 $\sigma$ de $\mathrm{sn}_1\omega_3$, coupée par le bas de la feuille, le
 dénominateur se lit $\sigma(\omega_1 + \omega_2)$ ; c'est $\sigma(\omega_1 +
-\omega_3)$. Ici les pôles sont bien homologues de $\omega_1$.} Puis
+\omega_3)$.} Puis
 \[
 \mathrm{cn}_1^2 = 1 - (e_2 - e_1)\,\mathrm{sn}_1^2 = \frac{\wp - e_2}{\wp - e_1},
 \qquad
@@ -1577,8 +1579,8 @@ $z \mapsto z + 2\omega_2$ et a les périodes $2\omega_3$, $4\omega_1$,
 $4\omega_2$ ; $\mathrm{dn}_1$ change de signe par $z \mapsto z + 2\omega_1$ et
 $z \mapsto z + 2\omega_3$ et a les périodes $2\omega_2$, $4\omega_3$,
 $4\omega_1$ ; toutes deux sont d'ordre $2$.\footnote{Dans la phrase qui suit
-le tableau, la troisième période de $\mathrm{cn}_1$ est lue $4\omega_3$
-(douteux) et celle de $\mathrm{dn}_1$ a un indice taché ; on suit le tableau
+le tableau, la troisième période de $\mathrm{cn}_1$ est $4\omega_3$
+et celle de $\mathrm{dn}_1$ a un indice taché ; on suit le tableau
 (7). La table est celle des fonctions de Jacobi, $\omega_1$, $\omega_2$,
 $\omega_3$ jouant les rôles de $iK'$, $K$ et $-(K + iK')$.} Les pôles de
 $\mathrm{cn}_1$ et de $\mathrm{dn}_1$ sont les homologues de $\omega_1$ et de
@@ -1613,8 +1615,9 @@ $\mathrm{sn}\,z = \sigma\omega_1\,e^{\eta_1 z}\,\sigma z/\sigma(z + \omega_1)$ ;
 de $k$ déjà vue ; (5) $\mathrm{sn}$ est impaire, de périodes $2\omega_1$,
 $4\omega_2$, $4\omega_3$, et change de signe par $z \mapsto z + 2\omega_2$ ou
 $z + 2\omega_3$ ;\footnote{Le tableau (5) écrit
-$\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$, sans le signe moins que la phrase
-qui le suit annonce et que la page 70 donne ; c'est la phrase qui est juste.}
+$\mathrm{sn}(z + 2\omega_2) = \mathrm{sn}\,z$, sans signe moins distinct (un trait
+épais au pied du $\mathrm{s}$ peut en être un), alors que la phrase qui le suit
+l'annonce et que la page 70 le donne ; c'est la phrase qui est juste.}
 (6) les pôles sont les homologues de $\omega_1$ (résidu $1/k$) et de $\omega_1
 + 2\omega_2$ (résidu $-1/k$), les zéros ceux de $0$ (dérivée $1$) et de
 $2\omega_2$ (dérivée $-1$). Pour $\omega_2$ convenable, $\mathrm{sn}\,\omega_2
