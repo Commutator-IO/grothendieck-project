@@ -39,7 +39,7 @@ on the page.
 
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
-| 1. Regular polyhedra and hyperpolyhedra | 72 | [chapter-1-regular-polytopes.md](chapter-1-regular-polytopes.md) | [`Grothendieck/Geometry/Folder72.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72.lean), [`Grothendieck/Geometry/Folder72Continuants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Continuants.lean), [`Grothendieck/Geometry/Folder72Expansion.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Expansion.lean) |
+| 1. Regular polyhedra and hyperpolyhedra | 72 | [chapter-1-regular-polytopes.md](chapter-1-regular-polytopes.md) | [`Grothendieck/Geometry/Folder72.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72.lean), [`Grothendieck/Geometry/Folder72Continuants.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Continuants.lean), [`Grothendieck/Geometry/Folder72Expansion.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Expansion.lean), [`Grothendieck/Geometry/Folder72Antipode.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Geometry/Folder72Antipode.lean) |
 
 The chapter document has five sections, as in the other registers: what the chapter does (and
 what Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -58,13 +58,13 @@ started in Lean, **ready**, **gap**, **suspect**.
 ### Totals
 
 Counted from the status table of chapter 1 (GAP #346 and #350, 23 December 2026, after the
-answers to the fresh-reader review; GAP #434, 26 December 2026, step 3 of #347); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
+answers to the fresh-reader review; GAP #434, 26 December 2026, and #539, #540, #543, 27 December 2026, step 3 of #347); [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row
 against the chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 72 | 38 | 5 | 1 | 70 | 74 | 3 | 0 | · | · | · | 191 |
-| **Total** | **38** | **5** | **1** | **70** | **74** | **3** | **0** | **·** | **·** | **·** | **191** |
+| 72 | 45 | 5 | 1 | 68 | 69 | 3 | 0 | · | · | · | 191 |
+| **Total** | **45** | **5** | **1** | **68** | **69** | **3** | **0** | **·** | **·** | **·** | **191** |
 
 ## Errata and review
 
