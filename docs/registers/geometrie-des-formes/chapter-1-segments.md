@@ -4,7 +4,9 @@
 folder 156-1 (26 pages). Lean: `Grothendieck/Order/Folder156_1.lean`,
 `Grothendieck/Order/Folder156_1Orientation.lean` (Corollaire 1 and digons, the orientation theorem),
 `Grothendieck/Order/Folder156_1Completions.lean` (the shape of a failure of Corollaire 1),
-`Grothendieck/Order/Folder156_1Finish.lean` (Corollaires 1–4 of pp. 5–6 in any model).
+`Grothendieck/Order/Folder156_1Finish.lean` (Corollaires 1–4 of pp. 5–6 in any model),
+`Grothendieck/Order/Folder156_1Moebius.lean` (a non-orientable model, against the Théorème of
+pp. 15–17).
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -138,16 +140,27 @@ by a) passing to a sub-segment and b) its counterpart for branches, has exactly 
 the two extremities of each segment lie in distinct classes.
 **Lean:** `Data.Ext`, `Data.Corr`, `Data.Elem`, `Data.OrRel`, `Data.Orientable`,
 `Data.Theorem16`, `Data.Axioms.classes_le_two`, `Data.Axioms.orientable_iff`,
-`intervals_invariant`, `theorem16_intervals` in `Grothendieck/Order/Folder156_1Orientation.lean`. Status: *partial*. Stated as on the
+`intervals_invariant`, `theorem16_intervals` in `Grothendieck/Order/Folder156_1Orientation.lean`;
+`Moebius.model`, `Moebius.axioms`, `Moebius.isRegularModel`, `Moebius.isConnectedModel`,
+`Moebius.not_orientable`, `Moebius.not_theorem16`, `theorem16_fails` in
+`Grothendieck/Order/Folder156_1Moebius.lean`. Status: *refuted*. Stated as on the
 page (`Theorem16`); a) is read with the order of p. 11 on $I$ ($u$ the least element of $J$ for
 the order with least element $x$). Proved: the step the page calls « immédiat », at most two
 classes in a regular connected model (`classes_le_two`); hence the theorem is equivalent to the
 two extremities of a single segment lying in distinct classes (`orientable_iff`), which is the
 statement the page proposes to make an axiom. Proved in full for regular connected interval
-models, the linear case (`theorem16_intervals`), where the orientation is the order. Not proved
-and not refuted in general: a loop of overlapping segments reversing the order would give a
-non-orientable model, and none was found or excluded; #239 did not advance it (nothing built
-or excluded). The page has no proof; ours for the bound:
+models, the linear case (`theorem16_intervals`), where the orientation is the order. False in
+general. The countermodel is a Lorentzian Möbius band. Take the strip $|t| < 1/4$ of
+$\mathbb{Q}^2$ with the open cone order of `Diamond` ($p \prec q$ iff
+$|q_2 - p_2| < q_1 - p_1$). The lieux are its points modulo $g : (t, y) \mapsto (-t, y + 1)$,
+which reverses the order, and the segments are the images of the intervals. The model satisfies
+F1–F5 and F′3 and is regular and connected. Every interval has spatial extent $< 1/2$, so the
+axioms pass from the interval model to the quotient. The intervals $D_y$ from $(-1/8, y)$ to
+$(1/8, y)$ are linked by a) from $y = 0$ to $y = 1$, and $g$ carries $D_0$ onto $D_1$ with its
+ends exchanged. So the two extremities of one segment lie in the same class. The axiom the page
+proposes in place of the Théorème therefore fails as well. The segments of this model are
+two-dimensional (as in `Diamond.example_segModel`), which F1–F5 do not exclude. The page has no
+proof; ours for the bound:
 a sub-segment carries the classes of $I$; at a regular $z$ inside $L_0$, F3 compares a segment
 issued from $z$ with $L_0{}_{a,z}$ and $L_0{}_{b,z}$, and it shares an initial piece with one of
 them, since three segments meeting pairwise only in $z$ contradict F5 and F′3; connectedness
@@ -180,7 +193,7 @@ counted label; most are his own unfinished attempts.
 | 1.3 | 8 | Corollaire 2 | F1–F4 | `Data.Cor2`, `Data.Axioms.cor2_of_cor1`, `Data.Axioms.cor2_of_noDigon` | partial | Cor. 1 ⇒ Cor. 2 proved, so it holds wherever 1.2 does, e.g. without digons; same gap as 1.2. |
 | 1.4 | 11 | Proposition | F1, F2, F′3, F4 | `Data.SegModel.le_iff`, `Data.SegModel.car_sub`, `Data.SegModel.le_swap`, `Data.SegModel.toPartialOrder` | proved | In pieces; one statement gathering the four conditions would be better. |
 | 1.5 | 12–13 | Proposition | F1–F5, F′3 | `Data.SegModel.biorder`, `intervals_axioms`, `intervals_segModel`, `intervals_le_iff` | proved | Not total in general: `Diamond.example_segModel`. F3, F5 not used. |
-| 1.6 | 15–17 | Théorème | F1–F5 | `Data.Theorem16`, `Data.Axioms.classes_le_two`, `Data.Axioms.orientable_iff`, `theorem16_intervals` | partial | At most two classes proved; so the theorem ⇔ the two ends of one segment are in distinct classes, the page's proposed axiom. Proved for interval models. Open in general. |
+| 1.6 | 15–17 | Théorème | F1–F5 | `Data.Theorem16`, `Data.Axioms.classes_le_two`, `Data.Axioms.orientable_iff`, `theorem16_intervals`, `Moebius.not_theorem16`, `theorem16_fails` | refuted | At most two classes proved; so the theorem ⇔ the two ends of one segment are in distinct classes, the page's proposed axiom. Proved for interval models. False in general: a Lorentzian Möbius band is a regular connected model, not orientable. |
 
 ## 5. Divergences and doubts
 
@@ -189,12 +202,16 @@ counted label; most are his own unfinished attempts.
    condition is necessary and sufficient), `exists_branch_disjoint` (what the axioms give).
    Open; closed in models without digons (`exists_digon_of_not_cor1At`, `cor1_of_noDigon`), and
    a failure must interleave with $I$ near $x$ (`interleave_of_not_cor1At`); no countermodel
-   found. The hypothesis `Shrink` is equivalent to the conclusion (`shrink_iff_cor1At`).
+   found. The hypothesis `Shrink` is equivalent to the conclusion (`shrink_iff_cor1At`). A
+   finite search cannot settle it: in every model the interior of a segment is infinite
+   (`Data.Axioms.cor1_p5`). The Möbius band of 1.6 has no digon (checked by hand), so it is not a
+   countermodel here either.
 2. **Gap** (1.3, p. 8). Corollaire 2 rests on Corollaire 1 (`cor2_of_cor1`), same gap.
-3. **Gap** (1.6, pp. 15–17). The orientation theorem has no proof on the page; the author
-   says so himself. The « immédiat » bound of two classes holds (`classes_le_two`); what remains
-   is exactly the axiom the page proposes (`orientable_iff`). Open outside interval models
-   (`theorem16_intervals`).
+3. **Gap, then refuted** (1.6, pp. 15–17). The orientation theorem has no proof on the page; the
+   author says so himself. The « immédiat » bound of two classes holds (`classes_le_two`); what
+   remains is exactly the axiom the page proposes (`orientable_iff`). It holds for interval
+   models (`theorem16_intervals`) and fails in general (`Moebius.not_theorem16`: a Lorentzian
+   Möbius band, regular, connected, not orientable).
 4. **Gap** (pp. 5–6). Of Corollaires 1–4 the page proves only the first; the reading's footnote
    supplies the rest. Checked by hand.
 5. **Reading** (axiom F′3, margin at the foot of p. 6). Our transcription reads the margin in

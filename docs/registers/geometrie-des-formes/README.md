@@ -27,7 +27,7 @@ The statements are summarised in our words; the exact wording is on the page.
 
 | Chapter | Folder, dates | Document | Lean files |
 |---|---|---|---|
-| I. Segments and lieux | 156-1, 5–7 June | [chapter-1-segments.md](chapter-1-segments.md) | [`Grothendieck/Order/Folder156_1.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1.lean), [`Grothendieck/Order/Folder156_1Orientation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Orientation.lean), [`Grothendieck/Order/Folder156_1Completions.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Completions.lean), [`Grothendieck/Order/Folder156_1Finish.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Finish.lean) |
+| I. Segments and lieux | 156-1, 5–7 June | [chapter-1-segments.md](chapter-1-segments.md) | [`Grothendieck/Order/Folder156_1.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1.lean), [`Grothendieck/Order/Folder156_1Orientation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Orientation.lean), [`Grothendieck/Order/Folder156_1Completions.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Completions.lean), [`Grothendieck/Order/Folder156_1Finish.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Finish.lean), [`Grothendieck/Order/Folder156_1Moebius.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_1Moebius.lean) |
 | II. Failles, lieux and rives | 156-2, 6–7 June | [chapter-2-failles.md](chapter-2-failles.md) | [`Grothendieck/Order/Folder156_2.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_2.lean), [`Grothendieck/Order/Folder156_2Failles.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_2Failles.lean), [`Grothendieck/Order/Folder156_2Godement.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_2Godement.lean) |
 | III. Tronçons and cuts | 156-3, 8–9 June | [chapter-3-troncons.md](chapter-3-troncons.md) | [`Grothendieck/Order/Folder156_3.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_3.lean), [`Grothendieck/Order/Folder156_3Moderate.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_3Moderate.lean) |
 | IV. Analysis situs, first mouture | 156-4, 10–14 June | [chapter-4-contrees.md](chapter-4-contrees.md) | [`Grothendieck/Order/Folder156_4.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_4.lean), [`Grothendieck/Order/Folder156_4Axioms.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_4Axioms.lean), [`Grothendieck/Order/Folder156_4Starts.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_4Starts.lean), [`Grothendieck/Order/Folder156_4Rest.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_4Rest.lean), [`Grothendieck/Order/Folder156_4Completions.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_4Completions.lean), [`Grothendieck/Order/Folder156_4Finish.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Order/Folder156_4Finish.lean) |
@@ -64,7 +64,7 @@ Totals, recomputed from the nine status tables by [`scripts/check_register.py`](
 
 | Folder | proved | corrected | refuted | partial | not formalised | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|
-| 156-1 | 3 | · | · | 3 | · | · | · | · | 6 |
+| 156-1 | 3 | · | 1 | 2 | · | · | · | · | 6 |
 | 156-2 | 2 | 1 | 1 | · | · | · | · | · | 4 |
 | 156-3 | 7 | 2 | · | · | 1 | · | · | · | 10 |
 | 156-4 | 17 | 14 | 4 | · | 10 | · | · | · | 45 |
@@ -73,7 +73,7 @@ Totals, recomputed from the nine status tables by [`scripts/check_register.py`](
 | 156-7 | 43 | 8 | 4 | · | 6 | · | · | · | 61 |
 | 156-8 | 34 | 1 | · | 1 | · | · | · | · | 36 |
 | 156-9 | 25 | 5 | 1 | · | · | · | · | · | 31 |
-| **Total** | **181** | **34** | **11** | **5** | **21** | **·** | **·** | **·** | **252** |
+| **Total** | **181** | **34** | **12** | **4** | **21** | **·** | **·** | **·** | **252** |
 
 The register had 168 rows: the 165 of the inventory and 8.20a–c, added by #207. Row 8.25a
 (156-8, p. 112, a lemma on supports missing from the inventory) was added by #220, hence 169.
