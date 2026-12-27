@@ -39,7 +39,7 @@ are already found and checked in the modernised reading.
 | 62.127 | 62, 86 | (8) without the factor `t`, read with a product before the ratio (the sign looks like a `+`): the formula as read fails at `t = i`, where the ratio is 1 and (10) gives `i`, with `Θ(½\|i) > 0`. | `p86_eq8_fails` (= `p86_eq8_false`) | The ratio times `t` (`p86_eq8_corrected`, from (10) and (11)). |
 | 62.130 | 62, 88 | « si donc `Re T ≯ 1`, alors on a `Re 1/T > 1` [ou `Re T > 1`] » (« on a » uncertain, the alternative added): as written it fails for complex `T`, e.g. `T = ½ + 10i`. | `p88_reduction_fails` (= `p88_reduction_false`) | True for real `T > 0` (`p88_reduction_real`). |
 | 62.131 | 62, 88 | The cosine form of `Θ₂` without `(−1)ⁿ` (so on the page, per the transcription): false at `v = 0`, `t = i`. | `p88_Θ₂_page_false` | `1 + 2Σ(−1)ⁿ e^{n²iπt} cos 2nπv` (`p88_Θ₂_cos`). |
-| 62.132 | 62, 89 | (15) `½` before `e₃`. | — | `⅓`. *Suspect*. |
+| 62.132 | 62, 89 | (15) `½` before `e₃` (so on the page; the index of the last `Θ` of the line is illegible). | `p89_e₃_half_fails` (with `Θ₂`) | `⅓` (`p89_e_fourth_powers`). |
 | 62.133 | 62, 90 | `eᵢ = ℘ωᵢ = ωᵢ⁻² + Σ(ωᵢ + 2ω)⁻²` without the `−(2ω)⁻²` terms. | — | Mittag-Leffler's sum. |
 | 62.134 | 62, 90 | `g₂ = 4(e₂e₃ + e₃e₁ + e₁e₂)`. | `p90_page_false` | `−4(…)` (`p90_g`). |
 | 62.138 | 62, 92 | `J(i) = 0` (`g₂ = 0`), `J(½ + i√3/2) = 1` (`g₃ = 0`). | `p92_J_hexagonal`, `p92_J_square` | Swapped: `J(ρ) = 0`; `J(i) = 1` (`g₃ = 0` on the square lattice, `p92_g₃_square`, and `g₂ ≠ 0` since `Δ ≠ 0`, `disc_ne_zero`). |

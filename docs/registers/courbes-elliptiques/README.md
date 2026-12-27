@@ -41,7 +41,7 @@ The chapter numbers are ours; 63 comes first because the issue starts there.
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
 | 1. The formulary | 63 | [chapter-1-formulaire.md](chapter-1-formulaire.md) | [`Grothendieck/AlgebraicGeometry/Folder63.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder63.lean), [`Folder63Formulaire.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder63Formulaire.lean), [`Folder63Periods.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder63Periods.lean) |
-| 2. The old general draft | 62 | [chapter-2-generalites.md](chapter-2-generalites.md) | [`Grothendieck/AlgebraicGeometry/Folder62.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62.lean), [`Folder62Formulaire.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Formulaire.lean), [`Folder62Classical.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Classical.lean), [`Folder62Zeta.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Zeta.lean), [`Folder62Jacobi.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Jacobi.lean), [`Folder62JacobiModulus.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiModulus.lean), [`Folder62JacobiTheta.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiTheta.lean), [`Folder62JacobiReal.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiReal.lean) |
+| 2. The old general draft | 62 | [chapter-2-generalites.md](chapter-2-generalites.md) | [`Grothendieck/AlgebraicGeometry/Folder62.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62.lean), [`Folder62Formulaire.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Formulaire.lean), [`Folder62Classical.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Classical.lean), [`Folder62Zeta.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Zeta.lean), [`Folder62Jacobi.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Jacobi.lean), [`Folder62JacobiModulus.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiModulus.lean), [`Folder62JacobiTheta.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiTheta.lean), [`Folder62JacobiReal.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiReal.lean), [`Folder62Addition.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62Addition.lean), [`Folder62JacobiComplements.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiComplements.lean), [`Folder62JacobiFirst.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62JacobiFirst.lean), [`Folder62ThetaComplements.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62ThetaComplements.lean), [`Folder62ThetaNull.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder62ThetaNull.lean) |
 
 Each chapter has five sections, as in the other registers: what the chapter does (and what
 Mathlib has and lacks); setting and notation; the results in the order of the pages, every
@@ -60,19 +60,19 @@ think it false as written; a counterexample by hand stays *suspect* until it is 
 
 Counted from the two status tables after the first pass (GAP #317, #321), the answers to the
 fresh-reader review (GAP #323), the second pass (GAP #426, #430, #443, #446, #449) and, for `ζ`, `σ`,
-`sn`, `cn`, `dn`, GAP #473, #477, #572;
+`sn`, `cn`, `dn`, GAP #473, #477, #572, #573;
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks each row and the Total.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 63 | 12 | 4 | · | 12 | 14 | · | 1 | · | · | 1 | 44 |
-| 62 | 56 | 14 | 1 | 26 | 45 | · | 6 | · | · | 2 | 150 |
-| **Total** | **68** | **18** | **1** | **38** | **59** | **·** | **7** | **·** | **·** | **3** | **194** |
+| 62 | 64 | 15 | 1 | 19 | 44 | · | 6 | · | · | 1 | 150 |
+| **Total** | **76** | **19** | **1** | **31** | **58** | **·** | **7** | **·** | **·** | **2** | **194** |
 
 Most *not formalised* rows of folder 62 are the scheme-theoretic draft (pp. 3–16, 29–53), for which
 Mathlib has no theory; the others are mainly the general theorems on elliptic functions (residues,
 Hermite, the field they form, pp. 60–62, 74–81). Mathlib has no `ζ`, `σ`, `sn`, `cn`, `dn` either:
-those of the rows are GAP's own (GAP #473, #477, #572). The rows on `sn`, `cn`, `dn` start from a
+those of the rows are GAP's own (GAP #473, #477, #572, #573). The rows on `sn`, `cn`, `dn` start from a
 lattice; that every `k` comes from one is not in Lean (62.84). Most *partial* rows have
 their algebraic core in Lean.
 
