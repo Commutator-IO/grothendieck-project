@@ -9,8 +9,10 @@ answering the fresh-reader review), `Grothendieck/Geometry/Folder72Expansion.lea
 the expansion of p. 48, the halves `L'`, the centre on pp. 52–53) and
 `Grothendieck/Geometry/Folder72Antipode.lean` (GAP #539: the orthogonal `u_λ`, the plane
 `⟨s₀, c̃⟩`, the antipodism of p. 53) and `Grothendieck/Geometry/Folder72InvariantForm.lean`
-(GAP #546: the invariance criterion of p. 16, the canonical form of `E` of p. 39). Issue #304
-(folder 72) and #347, method of #203 and #235.
+(GAP #546: the invariance criterion of p. 16, the canonical form of `E` of p. 39),
+`Grothendieck/Geometry/Folder72Subspaces.lean` (GAP #550: the two chains of pp. 79–81, the
+count `2(n + 2)`, the Remarque of p. 81). Issue #304 (folder 72) and #347, method of #203 and
+#235.
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -168,7 +170,9 @@ squares of the mid- and circumradius (`cube_check`, the reading's check).
 
 The Théorème of p. 79 is proved over any field for any `μᵢ`, characteristic `2` included,
 following his proof (`invariant_iff`), with the margin's `βᵢ = 0 ⇔ Z*ᵢ ⊂ Z'ᵢ` (`Zs_le_Zp_iff`);
-p. 81 writes `h_{i+1} ∉ Hᵢ` for `∈` (`page81_fails`; 72.148, *corrected*). Corollary (c) of p. 80
+p. 81 writes `h_{i+1} ∉ Hᵢ` for `∈` (`page81_fails`; 72.148, *corrected*). The two chains, their
+coincidences `Z'ᵢ = Z*_{i−1}`, the count `2(n + 2)` of Cor (b) and the Remarque of p. 81 are in
+`Folder72Subspaces.lean` (72.142–72.144, 72.150). Corollary (c) of p. 80
 states first the
 sufficient condition « tous les `βᵢ ≠ 0` » (proved, `invariant_iff_of_ne_zero`), then « Il faut
 et s. » a weaker condition, which fails for `n = 2` under either reading of its bound
@@ -356,15 +360,15 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.139 | 77 | the homothety from the circumsphere to the sphere through the `s'₀ + s'₁`: `λ = 2√(1 − ρ'/σ')` (`n` even), `2√(1 − ρ'/4σ')` (`n` odd) | | `Folder72Continuants.midsphere_even`, `Folder72Continuants.midsphere_odd` | partial | The midsphere interpretation is the reading's. |
 | 72.140 | 79 | Théorème: `Z` invariant ⇔ `Z ∈ {∅, X, {c}, C}` or `∃ i ≤ n − 1`, `βᵢ = 0`, `Z = Z'ᵢ` or `Z = Z*ᵢ` | field | `Folder72.invariant_iff` | proved | Vector form, any `μᵢ`, characteristic 2 included; his proof (pp. 81–82) followed. |
 | 72.141 | 79 | margin: `βᵢ = 0 ⇔ Zᵢ ⊂ Z'ᵢ` (codim 1) | | `Folder72.Zs_le_Zp_iff` | proved | |
-| 72.142 | 79 | the two chains `Z*ₙ ⊂ ⋯ ⊂ Z*₋₁ = C`, `Z'ₙ ⊂ ⋯ ⊂ Z'₋₁ = X` (« sans hyp. sur aucun des `βᵢ` »), all inclusions strict of codim 1 | | — | not formalised | The NB above writes `Z₋₁ = X`, `Z'₋₁ = C` against the chain (`Z*₋₁ = C`, `Z'₋₁ = X`). |
-| 72.143 | 79–80 | in each dimension `0 ≤ d ≤ n` exactly two of the spaces, `Z'_{n−d}` and `Z*_{n−d−1}`, equal iff `μᵢ = 0` and `βᵢ = β_{i−1} = 0` (`i = n − d`, one condition dropping at the ends); margin: `ρ ≠ 0` ⇒ all distinct | | — | not formalised | |
-| 72.144 | 80 | Cor (b): at most `2(n + 2)` invariant subspaces; exactly `2(n + 2)` iff all `βᵢ = 0` and all `μᵢ ≠ 0` | | `Folder72.invariant_iff` | partial | The count from the theorem and 72.143, by hand. |
+| 72.142 | 79 | the two chains `Z*ₙ ⊂ ⋯ ⊂ Z*₋₁ = C`, `Z'ₙ ⊂ ⋯ ⊂ Z'₋₁ = X` (« sans hyp. sur aucun des `βᵢ` »), all inclusions strict of codim 1 | | `Folder72.Zpm_eq_sup`, `Folder72.Zsm_eq_sup`, `Folder72.Zpm_lt`, `Folder72.Zsm_lt`, `Folder72.Zpm_top`, `Folder72.Zsm_top`, `Folder72.finrank_Zpm`, `Folder72.finrank_Zsm` | proved | Each step strict and adding one line, over any nonzero commutative ring; dimensions over a field (GAP #550; `Zpm j = Z'_{j−1}`, `Zsm j = Z*_{j−1}`). The NB above writes `Z₋₁ = X`, `Z'₋₁ = C` against the chain (`Z*₋₁ = C`, `Z'₋₁ = X`). |
+| 72.143 | 79–80 | in each dimension `0 ≤ d ≤ n` exactly two of the spaces, `Z'_{n−d}` and `Z*_{n−d−1}`, equal iff `μᵢ = 0` and `βᵢ = β_{i−1} = 0` (`i = n − d`, one condition dropping at the ends); margin: `ρ ≠ 0` ⇒ all distinct | | `Folder72.Zpm_succ_eq_Zsm_iff`, `Folder72.Zpm_succ_ne_Zsm_of_ρ`, `Folder72.Zl_injective_iff`, `Folder72.Zl_injective_of_ρ` | proved | Any commutative ring for the coincidence; the margin (`ρ ≠ 0` ⇒ all distinct) over a field (GAP #550). |
+| 72.144 | 80 | Cor (b): at most `2(n + 2)` invariant subspaces; exactly `2(n + 2)` iff all `βᵢ = 0` and all `μᵢ ≠ 0` | | `Folder72.ncard_invariant_le`, `Folder72.ncard_invariant_eq_iff`, `Folder72.invariant_iff` | proved | From the theorem of p. 79 and 72.143 (GAP #550). |
 | 72.145 | 80 | Cor (c): always `∅, X, {c}, C`; only these if all `βᵢ ≠ 0` | | `Folder72.invariant_iff_of_ne_zero` | proved | |
 | 72.146 | 80 | Cor (c), continued: « Il faut et s. » `βᵢ ≠ 0` (`0 < i < n − 1`), `β₀ = 0 ⇒ μ₀ = 0`, `β_{n−1} = 0 ⇒ μₙ = 0`; for reflections, `β ≠ 0` (char. `≠ 2`), `βᵢ ≠ 0` for `0 < i < n − 1` (char. 2) | | `Folder72Continuants.page80c_fails` | refuted | Fails for `n = 2` under either reading of the bound (`<` or `≤`): over `𝔽₂`, `β = (1, 0)`, `Z'₁ = H₀ ∩ H₁` is a fifth invariant subspace. Right for `n = 1`; for `n ≥ 2` the theorem gives « all `βᵢ ≠ 0` » (by hand). The conjunct `β₀ = 0 ⇒ μ₀ = 0`, vacuous for `β₀ = 1`, is left out of the Lean statement. Why the page fails: under `β₀ = μ₀ = 0` (resp. `β_{n−1} = μₙ = 0`) it accounts for `Z′₀ = C` (resp. `Z*_{n−1} = {c}`) and forgets `Z*₀` (resp. `Z′_{n−1}`), still invariant and new once `n ≥ 2`. The first clause (72.145) is not struck. Both transcriptions. |
 | 72.147 | 80 | d) the stable subspaces of `C` other than `C`, `∅` ↔ the `i` with `βᵢ = 0`, `Z*ᵢ`; margin « si `c ∉ C` i.e. `ρ ≠ 0` »; « Ces sous-[espaces] forment un drapeau » (p. 82) | field | `Folder72.invariant_le_Vh_iff`, `Folder72.invariant_le_Vh_iff_of_ne_zero` | proved | With the margin's `ρ ≠ 0`: `invariant_le_Vh_iff` also lists the `Z′ᵢ ⊂ C`, which drop out because `c̃ ∈ Z′ᵢ ∖ C` when `ρ ≠ 0` (by hand). The first d), struck, is outside the count. |
 | 72.148 | 81 | `Zᵢ ⊂ Z ⊂ Z'ᵢ`; `Zᵢ ⊂ Z'ᵢ` « équivaut aussi à `h_{i+1} ∉ Hᵢ` i.e. `βᵢ = 0` » | | `Folder72.page81_fails`, `Folder72.Zs_le_Zp_iff` | corrected | The `∉` form refuted (`page81_fails`: `n = 1`, `μ = β = 0` over `ℚ`); `∈`, not `∉` (`βᵢ = ⟨a_{i+1}, a'ᵢ⟩`, `F_e_succ_succ`); the margin of p. 79 is right. Both transcriptions. |
 | 72.149 | 81 | margin: for fixed `i`, equivalent a) `Zᵢ ⊂ Z'ᵢ`; b) `Zᵢ` invariant; c) `Z'ᵢ` invariant; d) `βᵢ = 0` | field | `Folder72.Zs_le_Zp_iff`, `Folder72.Zs_invariant_iff`, `Folder72.Zp_invariant_iff`, `Folder72.Zp_invariant`, `Folder72.Zs_invariant` | proved | a) ⇔ d), b) ⇔ d), c) ⇔ d) for `i < n`, over any commutative ring (GAP #543). |
-| 72.150 | 81 | Remarque (`n ≥ 2`): no invariant hyperplane of `C` ⇔ `β₀ ≠ 0` and not (`β₁ = 0` and `μ₁μ₀ − β₀ = 0`) (if `β₀` or `μ₀ ≠ 0`) | | — | not formalised | Route, by hand: `invariant_le_Vh_iff` gives the invariant hyperplanes of `C` (`Z*₀` when `β₀ = 0`, `Z′₁ ⊂ C` when `β₁ = 0`), and `ρ_one` the vector of `H₀ ∩ H₁` with `π = μ₀μ₁ − β₀`. Kept *not formalised*: neither step is stated in Lean. |
+| 72.150 | 81 | Remarque (`n ≥ 2`): no invariant hyperplane of `C` ⇔ `β₀ ≠ 0` and not (`β₁ = 0` and `μ₁μ₀ − β₀ = 0`) (if `β₀` or `μ₀ ≠ 0`) | | `Folder72.no_invariant_hyperplane_iff`, `Folder72.no_invariant_hyperplane_iff'`, `Folder72.Zp_one_le_Vh_iff` | proved | Over a field (GAP #550). With `β₁ = 0`, `H₀ ∩ H₁ ⊂ C` iff `μ₁μ₀ − β₀ = 0` without the proviso « si `β₀` ou `μ₀ ≠ 0` » (`Zp_one_le_Vh_iff`, any commutative ring). |
 | 72.151 | 82 | e) `G` acts irreducibly on `C` ⇔ `ρ` and the `βᵢ` are `≠ 0`, i.e. `φ_V` non-degenerate (`f_V` smooth, `2` inv., if `n` even) | field | `Folder72.irreducible_on_C_iff` | proved | The facsimile and the second transcription have « `ρ` et les `βᵢ` » and the label e); ours, which read « c) … tous les `βᵢ` », is corrected (revision of 27 December 2026). `irreducible_on_C_iff` reads « `n = 0` or `ρ ≠ 0` »; the folder has `n ≥ 1` (p. 2), so nothing changes. The « i.e. » clause (`φ_V` non-degenerate) is `disc_V` by hand, for reflections only. Its inner parenthesis attaches « car. `≠ 2` » to `n` impair in both transcriptions; for `φ_V` it is `n` even (`V` of odd rank `n + 1`, where `φ_V` is alternating in characteristic `2`); the row gives the corrected parity (errata, misprint). |
 | 72.152 | 82 | Dém.: `Z` invariant by `τᵢ` ⇔ `hᵢ ∈ Z` or `Z ⊂ Hᵢ`; `Z ⊂ Hᵢ ⇒ Z ⊂ H_{i−1}`; `hⱼ ∈ Z ⇒ h_{j+1} ∈ Z`; cases a), a′), b) | field | `Folder72.invariant_iff`, `Folder72.stable_iff_of_field` | proved | |
 | 72.153 | 84 | a realisation of a regular `n`-carte: `φ_X : G → Aut X`, a flag with `τᵢXⱼ = Xⱼ` (`i ≠ j`), the `τᵢ` reflections; `R → Drapeaux(X)` | | — | not formalised | |
