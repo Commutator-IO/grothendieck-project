@@ -68,14 +68,15 @@ scheme is not formalised (chapter, § 5.3).
 
 Counted from the status table of chapter 1 (GAP #367 and, after the review, #392; aligned with
 the new reading of the folder, 23 December 2026; GAP #439: 91.19, 91.25, 91.55, 91.119, 91.121,
-91.122; GAP #447: 91.122, 91.123; GAP #541: 91.4, 91.58, 91.93);
+91.122; GAP #447: 91.122, 91.123; GAP #541: 91.4, 91.58, 91.93; GAP #545: 91.99, 91.100,
+91.102, 91.124–91.135, 91.137);
 [`scripts/check_register.py`](../../../scripts/check_register.py) checks the row against the
 chapter.
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 91 | 18 | · | · | 13 | 129 | · | 3 | · | · | · | 163 |
-| **Total** | **18** | **·** | **·** | **13** | **129** | **·** | **3** | **·** | **·** | **·** | **163** |
+| 91 | 32 | · | · | 13 | 115 | · | 3 | · | · | · | 163 |
+| **Total** | **32** | **·** | **·** | **13** | **115** | **·** | **3** | **·** | **·** | **·** | **163** |
 
 ## Errata and review
 
