@@ -12,7 +12,8 @@ folder 91: 142 facsimile pages, of which 110 carry text (pp. 1 and 80 are covers
 (pp. 133–134, 141), `Grothendieck/Topology/Folder91ConstructibleTopology.lean` (pp. 103–110) and
 `Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionPoints.lean` (pp. 4, 6, 37, 46, 48, 52);
 then (GAP #439) `Grothendieck/AlgebraicGeometry/Folder91FlatFactorisation.lean` (p. 11) and
-`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionFunctor.lean` (p. 43).
+`Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionFunctor.lean` (p. 43); (GAP #541)
+`Grothendieck/AlgebraicGeometry/Folder91SchemeLemmas.lean` (pp. 43, 76).
 Issues #304 (folder 91) and #368, method of #203 and #235.
 [Back to the register](README.md).
 
@@ -105,8 +106,8 @@ is not on the pages (Artin's, in the form of Murre's talk the letter names): *no
 Two steps are pure commutative algebra and are proved on the affine pieces: 4°–6° of p. 4, the
 injectivity of `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'` for `X_A` flat and `A → A'` injective, and the
 conclusion `X_{A'} = Y_{A'} ⇒ X_A = Y_A` (91.3, `page4_injective`, `page4_closed_eq`); 7° of
-p. 6, the schematic closure argument, for `U = D(s)` (91.4, `page6_closed_eq`, *partial*: the page
-takes any `U`). Condition R (p. 8) and the corollary of p. 9 for centralisers are stated in
+p. 6, the schematic closure argument, for a quasi-compact `U` (91.4, `page6_closed_eq`,
+`page6_closed_eq_cover`, GAP #541, *partial*: on `Spec B`, for `Y` closed). Condition R (p. 8) and the corollary of p. 9 for centralisers are stated in
 `OpenProblems.Findings.Folder91` (`SatisfiesConditionR`, and `CentraliserRepresentablePage9` with
 `G` locally noetherian as on the page; the earlier `CentraliserRepresentable` asks `S` locally
 noetherian instead, a stronger claim), not proved. In Cor. 3 of p. 11 the reading replaces
@@ -137,7 +138,10 @@ and the letter are *not formalised* (representability of `Hom`, Matsumura's theo
 
 Proved on points: the left exactness of `f_*` of p. 43, `f_*(T/T) = S` and the (fibre) product
 formulas, for the functor of points in any category with finite wide pullbacks (91.55,
-`page43_leftExact`, `Folder91WeilRestrictionFunctor.lean`, GAP #439); the Proposition of p. 37, `Res(V̌(F)) = V̌(f_* F)` (91.47, `page37_points`,
+`page43_leftExact`, `Folder91WeilRestrictionFunctor.lean`, GAP #439); the Question in the margin of
+p. 43, properness descends along `T/S` finite faithfully flat, by fpqc descent and without « `S`
+loc. noeth. » (91.58, `page43_question`, `Folder91SchemeLemmas.lean`, GAP #541, *partial*:
+projectivity not); the Proposition of p. 37, `Res(V̌(F)) = V̌(f_* F)` (91.47, `page37_points`,
 with `V̌(F)` the bundle of sections); the determinant criterion of p. 46 (91.61,
 `page46_bijective_iff_isUnit_det`); the Remarque of p. 48 — for `T = Spec k[ε]`,
 `Res_{T/S}(T ×_S T) = Hom_S(T, T)` has, over every reduced ring, exactly the points `ε ↦ sε`, a
@@ -154,7 +158,9 @@ p. 51 reads `D(s) = n D'(s)` where its own conclusion asks `D'(s) = n D(s)` (a s
 
 ### IV. « Set up »: a functor of local nature and its adjoint (pp. 60–79): 91.75–91.98
 
-All *not formalised*: the Greenberg functor and Weil restriction as schemes are not in Mathlib.
+All *not formalised* but the Lemme of p. 76 (91.93, `page76_lemma`, `Folder91SchemeLemmas.lean`,
+GAP #541, through the quasi-compactness of `|𝔛|ⁿ`): the Greenberg functor and Weil restriction as
+schemes are not in Mathlib.
 The conclusion of Corollary 2 of p. 78, first illegible, is read (`W^a(f)` separated, 91.96). The
 hypotheses of Th. 1 bis, its Corollary 1 and the Proposition of p. 77 are conditions on finite
 parts of the fibres (91.90, 91.91, 91.94), and the affine case of p. 66 supposes that `W(B)` is
@@ -206,7 +212,7 @@ hypothesis on `S`, turn on doubtful words (91.150, 91.152).
 | 91.1 | 4 | Th.: `f : X → S` flat of finite type, `S` loc. noetherian, `Y → X` of finite type; `Π_{X/S} Y/X` representable iff it commutes with adic limits of Artin rings; by a (closed) subscheme of `S` if `Y → X` is a (closed) immersion | | — | not formalised | Representability (criterion not on the pages). The reading: the representing object is a monomorphism of finite type; « fermé » for `Y` closed by EGA IV 18.12.6. |
 | 91.2 | 4 | margin: it suffices that `Y → X` be a monomorphism | 91.1 | — | not formalised | |
 | 91.3 | 4 | Dém. 4°–6°: for `A → A'` injective (Artin rings), `X_{A'} = Y_{A'}` implies `X_A = Y_A`, since `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'` is injective (`X_A` flat) | `X` flat | `page4_injective`, `page4_closed_eq` | proved | For `Y` closed in `X`: on `X_A = Spec B`, `Y_A = Spec B/I`, any `A → A'` injective (the page's Artin rings not needed). The Theorem takes any monomorphism `Y → X` of finite type; the page's argument (the injectivity of `𝒪_{X_A} → 𝒪_{X_A} ⊗_A A'`) is the closed case. |
-| 91.4 | 4, 6 | 7°: the square `F(T) → F(T₀)`, `F(U) → F(U₀)` is cartesian; `X_U = Y_U ⇒ X = Y` when `T` is the schematic closure of `U` and `X_T` flat (`F(U) ≠ ∅` suffices for `Y` closed) | `X` flat | `page6_closed_eq` | partial | Proved for `U = D(s)` (`A → A_s` injective), on `Spec B`; a general `U` not. Book I ends 7° with « propre » where ours reads « fermé » (review/transcriptions.md). |
+| 91.4 | 4, 6 | 7°: the square `F(T) → F(T₀)`, `F(U) → F(U₀)` is cartesian; `X_U = Y_U ⇒ X = Y` when `T` is the schematic closure of `U` and `X_T` flat (`F(U) ≠ ∅` suffices for `Y` closed) | `X` flat | `page6_closed_eq`, `page6_closed_eq_cover` | partial | Proved on `Spec B` for every quasi-compact `U = D(s₁) ∪ … ∪ D(sₙ)` (`A → ∏ A_{sᵢ}` injective; `page6_closed_eq_cover`, GAP #541), which covers the page's `T` local noetherian; `U = D(s)` first (`page6_closed_eq`). `X_T` not affine, and the square for `Y → X` a monomorphism that is not closed, not formalised. Book I ends 7° with « propre » where ours reads « fermé » (review/transcriptions.md). |
 | 91.5 | 6 | 8°: for `T` irreducible with `J² = 0` and `F(T₀) ≠ ∅`, a dense open `U` with `F_U` representable (generic freeness, EGA IV 11) | | — | not formalised | |
 | 91.6 | 7 | (L): commutation with adic limits ⇔ for `T` local noetherian (complete, alg. closed residue field) with `Y_T` containing an open neighbourhood of the special fibre of `X_T`, `X_T = Y_T` | 91.1 | — | not formalised | |
 | 91.7 | 7 | Cor.: case `X` proper over `S`: O.K. | 91.6 | — | not formalised | |
@@ -260,7 +266,7 @@ hypothesis on `S`, turn on doubtful words (91.150, 91.152).
 | 91.55 | 43 | `f_*` left exact: `f_*(T/T) = S`, products, fibre products | | `page43_leftExact`, `page43_terminal`, `page43_prod`, `page43_pullback` | proved | On functors of points (GAP #439): `f_*(X/T)(S') = Hom_T(S' ×_S T, X)`, the Yoneda embedding of `Over T` followed by base change, preserves finite limits in any category with finite wide pullbacks (schemes included); `f_*(T/T) = S`, products and fibre products. The finiteness of `T/S` is not used; representability not formalised (§ 5.3). |
 | 91.56 | 43 | `f_*` preserves open immersions, open covers, closed immersions | | — | not formalised | |
 | 91.57 | 43 | `f_*` preserves affine morphisms; projective ones if `T/S` separable; quasi-projective ones | | — | not formalised | |
-| 91.58 | 43 | margin (*): descent of properness/projectivity along `T/S`; Question: `T/S` faithfully flat finite, `Y ×_S T` proper ⇒ `Y` proper? « Oui » for `S` loc. noetherian (Chow) | | — | not formalised | |
+| 91.58 | 43 | margin (*): descent of properness/projectivity along `T/S`; Question: `T/S` faithfully flat finite, `Y ×_S T` proper ⇒ `Y` proper? « Oui » for `S` loc. noetherian (Chow) | | `page43_question` | partial | The Question, and the margin for « propre », proved without « `S` loc. noeth. » (GAP #541): universally closed, locally of finite type and separated (through the diagonal, an immersion that is closed once universally closed) descend along surjective flat quasi-compact morphisms. Descent of « projectif » (with `det f_*(L)` ample) not formalised. |
 | 91.59 | 44 | Proposition: `L` ample (very ample) for `g` ⇒ `det f_*(L)` ample (very ample) for `f_*(X/T) → f_*(Y/T)` | | — | not formalised | |
 | 91.60 | 45–46 | B): the subscheme `G_*` of `G` where `F'/F'₁` is locally free of rank `k` over `A'`; 1°) stability under `B`: equations `φ_{iλμ} = 0` | | — | not formalised | The page writes the quotient as `F'₁/F'` at this place, the inverse of the `F/F₁` of its hypothesis and of p. 46; « on s'intéresse à savoir si » doubtful (question 13). |
 | 91.61 | 46 | 2°): `ξ = (ξ₁, …, ξ_k)` is a `B`-basis of `M` iff `det(u_ξ)` is invertible | `B^k`, `M` free over `A` of the same rank | `page46_bijective_iff_isUnit_det` | proved | For any `B`-linear `u : B^k → M` (`u = u_ξ`, `ξᵢ = u(eᵢ)`) and `A`-bases indexed by the same finite set. |
@@ -295,7 +301,7 @@ hypothesis on `S`, turn on doubtful words (91.150, 91.152).
 | 91.90 | 74–75 | Théorème 1 bis (case I′): (i) open `𝔘` ⇒ `φ_{S'/S}(𝔘)` open in `φ_{S'/S}(𝔛)`; (ii) `𝔛 = ⋃ 𝔛_i` such that every finite part of a fibre `𝔛_s` lies in one `𝔛_i`, and the `φ_{S'/S}(𝔛_i)` exist ⇒ `φ_{S'/S}(𝔛)` exists, union of the `φ_{S'/S}(𝔛_i)` | | — | not formalised | « partie finie » is written above a struck word (question 15). The proof (p. 75) uses only the sections of `𝔛_s` over `S'_s` defined over an extension of `k(s)`, a weaker hypothesis, that of 91.50. |
 | 91.91 | 75–76 | Cor. 1: every part with `≤ n(s)` elements of a fibre `𝔛_s` in an affine open of `𝔛` (e.g. `𝔛/S` quasi-projective) ⇒ `φ_{S'/S}(𝔛)` exists, union of the `φ_{S'/S}(𝔘)`, `𝔘` affine open | 91.90 | — | not formalised | `n(s)`: the « rang géom. » of `S'/S` (margin of p. 75; the words after it doubtful). |
 | 91.92 | 76 | Cor. 2: every finite part of `𝔛` in an affine open, `𝔛` of finite type over `S'`, `S` loc. noetherian ⇒ `φ_{S'/S}(𝔛)` of finite type | 91.91 | — | not formalised | |
-| 91.93 | 76 | Lemme: `S` noetherian, `𝔛` of finite type, `(𝔛_i)` a family of opens; if every `E` with `card E ≤ n` lies in some `𝔛_i`, a finite subfamily has the same property | | — | not formalised | Via `𝔛 ×_S ⋯ ×_S 𝔛` noetherian. |
+| 91.93 | 76 | Lemme: `S` noetherian, `𝔛` of finite type, `(𝔛_i)` a family of opens; if every `E` with `card E ≤ n` lies in some `𝔛_i`, a finite subfamily has the same property | | `page76_lemma` | proved | The page uses `𝔛 ×_S ⋯ ×_S 𝔛` noetherian; the Lean uses that `|𝔛|ⁿ` is quasi-compact (Tychonoff), which is all the proof needs (GAP #541). |
 | 91.94 | 77 | Proposition: `W` of type I′ or Greenberg special, `f : 𝔛 → 𝔜` a closed immersion; in case I′, every finite part of a fibre `𝔜_s` lies in an affine open of `𝔜`: `W^a(f)` exists and is a closed immersion | | — | not formalised | The condition on finite parts replaces « `W^a(𝔜)` existe », struck (question 16). « On est ramené au cas affine. » |
 | 91.95 | 77–78 | Cor.: `𝔜` quasi-projective over `S'`, `f` an immersion ⇒ `W^a(f)` an immersion | 91.94 | — | not formalised | The prime of `S'` is blotted (Book I: `S^*` or `S'`). |
 | 91.96 | 78 | Cor. 2: finite parts of `𝔛` in affine opens, `f` separated ⇒ `W^a(f)` separated, provided `W^a(𝔜)` exists in case I′ | 91.94 | — | not formalised | The conclusion, first illegible, is read on the facsimile and in Book I (« il en est de même de `W^a(f)` »). Proof: 91.94 for `𝔛 → 𝔛 ×_𝔜 𝔛`. |
