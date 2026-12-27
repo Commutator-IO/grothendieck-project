@@ -41,7 +41,7 @@ are already found and checked in the modernised reading.
 | 62.132 | 62, 89 | (15) `½` before `e₃`. | — | `⅓`. *Suspect*. |
 | 62.133 | 62, 90 | `eᵢ = ℘ωᵢ = ωᵢ⁻² + Σ(ωᵢ + 2ω)⁻²` without the `−(2ω)⁻²` terms. | — | Mittag-Leffler's sum. |
 | 62.134 | 62, 90 | `g₂ = 4(e₂e₃ + e₃e₁ + e₁e₂)`. | `p90_page_false` | `−4(…)` (`p90_g`). |
-| 62.138 | 62, 92 | `J(i) = 0` (`g₂ = 0`), `J(½ + i√3/2) = 1` (`g₃ = 0`). | `p92_J_hexagonal` (the `ρ` half) | Swapped: `J(ρ) = 0`; `J(i) = 1` (`g₃ = 0` on the square lattice, `p92_g₃_square`; then `J(i) = 0` fails since `Δ ≠ 0`, by hand: not in Mathlib, so that half is not refuted in Lean). |
+| 62.138 | 62, 92 | `J(i) = 0` (`g₂ = 0`), `J(½ + i√3/2) = 1` (`g₃ = 0`). | `p92_J_hexagonal`, `p92_J_square` | Swapped: `J(ρ) = 0`; `J(i) = 1` (`g₃ = 0` on the square lattice, `p92_g₃_square`, and `g₂ ≠ 0` since `Δ ≠ 0`, `disc_ne_zero`). |
 | 62.141 | 62, 93 | `k = 1`: `dn = 1/th`. | `p93_dn_page_false` | `1/ch` (`p93_dn_corrected`). |
 | 62.142 | 62, 93 | Zeros of `cn`, `dn` « `2m'iK` ». | — | `2m'iK'`. |
 | 62.143 | 62, 94 | `dn(u + K'') = ik' sn u/cn u`. | — | `−ik' sn u/cn u` (the reading, numerically). *Suspect*. |

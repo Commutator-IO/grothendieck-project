@@ -31,10 +31,11 @@ the cubic and its invariant, the cross-ratio, the full table of `𝔖₃`, `σ`,
 the algebraic cores of Legendre through `℘`, (13), the quasi-periodicity of `Θ` term by term, the
 recapitulation of `g₂`, `g₃`, `J` at the hexagonal lattice, the case `k = 1`, and the
 consistency of the addition formulas. The second pass (GAP #426, #430, #443, #446, #449, #457,
-#459) added the values and closure of elliptic functions (p. 60), the derivatives of `℘` and its
+#459, #466) added the values and closure of elliptic functions (p. 60), the derivatives of `℘` and its
 uniqueness by Liouville (p. 61), the series of `℘` and the coefficients (7) from it (pp. 78–80),
-the homogeneity and modular invariance of `J` and the holomorphy in `τ` of `g₂`, `g₃` through
-Mathlib's Eisenstein series (p. 91), `Θ` through Mathlib's `jacobiTheta₂` with (6), (7), the heat
+the homogeneity and modular invariance of `J`, the holomorphy in `τ` of `g₂`, `g₃` through
+Mathlib's Eisenstein series, `Δ ≠ 0` through Mathlib's `η²⁴` and so the holomorphy of `J`
+(p. 91), `J(i) = 1` (p. 92), `Θ` through Mathlib's `jacobiTheta₂` with (6), (7), the heat
 equation (9) and (10)–(12 bis) (pp. 86–87), and the six automorphisms of `P¹` over a field
 (p. 27). Six formulas are false as written and corrected or refuted in Lean (pp. 18, 20,
 69, 90, 92, 93); on pp. 86–88 three more fail as read or as written and are corrected in Lean;
@@ -619,16 +620,16 @@ The sign of $g_2$ is missing.
 Indices unreadable; $g_3 = 28c_2$ expected.
 
 **62.136 — Fonction modulaire (p. 91).** $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group.
-**Lean:** `p91_homogeneous`, `p91_modular`, `p91_J_eq`, `p91_holomorphic`. Status: *partial*.
-Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. For the lattice of 1, $\tau$: $g_2$, $g_3$ holomorphic on the upper half-plane through Mathlib's Eisenstein series, and $J$ holomorphic where $\Delta \ne 0$ (`p91_holomorphic`, GAP #459); $\Delta \ne 0$ and « prend toutes les valeurs » not formalised.
+**Lean:** `p91_homogeneous`, `p91_modular`, `p91_J_eq`, `p91_holomorphic`, `p91_J_holomorphic`. Status: *partial*.
+Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. For the lattice of 1, $\tau$: $g_2$, $g_3$ holomorphic on the upper half-plane through Mathlib's Eisenstein series (`p91_holomorphic`, GAP #459); $g_2^3 - 27g_3^2 = (2\pi)^{12}\eta^{24} \ne 0$ for every lattice (`disc_ne_zero`, from Mathlib's discriminant), so $J$ is holomorphic on the whole upper half-plane (`p91_J_holomorphic`, GAP #466). « prend toutes les valeurs » not formalised.
 
 **62.137 (p. 92).** $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$.
 **Lean:** none. Status: *not formalised*.
 As above.
 
 **62.138 (p. 92).** $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$).
-**Lean:** `p92_J_hexagonal`, `p92_g₃_square`. Status: *refuted*.
-Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`), so $J(i) = 1$ and $g_2(i) \neq 0$ once $\Delta \neq 0$ (then $g_2^3 = \Delta$): by hand, Mathlib lacks $\Delta \neq 0$. The half $J(i) = 0$ is not refuted in Lean; *refuted* rests on the $\rho$ half (under the page's own $J = g_2^3/\Delta$ of p. 91).
+**Lean:** `p92_J_hexagonal`, `p92_g₃_square`, `p92_J_square`. Status: *refuted*.
+Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`) and $g_2 \neq 0$ since $\Delta \neq 0$, so $J(i) = 1$ (`p92_J_square`, GAP #466): the page's $J(i) = 0$ is refuted in Lean too.
 
 **62.139 — (1), (2) (p. 93).** $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations.
 **Lean:** none. Status: *not formalised*.
@@ -808,9 +809,9 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.133 | 90 | recapitulation | $g_2 = 20c_1$, $g_3 = 28c_2$ (boxed), $g_2^3 - 27g_3^2 \neq 0$, $4z^3 - g_2z - g_3 = 4\prod(z - e_i)$, $e_i$ distinct, the sums for $c_1$, $c_2$, $e_i$, $\omega_i$ | — | `p61_differential_equation`, `p79_g` | partial | The boxed relations as in 62.74, with $c_1$, $c_2$ the coefficients of `p78_series` (`p79_g`, GAP #426); $e_i = \wp\omega_i$ is written without the $-1/(2\omega)^2$ terms. |
 | 62.134 | 90 | — | $g_2 = 4(e_2e_3 + e_3e_1 + e_1e_2)$, $g_3 = 4e_1e_2e_3$ | $\sum e_i = 0$ | `p90_g`, `p90_page_false` | corrected | The sign of $g_2$ is missing. |
 | 62.135 | 90 | — | « $g_? = 20c_?$ » in terms of $c_1$, $c_2$ | — | — | reading to check | Indices unreadable; $g_3 = 28c_2$ expected. |
-| 62.136 | 91 | Fonction modulaire | $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group | — | `p91_homogeneous`, `p91_modular`, `p91_J_eq`, `p91_holomorphic` | partial | Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. For the lattice of 1, $\tau$: $g_2$, $g_3$ holomorphic on the upper half-plane through Mathlib's Eisenstein series, and $J$ holomorphic where $\Delta \ne 0$ (`p91_holomorphic`, GAP #459); $\Delta \ne 0$ and « prend toutes les valeurs » not formalised. |
+| 62.136 | 91 | Fonction modulaire | $J = g_2^3/\Delta$ is homogeneous of degree 0, holomorphic in $\tau$, takes all values, is invariant under the modular group | — | `p91_homogeneous`, `p91_modular`, `p91_J_eq`, `p91_holomorphic`, `p91_J_holomorphic` | partial | Homogeneity ($g_2$, $g_3$ of weights 4, 6, $J$ of degree 0) and invariance under the modular group (GAP #426); « degré 2 et 3 » are the indices $k$ of the weights $2k$. For the lattice of 1, $\tau$: $g_2$, $g_3$ holomorphic on the upper half-plane through Mathlib's Eisenstein series (`p91_holomorphic`, GAP #459); $g_2^3 - 27g_3^2 = (2\pi)^{12}\eta^{24} \ne 0$ for every lattice (`disc_ne_zero`, from Mathlib's discriminant), so $J$ is holomorphic on the whole upper half-plane (`p91_J_holomorphic`, GAP #466). « prend toutes les valeurs » not formalised. |
 | 62.137 | 92 | — | $J\tau = a$ determines $\tau$ up to the modular group; $J$ locally injective except at the elliptic points; two classes $i$, $\rho$ | — | — | not formalised | As above. |
-| 62.138 | 92 | — | $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$) | — | `p92_J_hexagonal`, `p92_g₃_square` | refuted | Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`), so $J(i) = 1$ and $g_2(i) \neq 0$ once $\Delta \neq 0$ (then $g_2^3 = \Delta$): by hand, Mathlib lacks $\Delta \neq 0$. The half $J(i) = 0$ is not refuted in Lean; *refuted* rests on the $\rho$ half (under the page's own $J = g_2^3/\Delta$ of p. 91). |
+| 62.138 | 92 | — | $J(i) = 0$ ($g_2 = 0$), $J(\frac12 + i\frac{\sqrt3}2) = 1$ ($g_3 = 0$) | — | `p92_J_hexagonal`, `p92_g₃_square`, `p92_J_square` | refuted | Swapped. On $\mathbb{Z} + \mathbb{Z}\rho$, $G_4 = 0$, $J = 0$ (`p92_J_hexagonal`): the page's $J(\frac12 + i\frac{\sqrt3}2) = 1$ is refuted in Lean. On $\mathbb{Z} + \mathbb{Z}i$, $g_3 = 0$ (`p92_g₃_square`) and $g_2 \neq 0$ since $\Delta \neq 0$, so $J(i) = 1$ (`p92_J_square`, GAP #466): the page's $J(i) = 0$ is refuted in Lean too. |
 | 62.139 | 93 | (1), (2) | $\mathrm{sn}$ inverse of $\int dx/\sqrt{(1-x^2)(1-k^2x^2)}$, odd; the relations; the differential equations | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) |
 | 62.140 | 93 | (3) | the Taylor expansions of $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$, $\alpha = \frac12(k + 1/k)$ | — | — | not formalised | Needs Legendre's $\mathrm{sn}$, $\mathrm{cn}$, $\mathrm{dn}$ as functions (not in Mathlib) The reading checked the coefficients. |
 | 62.141 | 93 | Dégénérescence | $k = 0$: $\sin$, $\cos$, 1; $k = 1$: $\mathrm{th}$, $1/\mathrm{ch}$, $\mathrm{dn} = 1/\mathrm{th}$ | — | `p93_dn_page_false`, `p93_dn_corrected` | corrected | $\mathrm{dn} = 1/\mathrm{ch}$ for $k = 1$. |
@@ -835,8 +836,8 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
    left factor » (substitutions acting on functions); for `g ∘ h` the products would be swapped.
 4. **False** (62.95, p. 69). `ρ = k/√(1 − k²)` for `cn`: `ρ = ik/√(1 − k²)`.
 5. **False** (62.134, p. 90). `g₂` without the sign.
-6. **False** (62.138, p. 92). `J(i)` and `J(½ + i√3/2)` swapped; in Lean on the hexagonal lattice.
-   For the square lattice `g₃ = 0` is in Lean and `J(i) = 1` needs `Δ ≠ 0`, which Mathlib lacks.
+6. **False** (62.138, p. 92). `J(i)` and `J(½ + i√3/2)` swapped; both halves in Lean
+   (`J(ρ) = 0` on the hexagonal lattice, `J(i) = 1` on the square lattice from `Δ ≠ 0`).
 7. **False** (62.141, p. 93). `dn = 1/th` for `k = 1`; `1/ch`.
 8. **Suspect, by hand** (rows marked *suspect*): `σ` « paire » (p. 63), the sign of Jacobi's
    exponential (p. 64), the residues of `cn₁`, `dn₁` (p. 71), `sn(z + 2ω₂)` without the sign
