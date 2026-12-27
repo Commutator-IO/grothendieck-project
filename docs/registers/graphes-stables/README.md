@@ -61,9 +61,9 @@ Counted from the status tables (first pass);
 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 147 | 25 | · | · | 25 | 87 | 2 | 5 | 23 | · | 7 | 174 |
+| 147 | 25 | · | · | 26 | 90 | 2 | · | 24 | · | 7 | 174 |
 | 148 | 11 | 1 | · | 12 | 24 | · | 8 | 18 | 2 | 2 | 78 |
-| **Total** | **36** | **1** | **·** | **37** | **111** | **2** | **13** | **41** | **2** | **9** | **252** |
+| **Total** | **36** | **1** | **·** | **38** | **114** | **2** | **8** | **42** | **2** | **9** | **252** |
 
 In folder 147 the statements about graphs of pp. 11–58 are nearly all proved; what is said of the
 curves, of `M_G` and `M̂_{g,ν}`, and all of pp. 105–189 on divisors with normal crossings and

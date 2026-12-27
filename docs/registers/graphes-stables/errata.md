@@ -13,8 +13,8 @@ modernised readings or ours; none of these corrections is in Lean unless the Lea
 | 147.29 | 30 | (37): `(M̂_G, Γ) → M̂_{g,ν}` a closed immersion, so the closure of `M_{[G]}` smooth. For `g = 1`, `ν = 2` and the loop `G₀`, the closure `D_∘` crosses itself at `P₀`: the two edges of `P₀` can be opened in turn, and (83), p. 69, marks the arrow `G₀ → P₀` with 2. The margins of pp. 29 and 77 have the right word. | — | A finite local immersion (unramified), whose image is the closure of `M_{[G]}`; an immersion on `M_{[G]}` itself. |
 | 147.48 | 49 | The `2^μ` generisations of `G` correspond one to one to the closed smooth submultiplicities containing `M̂_{[G]}`. For `P₀` there are 4 generisations, and the two of écart 1 give the same closure `D_∘`, which is not smooth. | — | Locally at a point of `M_{[G]}`: the `2^μ` intersections of branches of the divisor at infinity. |
 | 147.68 | 59 | « `Γ` opère trivialement » on `M̂_{1,1} × M̂_{1,1}`: two vertices of genus 1 joined by an edge are exchanged by an automorphism, which exchanges the two factors. | — | `Γ` acts through the exchange of the factors when it exchanges the two vertices, and trivially otherwise. |
-| 147.76 | 62 | (78): `M̂_{1,1} → (M̂^!_{0,4}, 𝔖₃)` a gerbe of group `{±1}`, over the whole of `M̂`. At infinity the nodal cubic has the group `ℤ/2`, and the quotient a stabiliser of order 2 already. The page writes `M_{1,4}` for `M_{0,4}`. | — | Over the open parts `M_{1,1} → (U_{0,3}, 𝔖₃)`, in characteristic `≠ 2` (the reading); `[M_{1,1}] = 2[M_{0,4}]` as on the page. |
 | 147.77 | 63 | (79) « au moins au-dessus de `ℤ[½]` »: at a prime of characteristic 3 formula (80) of p. 64 has the further term `⅙ ζ₃`. | — | Over `ℤ[1/6]`, as in the margin of p. 62; over `ℤ[1/2]` add `⅙ ζ₃`. |
+| 147.89 | 69 | « dont l'un `P₀` est contenu dans `D_∘` et dans `D_-`, et l'autre n'est contenu que dans `D_-` ». The arrows of (83) go from `G₀` to both points and from `G₁` to `P₁` only; the curve `P₀` has no separating node, so it is not in `D_-`. P. 70 puts `P₀` and `P₁` in `D_∘`. | — | `P₁` in `D_∘` and in `D_-`, and `P₀` in `D_∘` only. |
 | 147.92 | 70 | (86), (87): singularity along `T = 2` only. `z ↦ z^{-1}` also fixes `z = −1`, that is `T = −2`, in the open part. | — | `𝔸¹_ℤ ∖ {2}` and `ℙ¹_ℤ` are the coarse spaces; there are stabilisers of order 2 along `T = 2` and `T = −2`. |
 | 147.152 | 151 | (2.47): `Π₁X` on the left. The hypothesis `X^{*∞} → X*` a 1-equivalence and (2.46) give the groupoid of `X*`; for `X = ℂ`, `Θ = {0}` the limit has the group `ℤ`. | — | `Π₁X*`; for `Π₁X` the hypothesis must be on `X^{*∞} → X`. |
 | 147.162 | 172 | (282): decreasing filtration `N_{d_*} = N_{d_*,d_0} ⊃ ⋯ ⊃ 0`, of ranks `d_0, d_1, …, d_r`. With (283), `N_{d_*,d_i}` is the normal bundle in `D_{d_i}`, of rank `d_0 − d_i`. | — | Increasing: `0 = N_{d_*,d_0} ⊂ N_{d_*,d_1} ⊂ ⋯ ⊂ N_{d_*}`, with quotients the normal bundles of the `D_{d_i}`, as (284) and (287) say. |
@@ -40,9 +40,10 @@ Not counted false, and why: the rows above which are not *suspect* in the chapte
 or, for (79), a domain which the page corrects by its next formula. The
 functor (6) of p. 6 (147.3), the word immersion of p. 77 (147.102), « équivalence de topos » on
 p. 149 (147.148) and the hope of p. 178 (147.167) are corrected or doubted by the page itself. The
-statement on the subgroups of `𝔖₄` (p. 57, 147.63) is « sauf erreur ». The sentence of p. 69 on the points
-`P₀`, `P₁` (147.89) and the statements on the « dodécaèdre grand » and the « icosaèdre grand »
-(147.84 to 147.86) depend on doubtful readings and stay *reading to check*.
+statement on the subgroups of `𝔖₄` (p. 57, 147.63) is « sauf erreur ».
+The gerbe (78) of p. 62 (147.76) stood in this table while the transcription had hats on `M_{1,1}` and
+`M^!_{1,4}`; they are struck on the page (reading of 27 December 2026), and the statement over the open
+parts is right.
 
 ## Folder 148
 
