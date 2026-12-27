@@ -149,16 +149,17 @@ the order with least element $x$). Proved: the step the page calls « immédiat 
 classes in a regular connected model (`classes_le_two`); hence the theorem is equivalent to the
 two extremities of a single segment lying in distinct classes (`orientable_iff`), which is the
 statement the page proposes to make an axiom. Proved in full for regular connected interval
-models, the linear case (`theorem16_intervals`), where the orientation is the order. False in
-general. The countermodel is a Lorentzian Möbius band. Take the strip $|t| < 1/4$ of
+models, the linear case (`theorem16_intervals`), where the orientation is the order. The
+Théorème, which the page puts forward with a reserve (« Si c'était faux, il faudrait le mettre en
+axiome »), fails for the Möbius model, a Lorentzian Möbius band. Take the strip $|t| < 1/4$ of
 $\mathbb{Q}^2$ with the open cone order of `Diamond` ($p \prec q$ iff
 $|q_2 - p_2| < q_1 - p_1$). The lieux are its points modulo $g : (t, y) \mapsto (-t, y + 1)$,
 which reverses the order, and the segments are the images of the intervals. The model satisfies
 F1–F5 and F′3 and is regular and connected. Every interval has spatial extent $< 1/2$, so the
 axioms pass from the interval model to the quotient. The intervals $D_y$ from $(-1/8, y)$ to
 $(1/8, y)$ are linked by a) from $y = 0$ to $y = 1$, and $g$ carries $D_0$ onto $D_1$ with its
-ends exchanged. So the two extremities of one segment lie in the same class. The axiom the page
-proposes in place of the Théorème therefore fails as well. The segments of this model are
+ends exchanged. So the two extremities of one segment lie in the same class. In this model the
+axiom that the page would posit in its place fails as well. The segments of this model are
 two-dimensional (as in `Diamond.example_segModel`), which F1–F5 do not exclude. The page has no
 proof; ours for the bound:
 a sub-segment carries the classes of $I$; at a regular $z$ inside $L_0$, F3 compares a segment
@@ -193,7 +194,7 @@ counted label; most are his own unfinished attempts.
 | 1.3 | 8 | Corollaire 2 | F1–F4 | `Data.Cor2`, `Data.Axioms.cor2_of_cor1`, `Data.Axioms.cor2_of_noDigon` | partial | Cor. 1 ⇒ Cor. 2 proved, so it holds wherever 1.2 does, e.g. without digons; same gap as 1.2. |
 | 1.4 | 11 | Proposition | F1, F2, F′3, F4 | `Data.SegModel.le_iff`, `Data.SegModel.car_sub`, `Data.SegModel.le_swap`, `Data.SegModel.toPartialOrder` | proved | In pieces; one statement gathering the four conditions would be better. |
 | 1.5 | 12–13 | Proposition | F1–F5, F′3 | `Data.SegModel.biorder`, `intervals_axioms`, `intervals_segModel`, `intervals_le_iff` | proved | Not total in general: `Diamond.example_segModel`. F3, F5 not used. |
-| 1.6 | 15–17 | Théorème | F1–F5 | `Data.Theorem16`, `Data.Axioms.classes_le_two`, `Data.Axioms.orientable_iff`, `theorem16_intervals`, `Moebius.not_theorem16`, `theorem16_fails` | refuted | At most two classes proved; so the theorem ⇔ the two ends of one segment are in distinct classes, the page's proposed axiom. Proved for interval models. False in general: a Lorentzian Möbius band is a regular connected model, not orientable. |
+| 1.6 | 15–17 | Théorème | F1–F5 | `Data.Theorem16`, `Data.Axioms.classes_le_two`, `Data.Axioms.orientable_iff`, `theorem16_intervals`, `Moebius.not_theorem16`, `theorem16_fails` | refuted | At most two classes proved; so the theorem ⇔ the two ends of one segment are in distinct classes, the page's proposed axiom. Proved for interval models. The Théorème, put forward with a reserve, fails for the Möbius model (a Lorentzian Möbius band, regular, connected, not orientable). |
 
 ## 5. Divergences and doubts
 
@@ -210,8 +211,9 @@ counted label; most are his own unfinished attempts.
 3. **Gap, then refuted** (1.6, pp. 15–17). The orientation theorem has no proof on the page; the
    author says so himself. The « immédiat » bound of two classes holds (`classes_le_two`); what
    remains is exactly the axiom the page proposes (`orientable_iff`). It holds for interval
-   models (`theorem16_intervals`) and fails in general (`Moebius.not_theorem16`: a Lorentzian
-   Möbius band, regular, connected, not orientable).
+   models (`theorem16_intervals`). The Théorème, put forward with a reserve, fails for the
+   Möbius model (`Moebius.not_theorem16`: a Lorentzian Möbius band, regular, connected, not
+   orientable).
 4. **Gap** (pp. 5–6). Of Corollaires 1–4 the page proves only the first; the reading's footnote
    supplies the rest. Checked by hand.
 5. **Reading** (axiom F′3, margin at the foot of p. 6). Our transcription reads the margin in
