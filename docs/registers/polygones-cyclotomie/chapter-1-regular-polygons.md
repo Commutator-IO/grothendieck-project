@@ -544,8 +544,8 @@ Status: *partial*. The representing-ring statement is proved in Literature with 
 Status: *partial*. Faithfulness and `Ψ_p = F_p` in Lean; the modular ring without inverting `p` is not.
 
 **78.113 — `n = 2p` (p. 116).** `Φ_{2p}(T) = Φ_p(−T)`, `Ψ_{2p}(U) = (−1)^{(p−1)/2}Ψ_p(−U)`; in char `p` the roots of `Ψ_{2p}` are `−2`, the `2p`-gon; in every char `≠ 2` « n. et s. »; `k'_{2p} = ℤ[1/2][U]/Ψ_{2p}`. *Assumes:* `p` odd prime.
-**Lean:** `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`.
-Status: *partial*. « 2p » (not « 2 ») read on the facsimile (#145) and in Book IV. The identities for `Φ_{2p}`, `Ψ_{2p}` are not in Lean.
+**Lean:** `Grothendieck.Folder78Cyclotomic.Phi_two_mul_prime`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`, `Grothendieck.Folder78Reductions.Psi_separable`.
+Status: *partial*. « 2p » (not « 2 ») read on the facsimile (#145) and in Book IV. The identities `Φ_{2p}(T) = Φ_p(−T)` and `Ψ_{2p}(U) = (−1)^{p'}Ψ_p(−U)` are `Phi_two_mul_prime` and `Psi_two_mul` (#419, stated on p. 123); `Ψ_{2p} ≡ (U + 2)^{p'}` mod `p` is `Psi_two_mul_mod_p`; distinct roots in characteristic `≠ 2, p` is `Psi_separable` (#519). The modular ring `k'_{2p}` is not defined in Lean.
 
 **78.114 — `n = 4` (p. 116).** `Φ₄ = T² + 1`, `Ψ₄ = U = F₄`; in char 2 the only zero `0 = −2` is the square; `k'_4 = ℤ`: one regular realisation of `Π₄` over any ring, faithful over a field.
 **Lean:** `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder78.zpow_eq_one_iff`.
@@ -560,12 +560,12 @@ Status: *proved*. His induction on `r + n'` (formula (2) corrected in place to a
 Status: *corrected*. False for `p = 2`, `n' = 1`: order `4` (the square, his own p. 95). The four cases are proved over an algebraically closed field (Literature) and carried to any field by `orderOf_u_map`. The proof stops at « une racine de 1 ». The Literature lemmas assume `n ≥ 3`; the cases `n = 1, 2` of his corrected `n ≥ 1` (`α = 2`, `α = −2`) are `orderOf_u_two`, `orderOf_u_two_char_two` and `strip_orderOf`.
 
 **78.117 — table (p. 120).** `φ(n)` even for `n ≥ 3`; `φ(n) ≤ 2`: `n = 1, 2, 4, 3, 6`, `α = 2, −2, 0, −1, 1`; `φ(n) = 4`: `n = 8, 12, 5, 10`; `φ(n) = 6`: `n = 9, 7, 18, 14`, with their equations; the cubics are « non résolubles par radicaux carrés » (Book IV; ours leaves the qualifier unread), i.e. not constructible.
-**Lean:** `Grothendieck.Folder78Table.totient_table`, `Grothendieck.Folder78Table.totient_primePow`, `Grothendieck.Folder78Table.alpha_table`.
-Status: *partial*. GAP #498: `φ(n)` even for `n ≥ 3`, `φ(n) = 1, 2, 4, 6` exactly for `n = 1, 2`; `3, 4, 6`; `5, 8, 10, 12`; `7, 9, 14, 18` (`totient_table`, via `φ(n) ≤ 6 ⇒ n ≤ 26`); `φ(p^r) ≥ 6` except `p^r = 2, 4, 8, 3, 5` (`totient_primePow`); for `ζ` a primitive `n`-th root of unity in any field, `α = ζ + ζ⁻¹` takes the values and satisfies the equations of the table (`alpha_table`). Not in Lean: that the cubics are not solvable by square roots (true, with Book IV's qualifier; « non résolubles » alone would not be, Cardano); the regular polygons over ℚ (triangle, square, hexagon) are a reading.
+**Lean:** `Grothendieck.Folder78Table.totient_table`, `Grothendieck.Folder78Table.totient_primePow`, `Grothendieck.Folder78Table.alpha_table`, `Grothendieck.Folder78Reductions.page120_not_constructible`.
+Status: *proved*. GAP #498: `φ(n)` even for `n ≥ 3`, `φ(n) = 1, 2, 4, 6` exactly for `n = 1, 2`; `3, 4, 6`; `5, 8, 10, 12`; `7, 9, 14, 18` (`totient_table`, via `φ(n) ≤ 6 ⇒ n ≤ 26`); `φ(p^r) ≥ 6` except `p^r = 2, 4, 8, 3, 5` (`totient_primePow`); for `ζ` a primitive `n`-th root of unity in any field, `α = ζ + ζ⁻¹` takes the values and satisfies the equations of the table (`alpha_table`). GAP #519: the cubics are not solvable by square roots, `page120_not_constructible`: for `n = 7, 9`, `α` lies in no subfield of `ℂ` of degree `2^k` over `ℚ` (true with Book IV's qualifier; « non résolubles » alone would not be, Cardano). The regular polygons over ℚ (triangle, square, hexagon) are a reading.
 
 **78.118 — `Φ_n`, `Ψ_n` (his `F_n`) (p. 122).** `Φ_n(T) = T^{φ(n)/2}Ψ_n(T + T⁻¹)` (`n ≠ 1, 2`), degrees, `Ψ₁ = U − 2`, `Ψ₂ = U + 2`, and the table of `Ψ₁, …, Ψ₁₀`, `Φ₁, …, Φ₁₀`.
-**Lean:** `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`.
-Status: *partial*. The page calls `F_n` what pp. 114–120 call `Ψ_n`. Entries `n = 6, 8, 9, 10` of the table not checked in Lean.
+**Lean:** `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`, `Grothendieck.Folder78Reductions.table122`.
+Status: *proved*. The page calls `F_n` what pp. 114–120 call `Ψ_n`. The ten entries `Ψ₁, …, Ψ₁₀` of the table are `table122` (#519); the `Φ₁, …, Φ₁₀` follow from `Φ_n(T) = T^{φ(n)/2}Ψ_n(T + T⁻¹)`.
 
 **78.119 — `Ψ_p` (p. 122).** `Ψ_p = S₀ + S₁ + ⋯ + S_{p'}`, `S₀ = 1`, `S_n(T + T⁻¹) = Tⁿ + T⁻ⁿ`. *Assumes:* `p = 2p' + 1` prime.
 **Lean:** `Grothendieck.Folder78Cyclotomic.Psi_prime_eq_sum`.
@@ -584,8 +584,8 @@ Status: *proved*. The letter before `(−T)` reads `Φ_p` where the formula need
 Status: *proved*. The page writes `(n, n') = 1` for `(p, n') = 1`.
 
 **78.123 — `Ψ_n` mod `p` (p. 123–124).** `Ψ_n ≡ Ψ_{n'}^{φ(p^r)}` if `n' ≠ 1, 2`; `Ψ_n ≡ Ψ_{n'}^{φ(p^r)/2}` if `n' = 1, 2`: `(T ∓ 2)^{φ(p^r)/2}` for `n = p^r`, `2p^r`. *Assumes:* `n ≥ 3`.
-**Lean:** `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`.
-Status: *partial*. Literature has `r = 1`. « `p^r ≠ 2` i.e. `n ≠ 4` » should exclude `n = 2`, already excluded by `n ≥ 3`. His first exponent `φ(p^r)` (p. 123) is corrected by him on p. 124.
+**Lean:** `Grothendieck.Folder78Reductions.Psi_mod_prime_pow`, `Grothendieck.Folder78Reductions.Psi_prime_pow_mod`, `Grothendieck.Folder78Reductions.Psi_two_mul_prime_pow_mod`, `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`.
+Status: *proved*. For every `r ≥ 1` (#519): 1) `Psi_mod_prime_pow`, 2) `Psi_prime_pow_mod` (`p^r ≠ 2`) and `Psi_two_mul_prime_pow_mod` (`p` odd); Literature has `r = 1`. « `p^r ≠ 2` i.e. `n ≠ 4` » should exclude `n = 2`, already excluded by `n ≥ 3`. His first exponent `φ(p^r)` (p. 123) is corrected by him on p. 124.
 
 **78.124 — « en particulier » (p. 124).** `F_p ≡ (T − 1)^{p'}`, `F_{2p} ≡ (T + 1)^{p'} mod p`. *Assumes:* `p` odd prime.
 **Lean:** `Grothendieck.Folder78Cyclotomic.page124_fails`, `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`.
@@ -597,8 +597,8 @@ Mathlib: `IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime`
 Status: *partial*. Mathlib gives `ℤ[ζ_p]` as the ring of integers; the real subring `B_p` is not in Mathlib.
 
 **78.126 — ramification (p. 125).** `A_p`, `B_p` are étale over `ℤ` outside `p` (distinct roots), ramified at `p` (one root in char `p`).
-**Lean:** `Grothendieck.Folder78Cyclotomic.Phi_mod_p`.
-Status: *partial*. One root mod `p` (`Φ_p ≡ (T − 1)^{p−1}`) in Lean; étaleness outside `p` not stated.
+**Lean:** `Grothendieck.Folder78Cyclotomic.Phi_mod_p`, `Grothendieck.Folder78Reductions.Psi_separable`, `Grothendieck.Folder78Reductions.page125_etale`.
+Status: *proved*. `page125_etale` (#519): over every field of characteristic `≠ p`, `Φ_p` and `Ψ_p` are separable (`A_p`, `B_p` are free of finite rank over `ℤ`, with étale fibres outside `p`); mod `p`, `Φ_p = (T − 1)^{p−1}` and `Ψ_p = (U − 2)^{(p−1)/2}`. `Psi_separable`: a double root `ζ + ζ⁻¹` of `Ψ_n` would be a double root `ζ` of `Φ_n`.
 
 **78.127 — `(ζ − 1)^{p−1} = pε` (p. 125).** `N(ζ − 1) = Φ_p(1) = p`, `(ζ − 1)^{p−1} = pε` with `ε` a unit, `(ζ − 1)` maximal with residue field `𝔽_p`.
 **Lean:** none.
@@ -746,20 +746,20 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.110 | 114 | `Ψ_n` | `p ∤ n`, `n ≥ 3` | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Alderliefste2612_00011.orderOf_u_eq_iff` | partial | Over an algebraically closed field (Literature check of hexagon:2612.00011). |
 | 78.111 | 114–115 | `k'_n` |  | `Grothendieck.Alderliefste2612_00011.homEquiv`, `Grothendieck.Alderliefste2612_00011.homEquivPn`, `Grothendieck.Alderliefste2612_00011.mem_Pn_of`, `Grothendieck.Alderliefste2612_00011.mem_Pn_iff` | partial | The representing-ring statement is proved in Literature with the paper's `N_n` (reduced rings); « anneau modulaire » is not defined on the page. |
 | 78.112 | 115 | `n = p` | `p` odd prime | `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`, `Grothendieck.Folder78Polygons.faithful_of_prime_or_four` | partial | Faithfulness and `Ψ_p = F_p` in Lean; the modular ring without inverting `p` is not. |
-| 78.113 | 116 | `n = 2p` | `p` odd prime | `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | partial | « 2p » (not « 2 ») read on the facsimile (#145) and in Book IV. |
+| 78.113 | 116 | `n = 2p` | `p` odd prime | `Grothendieck.Folder78Cyclotomic.Phi_two_mul_prime`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p`, `Grothendieck.Folder78Reductions.Psi_separable` | partial | Identities and reduction mod `p` in Lean; `k'_{2p}` not defined. |
 | 78.114 | 116 | `n = 4` |  | `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder78.zpow_eq_one_iff` | partial | `u_α⁴ = id ⟺ α = 0` over any ring follows from `F₄ = U`; realisations over rings are not defined in Lean. |
 | 78.115 | 117 | Proposition |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | proved | His induction on `r + n'` (formula (2) corrected in place to a tautology); Lean through Mathlib's `cyclotomic_mul_prime_pow_eq`. |
 | 78.116 | 118–119 | Corollaire |  | `Grothendieck.Folder78Cyclotomic.page118_fails`, `Grothendieck.Folder78Cyclotomic.orderOf_u_map`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two_lt`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one_char_two`, `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78.strip_orderOf` | corrected | False for `p = 2`, `n' = 1`: order `4` (the square, his own p. |
-| 78.117 | 120 | table |  | `Grothendieck.Folder78Table.totient_table`, `Grothendieck.Folder78Table.totient_primePow`, `Grothendieck.Folder78Table.alpha_table` | partial | Finite computations in Lean (#498); « non résolubles par radicaux carrés » not formalised. |
-| 78.118 | 122 | `Φ_n`, `Ψ_n` (his `F_n`) |  | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F` | partial | The page calls `F_n` what pp. |
+| 78.117 | 120 | table |  | `Grothendieck.Folder78Table.totient_table`, `Grothendieck.Folder78Table.totient_primePow`, `Grothendieck.Folder78Table.alpha_table`, `Grothendieck.Folder78Reductions.page120_not_constructible` | proved | Finite computations (#498); the cubics not constructible (#519). |
+| 78.118 | 122 | `Φ_n`, `Ψ_n` (his `F_n`) |  | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`, `Grothendieck.Folder78Reductions.table122` | proved | The page calls `F_n` what pp. 114–120 call `Ψ_n`; the whole table in Lean (#519). |
 | 78.119 | 122 | `Ψ_p` | `p = 2p' + 1` prime | `Grothendieck.Folder78Cyclotomic.Psi_prime_eq_sum` | proved |  |
 | 78.120 | 122 | `Uⁿ` | `n ≥ 1` | `Grothendieck.Folder78Cyclotomic.X_pow_eq_sum` | proved | Right as written because `S₀ = 1` (the transcription's note asking for `½C(n, n/2)` is wrong). Proved over `ℤ` (#419), `S₀ = 1`, `S_j` the rescaled Chebyshev polynomials for `j ≥ 1`; it holds for `n = 0` too. |
 | 78.121 | 123 | `Ψ_{2p}` |  | `Grothendieck.Folder78Cyclotomic.Phi_two_mul_prime`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul`, `Grothendieck.Folder78Cyclotomic.Psi_two_mul_eq_sum` | proved | The letter before `(−T)` reads `Φ_p` where the formula needs `Ψ_p` (ours); Book IV the same. Proved for `p = 2p' + 1` an odd prime (#419): `Φ_{2p} = Σ_{i<p} (−T)^i`, `Ψ_{2p}(T) = (−1)^{p'}Ψ_p(−T)` and the sum in the `S_j`. |
 | 78.122 | 123 | `Φ_n` mod `p` |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | proved | The page writes `(n, n') = 1` for `(p, n') = 1`. |
-| 78.123 | 123–124 | `Ψ_n` mod `p` | `n ≥ 3` | `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | partial | Literature has `r = 1`. |
+| 78.123 | 123–124 | `Ψ_n` mod `p` | `n ≥ 3` | `Grothendieck.Folder78Reductions.Psi_mod_prime_pow`, `Grothendieck.Folder78Reductions.Psi_prime_pow_mod`, `Grothendieck.Folder78Reductions.Psi_two_mul_prime_pow_mod` | proved | Every `r ≥ 1` (#519); Literature has `r = 1`. |
 | 78.124 | 124 | « en particulier » | `p` odd prime | `Grothendieck.Folder78Cyclotomic.page124_fails`, `Grothendieck.Alderliefste2612_00011.Psi_mod_p`, `Grothendieck.Alderliefste2612_00011.Psi_two_mul_mod_p` | corrected | False at `p = 3`; the general formula of the same page gives `T ∓ 2`. |
 | 78.125 | 125 | `A_p`, `B_p` normal |  | Mathlib: `IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime` | partial | Mathlib gives `ℤ[ζ_p]` as the ring of integers; the real subring `B_p` is not in Mathlib. |
-| 78.126 | 125 | ramification |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | partial | One root mod `p` (`Φ_p ≡ (T − 1)^{p−1}`) in Lean; étaleness outside `p` not stated. |
+| 78.126 | 125 | ramification |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p`, `Grothendieck.Folder78Reductions.page125_etale` | proved | Separable outside `p`, one root mod `p` (#519). |
 | 78.127 | 125 | `(ζ − 1)^{p−1} = pε` |  | Mathlib: `IsCyclotomicExtension.Rat.associated_zeta_sub_one_pow_prime`, `Polynomial.eval_one_cyclotomic_prime`, `IsPrimitiveRoot.zeta_sub_one_prime'` | proved | « totalement ramifié » is the reading's word. |
 | 78.128 | 125–127 | `2 − α` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul` | proved | The question whether `B[T]/(T² − αT + 1) → A` is an isomorphism is answered on p. |
 | 78.129 | 126–127 | `B_{p^r}` | `p^r ≠ 2` | `Grothendieck.Folder78Cyclotomic.Psi_prime_eval_two`; Mathlib: `Polynomial.eval_one_cyclotomic_prime_pow` | partial | `Ψ_p(2) = p` and `Φ_{p^r}(1) = p` in Lean; `(α − 2)^{φ'} = pε'` is not. |
