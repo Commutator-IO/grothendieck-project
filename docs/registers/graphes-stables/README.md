@@ -35,7 +35,7 @@ The statements are summarised in our words; the exact wording is on the page.
 | Chapter | Folder | Document | Lean files |
 |---|---|---|---|
 | 1. Stable graphs and the strata of `M̂_{g,ν}` | 147 | [chapter-1-stable-graphs.md](chapter-1-stable-graphs.md) | [`Grothendieck/AlgebraicGeometry/Folder147.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/AlgebraicGeometry/Folder147.lean), [`Grothendieck/Combinatorics/Folder147StableGraphs.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147StableGraphs.lean), [`Grothendieck/Combinatorics/Folder147Contraction.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147Contraction.lean), [`Grothendieck/Combinatorics/Folder147Factorisation.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147Factorisation.lean), [`Grothendieck/Combinatorics/Folder147DimensionZero.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147DimensionZero.lean), [`Grothendieck/Combinatorics/Folder147AutomorphismGroups.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147AutomorphismGroups.lean), [`Grothendieck/Combinatorics/Folder147DimensionOne.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147DimensionOne.lean), [`Grothendieck/Combinatorics/Folder147BoundaryM05.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147BoundaryM05.lean), [`Grothendieck/Combinatorics/Folder147BoundaryConnected.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147BoundaryConnected.lean), [`Grothendieck/Combinatorics/Folder147BoundaryVertices.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder147BoundaryVertices.lean) |
-| 2. Teichmüller groupoids, special configurations | 148 | [chapter-2-teichmuller-groupoids.md](chapter-2-teichmuller-groupoids.md) | [`Grothendieck/Combinatorics/Folder148.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder148.lean), [`Grothendieck/Combinatorics/Folder148Elliptic.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder148Elliptic.lean), [`Grothendieck/Combinatorics/Folder148Chart.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder148Chart.lean) |
+| 2. Teichmüller groupoids, special configurations | 148 | [chapter-2-teichmuller-groupoids.md](chapter-2-teichmuller-groupoids.md) | [`Grothendieck/Combinatorics/Folder148.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder148.lean), [`Grothendieck/Combinatorics/Folder148Elliptic.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder148Elliptic.lean), [`Grothendieck/Combinatorics/Folder148Chart.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/Combinatorics/Folder148Chart.lean), [`Grothendieck/GroupTheory/Folder148FourPoints.lean`](https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/Grothendieck/GroupTheory/Folder148FourPoints.lean) |
 
 A chapter document has five sections, as in the other registers: what the chapter does (and what
 Mathlib has and lacks); setting and notation; the results in the order of the pages; the status
@@ -62,8 +62,8 @@ Counted from the status tables (first pass);
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 147 | 25 | · | · | 26 | 90 | 2 | · | 24 | · | 7 | 174 |
-| 148 | 11 | 1 | · | 12 | 24 | · | 8 | 18 | 2 | 2 | 78 |
-| **Total** | **36** | **1** | **·** | **38** | **114** | **2** | **8** | **42** | **2** | **9** | **252** |
+| 148 | 11 | 1 | · | 13 | 28 | · | · | 20 | 2 | 3 | 78 |
+| **Total** | **36** | **1** | **·** | **39** | **118** | **2** | **·** | **44** | **2** | **10** | **252** |
 
 In folder 147 the statements about graphs of pp. 11–58 are nearly all proved; what is said of the
 curves, of `M_G` and `M̂_{g,ν}`, and all of pp. 105–189 on divisors with normal crossings and
@@ -72,7 +72,7 @@ or elementary topology.
 
 In folder 148 the Lean covers the fixed points and the numbers of cells of the exceptional curves, the
 arithmetic of the charts, the parameters of five points with an involution, the gluing maps of
-marked circles, and the numbers of p. 66. The groupoids themselves (pp. 1–3, 40–64) are out of reach
+marked circles, the first two rows of the diagram of p. 19, and the numbers of p. 66. The groupoids themselves (pp. 1–3, 40–64) are out of reach
 of Mathlib, which has no mapping class groups of surfaces.
 
 ## Errata and review
