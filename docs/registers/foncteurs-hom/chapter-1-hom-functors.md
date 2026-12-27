@@ -14,7 +14,8 @@ folder 91: 142 facsimile pages, of which 110 carry text (pp. 1 and 80 are covers
 then (GAP #439) `Grothendieck/AlgebraicGeometry/Folder91FlatFactorisation.lean` (p. 11) and
 `Grothendieck/AlgebraicGeometry/Folder91WeilRestrictionFunctor.lean` (p. 43); (GAP #541)
 `Grothendieck/AlgebraicGeometry/Folder91SchemeLemmas.lean` (pp. 43, 76); (GAP #545) pp. 81–83 and
-105–110 in `Grothendieck/Topology/Folder91ConstructibleTopology.lean`.
+105–110 in `Grothendieck/Topology/Folder91ConstructibleTopology.lean`; (GAP #547) p. 121 there and
+p. 137 in `Folder91LaurentUnits.lean`.
 Issues #304 (folder 91) and #368, method of #203 and #235.
 [Back to the register](README.md).
 
@@ -185,8 +186,10 @@ p. 110 for quasi-separated schemes (91.137), all GAP #545; the Théorème of p. 
 compact for `X` affine (91.136, `page110_theorem`); Corollary 2 (i) and (ii) of p. 110 for
 quasi-compact quasi-separated schemes and spectral spaces (91.138, 91.139); Corollary 2 (iv) of
 p. 110 (91.141, *partial*: for « analytic » as closed in `X^cons`, the identification of (iii)
-not). The Exemple of p. 81 on schemes (91.101), constructible maps, « ensembles
-schématiques » and `A^cons` (p. 114) are *not formalised*.
+not). A compact scheme is totally disconnected and its constructible sets are its clopen sets
+(91.145, *partial*, `page121_i`, `page121_iii`, GAP #547; « affine » not). The Exemple of p. 81
+on schemes (91.101), constructible maps, « ensembles schématiques » and `A^cons` (p. 114) are
+*not formalised*.
 
 ### VI. Greenberg–Néron (pp. 123–141): 91.146–91.163
 
@@ -204,7 +207,9 @@ the page's dichotomy, which needs exactly `ν - 1 ≥ -n` and `-ν - 1 ≥ -n` (
 (91.158, `page134_transition_not_iso`). The page adds « ayant même espace top.
 sous-jacent » to the inductive system: on field-valued points `Γ_n` and `Γ_{n'}` have the same
 `ν`-components, and the difference is all in nilpotents, which is what the Lean exhibits. The
-expansion of p. 141 is checked (91.163, `page141_composition`). Thick points,
+expansion of p. 141 is checked (91.163, `page141_composition`), and so is p. 137: when
+`𝔪^{N+1} = 0`, `λ_f` depends only on `f mod (t)^{N+1}`, by the boxed formula (91.161, `page137`,
+GAP #547). Thick points,
 pro-schemes and jet groups are *not formalised*. Propositions 1 and 2 of pp. 130–131 are
 *reading to check*: whether the thickness of `φ̄(x̄)` is assumed or concluded, and a bracketed
 hypothesis on `S`, turn on doubtful words (91.150, 91.152).
@@ -357,7 +362,7 @@ hypothesis on `S`, turn on doubtful words (91.150, 91.152).
 | 91.142 | 112 | Déf.: geometric and constructible maps `E → Y`; Ex.: `E = ⋃ E_i` any family of loc. constructible parts: `f` constructible ⇔ every `f∣E_i` is; if `E` is qcqs, ⇔ a partition into constructible loc. closed parts on which `f` is a morphism; `App cons((X, E), (Y, F))` | | — | not formalised | Definition, with the claim of the Ex. (not formalised). The partition is « globale », doubtful (question 27; first read « finie »). |
 | 91.143 | 113 | `App cons((X, E), (X', E')) ≅ Hom(Cons(X, E), Cons(X', E'))`; fully faithful functors | 91.142 | — | not formalised | The target `Ind(Cons Aff)′` is glossed « systèmes inductifs immersifs » (doubtful; first read « injectifs »). |
 | 91.144 | 114 | `A^cons = colim_𝔓 A_𝔓`, injective transitions; `Spec A^cons ≅ X^cons` | | — | not formalised | Finding `91-constructible-ring-Acons` (matched). |
-| 91.145 | 121 | `X` compact scheme (qc, separated topologically): (i) totally disconnected; (ii) affine; (iii) constructible = clopen | | — | not formalised | Begun before the leaf, which breaks off after (iii). A bracket in (iii) says that `Cons X → X` is a « hom. » (question 33). |
+| 91.145 | 121 | `X` compact scheme (qc, separated topologically): (i) totally disconnected; (ii) affine; (iii) constructible = clopen | | `page121_i`, `page121_iii`, `page121_scheme` | partial | (i) and (iii) (GAP #547), for a quasi-compact Hausdorff space with a base of quasi-compact opens; (iii) holds in any quasi-compact Hausdorff space. (ii) « affine » is not formalised. Begun before the leaf, which breaks off after (iii). A bracket in (iii) says that `Cons X → X` is a « hom. » (question 33). |
 | 91.146 | 125 | thick points: (Ep), (Ep)′; « (Ep)′ implique (Ep) » | `𝔛` essentially affine | — | not formalised | |
 | 91.147 | 125 | (Ep)″: `x̄` constructible (`X_i` noetherian) ⇔ `x̄ = φ_i⁻¹(x̄_i)` | | — | not formalised | |
 | 91.148 | 127 | the implications (Ep)′ ⇒ (Ep), (Ep)′ ⇒ (Ep)‴, (Ep)″ ⇒ (Ep)′ (M.L., `Σ = ℕ`), (Ep)″ ⇒ (Ep)‴, (Ep)‴ ⇒ (Ep) « ??? » | | — | not formalised | Boxed; the last with his « ??? ». |
@@ -373,7 +378,7 @@ hypothesis on `S`, turn on doubtful words (91.150, 91.152).
 | 91.158 | 134 | Th. (iii): `𝒢_n^i → 𝒢_{n'}^i` (`n' ≥ n ≥ ∣i∣`) is not an isomorphism, after any base change `S ≠ ∅`; margin: `𝒢_n` is the disjoint union of the open `𝒢_n^i`, irreducible, the images of the `φ_n^i` | | `page134_transition_not_iso` | proved | The page writes `n' ≥ n` (both transcriptions); for `n' = n` the map is the identity, and `n' > n` is meant (errata, misprint). « il suffit de regarder sur les corps premiers » means base change to a prime field, not field-valued points (on those `Γ_n`, `Γ_{n'}` agree). For `n' > n`, the point `t^ν (1 + ε t^{-(n' - ∣ν∣)})` of `Γ_{n'}` over `t^ν` is not in `Γ_n`; the margin not formalised. The margin is as in Book I (question 32; first read « isomorphes aux images »); the immersions are said to have the same underlying space. |
 | 91.159 | 135 | `Hom_{Pro}(𝒴, 𝔛) ≅ Hom_S(lim 𝒴, lim 𝔛)` for `𝔛 ∈ Pro″`, `𝒴 = (Y_j) ∈ Pro′`, the `Y_j` quasi-compact | | — | not formalised | |
 | 91.160 | 135 | Remarque: the projective systems of algebraic schemes of Serre and Néron are practically always in `Pro″`, and are better read as schemes over `k` | 91.159 | — | not formalised | |
-| 91.161 | 137 | `λ_f` is known from `f mod (t)^{N+1}` when `𝔪^{N+1} = 0` (the boxed formula) | | — | not formalised | |
+| 91.161 | 137 | `λ_f` is known from `f mod (t)^{N+1}` when `𝔪^{N+1} = 0` (the boxed formula) | | `page137`, `page137_powerSeries`, `page137_boxed` | proved | With `𝔪 ^ (N + 1) = 0`, the value on `𝔪ⁿ` depends only on the terms of total degree `≤ N`, and the boxed formula (GAP #547). |
 | 91.162 | 139 | `G_{n,N} = Aut` of the augmented algebra `ℤ[t]/(t)^{N+1}`; `Γ_n = Grb(G_{n,N})` acts on `𝔪^n` when the infinitesimal level is `≤ N` | | — | not formalised | The computation below is unfinished. |
 | 91.163 | 141 | the composition `a′₀ + a′₁ s + a′₂ s²`, `s = a₀ + a₁ t + a₂ t²`, expanded (boxed up to `t²`, i.e. modulo `t³`) | | `page141_composition` | proved | The first lines, « espace affine sous 𝒯⁰ ⊗ V_i » (question 34), are a list, not a statement. |
 
