@@ -219,6 +219,16 @@ def registers(gap):
             "chapters": 1,
             "partial_totals": False,
         },
+        {
+            "name": "graphes-stables",
+            "docs": DOCS / "graphes-stables",
+            "lean": sorted(p for p in (gap / "Grothendieck").glob("*/Folder147*.lean")
+                           if re.match(r"Folder147(?![0-9_])", p.name)),
+            "statuses": STATUSES_MOTIFS,
+            "folder": lambda num: {1: "147"}[num],
+            "chapters": 1,
+            "partial_totals": False,
+        },
     ]
 
 
