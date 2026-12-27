@@ -94,8 +94,8 @@ too, is not, because its aim cannot be read. Small statements written beside a c
 given in that row's note and not counted apart (pp. 42, 109, 126).
 
 **78.1 — Déf, re-Déf (p. 2).** A polygon is a finite `S ⊂ E` with `ω = {u, u⁻¹}`, two inverse circular permutations; it is regular if every element of the normaliser of `ω` in `𝔖_S` extends uniquely to an affinity. It suffices to ask it for generators: `u` and `σ_s`, or `σ_s` and `σ_a`; any two of `σ_s`, `σ_a`, `u = σ_a σ_s` generate. *Assumes:* `k` a field.
-**Lean:** none.
-Status: *not formalised*. Definition; the generation claim is the dihedral group's. No notion of regular polygon is set up in Lean.
+**Lean:** `Grothendieck.Folder78Flags.IsRegular`, `Grothendieck.Folder78Complements.IsRegular.of_generators`, `Grothendieck.Folder78Complements.page2_generators`, `Grothendieck.Folder78Complements.dihedral_generators`.
+Status: *proved*. The definition is `Folder78Flags.IsRegular` (#423). GAP #521: it suffices to ask it for generators (`IsRegular.of_generators`: two generators that extend, one uniquely). Any two of `σ_s`, `σ_a`, `u = σ_a σ_s` generate `Aut(S, ω) ≅ D_n` (`page2_generators`, through `Folder78Psi.autEquiv`; `dihedral_generators` in `D_n`).
 
 **78.2 — unimodularity (p. 2–3).** The rotations are asked to be unimodular; this is the same as asking `σ_a` (two words not read in our transcription; the modern reading supplies « or `σ_s` », conjugate) to be a reflection (to fix a line).
 **Lean:** `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Realisations.IsRegular.exists_coords`, `Grothendieck.Folder78Realisations.det_of_conj`, `Grothendieck.Folder78Programme.IsRegular.reflection`, `Grothendieck.Folder78Programme.isReflection_of_coords`, `Grothendieck.Folder78Programme.σ₀_translation`, `Grothendieck.Folder78Pinned.page3_char_two`.
@@ -375,8 +375,8 @@ Status: *not formalised*. Over a ring with a given `ζ` one needs the `ζ^d − 
 Status: *proved*. For `n ≥ 3`, over a field, `ζ` a primitive `n`-th root of unity (#419): a polynomial of total degree ≤ 2 invariant under `u` and `σ` is `axy + b` (`corollaire`; invariance under `u` alone already forces it), and those vanishing at every vertex `(ζ^i, ζ^{−i})` are the multiples of `xy − 1` (`circumscribed`). Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`; the margin's `n ≥ 5` is not needed for this statement.
 
 **78.71 — `q₀` (p. 67–68).** For an unpinned regular polygon, a unique invariant `q₀` with `q₀(s) = 1`, non-degenerate; side length `q₀(s₁ − s₀) = 2 − α`; normalising by the sides is better.
-**Lean:** `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul`.
-Status: *partial*. `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean.
+**Lean:** `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul`, `Grothendieck.Folder78Complements.page67`.
+Status: *proved*. In the universal coordinates, `α ≠ 2`, `c` the centre (#521, `page67`). `(2 − α)f_α + 1 = q₀(x − c)`, with `q₀(v) = (2 − α)(v₁² − αv₁v₂ + v₂²)`. It is `1` on every vertex, and the only invariant polynomial of degree ≤ 2 equal to `1` at `s₀` and `0` at `c`. Side length `q₀(s₁ − s₀) = 2 − α`. `q₀` is non-degenerate when `α² ≠ 4`; for `α = 2` there is no centre, and for `α = −2` `q₀ = 4(v₁ + v₂)²` is degenerate. `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` is `zeta_sub_one_mul`.
 
 **78.72 — Remarque (p. 69–70).** Asking only vertex-transitivity would give more (`u` with eigenvalues of orders `d, d'`, `n = lcm`); an invariant non-degenerate metric whose automorphisms are rotations « sauve la mise ».
 **Lean:** none.
@@ -435,8 +435,8 @@ Status: *proved*.
 Status: *proved*.
 
 **78.86 — (iv‴), (iv⁗), NB (p. 86–87).** The proper case is characterised by: `σ₀` an affine reflection or (only for `p = 2`, `α = 0`) a translation; `σ₀ᵥ` a reflection `≠ id`; in the improper case `σ₀` is a point symmetry, `σ₀ᵥ = −id`.
-**Lean:** `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`.
-Status: *partial*. `σ₀ᵥ = [[−1, α], [0, 1 + β]]`: a reflection iff `β = 0` by (iv), (iv″); « reflection » for `σ₀ᵥ` not defined in Lean.
+**Lean:** `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Complements.page86`, `Grothendieck.Folder78Programme.IsRegular.reflection`.
+Status: *proved*. `σ₀ᵥ = [[−1, α], [0, 1 + β]]` (`page86`, #521). In the proper case `β = 0` it is an involution whose fixed vectors form a line, a reflection `≠ id`, unless `2 = 0` and `α = 0`; then `σ₀ᵥ = id` and `σ₀` is a translation. In the improper case `σ₀ᵥ = −id`. For `σ₀` itself see `IsRegular.reflection` (#472).
 
 **78.87 — (29) (p. 87).** Fixed points of `G` = of `G⁺` = of `u`: `x₀ = y₀ = 1/(2 − α)`, existing, unique, iff `α ≠ 2` (the centre).
 **Lean:** `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Polygons.fixed_u_iff`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff`.
@@ -451,8 +451,8 @@ Status: *proved*. The characteristic polynomial of a 2 × 2 matrix is `X² − T
 Status: *not formalised*.
 
 **78.90 — cas I (p. 90–91).** `α ≠ ±2`: centre and eigenlines give the type `Π_ζ`; a unique non-degenerate invariant form; the order of `u` is that of `ζ`, prime to the characteristic.
-**Lean:** `Grothendieck.Alderliefste2612_00011.pow_u_eq_one_iff`.
-Status: *partial*. `u_{ζ+ζ⁻¹}^N = id ⟺ ζ^N = 1` (Literature); the invariant form is row 78.94.
+**Lean:** `Grothendieck.Alderliefste2612_00011.pow_u_eq_one_iff`, `Grothendieck.Folder78Complements.page67`.
+Status: *partial*. `u_{ζ+ζ⁻¹}^N = id ⟺ ζ^N = 1` (Literature). The unique non-degenerate invariant form is `page67` (#521, row 78.71). Not in Lean: the reduction to the type `Π_ζ` by centre and eigenlines (row 78.64).
 
 **78.91 — cas II (p. 94–95).** `α = −2`, `p ≠ 2`: `uᵥ = −(id + v₀)`, `v₀² = 0`; centre `(1/4, 1/4)`; `s_{2n} = s₀ + na`, `s_{2n+1} = (−s₀ − a/2) − na`; char 0 an `∞`-polygon, char `p` order `2p`, a proper `2p`-gon.
 **Lean:** `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_zpow_eq_one_iff`, `Grothendieck.Folder78.strip_F_eq_zero_iff`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det`.
@@ -467,8 +467,8 @@ Status: *proved*.
 Status: *proved*. Through `F_n(2)`; the nilpotent `w` is not in Lean. Infinite order in characteristic 0 (`u_two_zpow_eq_one_iff_charZero`) is not on p. 95: the edition adds it, as the analogue of p. 85.
 
 **78.94 — § 6 (p. 96–97).** The invariant functions of degree ≤ 2 are `a f_α + b`, `f_α = x² − x + y² − y − αxy`; `f_α` is characterised by a) vanishing on `S`, b) `f₀(s_i − s_{i−1}) = 1`.
-**Lean:** `Grothendieck.Folder78.conic_invariant`.
-Status: *partial*. Invariance and vanishing in Lean; that `1, f_α` span is not.
+**Lean:** `Grothendieck.Folder78.conic_invariant`, `Grothendieck.Folder78Complements.page96`, `Grothendieck.Folder78Complements.page96_char`.
+Status: *proved*. GAP #521, over any commutative ring, in the universal coordinates: a polynomial of degree ≤ 2 is invariant under `u_α` and `σ₁` iff it is `a f_α + b` (`page96`). `f_α` is the one vanishing at `s₀` whose quadratic part is `1` on `s₁ − s₀` (`page96_char`). It vanishes on `S` (`conic_invariant`).
 
 **78.95 — margin (p. 97).** « si `α ≠ 0, 1` (i.e. … `n ≥ 5` côtés) » the canonical conic is the only circumscribed conic.
 **Lean:** `Grothendieck.Folder78Polygons.page97_fails`.
@@ -634,7 +634,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 
 | No. | Page | Label | Assumes | Lean | Status | Notes |
 |---|---|---|---|---|---|---|
-| 78.1 | 2 | Déf, re-Déf | `k` a field | — | not formalised | Definition; the generation claim is the dihedral group's. |
+| 78.1 | 2 | Déf, re-Déf | `k` a field | `Grothendieck.Folder78Flags.IsRegular`, `Grothendieck.Folder78Complements.IsRegular.of_generators`, `Grothendieck.Folder78Complements.page2_generators` | proved | Definition (#423); generators suffice, any two of `σ_s`, `σ_a`, `u` generate (#521). |
 | 78.2 | 2–3 | unimodularity |  | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Realisations.IsRegular.exists_coords`, `Grothendieck.Folder78Realisations.det_of_conj`, `Grothendieck.Folder78Programme.IsRegular.reflection`, `Grothendieck.Folder78Programme.isReflection_of_coords`, `Grothendieck.Folder78Programme.σ₀_translation`, `Grothendieck.Folder78Pinned.page3_char_two` | corrected | False as written for the square in characteristic 2 (`page3_char_two`, #516); corrected form (iv''') of p. 86. « or `σ_s` » not read in our transcription. |
 | 78.3 | 3 | exception |  | `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Realisations.IsRegular.card_of_not_unimodular` | proved | « sauf » checked on the facsimile by a reader (#35). Non-unimodular ⇒ `2p` vertices, `p` odd (#455). |
 | 78.4 | 3–4 | NB, propre |  | — | not formalised | Proved by the conic argument of pp. |
@@ -704,7 +704,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.68 | 66 | invariant ring |  | `Grothendieck.Folder78Invariants.invariants_eq_adjoin` | proved | Over a field, `ζ` a primitive `n`-th root of unity, every `n ≥ 1` (#423): `F` is invariant under `u` and `σ` iff it lies in the subalgebra generated by `xy` and `xⁿ + yⁿ`; his argument, `(xⁿ)^i + (yⁿ)^i` a polynomial in `xⁿ + yⁿ` and `(xy)ⁿ` (`pow_add_pow_mem`). |
 | 78.69 | 66–67 | NB |  | — | not formalised | Over a ring with a given `ζ` one needs the `ζ^d − 1` non-zero-divisors; the group-scheme form `μ_n ⋊ ℤ/2` avoids it (reading). |
 | 78.70 | 67 | Corollaire | `n ≥ 3` | `Grothendieck.Folder78Invariants.corollaire`, `Grothendieck.Folder78Invariants.circumscribed` | proved | For `n ≥ 3`, over a field, `ζ` a primitive `n`-th root of unity (#419): a polynomial of total degree ≤ 2 invariant under `u` and `σ` is `axy + b` (`corollaire`; invariance under `u` alone already forces it), and those vanishing at every vertex `(ζ^i, ζ^{−i})` are the multiples of `xy − 1` (`circumscribed`). Follows from the eigenvalues `ζ^{±1}`, `ζ^{±2} ≠ 1`; the margin's `n ≥ 5` is not needed for this statement. |
-| 78.71 | 67–68 | `q₀` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul` | partial | `(ζ − 1)(ζ⁻¹ − 1) = 2 − α` in Lean. |
+| 78.71 | 67–68 | `q₀` |  | `Grothendieck.Folder78Cyclotomic.zeta_sub_one_mul`, `Grothendieck.Folder78Complements.page67` | proved | `q₀`, unique, side `2 − α`, non-degenerate for `α² ≠ 4` (#521). |
 | 78.72 | 69–70 | Remarque |  | — | not formalised |  |
 | 78.73 | 71–73 | semi-invariants |  | `Grothendieck.Folder78Invariants.eigen_injective`, `Grothendieck.Folder78Invariants.four_quasi`, `Grothendieck.Folder78Invariants.rot_eq_self_iff_mem_adjoin` | partial | In degree ≤ 2 (#419): for `n ≥ 5` the eigenvalues `ζ^{−2}, …, ζ²` of `u` are distinct (`eigen_injective`); for `n = 4`, `u` and `σ` change the sign of `x² − y²`, which vanishes at the vertices `(i^m, i^{−m})` (`four_quasi`); the invariants for `n = 3` and `n ≥ 5` are 78.70. The ring `k[x, y]^{G⁺} = k[xy, xⁿ, yⁿ]` (`rot_eq_self_iff_mem_adjoin`, #423). Not formalised: the relation `UV = Wⁿ` as a presentation, the components `⟨x^d, y^{n−d}⟩`, and `x² + y²` for `n = 4`. |
 | 78.74 | 74–76 | programme |  | `Grothendieck.Folder78.affine_eq_of_frame`, `Grothendieck.Folder78Realisations.iso_iff`, `Grothendieck.Folder78Realisations.IsRealisation.rigid`, `Grothendieck.Folder78Programme.piMap_quotient`, `Grothendieck.Folder78Programme.vert_periodic_iff` | proved | Uniquely isomorphic iff same type (#455); `Π_n` a quotient of `Π_m`, factorisation iff `uⁿ = 1` (#472). |
@@ -719,15 +719,15 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.83 | 85 | Scholie |  | `Grothendieck.Folder78Polygons.σ0_sq_iff` | proved | `β = 0` satisfies (22) for every `α`. |
 | 78.84 | 86 | (27) |  | `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.σ0_char_two`, `Grothendieck.Folder78Polygons.fixed_σ0_char_two` | proved |  |
 | 78.85 | 86 | (28) |  | `Grothendieck.Folder78Polygons.fixed_σ1_iff` | proved |  |
-| 78.86 | 86–87 | (iv‴), (iv⁗), NB |  | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Polygons.fixed_σ0_iff` | partial | `σ₀ᵥ = [[−1, α], [0, 1 + β]]`: a reflection iff `β = 0` by (iv), (iv″); « reflection » for `σ₀ᵥ` not defined in Lean. |
+| 78.86 | 86–87 | (iv‴), (iv⁗), NB |  | `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Complements.page86` | proved | `σ₀ᵥ` a reflection `≠ id` (proper, except `2 = 0`, `α = 0`), `−id` (improper) (#521). |
 | 78.87 | 87 | (29) |  | `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Polygons.fixed_u_iff`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff` | proved |  |
 | 78.88 | 87–88 | (30) |  | `Grothendieck.Folder78.linPart_det`, `Grothendieck.Folder78Polygons.linPart_trace` | proved | The characteristic polynomial of a 2 × 2 matrix is `X² − Tr X + det`. |
 | 78.89 | 89 | « seuls cas nouveaux » |  | — | not formalised |  |
-| 78.90 | 90–91 | cas I |  | `Grothendieck.Alderliefste2612_00011.pow_u_eq_one_iff` | partial | `u_{ζ+ζ⁻¹}^N = id ⟺ ζ^N = 1` (Literature); the invariant form is row 78.94. |
+| 78.90 | 90–91 | cas I |  | `Grothendieck.Alderliefste2612_00011.pow_u_eq_one_iff`, `Grothendieck.Folder78Complements.page67` | partial | Order (Literature) and invariant form (#521) in Lean; the type `Π_ζ` is row 78.64. |
 | 78.91 | 94–95 | cas II |  | `Grothendieck.Folder78.strip_vertex`, `Grothendieck.Folder78.strip_zpow_eq_one_iff`, `Grothendieck.Folder78.strip_F_eq_zero_iff`, `Grothendieck.Folder78.strip_orderOf`, `Grothendieck.Folder78.strip_vertex_eq_iff`, `Grothendieck.Folder78.strip_noncollinear`, `Grothendieck.Folder78.linPart_det` | proved | The signs of p. |
 | 78.92 | 95 | car. 2 |  | `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff` | proved |  |
 | 78.93 | 95 | cas III |  | `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78Polygons.u_two_zpow_eq_one_iff_charZero` | proved | Through `F_n(2)`; the nilpotent `w` is not in Lean. |
-| 78.94 | 96–97 | § 6 |  | `Grothendieck.Folder78.conic_invariant` | partial | Invariance and vanishing in Lean; that `1, f_α` span is not. |
+| 78.94 | 96–97 | § 6 |  | `Grothendieck.Folder78.conic_invariant`, `Grothendieck.Folder78Complements.page96`, `Grothendieck.Folder78Complements.page96_char` | proved | The invariants of degree ≤ 2 are `a f_α + b`, any ring (#521). |
 | 78.95 | 97 | margin |  | `Grothendieck.Folder78Polygons.page97_fails` | refuted | False at `α = −1` (the triangle): the circle `f₀ = 0` also passes through it. |
 | 78.96 | 97–98 | § 7 |  | `Grothendieck.Folder78Faithful.disc_f0`, `Grothendieck.Folder78Faithful.f0_factor` | proved |  |
 | 78.97 | 98–99 | § 8 | char ≠ 2 | `Grothendieck.Folder78Faithful.disc_f`, `Grothendieck.Folder78Faithful.two_fα_eq`, `Grothendieck.Folder78.strip_conic` | proved | The page does not treat characteristic 2 apart. |
