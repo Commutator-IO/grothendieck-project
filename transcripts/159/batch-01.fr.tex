@@ -5,6 +5,7 @@
 % checked against the pencilled numbers bottom-left.
 % Page 13 carries nothing but the archivists' number — absent.
 % Pass: Opus 5 (claude-opus-5), 2026-09-19 — first pass, unchecked against the pages by a human.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — read again on the facsimile, not checked by a reader. P. 6, prose and the formulas of the graded action; p. 7 and the top of p. 8, the definition of an n-connexion projective; p. 10, the pairing, the diagram and the matrix. See docs/review/revision-145/159.md.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -282,115 +283,121 @@ y lit $J^n/J^{n+1}$ et un quotient de $\mathrm{Sym}^n\Omega$ par
 $\mathrm{Sym}^{n+1}$}
 
 \page{6}
-\note{brouillon au crayon, très pâle, traversé par la transparence du verso :
-les formules se laissent lire, la prose qui les relie beaucoup moins}
+\note{brouillon au crayon, très pâle, traversé par la transparence du verso}
 
-\emph{Conséquence} : Soit $\widehat{J}$ \struck{\ill{}} l'idéal
-d'aug\supplied{mentation} de $\widehat{S}$, qui \ill{}
+\emph{Conséquence} : Si $\widehat{J}$ est l'idéal
+d'aug\supplied{mentation} de $\widehat{S}$, \ill{} $\widehat{J}$-adiquement, on aura
 \[
   \mathrm{gr}^1_{\widehat{J}}(\widehat{S}) \simeq \Omega
 \]
 d'où
 \[
-  \big( \mathrm{gr}_{\widehat{J}}(\widehat{S})
-  \simeq \widehat{\mathrm{Sym}}(\Omega) \big)
+  \mathrm{gr}^{*}_{\widehat{J}}(\widehat{S})
+  \simeq \mathrm{Sym}^{*}(\Omega)
 \]
-D'autre part, $J^n/J^{n+2}$ est une \ill{} ; \ill{}
-$\mathrm{gr}^n \simeq \mathrm{Sym}^n(\Omega)$ \ill{}
+D'autre part, $J^n/J^{n+2}$ est une ext.\ de
+$\mathrm{gr}^n \simeq \mathrm{Sym}^n(\Omega)$ par
+$\mathrm{gr}^{n+1} \simeq \mathrm{Sym}^{n+1}(\Omega)$
 
-\ill{} un calcul, on note que
-$\mathrm{gr}^{\bullet}\,\widehat{J}^{(a,\omega)}/\widehat{J}^{\,\omega}$
-\ill{}
+qu'on va calculer, en notant que
+l'op.\ $u_{a*}$ de $a$ sur
+$\mathrm{gr}^{\cdot}\,\widehat{J}^{(0)n}/\widehat{J}^{(0)n+2}$
 
-Or $u_a$ \ill{} et donne pour \ill{}
-\struck{$\sum \omega_i \cdots$}
+est donnée par
+\struck{$\sum \omega_1 \cdots \omega_n + \sum \omega'_1 \cdots \omega'_{n+1} \longrightarrow$}
 \[
   f + g \;\longrightarrow\; \frac{f}{(1+a)^{n}} + \frac{g}{(1+a)^{n+1}}
 \]
-\note{sous $f$ et sous $g$ il porte leurs degrés, $n$ et $n+1$}
+\note{sous $f$ et sous $g$ il porte leurs degrés, $n$ et $n+1$ ; l'exposant $(0)$ désigne le modèle où l'extension est scindée}
 \[
-  f \;\longmapsto\; naf + g + \text{termes de degré } \geqslant n + 1
+  = f - naf + g + \text{termes de degré } \geqslant n + 2
 \]
-\note{le dernier terme de l'inégalité est douteux}
+\note{ce second membre est écrit sous $\frac{f}{(1+a)^n}$, relié à lui par un signe d'égalité vertical ; le signe devant $naf$ est surchargé, et c'est $-$ que veut le calcul}
 
 Soit donc
 \[
-  \Omega \;\longrightarrow\; \mathrm{Hom}\big( \mathrm{Sym}^n \Omega,\;
-  \mathrm{Sym}^{n+1} \Omega \big)
+  \Omega \;\xrightarrow{\;v_n\;}\; \underline{\mathrm{Hom}}\big( \mathrm{Sym}^n \Omega,\;
+  \mathrm{Sym}^{n+1} \Omega \big) \;\simeq\;
+  \text{Aut.\ d'ext.\ de } \widehat{J}^{(0)n}/\widehat{J}^{(0)n+2}
 \]
-Ainsi \ill{} de
-$\widehat{J}^{\,a,u} \big/ \widehat{J}^{\,a,u,u}$ \ill{}
+donné par
 \[
   v(a)(f) = af
 \]
 \struck{\ill{}}
 
-(N.B. \ill{} $\Omega$ \ill{}.) Donc
+(\emph{NB} C'est un iso si $\Omega$ inversible.) On a donc
 \[
-  T \times_{\Omega} \big[ \mathrm{Hom}\big( \mathrm{Sym}^n \Omega,\;
-  \mathrm{Sym}^{n+m} \Omega \big) \big]
+  T \times_{\Omega} \big[ \underline{\mathrm{Hom}}\big( \mathrm{Sym}^n \Omega,\;
+  \mathrm{Sym}^{n+1} \Omega \big),\ -n v_n \big]
 \]
-\ill{} qui donne l'extension.
+qui donne l'extension.
 
 \page{7}
 \note{feuillet au crayon, pâle ; les dernières lignes sont reprises à l'encre
 bleue}
 
-Soit $X$ schéma lisse sur $S$, \struck{\ill{}} et \ill{}
+Soit $X$ schéma lisse sur $S$, \struck{Une} $n$ un entier $\geqslant 0$.
 
-Une \emph{connexion projective} sur $X$ (rel. à $S$) est la donnée
+Une \emph{$n$-connexion projective} sur $X$ (rel. à $S$) est la donnée
 \begin{itemize}
-  \item[a)] d'un fibré de B.S. $P$ sur $X$ avec une section, \ill{} qui
-  revient \ill{}, donc \ill{} d'une extension
+  \item[a)] d'un fibré de B.S. $P$ sur $X$ avec une
+  section, ou ce qui revient au même, d'une extension
   \[
     0 \longrightarrow \Omega \longrightarrow E \longrightarrow
     \underline{O}_X \longrightarrow 0
   \]
-  de modules loc. libres sur $X$, \ill{}
-  \item[b)] d'un $X$-isom. des voisinages \ill{} de la diagonale de
-  $X \times_S X$ avec \ill{} dans $P$, \ill{} c'est-à-dire un isom. de
+  de Modules loc. libres sur $X$, ou \uncertain{encore un}
+  couple $(\Omega, T)$ de $\Omega$ loc.\ libre sur $X$ et $T$ un $\Omega$-tors.
+  \item[b)] Un $X$-isom. des voisinages inf.\ d'ordre $n$ de la diagonale de
+  $X \times_S X$ avec les v.\ inf.\ d'ordre $n$ de $\sigma$ dans $P$, ou ce qui revient au même, un isom. de
   $\underline{O}_X$-Algèbres augmentées
   \[
-    P^n_{X/S} \;\simeq\; \underline{O}_{\widehat{P}}
+    P^n_{X/S} \;\overset{c_n}{\simeq}\; \underline{O}_{\widehat{P}}
     \big/ \widehat{J}^{\,n+1}
-    \qquad \big( \simeq \underline{O}_X \otimes_{\Omega}
-    \mathrm{Sym}^{\bullet}(\Omega) \big)
+    \qquad \big( \simeq T \times_{\Omega}
+    \mathrm{Sym}^{\bullet}(\Omega)/\mathrm{Sym}^{+}(\Omega)^{n+1} \big)
   \]
 \end{itemize}
-($\widehat{P}$ étant le complété formel de $P$ le long de \ill{} $(X)$, et
-$\widehat{J}$ l'Idéal de \ill{}).
+(où $\widehat{P}$ est le complété formel de $P$ le long de $\sigma(X)$, et
+$\widehat{J}$ l'Idéal d'augm.\ de la section $\sigma$).
 
-\ill{} la donnée de $P$ \ill{} revient \ill{}
+Pour $n = 0$, la donnée b) est vide. Pour $n = 1$, elle revient à un iso
 \[
   (*) \qquad \Omega \;\simeq\; \Omega^1_{X/S}
 \]
-\note{$\Omega^1_{X/S}$ de $X$ sur $S$ : c'est l'identification que la suite
-suppose}
+\marginal{donc le rang de $\Omega$ en tt pt doit être la dim.\ rel.\ de $X$ sur $S$ en ce pt.}
 
-Pour $n = 2$, la structure de $P^2_{X/S}$ \ill{} est déterminée par la
-structure \ill{} d'extension de $\Omega^1_{X/S}$ par
-$\mathrm{Sym}^2 \Omega^1_{X/S}$, \ill{} \struck{d'un cocycle} d'un torseur
-sous \ill{} $\mathrm{Hom}_{\underline{O}}(\Omega^1_{X/S}, \ldots)$ \ill{}
-doit être muni d'un iso \ill{}, lequel doit être \ill{} le torseur déduit du
-$T$ sous $\Omega$ \ill{} par
+Pour $n = 2$, la structure de $P^2_{X/S}$ est
+entièrement déterminée par la
+structure d'extension de $\Omega^1_{X/S}$ par
+$\mathrm{Sym}^2 \Omega^1_{X/S}$, \struck{qui doit} \add{i.e.} \struck{\uncertain{d'un cocycle}} \add{par un} torseur
+sous $\underline{\mathrm{Hom}}_{\underline{O}}(\Omega^1_{X/S},
+\underline{\mathrm{Sym}}^2 \Omega^1_{X/S})$, lequel
+doit donc être muni d'un iso avec le torseur déduit du
+$T$ sous $\Omega$, du
 \[
-  \Omega \xrightarrow{\;-u_1\;}
-  \mathrm{Hom}\big( \Omega,\ \mathrm{Sym}^2(\Omega) \big)
+  \Omega \xrightarrow{\;-v_1\;}
+  \underline{\mathrm{Hom}}\big( \Omega,\ \mathrm{Sym}^2(\Omega) \big)
 \]
 et l'iso
 \[
-  \mathrm{Hom}\big( \Omega^1_{X/S},\ \mathrm{Sym}^2 \Omega^1_{X/S} \big)
+  \underline{\mathrm{Hom}}\big( \Omega,\ \mathrm{Sym}^2(\Omega) \big) \simeq
+  \underline{\mathrm{Hom}}\big( \Omega^1_{X/S},\ \mathrm{Sym}^2 \Omega^1_{X/S} \big)
 \]
-déduit de l'iso ci-dessus. Donc si l'on \ill{}
+\note{le premier des deux $\underline{\mathrm{Hom}}$ n'est écrit qu'une fois, dans la flèche qui précède}
+déduit de l'iso $(*)$. Donc si la dim.\ relative
 
 \page{8}
-\ill{} de $X$ sur $S$ est $1$, \struck{\ill{}} \ill{} $u_1$, $-u_1$ \ill{}
-$r+1$ \ill{} sur $S$ (\ill{} $u_1$, $-u_2$ \ill{} des \ill{} à $S$.),
-\struck{le torseur} $T$ \ill{} déterminé par $X$, \ill{}
+$r$ de $X$ sur $S$ est $1$, \uncertain{auquel cas} (alors $v_1$, $-v_1$ des
+iso) ou $r+1$ inv.\ sur $S$ (alors $v_1$, $-v_1$ ont
+des inv.\ à g.), \add{$\Omega$ et \ill{}} le torseur $T$ est \ill{}
+déterminé par $X$, par
 $\Omega \simeq \Omega^1_{X/S}$ et \ill{}
 
-On dépend de \ill{} $=$ une \ill{} connexion (\ill{} n'a qu'une telle \ill{}
-est can. déterminé par $X/S$, sans \ill{} donnée ni de con. ?)
+On définit de même une $\infty$-connexion \add{projective} (Question :
+est-il vrai que pour une telle $\infty$-conn.\ proj., $T$
+est can. déterminé par $X/S$, sans \uncertain{condition} de dim.\ ni de car. ?)
 
 Notons que $P^{\infty}_{X/S}$ a une \struck{plate} \ill{} canonique $\Delta$
 \ill{}, donc \ill{} augmentation $P^{\infty}_{X/S} \to \underline{O}_X$ !),
@@ -489,9 +496,8 @@ $X$ propre lisse dim. rel. $1$, fibres connexes
   R^1 f_*\big( \Omega^{\bullet}_{X/k} \big) = DR
 \]
 \[
-  R^1 f_*(\underline{O}_X) \simeq \check{\Omega} \simeq \tau
+  R^1 f_*(\underline{O}_X) \simeq \check{\Omega} \simeq t
 \]
-\note{le troisième terme est douteux ; je le lis $\tau$}
 \[
   0 \longrightarrow \Omega \longrightarrow DR \longrightarrow
   \check{\Omega} \longrightarrow 0
@@ -499,7 +505,7 @@ $X$ propre lisse dim. rel. $1$, fibres connexes
 \marginal{autodual}
 \struck{\ill{}}
 \[
-  DR \times DR \xrightarrow{\;q\;} \underline{O}_S \qquad \text{alternée}
+  DR \times DR \xrightarrow{\;\varphi\;} \underline{O}_S \qquad \text{alternée}
 \]
 \[
   b = R^2 f_*\big( \Omega^{\bullet}_{X/S} \big)
@@ -509,45 +515,47 @@ $X$ propre lisse dim. rel. $1$, fibres connexes
   0 \longrightarrow \check{\Omega} \otimes \check{\Omega} \longrightarrow
   \Sigma \longrightarrow \underline{O}_S \longrightarrow 0
 \]
-\ill{} le groupe de $\Omega^2 \to \Omega$, \struck{$\Omega \otimes
+\struck{\ill{} sur $\Omega \times \Omega$ \ill{}} l'orthogonal de $\Omega$ est $\Omega$,
+\struck{$\Omega \otimes
 \check{\Omega}$}
 \[
-  \Lambda^2 DR \xrightarrow{\;q\;} \underline{O}_S
+  \Lambda^2 DR \xrightarrow{\;\varphi\;} \underline{O}_S
 \]
 
 \begin{tikzcd}
 0 \arrow[r] & \Omega \arrow[r] \arrow[d, "\mathrm{id}"] &
-  DR \arrow[r] \arrow[d, "2"] &
+  DR \arrow[r] \arrow[d, "\wr"] &
   \check{\Omega} \arrow[r] \arrow[d, "\mathrm{id}"] & 0 \\
-0 \arrow[r] & \Omega \arrow[r] & DR \arrow[r] &
+0 \arrow[r] & \Omega \arrow[r] & \check{DR} \arrow[r] &
   \check{\Omega} \arrow[r] & 0
 \end{tikzcd}
-\note{l'étiquette de la flèche médiane se lit $2$, sans certitude}
+\note{l'étiquette de la flèche médiane est le signe d'isomorphisme, écrit verticalement : c'est l'autodualité de $DR$}
 
-\ill{} on considère \ill{} l'accouplement \ill{} $\Omega \times DR$ et
-$DR \times \Omega$ --- l'aboutissement \ill{} dans \struck{\ill{}}
+\struck{\ill{}} i.e.\ on connaît déjà l'accouplement sur $\Omega \times DR$ et
+$DR \times \Omega$ --- l'indétermination est dans \struck{\ill{}}
 $\mathrm{Hom}(\check{\Omega} \otimes \check{\Omega}, \underline{O}_S)
-= \Omega \otimes \ldots$ \ill{} $= \ell$ puisqu'il s'agit de formes alternées
-\ill{} dans $\Lambda^2 \Omega$, $\Omega \otimes \check{\Omega}$,
-$\Lambda^2 \check{\Omega}$
+\simeq \Omega \otimes \Omega$ et même (puisqu'il s'agit de formes alternées)
+dans $\Lambda^2 \Omega$
+\note{au-dessus des trois termes de la suite qui vient, il écrit les gradués $\Lambda^2 \Omega$, $\Omega \otimes \check{\Omega}$, $\Lambda^2 \check{\Omega}$}
 \[
   0 \longrightarrow \mathrm{Fil}^2 \longrightarrow \mathrm{Fil}^1
   \longrightarrow \Lambda^2 DR
 \]
-\note{une flèche portant « inv » descend de $\mathrm{Fil}^1$ vers
-$\underline{O}_S$}
+\note{une flèche marquée « \uncertain{évident} » descend de $\mathrm{Fil}^1$ vers
+$\underline{O}_S$, et une flèche en tirets, $\varphi$, de $\Lambda^2 DR$ vers $\underline{O}_S$}
 
-Pour un splitting $q$ de $DR$ \struck{\ill{}} $q : \Omega \to DR$ \ill{} on
-aura comme matrice de toute p.c. la décomposition
-$DR \simeq \Omega \oplus \Omega$
+Pour un splitting de $DR$ par $q : \check{\Omega} \to DR$, on
+aura comme matrice de $\varphi$ p.r.\ à la décomposition
+$DR \overset{i,q}{\simeq} \Omega \oplus \check{\Omega}$
 \[
-  \begin{pmatrix} 0 & \pm\,\mathrm{id} \\ \mathrm{id} & \varphi_0 \end{pmatrix}
+  \begin{pmatrix} 0 & \mathrm{id} \\ -\mathrm{id} & \varphi_0 \end{pmatrix}
 \]
-\ill{} pour \ill{} déduite sur $\check{\Omega}$. P\ill{} un autre choix
+\note{devant le premier $\mathrm{id}$ un signe est biffé, et le $-$ du second est repassé à l'encre}
+où $\varphi_0$ est une forme alternée sur $\check{\Omega}$. Pour un autre choix
 \[
   q'(t) = q(t) + u(t) \qquad \big( u : \check{\Omega} \to \Omega \big)
 \]
-\ill{} on aura
+on aura
 \[
   \varphi'_0(t,t') = \varphi\big( q(t) + u(t),\; q(t') + u(t') \big)
 \]
@@ -555,7 +563,7 @@ $DR \simeq \Omega \oplus \Omega$
   = \varphi_0(t,t') + \big( t,\, u(t') \big) - \big( t',\, u(t) \big)
 \]
 \note{le signe entre les deux derniers termes est masqué par un pâté d'encre ;
-je le lis $-$}
+c'est $-$, puisque $\varphi'_0$ est alternée}
 
 \page{11}
 \note{feuillet à l'encre bleue, d'une écriture rapide : les formules portent,

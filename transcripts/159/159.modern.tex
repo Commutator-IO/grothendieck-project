@@ -24,6 +24,7 @@
 % model this reading actually ran on.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-24 — prose of the summary and of some passages reworded, no change to the mathematics or the notes' content.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-24 — corrected after the referee report docs/review/modern/159.md (major issues and clear minor ones).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised pp. 6-8, 10, 24-33 (#145): « régulière » and « très régulière », item c) of p. 26, the corollaries and the question of p. 31; Lean statements cited.
 %
 % Scope: a SINGLE document for the whole folder. The shelfmark holds two
 % batches — pages 1-20 and pages 21-33 — read together in one pass, and no part
@@ -502,8 +503,7 @@ de plus que le principe.}
 \subsection*{La conséquence gradue}
 
 La page 6 est un brouillon au crayon très pâle, traversé par la transparence
-du verso : les formules portent, la prose qui les relie est en grande partie
-perdue. Ce qui s'en tire est ceci. L'idéal d'augmentation $\widehat{J}$ donne
+du verso. L'idéal d'augmentation $\widehat{J}$ donne
 $\operatorname{gr}^1_{\widehat{J}}(\widehat{S}) \simeq \Omega$, donc
 $\operatorname{gr}_{\widehat{J}}(\widehat{S}) \simeq
 \operatorname{Sym}(\Omega)$ et $J^n/J^{n+1} \simeq \operatorname{Sym}^n\Omega$
@@ -519,13 +519,11 @@ classe s'obtient à partir du torseur $T$ par l'homomorphisme
 \]
 Le facteur $n$ et le signe sont ce que produit la règle de degré :
 $u_a(f) = f(1+a)^{-n} \equiv f - n\,a f$ modulo le degré
-$n+2$.\footnote{Le feuillet écrit la flèche deux fois et pas de la même
-manière : en haut $f \mapsto n a f + \ldots$, plus bas $v(a)(f) = af$ sans
-coefficient. C'est la page 7 qui tranche : elle nomme la flèche
-$-u_1$, c'est-à-dire la valeur en $n=1$ de l'expression ci-dessus, signe
-compris. On a donc retenu $a \mapsto (f \mapsto -naf)$, qui est la seule des
-trois écritures compatible avec le reste du dossier. Le reste de la page 6
-(une demi-douzaine de membres de phrase) est perdu.}
+$n+2$.\footnote{Le feuillet note $v_n$ la flèche $v_n(a)(f) = af$, et
+l'extension est $T \times_\Omega [\mathrm{Hom}(\operatorname{Sym}^n\Omega,
+\operatorname{Sym}^{n+1}\Omega), -n v_n]$ ; la page 7 en retient $-v_1$ pour $n = 1$.
+Il ajoute que $v_n$ est un isomorphisme si $\Omega$ est inversible. La règle de degré est
+vérifiée en Lean (\texttt{graded\_action}).}
 
 \pagerange{7}{9}
 \section*{La définition d'une connexion projective (pages 7 à 9)}
@@ -534,7 +532,9 @@ trois écritures compatible avec le reste du dossier. Le reste de la page 6
 \subsection*{Les deux données, et l'identification qu'elles forcent}
 
 Soit $X$ un schéma lisse sur $S$. Une \emph{connexion projective} sur $X$
-relativement à $S$ est la donnée de :
+relativement à $S$\footnote{La page définit d'abord, pour un entier $n \geqslant 0$, une
+« $n$-connexion projective » : la donnée b) à l'ordre $n$ seulement. La page 8 passe de
+même au cas $n = \infty$, qui est celui qu'on énonce ici.} est la donnée de :
 
 \begin{itemize}
 \item[a)] un fibré de Brauer-Severi $P$ sur $X$ muni d'une section,
@@ -583,16 +583,18 @@ isomorphisme comme en b) est en particulier un scindage relatif, c'est-à-dire
 un point d'un torseur sous
 $\mathrm{Hom}(\Omega^1_{X/S}, \operatorname{Sym}^2 \Omega^1_{X/S})$. Du côté
 de $\widehat{P}$, la page 6 vient de calculer l'extension analogue : c'est
-celle déduite du torseur $T$ par $-u_1$. La condition b) à l'ordre $2$ dit
+celle déduite du torseur $T$ par $-v_1$. La condition b) à l'ordre $2$ dit
 donc que les deux classes se correspondent, et fixe de plus
 l'isomorphisme.\footnote{La page 7 est au crayon, pâle, avec les dernières
-lignes reprises à l'encre bleue ; elle porte la charge d'illisible la plus
-lourde du premier lot avec les pages 6, 11 et 21. Les mots qui articulent la
-phrase (« est déterminée par », « d'un torseur », « doit être muni d'un
-iso ») sont là, mais ce qui les relie ne l'est pas ; « d'un cocycle », qui
-précède « d'un torseur », est biffé. L'énoncé donné ci-dessus
-est la seule lecture cohérente de ce qui reste ; il n'est pas une
-reconstruction du feuillet, et on ne comble pas les blancs.}
+lignes reprises à l'encre bleue. Elle dit que la structure de
+$P^2_{X/S}$ est entièrement déterminée par celle d'extension de $\Omega^1_{X/S}$ par
+$\operatorname{Sym}^2\Omega^1_{X/S}$, c'est-à-dire par un torseur sous
+$\mathrm{Hom}(\Omega^1_{X/S}, \operatorname{Sym}^2\Omega^1_{X/S})$, « lequel doit donc être
+muni d'un iso avec le torseur déduit du $T$ ». La page 8 en tire que, si la dimension
+relative $r$ est $1$ (alors $v_1$ est un isomorphisme) ou si $r+1$ est inversible sur $S$
+(alors $v_1$ a un inverse à gauche), le torseur $T$ est déterminé par $X$ et par $(*)$ ; elle demande
+si, pour une $\infty$-connexion projective, $T$ est déterminé par $X/S$ sans condition de
+dimension ni de caractéristique.}
 
 \pagerange{8}{9}
 \subsection*{Intégrabilité, et l'écriture en coordonnées}
@@ -679,10 +681,8 @@ dans cette décomposition la forme symplectique s'écrit matriciellement
   \qquad \varepsilon = \pm 1,
 \]
 où $\varphi_0$ est la forme alternée induite sur $\check{\Omega}$ et
-$\varepsilon$ dépend de la normalisation de l'accouplement.\footnote{Le
-feuillet écrit $\begin{pmatrix} 0 & \pm\,\mathrm{id} \\ \mathrm{id} &
-\varphi_0 \end{pmatrix}$. La matrice d'une forme alternée est antisymétrique,
-de sorte que les deux blocs hors diagonale sont opposés ; on a corrigé.} Un autre
+$\varepsilon$ dépend de la normalisation de l'accouplement (le feuillet a
+$\varepsilon = 1$). Un autre
 choix $q' = q + u$ la change selon
 \[
   \varphi'_0(t,t') = \varphi_0(t,t') + \langle t, u(t')\rangle
@@ -1356,15 +1356,17 @@ le facteur $i$ ; la page 27 l'omet aussi, et la page 30 l'écrit
 ($C(\lambda\,\omega^{\otimes i}) = \omega^{\otimes i} \otimes d\lambda +
 \lambda\, i\, \omega^{\otimes i-1} \ldots$). La section $\varpi_0$ est bien
 indépendante de $i$, l'homomorphisme ne l'est pas. On a corrigé.} On dit que
-$C$ est \textbf{régulière} si $\varpi_0$ l'est, c'est-à-dire si
+$C$ est \textbf{régulière} si $\varpi_0$ est une section régulière de
+$\Omega^{-1} \otimes \Omega^1_{X/S}$ (ici : non diviseur de zéro), et \textbf{très
+régulière} si
 \[
   \varpi_0 : \Omega \xrightarrow{\ \sim\ } \Omega^1_{X/S} .
 \]
 En caractéristique $0$, ou plus généralement lorsque les entiers $i$ sont
-inversibles, cela revient à dire que les homomorphismes induits sur tous les
+inversibles, la seconde condition revient à dire que les homomorphismes induits sur tous les
 gradués sont des isomorphismes ; c'est là qu'intervient l'hypothèse sur la
 caractéristique.
-Cette condition fait de $P$ une algèbre de jets : c'est l'identification $(*)$ de la page 7, retrouvée comme une
+Elle fait de $P$ une algèbre de jets : c'est l'identification $(*)$ de la page 7, retrouvée comme une
 propriété de la connexion plutôt que comme une donnée.
 
 \pagerange{25}{26}
@@ -1375,7 +1377,7 @@ articulée. On se place en caractéristique $0$.
 
 \begin{quote}
 \textbf{Théorème} (page 25). Soit $P$ comme ci-dessus, munie d'une connexion
-$C$ régulière. Alors il existe, localement sur $X$, un couple $(P,\sigma)$
+$C$ très régulière. Alors il existe, localement sur $X$, un couple $(P,\sigma)$
 (c'est-à-dire une extension $\mathcal{E} : 0 \to \Omega \to E \to
 \mathcal{O}_X \to 0$, et donc un modèle $\widehat{S}$ muni de la connexion
 $\widehat{c}$ déduite d'une connexion $c$ sur $(P, \sigma)$) et un
@@ -1388,7 +1390,8 @@ globalement, par l'unicité énoncée en b) ci-dessous.\footnote{Le feuillet
 de $X$, le dernier terme est $\mathcal{O}_X$, comme à la page 8. Il écrit
 aussi $u(C) = \widehat{c}$ à la page 25, et $u(\widehat{c}) = C$ à la
 page 26 ; pour $u : \widehat{S} \to P$, la seconde écriture est la bonne, et
-on l'a retenue partout.}
+on l'a retenue partout. Le théorème est vérifié en Lean (\texttt{rigidity}) dans le cas
+affine où $\Omega$ et $\Omega^1_{X/S}$ sont libres de rang $1$.}
 
 Le théorème se démontre en deux temps, et cette décomposition porte
 tout le contenu :
@@ -1396,7 +1399,7 @@ tout le contenu :
 \begin{itemize}
 \item[a)] La donnée d'un isomorphisme $u$ \emph{à l'ordre $2$} détermine déjà
 $(P,\sigma)$, c'est-à-dire l'extension $\mathcal{E}$, à isomorphisme unique
-près, par $\Omega = J/J^2$ et $E$ construit sur $J/J^3$.
+près, par $\Omega = J/J^2$ et $E = \Omega^{-1} \otimes (J/J^3)$.
 \item[b)] $(P,\sigma)$ étant ainsi déterminé, pour tout isomorphisme $u_3$
 \emph{à l'ordre $3$}, $\widehat{S}/\widehat{J}^{\,4} \to P/J^4$, prolongeant
 celui d'ordre $2$, il existe un isomorphisme $u$ et un seul qui le prolonge et
@@ -1406,40 +1409,37 @@ tel que $C = u(\widehat{c})$ pour une connexion $c$ sur $(P,\sigma)$.
 Autrement dit, rien n'est libre au-delà de l'ordre $3$ : toute l'ambiguïté est
 concentrée au passage de l'ordre $2$ à l'ordre $3$, et la page 26 l'identifie
 en donnant une correspondance biunivoque entre trois
-ensembles.\footnote{L'item b) du théorème s'arrête au bas du feuillet 25, la
-phrase inachevée, et se termine en tête de la page 26 : « il existe un iso. et
-un seul $u$ tel [\ldots] $u_2$, tel que $u(\widehat{c}) = C$ », les mots
-omis (« que $u(\widehat{c})$ prolonge ») étant biffés. Dans
-l'item a) du feuillet, le signe entre $\Omega$ et $(J/J^3)$ est lu $\otimes$
-sans certitude par le transcripteur ; on a préféré écrire « $E$ construit sur
-$J/J^3$ », qui est ce que la construction demande, plutôt que de reproduire un
-produit tensoriel dont la lecture n'est pas assurée.}
+ensembles.\footnote{L'item b) finit en tête de la page 26, par la réciproque :
+pour toute connexion $c$ très régulière sur $P$, il existe un isomorphisme $u$ et un seul
+qui prolonge $u_2$ et tel que $u(\widehat{c}) = C$, dit la page. L'unicité est claire
+($G$ opère sans points fixes) ; l'existence demande que $c$ soit dans la classe décrite en c)
+ci-dessous.}
 
 \begin{itemize}
 \item[a)] les solutions du problème, à isomorphisme près, la catégorie des
 solutions étant \emph{rigide}, c'est-à-dire sans automorphismes non triviaux ;
 \item[b)] $(P,\sigma)$ et $u_2$ étant fixés, l'ensemble des
-pseudo-$u_3$ qui prolongent $u_2$, lequel est un \emph{torseur sous}
-$\Gamma(X, \Omega^{\otimes 2})$ ;
-\item[c)] l'ensemble $\mathrm{Conn}^*(P)$ des connexions $c$ sur
-$(P,\sigma)$ dont l'image $\widehat{c}$ est régulière ; c'est la définition de
-la page 33, où $\mathrm{Conn}^*(\widehat{S})$ désigne les connexions
-régulières de $\widehat{S}$ et $\mathrm{Conn}^*(P)$ son image inverse par
-$c \mapsto \widehat{c}$.
+isomorphismes $u_3$ qui prolongent $u_2$, lequel est un \emph{pseudo-torseur sous}
+$\Gamma(X, \Omega^{\otimes 2})$, c'est-à-dire un torseur s'il n'est pas vide ;
+\item[c)] l'ensemble des connexions $c$ sur
+$(P,\sigma)$ telles que $\widehat{c}$ soit dans une orbite donnée de $G$ opérant sur
+$\mathrm{Conn}^*(\widehat{S})$, où $G$ est le groupe des automorphismes de $\widehat{S}$ qui
+sont l'identité modulo $J^3$ (page 29), et $\mathrm{Conn}^*(\widehat{S})$ l'ensemble des
+connexions très régulières de $\widehat{S}$ (page 33) ; l'orbite est celle que définit $C$, transportée
+par un $u$ quelconque prolongeant $u_2$.
 \end{itemize}
 
 Tout le dossier tendait vers ce résultat : la fibre de
 $M_g^{\mathfrak{z}} \to M_g$ est un torseur sous
 $\Gamma(X, \Omega^{\otimes 2}) = H^0(X, \omega^{\otimes 2})$, donc de
 dimension $3g-3$ ; c'est le contenu abstrait de la formule encadrée de la
-page 20.\footnote{L'item c) est presque entièrement perdu sur le feuillet :
-on y lit « l'ens. des connexions $C$ sur $P$ telles que $\widehat{c}$ soit,
-dans [\ldots], [donnée] de $C$ [\ldots] sur $\mathrm{Conn}^*(P)$ », et ni le
-complément de « dans », ni le verbe, ne se laissent lire. Il est sûr, en revanche,
-que le troisième terme de la correspondance est $\mathrm{Conn}^*(P)$, que les
-pages 28 et 33 nomment et définissent, et que le petit diagramme du bas de la
-page 26 confirme : $\mathrm{Sol} \xrightarrow{\sim} \mathrm{Iso}_3$ avec une
-oblique vers $\mathrm{Conn}^*P$. On n'en a pas reconstruit davantage. Le bas
+page 20.\footnote{Le feuillet dit, en c), « $G$ opérant sur
+$\mathrm{Conn}^*(P)$ » ; c'est sur $\mathrm{Conn}^*(\widehat{S})$ que $G$ opère. Le petit
+diagramme du bas de la page écrit $\mathrm{Sol} \xrightarrow{\sim} \mathrm{Iso}_3$ et
+$\mathrm{Sol} \xrightarrow{\sim} \mathrm{Conn}^*P$ ; pour la seconde bijection il faut lire,
+au lieu de $\mathrm{Conn}^*P$, la partie décrite en c). Que $G(c)$, qui
+paramètre les $\widehat{c}\,'$ de l'orbite de $\widehat{c}$, soit $\Gamma(X, \Omega^{\otimes 2})$ est vérifié
+en Lean dans le cas affine (\texttt{rigidity}, \texttt{stabilizer\_trivial}). Le bas
 de la page 26 est du brouillon de calcul : une quinzaine d'égalités jetées
 côte à côte, la plupart biffées, où se lit l'essentiel de l'argument de la
 page 29 sous forme d'aide-mémoire.}
@@ -1501,6 +1501,7 @@ connexion est
   (n+1)\,\alpha_n\,\varpi_0 = 0 ,
 \]
 c'est-à-dire, en caractéristique $0$ et pour $C$ régulière, $\alpha_n = 0$.
+Ici la régularité au sens large suffit.
 C'est la rigidité, sous sa forme la plus élémentaire : au-delà du terme de
 degré $2$, aucun changement de paramètre ne préserve la forme. Le feuillet
 traite le cas $n = 3$ (« Supposons $\alpha_2 = 0$, et calculons mod
@@ -1516,7 +1517,7 @@ caractéristique $0$, l'application
   \mathrm{Conn}^*(P) \times G_0 \longrightarrow
   \mathrm{Conn}^*(\widehat{S}), \qquad (c, g) \longmapsto g \cdot \widehat{c},
 \]
-est bijective, c'est-à-dire que toute connexion régulière de $\widehat{S}$
+est bijective, c'est-à-dire que toute connexion très régulière de $\widehat{S}$
 se ramène, par un élément de $G_0$, à la forme
 $\widehat{c}$.\footnote{La page 28 énonce la bijection pour l'ensemble de
 toutes les connexions, sans l'hypothèse de régularité, qui n'apparaît
@@ -1524,12 +1525,12 @@ qu'aux pages 32 et 33 ; sans elle l'énoncé est faux (pour $\varpi_0 = 0$, le
 terme $(n+1)\alpha_n\omega_0^n\varpi_0$ s'annule et ne peut rien absorber).
 On l'énonce ici avec $\mathrm{Conn}^*$, comme la page 33.} Les feuillets
 n'argumentent pas la surjectivité. Voici l'argument, qui est de cette
-édition : soit $C$ régulière, et supposons que $C(\omega_0)$ n'a pas de
+édition : soit $C$ très régulière, et supposons que $C(\omega_0)$ n'a pas de
 composante en degrés $3, \ldots, n-1$, pour un $n \geqslant 3$. Le changement
 de paramètre $\omega_0 \mapsto \omega_0(1 + \alpha_n\omega_0^n)$, qui est un
 élément de $G_0$ égal à l'identité modulo $J^{n+1}$, ajoute
 $(n+1)\,\alpha_n\,\varpi_0\,\omega_0^n$ à la composante de degré $n$ et ne
-touche pas aux composantes de degré $< n$ ; comme $(n+1)\varpi_0$ est inversible (régularité,
+touche pas aux composantes de degré $< n$ ; comme $(n+1)\varpi_0$ est inversible ($C$ très régulière,
 caractéristique $0$), on choisit $\alpha_n$ de sorte que la composante de
 degré $n$ s'annule. Le produit infini de ces changements converge pour la
 topologie $J$-adique et ramène $C$ à la forme $\widehat{c}$ ; l'unicité
@@ -1569,9 +1570,7 @@ On pose, pour une connexion $c$ sur $P$,
   G(c) = \{\, h \in G \ \mid\ h \cdot \widehat{c}
   \text{ est de la forme } \widehat{c}\,' \,\},
 \]
-dont le feuillet affirme, sans le justifier, que c'est un sous-groupe de
-$G$ ; l'argument qui suit n'en a pas besoin et n'utilise de $G(c)$ que sa
-définition comme partie de $G$. Le théorème de structure est alors :
+qui est une partie de $G$, non un sous-groupe en général. Le théorème de structure est alors :
 \[
   G_0 \times G(c) \longrightarrow G, \qquad (g,h) \longmapsto g h
 \]
@@ -1596,18 +1595,24 @@ $G(c) = \{g \in G \mid g\cdot c \in C_0\}$ pour $c \in C_0$ ; la conclusion est
 la même, et l'énoncé n'a plus rien d'algébrique. On garde les deux
 versions du même argument : la seconde montre
 que le résultat ne doit rien aux algèbres et tient à la seule action
-simplement transitive.\footnote{La démonstration de la page 31 emploie la
-lettre $h$ pour trois objets différents dans la même phrase (« soit
-$h \in G$, alors $h\,c \in C$ de la forme $h \cdot c'$ [\ldots] donc $h^{-1}k$
-[\ldots] donc $h = hg$ »), et la transcription reproduit fidèlement la
-collision. On a récrit la démonstration avec des lettres distinctes ; c'est la
-version de la page 29, avec $k$, qui est correcte telle quelle, et c'est elle
-qu'on a suivie.}
+simplement transitive.\footnote{Une croix barre l'énoncé et la preuve de
+l'injectivité sur le feuillet 31. Le lemme est vérifié en Lean
+(\texttt{group\_lemma}, \texttt{quotient\_lemma}, \texttt{orbit\_lemma}).}
 
-Le corollaire que la page 31 tire du lemme (l'intersection d'une orbite de
-$G$ dans $C$ avec $C_0$ s'identifie à $G_0 \backslash G$) est la même chose
-dite du côté des orbites. Son énoncé est mutilé sur le feuillet, et on ne le
-mentionne que pour mémoire.
+La page 31 en tire, en marge, un corollaire et une remarque : l'inclusion induit une bijection
+$C_0 \simeq G_0 \backslash C$ ; et si $G_0$ est distingué, $G/G_0$ opère sur
+$C_0$, avec $C/G \simeq C_0/(G/G_0)$. Elle étudie ensuite l'orbite $U = G \cdot c$
+de $c \in C_0$ : l'application $g \mapsto g \cdot c$ de $G(c) \simeq G_0 \backslash G$ dans
+$U \cap C_0$ est surjective, et elle est bijective si et seulement si le stabilisateur de $c$ est
+trivial. La page pose la question : « $gc = c \Rightarrow g = 1$ ? » Pour le lemme seul, la
+réponse est non : on prend $G_0 = 1$, $C_0 = C$ réduit à un point et $G \neq 1$. Pour les connexions,
+elle est oui : en caractéristique $0$, un élément de $G$ qui fixe un $\widehat{c}$ régulier est
+l'identité, comme l'affirme, si on la lit bien, la note marginale de la page 33\footnote{L'élément est
+$\omega_0 \mapsto \omega_0(1 + \alpha_2\omega_0^2 + \cdots)$ ; il ajoute
+$3\alpha_2\varpi_0$ à $\varpi_2$ d'après le calcul de la page 28, donc $\alpha_2 = 0$, et on est
+ramené au corollaire de la page 29. Les deux réponses sont vérifiées en Lean, la seconde dans le
+cas affine (\texttt{p31\_question}, \texttt{stabilizer\_trivial}). Elles sont de l'édition ; la
+page 31 laisse la question ouverte.}.
 
 \pagerange{33}{33}
 \subsection*{L'énoncé final}
@@ -1618,9 +1623,9 @@ nulle, pour $P = \widehat{S} = \mathcal{O}_{\widehat{P}}$ :
   \mathrm{Conn}^*(P) \times G_0 \longrightarrow
   \mathrm{Conn}^*(\widehat{S}), \qquad (c,g) \longmapsto g \cdot \widehat{c}
 \]
-est bijective, où $\mathrm{Conn}^*(\widehat{S})$ désigne les connexions
-\emph{régulières} de $\widehat{S}$ et $\mathrm{Conn}^*(P)$ son image inverse
-par $c \mapsto \widehat{c}$ ; et pour $c \in \mathrm{Conn}^*(P)$,
+est injective si $\mathrm{Conn}^*(\widehat{S})$ désigne les connexions
+\emph{régulières} de $\widehat{S}$, bijective s'il désigne les \emph{très régulières} et $\mathrm{Conn}^*(P)$ son image inverse
+par $c \mapsto \widehat{c}$ ; et pour $c \in \mathrm{Conn}^*(P)$ très régulière,
 \[
   G(c) \;\xrightarrow{\ \sim\ }\; G/G_0 \;\simeq\;
   \Gamma\big(X, \Omega^{\otimes 2}\big).
@@ -1636,7 +1641,7 @@ des différentielles quadratiques ; F.~Loray et D.~Marín, « Projective
 structures and projective bundles over compact Riemann surfaces »
 (arXiv:0706.3608, 2007), en donnent un exposé dans le langage des fibrés
 projectifs. La voie du dossier (la
-rigidité d'une algèbre augmentée complète à connexion régulière sur une base
+rigidité d'une algèbre augmentée complète à connexion très régulière sur une base
 $X/S$ quelconque, avec le lemme abstrait de la page 31) n'a pas été
 cherchée ; E.~Frenkel et D.~Ben-Zvi, \emph{Vertex Algebras and Algebraic
 Curves}, seraient le lieu de la formulation par coordonnées formelles (torseur
