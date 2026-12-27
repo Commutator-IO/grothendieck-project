@@ -113,12 +113,17 @@ $X \ll Y$ and $X$ compatible with $Y$ give $X \le Y$, so $X \in G$, $G$ being cl
 **4.3 — Proposition (p. 41).** For a refinement $F'$ of $F$, three forms of « $F'$ is a
 subdivision of $F$ » (maximal among the refinements of $F$): a) that; b) no $X$ refining $F$ has
 its elementary figure disjoint from $F'$; c) the same for lieux.
-**Lean:** `Depart3.IsSubdiv`, `Depart3.prop_p41_ab`, `Depart3.prop_p41_bc` in `Grothendieck/Order/Folder156_4Starts.lean`.
-Status: *partial*. a) ⇒ b) (Fig 1, Fig 4) and b) ⇒ c) (« tautologique ») are proved, by the
-page's proof. c) ⇒ a), « à vérifier » on the page, is not formalised: it needs the open shadows
-$\mathcal{L}^\circ_X$ of the third start, Cont 6, Cont 7, and that the open shadows of the
-elements of $F'$ cover $\mathcal{L}_{F'}$, which none of Cont 1–Cont 8 states (the page: « il
-faut un axiome pour l'assurer »). Both
+**Lean:** `Depart3.IsSubdiv`, `Depart3.prop_p41`, `Depart3.prop_p41_ab`, `Depart3.prop_p41_bc`,
+`Depart3.prop_p41_ca`, `Depart3.coverOmb_of_cont3'` in `Grothendieck/Order/Folder156_4Starts.lean`.
+Status: *proved*. a) ⇒ b) (Fig 1, Fig 4) and b) ⇒ c) (« tautologique ») by the page's proof.
+c) ⇒ a), « à vérifier » on the page, holds under Cont 4 (p. 35), Cont 6 (p. 39) and the Cont 7
+the page posits for it (« il faut un axiome pour l'assurer »), with the covering of each shadow
+$\mathcal{L}_X$ by the open shadows $\mathcal{L}^\circ_{X'}$, $X' \le X$, which follows from
+Cont′3 (p. 35; the reading notes it for p. 21): for $F' \subsetneq G \ll F$, $X \in G
+\smallsetminus F'$ and $x \in \mathcal{L}^\circ_X$, $x$ is in no $\mathcal{L}_Y$, $Y \in F'$
+(covering, Cont 4 b)), is disjoint from every lieu of $\mathcal{L}_Y$ (covering, Cont 7), hence
+from $Y$ (Cont 6), hence from $F'$. The axioms are encoded as on the page (`Depart3.Cont1`,
+`Depart3.Cont3'`, `Depart3.Cont4`, `Depart3.Cont6`, `Depart3.Cont7`). Both
 transcriptions write $F \cup F_X$ where $F' \cup F_X$ is meant (divergence 9).
 
 **4.38 — Cor. 1 (p. 41).** For a sub-figure $F'$ of $F$ and $X \in F \smallsetminus F'$, every lieu
@@ -131,9 +136,14 @@ $x \in X^\circ$ is disjoint from $F'$.
 
 **4.4 — Corollaire (p. 44).** If $F'$ refines $F$, every open shadow of an element of $F'$ lies in
 the open shadow of a unique element of $F$.
-**Lean:** none. Status: *not formalised*: it rests on Cont 8 and on open shadows of the third
-start, and the page itself says (p. 42) « il manque quelque chose »; the author then objects with
-pseudo-discs.
+**Lean:** `Depart3.cor_p44`, `Depart3.cor_p43`, `Depart3.Cont8` in
+`Grothendieck/Order/Folder156_4Starts.lean`. Status: *proved*, under Cont 8 (p. 43), the axiom
+the page posits after « il semblerait qu'il manque quelque chose » (p. 42), with Cont 1, Cont′3
+and Cont 4, by the page's route: the Corollaire of p. 43 (if $Y \ll X$ and no $X_1$ has $Y \ll
+X_1 < X$, then $\mathcal{L}^\circ_Y \subset \mathcal{L}^\circ_X$) applied to a minimal element
+of $F$ refined by $Y$; uniqueness by Cont 4. The page writes « $Y' \ll X$ » in Cont 8 (so Book V
+and the facsimile; ours reads $Y' \ll X'$); the diagram and the sequel need $X'$, which is used.
+The author then objects with pseudo-discs and restarts (p. 45).
 
 **4.40 — Cor. 1 (p. 47).** Every subdivision of a sub-figure of $F$ is induced by a subdivision of
 $F$.
@@ -458,8 +468,8 @@ it, so a) fails. 156-6 p. 45 turns it into the axiom At 8.
 |---|---|---|---|---|---|---|
 | 4.1 | 5–6 | Proposition | topological model, pp. 1–4 | — | not formalised | The topological model is not encoded; the page's induction stops. |
 | 4.2 | 38 | Proposition | Fig 2 | `Depart3.prop_p38` | proved | The page's proof. Compatibility of figures read pairwise (Fig 4). |
-| 4.3 | 41 | Proposition | Fig 1, Fig 4; Cont 7 for c) ⇒ a) | `Depart3.prop_p41_ab`, `Depart3.prop_p41_bc` | partial | a) ⇒ b) ⇒ c) proved. c) ⇒ a) (« à vérifier ») needs a covering axiom the page says is missing. `F ∪ F_X` read `F′ ∪ F_X`. |
-| 4.4 | 44 | Corollaire | Cont 8 | — | not formalised | Rests on Cont 8 and open shadows; the page says (p. 42) « il manque quelque chose ». |
+| 4.3 | 41 | Proposition | Fig 1, Fig 4; Cont 4, Cont′3, Cont 6, Cont 7 for c) ⇒ a) | `Depart3.prop_p41`, `Depart3.prop_p41_ca` | proved | a) ⇔ b) ⇔ c); c) ⇒ a) (« à vérifier ») by Cont 7 and Cont 6, the open shadows covering the shadows by Cont′3. `F ∪ F_X` read `F′ ∪ F_X`. |
+| 4.4 | 44 | Corollaire | Cont 8, Cont 1, Cont′3, Cont 4 | `Depart3.cor_p44`, `Depart3.cor_p43` | proved | By the Corollaire of p. 43 (from Cont 8) for a minimal element of `F`; Cont 8 read with `Y′ ≪ X′` (the page writes `X`). |
 | 4.5 | 48 | Corollaire 3 | C 4 (corrected) | `Depart4.cor3_p48` | proved | Fourth start. `⇒` uses `Σ` reflexive, needed by the page's Cor. 2 but not stated. |
 | 4.6 | 50 | Proposition | C 1, C 3, C 6 | `Depart4.prop_p50` | proved | The page's argument through `F′ ∩ Ḡ′`. |
 | 4.7 | 51 | Corollaire | C 1–C 7 (fourth start) | `Depart4.not_cor_p51`, `Depart4.TwoCellsSets.contree` | refuted | Eight-figure model. The failing step is the unproved `F̄′ ∩ G̃ = Ḡ′`. |
@@ -539,9 +549,10 @@ it, so a) fails. 156-6 p. 45 turns it into the axiom At 8.
 10. **False** (4.10, 4.11, pp. 59–62). Without sup-primeness both fail in $M_3$
     (`Depart5.not_prop_p61`, `Depart5.not_lemma_p61`); with it they hold
     (`Depart5.prop_p61_of_supPrime`, `Depart5.lemma_p61_of_supPrime`).
-11. **Gap** (4.3, p. 41). c) ⇒ a) (« à vérifier ») needs that the open shadows of the elements
-    of $F'$ cover $\mathcal{L}_{F'}$, which no axiom Cont 1–Cont 8 states; not formalised. Nor is
-    the Remarque (ii), (iii) of pp. 84–85. The Proposition of pp. 62–63 (4.11) is now proved
+11. **Gap** (4.3, p. 41). c) ⇒ a) (« à vérifier ») uses, beside Cont 6 and Cont 7, that the open
+    shadows of the elements of $F'$ cover $\mathcal{L}_{F'}$, which the page does not state; it
+    follows from Cont′3 (`Depart3.coverOmb_of_cont3'`), and c) ⇒ a) is proved
+    (`Depart3.prop_p41_ca`). Not formalised: the Remarque (ii), (iii) of pp. 84–85. The Proposition of pp. 62–63 (4.11) is now proved
     under sup-primeness (`Depart5.prop_p62`).
 12. **False** (4.41, p. 49), under C 1–C 7 with C 4 corrected. For subdivisions $F' \preccurlyeq
     F$, $G' \preccurlyeq G$ of disjoint figures, $F' \cup G'$ need not subdivide $F \cup G$
@@ -549,3 +560,7 @@ it, so a) fails. 156-6 p. 45 turns it into the axiom At 8.
     as first written, which fails in `Glue`. A subdivision of $F \cup G$ containing $F' \cup G'$
     and inducing $F'$, $G'$ exists (`Depart4.cor_p49_sd`). Found by an exhaustive search over
     posets of at most three points with $\Sigma$ a function; none on two points.
+13. **Misprint** (Cont 8, p. 43). The page writes « $Y' \ll X$ » in the definition of $R_{X'}$
+    (Book V and the facsimile; our transcription reads $Y' \ll X'$); the diagram and the sequel
+    (« raffinant $X'$ ») need $X'$, and with $X$ every $Y' \le Y$ would qualify
+    (`Depart3.Cont8`). Checked on the facsimile.
