@@ -164,8 +164,9 @@ containing an open neighbourhood (`regImm_of_relOpen_subset`, no separation eith
 *Unlabelled, pp. 2–13 (not in the count).* Not formalised, with the reason:
 - p. 2, NB (1), locality of regular immersion: formalised with $X/A$ Hausdorff
   (`regImm_local`); downwards (from $X$ to a $Y$ containing an open neighbourhood) with no
-  hypothesis (`regImm_of_relOpen_subset`, see 2.3); upwards it fails without separation
-  (`regImm_local_false`, divergence 6). NB (2), the case $A = \emptyset$: note that `RegImm X ∅` is false in Lean (it asks for a point of
+  hypothesis (`regImm_of_relOpen_subset`, see 2.3); upwards, the locality as stated fails
+  without separation (Sierpiński space, $A$ open, `regImm_local_fails_sierpinski`); the page's
+  setting (separated spaces, $A$ not open) is not settled (divergence 6). NB (2), the case $A = \emptyset$: note that `RegImm X ∅` is false in Lean (it asks for a point of
   $A$), while NB (2) says the hypothesis holds for $A = \emptyset$; harmless, since p. 1 adds
   « non vide ». NB (3): see `review/transcriptions.md` (Book V's reading, « sous-espace modéré
   compact », is the true one). Margin NB (4), « $A$ ouvert ⇔ $a$ isolé ⇔ $S = \emptyset$ »
@@ -258,12 +259,15 @@ separately.
    $X/A$, and a conical neighbourhood found in $X'/A$, compact, is closed in $X/A$ once $X/A$ is
    Hausdorff. Without separation, the passage from $X$ down to any $Y$ between an open neighbourhood
    and $X$ holds (`regImm_of_relOpen_subset`), and it is all that 2.3 and the transitivity of
-   $\le$ on the lieux of p. 6 use; the passage from an open $X'$ up to $X$ fails
-   (`regImm_local_false`: in the Sierpiński space $\{\text{False}, \text{True}\}$, open parts
+   $\le$ on the lieux of p. 6 use. The locality as stated, from an open $X'$ up to $X$, fails
+   without separation (Sierpiński space, $A$ open: `regImm_local_fails_sierpinski`, also
+   `regImm_local_false`; in the Sierpiński space $\{\text{False}, \text{True}\}$, open parts
    $\emptyset$, $\{\text{True}\}$, everything, $A = X' = \{\text{True}\}$ is regularly immersed in
    $X'$ but not in $X$, since every closed neighbourhood of $a$ in $X/A$ contains the point
-   False, not separated from $a$, while a cone separates its vertex from its other points; here
-   $A$ is open in $X$).
+   False, not separated from $a$, while a cone separates its vertex from its other points). The
+   page's setting (separated spaces, $A$ not open, as the ends of a faille) is not settled; a
+   segment whose end is doubled by a point ($A$ not open, $X$ not separated) is a sketch, not
+   formalised.
 7. **Misprint** (2.1, p. 5). Both transcriptions conclude « $X \smallsetminus \{c\}$ ne serait pas
    connexe »; the contradiction is with $(X \smallsetminus A)/B$ connected (`prop_p5`). Checked by
    hand.
