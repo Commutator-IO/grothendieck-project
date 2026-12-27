@@ -112,6 +112,7 @@
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — pp. 50, 59, 62 (78), 65-67 (« gauche », not « grand »), 69, 151: follows the revised transcription (#145), not checked by a reader.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — pp. 33, 61, 87: follows the revised transcription (#145), not checked by a reader.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — p. 138: follows the revised transcription.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — pp. 90-100, 106, 107, 115, 117, 180, 188, 189: follows the revised transcription (#145), with the slips of (151) and of p. 115 in footnotes; not checked by a reader.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1579,19 +1580,17 @@ partant d'une courbe stable $X = \widehat{X} \setminus I$, on choisit $I' \subse
 I$ et une partie $A'$ des nœuds ; on normalise $\widehat{X}$ aux nœuds de $A
 \setminus A'$ et l'on « bouche les trous » de $I \setminus I'$. On obtient
 $\widehat{X}'$, avec un morphisme $\widehat{X}' \to \widehat{X}$, et $X' =
-\widehat{X}' \setminus I'$, qui ne s'envoie pas dans $X$ en général\footnote{La
-page écrit que « $\widehat{X}'$ ne \emph{s'envoie pas} dans $\widehat{X}$ (sauf si
-$I' = I$), mais seulement dans $\widehat{X}$ » ; les chapeaux sont retouchés sur
-la page. Le sens est : la normalisation $\widehat{X}' \to \widehat{X}$ existe
-toujours, mais $X'$ ne s'envoie dans $X$ que si $I' \supset I$, puisque les points
-de $I \setminus I'$, rebouchés dans $X'$, vont à l'infini de $X$.}. Plus
+\widehat{X}' \setminus I'$, qui ne s'envoie pas dans $X$, sauf si $I' = I$, mais
+seulement dans $\widehat{X}$ : les points de $I \setminus I'$, rebouchés dans $X'$,
+vont à l'infini de $X$. Plus
 généralement, on garde comme points marqués une partie $I'$ de $I \amalg
 \widetilde{J}$, où $\widetilde{J}$ est l'ensemble des $2\operatorname{card}(A
 \setminus A')$ points de $\widehat{X}'$ au-dessus des nœuds défaits, et l'on peut
 ne retenir qu'une réunion de composantes connexes.
 
 \textbf{Définition (page 94).} Un \emph{morphisme de normalisation} $G' \to G$ de
-MD-graphes est un couple $(f_G, f_I)$ : $f_G : G' \to G$ un morphisme de graphes
+maquettes\footnote{À partir de la page 90 il écrit « maquette », non plus
+« MD-graphe » : une maquette coupée n'est plus connexe en général.} est un couple $(f_G, f_I)$ : $f_G : G' \to G$ un morphisme de graphes
 injectif sur les sommets et sur les arêtes (qui identifie $G'$ à un sous-graphe de
 $G$), et $f_I : I' \hookrightarrow I \amalg \widetilde{J}$ une injection compatible
 aux applications vers les sommets, où $\widetilde{J}$ est l'ensemble des arcs de
@@ -1602,7 +1601,7 @@ points marqués.
 
 Il le relie à une notion orthodoxe en mettant arcs et points marqués « dans un
 même sac » : un \emph{graphe à boucles aplaties} est un système $(S,
-\widehat{\widetilde{A}}, \sigma, o)$ où l'involution peut avoir des points fixes ;
+\widehat{I}, \sigma, o)$ où l'involution peut avoir des points fixes ;
 les points fixes sont les « boucles aplaties », c'est-à-dire les points marqués
 (des demi-arêtes libres), et les autres forment un graphe ordinaire.
 Topologiquement, ce sont les couples $(X, S)$ d'un $1$-complexe compact et d'une
@@ -1610,8 +1609,11 @@ partie finie contenant les sommets d'ordre au moins $3$ et rencontrant chaque
 composante connexe. Un morphisme de normalisation strict revient à choisir un
 ensemble $C$ d'arêtes et à les couper d'un coup de ciseaux en leur milieu ; un
 morphisme quelconque s'en déduit en ôtant des boucles aplaties et en ne gardant
-que certaines composantes. Les sous-MD-graphes stricts d'un $G$ correspondent aux
-parties de $A(G)$.
+que certaines composantes. En sens inverse, $G$ se déduit de $G'$ par une
+involution sans points fixes sur une partie de ses boucles aplaties, qui dit
+lesquelles on recolle. L'ensemble ordonné des sous-maquettes strictes d'une maquette
+$G$ est anti-isomorphe à celui des parties de $A(G)$ : à $C \subset A(G)$ correspond
+la « découpe » de $G$ suivant $C$.
 
 Pour un morphisme de normalisation strict, $G'$ est stable si et seulement si $G$
 l'est (les poids totaux sont inchangés) ; en général, si $S' \to S$ est surjectif
@@ -1621,7 +1623,7 @@ construction associe une courbe épinglée par $G'$, d'où un morphisme $\mathca
 
 \textbf{Proposition (page 100).} \emph{a) Si $G' \to G$ est un morphisme de
 normalisation strict, $\mathcal{M}_G \to \mathcal{M}_{G'}$ est un isomorphisme.
-b) Si $G$ est la somme de MD-graphes stables $G_\alpha$, $\mathcal{M}_G \to
+b) Si $G$ est la somme de maquettes stables $G_\alpha$, $\mathcal{M}_G \to
 \prod_\alpha \mathcal{M}_{G_\alpha}$ est un isomorphisme.}
 
 Les deux sont immédiates sur la description (21), qui ne voit que les sommets et
@@ -1689,7 +1691,11 @@ revêtement étale $\widetilde{D}_d \to D_d$ de degré $d$ (les branches qui
 contiennent $V$), et l'on note $D^{!}_d$ le revêtement principal de groupe
 $\mathfrak{S}_d$ qui lui est associé : une numérotation des $d$ branches. Plus
 généralement, pour un ensemble ordonné fini $J$ muni d'une fonction codimension
-strictement croissante, $D_J$ est la multiplicité des couples $(x, \varphi)$, où
+strictement décroissante\footnote{La relation (151) de la page 106 dit « si $x < y$
+on a $c(x) < c(y)$ » ; c'est l'inégalité contraire qu'il faut, puisque
+$\Delta_x \simeq \mathfrak{P}(I(x))^{\circ}$ porte l'ordre opposé à l'inclusion : le
+plus petit élément a la plus grande codimension. La marge de la page 107 a le bon
+sens (« strictement décr. »).}, $D_J$ est la multiplicité des couples $(x, \varphi)$, où
 $\varphi : J \hookrightarrow \Delta_x$ est un plongement compatible aux
 codimensions ; si $d$ est la codimension maximale, et $H(J)$ l'ensemble fini des
 plongements de $J$ dans $\mathfrak{P}(\{1, \dots, d\})^{\circ}$,
@@ -1715,12 +1721,20 @@ $D_{d,d'} = \emptyset$ si $d' > d$ ; b) les flèches de source et but de même
 codimension sont les identités ; c) pour $d$ fixé, l'espace $D_{d,*} \to D_d$ des
 flèches de source dans $D_d$, avec son ordre de factorisation et sa codimension,
 est localement isomorphe au faisceau constant $\mathfrak{P}(\{1, \dots,
-d\})^{\circ}$. La condition c) implique a) et b), et même que $D_{d,d''} \to D_d
-\times D_{d''}$ est un monomorphisme ; elle donne le revêtement $D^{!}_d$. La
+d\})^{\circ}$. La condition c) implique a) et b) ; elle donne le revêtement
+$D^{!}_d$. Elle n'implique pas que $D_{d,d''} \to D_d \times D_{d''}$ soit un
+monomorphisme, comme c'est le cas pour un diviseur\footnote{La page 115 en doute,
+puis conclut : « Mais finalement si, c'est une conséquence de c) ». Contre-exemple,
+dans les ensembles : les objets sont les entiers $d \geq 0$, les flèches $d \to d'$
+les injections croissantes de $\{1, \dots, d'\}$ dans $\{1, \dots, d\}$. À une flèche
+de source $d$ on associe son image : c) est vérifiée, et il y a deux flèches de $2$
+dans $1$. Pour un diviseur, le but retient un germe de sous-espace de $X$, ce que
+donne ici la condition de transversalité de la page 120.}. La
 structure se décrit donc par les $D_d$, les revêtements principaux $D^{!}_d$, les
 « buts » $D_{d,d'} \to D_{d'}$, des carrés cartésiens (175)--(176) qui identifient
 le revêtement induit sur $D_{d,d'}$ par $D^{!}_{d'}$, et la commutativité (177).
-L'axiomatique a un sens dans tout site.
+L'axiomatique a un sens dans tout site où les fonctions localement constantes
+définissent une décomposition en somme disjointe.
 
 Pour retrouver l'intuition des croisements normaux, il faut des hypothèses
 supplémentaires : que $D_d \to D_0 = X$ soit une immersion locale de codimension
@@ -2220,16 +2234,20 @@ page 178 vaut donc pour le groupoïde de $X$, non pour son type d'homotopie.}.
 
 Le § 13 cherche le cadre général. Une \emph{stratification globale} d'un espace
 topologique $X$ est une partition localement finie en strates localement fermées
-$X_i$, connexes et localement connexes, telle que l'adhérence d'une composante
-d'une strate rencontre chaque autre strate selon une réunion de composantes, que
+$X_i$, connexes et localement connexes, telle que l'adhérence de chaque strate soit
+une réunion de strates\footnote{Si l'on ne suppose pas les strates connexes, il
+demande dans c) que l'adhérence d'une composante d'une strate rencontre chaque strate
+selon une réunion de composantes, et en tire que la partition par les composantes
+satisfait à a), b), c) ; pour a), il faut que chaque strate n'ait localement qu'un
+nombre fini de composantes.}, que
 le germe en $x$ d'une strate dont l'adhérence contient $x$ soit connexe — ce qui
 exclut la courbe nodale stratifiée par son nœud, dont le complémentaire a deux
-branches au nœud —, et enfin (e) que la structure autour d'une strate $X_i$ soit
+branches au nœud, et le disque fermé stratifié par un point du bord, le reste du bord
+et l'intérieur —, et enfin (e) que la structure autour d'une strate $X_i$ soit
 localement un produit $X_i \times Z$, la strate correspondant à un point $z_0$ de
 $Z$ et les autres strates à des parties $Z_j$ localement connexes en
 $z_0$\footnote{La condition e) s'interrompt au bas de la page 180 et reprend en
-tête de la page 181 ; la lecture des conditions a) à d) est par endroits
-incertaine.}.
+tête de la page 181.}.
 
 \begin{center}
 \begin{tikzpicture}[line cap=round]
@@ -2271,13 +2289,13 @@ sur un espace stratifié ; le rapprochement est le nôtre et n'est qu'un
 rapprochement.}. La projection « premier sommet » $D_{\Delta_r} \to D_{\Delta_0}$
 est finie étale au-dessus de $D^{*}_{\Delta_0}$.
 
-Deux traits sont propres aux croisements normaux : que cette projection soit finie
-étale partout, et que les strates locales contenant une strate donnée forment le
+Trois traits sont propres aux croisements normaux : que cette projection soit finie
+étale partout, que les strates soient des variétés topologiques, et que les strates locales contenant une strate donnée forment le
 simplexe des parties d'un ensemble fini. Le tripode du plan — trois arcs issus d'un
 point — en donne le contre-exemple : sept strates contiennent le point dans leur
 adhérence (le point, trois arcs, trois secteurs), et $7$ n'est pas une puissance
 de $2$. La dernière phrase annonce que l'hypothèse de trivialité locale (e)
-servira « plus loin » à expliciter les voisinages tubulaires en termes de
-fibrations localement triviales. Le dossier s'arrête là.
+servira « plus loin » à expliciter en termes de fibrations localement triviales
+certains voisinages tubulaires, « jouant le rôle des types élémentaires » du § 12. Le dossier s'arrête là.
 
 \end{document}
