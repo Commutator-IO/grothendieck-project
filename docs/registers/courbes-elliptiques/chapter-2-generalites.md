@@ -31,16 +31,17 @@ the cubic and its invariant, the cross-ratio, the full table of `𝔖₃`, `σ`,
 the algebraic cores of Legendre through `℘`, (13), the quasi-periodicity of `Θ` term by term, the
 recapitulation of `g₂`, `g₃`, `J` at the hexagonal lattice, the case `k = 1`, and the
 consistency of the addition formulas. The second pass (GAP #426, #430, #443, #446, #449, #457,
-#459, #466, #473) added the values and closure of elliptic functions (p. 60), the derivatives of `℘`
+#459, #466, #473, #477) added the values and closure of elliptic functions (p. 60), the derivatives of `℘`
 and its uniqueness by Liouville (p. 61), Weierstrass `ζ`, defined by its series, with the
-quasi-periods (pp. 61–62, 80; Legendre's relation excepted), the series of `℘` and the coefficients (7) from it (pp. 78–80),
+quasi-periods (pp. 61–62, 80; Legendre's relation excepted), Weierstrass `σ` as a product with
+its quasi-periodicity (pp. 63, 81–82), the series of `℘` and the coefficients (7) from it (pp. 78–80),
 the homogeneity and modular invariance of `J`, the holomorphy in `τ` of `g₂`, `g₃` through
 Mathlib's Eisenstein series, `Δ ≠ 0` through Mathlib's `η²⁴` and so the holomorphy of `J`
 (p. 91), `J(i) = 1` (p. 92), `Θ` through Mathlib's `jacobiTheta₂` with (6), (7), the heat
 equation (9) and (10)–(12 bis) (pp. 86–87), and the six automorphisms of `P¹` over a field
-(p. 27). Six formulas are false as written and corrected or refuted in Lean (pp. 18, 20,
-69, 90, 92, 93); on pp. 86–88 three more fail as read or as written and are corrected in Lean;
-seven slips found by the reading stay *suspect* (no `σ`, `sn` in Lean).
+(p. 27). Eight formulas are false as written and corrected or refuted in Lean (pp. 18, 20,
+63, 69, 82, 90, 92, 93); on pp. 86–88 three more fail as read or as written and are corrected in Lean;
+five slips found by the reading stay *suspect*.
 
 ### Not his text, or no statement (outside the count)
 
@@ -399,12 +400,12 @@ $\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\ze
 Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
 
 **62.80 — $\sigma$ (p. 63).** Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p63_sigma`, `p61_differential_equation`. Status: *proved*.
+$\sigma = z\prod'(1 - z/w)e^{z/w + z^2/2w^2}$, locally uniformly convergent, entire, zero exactly at the periods, $\sigma'/\sigma = \zeta$, $\sigma(z + 2\omega_i) = -e^{2\eta_i(z+\omega_i)}\sigma z$ (`p63_sigma`, GAP #477); $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ as in `p61_differential_equation`.
 
 **62.81 (p. 63).** « $\sigma z$ est une fonction paire ».
-**Lean:** none. Status: *suspect*.
-$\sigma$ is odd ($\sigma = z + O(z^5)$), as p. 81 says; by hand.
+**Lean:** `p63_sigma_even_false`, `p81_sigma`. Status: *corrected*.
+« $\sigma z$ est une fonction paire » is written on the page and false: $\sigma$ is odd (`p81_sigma`, as p. 81 says) and $\sigma(\omega_1) \neq 0$ (`p63_sigma_even_false`, GAP #477).
 
 **62.82 — Jacobi (p. 64).** $a + \cdots + l = a_1 + \cdots + l_1 + \Omega$ and $f = c\prod\sigma(z-a_i)/\prod\sigma(z-b_i)$ with the factor $e^{2(n_1\eta_1 + n_2\eta_2)z}$.
 **Lean:** none. Status: *suspect*.
@@ -538,12 +539,12 @@ $\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} =
 Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
 
 **62.115 — (13)–(15) (p. 81).** $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p81_sigma`. Status: *partial*.
+$\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros exactly at the periods (GAP #477); the expansion (15) $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ not formalised.
 
 **62.116 — (16) (p. 82).** $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$.
-**Lean:** none. Status: *suspect*.
-$2i\pi$ loses the sign; $i\pi$ as in (26) and p. 84; not in Lean.
+**Lean:** `p82_sigma_page_false`, `p82_sigma_corrected`. Status: *corrected*.
+As written, with $+2i\pi$, (16) loses the sign ($e^{2i\pi} = 1$) and fails at $u = \omega_1$ (`p82_sigma_page_false`); with $+i\pi$, as in (26) and on p. 84, it holds (`p82_sigma_corrected`, GAP #477).
 
 **62.117 — (17)–(20 bis) (p. 82).** Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$.
 **Lean:** none. Status: *not formalised*.
@@ -754,8 +755,8 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | `p61_zeta` | proved | $\zeta = 1/z + \sum'(1/(z-w) + 1/w + z/w^2)$, locally uniformly convergent (GAP #473); $\zeta' = -\wp$, odd, residue 1 at each period, $\zeta(z + 2\omega_i) - \zeta z = 2\zeta\omega_i$ (Mathlib's periods are the page's $2\omega_i$). |
 | 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | `p62_eta_sum`, `p61_zeta` | partial | $\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473. Legendre's relation needs the integral of $\zeta$ round a parallelogram (Mathlib has Cauchy's theorem only for rectangles with sides parallel to the axes): not formalised. Orientation fixed on p. 80. |
 | 62.79 | 62 | Hermite | decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.80 | 63 | $\sigma$ | Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.81 | 63 | — | « $\sigma z$ est une fonction paire » | — | — | suspect | $\sigma$ is odd ($\sigma = z + O(z^5)$), as p. 81 says; by hand. |
+| 62.80 | 63 | $\sigma$ | Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ | — | `p63_sigma`, `p61_differential_equation` | proved | $\sigma = z\prod'(1 - z/w)e^{z/w + z^2/2w^2}$, locally uniformly convergent, entire, zero exactly at the periods, $\sigma'/\sigma = \zeta$, $\sigma(z + 2\omega_i) = -e^{2\eta_i(z+\omega_i)}\sigma z$ (`p63_sigma`, GAP #477); $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ as in `p61_differential_equation`. |
+| 62.81 | 63 | — | « $\sigma z$ est une fonction paire » | — | `p63_sigma_even_false`, `p81_sigma` | corrected | « $\sigma z$ est une fonction paire » is written on the page and false: $\sigma$ is odd (`p81_sigma`, as p. 81 says) and $\sigma(\omega_1) \neq 0$ (`p63_sigma_even_false`, GAP #477). |
 | 62.82 | 64 | Jacobi | $a + \cdots + l = a_1 + \cdots + l_1 + \Omega$ and $f = c\prod\sigma(z-a_i)/\prod\sigma(z-b_i)$ with the factor $e^{2(n_1\eta_1 + n_2\eta_2)z}$ | — | — | suspect | The sign of the exponent should be $-$ (reading, checked numerically); not in Lean. |
 | 62.83 | 64 | addition | $\wp u - \wp v = -\sigma(u+v)\sigma(u-v)/\sigma^2u\sigma^2v$; $\zeta(u+v)$; $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.84 | 65 | 1°, (1) | $\mathrm{sn}\,z = \frac{12\wp(z-z_0) - (5-k^2)}{12\wp(z-z_0) - (5k^2-1)}$, $e_i$, $\wp z_0 = \frac{5-k^2}{12}$, $\wp'z_0 = -\frac{1-k^2}{2}$ | — | `p65_sn_first`, `p65_sn_initial` | partial | The substitution satisfies $Z'^2 = (1-Z^2)(1-k^2Z^2)$ with $Z(0) = 0$, $Z'(0) = 1$; existence and uniqueness of $\mathrm{sn}$ not formalised. |
@@ -789,8 +790,8 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p61_second_derivative`, `p61_third_derivative`, `p80_coefficients`, `p80_series_coefficients` | proved | (6) proved (GAP #426); (7) from the series (`p80_series_coefficients`, GAP #459): the derivatives of order 6 and 8 at 0 of $z^2F'' - 12F - 6z^2F^2 + (g_2/2)z^2$, with $F = \wp - z^{-2}$, give the coefficient equations solved by `p80_coefficients`. |
 | 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | `p80_zeta` | partial | $\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ not formalised. |
 | 62.114 | 81 | (12) Hermite | the formula of Hermite | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.115 | 81 | (13)–(15) | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.116 | 82 | (16) | $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$ | — | — | suspect | $2i\pi$ loses the sign; $i\pi$ as in (26) and p. 84; not in Lean. |
+| 62.115 | 81 | (13)–(15) | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ | — | `p81_sigma` | partial | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros exactly at the periods (GAP #477); the expansion (15) $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ not formalised. |
+| 62.116 | 82 | (16) | $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$ | — | `p82_sigma_page_false`, `p82_sigma_corrected` | corrected | As written, with $+2i\pi$, (16) loses the sign ($e^{2i\pi} = 1$) and fails at $u = \omega_1$ (`p82_sigma_page_false`); with $+i\pi$, as in (26) and on p. 84, it holds (`p82_sigma_corrected`, GAP #477). |
 | 62.117 | 82 | (17)–(20 bis) | Jacobi's formula; $\wp u - \wp v$ through $\sigma$; the logarithmic derivatives; $\zeta(u+v) - \zeta u - \zeta v$; $\zeta(2u) - 2\zeta u$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.118 | 83 | (21), (21 bis), (22) | $\wp(u+v) + \wp u + \wp v = \frac14(\ldots)^2$; duplication; $4\wp(2u) = \sum\wp(u+\omega_i)$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.119 | 83 | (23)–(25) | $1/(\wp u - e_i)$ through $\wp(u+\omega_i)$; $\wp u - e_i = (\sigma_iu/\sigma u)^2$; periods of $\sqrt{\wp u - e_i}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
@@ -840,11 +841,13 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 6. **False** (62.138, p. 92). `J(i)` and `J(½ + i√3/2)` swapped; both halves in Lean
    (`J(ρ) = 0` on the hexagonal lattice, `J(i) = 1` on the square lattice from `Δ ≠ 0`).
 7. **False** (62.141, p. 93). `dn = 1/th` for `k = 1`; `1/ch`.
-8. **Suspect, by hand** (rows marked *suspect*): `σ` « paire » (p. 63), the sign of Jacobi's
-   exponential (p. 64), the residues of `cn₁`, `dn₁` (p. 71), `sn(z + 2ω₂)` without the sign
-   (p. 72), `2iπ` in (16) (p. 82), `½` for `⅓` in (15) (p. 89), `dn(u + K'')` (p. 94). All are
-   slips, most contradicted by the page itself elsewhere, all found and checked numerically by
-   the modernised reading; they stay *suspect* until `σ`, `ζ`, `sn` are in Lean. Two former
+8. **Suspect, by hand** (rows marked *suspect*): the sign of Jacobi's exponential (p. 64), the
+   residues of `cn₁`, `dn₁` (p. 71), `sn(z + 2ω₂)` without the sign (p. 72), `½` for `⅓` in (15)
+   (p. 89), `dn(u + K'')` (p. 94). All are slips, most contradicted by the page itself
+   elsewhere, all found and checked numerically by the modernised reading; they stay *suspect*
+   until Jacobi's theorem, the `Θᵢ` at `0` and `sn` are in Lean. With `σ` in Lean (GAP #477),
+   `σ` « paire » (p. 63, `p63_sigma_even_false`) and `2iπ` in (16) (p. 82,
+   `p82_sigma_page_false`) are now corrected in Lean. Two former
    suspects are now corrected in Lean (GAP #430, #446): (8) of p. 86, read with a product before
    the ratio, lacks the factor `t` and fails at `t = i` (`p86_eq8_fails`); `Θ₂` without `(−1)ⁿ`
    (p. 88) is false at `v = 0`, `t = i` (`p88_Θ₂_page_false`). The reduction of p. 88 to

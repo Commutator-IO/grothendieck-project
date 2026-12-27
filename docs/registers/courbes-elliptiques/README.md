@@ -65,8 +65,8 @@ fresh-reader review (GAP #323) and the second pass (GAP #426, #430, #443, #446, 
 | Folder | proved | corrected | refuted | partial | not formalised | conjecture | reading to check | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 63 | 12 | 4 | · | 12 | 14 | · | 1 | · | · | 1 | 44 |
-| 62 | 35 | 8 | 1 | 28 | 65 | · | 6 | · | · | 7 | 150 |
-| **Total** | **47** | **12** | **1** | **40** | **79** | **·** | **7** | **·** | **·** | **8** | **194** |
+| 62 | 36 | 10 | 1 | 29 | 63 | · | 6 | · | · | 5 | 150 |
+| **Total** | **48** | **14** | **1** | **41** | **77** | **·** | **7** | **·** | **·** | **6** | **194** |
 
 Most *not formalised* rows of folder 62 are the classical theory of `ζ`, `σ`, `sn`, `cn`, `dn`
 and residues (pp. 60–96) and the scheme-theoretic draft (pp. 3–16, 29–53), for which Mathlib has

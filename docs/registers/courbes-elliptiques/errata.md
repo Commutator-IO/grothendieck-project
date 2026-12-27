@@ -27,14 +27,14 @@ are already found and checked in the modernised reading.
 | 62.27 | 62, 18 | `j = −27c²/(b³ − 27c²)`, the boxed `b³/c² = 27(j − 1)/j` and the cubic `x³ + 27((j−1)/j)(x+1)`: one error, the value of `Δ` taken from p. 20; the boxes follow exactly from it. | `p18_page_j_false`, `p18_page_cubic_false` | `j = 27c²/(4b³ + 27c²)`, `b³/c² = 27(1 − j)/4j`, `h = 27(1 − j)/4j` (`p18_corrected`, `p18_cubic_corrected`). |
 | 62.29 | 62, 20 | « `Δ = b³ − 27c²` ? » (his question mark); and `Δ = ∏f′(xᵢ)`, which is `−disc`. | `p20_page_false` | `∏(3xᵢ² + b) = 4b³ + 27c²` (`p20_prod`); `Δ = −(4b³ + 27c²)`, as `jc` uses. |
 | 62.64 | 62, 59 | « deux périodes distinctes » and a non-real ratio. | `p59_exp_periods` | His own addition: a primitive pair. |
-| 62.81 | 62, 63 | « `σ z` est une fonction paire ». | — | Odd (p. 81). *Suspect*. |
+| 62.81 | 62, 63 | « `σ z` est une fonction paire ». | `p63_sigma_even_false` | Odd (p. 81; `p81_sigma`). |
 | 62.82 | 62, 64 | Jacobi's formula with `e^{+2(n₁η₁+n₂η₂)z}`. | — | `e^{−2(n₁η₁+n₂η₂)z}` (the reading, numerically). *Suspect*. |
 | 62.95 | 62, 69 | `ρ = k/√(1 − k²)` for `cn`. | `p69_rho_page_false` | `ρ = ik/√(1 − k²)` (`p69_rho_corrected`). |
 | 62.97 | 62, 71 | Residues of `cn₁`, `dn₁` at `ω₁`: `±i√(e₃ − e₁)`, `±i√(e₂ − e₁)`. | — | `±i/√(e₃ − e₁)`, `±i/√(e₂ − e₁)` (the reading). *Suspect*. |
 | 62.98 | 62, 72 | (1) `sn'² = (1 − z²)(1 − k²z²)`. | — | `sn z` for `z`. |
 | 62.99 | 62, 72 | (5) `sn(z + 2ω₂) = sn z`, against the next sentence. | — | `−sn z`. *Suspect*. |
 | 62.113 | 62, 80 | (8) `ζ = u⁻¹ − (c₂/3)u³ − ⋯`. | — | `c₁/3`. |
-| 62.116 | 62, 82 | (16) `e^{2ηᵢ(u+ωᵢ)+2iπ}`. | — | `+iπ`, as (26). *Suspect*. |
+| 62.116 | 62, 82 | (16) `e^{2ηᵢ(u+ωᵢ)+2iπ}`. | `p82_sigma_page_false` | `+iπ`, as (26) (`p82_sigma_corrected`). |
 | 62.127 | 62, 86 | (8) without the factor `t`, read with a product before the ratio (the sign looks like a `+`): the formula as read fails at `t = i`, where the ratio is 1 and (10) gives `i`, with `Θ(½\|i) > 0`. | `p86_eq8_fails` (= `p86_eq8_false`) | The ratio times `t` (`p86_eq8_corrected`, from (10) and (11)). |
 | 62.130 | 62, 88 | « si donc `Re T ≯ 1`, alors on a `Re 1/T > 1` [ou `Re T > 1`] » (« on a » uncertain, the alternative added): as written it fails for complex `T`, e.g. `T = ½ + 10i`. | `p88_reduction_fails` (= `p88_reduction_false`) | True for real `T > 0` (`p88_reduction_real`). |
 | 62.131 | 62, 88 | The cosine form of `Θ₂` without `(−1)ⁿ` (so on the page, per the transcription): false at `v = 0`, `t = i`. | `p88_Θ₂_page_false` | `1 + 2Σ(−1)ⁿ e^{n²iπt} cos 2nπv` (`p88_Θ₂_cos`). |
