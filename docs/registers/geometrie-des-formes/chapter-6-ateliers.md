@@ -380,9 +380,13 @@ and At 10 applies.
 **6.21 — Corollaire (pp. 83–84).** For $F' \ll F$, equivalent: (i) every figure disjoint from
 $F'$ is disjoint from $F$; (ii) no lieu of $F$ is disjoint from $F'$; (iii) $F'$ is maximal for
 $\le$ among the refinements of $F$ (a subdivision).
-**Lean:** `Atelier.cor83` in `Grothendieck/Order/Folder156_6Lieux.lean`. Status: *proved*. Under At 8–At 11 and At 13. The page
+**Lean:** `Atelier.cor83`, `Atelier.cor83_iv_iff` in `Grothendieck/Order/Folder156_6Lieux.lean`;
+`Ex3.cor83_not_iv`, `Atelier.cor83_iv_not_of_iii` in `Grothendieck/Order/Folder156_6Finish.lean`.
+Status: *proved*. Under At 8–At 11 and At 13. The page
 writes (ii) with $\mathrm{omb}\,X$; its proof uses $\mathrm{omb}\,F$, as the Lean does. (iv),
-struck, is not formalised. His proof: (i) ⇒ (ii) since a lieu of $F$ disjoint from $F'$ would be
+struck (« pour tout $\overline{F'}$ avec $F' \ll \overline{F'} \ll F$ on a $F' = \overline{F'}$
+»), says $F' = F$ (`cor83_iv_iff`, with $\overline{F'} = F$); the page's question « Mais
+impliquent-elles (iv) ? » is answered no (divergence 13). His proof: (i) ⇒ (ii) since a lieu of $F$ disjoint from $F'$ would be
 disjoint from $F$; (ii) ⇒ (i) by 6.19; (ii) ⇒ (iii) by Corollaire 5 of p. 72; (iii) ⇒ (ii)
 because $F' \vee x \ll F$, checked strate by strate with At 4.
 
@@ -468,7 +472,7 @@ model, not a geometric one.
 | 6.35 | 78 | Corollaire 2 | At 9_Σ | — | not formalised | Σ-ateliers not encoded. |
 | 6.19 | 81 | Proposition | At 9–At 11, At 13 | `Atelier.prop81`, `Atelier.exists_lieu_disj` | proved | The figure found is a lieu of `F`. |
 | 6.20 | 82 | Lemme | At 9–At 11 | `Atelier.lemma82` | proved | At 11 through (1.58) (« on sait par hyp. »). |
-| 6.21 | 83–84 | Corollaire | At 8–At 11, At 13 | `Atelier.cor83` | proved | (ii) with `omb F`, as the page's proof. (iv), struck, not formalised. |
+| 6.21 | 83–84 | Corollaire | At 8–At 11, At 13 | `Atelier.cor83`, `Atelier.cor83_iv_iff`, `Ex3.cor83_not_iv` | proved | (ii) with `omb F`, as the page's proof. (iv), struck, says `F' = F`; not implied by (i)–(iii) (`Ex3`). |
 | 6.36 | 85 | Proposition | — | `Atelier.Subdiv`, `Atelier.subdiv_refl`, `Atelier.subdiv_trans`, `Atelier.subdiv_antisymm` | proved | `≼` as condition (i) of 6.21. |
 | 6.37 | 85 | Proposition | At 9–At 11, At 13 | `Atelier.subdiv_restr` | proved | His proof (Lemme of p. 82). |
 | 6.38 | 85–86 | Corollaire | At 9–At 11, At 13 | `Atelier.subdiv_iff_restr` | proved | His proof. |
@@ -525,3 +529,8 @@ inventory left out); they are numbered after the existing rows and placed at the
     converse of At 4 (`sixFig_not_at4_mpr`, six figures). Models and proofs are the edition's
     own (`versions.md`, V.2 and V.11); the question was also answered, unchecked, in an
     AI-produced note outside the edition.
+13. **Gap** (6.21 (iv), p. 84). The page strikes (iv), « $F'$ maximal among the refinements of
+    $F$ ordered by $\ll$ », and asks « Mais impliquent-elles (iv) ? ». As written, (iv) says
+    $F' = F$ (`Atelier.cor83_iv_iff`), so (i)–(iii) do not imply it once a subdivision is proper:
+    in `Ex3` (At 1–At 13) the lieu `pt` is a subdivision of `cell` (`Ex3.cor83_not_iv`,
+    `Atelier.cor83_iv_not_of_iii`). This answers his question; it refutes nothing he asserts.
