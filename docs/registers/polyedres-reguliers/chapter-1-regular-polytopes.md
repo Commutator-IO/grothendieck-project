@@ -8,8 +8,9 @@ and `Grothendieck/Geometry/Folder72Continuants.lean` (GAP #346; `page81_fails` a
 answering the fresh-reader review), `Grothendieck/Geometry/Folder72Expansion.lean` (GAP #434:
 the expansion of p. 48, the halves `L'`, the centre on pp. 52–53) and
 `Grothendieck/Geometry/Folder72Antipode.lean` (GAP #539: the orthogonal `u_λ`, the plane
-`⟨s₀, c̃⟩`, the antipodism of p. 53). Issue #304 (folder 72) and
-#347, method of #203 and #235.
+`⟨s₀, c̃⟩`, the antipodism of p. 53) and `Grothendieck/Geometry/Folder72InvariantForm.lean`
+(GAP #546: the invariance criterion of p. 16, the canonical form of `E` of p. 39). Issue #304
+(folder 72) and #347, method of #203 and #235.
 [Back to the register](README.md).
 
 ## 1. What the chapter does
@@ -239,7 +240,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.23 | 15 | Scholie: `C → C'₀` is an equivalence | | — | not formalised | |
 | 72.24 | 16 | `C'₀ → C''₀` is an equivalence « si `n ≥ 2` (mais non si `n = 2`) »: unique lifting of the pseudo-reflections | | — | not formalised | Lifting of pseudo-reflections over a base (the lemma of p. 94, rank `≥ 3`). Both transcriptions and the facsimile have the parenthesis; it contradicts the `n ≥ 2` it qualifies and the margin « (car `n ≥ 2` !) ». Probably a slip for `n = 1` (margin of p. 75); not counted false. |
 | 72.25 | 16 | Rescholie: `n ≥ 2` ⇒ `C₀ ≈ C'₀ ≈ C''₀` | | — | not formalised | |
-| 72.26 | 16 | invariant forms `≠ 0` on fibres ↔ invariant hyperquadrics; `λᵢ = −1` necessary for an invariant `f` with `f(aᵢ)` inv.; invariance ⇔ `f_V(aᵢ)aᵢ^∨ + ψ_V(aᵢ) = 0` ⇔ `φ(aᵢ, aⱼ) = −cᵢ⟨aⱼ, aᵢ^∨⟩`, so `φ(aᵢ, aⱼ) = 0` for `i, j` non consecutive | | `Folder72Continuants.fV_invariant` | partial | Lean proves the invariance of the resulting form, not the criterion. |
+| 72.26 | 16 | invariant forms `≠ 0` on fibres ↔ invariant hyperquadrics; `λᵢ = −1` necessary for an invariant `f` with `f(aᵢ)` inv.; invariance ⇔ `f_V(aᵢ)aᵢ^∨ + ψ_V(aᵢ) = 0` ⇔ `φ(aᵢ, aⱼ) = −cᵢ⟨aⱼ, aᵢ^∨⟩`, so `φ(aᵢ, aⱼ) = 0` for `i, j` non consecutive | | `Folder72Continuants.quad_invariant_iff`, `Folder72Continuants.quad_invariant_iff_of_field`, `Folder72Continuants.polar_of_invariant`, `Folder72Continuants.pairing_self_of_invariant`, `Folder72Continuants.fV_invariant` | partial | The criterion (over any commutative ring as soon as `aᵢ^∨` takes the value `1`, over a field for `aᵢ^∨ ≠ 0`), `φ(aᵢ, aⱼ) = −cᵢ⟨aⱼ, aᵢ^∨⟩` and `λᵢ = −1` (`⟨aᵢ, aᵢ^∨⟩ = −2` when `f(aᵢ)` is a unit) are in Lean (GAP #546); the correspondence with invariant hyperquadrics of `C` is not (projective bundles). |
 | 72.27 | 17 | b), c): `φ(aᵢ, aᵢ) = 2cᵢ`, `φ(aᵢ, a_{i+1}) = −c_{i+1}`, `c_{i+1} = βᵢcᵢ`, `cᵢ = β₀⋯β_{i−1}c₀` | | `Folder72Continuants.fV_invariant`, `Folder72Continuants.c_succ`, `Folder72Continuants.gramV` | proved | |
 | 72.28 | 17 | `f_V` multiple of `f_V⁰ = Σ (β₀⋯β_{i−1})xᵢ² + Σ (β₀⋯βᵢ)xᵢx_{i+1}` | | `Folder72Continuants.page17_fails`, `Folder72Continuants.fV_invariant` | corrected | The cross terms carry `−`, by c) of the same page and pp. 44, 60; with `+` not invariant (`n = 1`). Both transcriptions read `+`. The uniqueness (« multiple ») is not in Lean. |
 | 72.29 | 17 | hence a unique invariant hyperquadric `Q_C`, `G → Aut(C, Q_C)` | | — | not formalised | Over a field, from 72.26 by hand. |
@@ -279,7 +280,7 @@ independence of the ten products, marked « ? », fails (`ηᵢ² = εηᵢ`); n
 | 72.63 | 38 | `𝒰_ρ` acts faithfully on `E`, `E'` by `u_λ = id + λπ' ⊗ π` (transposed actions), fixing `π`, `π'`, the `τᵢ` | | `Folder72.u_mul`, `Folder72.u_comm`, `Folder72.det_u` | partial | On points. |
 | 72.64 | 38 | Théorème: `𝒰_ρ → Aut(E, φ^E)`, `𝒰_ρ → Aut(X, φ^X)` (*) and `𝔾_m × 𝒰_ρ → Aut(E, φ^E)` (**) are isomorphisms | | `Folder72.commute_iff`, `Folder72.isUnit_iff`, `Folder72.centraliserEquiv` | partial | Linear form, on points, `E` free; the projective form and the group scheme not. No proof on the page. |
 | 72.65 | 38–39 | `D₀** = D₀ ∖ {c, d}` is a `𝒰_ρ`-torsor, trivialised by `s₀` | | `Folder72.mem_startPoints_iff`, `Folder72.u_e0_injective`, `Folder72.u_u_e0` | partial | |
-| 72.66 | 39 | canonical invariant `f` on `E` (`f(a₋₁) = 0`, `f(a₀) = 1`); `u_λ` orthogonal ⇔ `λ(σ + λσ̃ρ̃) = 0` (**) | « `μᵢ = 2` » | `Folder72Continuants.u_orthogonal_iff`, `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | partial | (**) is `u_orthogonal_iff` (GAP #539); the canonical form `f` on `E` (existence, uniqueness, invariance under the `τᵢ` on `E`) is not stated. `μᵢ = 2` (read with doubt) for `−2`. |
+| 72.66 | 39 | canonical invariant `f` on `E` (`f(a₋₁) = 0`, `f(a₀) = 1`); `u_λ` orthogonal ⇔ `λ(σ + λσ̃ρ̃) = 0` (**) | « `μᵢ = 2` » | `Folder72Continuants.fE_τ`, `Folder72Continuants.fE_unique`, `Folder72Continuants.u_orthogonal_iff`, `Folder72Continuants.antipode_even`, `Folder72Continuants.antipode_odd` | proved | The canonical `f` of `E`: invariant under the `τᵢ` of `E` (`fE_τ`) and the only invariant quadratic form with `f(s₀) = 0`, `f(a₀) = 1` (`fE_unique`, any commutative ring; GAP #546); (**) is `u_orthogonal_iff` (GAP #539). `μᵢ = 2` (read with doubt) for `−2`. |
 | 72.67 | 40 | 1) `n` even, `σ`, `ρ̃` inv.: the only invertible solution is `λ = −1/ρ̃`, the antipodism | | `Folder72Continuants.u_orthogonal_iff_even_of_isUnit`, `Folder72Continuants.antipode_even` | proved | On points, `λ` a unit (GAP #539). |
 | 72.68 | 40 | equivalent: `𝒰_ρ` preserves `f^E`; preserves `Q_X`; `σ = 0`; and if `ρ̃ = 0`, d) a local section `≠ 1` preserving `f^E` | | — | not formalised | |
 | 72.69 | 41 | β) `n` odd: `σ̃(2 + λρ) = 0`; `σ`, `ρ` inv. ⇒ a unique `u ≠ 1` respecting `f`: `id − (2/ρ)π' ⊗ π` | | `Folder72Continuants.u_orthogonal_iff_odd_of_isUnit`, `Folder72Continuants.antipode_odd` | proved | On points, `λ` a unit (GAP #539). Prose largely illegible. |
