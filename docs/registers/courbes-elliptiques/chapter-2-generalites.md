@@ -31,15 +31,16 @@ the cubic and its invariant, the cross-ratio, the full table of `𝔖₃`, `σ`,
 the algebraic cores of Legendre through `℘`, (13), the quasi-periodicity of `Θ` term by term, the
 recapitulation of `g₂`, `g₃`, `J` at the hexagonal lattice, the case `k = 1`, and the
 consistency of the addition formulas. The second pass (GAP #426, #430, #443, #446, #449, #457,
-#459, #466) added the values and closure of elliptic functions (p. 60), the derivatives of `℘` and its
-uniqueness by Liouville (p. 61), the series of `℘` and the coefficients (7) from it (pp. 78–80),
+#459, #466, #473) added the values and closure of elliptic functions (p. 60), the derivatives of `℘`
+and its uniqueness by Liouville (p. 61), Weierstrass `ζ`, defined by its series, with the
+quasi-periods (pp. 61–62, 80; Legendre's relation excepted), the series of `℘` and the coefficients (7) from it (pp. 78–80),
 the homogeneity and modular invariance of `J`, the holomorphy in `τ` of `g₂`, `g₃` through
 Mathlib's Eisenstein series, `Δ ≠ 0` through Mathlib's `η²⁴` and so the holomorphy of `J`
 (p. 91), `J(i) = 1` (p. 92), `Θ` through Mathlib's `jacobiTheta₂` with (6), (7), the heat
 equation (9) and (10)–(12 bis) (pp. 86–87), and the six automorphisms of `P¹` over a field
 (p. 27). Six formulas are false as written and corrected or refuted in Lean (pp. 18, 20,
 69, 90, 92, 93); on pp. 86–88 three more fail as read or as written and are corrected in Lean;
-seven slips found by the reading stay *suspect* (no `σ`, `ζ`, `sn` in Lean).
+seven slips found by the reading stay *suspect* (no `σ`, `sn` in Lean).
 
 ### Not his text, or no statement (outside the count)
 
@@ -386,12 +387,12 @@ $\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); th
 Off the lattice, from `derivWeierstrassP_sq` and the identity theorem; $\wp^{(2n)} = P(\wp)$ with $\deg P = n+1$, $\wp^{(2n+1)} = \wp' P'(\wp)$ (GAP #426).
 
 **62.77 — $\zeta$ (p. 61).** $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib)
+**Lean:** `p61_zeta`. Status: *proved*.
+$\zeta = 1/z + \sum'(1/(z-w) + 1/w + z/w^2)$, locally uniformly convergent (GAP #473); $\zeta' = -\wp$, odd, residue 1 at each period, $\zeta(z + 2\omega_i) - \zeta z = 2\zeta\omega_i$ (Mathlib's periods are the page's $2\omega_i$).
 
 **62.78 (p. 62).** $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). Orientation fixed on p. 80.
+**Lean:** `p62_eta_sum`, `p61_zeta`. Status: *partial*.
+$\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473. Legendre's relation needs the integral of $\zeta$ round a parallelogram (Mathlib has Cauchy's theorem only for rectangles with sides parallel to the axes): not formalised. Orientation fixed on p. 80.
 
 **62.79 — Hermite (p. 62).** Decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$.
 **Lean:** none. Status: *not formalised*.
@@ -529,8 +530,8 @@ The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in 
 (6) proved (GAP #426); (7) from the series (`p80_series_coefficients`, GAP #459): the derivatives of order 6 and 8 at 0 of $z^2F'' - 12F - 6z^2F^2 + (g_2/2)z^2$, with $F = \wp - z^{-2}$, give the coefficient equations solved by `p80_coefficients`.
 
 **62.113 — 3) $\zeta$, (7)–(11) (p. 80).** $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$. Assumes: direct orientation.
-**Lean:** none. Status: *not formalised*.
-Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten).
+**Lean:** `p80_zeta`. Status: *partial*.
+$\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ not formalised.
 
 **62.114 — (12) Hermite (p. 81).** The formula of Hermite.
 **Lean:** none. Status: *not formalised*.
@@ -750,8 +751,8 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.74 | 61 | — | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$, $g_2 = 20c_1$, $g_3 = 28c_2$ | — | `p61_differential_equation` | proved | Mathlib's `derivWeierstrassP_sq`, with the page's $c_1$, $c_2$ (the Laurent coefficients of $\wp$) replaced by their lattice-sum values $3G_4$, $5G_6$; that identification is 62.80, 62.109, not formalised. |
 | 62.75 | 61 | — | $\wp$ inverts $\int dZ/\sqrt{4Z^3 - g_2Z - g_3}$; $e_i = \wp\omega_i$ roots of $4Z^3 - g_2Z - g_3$; $\wp'\omega_i = 0$ | — | `p61_derivWeierstrassP_half`, `p61_e_root` | partial | $\wp'$ vanishes at the half-periods and $\wp(\omega/2)$ is a root (GAP #321); the inversion of the integral is not formalised. |
 | 62.76 | 61 | — | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $\wp^{(2n)}$, $\wp^{(2n+1)}$ as polynomials | — | `p61_second_derivative`, `p61_third_derivative`, `p61_higher_derivatives` | proved | Off the lattice, from `derivWeierstrassP_sq` and the identity theorem; $\wp^{(2n)} = P(\wp)$ with $\deg P = n+1$, $\wp^{(2n+1)} = \wp' P'(\wp)$ (GAP #426). |
-| 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
-| 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). Orientation fixed on p. 80. |
+| 62.77 | 61 | $\zeta$ | $\zeta' = -\wp$, odd, simple poles of residue 1; $\zeta(z + 2\omega_1) - \zeta z = 2\eta_1$ | — | `p61_zeta` | proved | $\zeta = 1/z + \sum'(1/(z-w) + 1/w + z/w^2)$, locally uniformly convergent (GAP #473); $\zeta' = -\wp$, odd, residue 1 at each period, $\zeta(z + 2\omega_i) - \zeta z = 2\zeta\omega_i$ (Mathlib's periods are the page's $2\omega_i$). |
+| 62.78 | 62 | — | $\omega_2\eta_1 - \omega_1\eta_2 = \pi i/2$, $\eta_1 + \eta_2 + \eta_3 = 0$; $\int\wp = -\zeta$ | — | `p62_eta_sum`, `p61_zeta` | partial | $\eta_1 + \eta_2 + \eta_3 = 0$ (`p62_eta_sum`) and $\int\wp = -\zeta$, i.e. $\zeta' = -\wp$ (`p61_zeta`), GAP #473. Legendre's relation needs the integral of $\zeta$ round a parallelogram (Mathlib has Cauchy's theorem only for rectangles with sides parallel to the axes): not formalised. Orientation fixed on p. 80. |
 | 62.79 | 62 | Hermite | decomposition of an elliptic function by $\zeta$ and the derivatives of $\wp$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.80 | 63 | $\sigma$ | Weierstrass product, entire, zeros at the periods, $\sigma'/\sigma = \zeta$; quasi-periodicity $\sigma(z+2\omega_1) = -e^{2\eta_1(z+\omega_1)}\sigma z$; $c_1 = 3\sum'w^{-4}$, $c_2 = 5\sum'w^{-6}$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.81 | 63 | — | « $\sigma z$ est une fonction paire » | — | — | suspect | $\sigma$ is odd ($\sigma = z + O(z^5)$), as p. 81 says; by hand. |
@@ -786,7 +787,7 @@ Consistency with $\mathrm{sn}^2 + \mathrm{cn}^2 = 1$, $\mathrm{dn}^2 + k^2\mathr
 | 62.110 | 78 | boxed | the zeros of $\wp'$ are $\omega_1, \omega_2, \omega_3$; $e_i = \wp\omega_i$ double roots; the $e_i$ distinct | — | `p61_derivWeierstrassP_half` | partial | That they are zeros is in Lean (GAP #321); that there are no others, and the $e_i$ distinct, need the order of an elliptic function. |
 | 62.111 | 79 | boxed (two) | $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ ($g_2 = 20c_1$, $g_3 = 28c_2$); $\wp'^2 = 4(\wp-e_1)(\wp-e_2)(\wp-e_3)$ | — | `p61_differential_equation` | partial | The first in Lean (Mathlib); the second needs the $e_i$. « $\wp^3 - e_1$ » in the last line (slip). |
 | 62.112 | 80 | (6), (7) | $\wp'' = 6\wp^2 - g_2/2$, $\wp''' = 12\wp\wp'$; $c_3 = c_1^2/3$, $c_4 = \frac3{11}c_1c_2$ | — | `p61_second_derivative`, `p61_third_derivative`, `p80_coefficients`, `p80_series_coefficients` | proved | (6) proved (GAP #426); (7) from the series (`p80_series_coefficients`, GAP #459): the derivatives of order 6 and 8 at 0 of $z^2F'' - 12F - 6z^2F^2 + (g_2/2)z^2$, with $F = \wp - z^{-2}$, give the coefficient equations solved by `p80_coefficients`. |
-| 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). |
+| 62.113 | 80 | 3) $\zeta$, (7)–(11) | $\zeta' = -\wp$; (8) $\zeta = u^{-1} - \frac{c_2}3u^3 - \cdots$; odd; series; $\zeta(z+2\omega) - \zeta z = 2\eta$; $\eta = \zeta\omega$; $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ | direct orientation | `p80_zeta` | partial | $\zeta' = -\wp$; $\zeta - 1/u$ analytic at 0, odd, with coefficient $-G_{2k+2} = -c_k/(2k+1)$ at $u^{2k+1}$; $\zeta(z+2\omega) - \zeta z = 2\eta$, $\eta = \zeta\omega$ (GAP #473). « $c_2/3$ » for $c_1/3$ in (8) (index overwritten). Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = i\pi/2$ not formalised. |
 | 62.114 | 81 | (12) Hermite | the formula of Hermite | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.115 | 81 | (13)–(15) | $\sigma$ as a product, $\sigma'/\sigma = \zeta$, odd, zeros, $\sigma u = u - \frac{c_1}{12}u^5 - \frac{c_2}{30}u^7$ | — | — | not formalised | Needs $\zeta$, $\sigma$ or the residue theorem on a parallelogram (not in Mathlib) |
 | 62.116 | 82 | (16) | $\sigma(u+2\omega_i) = \sigma u\,e^{2\eta_i(u+\omega_i)+2i\pi}$ | — | — | suspect | $2i\pi$ loses the sign; $i\pi$ as in (26) and p. 84; not in Lean. |
