@@ -1,0 +1,80 @@
+% Note de lecture, en français, accompagnant docs/ega-10105/article.tex : le contre-exemple de la
+% lettre à Dieudonné du 27.8.1967 (cote 37, p. 92), repris depuis le début. Compilée par tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amssymb,mathtools}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemme}[proposition]{Lemme}
+\newtheorem{theoreme}[proposition]{Théorème}
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+
+\DeclareMathOperator{\Spf}{Spf}
+\DeclareMathOperator{\Spec}{Spec}
+
+\title[Note de lecture : le contre-exemple à EGA I 10.10.5]{Le contre-exemple de Grothendieck à EGA~I 10.10.5 sans hypothèse noethérienne,\\ note de lecture}
+\author{Michel Hua}
+\address{Chercheur indépendant, Paris}
+\email{michel@commutator.io}
+\date{27 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cette note accompagne la note en anglais \emph{Grothendieck's counterexample to EGA~I 10.10.5 without noetherian hypotheses: a letter to Dieudonné of 1967} (brouillon, non déposé). Elle reprend la question depuis le début, explique pourquoi l'hypothèse noethérienne compte, puis suit la démonstration. Rien n'y est démontré de neuf ; en cas de désaccord, la note anglaise fait foi.
+\end{abstract}
+
+\section{La question}
+
+Le 27 août 1967, Grothendieck écrit à Dieudonné, qui prépare la réédition d'EGA~I (cote~37, page~92 du fonds de Montpellier). Dieudonné avait \og tiqué \fg{} sur une généralisation que Grothendieck proposait pour la proposition~10.10.5, et la lettre lui donne raison par un contre-exemple.
+
+De quoi s'agit-il ? Soit $A$ un anneau muni d'un idéal $I$, complet pour la topologie $I$-adique, et $A_n = A/I^{n+1}$. On se donne pour chaque $n$ un $A_n$-module $M_n$, de sorte que $M_{n+1} \otimes A_n = M_n$ : les $M_n$ \og se recollent \fg. Viennent-ils d'un seul $A$-module $M$, au sens où $M_n = M \otimes_A A_n$ ? Et si chaque $M_n$ est de présentation finie, peut-on prendre $M$ de présentation finie ? Quand $A$ est noethérien, oui : c'est, en langage de schémas formels, la proposition 10.10.5 de la première édition d'EGA~I (1960), qui dit qu'un faisceau cohérent sur $\Spf A$ est la même chose qu'un système compatible de faisceaux cohérents sur les $\Spec A_n$, ou qu'un $A$-module de type fini. La lettre montre que, sans l'hypothèse noethérienne, la réponse est non.
+
+Pourquoi le noethérien aide-t-il ? Parce que les sous-modules d'un module de type fini y sont de type fini : le noyau d'une présentation ne peut pas \og grossir \fg{} sans limite. Hors du cas noethérien, le nombre de relations nécessaires pour présenter $M_n$ peut croître avec $n$, et alors aucun module de présentation finie, qui n'a qu'un nombre fixe de relations, ne peut tous les donner. C'est exactement ce que fait le contre-exemple.
+
+\section{Le contre-exemple}
+
+Soit $k$ un corps et $B = k[X_0, X_1, X_2, \ldots]$ l'anneau des polynômes en une infinité d'indéterminées ; il n'est pas noethérien. On pose $A = B[[T]]$ (séries formelles en $T$), $A_n = B[T]/(T^{n+1})$, et
+\[
+J_n = (X_0,\ X_1 T,\ X_2T^2,\ \ldots,\ X_n T^n) \subset A_n, \qquad M_n = A_n/J_n .
+\]
+Chaque $M_n$ est de présentation finie : c'est le quotient de $A_n$ par un idéal engendré par $n+1$ éléments. Les $M_n$ se recollent, car dans $A_n$ le générateur suivant $X_{n+1}T^{n+1}$ est nul.
+
+\section{L'idée de la preuve}
+
+Elle a deux temps.
+
+\emph{Premier temps : $J_n$ demande vraiment $n + 1$ générateurs.} On ne peut pas faire mieux que les générateurs écrits. Pour le voir, on lit dans un élément de $A_n$ le coefficient $\lambda_i$ du monôme $X_iT^i$, pour $i \le n$. Si l'on multiplie le générateur $X_lT^l$ par un élément $a$, le coefficient de $X_iT^i$ dans le produit est le terme constant de $a$ si $l = i$, et $0$ sinon : un monôme multiple de $X_lT^l$ ne peut être $X_iT^i$ que si $l = i$. Ainsi les $\lambda_i$ ne voient d'une combinaison des générateurs que des scalaires de $k$, et ne voient rien de ce qui est multiplié par $T$ ou par un $X_j$. Si $J_n$ était engendré par $m$ éléments, écrire les $X_iT^i$ à l'aide de ces éléments, puis ces éléments à l'aide des $X_iT^i$, donnerait deux matrices sur $k$, de tailles $(n+1) \times m$ et $m \times (n+1)$, de produit l'identité ; d'où $m \ge n + 1$.
+
+Autrement dit : les images des $n+1$ générateurs sont linéairement indépendantes sur $k$ dans $J_n/\mathfrak n J_n$, où $\mathfrak n$ est l'idéal engendré par $T$ et les $X_j$.
+
+\emph{Second temps : un module de présentation finie ne peut pas faire cela.} Si $M$ est présenté par $q$ générateurs et $p$ relations, $A^p \to A^q \to M \to 0$, le produit tensoriel par $A_n$ garde cette suite exacte. Si $M \otimes A_n$ était $A_n/J_n$, le lemme de Schanuel, qui compare deux façons de présenter un même module, montrerait que $J_n$ est engendré par $p + 1$ éléments, pour tout $n$. C'est impossible dès que $n > p$.
+
+\begin{theoreme}
+Il n'existe aucun $A$-module de présentation finie $M$ tel que $M \otimes_A A_n \simeq M_n$ pour tout $n$. L'énoncé reste vrai pour un anneau $A$ quelconque et des homomorphismes $A \to A_n$ quelconques.
+\end{theoreme}
+
+En termes de schémas formels, le système des $\widetilde{M_n}$ sur les $\Spec A_n$ vérifie la condition b) de 10.10.5, mais sa limite n'est pas de la forme $M^\Delta$ avec $M$ de présentation finie : la condition c) échoue.
+
+\section{Ce que la lettre affirme de trop}
+
+La lettre veut montrer la minimalité en prouvant que les générateurs sont \og linéairement indépendants sur $B$ \fg{} modulo $TJ_n$. C'est faux : $X_0 \cdot (X_1T) = T \cdot (X_0X_1)$, et $X_0X_1$ est dans $J_n$ ; on a donc une relation non triviale, de coefficient $X_0$. Son calcul, une réduction modulo les $X_j$ d'indice $j \ne i$, prouve seulement que chaque coefficient est dans l'idéal des $X_j$, et c'est justement ce qu'il faut pour l'indépendance sur $k$ du premier temps. La lettre laisse aussi implicite le second temps. La lecture modernisée du dossier fait ces deux réparations, et l'édition les a déjà publiées en français (Hexagon 2611.00125, §15, et 2612.00859, annexe~B).
+
+\begin{remarque}
+La lettre dit aussi que la condition a) (être de présentation finie comme $\mathcal O$-module sur $\Spf A$) n'est pas impliquée par b). Elle s'appuie sur l'équivalence de a) et c), qu'elle croit facile ; mais Dieudonné en doute, et la lettre suivante, du 15 septembre 1967, laisse ouverte l'implication a) $\Rightarrow$ c). La note anglaise ne revendique donc que l'échec de c).
+\end{remarque}
+
+\section{Ce qui est vérifié, et ce qui ne l'est pas}
+
+Les deux temps de la preuve et le théorème, sous sa forme générale, sont démontrés en Lean (\nolinkurl{Grothendieck/AlgebraicGeometry/Folder37.lean}, dépôt GrothendieckArchivesProofs : \texttt{Jn\_spanRank}, \texttt{Mn\_finitePresentation}, \texttt{no\_finitePresentation\_inducing}). Les schémas formels et la traduction en termes de 10.10.5 ne le sont pas. La page~92 a été transcrite par un modèle et n'a pas encore été vérifiée sur le fac-similé par un lecteur.
+
+Nous n'avons pas pu lire la seconde édition d'EGA~I (Springer, 1971) : nous ne savons pas si Dieudonné y a imprimé ce contre-exemple. Une prépublication produite par IA et vérifiée par personne (Hexagon 2612.00979) montre la réciproque : quand les présentations des $M_n$ ont un nombre borné de générateurs et de relations, un module de présentation finie existe. Le système de la lettre est le cas où aucune borne n'existe. La note ne revendique aucune priorité.
+
+\end{document}

@@ -871,6 +871,9 @@ copyFileSync(resolve(root, 'docs/dualities/article.pdf'), resolve(served, 'groth
 // An exercise of Grothendieck and Lemma 9 of Lochak–Schneps (docs/lemma9/), a draft note.
 copyFileSync(resolve(root, 'docs/lemma9/article.pdf'), resolve(served, 'grothendieck-lemma9.pdf'));
 copyFileSync(resolve(root, 'docs/lemma9/note-fr.pdf'), resolve(served, 'grothendieck-lemma9-note-fr.pdf'));
+// Grothendieck's counterexample to EGA I 10.10.5, the letter to Dieudonné of 1967 (docs/ega-10105/), a draft note.
+copyFileSync(resolve(root, 'docs/ega-10105/article.pdf'), resolve(served, 'grothendieck-ega-10105.pdf'));
+copyFileSync(resolve(root, 'docs/ega-10105/note-fr.pdf'), resolve(served, 'grothendieck-ega-10105-note-fr.pdf'));
 // The symmetry invariant of a Picard stack, Grothendieck's letter to Deligne of 1974 (docs/picard/), a draft.
 copyFileSync(resolve(root, 'docs/picard/article.pdf'), resolve(served, 'grothendieck-picard.pdf'));
 copyFileSync(resolve(root, 'docs/picard/note-fr.pdf'), resolve(served, 'grothendieck-picard-note-fr.pdf'));
