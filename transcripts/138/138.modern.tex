@@ -23,6 +23,7 @@
 %   midpoints chosen arbitrarily (no « deux orientations »), with rule 2° and its margin note.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — p. 54, a footnote on a sign removed: follows the revised transcription.
 % Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — p. 57: follows the revised transcription.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcription (#145): pp. 97-100, « C_0-épinglé »; notes on pp. 35, 84, 98, 111 (the question of p. 111 answered).
 %
 % What the folder is. The inventory files it in the group « Complexe de De
 % Rham » (136-139), but its own title is « Cartes. Étude arithmétique » and
@@ -209,7 +210,7 @@ les rotations autour des sommets.
 carte.
 \item[10.] \emph{Groupes profinis spéciaux et action de Galois} (pages 79 à 90).
 \item[11.] \emph{Le torseur des clôtures algébriques} (pages 92 à 95).
-\item[12.] \emph{Précartes, cartes co-épinglées, leurs schémas de modules, et des
+\item[12.] \emph{Précartes, cartes épinglées par une précarte, leurs schémas de modules, et des
 exemples} (pages 96 à 111).
 \item[13.] \emph{Cartes sphériques en bas degrés} (pages 112 à 119).
 \item[14.] \emph{« Opérations » sphériques sur les cartes} (pages 120 à 131).
@@ -766,7 +767,9 @@ point de ramification d'inertie $Z_{i}$.\footnote{La page (20) écrit
 $p^{-1}(\{i\})/Z_{i}$. Mais $Z_{i}$ ne stabilise pas la classe $p^{-1}(i)$ de
 $\Pi_{\infty}$ modulo $2\Pi_{\infty}$ (son générateur $\rho_{i}$ a pour image $i$
 dans $\Pi_{2}$), et ce sont les translations par $2\Pi_{\infty}$ qui opèrent ;
-le quotient juste est par $2Z_{i} = Z_{i} \cap 2\Pi_{\infty}$. Une note de marge
+le quotient juste est par $2Z_{i} = Z_{i} \cap 2\Pi_{\infty}$. Que (20) ne
+puisse valoir avec l'identification (17), compte tenu de la conjugaison
+complexe, est vérifié en Lean (\texttt{p29\_quotient\_fails}). Une note de marge
 propose une autre voie, par les trois points rationnels.}
 
 Soient maintenant $\alpha = -j$ et $\bar{\alpha} = -\bar{j}$, les deux points de
@@ -854,7 +857,9 @@ toutes les opérations précédentes. La page demande si $\Gamma \to A$ est
 surjectif : il ne l'est pas, son image est d'indice $2$.\footnote{Réponse
 nôtre. Comme $\sqrt{2} = \zeta_{8} + \zeta_{8}^{-1} \in \mathbb{Q}(\mu_{8})$, la
 racine carrée de $2$ est déterminée par l'action sur les racines de l'unité ;
-c'est la seule obstruction, et l'image est d'indice exactement $2$.}
+c'est la seule obstruction, et l'image est d'indice exactement $2$. La
+non-surjectivité, déjà au niveau $8$, est vérifiée en Lean
+(\texttt{p35\_not\_surjective}).}
 
 \pagerange{36}{40}
 \subsection*{Trivialisation en $\alpha$, et le transport parallèle (§ 1.9,
@@ -1501,7 +1506,9 @@ produit des images vaut $\lambda_{0}\, g_{2}^{-1}\lambda_{1} =
 formule ne définit pas un automorphisme de $L_{\nu}$. La nôtre se vérifie par
 le même télescopage. Ni l'une ni l'autre n'est déduite de la géométrie de
 $z \mapsto 1/z$, qui déplace le point base $0$ ; seule leur classe dans
-$\widetilde{\Gamma}_{\nu}$ importe.} On a alors les relations
+$\widetilde{\Gamma}_{\nu}$ importe. C'est là seulement que $t_{\nu}$ est
+d'ordre $2$ et donne l'opération de $\mathbb{Z}/2$ dont parle la page : dans
+$\mathrm{Aut}(\widehat{L}_{\nu})$ on a $t_{\nu}^{2} = \mathrm{int}(\lambda_{0})$.} On a alors les relations
 \[
 \varepsilon_{\nu}\, i_{\nu} = \chi_{n} \bmod n, \qquad
 i_{\nu}(\Gamma) \text{ commute à } t_{\nu}, \qquad
@@ -1636,10 +1643,10 @@ comme à la page 92. Le dernier terme, « $\mathcal{C} \simeq \varprojlim
 \mu_{n}(\bar{\mathbb{Q}})^{*}$ », se lit comme le torseur des générateurs de
 $\mathrm{T}$ ; l'ensemble de la page est elliptique.}
 
-\section*{13. Précartes et cartes co-épinglées (pages 96 à 111)}
+\section*{13. Précartes et cartes épinglées par une précarte (pages 96 à 111)}
 
 \pagerange{97}{98}
-\subsection*{I) Précartes, et la catégorie des cartes co-épinglées
+\subsection*{I) Précartes, et la catégorie des cartes $C_{0}$-épinglées
 (pages 97 et 98)}
 
 Une \emph{précarte} est un système $C_{0} = (S, A, F ; p, q, r)$ d'ensembles et
@@ -1647,13 +1654,13 @@ d'applications $p : S \to \mathbb{N}^{*}$, $q : A \to \{1, 2\}$, $r : F \to
 \mathbb{N}^{*}$ : la liste des sommets, des arêtes et des faces avec leurs
 degrés, une arête ayant un ou deux brins. Les isomorphismes de précartes sont
 les triples de bijections qui respectent les degrés.\footnote{La page définit
-des morphismes $\varphi$ plus généraux, avec $p(s') = \nu(\varphi, s)\, p(s)$,
+des morphismes $\varphi : (S', A', F') \to (S, A, F)$ plus généraux, triples
+d'applications avec $p(s') = \nu(\varphi, s)\, p(s)$,
 $\nu(\varphi, s) = \operatorname{Card} \varphi_{s}^{-1}(s)$, après des conditions
 de divisibilité biffées ; seuls les isomorphismes ($\nu = 1$) servent dans la
-suite, et la ligne qui l'annonce (« pour simplement iso ») est d'une lecture
-incertaine.} Une carte combinatoire finie connexe $C$ a sa précarte
+suite.} Une carte combinatoire finie connexe $C$ a sa précarte
 $\mathrm{Fac}(C)$, et le foncteur $\mathrm{Fac}$ est conservatif. Une \emph{carte
-co-épinglée} par $C_{0}$ est une carte $C$ munie d'un isomorphisme $u : C_{0}
+$C_{0}$-épinglée} est une carte $C$ munie d'un isomorphisme $u : C_{0}
 \xrightarrow{\sim} \mathrm{Fac}(C)$ ; les morphismes sont les isomorphismes de
 cartes compatibles aux $u$.
 
@@ -1661,14 +1668,16 @@ Si $C_{0}$ est fini, cette catégorie est finie, et vide sauf si $\sum_{s} p(s) 
 \sum_{a} q(a) = \sum_{f} r(f) = \delta$, le nombre de brins (la
 « complexité »). Elle est \emph{rigide} pour les cartes de genre $0$, mais pas
 en général.\footnote{La page affirme la rigidité sans restriction (p.~98, et de
-nouveau p.~99, avec en marge « vérifier »). Elle est fausse en genre $1$ : la
+nouveau p.~99, avec en marge « vérifier » ; la marge de la p.~97 dit aussi que,
+dans le cas orienté, $\mathrm{Fac}$ est fidèle sur les isomorphismes). Elle est fausse en genre $1$ : la
 carte du tore à un sommet, deux arêtes et une face (le carré dont on identifie
 les côtés opposés) a pour automorphisme la symétrie $-1$, qui fixe le sommet,
-chaque arête et la face, donc chaque co-épinglage. En genre $0$ elle est vraie :
+chaque arête et la face, donc chaque épinglage. En genre $0$ elle est vraie :
 un automorphisme d'ordre fini qui fixe chaque cellule fixe au moins trois
 points de la sphère ($V + F = E + 2 \geqslant 3$), et une homographie qui fixe trois
-points est l'identité.} Lorsqu'elle l'est, le nombre de classes d'isomorphie
-de cartes co-épinglées de type $C_{0}$ est
+points est l'identité. Le contre-exemple est vérifié en Lean
+(\texttt{p98\_rigid\_fails}).} Lorsqu'elle l'est, le nombre de classes d'isomorphie
+de cartes $C_{0}$-épinglées est
 \[
 \sum_{C} \frac{|\mathrm{Aut}(C_{0})|}{|\mathrm{Aut}(C)|}, \qquad
 |\mathrm{Aut}(C_{0})| = \prod_{n \in \mathbb{N}^{*}} a_{n}!\, b_{n}!\, c_{n}!,
@@ -1676,19 +1685,19 @@ de cartes co-épinglées de type $C_{0}$ est
 la somme portant sur les classes de cartes $C$ telles que $\mathrm{Fac}(C)
 \simeq C_{0}$, et $a_{n}, b_{n}, c_{n}$ comptant les sommets, arêtes et faces de
 degré $n$.\footnote{La page dit : le nombre des classes de cartes de type
-$C_{0}$, « multiplié par » $|\mathrm{Aut}(C_{0})|$. C'est juste si chaque carte
+$C_{0}$, « \emph{multiplié} par » $|\mathrm{Aut}(C_{0})|$. C'est juste si chaque carte
 est comptée avec le poids $1/|\mathrm{Aut}(C)|$ (cardinal du groupoïde), et
 faux sinon : pour l'étoile à trois branches de la page 103, $|\mathrm{Aut}(C_{0})|
-= 6$, $\mathrm{Aut}(C) = \mathbb{Z}/3$, et il y a $6/3 = 2$ cartes co-épinglées,
-comme le dit la page 103 elle-même.} Le groupe $\gamma_{C_{0}} =
+= 6$, $\mathrm{Aut}(C) = \mathbb{Z}/3$, et il y a $6/3 = 2$ cartes $C_{0}$-épinglées,
+comme le dit la page 103 elle-même (vérifié en Lean, \texttt{p98\_count\_fails}).} Le groupe $\gamma_{C_{0}} =
 \mathrm{Aut}(C_{0})$ opère sur l'ensemble $\mathcal{C}^{\alpha}_{C_{0}}$ des
-classes de cartes co-épinglées de type $(C_{0}, \alpha)$, et le quotient est
+classes de cartes $C_{0}$-épinglées de type $(C_{0}, \alpha)$, et le quotient est
 l'ensemble des classes de cartes de ce type.
 
 \pagerange{99}{102}
 \subsection*{II--III) Le schéma de modules, et l'action de Galois (pages 99 à 102)}
 
-Soit $C_{0}$ fini et $T$ un schéma de base. Un \emph{revêtement co-épinglé} de
+Soit $C_{0}$ fini et $T$ un schéma de base. Un \emph{revêtement $C_{0}$-épinglé} de
 $\mathbb{P}^{1}_{T}$ est un revêtement fini $f : X \to \mathbb{P}^{1}_{T}$, étale
 au-dessus de $\mathbb{P}^{1}_{T} \smallsetminus \{0, 1, \infty\}$, modérément
 ramifié fibre à fibre, muni d'isomorphismes
@@ -1739,7 +1748,7 @@ M^{\alpha}_{C_{0}}(\bar{\mathbb{Q}}) \simeq M^{\alpha}_{C_{0}}(\mathbb{C}) \sime
 \]
 où $R^{\alpha}_{C_{0}}$ est l'algèbre finie étale sur $\mathbb{Q}$ qui représente
 $(M^{\alpha}_{C_{0}})_{\mathbb{Q}}$ : l'ensemble \emph{combinatoire} des cartes
-co-épinglées est l'ensemble des points algébriques d'un $\mathbb{Q}$-schéma fini.
+$C_{0}$-épinglées est l'ensemble des points algébriques d'un $\mathbb{Q}$-schéma fini.
 Le groupe $\Gamma = \mathrm{Aut}(\bar{\mathbb{Q}})$ y opère donc, en commutant à
 $\gamma_{C_{0}}$. La conjugaison complexe change une carte en son image miroir,
 de sorte que l'action de $\Gamma$ sur $\mathcal{C}^{\alpha}_{C_{0}}/\gamma_{C_{0}}$
@@ -1760,13 +1769,13 @@ d'arêtes, $f^{-1}(\infty) =$ centres des faces.
 \begin{itemize}
 \item Le segment à une extrémité : $f(z) = z$, $G = 1$.
 \item Le segment de $-1$ à $1$ par le sommet $0$ : $f(z) = z^{2}$, $G \simeq
-\mathbb{Z}/2$, une seule carte co-épinglée.
+\mathbb{Z}/2$, une seule carte $C_{0}$-épinglée.
 \item Le segment à deux sommets $0$ et $1$ : $f(z) = -4z(z-1)$, le milieu
 d'arête en $\tfrac12$, $G \simeq \mathbb{Z}/2$, une seule carte.
 \item La boucle issue de $0$ : $f(z) = \tfrac14\, z^{2}/(z-1)$, le milieu d'arête
 en $z = 2$ (où $f' = 0$ et $f = 1$), une seule carte.
 \item L'étoile à trois branches : $f(z) = z^{3}$, $G = \mathbb{Z}/3 \subset
-\gamma_{C_{0}} \simeq \mathfrak{S}_{3}$ ; deux cartes co-épinglées, permutées
+\gamma_{C_{0}} \simeq \mathfrak{S}_{3}$ ; deux cartes $C_{0}$-épinglées, permutées
 transitivement par $\gamma_{C_{0}}$, et $\Gamma$ y opère par le caractère
 cyclotomique $\chi_{3}$.
 \item Le segment prolongé d'une boucle, de type $(3 ; 2, 1 ; 2, 1)$ :
@@ -1813,8 +1822,16 @@ $P$ et $Q$ --- par exemple $(\alpha - 2)(\alpha - c) + \beta + 1 =
 montre que les zéros de $P$ ne sont ni $0$, ni $1$, ni des zéros de $Q$ :
 $P(c) = Q(c) = 0$ forcerait $f(u) = 0$, donc $u \in \{0, 1, c\}$, et chacun de
 ces cas donne $c \in \{0, 1\}$. Elle demande enfin si ces zéros pourraient
-annuler $\delta$, dont les racines sont $\tfrac{16}{25} \pm \tfrac{12}{25}\, i$,
-et la question reste ouverte.\footnote{La page écrit $c = \tfrac{16}{25} \pm
+annuler $\delta$, dont les racines sont $\tfrac{16}{25} \pm \tfrac{12}{25}\, i$.
+La réponse, que la page ne donne pas, est oui, car $\delta$ divise $P$ :
+\[
+P(c) = -\tfrac{1}{7776}\, \delta(c)\, (25c^{3} - 12c^{2} - 24c - 16),
+\]
+et la condition $u \neq v$ laisse l'équation $25c^{3} - 12c^{2} - 24c - 16 =
+0$.\footnote{Calcul nôtre, vérifié en Lean (\texttt{delta\_dvd\_P}). L'équation a
+une racine réelle et deux racines conjuguées, une pour chacun des trois arbres
+plans de ce type : celui où le sommet de degré $2$ est au milieu, et les deux,
+images l'un de l'autre dans un miroir, où c'est le sommet de degré $3$. La page écrit $c = \tfrac{16}{25} \pm
 \tfrac{24}{25}\, i$ ; le discriminant de $25c^{2} - 32c + 16$ est $-576 =
 -24^{2}$, et les racines sont $(32 \pm 24i)/50$. Nom nôtre pour ces
 polynômes : « polynômes de Chebyshev généralisés » ou de Shabat (G.~Shabat
@@ -2003,7 +2020,8 @@ l'unicité ? Grothendieck le croit, « grâce à la théorie de la représentati
 conforme », au moins pour les cartes finies. Il affirme ensuite que les seuls
 autres cas à écarter sont les cartes de l'« orange » d'ordre $n$ (deux pôles,
 $n$ méridiens), et que pour $n \geqslant 2$ celles-ci n'ont pas d'automorphisme
-holomorphe non trivial. Ce dernier point est faux : $z \mapsto az$, $a > 0$,
+holomorphe non trivial. Ce dernier point est faux (vérifié en Lean,
+\texttt{p130\_orange\_fails}) : $z \mapsto az$, $a > 0$,
 préserve chaque méridien et chaque fuseau de l'orange de pôles $0$ et $\infty$,
 quel que soit $n$ --- le cas II) est l'orange d'ordre $2$. La conclusion de la
 page subsiste néanmoins : \emph{si l'on se donne de plus $\varphi^{-1}(\infty)$,
