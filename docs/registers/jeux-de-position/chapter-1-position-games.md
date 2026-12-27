@@ -9,7 +9,7 @@ Lean: `Grothendieck/Combinatorics/Folder68Games.lean`,
 `Grothendieck/RingTheory/Folder68Exponentials.lean` (GAP #362, this register) and
 `Grothendieck/Combinatorics/Folder68Arrangements.lean` (GAP #427, #451, #454, #458, #462, #467, #469, #471, pp. 18–21),
 `Grothendieck/AlgebraicTopology/Folder68.lean` (pp. 49, 51, written before this register for the
-finding `68-orientation-stokes-axioms`; GAP #456, #476, #481). The Literature check
+finding `68-orientation-stokes-axioms`; GAP #456, #476, #481, #485). The Literature check
 `Literature/AlgebraicTopology/Alderliefste2612_00472CosetGradings.lean`, on an AI-produced paper
 checked by no person, tags pp. 16, 18 and 20. Issues #304 (folder 68) and #365, method of #203
 and #235; the review's answers are in GAP #393; step 3 in GAP #427.
@@ -248,7 +248,7 @@ and signs) and the axioms of p. 55 are not formalised.
 | 68.73 | 47 | Jeux à `N` joueurs: `C`, `J`, `j : C → J`, `σ : C → 𝔓(C)`, `x₀`, `C₀`; parties; « jeux circulaires » 1)–3) |  | — | not formalised | Definitions; no winning condition is given. |
 | 68.74 | 47 | NB: `ρ` is unique if every player has the move at some position with a successor |  | `page47` | proved | `page47` is the general case of the NB; its first case (« `∀ x`, `σ(x) ≠ ∅` ») is one of it given 1) (`j` surjective), which the NB, written between 2) and 3), presupposes. |
 | 68.75 | 49 | Lemme 1: `φ : P → Q` between sets of cardinal 2: bijective ⇔ injective ⇔ surjective ⇔ non-constant ⇔ commutes with `ℤ/2` ⇔ `φ(x') = a_Q φ(x)` |  | `page49_lemma1` | proved | GAP #481: a)–f) equivalent, with `a_P` the other element (`other`). Elementary. |
-| 68.76 | 49 | Lemme 2: `φ : P × Q → R` factors through an isomorphism `P ∧ Q ≃ R` iff `φ_x` is an isomorphism and `φ_{x'} = a_R φ_x` |  | — | not formalised |  |
+| 68.76 | 49 | Lemme 2: `φ : P × Q → R` factors through an isomorphism `P ∧ Q ≃ R` iff `φ_x` is an isomorphism and `φ_{x'} = a_R φ_x` |  | `page49_lemma2`, `wedgeRel` | proved | GAP #485: `P ∧ Q` the quotient of `P × Q` by `(u, v) ∼ (a u, a v)`. |
 | 68.77 | 49 | theory of orientation: a) `Ω`, b) `Ω(0) ≃ {±1}`, c) Stokes maps; Axioms 1) `St` bijective, « Cor. » `card Ω(V) = 2`; 2) `St_{V''} = a ∘ St_{V'}` |  | `Theory`, `PreTheory`, `PreTheory.card`, `PreTheory.toTheory` | proved | The « Cor. » is proved (`PreTheory.card`, GAP #456): for the axioms as written (`PreTheory`, without `card`), `card Ω(V) = 2` follows from b) and 1) by induction on the dimension through Stokes. `Theory`, which takes `card Ω(V) = 2` as an axiom (the form of the « Axiomes équivalents »), is therefore the page's notion (`PreTheory.toTheory`). A model is built in GAP #476 (`Model.theory`, 68.82), so 68.80–68.84 are not vacuous. The page writes `St_V` for `St_{V'}`. |
 | 68.78 | 49 | Axiomes équivalents: 1) `card Ω(V) = 2`, 2) `Ω(W, V) ∧ Ω(V) ≃ Ω(W)`, functorial |  | — | not formalised | The index of `Dem` is read under an erasure. |
 | 68.79 | 49 | morphism of theories: natural `φ : Ω → Ω'` compatible with b) and c) |  | `Hom` | not formalised | A definition, set up as `Hom`; nothing to prove. |
