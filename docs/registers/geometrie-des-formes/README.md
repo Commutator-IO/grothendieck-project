@@ -65,7 +65,7 @@ Totals, recomputed from the nine status tables by [`scripts/check_register.py`](
 | Folder | proved | corrected | refuted | partial | not formalised | ready | gap | suspect | Total |
 |---|---|---|---|---|---|---|---|---|---|
 | 156-1 | 3 | · | · | 3 | · | · | · | · | 6 |
-| 156-2 | 1 | 1 | 1 | 1 | · | · | · | · | 4 |
+| 156-2 | 2 | 1 | 1 | · | · | · | · | · | 4 |
 | 156-3 | 7 | 2 | · | · | 1 | · | · | · | 10 |
 | 156-4 | 15 | 13 | 4 | 2 | 11 | · | · | · | 45 |
 | 156-5 | 15 | 1 | 1 | 1 | 2 | · | · | · | 20 |
@@ -73,7 +73,7 @@ Totals, recomputed from the nine status tables by [`scripts/check_register.py`](
 | 156-7 | 43 | 7 | 4 | 1 | 6 | · | · | · | 61 |
 | 156-8 | 34 | 1 | · | 1 | · | · | · | · | 36 |
 | 156-9 | 25 | 5 | 1 | · | · | · | · | · | 31 |
-| **Total** | **178** | **32** | **11** | **9** | **22** | **·** | **·** | **·** | **252** |
+| **Total** | **179** | **32** | **11** | **8** | **22** | **·** | **·** | **·** | **252** |
 
 The register had 168 rows: the 165 of the inventory and 8.20a–c, added by #207. Row 8.25a
 (156-8, p. 112, a lemma on supports missing from the inventory) was added by #220, hence 169.

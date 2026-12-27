@@ -10,7 +10,8 @@ Lean: `Grothendieck/NumberTheory/Folder78.lean` (pp. 84–113, before this regis
 GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Folder78Flags.lean` (pp. 2–11, GAP #419,
 #423), `Folder78Invariants.lean` (pp. 65–73, GAP #419, #423), `Folder78Contours.lean` (pp. 54–61,
 GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455),
-`Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472);
+`Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472), `Folder78Psi.lean`
+(pp. 12–15, 34–36, 42–44, GAP #482);
 `Grothendieck/Geometry/Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -160,16 +161,16 @@ Status: *proved*. From Cor 2 (#423): if `P ≅ P'`, for flags `r` of `P` and `r'
 Status: *proved*. Answered on pp. 111–112: in the frame `(s, us, u⁻¹s)` of any vertex, a finite unimodular regular polygon has the vertices `s_n = u_αⁿ(0, 0) = (F_nF_{n+1}(α), F_{n−1}F_n(α))` (`IsRegular.unimodular_vertex`, GAP #455); the others are the improper `2p`-gons (78.3).
 
 **78.18 — (1)–(5) (p. 12–13).** `P` gives `Γ ⊂ Aff(E)`, `Γ ≅ D_n`, `S` an orbit; `Γ` does not determine `ω` (`ω` and `ω^(r)`, `(r, n) = 1`, have the same group).
-**Lean:** none.
-Status: *ready*. Combinatorial; see (27), row 78.41.
+**Lean:** `Grothendieck.Folder78Psi.page12`, `Grothendieck.Folder78Psi.page13`, `Grothendieck.Folder78Psi.autEquiv`, `Grothendieck.Folder78Psi.affEquiv`.
+Status: *proved*. GAP #482: for a regular `n`-gon, the affinities inducing an automorphism of `(S, ω)` form a subgroup `Γ ⊂ Aff(E)` (`affGroup`), isomorphic to `Aut(S, ω)` by restriction (`affEquiv`) and to `D_n` (`autEquiv`, `u ↦ r 1`, a reflection fixing a vertex `↦ sr 0`; not canonical); `S` is an orbit (`page12`); `ω^(r)`, `(r, n) = 1`, has the same group, and `ω^(r) ≠ ω` unless `r ≡ ±1` (`page13`).
 
 **78.19 — (6)–(9) (p. 13–14).** Conditions (6)–(9) on `(Γ, ω, S)` suffice to recover a regular polygon.
 **Lean:** none.
 Status: *ready*. His justification is partly illegible; the reading gives the argument.
 
 **78.20 — (10) (p. 15).** `S` is a `Γ`-orbit iff some `σ_{s₀} ≠ 1` in `Γ` fixes `s₀`; it is unique a posteriori.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Psi.orbit_iff`.
+Status: *proved*. GAP #482: for `Γ⁰ = ⟨u⟩` of index `2` in `Γ`, the elements outside `Γ⁰` inverting `u` ((6)), and `S = Γ⁰s₀` a `Γ⁰`-torsor ((8), c')), `S` is `Γ`-stable iff some `σ ≠ 1` of `Γ` fixes `s₀`, and such a `σ` is unique (`orbit_iff`); for an abstract action of `Γ`.
 
 **78.21 — Prop 2 (p. 16).** A pinned regular `n`-gon in `E` is a pair `(φ, s₀)`, `φ : D_n → Aff(E)`, `σ s₀ = s₀`, `s₀, us₀, u²s₀` not aligned, `φ` faithful, `u` unimodular. *Assumes:* `n ≥ 3`.
 **Lean:** none.
@@ -249,12 +250,12 @@ Mathlib: `zpow_mul`.
 Status: *proved*. `(u^{r'})^r = u^{rr'}`. Book IV labels this part b), inserted.
 
 **78.40 — Remarque (p. 34–35).** An oriented `n`-polygon structure is a `ℤ_n`-torsor structure; `(ℤ/n)*` acts freely on `Polor(S)`.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Psi.torsor_of_circular`, `Grothendieck.Folder78Psi.circular_of_torsor`, `Grothendieck.Folder78Psi.polor_free`.
+Status: *proved*. GAP #482: `k ↦ uᵏ` makes `S` a `ℤ/n`-torsor, `n = card S` (`torsor_of_circular`), and conversely a simply transitive action of `ℤ/n`, `n ≥ 2`, comes from the circular permutation `1 +ᵥ ·` (`circular_of_torsor`); `uʳ = u` iff `r ≡ 1 (mod n)` (`polor_free`).
 
 **78.41 — (26), (27) (p. 35–36).** `Ψ_r(P)` is again a regular `n`-gon; `Aut(Π) = Aut(Ψ_r(Π))` in `𝔖_S`; `Ψ_n` acts freely on `Polreg_n(E)`. *Assumes:* `(r, n) = 1`.
-**Lean:** none.
-Status: *ready*.
+**Lean:** `Grothendieck.Folder78Psi.IsRegular.psi`, `Grothendieck.Folder78Psi.mem_omega_pow_iff`, `Grothendieck.Folder78Psi.omega_zpow_eq_iff`.
+Status: *proved*. GAP #482: for `(r, n) = 1`, `(E, S, Ψ_r(ω))` is a regular polygon with the same embedding (`IsRegular.psi`), `g` normalises `ω` iff it normalises `Ψ_r(ω)` (`mem_omega_pow_iff`), and `Ψ_r(ω) = ω` iff `r ≡ ±1 (mod n)` (`omega_zpow_eq_iff`).
 
 **78.42 — Question (p. 36–37).** Can `P ≅ Ψ_r(P)` for `r ≠ ±1`? Iff `Ψ_r(α) = α`; never if `(n, p) = 1`; if `p ∣ n` (`n = p` or `2p`) the `n`-gons are « non isom. » (ours) / « isom. » (Book IV).
 **Lean:** none.
@@ -273,16 +274,16 @@ Status: *not formalised*. No such category in Lean.
 Status: *reading to check*. « d'ordre 2n » is true; « d'indice deux » would hold only for `φ(n) = 4`. The facsimile leans to « d'ordre 2n ».
 
 **78.46 — « Vérifier » (p. 42).** A regular system of `n` vertices is an orbit of `(ℤ/n)*/{±1}` on the regular `n`-gons of `E`. NB beside it: `Aff(S, Z)` has other automorphisms than those of `Aff^±(S, Z)` unless `φ(n) = 2`, i.e. `n = 3, 4, 6`.
-**Lean:** none.
-Status: *ready*. His margin « Vérifier » (Book IV: « Question à élucider »). The NB is true (`(ℤ/n)* = {±1}` exactly for `n = 3, 4, 6` when `n ≥ 3`), not counted apart.
+**Lean:** `Grothendieck.Folder78Psi.same_group_iff`, `Grothendieck.Folder78Psi.IsRegular.of_zpowers_eq`.
+Status: *proved*. GAP #482: the polygon structures `ω'` on `S` with the same cyclic group `Z = ⟨u⟩` are the `Ψ_r(ω)`, `(r, n) = 1` (`same_group_iff`), all regular when one is (`IsRegular.of_zpowers_eq`), and `(ℤ/n)*/{±1}` acts freely (78.41): a regular system of `n` vertices is an orbit. The NB is true (`(ℤ/n)* = {±1}` exactly for `n = 3, 4, 6` when `n ≥ 3`), not counted apart.
 
 **78.47 — stabiliser of `S` (p. 43).** The stabiliser `G` of the set `S` in `Aff(E)` is `Aut(E, S, ω)`, except for `α = 2` or `α = −2`, where, `G` seen as a group of permutations of `S`, it is `Aff(S, Z)` (margin « vérifier ! »).
 **Lean:** `Grothendieck.Folder78Polygons.page43_check`, `Grothendieck.Folder78Polygons.page43_strip`.
 Status: *partial*. For `α ≠ ±2` true by the reading's argument, not in Lean. For `α = 2`, `page43_check` is evidence for the exception: for the parabola `5`-gon over `𝔽₅`, `s_m ↦ s_{2m}` is affine, in `Aff(S, Z)` and not in `D₅`; that the whole `Aff(S, Z)` (the affine group of `𝔽_p` acting on the parabola) is induced is by hand. For `α = −2` his check fails: `page43_strip`, for the hexagon over `𝔽₃` the shear `(x, y) ↦ (2x + y, −x)` preserves `S` and is not in `Aff(S, Z)`; for every odd `p`, `S` is the `2p` points of two parallel `𝔽_p`-lines and the stabiliser induces a group of order `2p²(p − 1)`, against `2p(p − 1)` for `Aff(S, Z)` (by hand). Not called false: he flagged it.
 
 **78.48 — `Z` from `Aff^±(S)` (p. 43–44).** `Z` is the largest cyclic normal subgroup `≠ G` of `G = Aff^±(S)`: the normal subgroup generated by `σ ∉ Z` contains `u²` (`u` a generator of `Z`), so is `G` if `n` is odd and otherwise `{±1}·ℤ/n'`, `n' = n/2`; it is not cyclic.
-**Lean:** none.
-Status: *ready*. The facsimile (top lines of p. 44) and Book IV (scan 045) show « égal à G » and « si n impair, et sinon » inserted: the page treats `n` odd itself, and the statement is right as written (for `n ≥ 4` even the normal closure of a reflection is dihedral of order `n`). Our transcription leaves these words unread (`review/transcriptions.md`). A statement on `D_n`, within reach of Mathlib's `DihedralGroup`; not done.
+**Lean:** `Grothendieck.Folder78Psi.le_rotations`, `Grothendieck.Folder78Psi.normalClosure_sr`, `Grothendieck.Folder78Psi.normalClosure_sr_odd`, `Grothendieck.Folder78Psi.normalClosure_sr_even`, `Grothendieck.Folder78Psi.normalClosure_sr_eq_top_iff`.
+Status: *proved*. On mathlib's `DihedralGroup n`, `n ≥ 3` (GAP #482; `autEquiv` identifies `Aut(S, ω)` with it): every cyclic normal subgroup consists of rotations (`le_rotations`), so `Z` is the largest; the normal subgroup generated by a reflection contains `u²` and is not cyclic (`normalClosure_sr`), is `D_n` iff `n` is odd (`normalClosure_sr_eq_top_iff`), and for `n` even misses `u` (`normalClosure_sr_even`, by the parity character). The facsimile and Book IV show « égal à G » and « si n impair, et sinon » inserted; our transcription leaves them unread (`review/transcriptions.md`).
 
 **78.49 — « sauf erreur » (p. 44).** The quasi-polygonal structure of a regular system of vertices is unique.
 **Lean:** none.
@@ -649,9 +650,9 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.15 | 11 | Cor 2 |  | `Grothendieck.Folder78Flags.cor2` | proved | Formal from Prop 1 and the uniqueness of extensions (#423): for `P` regular (`IsRegular`), `P ≅ P'` and a flag `r` of `P`, `θ ↦ θ(r)` is a bijection from `Isom(P, P')` (affine isomorphisms with the bijection they induce on the vertices, `Iso`) onto the flags of `P'`. |
 | 78.16 | 11 | Scholie |  | `Grothendieck.Folder78Flags.scholie` | proved | From Cor 2 (#423): if `P ≅ P'`, for flags `r` of `P` and `r'` of `P'` there is exactly one isomorphism carrying `r` to `r'`. That the classes of pinned and unpinned polygons correspond is immediate and not stated apart. |
 | 78.17 | 11 | NB, question |  | `Grothendieck.Folder78.vertex`, `Grothendieck.Folder78.u_zpow_apply`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex` | proved | Every finite unimodular regular polygon has `s_n = (F_nF_{n+1}(α), F_{n−1}F_n(α))` in the frame of a vertex (#455). |
-| 78.18 | 12–13 | (1)–(5) |  | — | ready | Combinatorial; see (27), row 78.41. |
+| 78.18 | 12–13 | (1)–(5) |  | `Grothendieck.Folder78Psi.page12`, `Grothendieck.Folder78Psi.page13`, `Grothendieck.Folder78Psi.autEquiv`, `Grothendieck.Folder78Psi.affEquiv` | proved | `Γ ≅ Aut(S, ω) ≅ D_n`, `S` an orbit, same group for `ω^(r)` (#482). |
 | 78.19 | 13–14 | (6)–(9) |  | — | ready | His justification is partly illegible; the reading gives the argument. |
-| 78.20 | 15 | (10) |  | — | ready |  |
+| 78.20 | 15 | (10) |  | `Grothendieck.Folder78Psi.orbit_iff` | proved | `orbit_iff` (#482), with uniqueness. |
 | 78.21 | 16 | Prop 2 | `n ≥ 3` | — | ready | A restatement of the definitions. |
 | 78.22 | 16–17 | « on verra » |  | `Grothendieck.Folder78Polygons.fixed_σ0_iff`, `Grothendieck.Folder78Polygons.fixed_σ1_iff`, `Grothendieck.Folder78Polygons.existsUnique_centre_iff` | partial | In the universal coordinates: the lines `2x − αy = 1` and `x = y`; the torsor statement is not in Lean. |
 | 78.23 | 18–19 | Prop 3 | `σ, σ'` reflections, distinct lines | `Grothendieck.Folder78Polygons.existsUnique_centre_iff`, `Grothendieck.Folder78Polygons.fixed_σ0_σ1_iff_fixed_u`, `Grothendieck.Folder78Realisations.IsRegular.unimodular_vertex`, `Grothendieck.Folder78Programme.prop3_centre`, `Grothendieck.Folder78Programme.prop3_parallel`, `Grothendieck.Folder78Programme.prop3_torsor` | proved | For every unimodular realisation (#472): `k*` (homotheties of centre `c`) if `α ≠ 2`, translations `T` if `α = 2`, `D*_σ` a torsor; by computation in coordinates. |
@@ -671,15 +672,15 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.37 | 33 | Prop 6 a) |  | `Grothendieck.Folder78Polygons.prop6a_fails`, `Grothendieck.Folder78Polygons.transitive_int_iff`, `Grothendieck.Folder78Polygons.transitive_zmod_iff` | corrected | False for `S` infinite: `r = ±1` works. |
 | 78.38 | 33 | Prop 6 b) |  | `Grothendieck.Folder78Polygons.prop6b` | proved | His proof is the paragraph marked (c), which is c) in Book IV's labelling. |
 | 78.39 | 33 | Prop 6 c) |  | Mathlib: `zpow_mul` | proved | `(u^{r'})^r = u^{rr'}`. |
-| 78.40 | 34–35 | Remarque |  | — | ready |  |
-| 78.41 | 35–36 | (26), (27) | `(r, n) = 1` | — | ready |  |
+| 78.40 | 34–35 | Remarque |  | `Grothendieck.Folder78Psi.torsor_of_circular`, `Grothendieck.Folder78Psi.circular_of_torsor`, `Grothendieck.Folder78Psi.polor_free` | proved | `torsor_of_circular`, `circular_of_torsor`, `polor_free` (#482). |
+| 78.41 | 35–36 | (26), (27) | `(r, n) = 1` | `Grothendieck.Folder78Psi.IsRegular.psi`, `Grothendieck.Folder78Psi.mem_omega_pow_iff`, `Grothendieck.Folder78Psi.omega_zpow_eq_iff` | proved | `IsRegular.psi`, `mem_omega_pow_iff`, `omega_zpow_eq_iff` (#482). |
 | 78.42 | 36–37 | Question |  | — | reading to check | The two transcriptions differ on « non »; Book IV's « isom. |
 | 78.43 | 37–39 | étoilage of `D_∞` |  | — | not formalised | Question left open on the page. |
 | 78.44 | 40–41 | quasi-polygons |  | — | not formalised | No such category in Lean. |
 | 78.45 | 41 | `Aff(S)` |  | — | reading to check | « d'ordre 2n » is true; « d'indice deux » would hold only for `φ(n) = 4`. |
-| 78.46 | 42 | « Vérifier » |  | — | ready | His margin « Vérifier » (Book IV: « Question à élucider »). |
+| 78.46 | 42 | « Vérifier » |  | `Grothendieck.Folder78Psi.same_group_iff`, `Grothendieck.Folder78Psi.IsRegular.of_zpowers_eq` | proved | `same_group_iff`, `IsRegular.of_zpowers_eq` (#482); the NB not counted apart. |
 | 78.47 | 43 | stabiliser of `S` |  | `Grothendieck.Folder78Polygons.page43_check`, `Grothendieck.Folder78Polygons.page43_strip` | partial | The page excepts `α = ±2`: evidence for `α = 2` (`page43_check`); for `α = −2` his flagged check fails (`page43_strip`), not called false. |
-| 78.48 | 43–44 | `Z` from `Aff^±(S)` |  | — | ready | The facsimile and Book IV show « égal à G si n impair » inserted: the page treats `n` odd and is right as written. |
+| 78.48 | 43–44 | `Z` from `Aff^±(S)` |  | `Grothendieck.Folder78Psi.le_rotations`, `Grothendieck.Folder78Psi.normalClosure_sr`, `Grothendieck.Folder78Psi.normalClosure_sr_odd`, `Grothendieck.Folder78Psi.normalClosure_sr_even`, `Grothendieck.Folder78Psi.normalClosure_sr_eq_top_iff` | proved | `le_rotations`, `normalClosure_sr*` (#482): as written, with the insertions of the facsimile. |
 | 78.49 | 44 | « sauf erreur » |  | — | gap | The case of `Aff(S)` is left (« faire dém… »); the reading completes it. |
 | 78.50 | 44–45 | Principe, Prop 7 |  | — | not formalised | As finally written (facsimile, Book IV) 2) asks `σ` to invert `Z` and fix a point of `S`, and the statement is true; *suspect* withdrawn. |
 | 78.51 | 45 | Remarque |  | `Grothendieck.Folder78Polygons.page43_check` | partial | An extra symmetry beyond `D_n` exists for the parabola `5`-gon; the full `Aff(S)` not shown. |
