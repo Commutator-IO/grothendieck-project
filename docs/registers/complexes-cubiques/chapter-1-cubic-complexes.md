@@ -109,7 +109,8 @@ The claim of p. 18 stops at « c) » (74.14). On the 27 lines, the counts of p. 
 proved, and the 72 bases (74.21, `card_bases`) and 120 pavés (74.17, `card_paves`) are counted by
 double counting against the triads (#349 step 3), as are the 36 double-sixes (`card_bibases`), the
 120 hexagons of triads (`card_hexagons`) and the 40 trihexagons (`card_trihexagons`). The
-stabilisers of a triad and of a pavé have orders 72 and 432 (74.16–74.17).
+stabilisers of a triad and of a pavé have orders 72 and 432 (74.16–74.17); that of a triad is
+`𝔖₃ × 𝔖₃ × 𝔖₂` (74.16, `page25_triad_struct`).
 The root computations of pp. 26–27 are read with doubt (74.18–74.19).
 
 ### IV–V. Central extensions; pentagons (pp. 32–44): 74.24–74.37
@@ -237,7 +238,7 @@ passages of pp. 108–110, p. 112, the « corollaire plus fort » of p. 114.
 | 74.13 | 15 | box `((bz)(xb))c = b((zx)(bc))`, from `(ab)c = 1`, `(xy)z = 1` |  | — | not formalised | Very overwritten page in two inks. At `z = 1` it is the left Moufang identity (the reading's remark); loops are not set up. |
 | 74.14 | 18 | graph on `S = {e} ⊔ Y ⊔ ∐ X_λ` from a group `V`, `I ⊂ V`, quotients `V_λ`; « Je dis qu'il n'y a que les cas » a) `V ≃ 𝔽₂^{r+1}`, `r ∈ {0, 1, 2}`, b) `I` a basis, c) (empty) |  | — | not formalised | Asserted without proof; the list stops at « c) »; « i ∈ V_λ » for `I_λ` (transcription's doubt). Not set up. |
 | 74.15 | 20 | for a triad `ξ₁ξ₂ξ₃` of the 27: 6 points linked to none, 6 to exactly two, 9 to exactly one (and three more) | the cubic graph | `Grothendieck.Folder74Lines.page64` | proved | The same counts as p. 64 (74.66); the second line of the page is partly illegible. |
-| 74.16 | 25, 66 | 720 triads (« 3-baies »), stabiliser `𝔖₃ × 𝔖₃ × 𝔖₂` of order 72 | the cubic graph | `Grothendieck.Folder74Lines.card_triads`, `Grothendieck.Folder74Orders.page25_triad` | partial | The number 720 and the order 72 of the stabiliser (GAP #407) are proved; its structure `𝔖₃ × 𝔖₃ × 𝔖₂` is not. |
+| 74.16 | 25, 66 | 720 triads (« 3-baies »), stabiliser `𝔖₃ × 𝔖₃ × 𝔖₂` of order 72 | the cubic graph | `Grothendieck.Folder74Lines.card_triads`, `Grothendieck.Folder74Orders.page25_triad`, `Grothendieck.Folder74Groups.page25_triad_struct` | proved | The number 720 and the order 72 of the stabiliser (GAP #407); its structure `𝔖₃ × 𝔖₃ × 𝔖₂`, the permutations of `τ` and of `τ̄` and whether the two triads next to `τ` in its hexagon are exchanged (GAP #464). |
 | 74.17 | 25 | the 720 triads group into 120 hexagons, which group by threes into 40 « trihexagones »; grids `3 × 3` with stabiliser of order 432, 120 of them; systems of 9 bitriades | the cubic graph | `Grothendieck.Folder74Counts.card_paves`, `Grothendieck.Folder74Hexagons.card_hexagons`, `Grothendieck.Folder74Hexagons.card_trihexagons`, `Grothendieck.Folder74Orders.page25_pave` | partial | The 120 grids `3 × 3`, the 120 hexagons, the 40 trihexagons (each pavé, hence each hexagon, in exactly one; GAP #403) and the order 432 of the stabiliser of a grid (GAP #407). The structure of the stabiliser and the systems of 9 bitriades are not in Lean. |
 | 74.18 | 26 | `r₆ = η − ξ₁ − ξ₂ − ξ₃`, `r₀ = 2η − ξ`, `(2η − ξ)·ξ_j = 2`; `𝔖₃ × 𝔖₃ × 𝔖₃ ⊂ W` | Picard lattice of the cubic surface | — | not formalised | With the intersection form of folder 69 the product is `1` (the reading); the letters `η`, `ξ` are uncertain. Picard lattices are not set up. |
 | 74.19 | 27 | the hexagon of roots; `r₄₅₆ = 3(r₁ + r₂ + r₃) + 2r₄ + r₅ + r₆`; `r₁, r₂, r₄, r₅, r₀, r₆` generate a subgroup « d'indice 3 » in `W`; the diagram `E₆` |  | — | reading to check | Coefficients read with doubt (the reading has `r₁ + 2r₂ + 3r₃ + 2r₄ + r₅ + r₆`, and index 3 for the lattice, not in `W`); not formalised. |
