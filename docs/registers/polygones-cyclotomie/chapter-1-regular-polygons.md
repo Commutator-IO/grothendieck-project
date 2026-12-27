@@ -114,12 +114,12 @@ Status: *not formalised*. Proved by the conic argument of pp. 101–105 (rows 78
 Status: *proved*. The definition of p. 2 is `Folder78Flags.IsRegular` (#423). Uniqueness of the extensions ⟺ `S` spans `E` affinely, for any affine space and any `S` with two distinct points (`unique_iff_affineSpan`; a transvection fixing `S` otherwise); three consecutive vertices of a regular polygon are not aligned (`IsRegular.not_collinear`), by his argument: otherwise the line `s₀s₁` is stable under `u`, so it contains every vertex. That three non-aligned points span a plane is immediate and not stated apart.
 
 **78.6 — `P_ζ` (p. 6).** `E = ℂ`, `ζ` primitive `n`-th root, `s_i = ζ^i`, `σz = z̄`, `uz = ζz`: a regular `n`-gon `P_ζ`. *Assumes:* `n ≥ 3`.
-**Lean:** none.
-Status: *not formalised*. No regular polygon in Lean; the universal model of p. 83 covers it (α = 2 cos(2π/n)).
+**Lean:** `Grothendieck.Folder78Complex.page6`.
+Status: *proved*. GAP #527: `ℂ` as a real affine plane, `ζ` primitive, `n ≥ 3`. The `ζ^j`, `j ∈ ℤ/n`, form a regular `n`-gon (`Folder78Flags.IsRegular`), with `z ↦ ζz` inducing `j ↦ j + 1` and `z ↦ z̄` inducing `j ↦ −j` (through `Folder78Pinned.isRegular`).
 
 **78.7 — a) (p. 6).** `P_ζ ≅ P_ζ'` iff `ζ' = ζ^{±1}` iff `α(ζ) = α(ζ')`.
-**Lean:** none.
-Status: *not formalised*. « On vérifiera aisément »; it follows from p. 83 (realisations ↔ α).
+**Lean:** `Grothendieck.Folder78Complex.page6_iso`, `Grothendieck.Folder78Complex.add_inv_eq_add_inv_iff`.
+Status: *proved*. « On vérifiera aisément ». GAP #527: `P_ζ ≅ P_ζ'` as polygons (`Folder78Flags.Iso`) iff `ζ' = ζ^{±1}` (`page6_iso`). For ⇒, the relation `d_{j+1} − α d_j + d_{j−1} = 0` between the sides is carried by the linear part. `ζ' = ζ^{±1}` iff `α(ζ) = α(ζ')` (`add_inv_eq_add_inv_iff`).
 
 **78.8 — b) (p. 6).** Every regular polygon in a real affine plane is isomorphic to some `P_ζ`.
 **Lean:** none.
@@ -639,8 +639,8 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.3 | 3 | exception |  | `Grothendieck.Folder78.imp_orderOf`, `Grothendieck.Folder78.imp_linPart_det`, `Grothendieck.Folder78.imp_vertex_eq_iff`, `Grothendieck.Folder78Polygons.prop82`, `Grothendieck.Folder78Realisations.IsRegular.card_of_not_unimodular` | proved | « sauf » checked on the facsimile by a reader (#35). Non-unimodular ⇒ `2p` vertices, `p` odd (#455). |
 | 78.4 | 3–4 | NB, propre |  | — | not formalised | Proved by the conic argument of pp. |
 | 78.5 | 4 | Δ |  | `Grothendieck.Folder78Flags.unique_iff_affineSpan`, `Grothendieck.Folder78Flags.IsRegular.affineSpan_eq_top`, `Grothendieck.Folder78Flags.IsRegular.not_collinear`, `Grothendieck.Folder78.affine_eq_of_frame` | proved | The definition of p. 2 is `Folder78Flags.IsRegular` (#423). Uniqueness of the extensions ⟺ `S` spans `E` affinely, for any affine space and any `S` with two distinct points (`unique_iff_affineSpan`; a transvection fixing `S` otherwise); three consecutive vertices of a regular polygon are not aligned (`IsRegular.not_collinear`), by his argument: otherwise the line `s₀s₁` is stable under `u`, so it contains every vertex. That three non-aligned points span a plane is immediate and not stated apart. |
-| 78.6 | 6 | `P_ζ` | `n ≥ 3` | — | not formalised | No regular polygon in Lean; the universal model of p. |
-| 78.7 | 6 | a) |  | — | not formalised | « On vérifiera aisément »; it follows from p. |
+| 78.6 | 6 | `P_ζ` | `n ≥ 3` | `Grothendieck.Folder78Complex.page6` | proved | `P_ζ` is a regular `n`-gon of the real plane `ℂ` (#527). |
+| 78.7 | 6 | a) |  | `Grothendieck.Folder78Complex.page6_iso`, `Grothendieck.Folder78Complex.add_inv_eq_add_inv_iff` | proved | `P_ζ ≅ P_ζ'` iff `ζ' = ζ^{±1}` iff `α(ζ) = α(ζ')` (#527). |
 | 78.8 | 6 | b) |  | — | not formalised | Needs the classification by α (pp. |
 | 78.9 | 7 | classes |  | `Grothendieck.Folder78Polygons.page7_neg_one` | refuted | The class of `−1` must be removed too: its powers give two points. |
 | 78.10 | 7 | four vertices |  | `Grothendieck.Folder78Polygons.four_consecutive` | proved | In any field, `ζ ≠ 0`; his computation. |
