@@ -114,6 +114,7 @@
 %   points in ten orbits; the page's 542 keeps one of the two real orbits at the tetrahedral node).
 % Revised: Fable 5.2 (claude-fable-5-2), 2026-11-28 — pp. 40, 58: follows the revised transcription (#145).
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-12-04 — pp. 32, 54, 55: follows the revised transcription (#145).
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — pp. 58-59: the footnote on the gluing brought up to date with the Lean file (the circle and the case r = 0 are proved there).
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1412,8 +1413,8 @@ anti-isomorphisme des torseurs $R_a$ et $R_{a'}$ sous $\mathbb{Z}/r$,
 c'est-à-dire un élément de $R_a \wedge_{\mathbb{Z}/r} R_{a'}$. Le recollement
 est alors bien déterminé : les homéomorphismes renversant l'orientation qui
 réalisent un anti-isomorphisme donné $R_a \to R_{a'}$ forment un espace
-contractile\footnote{Vérifié en Lean, dans \texttt{lean/Grothendieck/Combinatorics/Folder148.lean}
-: l'énoncé tient, et plus généralement, les repères étant en position
+contractile\footnote{Vérifié en Lean, dans le dépôt GrothendieckArchivesProofs,
+\texttt{Grothendieck/Combinatorics/Folder148.lean} : l'énoncé tient, et plus généralement, les repères étant en position
 quelconque. On travaille sur les relèvements à $\mathbb{R}$, les applications
 continues strictement décroissantes $F$ avec $F(x+1) = F(x) - 1$ qui envoient
 les repères de $C_a$ sur ceux de $C_{a'}$ selon $k \mapsto c - k$, munies de la
@@ -1424,10 +1425,16 @@ topologie compacte-ouverte. Leur espace est non vide
 $F$ est un homéomorphisme de $\mathbb{R}$ (\texttt{toHomeomorph}). Tout
 anti-isomorphisme de torseurs sous $\mathbb{Z}/r$ est $x \mapsto c - x$
 (\texttt{antiIso\_eq}), et toute application strictement décroissante qui envoie
-repères sur repères en induit un (\texttt{exists\_antiIso}). Ne sont pas
-formalisés : le passage des relèvements normalisés aux homéomorphismes du cercle
-lui-même, le cas $r = 0$ (type d'homotopie du cercle, ambiguïté d'un twist de
-Dehn) et le groupoïde.}, alors que sans repères ils forment un espace qui a le type
+repères sur repères en induit un (\texttt{exists\_antiIso}). Par passage au
+quotient, ces $F$ donnent exactement les homéomorphismes du cercle renversant
+l'orientation qui réalisent l'anti-isomorphisme
+(\texttt{gluingsHomeomorph}), et l'espace de ceux-ci est donc contractile
+(\texttt{contractibleSpace\_circleGluings}). Pour $r = 0$, l'espace des
+homéomorphismes du cercle renversant l'orientation a le type d'homotopie du cercle
+(\texttt{circleReversingHomotopyEquiv}) et son groupe fondamental est $\mathbb{Z}$
+(\texttt{circleReversing\_fundamentalGroup}). Ne sont pas formalisés : que le
+générateur de ce $\mathbb{Z}$ est le twist de Dehn, le passage des applications de
+recollement aux surfaces recollées, et le groupoïde.}, alors que sans repères ils forment un espace qui a le type
 d'homotopie d'un cercle, et le résultat n'est déterminé qu'à twist de Dehn
 près\footnote{Cette justification est la nôtre ; la page énonce les conditions
 sans dire pourquoi elles suffisent.}. Sur les graphes : rattacher deux à deux

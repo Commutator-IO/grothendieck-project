@@ -195,7 +195,7 @@ Lean names are given from `Folder148` on, inside the namespace `Grothendieck`. �
 4. **Tags.** These theorems are tagged pp. 49 and 55–58; the statements are on pp. 58–59 (D, « opérations
    de recollement »), and p. 49 only introduces the torsors `R_a`. The first header of `Folder148.lean` still
    lists as not formalised the passage to the circle and the case `r = 0`, which the second part of the
-   same file proves; the footnote of our reading on this point is late in the same way.
+   same file proves.
 5. **The number of bigons.** 148.76 is *corrected*: the number of the page was read on the facsimile (GAP
    #595) and differs from the sum it stands for by one.
 6. **Doubtful readings.** The sheets of pp. 17–27 and the margins of pp. 1–2, 52 and 63 are partly
