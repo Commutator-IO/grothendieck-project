@@ -361,6 +361,8 @@ const LEAN_POOL: { what: string; folders: string[]; pr: number; state: 'merged' 
   { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folders: ['74'], pr: 1570, state: 'merged' },
   { what: 'TwentySevenLines: the relative positions of trihedral pairs, and the stabiliser of three of them with its orbits', folders: ['74'], pr: 1667, state: 'merged' },
   { what: 'LinearGroupsZModN: the orders of GL(n, ℤ/N) and SL(n, ℤ/N), and the surjectivity of SL(n, ℤ) → SL(n, ℤ/N)', folders: ['79'], pr: 1658, state: 'under review' },
+  { what: 'PeriodicPlaneHomeomorphisms: fixed points and finite groups of homeomorphisms of the plane', folders: ['140-2'], pr: 1712, state: 'under review' },
+  { what: 'GrothendieckTeichmullerGroup: the profinite Grothendieck–Teichmüller group and its pentagon relation', folders: ['140-3', '145'], pr: 1713, state: 'under review' },
   { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folders: ['93'], pr: 1457, state: 'merged' },
   { what: 'CommutativeAlgebraToolkit: Hasse derivatives, semilocal rings, Baer’s criterion for torsion modules and other lemmas', folders: ['2', '21', '42', '44', '79', '93'], pr: 832, state: 'merged' },
   { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folders: ['29'], pr: 1431, state: 'merged' },
