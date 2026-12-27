@@ -12,7 +12,7 @@ GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Fol
 GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455),
 `Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472), `Folder78Psi.lean`
 (pp. 12–15, 34–36, 42–44, GAP #482), `Folder78Pinned.lean` (pp. 13–16, 24, 52, GAP #492),
-`Folder78Table.lean` (p. 120, GAP #498);
+`Folder78Table.lean` (p. 120, GAP #498), `Folder78ContourCat.lean` (pp. 54–55, GAP #501);
 `Grothendieck/Geometry/Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -319,8 +319,8 @@ Status: *not formalised*. Classical Euclidean geometry.
 Status: *partial*. GAP #492: every triangle (type `α = −1`) and every parallelogram (type `α = 0`) of an affine plane is a regular polygon (`triangle_isRegular`, `parallelogram_isRegular`). The recovery of the metric up to homothety and its degenerate cases `α = ±2` (rows 78.96–78.97) are not in Lean.
 
 **78.57 — Prop (p. 55).** Contours ≃ `𝔊₁`-sets on which `σ₀`, `σ₁` act without fixed point and `σ₀x ≠ σ₁x` (« tautologie »).
-**Lean:** `Grothendieck.Folder78Contours.admissible_iff`.
-Status: *partial*. The contours are taken on the `𝔊₁`-set side (#431): `𝔊₁ = D_∞` is mathlib's `DihedralGroup 0`, `σ = σ₁`, `u = σ₁σ₀`, a contour an admissible `𝔊₁`-set (`Admissible`); the page's transcription of the conditions as `Card {x, σx, ux} = 3` is proved (`admissible_iff`). Not formalised: the equivalence of categories itself (contours `(S, A, R)` ⟶ admissible `𝔊₁`-sets), « une tautologie ».
+**Lean:** `Grothendieck.Folder78Contours.admissible_iff`, `Grothendieck.Folder78ContourCat.Contour`, `Grothendieck.Folder78ContourCat.AdmSet`, `Grothendieck.Folder78ContourCat.functor`, `Grothendieck.Folder78ContourCat.prop55`.
+Status: *proved*. The contours are taken on the `𝔊₁`-set side in #431 (`Admissible`, `admissible_iff`: the conditions as `Card {x, σx, ux} = 3`). GAP #501 proves the equivalence of categories itself. `Contour` is `(S, A, R)` with `R ⊂ S × A` and `R → A`, `R → S` of degree 2. Its morphisms (`Contour.Hom`; the page does not define them) are pairs `S → S'`, `A → A'` that respect `R` and are injective on the two flags at a vertex and along an edge, i.e. whose map of flags commutes with `σ₀`, `σ₁`. `AdmSet` is the admissible `𝔊₁`-sets with equivariant maps. `functor` sends `(S, A, R) ↦ R`, and it is faithful, full and essentially surjective (`contourOf`: `S = R/σ₁`, `A = R/σ₀`), hence an equivalence (`prop55`).
 
 **78.58 — Cor (p. 56).** Combinatorial polygons = homogeneous spaces of `D_∞` with no stabiliser containing `σ₀`, `σ₁` or `u`; the stabilisers are the `nℤ`, `2 ≤ n ≤ ∞`.
 **Lean:** `Grothendieck.Folder78Contours.subgroup_iff`, `Grothendieck.Folder78Contours.stabilizer_eq`, `Grothendieck.Folder78Contours.admissible_Pi`.
@@ -690,7 +690,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.54 | 50 | réalisation fidèle |  | — | ready |  |
 | 78.55 | 51 | metric viewpoint |  | — | not formalised | Classical Euclidean geometry. |
 | 78.56 | 52 | choice of definition |  | `Grothendieck.Folder78Pinned.triangle_isRegular`, `Grothendieck.Folder78Pinned.parallelogram_isRegular`, `Grothendieck.Folder78Pinned.IsRegular.map` | partial | Triangles (`α = −1`) and parallelograms (`α = 0`) regular (#492); the metric recovery not in Lean. |
-| 78.57 | 55 | Prop |  | `Grothendieck.Folder78Contours.admissible_iff` | partial | The contours are taken on the `𝔊₁`-set side (#431): `𝔊₁ = D_∞` is mathlib's `DihedralGroup 0`, `σ = σ₁`, `u = σ₁σ₀`, a contour an admissible `𝔊₁`-set (`Admissible`); the page's transcription of the conditions as `Card {x, σx, ux} = 3` is proved (`admissible_iff`). Not formalised: the equivalence of categories itself (contours `(S, A, R)` ⟶ admissible `𝔊₁`-sets), « une tautologie ». |
+| 78.57 | 55 | Prop |  | `Grothendieck.Folder78Contours.admissible_iff`, `Grothendieck.Folder78ContourCat.Contour`, `Grothendieck.Folder78ContourCat.AdmSet`, `Grothendieck.Folder78ContourCat.functor`, `Grothendieck.Folder78ContourCat.prop55` | proved | Equivalence contours ≃ admissible `𝔊₁`-sets (#501); morphisms of contours chosen (not on the page). |
 | 78.58 | 56 | Cor |  | `Grothendieck.Folder78Contours.subgroup_iff`, `Grothendieck.Folder78Contours.stabilizer_eq`, `Grothendieck.Folder78Contours.admissible_Pi` | proved | His proof (conjugates of `u^mσ`). In Lean (#431): the subgroups of `D_∞` no conjugate of which contains `σ`, `u` or `σu` are the `⟨uⁿ⟩`, `n ≠ 1`, `n = 0` standing for `n = ∞` (`subgroup_iff`); every stabiliser of an admissible `𝔊₁`-set is one of them (`stabilizer_eq`), and `Π_n = D_∞/⟨uⁿ⟩` is admissible (`admissible_Pi`). |
 | 78.59 | 57 | Cor 2 |  | `Grothendieck.Folder78Contours.cor2`, `Grothendieck.Folder78Contours.existsUnique_iso`, `Grothendieck.Folder78Contours.stabilizer_normal` | proved | For transitive admissible `𝔊₁`-sets `Π ≅ Π'` and a flag `r` of `Π` (#431): `φ ↦ φ(r)` is a bijection from the equivariant bijections onto the flags of `Π'` (`cor2`). The « théorème sur les espaces homogènes réguliers »: two flags with the same stabiliser are exchanged by a unique isomorphism (`existsUnique_iso`), and the stabilisers are normal (`stabilizer_normal`). |
 | 78.60 | 58 | Cor 3 |  | `Grothendieck.Folder78Contours.cor3` | proved | A polygon with a flag whose stabiliser is `⟨uⁿ⟩` is isomorphic to `Π_n = D_∞/⟨uⁿ⟩` by a unique isomorphism sending the class of `1` to the flag (#431); the `n` of a polygon is read on the stabiliser (78.58). |
