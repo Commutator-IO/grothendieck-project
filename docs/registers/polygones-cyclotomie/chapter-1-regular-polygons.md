@@ -11,7 +11,8 @@ GAP #318), `Folder78Cyclotomic.lean` (pp. 117–128, GAP #312, #419, #423), `Fol
 #423), `Folder78Invariants.lean` (pp. 65–73, GAP #419, #423), `Folder78Contours.lean` (pp. 54–61,
 GAP #431, #441), `Folder78Realisations.lean` (pp. 2–3, 22–33, 80–85, 112, GAP #455),
 `Folder78Programme.lean` (pp. 2–3, 16–19, 29–30, 74–80, 86, GAP #472), `Folder78Psi.lean`
-(pp. 12–15, 34–36, 42–44, GAP #482), `Folder78Pinned.lean` (pp. 13–16, 24, 52, GAP #492);
+(pp. 12–15, 34–36, 42–44, GAP #482), `Folder78Pinned.lean` (pp. 13–16, 24, 52, GAP #492),
+`Folder78Table.lean` (p. 120, GAP #498);
 `Grothendieck/Geometry/Folder85Factorisation.lean` (`Ψ_n`, pp. 115–116); the Literature checks
 `Literature/Geometry/Alderliefste2612_00011RotationOrders.lean` and
 `Alderliefste2612_00011ParameterRings.lean` (pp. 95–124, an AI-produced paper, see § 5).
@@ -559,8 +560,8 @@ Status: *proved*. His induction on `r + n'` (formula (2) corrected in place to a
 Status: *corrected*. False for `p = 2`, `n' = 1`: order `4` (the square, his own p. 95). The four cases are proved over an algebraically closed field (Literature) and carried to any field by `orderOf_u_map`. The proof stops at « une racine de 1 ». The Literature lemmas assume `n ≥ 3`; the cases `n = 1, 2` of his corrected `n ≥ 1` (`α = 2`, `α = −2`) are `orderOf_u_two`, `orderOf_u_two_char_two` and `strip_orderOf`.
 
 **78.117 — table (p. 120).** `φ(n)` even for `n ≥ 3`; `φ(n) ≤ 2`: `n = 1, 2, 4, 3, 6`, `α = 2, −2, 0, −1, 1`; `φ(n) = 4`: `n = 8, 12, 5, 10`; `φ(n) = 6`: `n = 9, 7, 18, 14`, with their equations; the cubics are « non résolubles par radicaux carrés » (Book IV; ours leaves the qualifier unread), i.e. not constructible.
-**Lean:** none.
-Status: *ready*. Finite computations; the regular polygons over ℚ are the triangle, square and hexagon (reading). With Book IV's qualifier the remark on the cubics is true; « non résolubles » alone would not be (Cardano).
+**Lean:** `Grothendieck.Folder78Table.totient_table`, `Grothendieck.Folder78Table.totient_primePow`, `Grothendieck.Folder78Table.alpha_table`.
+Status: *partial*. GAP #498: `φ(n)` even for `n ≥ 3`, `φ(n) = 1, 2, 4, 6` exactly for `n = 1, 2`; `3, 4, 6`; `5, 8, 10, 12`; `7, 9, 14, 18` (`totient_table`, via `φ(n) ≤ 6 ⇒ n ≤ 26`); `φ(p^r) ≥ 6` except `p^r = 2, 4, 8, 3, 5` (`totient_primePow`); for `ζ` a primitive `n`-th root of unity in any field, `α = ζ + ζ⁻¹` takes the values and satisfies the equations of the table (`alpha_table`). Not in Lean: that the cubics are not solvable by square roots (true, with Book IV's qualifier; « non résolubles » alone would not be, Cardano); the regular polygons over ℚ (triangle, square, hexagon) are a reading.
 
 **78.118 — `Φ_n`, `Ψ_n` (his `F_n`) (p. 122).** `Φ_n(T) = T^{φ(n)/2}Ψ_n(T + T⁻¹)` (`n ≠ 1, 2`), degrees, `Ψ₁ = U − 2`, `Ψ₂ = U + 2`, and the table of `Ψ₁, …, Ψ₁₀`, `Φ₁, …, Φ₁₀`.
 **Lean:** `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F`.
@@ -749,7 +750,7 @@ Status: *not formalised*. The argument stops; no étale fundamental group in Mat
 | 78.114 | 116 | `n = 4` |  | `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder78.zpow_eq_one_iff` | partial | `u_α⁴ = id ⟺ α = 0` over any ring follows from `F₄ = U`; realisations over rings are not defined in Lean. |
 | 78.115 | 117 | Proposition |  | `Grothendieck.Folder78Cyclotomic.Phi_mod_p` | proved | His induction on `r + n'` (formula (2) corrected in place to a tautology); Lean through Mathlib's `cyclotomic_mul_prime_pow_eq`. |
 | 78.116 | 118–119 | Corollaire |  | `Grothendieck.Folder78Cyclotomic.page118_fails`, `Grothendieck.Folder78Cyclotomic.orderOf_u_map`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two_lt`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_two`, `Grothendieck.Alderliefste2612_00011.orderOf_u_of_one_char_two`, `Grothendieck.Folder78Polygons.orderOf_u_two`, `Grothendieck.Folder78Polygons.orderOf_u_two_char_two`, `Grothendieck.Folder78.strip_orderOf` | corrected | False for `p = 2`, `n' = 1`: order `4` (the square, his own p. |
-| 78.117 | 120 | table |  | — | ready | Finite computations; the regular polygons over ℚ are the triangle, square and hexagon (reading). |
+| 78.117 | 120 | table |  | `Grothendieck.Folder78Table.totient_table`, `Grothendieck.Folder78Table.totient_primePow`, `Grothendieck.Folder78Table.alpha_table` | partial | Finite computations in Lean (#498); « non résolubles par radicaux carrés » not formalised. |
 | 78.118 | 122 | `Φ_n`, `Ψ_n` (his `F_n`) |  | `Grothendieck.Folder85Factorisation.compAddInv_Psi`, `Grothendieck.Folder85Factorisation.two_mul_natDegree_Psi`, `Grothendieck.Folder85Factorisation.Psi_four`, `Grothendieck.Folder85Factorisation.Psi_prime_eq_F` | partial | The page calls `F_n` what pp. |
 | 78.119 | 122 | `Ψ_p` | `p = 2p' + 1` prime | `Grothendieck.Folder78Cyclotomic.Psi_prime_eq_sum` | proved |  |
 | 78.120 | 122 | `Uⁿ` | `n ≥ 1` | `Grothendieck.Folder78Cyclotomic.X_pow_eq_sum` | proved | Right as written because `S₀ = 1` (the transcription's note asking for `½C(n, n/2)` is wrong). Proved over `ℤ` (#419), `S₀ = 1`, `S_j` the rescaled Chebyshev polynomials for `j ≥ 1`; it holds for `n = 0` too. |
