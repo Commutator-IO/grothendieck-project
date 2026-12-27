@@ -103,6 +103,7 @@
 % Pass: Opus 5.5 (claude-opus-5-5), 2026-10-10 — first pass, unchecked against the pages by a human.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-10-28 — p. 94-95: the conjecture was quoted in a reconstructed wording; it now quotes the transcription, gaps included.
 % Revised: Opus 5.5 (claude-opus-5-5), 2026-11-12 — p. 52: the graph of the isomorphisms (30) is a triangular bipyramid (transcription corrected, #145), not an octahedron; named as the bipartite graph K_{2,3} it composes on.
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-27 — brought in line with the revised transcriptions (#145): p. 85 quoted as read; p. 89, I = f^-1(I_0) ∩ C(K) with I -> I_0 surjective as a hypothesis (was f^-1(I_0) ⊂ C(K)); p. 97, the second necessary condition, equal cardinals of the fibres of (51), added.
 \documentclass[11pt,a4paper]{article}
 \input{../preamble/grothendieck}
 
@@ -1381,10 +1382,11 @@ $\widehat\Pi_1(X)$ devient un groupoïde à opérateurs $\mathfrak{G} \times
 \Gamma_K$. Avec un point base $x_0$, l'action de $\Gamma_K$ sur
 $\widehat\Pi_1(X, I)$ est connue par son action sur $\widehat\pi_1(X, x_0)$ et
 sur les torseurs $\mathrm{Hom}(x_0, x_i)$, soit par les données (42), (43) ;
-mais le choix d'un point base introduit une dissymétrie « qui semble
-artificielle, et à la longue je crois impraticable », surtout en présence de
-$\mathfrak{G}$, « alors que pratiquement jamais on ne peut trouver un
-$x \in X(K)$ fixe sous $\mathfrak{G}$ ». C'est exactement la difficulté que
+mais cette description a « le désavantage de se référer à des choix
+arbitraires, le pire étant le choix d'un point-base », « ce qui semble
+artificiel, et à la longue je crois impraticable », surtout en présence de
+$\mathfrak{G}$, « alors que pratiquement jamais on ne pourra trouver un
+$x \in X_K$ fixe sous $\mathfrak{G}$ ». C'est exactement la difficulté que
 les suites II et III contournaient par des systèmes symétriques de points et
 de régions de base.
 
@@ -1419,9 +1421,12 @@ date au moins cette suite.}.
 Inversement, on cherchera des conditions nécessaires et suffisantes pour
 qu'un automorphisme $\Theta$ de $\widehat\Pi_1(U_{0,3}; I_0)$ fixant les
 sommets provienne d'un $u \in \Gamma_K$. Première condition : pour tout
-revêtement $f : C \to U_{0,3}$ défini sur $K$, avec $I = f^{-1}(I_0) \subset
-C(K)$, $\Theta$ doit se relever en une action sur $\widehat\Pi_1(C, I)$ qui
-soit l'identité sur les sommets ; quand $I \to I_0$ n'est pas surjectif, ou
+revêtement $f : C \to U_{0,3}$ défini sur $K$, avec $I = f^{-1}(I_0) \cap
+C(K)$ et en supposant $I \to I_0$ surjectif, $\Theta$ doit se relever en un
+automorphisme, alors unique, de $\widehat\Pi_1(C, I)$ qui
+soit l'identité sur les sommets\footnote{Page 89. Le signe $\cap$ est surchargé et
+pourrait être $\subset$ ; mais l'hypothèse que $I \to I_0$ soit surjectif n'a de
+contenu que si $I$ est l'ensemble des points rationnels de la fibre.} ; quand $I \to I_0$ n'est pas surjectif, ou
 les points de $I$ pas rationnels, on demande la même chose pour une puissance
 $\Theta^n$ convenable.
 
@@ -1496,11 +1501,14 @@ fasse. L'application qui à $x' \in E_0$ associe son stabilisateur induit
 \[
 (51)\qquad \pi_0(E_0) = E_0/\Pi_0 \longrightarrow \mathrm{Ssgr}(\Pi_0)/\Pi_0
 \]
-vers les classes de conjugaison de sous-groupes, et une condition nécessaire
-évidente est que l'image soit stable par $\Theta$ ; un relèvement est alors
-déterminé par une bijection de $\pi_0(E_0)$ compatible à (51) et par l'image
-d'un point dans chaque composante\footnote{Page très corrigée ; l'ordre de
-lecture des ajouts est incertain. La page 109 reprend ce diagramme, avec
+vers les classes de conjugaison de sous-groupes. Une condition nécessaire
+évidente est que l'image soit stable par $\Theta$ ; une seconde, ajoutée entre
+les lignes, que les fibres de (51) au-dessus de deux points congrus sous
+$\Theta$ aient le même cardinal. Les deux ensemble signifient qu'il existe une
+bijection de $\pi_0(E_0)$ compatible à (51) (52) ; toute bijection de cette sorte
+est induite par un relèvement, déterminé par l'image
+d'un point dans chaque composante\footnote{Page très corrigée. L'ajout dit « le
+degré de (52) (cardinal de la fibre) » ; c'est (51) qu'il faut. La page 109 reprend ce diagramme, avec
 $\Sigma = \Gamma \cdot \pi$, $\Sigma/\pi = \Gamma$.}.
 
 \pagerange{98}{103}
@@ -1551,7 +1559,7 @@ $X'|_T$ est réunion de copies de $T$, et deux points au-dessus de $T$ sont
 \emph{$T$-adjacents} s'ils sont sur la même copie. Galois respecte
 l'adjacence, et l'on définit $g^T_{x',y'}(u)$ par
 ${}^{u}l^T_{y',x'} = g^T(u)\, l^T_{u(y'),u(x')}$ (53), avec
-$\widehat f(g^T_{y',x'}(u)) = g^T_{y,x}(u)$ (54). D'où une condition nécessaire :
+$\widehat f(g^T_{y',x'}(u)) = g^T_{y,x}(u)$ (54). D'où, si (54) vaut pour tout $\alpha$, une condition nécessaire :
 \[
 g^{T}_{y,x}(u) \in \bigcap_{\alpha \in \pi_0(X'|_T)} \mathrm{Im}\,\widehat\varphi_\alpha \qquad \text{pour tout } u ,
 \]
