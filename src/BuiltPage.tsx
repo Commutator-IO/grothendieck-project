@@ -369,6 +369,8 @@ const LEAN_POOL: { what: string; folders: string[]; source?: 'buffalo'; pr: numb
   { what: 'ManySortedBirkhoff: Birkhoff’s variety theorem for many-sorted algebraic theories, and its failure for infinitely many sorts', folders: [], source: 'buffalo', pr: 1722, state: 'merged' },
   { what: 'UnipotentGroups: smooth connected unipotent groups over an algebraically closed field are successive extensions of the additive group', folders: [], source: 'buffalo', pr: 1723, state: 'merged' },
   { what: 'StacksDenseSubsite: the stacks over a site and over a dense subsite are the same', folders: [], source: 'buffalo', pr: 1724, state: 'merged' },
+  { what: 'FreeLimitCompletions: the free completion of a small category under any class of limits and colimits', folders: [], source: 'buffalo', pr: 1729, state: 'under review' },
+  { what: 'RegularTilings: the tilings {p, q} of the sphere, the plane and the half-plane, and the three cases of their Coxeter groups', folders: ['88'], pr: 1730, state: 'under review' },
   { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folders: ['93'], pr: 1457, state: 'merged' },
   { what: 'CommutativeAlgebraToolkit: Hasse derivatives, semilocal rings, Baer’s criterion for torsion modules and other lemmas', folders: ['2', '21', '42', '44', '79', '93'], pr: 832, state: 'merged' },
   { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folders: ['29'], pr: 1431, state: 'merged' },
