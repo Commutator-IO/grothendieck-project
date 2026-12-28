@@ -35,3 +35,20 @@ Gabriel–Ulmer and Isbell 1960: neither text could be read. The attribution of 
 Checked 2026-12-05: Paré 1974, Theorem p. 558 (Ω^( ) : E^op → E tripleable; the Set case and Stone duality stated on the same page), read on the printed pages, pages 556–561; SGA 4 exp. IV, 1.1.2 a)–d) and Théorème 1.2 (Giraud), read in the LaTeX transcription KokunoYumeto/sga-fr; Adámek–Rosický Example 6.38 named by Rosický himself in his answer to MathOverflow 243931, the book not read; Isbell's « right adequate » = codense in Kelly's book, § 5.1, p. 86, citing Isbell 1960 with the same data.
 
 The Kassis et al. citation suggested by the review skill was not added.
+
+# Second check, 28 December 2026
+
+| Key | Source checked | Result |
+|---|---|---|
+| bkp | Crossref 10.1016/0022-4049(89)90160-6 | JPAA 59 (1989), no. 1, 1-41: matches; DOI added |
+| lack | Crossref 10.1007/978-1-4419-1524-5_4; arXiv:math/0702535v1 read | Section 5.3 (coproducts of 2-monads with rank, "replace finite by some regular cardinal"), Theorem 6.11, Corollary 6.12: match |
+| kl1997 | TAC 3 (1997), no. 9, read | Lemmas 2.1 and 2.3: match |
+| kl2000 | TAC 7 (2000), no. 7, read | Theorem 6.1 (monadicity for a small class of weights): matches; the text now cites 6.1 alone |
+| mo | Stack Exchange API, answers 243945, 243949 | matches the use made of Example 6.38 |
+| pare | Crossref gives 556-562 | 556-561 kept, as read on the printed pages on 5 December |
+| alderliefste | Hexagon 2612.04454v2 read | Theorems 1.1, 2.1 and 3.1 say what is reported; proofs not checked |
+| he | DataCite, 10.5281/zenodo.25123908 | title, date and abstract match; the Zenodo record answers 410 (removed), and the entry says so |
+| open | Hexagon 2612.01107v3 | identifier added |
+| gu, sga4, isbell, ar | Crossref | metadata match; Adámek-Rosický Example 6.38 still not read in the book |
+
+The Lean names in the footnotes were looked up in GrothendieckArchivesProofs (`origin/main`): all exist in the files named, for the declarations searched on 28 December.

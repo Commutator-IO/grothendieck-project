@@ -44,3 +44,14 @@ The reduction (Thm 4.2) turns the question into one about algebraicity alone. Th
 ## Not checked
 
 The 2-categorical coherence in Thm 4.2 step (2) is argued at the level of universal properties, not written out. A specialist should look at it.
+
+# Second review, 28 December 2026 (shortened version)
+
+Local self-review at the author's request; a working draft, no specialist consulted. The article went from 18 to 12 pages; the 25 numbered statements keep their numbers, which other preprints cite.
+
+- **Out of date.** Questions 8.1 and 8.2 were still presented as open; answers by Z. He and Alderliefste are announced (added in #308). The abstract, Figure 1 and Section 8 now agree. Neither answer has been checked.
+- **Notation clash, corrected.** In Lemma 4.1(a), `I_0` meant the first saturation stage, while the lemma uses it for the base of `A`.
+- **Unproved in the text.** The statement that, for all small limits, the algebraic categories are those with a locally presentable opposite is proved in Lean only; the text now says so.
+- **Removed.** The first proof of Theorem 5.1 (by Theorem 4.2), a second example for Proposition 6.1, seven figures, and the two pages of Lean names, now in footnotes. The remaining proof of Theorem 5.1 includes the argument that the categories are essentially small.
+- **Read again without finding an error:** the proofs of 2.5, 3.1, 3.2, 4.1, 4.2, 5.1, 6.1, 6.2, 6.3, 7.1 to 7.3, 7.5, 7.7 and 7.8.
+- **Still to be read by a specialist:** Lemma 4.1(c) at limit ordinals (coherence of the pseudo-cocone, checked in Lean), Lemma 6.2, Theorem 6.3 and Proposition 7.4 (not in Lean).
