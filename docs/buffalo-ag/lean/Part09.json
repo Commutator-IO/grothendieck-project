@@ -320,39 +320,44 @@
   "key": "3ULFIl_2Wis-20102",
   "line": 1226,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_20102_scheme",
+   "Buffalo.AG.galoisGroupScheme",
    "Buffalo.AG.Part09.prop_20102"
   ],
   "mathlib": [
    "InfiniteGalois.mulEquivToLimit"
   ],
-  "note": "Proved: Gal(k'/k) ≅ lim Gal(L/k) over the finite Galois subextensions L. The affine group scheme Γ_k = Spec(colim k^{Γ_i}) and the torsor Spec k' are not formalised."
+  "note": "The limit of the constant group schemes of the finite Galois subextensions exists, is affine, and Spec K is a torsor under it."
  },
  {
   "key": "3ULFIl_2Wis-20167",
   "line": 1227,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_20167_points",
+   "Buffalo.AG.Part09.prop_20167_descent",
    "Buffalo.AG.Part09.prop_20102",
    "Buffalo.AG.Part09.prop_20447"
   ],
   "mathlib": [],
-  "note": "Γ = lim Γ_i (prop_20102). The k-points of Γ_k = Spec LocallyConstant(Γ, k) and the equivalence descent data = Γ_k-actions are not formalised."
+  "note": "Both assertions, for any Galois extension K/k and any K-scheme."
  },
  {
   "key": "3ULFIl_2Wis-20447",
   "line": 1228,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_20447_scheme",
    "Buffalo.AG.Part09.prop_20447"
   ],
   "mathlib": [
    "LocallyConstant.coe_injective"
   ],
-  "note": "Affine level: the comorphism LocallyConstant(Γ,k) → (Γ → k) of Γ → Γ_k is injective (schematic dominance). That this determines actions is not restated."
+  "note": "Schematic dominance, and the injectivity of the restriction of the actions to the abstract group; see the docstring for the exact hypotheses on X'."
  },
  {
   "key": "3ULFIl_2Wis-20510",
@@ -429,12 +434,14 @@
   "key": "3ULFIl_2Wis-21346",
   "line": 1235,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_21346_sections"
+  ],
   "mathlib": [
    "CategoryTheory.Pseudofunctor.DescentData"
   ],
-  "note": "mathlib's DescentData, indexed by all Y → S factoring through some S'_i, is the category of such cartesian sections in disguise; the formulation via the fibred category over the full subcategory is not stated."
+  "note": "Equivalence of categories for any morphism of schemes; a cartesian section is a functor to schemes with an equifibered morphism to the inclusion functor."
  },
  {
   "key": "3ULFIl_2Wis-21411",
@@ -484,10 +491,13 @@
   "key": "3ULFIl_2Wis-21730",
   "line": 1239,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_21730_scheme",
+   "Buffalo.AG.Part09.cex_21730"
+  ],
   "mathlib": [],
-  "note": "Degrees 0 and 1 for modules along faithfully flat ring maps are proved in Buffalo.AG.Part03 (descent_exact, thm_35250); effectivity for quasi-coherent modules and affine schemes is not in mathlib; the failure for arbitrary schemes is 18219 (not formalised)."
+  "note": "Quasi-coherent modules and affine relative schemes descend effectively along faithfully flat quasi-compact morphisms; the counterexample is a scheme over a finite Galois extension which is not quasi-separated."
  },
  {
   "key": "3ULFIl_2Wis-21857",
@@ -535,15 +545,17 @@
   "key": "3ULFIl_2Wis-22369",
   "line": 1244,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_22369_degrees",
+   "Buffalo.AG.Part09.isStack_toGrothendieck",
    "Buffalo.AG.Part09.prop_22369"
   ],
   "mathlib": [
    "CategoryTheory.Pseudofunctor.IsStack.of_precoverage",
    "CategoryTheory.Pseudofunctor.IsPrestack.of_precoverage"
   ],
-  "note": "mathlib's reduction: effective descent for the fpqc topology follows from effective descent for the families of the fpqc precoverage. The further reduction to open coverings and single faithfully flat quasi-compact morphisms is not stated."
+  "note": "Degrees 0, 1 and 2, for any fibred category over the schemes given as a pseudofunctor."
  },
  {
   "key": "3ULFIl_2Wis-22433",
@@ -705,25 +717,30 @@
   "key": "3ULFIl_2Wis-23629",
   "line": 1260,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "def",
+  "lean": [
+   "Buffalo.AG.Part09.IsAlgebraicSpace",
+   "Buffalo.AG.Part09.isAlgebraicSpace_scheme",
+   "Buffalo.AG.Part09.exists_isAlgebraicSpace"
+  ],
   "mathlib": [],
-  "note": "Algebraic spaces are not in mathlib."
+  "note": "Definition as an etale quotient sheaf of a scheme by an equivalence relation with etale projections, with no condition on the diagonal; schemes are algebraic spaces, and every such relation defines one."
  },
  {
   "key": "3ULFIl_2Wis-23692",
   "line": 1261,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.AG.Part09.prop_23692_scheme",
+   "Buffalo.AG.Part09.cex_23692",
    "Buffalo.AG.Part09.prop_22847",
    "Buffalo.AG.Part09.prop_23692"
   ],
   "mathlib": [
    "IsHausdorff"
   ],
-  "note": "The necessary condition for schemes; the counterexample to its sufficiency is not constructed."
+  "note": "The necessary conditions for every scheme, and a functor which satisfies them and is not representable: the subsets stable under specialization and generization."
  },
  {
   "key": "3ULFIl_2Wis-23822",
@@ -751,50 +768,60 @@
   "key": "3ULFIl_2Wis-24410",
   "line": 1264,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_24410_scheme",
+   "Buffalo.AG.Part09.exists_isRelationQuotient",
    "Buffalo.AG.Part09.prop_24410"
   ],
   "mathlib": [
    "CategoryTheory.Sheaf"
   ],
-  "note": "Proved for a site with sheafification (e.g. small): sheaves of sets have coequalizers. For the large site of schemes with the fpqc topology the existence of the sheaf quotient involves set-theoretic care, not formalised."
+  "note": "Quotient sheaf for the fpqc topology of any equivalence relation of schemes of the universe u, with values in the sets of the universe u+1; general sites as well."
  },
  {
   "key": "3ULFIl_2Wis-24539",
   "line": 1265,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.thm_24539"
+  ],
   "mathlib": [],
-  "note": "Quotients of schemes by finite locally free equivalence relations (SGA 3 V 4.1) are not in mathlib."
+  "note": "Schemes."
  },
  {
   "key": "3ULFIl_2Wis-24670",
   "line": 1266,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_24670"
+  ],
   "mathlib": [],
-  "note": "As 24539."
+  "note": "Schemes."
  },
  {
   "key": "3ULFIl_2Wis-24799",
   "line": 1267,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_24799"
+  ],
   "mathlib": [],
-  "note": "Ample invertible sheaves and quasi-projective schemes are not in mathlib (for X affine the statement is trivial)."
+  "note": "Schemes."
  },
  {
   "key": "3ULFIl_2Wis-24862",
   "line": 1268,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_24862"
+  ],
   "mathlib": [],
-  "note": "Quotients of schemes by finite groups (SGA 1 V 1) are not in mathlib."
+  "note": "Schemes."
  },
  {
   "key": "3ULFIl_2Wis-24930",

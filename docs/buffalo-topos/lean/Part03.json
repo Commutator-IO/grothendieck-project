@@ -226,15 +226,17 @@
   "key": "URU5jgTvjhU-36307",
   "line": 413,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.forget_isFibreFunctor",
-   "Buffalo.Topos.Equivariant.preservesLimits_forgetAct"
+   "Buffalo.Topos.Equivariant.preservesLimits_forgetAct",
+   "Buffalo.Topos.Equivariant.IsHomObj.forget",
+   "Buffalo.Topos.Equivariant.IsPowerObj.forget"
   ],
   "mathlib": [
    "Action.forget"
   ],
-  "note": "In `Sh(X, G)`, limits are computed in `Sh(X)`: forgetting the action of `G` commutes with small limits. (With small colimits as well: `preservesColimits_forgetAct`. The internal `Hom` and the power object are not treated here.) Limits and colimits only; Hom and P are not treated."
+  "note": "In `Sh(X, G)`, for a discrete group G acting by homeomorphisms, limits, colimits, the internal Hom and the power objects are computed in `Sh(X)`, with the action determined by the evaluation, respectively by the membership relation. The statements on Hom and P describe these objects when given; they exist because `Sh(X, G)` is a topos."
  },
  {
   "key": "URU5jgTvjhU-36436",
@@ -1432,23 +1434,27 @@
   "key": "PqCQM3Pcl6Q-10889",
   "line": 535,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Classify.actObj_over_quotient",
+   "Buffalo.Topos.Classify.starFibreIso",
    "Buffalo.Topos.Equivariant.BG_over_quotient"
   ],
   "mathlib": [],
-  "note": "The case of the topos of sets: for a subgroup `H` of a group `G`, `B_G/(G/H) ≌ B_H`, where `G` acts on `G/H` by left translations; the equivalence sends a `G`-set over `G/H` to its fibre over the class of the unit, with the induced action of `H`. Proved for E = Set only."
+  "note": "For a subgroup `H` of a group object `G` of a topos `S`, `B_G/(G/H) ≌ B_H`, where `G` acts on `G/H` by left translations. The equivalence sends an object over `G/H` to its fibre over the unit section, see `fibre`. The localization morphism: through the equivalence `B_G/(G/H) ≌ B_H`, the inverse image `A ↦ G/H × A` of the localization of `B_G` at `G/H` is the inverse image of `B_H → B_G`, that is the restriction of the action to `H`. Proved for every subgroup of a group object of a Giraud topos; the localisation is the restriction of the action to H (`starFibreIso`)."
  },
  {
   "key": "PqCQM3Pcl6Q-11078",
   "line": 536,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Topos.Classify.fibre",
+   "Buffalo.Topos.Classify.actObj_over_quotient_inverse",
    "Buffalo.Topos.Equivariant.BG_over_quotient_inverse"
   ],
   "mathlib": [],
-  "note": "The case of the topos of sets: the quasi-inverse of the equivalence `B_G/(G/H) ≌ B_H` sends an `H`-set `F` to the contracted product `G ×^H F` over `G/H`. Proved for E = Set only."
+  "note": "The functor `B_G/(G/H) ⥤ B_H` which sends an object `A → G/H` to its fibre over the unit section, with the induced action of `H`. The quasi-inverse of the equivalence `B_G/(G/H) ≌ B_H` sends an object `F` with an action of `H` to the contracted product `G ×^H F`, with the morphism `[g, x] ↦ g q` to `G/H`. The contracted product exists by `exists_isContracted`. Proved in every Giraud topos."
  },
  {
   "key": "PqCQM3Pcl6Q-12172",

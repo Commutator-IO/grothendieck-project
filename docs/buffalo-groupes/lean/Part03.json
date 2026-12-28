@@ -3,8 +3,9 @@
   "key": "3ULFIl_2Wis-6157",
   "line": 386,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.connected_tfae",
    "Buffalo.Groupes.Part03.etale_connected_iff_isField",
    "Buffalo.Groupes.Part03.field_etale_iff"
   ],
@@ -12,20 +13,22 @@
    "Algebra.Etale.iff_exists_algEquiv_prod",
    "Algebra.FormallyEtale.iff_isSeparable"
   ],
-  "note": "Affine case on the algebra side: an étale k-algebra is non-zero without non-trivial idempotents iff it is a field, and the étale fields are the finite separable extensions. The reformulation through the π-set E (non-empty, transitive) needs the equivalence étale k-schemes ≃ discrete Gal(k_s/k)-sets, not in Mathlib."
+  "note": "The three conditions are equivalent."
  },
  {
   "key": "3ULFIl_2Wis-6289",
   "line": 387,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.orbitEquiv",
+   "Buffalo.Groupes.Part02.EtalePi.compact_iff_finite",
    "Buffalo.Groupes.Part03.etale_finite_points"
   ],
   "mathlib": [
    "Finite.algHom"
   ],
-  "note": "Affine (quasi-compact) étale schemes have finitely many geometric points. Components ↔ π-orbits, and the converse, need the Galois-theoretic description of étale schemes (not in Mathlib)."
+  "note": "Components are the orbits; quasi-compact iff finitely many geometric points."
  },
  {
   "key": "3ULFIl_2Wis-6358",
@@ -46,82 +49,100 @@
   "key": "3ULFIl_2Wis-6489",
   "line": 389,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.mono_tfae",
+   "Buffalo.Groupes.Part02.EtalePi.epi_tfae",
    "Buffalo.Groupes.Part03.etale_injective_iff_comap_surjective"
   ],
   "mathlib": [
    "RingHom.IsIntegral.comap_surjective",
    "Algebra.FormallyUnramified.isReduced_of_field"
   ],
-  "note": "Epimorphism half, affine case: Spec B → Spec A (A, B étale over k) is surjective iff A → B is injective. The π-set formulation and the monomorphism half are not formalised."
+  "note": "Among etale schemes and among all schemes."
  },
  {
   "key": "3ULFIl_2Wis-6553",
   "line": 390,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.torsor_iff"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the equivalence between étale k-schemes and discrete continuous Gal(k_s/k)-sets (Grothendieck–Galois theory for a field), and torsors under the constant group scheme G_k."
+  "note": "Torsor under G_k iff the geometric points are a G-torsor."
  },
  {
   "key": "3ULFIl_2Wis-6815",
   "line": 391,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.torsor_hom_existsUnique",
+   "Buffalo.Groupes.Part02.EtalePi.exists_torsor_of_hom"
+  ],
   "mathlib": [],
-  "note": "Same missing carrier: étale torsors under constant group schemes and their classification by continuous homomorphisms π → G."
+  "note": "First entry with this key: torsors with a geometric point and homomorphisms with open kernel; connected iff surjective."
  },
  {
   "key": "3ULFIl_2Wis-6815",
   "line": 392,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.exists_galois_extension",
    "Buffalo.Groupes.Part03.galois_restrict_surjective"
   ],
   "mathlib": [
    "AlgEquiv.restrictNormalHom_surjective"
   ],
-  "note": "A finite Galois subextension L ⊂ k_s gives a surjection Gal(k_s/k) → Gal(L/k); the converse (every continuous surjection arises so, via fixed fields) is the infinite Galois correspondence, in Mathlib as InfiniteGalois.GaloisCoinsertionIntermediateFieldSubgroup, not restated here."
+  "note": "Second entry with this key: Galois extensions with group G and surjective homomorphisms."
  },
  {
   "key": "3ULFIl_2Wis-7205",
   "line": 394,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.IsEtalePiZero.residueField_largest"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks π₀(X/k) as a k-scheme (the étale scheme of connected components)."
+  "note": "Largest etale subalgebra of the functions on the fibre."
  },
  {
   "key": "3ULFIl_2Wis-7396",
   "line": 395,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.IsEtalePiZero.prod",
+   "Buffalo.Groupes.Part03.IsEtalePiZero.baseChange"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks π₀(X/k) as a k-scheme."
+  "note": "Products and extension of the base field."
  },
  {
   "key": "3ULFIl_2Wis-7500",
   "line": 396,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.IsEtalePiZero.exists_grpObj"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks π₀(G/k) and its group structure."
+  "note": "Group structure on pi_0(G/k)."
  },
  {
   "key": "3ULFIl_2Wis-7565",
   "line": 397,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.IsEtalePiZero.kernel_eq",
+   "Buffalo.Groupes.Part03.IsEtalePiZero.quotient"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks π₀(G/k), the identity component G⁰ as a subgroup scheme, and quotients G/G⁰."
+  "note": "Kernel G^0, flat and surjective, and the quotient property."
  },
  {
   "key": "3ULFIl_2Wis-7824",
@@ -259,26 +280,28 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Groupes.Part03.connectedComponent_eq_iInter",
    "Buffalo.Groupes.Part03.connectedComponent_eq_iInter_isClopen_of_noetherian"
   ],
   "mathlib": [
    "connectedComponent_subset_iInter_isClopen",
    "TopologicalSpace.NoetherianSpace.finite_irreducibleComponents"
   ],
-  "note": "Proved for noetherian spaces (e.g. quasi-compact schemes locally of finite type over a field). The general quasi-compact (spectral) case is not done; Mathlib has it only for compact Hausdorff spaces."
+  "note": "Imprecise statement: proved for quasi-compact quasi-separated schemes. Without quasi-separatedness it fails: glue two copies of the spectrum of the locally constant functions on a convergent sequence along the complement of the limit point."
  },
  {
   "key": "3ULFIl_2Wis-9030",
   "line": 412,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.isRegular_baseChange_of_perfectField",
    "Buffalo.Groupes.Part03.affineSpace_regular"
   ],
   "mathlib": [
    "MvPolynomial.isRegularRing_of_isRegularRing"
   ],
-  "note": "Only X = 𝔸ⁿ_k (whose base change is 𝔸ⁿ_{k'}). Mathlib lacks regularity under base change (needs the flat-local criterion of entry 9797 and separability of extensions of perfect fields)."
+  "note": "X locally noetherian. Locally essentially of finite type means covered by spectra of algebras essentially of finite type (LocallyEssFiniteType)."
  },
  {
   "key": "3ULFIl_2Wis-9092",
@@ -298,10 +321,13 @@
   "key": "3ULFIl_2Wis-9412",
   "line": 414,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isRegular_tfae_essFiniteType",
+   "Buffalo.Groupes.Part03.isGeometricallyRegular_tfae_essFiniteType"
+  ],
   "mathlib": [],
-  "note": "Needs regularity under base change and of products (entries 9030, 10265), not in Mathlib."
+  "note": "X and Y locally noetherian; k_1 any perfect extension of k. The finite purely inseparable extensions are added to the list."
  },
  {
   "key": "3ULFIl_2Wis-9541",
@@ -309,6 +335,8 @@
   "kind": "def",
   "status": "def",
   "lean": [
+   "Buffalo.Groupes.Part03.isSmoothGR_iff",
+   "Buffalo.Groupes.Part03.smooth_iff_geomRegular",
    "Buffalo.Groupes.Part03.GeometricallyRegular",
    "Buffalo.Groupes.Part03.IsSmoothGR",
    "Buffalo.Groupes.Part03.IsRegularScheme"
@@ -317,41 +345,50 @@
    "AlgebraicGeometry.geometrically",
    "IsRegularLocalRing"
   ],
-  "note": "Equivalence with Mathlib's AlgebraicGeometry.Smooth is not in Mathlib."
+  "note": "The definition (locally of finite type and geometrically regular) agrees with the smoothness of Mathlib."
  },
  {
   "key": "3ULFIl_2Wis-9797",
   "line": 416,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isRegularLocalRing_of_flat"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the dimension formula for flat local homomorphisms (dim B = dim A + dim B/m_A B) and regular sequences lifting regular systems of parameters."
+  "note": "From the dimension formula and the number of generators."
  },
  {
   "key": "3ULFIl_2Wis-9991",
   "line": 417,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isRegularLocalRing_of_flat_descent",
+   "Buffalo.Groupes.Part03.isRegularScheme_of_flat"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Serre's homological characterisation of regular local rings (finite global dimension), needed for flat descent."
+  "note": "Also for flat surjective morphisms of schemes, the target locally noetherian."
  },
  {
   "key": "3ULFIl_2Wis-10265",
   "line": 422,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isRegular_pullback_of_perfectField"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks regularity of products of schemes over a field."
+  "note": "X and S locally noetherian, one of them locally essentially of finite type."
  },
  {
   "key": "3ULFIl_2Wis-10463",
   "line": 423,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.geomRegular_of_perfectField",
+   "Buffalo.Groupes.Part03.perfectField_iff_forall_isGeometricallyRegular",
    "Buffalo.Groupes.Part03.isRegular_of_geometricallyRegular",
    "Buffalo.Groupes.Part03.insep_irreducible",
    "Buffalo.Groupes.Part03.insep_tensor_not_reduced"
@@ -359,29 +396,35 @@
   "mathlib": [
    "X_pow_sub_C_irreducible_of_prime"
   ],
-  "note": "Geometrically regular ⇒ regular proved (base change along the identity). For the converse: over an imperfect field (a not a p-th power) L = K[X]/(X^p − a) is a field, so Spec L is regular, but L ⊗_K L is not reduced, hence not regular (regular local rings are domains; not in Mathlib, so the Lean statement stops at non-reducedness). That perfect fields suffice is not formalised."
+  "note": "The converse is tested on affine schemes: k is perfect iff every regular k-algebra is geometrically regular."
  },
  {
   "key": "3ULFIl_2Wis-10525",
   "line": 424,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.geomRegular_pullback",
+   "Buffalo.Groupes.Part03.geomRegular_of_baseChange",
+   "Buffalo.Groupes.Part03.isGeometricallyRegular_tensor",
    "Buffalo.Groupes.Part03.GeometricallyRegular"
   ],
   "mathlib": [
    "AlgebraicGeometry.geometrically"
   ],
-  "note": "Invariance under extension of the base field = stability under base change (instance on GeometricallyRegular). Stability under products is not formalised."
+  "note": "Products: locally noetherian, one factor locally essentially of finite type. Base field: stability (an instance on GeometricallyRegular), and descent from X_K to X if X_K is locally noetherian."
  },
  {
   "key": "3ULFIl_2Wis-10598",
   "line": 425,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isRegular_tfae",
+   "Buffalo.Groupes.Part03.isGeometricallyRegular_tfae"
+  ],
   "mathlib": [],
-  "note": "Needs regularity under base change (entry 9030)."
+  "note": "X and Y locally noetherian."
  },
  {
   "key": "3ULFIl_2Wis-10920",
@@ -389,35 +432,43 @@
   "kind": "def",
   "status": "def",
   "lean": [
+   "Buffalo.Groupes.Part03.GeomRegularAt",
+   "Buffalo.Groupes.Part03.geomRegularAt_iff",
+   "Buffalo.Groupes.Part03.geomRegular_iff_forall",
    "Buffalo.Groupes.Part03.GeometricallyRegularAt"
   ],
   "mathlib": [
    "AlgebraicGeometry.geometrically"
   ],
-  "note": "Defined by regularity of the local rings over x after every base change to a field; the pointwise equivalences are not formalised."
+  "note": "X locally noetherian; finitely generated extensions and finite purely inseparable extensions, at a point. The form with products by regular schemes is not stated at a point."
  },
  {
   "key": "3ULFIl_2Wis-10989",
   "line": 427,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.geomRegularAt_of_separable",
+   "Buffalo.Groupes.Part03.smooth_near_of_separable_point"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the regularity of X_{k'} at points over x when κ(x)/k is separable (EGA IV 6.7.4)."
+  "note": "kappa(x) separable, not necessarily algebraic, over k."
  },
  {
   "key": "3ULFIl_2Wis-11054",
   "line": 428,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.geomRegularAt_iff_etale_affineSpace",
+   "Buffalo.Groupes.Part03.smooth_near_iff_etale_affineSpace",
    "Buffalo.Groupes.Part03.smooth_locally_etale_over_affineSpace"
   ],
   "mathlib": [
    "AlgebraicGeometry.Smooth.exists_isStandardSmooth",
    "RingHom.IsStandardSmooth.exists_etale_mvPolynomial"
   ],
-  "note": "Stated with Mathlib's smoothness in place of geometric regularity: a smooth morphism is locally étale over 𝔸ⁿ of the base; the converse is entry 11314 (smooth_of_etale_over_affineSpace). The equivalence geometric regularity ⇔ smoothness is not in Mathlib."
+  "note": ""
  },
  {
   "key": "3ULFIl_2Wis-11119",
@@ -438,26 +489,28 @@
   "kind": "def",
   "status": "def",
   "lean": [
+   "Buffalo.Groupes.Part03.geomRegularAt_iff_smooth",
    "Buffalo.Groupes.Part03.smooth_of_etale_over_affineSpace",
    "Buffalo.Groupes.Part03.IsSmoothGR"
   ],
   "mathlib": [
    "Algebra.Smooth.comp"
   ],
-  "note": "Something étale over 𝔸ⁿ_k is smooth (Mathlib smoothness)."
+  "note": "Smoothness at x is the smoothness of Mathlib on an open neighbourhood of x."
  },
  {
   "key": "3ULFIl_2Wis-11575",
   "line": 431,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.separable_iff_finite_over_transcendental",
    "Buffalo.Groupes.Part03.separablyGenerated_of_perfectField"
   ],
   "mathlib": [
    "Algebra.IsSeparablyGenerated"
   ],
-  "note": "Over a perfect field every finitely generated extension is separably generated (Mathlib). Mathlib has \"separable\" for transcendental extensions as IsTranscendentalSeparable, but the equivalence with separable generation (MacLane) for imperfect fields is not done."
+  "note": "Finitely generated means essentially of finite type over k."
  },
  {
   "key": "3ULFIl_2Wis-11967",
@@ -472,14 +525,16 @@
   "key": "3ULFIl_2Wis-12229",
   "line": 433,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.isOpen_flatLocus",
+   "Buffalo.Groupes.Part03.isOpen_etaleLocus_scheme",
    "Buffalo.Groupes.Part03.isOpen_etaleLocus"
   ],
   "mathlib": [
    "Algebra.isOpen_etaleLocus"
   ],
-  "note": "Étale locus open (algebra version). Openness of the flat locus for morphisms locally of finite presentation is not in Mathlib."
+  "note": "Flat, resp. etale, at x: the map of local rings is flat, resp. formally etale."
  },
  {
   "key": "3ULFIl_2Wis-12293",
@@ -508,29 +563,33 @@
   "key": "3ULFIl_2Wis-12486",
   "line": 436,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.dense_smoothLocus_iff_generic",
+   "Buffalo.Groupes.Part03.mem_smoothLocus_generic_iff",
+   "Buffalo.Groupes.Part03.dense_smoothLocus_iff_separable",
    "Buffalo.Groupes.Part03.dense_iff_genericPoints",
    "Buffalo.Groupes.Part03.dense_smoothLocus_iff"
   ],
   "mathlib": [
    "closure_sUnion_irreducibleComponents_sdiff_singleton"
   ],
-  "note": "Proved for X quasi-compact (finitely many irreducible components): dense ⇔ smooth at all maximal points. The identification \"smooth at a maximal point ⇔ local ring a field separable over k\" is not formalised."
+  "note": "No quasi-compactness."
  },
  {
   "key": "3ULFIl_2Wis-12550",
   "line": 437,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.field_tfae",
    "Buffalo.Groupes.Part03.formallySmooth_of_separatingBasis",
    "Buffalo.Groupes.Part03.insep_tensor_not_reduced"
   ],
   "mathlib": [
    "Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable"
   ],
-  "note": "Separably generated ⇒ formally smooth (geometrically regular); an inseparable extension K(a^{1/p}) is not geometrically reduced (insep_tensor_not_reduced). The full three-way equivalence is not formalised."
+  "note": ""
  },
  {
   "key": "3ULFIl_2Wis-12689",
@@ -550,34 +609,42 @@
   "key": "3ULFIl_2Wis-12756",
   "line": 440,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isNormal_pullback_of_perfectField",
+   "Buffalo.Groupes.Part03.isNormalRing_tensor_of_perfectField"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks normality of tensor products over a perfect field. Note: needs a noetherian (e.g. essentially of finite type) hypothesis, as in EGA IV 6.14."
+  "note": "No noetherian hypothesis. Normal means that the local rings are integrally closed domains."
  },
  {
   "key": "3ULFIl_2Wis-12948",
   "line": 441,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isNormal_tfae"
+  ],
   "mathlib": [],
-  "note": "Needs normality under base change (entry 12756)."
+  "note": "No noetherian hypothesis."
  },
  {
   "key": "3ULFIl_2Wis-13011",
   "line": 442,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Groupes.Part03.GeometricallyNormal",
+   "Buffalo.Groupes.Part03.geometricallyNormal_pullback",
+   "Buffalo.Groupes.Part03.geometricallyNormal_iff",
+   "Buffalo.Groupes.Part03.perfectField_iff_forall_geometricallyNormal",
    "Buffalo.Groupes.Part03.isNormal_of_geometricallyNormal",
+   "Buffalo.Groupes.Part03.GeometricallyNormal",
    "Buffalo.Groupes.Part03.insep_tensor_not_reduced"
   ],
   "mathlib": [
    "AlgebraicGeometry.geometrically"
   ],
-  "note": "Stability under base change (instance), geometric normality ⇒ normality, and the failure of the converse over an imperfect field (a field L with L ⊗ L non-reduced). Products and the perfect-field converse are not formalised."
+  "note": "Base change is an instance on GeometricallyNormal."
  },
  {
   "key": "3ULFIl_2Wis-13091",
@@ -585,12 +652,13 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Groupes.Part03.grp_smooth_tfae",
    "Buffalo.Groupes.Part03.grp_smooth_of_geometricallyReduced"
   ],
   "mathlib": [
    "AlgebraicGeometry.smooth_of_grpObj"
   ],
-  "note": "Geometrically reduced (separable) + locally of finite type ⇒ smooth, by Mathlib. Smooth ⇒ geometrically normal ⇒ separable and the non-lft case are not formalised."
+  "note": "G locally of finite type: geometrically reduced, geometrically normal and smooth are equivalent. The equivalence of the first two for an arbitrary G is not proved."
  },
  {
   "key": "3ULFIl_2Wis-13544",
@@ -618,33 +686,38 @@
   "key": "3ULFIl_2Wis-13739",
   "line": 448,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.reduced_smooth"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks G_red as a subgroup scheme over a perfect field (needs G_red ×_k G_red reduced) and \"reduced ⇒ geometrically reduced\" over perfect fields for schemes."
+  "note": "Subgroup, geometrically reduced, smooth if locally of finite type; geometric normality without finiteness is not proved."
  },
  {
   "key": "3ULFIl_2Wis-13803",
   "line": 449,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.components_eq_irreducibleComponents"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the irreducibility of the identity component of a group scheme locally of finite type over a field; with it, the statement would follow from connected_eq_irreducible_iff (entry 13937)."
+  "note": "For G locally of finite type."
  },
  {
   "key": "3ULFIl_2Wis-13937",
   "line": 450,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.connected_eq_irreducible_iff_locally",
    "Buffalo.Groupes.Part03.connected_eq_irreducible_iff"
   ],
   "mathlib": [
    "TopologicalSpace.NoetherianSpace.finite_irreducibleComponents",
    "IsClopen.connectedComponent_subset"
   ],
-  "note": "Proved for noetherian spaces (⇒ holds for all spaces); the locally noetherian case follows locally but is not written."
+  "note": "Locally noetherian spaces."
  },
  {
   "key": "3ULFIl_2Wis-14121",
@@ -678,8 +751,9 @@
   "key": "3ULFIl_2Wis-14253",
   "line": 458,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.mul_isOpenMap_general",
    "Buffalo.Groupes.Part03.mul_isOpenMap",
    "Buffalo.Groupes.Part03.shear",
    "Buffalo.Groupes.Part03.mul_eq_shear_fst"
@@ -687,20 +761,21 @@
   "mathlib": [
    "AlgebraicGeometry.UniversallyOpen.of_flat"
   ],
-  "note": "Proved for G locally of finite type (Mathlib gets universal openness of X → Spec k from flatness + finite presentation; universal openness of every scheme over a field, EGA IV 2.4.10, is not in Mathlib)."
+  "note": "For every group scheme over a field."
  },
  {
   "key": "3ULFIl_2Wis-14392",
   "line": 459,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part03.action_open_faithfullyFlat",
    "Buffalo.Groupes.Part03.action_open_flat"
   ],
   "mathlib": [
    "AlgebraicGeometry.UniversallyOpen.of_flat"
   ],
-  "note": "Open and flat, for X locally of finite type; faithful flatness when X ≠ ∅ (surjectivity) is not formalised."
+  "note": "No finiteness on G or X."
  },
  {
   "key": "3ULFIl_2Wis-14457",
@@ -718,46 +793,57 @@
   "key": "3ULFIl_2Wis-14584",
   "line": 461,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.connectedComponent_subset_mulSet"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the identity component G⁰ of a group scheme and the point-set topology of products over a field needed for stability under G⁰."
+  "note": "X = G locally of finite type: UV is a union of components."
  },
  {
   "key": "3ULFIl_2Wis-14648",
   "line": 462,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.mulSet_specializes"
+  ],
   "mathlib": [],
-  "note": "Needs generalizing properties of the action map on products over a field (not in Mathlib)."
+  "note": "X = G locally of finite type."
  },
  {
   "key": "3ULFIl_2Wis-14734",
   "line": 463,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.mulSet_isClopen"
+  ],
   "mathlib": [],
-  "note": "Same as entries 14584–14648."
+  "note": "X = G locally of finite type."
  },
  {
   "key": "3ULFIl_2Wis-14802",
   "line": 464,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.exists_clopen_compact"
+  ],
   "mathlib": [],
-  "note": "Same as entries 14584–14734."
+  "note": "X = G locally of finite type."
  },
  {
   "key": "3ULFIl_2Wis-14933",
   "line": 465,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.identity_irreducible_compact",
+   "Buffalo.Groupes.Part03.components_compact"
+  ],
   "mathlib": [],
-  "note": "Same: identity component of a group scheme, quasi-compactness of components of torsors."
+  "note": "For G^0 without finiteness, and for all components of G locally of finite type; components of a general torsor are not done."
  },
  {
   "key": "3ULFIl_2Wis-15781",
@@ -808,10 +894,12 @@
   "key": "3ULFIl_2Wis-17079",
   "line": 474,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.image_identityComponent"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks G⁰ for group schemes."
+  "note": "For G and H of finite type; without finiteness it is not done."
  },
  {
   "key": "3ULFIl_2Wis-17208",
@@ -844,19 +932,23 @@
   "key": "3ULFIl_2Wis-17566",
   "line": 478,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isClosedImmersion_of_mono"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks \"monomorphism of group schemes of finite type over a field ⇒ closed immersion\" (needs quotients/orbits)."
+  "note": "Over every field."
  },
  {
   "key": "3ULFIl_2Wis-17629",
   "line": 479,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.isClosed_range_hom"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks closedness of images of homomorphisms (orbit lemma)."
+  "note": "Over every field."
  },
  {
   "key": "3ULFIl_2Wis-17756",
@@ -875,10 +967,12 @@
   "key": "3ULFIl_2Wis-17820",
   "line": 482,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.EtalePi.etale_groups"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the equivalence étale k-schemes ≃ discrete Gal(k_s/k)-sets (and its group-object version)."
+  "note": "Same correspondence, with the meaning of continuity."
  },
  {
   "key": "3ULFIl_2Wis-17948",
@@ -893,10 +987,14 @@
   "key": "3ULFIl_2Wis-18222",
   "line": 484,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part02.radicial_limit",
+   "Buffalo.Groupes.Part02.radicial_finite",
+   "Buffalo.Groupes.Part02.radicial_not_finite"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks radicial group schemes as such and their affineness."
+  "note": "Imprecise statement: a radicial group is affine and a filtered limit of finite radicial groups, and is finite if of finite type; it is not finite in general (counterexample proved)."
  },
  {
   "key": "3ULFIl_2Wis-18288",
@@ -929,37 +1027,47 @@
   "key": "3ULFIl_2Wis-18681",
   "line": 489,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.identity_subgroup"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks G⁰ with its scheme structure and limits of schemes along affine transition maps for it."
+  "note": "G^0 is a closed subgroup scheme, flat over G, without finiteness; the presentation as a limit of open and closed subsets is not proved."
  },
  {
   "key": "3ULFIl_2Wis-18745",
   "line": 490,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part03.identity_reduced_smooth"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks G_red, G⁰ and quotients of group schemes."
+  "note": "G^0_red is a subgroup, geometrically connected, smooth if locally of finite type; the quotients are not treated."
  },
  {
   "key": "3ULFIl_2Wis-19004",
   "line": 491,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.isIso_of_radicial"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks radicial group schemes and Cartier's theorem."
+  "note": "Same statement as entry _lTf_L0yvrU-8899."
  },
  {
   "key": "3ULFIl_2Wis-19065",
   "line": 493,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part03.grp_smooth_of_charZero",
+   "Buffalo.Groupes.Part02.isReduced_of_charZero",
+   "Buffalo.Groupes.Part02.smooth_of_charZero"
+  ],
   "mathlib": [],
-  "note": "Cartier's theorem (group schemes locally of finite type in characteristic 0 are reduced) is not in Mathlib; with it, smooth_of_grpObj would conclude."
+  "note": ""
  },
  {
   "key": "3ULFIl_2Wis-19065",
@@ -1015,22 +1123,26 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Groupes.Part02.lieDist",
+   "Buffalo.Groupes.Part02.lieDist_pow",
+   "Buffalo.Groupes.Part02.lieDistRestricted",
    "Buffalo.Groupes.Part03.derivation_pow_char",
    "Buffalo.Groupes.Part03.derivation_iterate_leibniz"
   ],
   "mathlib": [],
-  "note": "The p-th power of a derivation is a derivation (Leibniz formula and p | C(p,i)). Lie(G) as left-invariant derivations / ε-derivations of the Hopf algebra is not built."
+  "note": "G affine; the restricted structure over a field of characteristic p."
  },
  {
   "key": "3ULFIl_2Wis-19444",
   "line": 499,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.lieDist_frobeniusKernel",
    "Buffalo.Groupes.Part03.frobenius_ideal_le_sq"
   ],
   "mathlib": [],
-  "note": "The ideal of G₁ = ker F (generated by a^p, a ∈ m) lies in m², so m/m² — whose dual is Lie(G) — is the same for G and G₁. The identification Lie(G) = (m/m²)* is not restated."
+  "note": "G affine."
  },
  {
   "key": "3ULFIl_2Wis-19511",

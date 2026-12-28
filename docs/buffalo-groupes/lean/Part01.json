@@ -242,14 +242,15 @@
   "key": "_lTf_L0yvrU-2376",
   "line": 115,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.center_representable",
    "Buffalo.Groupes.Part01.mem_fCenter_iff",
    "Buffalo.Groupes.Part01.fCenter_map",
    "Buffalo.Groupes.Part01.fCenter_le_center"
   ],
   "mathlib": [],
-  "note": "The criterion and the subfunctor property are proved; representability of the center over a field (admitted in the lecture) is not formalised (needs closed subgroup schemes)."
+  "note": "The center is a closed subscheme when the algebra is free over the base ring, in particular over a field; no finiteness."
  },
  {
   "key": "_lTf_L0yvrU-2441",
@@ -268,10 +269,12 @@
   "key": "_lTf_L0yvrU-2510",
   "line": 117,
   "kind": "cex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Groupes.Part01.autGa_not_representable"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks automorphism functors of group schemes over a base and ind-schemes; the description of End(G_a) as p-polynomials over F_p-algebras is isAdditivePoly_iff (entry 7417)."
+  "note": "Aut(G_a) is not representable in characteristic p, by the points X + e X^(p^n) over k[e]. That it is an ind-scheme is not proved."
  },
  {
   "key": "_lTf_L0yvrU-2639",
@@ -291,10 +294,12 @@
   "key": "_lTf_L0yvrU-2769",
   "line": 119,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.affine_group_linear"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks closed immersions of affine group schemes into GL_n (and the local finiteness of comodules); announced, not proved, in the lecture."
+  "note": "Same statement as 23263."
  },
  {
   "key": "_lTf_L0yvrU-2834",
@@ -625,14 +630,19 @@
   "key": "_lTf_L0yvrU-6070",
   "line": 150,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.aut_represented",
+   "Buffalo.Groupes.Part01.projDet_eq",
+   "Buffalo.Groupes.Part01.projDet_mul",
+   "Buffalo.Groupes.Part01.projDet_free",
+   "Buffalo.Groupes.Part01.isUnit_iff_projDet",
    "Buffalo.Groupes.Part01.isUnit_iff_det"
   ],
   "mathlib": [
    "LinearMap.isUnit_iff_isUnit_det"
   ],
-  "note": "Free case only: Mathlib's LinearMap.det is 1 on non-free modules, so the projective case needs the determinant of a projective module (not in Mathlib); representability by A[1/Delta] is glHomEquiv for N free."
+  "note": "N finitely generated projective; Delta is the determinant of the endomorphism made free by a complement. The hypothesis is the universal property of A, with its universal endomorphism."
  },
  {
   "key": "_lTf_L0yvrU-6199",
@@ -651,15 +661,17 @@
   "key": "_lTf_L0yvrU-6328",
   "line": 153,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.gmToMu_surjective",
+   "Buffalo.Groupes.Part01.isClosedImmersion_mu",
    "Buffalo.Groupes.Part01.mu_repr",
    "Buffalo.Groupes.Part01.mu_rank"
   ],
   "mathlib": [
    "AdjoinRoot.powerBasis'"
   ],
-  "note": "Representability and the basis 1,..,x^(n-1) proved; \"closed subspace of G_m\" is not written as a closed immersion."
+  "note": "The closed immersion mu_n -> G_m; the representing algebra and its basis were already proved."
  },
  {
   "key": "_lTf_L0yvrU-6393",
@@ -770,26 +782,31 @@
   "key": "_lTf_L0yvrU-7164",
   "line": 163,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.ker_conjGL",
+   "Buffalo.Groupes.Part01.exists_conj_cover",
+   "Buffalo.Groupes.Part01.exists_conj_SL",
+   "Buffalo.Groupes.Part01.mem_ker_conjSL",
    "Buffalo.Groupes.Part01.PGL_eq_PSL"
   ],
   "mathlib": [
    "Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed"
   ],
-  "note": "On points over algebraically closed fields only; quotients of group schemes (fppf sheaves) are not in Mathlib."
+  "note": "PGL_n is taken as the automorphism group of the matrix algebra. Quotient means: the kernel is the centre (resp. mu_n), and every point lifts Zariski locally to GL_n, and to SL_n after an n-th root. The sheaf quotient itself is not constructed as an object."
  },
  {
   "key": "_lTf_L0yvrU-7227",
   "line": 164,
   "kind": "cex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.conjSL_not_injective",
    "Buffalo.Groupes.Part01.SL_p_scalar_nontrivial",
    "Buffalo.Groupes.Part01.mu_p_trivial"
   ],
   "mathlib": [],
-  "note": "PGL_p as a group scheme is not available; proved that the kernel mu_p of SL_p -> PGL_p has the non-trivial central point (1+eps)I_p over k[eps], while it is trivial on fields."
+  "note": "SL_p -> PGL_p is not injective on the dual numbers; same definition of PGL_p."
  },
  {
   "key": "_lTf_L0yvrU-7290",
@@ -923,12 +940,13 @@
   "key": "_lTf_L0yvrU-8015",
   "line": 179,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.exists_frobenius_lift",
    "Buffalo.Groupes.Part01.frobGL_kernel_nontrivial"
   ],
   "mathlib": [],
-  "note": "Not an isomorphism (non-trivial kernel point over k[eps]); the epimorphism / quotient statement needs fppf quotients, not in Mathlib."
+  "note": "Every point of GL_n lifts through the Frobenius after a finite free, faithfully flat extension; not an isomorphism (already proved)."
  },
  {
   "key": "_lTf_L0yvrU-8101",
@@ -996,13 +1014,14 @@
   "key": "_lTf_L0yvrU-8704",
   "line": 185,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.diagonalizable_iff",
    "Buffalo.Groupes.Part01.D_injective_of_surjective",
    "Buffalo.Groupes.Part01.groupAlgebra_surjective"
   ],
   "mathlib": [],
-  "note": "One half (D(M) is a closed subgroup of D(Z^r) = G_m^r); the converse (every closed subgroup of a diagonal group is diagonalizable) is not formalised (needs Hopf ideals of k[Z^r])."
+  "note": "Both directions."
  },
  {
   "key": "_lTf_L0yvrU-8833",
@@ -1019,19 +1038,23 @@
   "key": "_lTf_L0yvrU-8899",
   "line": 187,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.isIso_of_radicial"
+  ],
   "mathlib": [],
-  "note": "Cartier's theorem (group schemes of finite type over a field of characteristic 0 are reduced) needs smoothness of group schemes, not in Mathlib."
+  "note": "Any group scheme over a field of characteristic 0 with a single point is trivial; no finiteness is assumed."
  },
  {
   "key": "_lTf_L0yvrU-9215",
   "line": 188,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.homConstGmEquiv"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the constant group scheme M_k (locally constant functions on Spec) and internal Homs of group functors."
+  "note": "The case S = Spec k' of entry _lTf_L0yvrU-29654."
  },
  {
   "key": "_lTf_L0yvrU-9346",
