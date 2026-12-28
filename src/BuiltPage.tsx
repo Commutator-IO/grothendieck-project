@@ -107,11 +107,11 @@ const PREPRINTS: ArticleItem[] = [
     id: 'article-buffalo-open',
     title: "The open problems of Grothendieck's 1973 Buffalo lectures, and what became of them",
     lang: 'English',
-    what: 'The questions, conjectures and problems he states in the topos, algebraic geometry and group-scheme courses, each with its second in the recordings and its status today: most settled, several against his expectation (presheaf topoi, f^!, descent of non-quasi-compact immersions, colimits of accessible categories), one by Perrin in 1976, one settled only under extra set-theoretic hypotheses; problem three for mixed large classes of limits and colimits still looks open.',
+    what: 'The questions, conjectures and problems he states in the topos, algebraic geometry and group-scheme courses, each with its second in the recordings and its status today: most settled, several against his expectation (presheaf topoi, f^!, descent of non-quasi-compact immersions, colimits of accessible categories), one by Perrin in 1976, one settled only under extra set-theoretic hypotheses; problem three settled for small classes, for topoi, for all small limits and for finite limits with all small colimits.',
     pdf: '/article/grothendieck-buffalo-open.pdf',
     src: 'docs/buffalo-open/article.tex',
     more: [
-      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v3' },
+      { label: 'Hexagon', href: 'https://hexagonmath.org/2612.01107v4' },
       { label: 'Lean', href: 'https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/main/OpenProblems/Buffalo.lean' },
       { label: 'Note de lecture (fr)', href: '/article/grothendieck-buffalo-open-note-fr.pdf' },
     ],
