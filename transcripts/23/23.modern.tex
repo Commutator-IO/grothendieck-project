@@ -24,6 +24,11 @@
 %   (lemma (ii), (i)); the height step is stated by the page and its margin (« cf verso »),
 %   universal catenarity stays ours; B_q normal by construction (index doubtful).
 %
+% Revised: Opus 5.6 (claude-opus-5-6), 2026-12-28 — sections X and XI, pp. 52-53 and 62: four
+%   footnotes of the edition (the example the page announces; one expected transitivity
+%   property and one predicted replacement are false, from hexagon:2611.01482; the lifting
+%   property of p. 62 holds), all checked in Lean.
+%
 % Provenance of the source transcriptions. The five batches of this folder were
 % not all read by the same model: batches 1, 3, 4 and 5 were transcribed by
 % Fable 5.1 (claude-fable-5-1) and batch 2 by Opus 5 (claude-opus-5), all on
@@ -1643,7 +1648,12 @@ entier :
 
 \emph{Si $A$ est un anneau local et $x$, $y$ deux éléments de son idéal maximal,
 il est facile de donner un exemple où $(x,y)$ est une suite régulière et
-$(y,x)$ ne l'est pas.}
+$(y,x)$ ne l'est pas.}\footnote{La page ne donne pas l'exemple. En voici un
+(remarque de l'édition, vérifiée en Lean,
+lean/Grothendieck/RingTheory/Folder23Koszul.lean) : l'extension triviale
+$D \oplus V$, où $D$ est le localisé de $k[x,y]$ à l'origine et $V = k(x)$, sur
+lequel $y$ agit par zéro. Comme $y$ annule $V$, il est diviseur de zéro ; mais
+$x$ est injectif, et $V$ disparaît modulo $x$.}
 
 Une notion qui dépend de l'ordre dans lequel on écrit les générateurs ne jouit
 d'aucune des propriétés qu'on en attend : on ne peut pas prendre une base de
@@ -1672,7 +1682,15 @@ notion bonne, et c'est exactement ce qui manquait à l'autre :
   immersion régulière — \emph{se descendent bien par fpqc} ;
   \item un composé de deux immersions régulières en est une, et les deux autres
   propriétés de transitivité de 19.1.5 (iii) « semblent marcher encore sans
-  hypothèse noethérienne », Berthelot en ayant déjà vérifié une ;
+  hypothèse noethérienne », Berthelot en ayant déjà vérifié une\footnote{L'une
+des deux est fausse (remarque de l'édition). Si $I \subset J$ et si $J$ et $J/I$ sont
+Koszul-réguliers, $I$ ne l'est pas toujours, même quand la suite conormale est
+exacte et scindée : dans l'anneau de la note précédente, prendre $I = (y)$ et
+$J = (x,y)$. EGA IV 19.1.5 (iv) ne l'imprime que dans le cas localement
+noethérien. Le contre-exemple vient de l'article hexagon:2611.01482, produit par
+une IA et relu par personne ; il est vérifié en Lean
+(lean/Grothendieck/RingTheory/Folder23Koszul.lean). La page ne dit pas laquelle
+Berthelot avait vérifiée.} ;
   \item et pour ce qu'il veut en faire dans le séminaire Riemann-Roch, « c'est
   bien la nouvelle notion d'immersion régulière qui fait tout marcher ».
 \end{itemize}
@@ -1694,7 +1712,11 @@ Puis vient la proposition de terminologie, et c'est la page la plus instructive
 du dossier sur la manière dont un vocabulaire se fixe. À la réédition il faudra
 revoir $0_{\mathrm{IV}}$ 15 dans le même esprit, et y remplacer partout
 l'hypothèse « suite régulière » par l'hypothèse plus faible et plus maniable
-« suite Koszul-régulière ». Et alors :
+« suite Koszul-régulière ».\footnote{« Partout » est trop (remarque de
+l'édition) : pour $0_{\mathrm{IV}}$ 15.1.19, qui passe du gradué associé à un
+module filtré, le remplacement donne un énoncé faux ; il redevient vrai si la
+filtration est complète et séparée, par exemple finie. Même source, vérifié en
+Lean (lean/Grothendieck/RingTheory/Folder23KoszulFiltered.lean).} Et alors :
 
 \begin{quote}
 il s'imposera alors, pour les suites également, de réserver le mot le plus court
@@ -1933,7 +1955,12 @@ Il ajoute la formulation générale qu'il n'a pas su dégager, et qui vaut d'êt
 retenue : \emph{toute extension algébrique $K/k$ est du type $K =
 k[T_{\alpha}]/(P_{i})$ de sorte qu'en relevant les $P_{i}$ à un anneau artinien
 $A$ de corps résiduel $k$, l'algèbre $A[T_{\alpha}]/(\widetilde{P}_{i})$ soit
-plate sur $A$.} C'est une propriété « d'intersection complète » des corps, et
+plate sur $A$.}\footnote{Vérifié en Lean
+(lean/Grothendieck/RingTheory/Folder23ResidueField.lean), sans hypothèse
+noethérienne : il suffit d'une surjection $A \to k$ de noyau nilpotent. Pour une
+famille bien ordonnée de générateurs, on prend pour chacun son polynôme minimal
+sur le corps engendré par les précédents ; tout relèvement de ces équations
+convient (remarque de l'édition).} C'est une propriété « d'intersection complète » des corps, et
 c'est ce qui fait marcher tout le point c).
 
 \emph{Les résultats manquants sur les suites régulières (pages 62 et 63).}
