@@ -51,6 +51,19 @@ export const PROOFS: Proof[] = [
     theorems: ['K_pos', 'integral_kernel', 'sum_rpow_mul_K', 'sum_rpow_le_of_prod_le', 'sum_singularValues_rpow_add_le_of_prod', 'sum_singularValues_rpow_add_le_of_le_two'],
   },
   {
+    folder: '1',
+    batch: 3,
+    page: '43–48',
+    name: 'The Hilbert tensor product',
+    statement:
+      'If (e_i) and (f_j) are Hilbert bases of E and F, then (e_i ⊗ f_j) is a Hilbert basis of the completion of E ⊗ F; and the conjugate of this completion is that of Ē ⊗ F̄.',
+    found:
+      'Both hold, for bases of any cardinality and over ℝ or ℂ. The page calls the section classical. Mathlib had the scalar product on E ⊗ F and the case of finite bases; the completion and the conjugate spaces are done here.',
+    verdict: 'holds',
+    lean: 'lean/Grothendieck/LinearAlgebra/Folder1HilbertTensor.lean',
+    theorems: ['toConj_smul', 'conjTensorEquiv_tmul', 'inner_toConj', 'inner_coe_tmul', 'hilbertBasisTensor_apply', 'norm_coe_tmul', 'conjHilbertTensorEquiv_coe_tmul'],
+  },
+  {
     folder: '154',
     batch: 3,
     page: "55, 57",
