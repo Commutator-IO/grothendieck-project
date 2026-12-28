@@ -135,7 +135,7 @@ type IndexItem =
   | { k: 'topic'; text: string }
   | { k: 'session'; text: string }
   | { k: 'side'; text: string }
-  | { k: 'entry'; v: string; t: number; w?: number; ts: string; text: string; kind?: Kind; name?: string; lean?: LeanStatus };
+  | { k: 'entry'; v: string; t: number; w?: number; ts: string; text: string; kind?: Kind; name?: string; lean?: LeanStatus; nth?: number };
 type Kind = 'def' | 'thm' | 'prop' | 'ex' | 'cex' | 'rem' | 'q' | 'disc' | 'read';
 // The kinds of entry, labelled as in a course; the colours are those of the PDF.
 const KIND: Record<Kind, { label: string; color: string; italic?: boolean }> = {
@@ -166,6 +166,9 @@ type LeanDetail = { sha: string; files: string[]; entries: Record<string, { s: L
 let leanDetail: Promise<LeanDetail> | null = null;
 const loadLean = () => (leanDetail ??= import('./content/buffalo-lean.json').then((m) => m.default as unknown as LeanDetail));
 const PROOFS_REPO = 'https://github.com/Commutator-IO/GrothendieckArchivesProofs';
+
+/** An entry's key: its video and second, and its rank among the entries of the same second. */
+const entryId = (e: { v: string; t: number; nth?: number }) => `${e.v}-${e.t}${e.nth ? `#${e.nth}` : ''}`;
 
 /** The note and the declarations of one entry, under its statement. */
 function LeanPanel({ id }: { id: string }) {
@@ -321,14 +324,14 @@ function CourseIndexView({ course, index, playing, onPlay }: { course: string; i
               )}
               <Typeset text={i.text} />
             </p>
-            {i.lean && open.has(`${i.v}-${i.t}`) && <LeanPanel id={`${i.v}-${i.t}`} />}
+            {i.lean && open.has(entryId(i)) && <LeanPanel id={entryId(i)} />}
             </div>
             <div className="flex flex-col items-end self-start">
             {i.lean && (
               <button
                 type="button"
-                onClick={() => toggle(`${i.v}-${i.t}`)}
-                aria-expanded={open.has(`${i.v}-${i.t}`)}
+                onClick={() => toggle(entryId(i))}
+                aria-expanded={open.has(entryId(i))}
                 title={`${LEAN[i.lean].label}: show the declarations`}
                 onMouseEnter={() => void loadLean()}
                 className="tabular whitespace-nowrap rounded px-1 text-[10.5px] font-semibold hover:bg-ink-100"

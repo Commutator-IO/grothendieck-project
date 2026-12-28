@@ -70,14 +70,23 @@ function prose(t, cites = {}) {
 const LINES = JSON.parse(readFileSync(resolve(root, 'src/content/lean-lines.json'), 'utf8'));
 const SHOWN = new Set(['proved', 'mathlib', 'partial', 'false', 'def']);
 function leanStatus(dir) {
-  const st = new Map();
+  // Two entries can share a second: a key then has one record per entry, in the order of the index.
+  const recs = new Map();
   const ldir = resolve(root, 'docs', dir, 'lean');
   for (const f of readdirSync(ldir).filter((n) => /^Part\d+\.json$/.test(n))) {
     for (const e of JSON.parse(readFileSync(resolve(ldir, f), 'utf8'))) {
-      if (!SHOWN.has(e.status)) continue;
-      const d = (e.lean ?? []).filter((n) => LINES.names[n]).map((n) => [n, ...LINES.names[n]]);
-      if (d.length || e.status === 'mathlib') st.set(e.key, { s: e.status, n: e.note ?? '', d, m: e.mathlib ?? [] });
+      if (!recs.has(e.key)) recs.set(e.key, []);
+      recs.get(e.key).push(e);
     }
+  }
+  const st = new Map();
+  for (const [key, es] of recs) {
+    es.sort((x, y) => x.line - y.line);
+    es.forEach((e, i) => {
+      if (!SHOWN.has(e.status)) return;
+      const d = (e.lean ?? []).filter((n) => LINES.names[n]).map((n) => [n, ...LINES.names[n]]);
+      if (d.length || e.status === 'mathlib') st.set(i ? `${key}#${i + 1}` : key, { s: e.status, n: e.note ?? '', d, m: e.mathlib ?? [] });
+    });
   }
   return st;
 }
@@ -133,10 +142,16 @@ for (const [id, dir] of Object.entries(COURSES)) {
   console.log(`${id}: ${timed} entries timed by the chalk`);
   const st = leanStatus(dir);
   let withLean = 0;
+  const seen = new Map();
   for (const x of items) {
     if (x.k !== 'entry') continue;
-    const l = st.get(`${x.v}-${x.t}`);
-    if (l) { x.lean = l.s; detail[`${x.v}-${x.t}`] = l; withLean++; }
+    const key = `${x.v}-${x.t}`;
+    const n = (seen.get(key) ?? 0) + 1;
+    seen.set(key, n);
+    if (n > 1) x.nth = n;
+    const id = n > 1 ? `${key}#${n}` : key;
+    const l = st.get(id);
+    if (l) { x.lean = l.s; detail[id] = l; withLean++; }
   }
   console.log(`${id}: ${withLean} entries with a Lean status, of ${st.size} in the status files`);
   out[id] = { pdf: `/article/${dir}.pdf`, entries: items.filter((x) => x.k === 'entry').length, items, refs: refsHtml };
