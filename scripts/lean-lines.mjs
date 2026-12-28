@@ -36,7 +36,7 @@ function* leanFiles(dir) {
 // Declarations by full name, and by file and short name. Namespaces are followed through
 // `namespace X` / `end X`; sections do not change names. Good enough for this repository's
 // style (one declaration keyword at the start of a line, after its attributes and modifiers).
-const DECL = /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)\s+)*(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)\s+([^\s:({[]+)/;
+const DECL = /^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)\s+)*(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom|alias)\s+([^\s:({[]+)/;
 const byName = new Map();
 const byFile = new Map();
 for (const f of leanFiles(repo)) {
