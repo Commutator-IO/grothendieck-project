@@ -1,62 +1,49 @@
-% Macros bibliographiques reprises de rhm.sty (lignes 239-297), pour la version HAL.
-\ProvidesPackage{halbib}
+% Mise en page de la bibliographie des versions HAL et Hexagon de l'article.
+% Définitions écrites pour cet article ; aucune n'est reprise de rhm.sty.
+% Les noms des commandes sont ceux qu'écrit le style BibTeX rhmunsrtnat.bst.
+% Copyright 2026 Michel Hua. Ce fichier peut être redistribué et modifié selon
+% les termes de la LaTeX Project Public License, version 1.3c ou ultérieure
+% (https://www.latex-project.org/lppl.txt).
+\ProvidesPackage{halbib}[2026/12/28 Bibliographie par auteur]
 \RequirePackage[square,sort]{natbib}
-%%%%%%% BIBLIOGRAPHIE AVEC NATBIB ET RHMUNSRTNAT %%%%%%
+\setcitestyle{authoryear,open={[},close={]},citesep={;},aysep={},yysep={;}}
+\AtBeginDocument{\nocite{*}}
 
-\bibpunct{[}{]}{;}{a}{}{;}%CS
-\renewcommand\betweenauthors{\&}%CS
-\gdef\harvardand{\&}
-\def\bibfont{\small}%CS
+% L'auteur sur sa ligne, une seule fois pour des entrées qui se suivent ;
+% l'année entre crochets dans la marge de gauche, le texte en retrait.
+\setlength{\bibhang}{4.2em}
+\renewcommand{\bibfont}{\small}
+\newcommand*{\bibauteurprecedent}{}
+\newcommand{\RHMauteur}[1]{%
+  \def\bibauteurcourant{#1}%
+  \ifx\bibauteurcourant\bibauteurprecedent
+    \hspace*{\bibhang}%
+  \else
+    \let\bibauteurprecedent\bibauteurcourant
+    #1\unskip\newline
+  \fi}
+\newcommand*{\RHMfirstnewblock}{}
+\newsavebox{\bibboiteannee}
+\newcommand*{\RHMEtiquette}[1]{%
+  \sbox{\bibboiteannee}{[#1]\enspace}%
+  \hspace*{-\bibhang}%
+  \ifdim\wd\bibboiteannee<\bibhang
+    \makebox[\bibhang][l]{\usebox{\bibboiteannee}}%
+  \else
+    \usebox{\bibboiteannee}%
+  \fi
+  \ignorespaces}
+
+% Mots de liaison, en français.
 \AtBeginDocument{%
-    \nocite{*}%
-    \let\refname\bibname%
-}%CS
-\let\citepyear\citeyearpar%CS
-
-\bibhang50pt
-\renewcommand\NAT@bibsetup%
-   [1]{\leftmargin\bibhang
-       \itemindent-\leftmargin
-       \labelwidth\z@skip
-       \itemsep\bibsep
-       \parsep\z@skip}
-
-\def\RHMoldauteur{}
-\def\RHMauteur#1{\def\tempa{#1}\ifx\tempa\RHMoldauteur
-  \else \def\RHMoldauteur{#1} #1 \\\relax \hbox{}\fi}
-
-\def\RHMEtiquette#1{%
-   \setbox\@tempboxa\hbox{\hskip-\bibhang\kern\normalparindent
-       \hbox{[\textup{#1}]}\kern\labelsep}%
-   \ifdim\wd\@tempboxa<0pt \wd\@tempboxa 0pt \fi
-   \box\@tempboxa}
-
-\def\RHMfirstnewblock{\noindent\hbox{}}
-
-\AtBeginDocument{%
-\def\@tempa{english}
-\ifx\@tempa\smf@language
-   \def\smfdansname{in}%
-   \def\smfmultipages{pp.\kern2pt}
-   \def\smfunipage{p.\kern2pt}
-   \def\smfedition{edition}
-   \def\smfnumeroname{no.}
-   \def\smfedbyname{ed.\kern3pt by}
-\else
-   \def\smfdansname{dans}%
-   \def\smfmultipages{p.\kern2pt}
-   \def\smfunipage{p.\kern2pt}
-   \def\smfedition{\'edition}   
-   \def\smfnumeroname{n\textsuperscript{o}}
-   \let\smfedsname\smfedname
-   \def\smfedbyname{\'ed.\kern3pt par}
-\fi
+  \def\smfandname{et}%
+  \def\smfdansname{dans}%
+  \def\smfedname{éd.}%
+  \def\smfedsname{éd.}%
+  \def\smfedbyname{éd. par}%
+  \def\smfedition{édition}%
+  \def\smfnumeroname{n\textsuperscript{o}}%
+  \def\smfunipage{p.~}%
+  \def\smfmultipages{p.~}%
+  \def\smfphdthesisname{Thèse}%
 }
-
-%%%%%% MACROS UTILES %%%%%%%%
-
-\def\siecle#1{\textsc{\expandafter\romannumeral #1}\textsuperscript{e} si\`ecle}
-\let\up\textsuperscript
-
-%%%%%%%%%%%%%%%%%%%%%%%%
-
