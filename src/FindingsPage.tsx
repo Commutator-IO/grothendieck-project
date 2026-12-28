@@ -531,8 +531,11 @@ function Pager({
 // A card on an IHÉS item names it by its identifier and opens it on the Illusie tab.
 // A card not tied to a folder (Venken's example, asked in Buffalo) carries its own label and link.
 const proofCote = (p: (typeof PROOFS)[number]) => p.cote ?? (isIhes(p.folder) ? `IHÉS ${p.folder}` : `n° ${p.folder}`);
+// A card may span several pages (« 12–13 », « 11, 14–15 »): the link opens the first one, as the
+// reader takes a single page in its fragment (components/Reader.tsx).
+const firstPage = (page: string) => /\d+/.exec(page)?.[0] ?? '1';
 const proofHref = (p: (typeof PROOFS)[number]) =>
-  p.href ?? (isIhes(p.folder) ? `/illusie/#${p.folder}/${p.batch}/p${parseInt(p.page, 10)}` : `/fonds/#${p.folder}/${p.batch}/p${p.page}`);
+  p.href ?? (isIhes(p.folder) ? `/illusie/#${p.folder}/${p.batch}/p${parseInt(p.page, 10)}` : `/fonds/#${p.folder}/${p.batch}/p${firstPage(p.page)}`);
 // Where each card's theorems are: file and line at the commit of GrothendieckArchivesProofs the links
 // were made from (scripts/lean-lines.mjs). A theorem not found there links to the card's file on main.
 const LEAN_CARDS = leanCardsRaw as unknown as { sha: string; paths: string[]; cards: Record<string, Record<string, [number, number]>> };
