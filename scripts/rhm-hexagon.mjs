@@ -6,10 +6,13 @@
  *   npm run rhm:hexagon
  *
  * Writes exports/rhm-hexagon-<date>-<commit>.zip (exports/ is git-ignored)
- * with, flat at its root: article-hexagon.tex (the file to compile),
- * article.tex, article.bib, fig-carte.tex, halbib.sty, rhmunsrtnat.bst, and
- * article-hexagon.bbl when it exists beside the sources (compile first, so
- * that the deposit does not depend on a BibTeX run on the other side).
+ * in the layout of the versions already on Hexagon, flat at its root:
+ * article.tex (the file to compile, with the switches of article-hexagon.tex
+ * at its head), article-bibliography.tex (the .bbl), fig-carte.tex and
+ * halbib-sty.tex, so that the deposit needs neither BibTeX nor a local .sty.
+ * Compile article-hexagon.tex first, keeping its .bbl beside the sources:
+ *
+ *   tectonic -X compile --keep-intermediates article-hexagon.tex
  *
  * Hexagon accepts TeX sources and refuses code such as Lean formalisations
  * as part of a submission (hexagonmath.org/about, read on 10 November 2026):
@@ -19,7 +22,7 @@
  * « cote, lot, page » references.
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -27,8 +30,7 @@ const ROOT = resolve(import.meta.dirname, '..');
 const SRC = resolve(ROOT, 'docs', 'rhm');
 const OUT = resolve(ROOT, 'exports');
 
-const FILES = ['article-hexagon.tex', 'article.tex', 'article.bib', 'fig-carte.tex', 'halbib.sty', 'rhmunsrtnat.bst'];
-const OPTIONAL = ['article-hexagon.bbl'];
+const FILES = ['article-hexagon.tex', 'article.tex', 'article-hexagon.bbl', 'fig-carte.tex', 'halbib.sty'];
 
 const fail = (msg) => {
   console.error(`rhm-hexagon: ${msg}`);
@@ -45,7 +47,7 @@ for (const m of tex.matchAll(/\\(?:input|include|includegraphics)(?:\[[^\]]*\])?
 }
 
 // No Lean code: neither a file nor a listing.
-if (FILES.concat(OPTIONAL).some((f) => f.endsWith('.lean'))) fail('a .lean file is in the list');
+if (FILES.some((f) => f.endsWith('.lean'))) fail('a .lean file is in the list');
 for (const f of FILES.filter((f) => f.endsWith('.tex'))) {
   const src = readFileSync(join(SRC, f), 'utf8');
   if (/\\begin\{(?:lstlisting|minted|verbatim|Verbatim)\}|\\lstinputlisting|\\inputminted/.test(src)) fail(`${f} carries a code listing`);
@@ -61,17 +63,21 @@ const zip = join(OUT, `rhm-hexagon-${date}-${commit}.zip`);
 mkdirSync(OUT, { recursive: true });
 rmSync(zip, { force: true });
 
+const replaceAll = (src, from, to, times) => {
+  if (src.split(from).length - 1 !== times) fail(`expected ${times} × « ${from} » in article.tex`);
+  return src.replaceAll(from, to);
+};
+let main = replaceAll(tex, '\\usepackage{halbib}', '\\makeatletter\\input{halbib-sty}\\makeatother', 2);
+main = replaceAll(main, '\\bibliographystyle{rhmunsrtnat}\n\\bibliography{article}', '\\input{article-bibliography}', 1);
+main = `% Version pour Hexagon : classe amsart, pdfLaTeX ou XeLaTeX.\n\\def\\hexagon{}\n\\def\\ams{}\n${main}`;
+
 const work = mkdtempSync(join(tmpdir(), 'rhm-hexagon-'));
-const packed = [];
-for (const f of FILES.concat(OPTIONAL)) {
-  if (!existsSync(join(SRC, f))) continue;
-  copyFileSync(join(SRC, f), join(work, f));
-  packed.push(f);
-}
+writeFileSync(join(work, 'article.tex'), main);
+copyFileSync(join(SRC, 'article-hexagon.bbl'), join(work, 'article-bibliography.tex'));
+copyFileSync(join(SRC, 'fig-carte.tex'), join(work, 'fig-carte.tex'));
+copyFileSync(join(SRC, 'halbib.sty'), join(work, 'halbib-sty.tex'));
+const packed = ['article.tex', 'article-bibliography.tex', 'fig-carte.tex', 'halbib-sty.tex'];
 execFileSync('zip', ['-q', '-X', zip, ...packed], { cwd: work });
 rmSync(work, { recursive: true, force: true });
 
 console.log(`${zip}\n  ${packed.join(', ')}`);
-if (!packed.includes('article-hexagon.bbl')) {
-  console.log('  no article-hexagon.bbl: compile first (pdflatex, bibtex, pdflatex twice) if the deposit should not depend on BibTeX');
-}
