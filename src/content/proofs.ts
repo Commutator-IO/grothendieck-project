@@ -2126,7 +2126,20 @@ export const PROOFS: Proof[] = [
     verdict: "partly proved",
     lean: "lean/Buffalo/CategoryTheory/ProblemThree.lean",
     theorems: ["Buffalo.ProblemThree.equivEqualizer", "Buffalo.ProblemThree.saturation_two", "Buffalo.ProblemThree.not_saturation_one", "Buffalo.ProblemThree.conditionG", "Buffalo.ProblemThree.not_isCardinalPresentable", "Buffalo.ProblemThree.not_isPresentable"],
+  },  {
+    folder: "buffalo-1973",
+    batch: 1,
+    page: "video 4gynb9uTEE4, 2:03:54",
+    cote: "Buffalo 1973",
+    href: "/article/grothendieck-problem-three.pdf",
+    name: "Problem three for a small class of limits and colimits",
+    statement: "Theorem 5.1 of the problem-three article: let D be a small class of limits and colimits and suppose, as Grothendieck does (hypothesis (H)), that the free constructions exist among the categories with these limits and colimits. For a small family I of objects of R, R is obtained from the envelope of I by a transfinite sequence of steps (adjoining arrows, imposing equalities, inverting arrows) if and only if every strictly full subcategory of R which contains I and is stable under the limits and colimits of D is R itself.",
+    found: "Proved, with the base I fixed (isDBasic_iff_conditionG). A chain of categories over R is built, which adjoins alternately the arrows of R between the objects already constructed and the equalities which hold in R; at a limit ordinal the 2-colimit is replaced by an equivalent category so that the chain is strict. The article's assumption that the constructions give small categories is not needed. Two statements of the course follow for such a D: the product of a small family of algebraic theories is algebraic, with the sum of the bases as base (exists_twoSum_isDBasic), and the 2-limit of a small connected diagram of algebraic theories with base I is algebraic with base I (exists_isTwoColimit_isDBasic). Hypothesis (H) is assumed, not proved.",
+    verdict: "holds",
+    lean: "lean/Buffalo/CategoryTheory/SmallClassBasic.lean",
+    theorems: ["Buffalo.RelativeLimits.isDBasic_iff_conditionG", "Buffalo.RelativeLimits.exists_twoSum_isDBasic", "Buffalo.RelativeLimits.exists_isTwoColimit_isDBasic"],
   },
+
   {
     folder: "buffalo-1973",
     batch: 1,
