@@ -133,7 +133,7 @@ const PREPRINTS: ArticleItem[] = [
     id: 'article-problem-three',
     title: "Grothendieck's « problem three »: generation under limits and algebraic theories relative to a class of limits",
     lang: 'English',
-    what: "His question at Buffalo on 2 July 1973: for a class D of limits and colimits, is a theory basic over a set I exactly when I generates it under D-limits and D-colimits? Basic implies generation for every D; assuming the free constructions exist, basic is equivalent to generation plus algebraicity over some base, and the two coincide for small D; they coincide for Grothendieck topoi. For all small limits the converse fails: {2} generates Set in two steps, but Set is not algebraic, both checked in Lean, and an example of Adámek and Rosický shows that the number of steps is unbounded in general. Finite limits with all colimits stay open.",
+    what: "His question at Buffalo on 2 July 1973: for a class D of limits and colimits, is a theory basic over a set I exactly when I generates it under D-limits and D-colimits? Basic implies generation for every D; assuming the free constructions exist, basic is equivalent to generation plus algebraicity over some base. The two coincide for small D, with no hypothesis, and this is checked in Lean; they coincide for Grothendieck topoi. For all small limits the converse fails: {2} generates Set in two steps, but Set is not algebraic, both checked in Lean, and an example of Adámek and Rosický shows that the number of steps is unbounded in general. Finite limits with all colimits stay open.",
     pdf: '/article/grothendieck-problem-three.pdf',
     src: 'docs/problem-three/article.tex',
     more: [
