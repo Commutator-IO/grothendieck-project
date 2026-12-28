@@ -365,7 +365,7 @@ const LEAN_POOL: { what: string; folders: string[]; source?: 'buffalo'; pr: numb
   { what: 'UniversalCoverSL2R: the universal covering group of SL(2, ℝ) and its finite subgroups', folders: ['140-4'], pr: 1708, state: 'merged' },
   { what: 'PeriodicPlaneHomeomorphisms: fixed points and finite groups of homeomorphisms of the plane', folders: ['140-2'], pr: 1712, state: 'merged' },
   { what: 'GrothendieckTeichmullerGroup: the profinite Grothendieck–Teichmüller group and its pentagon relation', folders: ['140-3', '145'], pr: 1713, state: 'merged' },
-  { what: 'GiraudTheorem: a category satisfying Giraud’s axioms is the category of sheaves of sets on a small site', folders: [], source: 'buffalo', pr: 1720, state: 'under review' },
+  { what: 'GiraudTheorem: a category satisfying Giraud’s axioms is the category of sheaves of sets on a small site', folders: [], source: 'buffalo', pr: 1720, state: 'merged' },
   { what: 'ManySortedBirkhoff: Birkhoff’s variety theorem for many-sorted algebraic theories, and its failure for infinitely many sorts', folders: [], source: 'buffalo', pr: 1722, state: 'under review' },
   { what: 'UnipotentGroups: smooth connected unipotent groups over an algebraically closed field are successive extensions of the additive group', folders: [], source: 'buffalo', pr: 1723, state: 'under review' },
   { what: 'StacksDenseSubsite: the stacks over a site and over a dense subsite are the same', folders: [], source: 'buffalo', pr: 1724, state: 'under review' },
