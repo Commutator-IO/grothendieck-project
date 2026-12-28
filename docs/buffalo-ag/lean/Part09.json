@@ -3,15 +3,17 @@
   "key": "vuys5SNs2eQ-15735",
   "line": 1192,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.isDescentDatum_iff_equivalence",
+   "Buffalo.AG.rel_jointlyMono",
    "Buffalo.AG.Part09.GluingDatum",
    "Buffalo.AG.Part09.GluingDatum.Cocycle",
    "Buffalo.AG.Part09.GluingDatum.rel",
    "Buffalo.AG.Part09.prop_15735"
   ],
   "mathlib": [],
-  "note": "Proved on points (Grothendieck's own reading X''(Z) ⊂ X'(Z)×X'(Z)): a family of bijections X'_s ≃ X'_t over S'' satisfies the cocycle condition iff the induced relation on X' is an equivalence relation. The scheme version needs descent data of schemes: mathlib has no category of descent data of schemes relative to S' -> S (no pseudofunctor S |-> Sch/S with effectivity results)."
+  "note": "For schemes, any g: the cocycle condition holds iff X'' ⇉ X' is an equivalence relation on T-points for every S-scheme T."
  },
  {
   "key": "vuys5SNs2eQ-16055",
@@ -19,10 +21,11 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.AG.Part09.prop_16055_scheme",
    "Buffalo.AG.Part09.prop_16055"
   ],
   "mathlib": [],
-  "note": "On points (in Sets every equivalence relation is universally effective): the quotient X = X'/X'' exists, X'' = X' ×_X X', and X'_s ≃ X_{π s}. The equivalence 'effective iff universally effective' for schemes is not formalised: mathlib has no category of descent data of schemes relative to S' -> S (no pseudofunctor S |-> Sch/S with effectivity results)."
+  "note": "Proved with the added hypothesis that g is faithfully flat and quasi-compact, for any scheme over S'."
  },
  {
   "key": "vuys5SNs2eQ-16247",
@@ -37,12 +40,13 @@
   "key": "vuys5SNs2eQ-16510",
   "line": 1195,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_16510_scheme",
    "Buffalo.AG.Part09.prop_16510"
   ],
   "mathlib": [],
-  "note": "On points: a subset is saturated for X'' iff its inverse images under q1 and q2 coincide. For an open subscheme the condition is set-theoretic because open subschemes are determined by their underlying sets."
+  "note": "Schemes, any g."
  },
  {
   "key": "vuys5SNs2eQ-16640",
@@ -95,14 +99,16 @@
   "key": "vuys5SNs2eQ-18155",
   "line": 1201,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_18155_scheme",
+   "Buffalo.AG.Part09.prop_18155_field",
    "Buffalo.AG.Part09.prop_18155"
   ],
   "mathlib": [
    "AlgebraicGeometry.UniversallyInjective.iff_diagonal"
   ],
-  "note": "Proved for X' = S': for g radicial the diagonal is surjective, so the two projections S'' ⇉ S' agree on points and every subset is stable. The general X' (q1 = q2 on points of X'') and the effectivity are not formalised: mathlib has no category of descent data of schemes relative to S' -> S (no pseudofunctor S |-> Sch/S with effectivity results)."
+  "note": "Schemes; see docstring."
  },
  {
   "key": "vuys5SNs2eQ-18219",
@@ -182,10 +188,11 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.AG.Part09.prop_19516_norm",
    "Buffalo.AG.Part09.prop_19516"
   ],
   "mathlib": [],
-  "note": "On AxiomMath's Stacks library (Buffalo/AlgebraicGeometry/AGPart09AmpleStacks.lean, GrothendieckArchivesProofs PR #13): the inverse image of an ample invertible sheaf along a quasi-affine morphism (finite or affine in particular) is ample (Stacks 0892 (2)); absolute ampleness is not preserved by an arbitrary inverse image, so this is the reading. The norm is not formalised."
+  "note": "Norm along a finite locally free morphism of constant rank d > 0, and inverse image along a quasi-affine morphism only. The inverse image along an arbitrary morphism is not ample in general (a projection of a product of two projective lines)."
  },
  {
   "key": "vuys5SNs2eQ-19653",
@@ -200,92 +207,103 @@
   "key": "vuys5SNs2eQ-19843",
   "line": 1211,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_19843"
+  ],
   "mathlib": [],
-  "note": "The limit argument (properties of schemes of finite presentation passing to filtered limits of rings) is not in mathlib for general properties; the Nullstellensatz step is (board item 19779, board_19779)."
+  "note": "Properties of k-algebras; \"passing to the limit\" is the hypothesis that a property true for K is true for a finitely generated subalgebra of K."
  },
  {
   "key": "vuys5SNs2eQ-19909",
   "line": 1212,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part09.prop_19909"
+  ],
   "mathlib": [],
-  "note": "Spreading out isomorphisms of schemes of finite presentation over a filtered colimit of rings is not in mathlib in this form."
+  "note": "Arbitrary k-schemes of finite presentation."
  },
  {
   "key": "vuys5SNs2eQ-20176",
   "line": 1214,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.descentStructureEquiv",
    "Buffalo.AG.Part09.IsGluing",
    "Buffalo.AG.Part09.prop_20176"
   ],
   "mathlib": [],
-  "note": "Proved on points: if G acts on S' with S' × G → S' ×_S S' surjective (pseudo-torsor), a gluing datum (functional relation over S'') is a descent datum (an equivalence relation) iff it is the orbit relation of an action of G on X' compatible with X' → S'. The group-scheme version needs descent data of schemes."
+  "note": "The S'-object is read as a scheme over S'; G is a group scheme over S acting on the points with values in every S-scheme."
  },
  {
   "key": "vuys5SNs2eQ-20242",
   "line": 1215,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.descentStructureEquivAut",
    "Buffalo.AG.Part09.prop_20176"
   ],
   "mathlib": [],
-  "note": "On points, the constant group is the abstract group Γ: prop_20176 with G = Γ. The scheme version (action of Γ_S = action of Γ) is not restated."
+  "note": "Schemes: Gamma an abstract group, S' a torsor under the constant group scheme; descent data on X' = actions of Gamma on X' above its action on S'."
  },
  {
   "key": "vuys5SNs2eQ-20367",
   "line": 1216,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.commutes_iff_existsUnique",
    "Buffalo.AG.Part09.prop_20367"
   ],
   "mathlib": [
    "InfiniteGalois.mem_range_algebraMap_iff_fixed"
   ],
-  "note": "Proved for X = Spec k, Y = A^1 and S' = Spec k' with k'/k Galois: Hom_k = Γ-invariant k'-points, i.e. k = k'^Γ. Full faithfulness in general needs descent of morphisms of schemes."
+  "note": "Hypothesis of descent of rank 1 in the form: X' -> X is an effective epimorphism for every X over S; true for S' -> S faithfully flat quasi-compact."
  },
  {
   "key": "3ULFIl_2Wis-19839",
   "line": 1222,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.hom_iff_equivariant",
+   "Buffalo.AG.descentStructureEquiv",
    "Buffalo.AG.Part09.prop_20176"
   ],
   "mathlib": [],
-  "note": "On points: prop_20176 (a torsor is in particular a pseudo-torsor). Torsors under group schemes are not in mathlib."
+  "note": "Same bijection, and morphisms of descent data = equivariant morphisms. The torsor is used only through S' x G = S' x S'."
  },
  {
   "key": "3ULFIl_2Wis-19904",
   "line": 1223,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.isPseudoTorsor_spec_galois",
    "Buffalo.AG.Part09.ex_19904"
   ],
   "mathlib": [
    "IsGalois.card_aut_eq_finrank"
   ],
-  "note": "Proved: k'/k is faithfully flat of rank [k':k] = |Γ|. The torsor isomorphism k' ⊗_k k' ≅ ∏_Γ k' is not in mathlib and not proved here."
+  "note": "The torsor isomorphism, as schemes with the action of the constant group scheme; that Spec k' -> Spec k is faithfully flat was already proved."
  },
  {
   "key": "3ULFIl_2Wis-19972",
   "line": 1224,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.galois_equivariant_iff_existsUnique",
    "Buffalo.AG.Part09.prop_20367"
   ],
   "mathlib": [
    "InfiniteGalois.mem_range_algebraMap_iff_fixed"
   ],
-  "note": "Proved for X = Spec k, Y = A^1: the k-points are the Γ-invariant k'-points (k = k'^Γ). General Galois descent of morphisms of schemes not formalised."
+  "note": "Any k-schemes X, Y and any Galois extension, finite or not."
  },
  {
   "key": "3ULFIl_2Wis-20037",
@@ -340,14 +358,15 @@
   "key": "3ULFIl_2Wis-20510",
   "line": 1229,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.galois_equivariant_iff_existsUnique",
    "Buffalo.AG.Part09.prop_20367"
   ],
   "mathlib": [
    "InfiniteGalois.mem_range_algebraMap_iff_fixed"
   ],
-  "note": "Proved for X = Spec k, Y = A^1 and any (possibly infinite) Galois k'/k: k = k'^Γ."
+  "note": "Any k-schemes X, Y and any Galois extension, finite or infinite."
  },
  {
   "key": "3ULFIl_2Wis-20702",
@@ -380,14 +399,17 @@
   "key": "3ULFIl_2Wis-20831",
   "line": 1233,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_20831_scheme",
+   "Buffalo.AG.Part09.prop_20831_square",
+   "Buffalo.AG.Part09.prop_20831_over",
    "Buffalo.AG.Part09.prop_20831"
   ],
   "mathlib": [
    "AlgebraicGeometry.Scheme.Cover.isSheafFor_sigma_iff"
   ],
-  "note": "Proved for sheaves (descent of degrees 0, 1 for representable functors) and finite families: the sheaf condition for (S'_i → S) and for ∐ S'_i → S agree. Degree 2 for relative schemes not formalised."
+  "note": "Families of any size of schemes over S: schemes over the coproduct, its fibre square, and the equivalence of the categories of descent data."
  },
  {
   "key": "3ULFIl_2Wis-21089",
@@ -433,6 +455,7 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.AG.Part09.prop_21606_all",
    "Buffalo.AG.Part09.prop_21606"
   ],
   "mathlib": [
@@ -441,7 +464,7 @@
    "AlgebraicGeometry.descendsAlong_universallyClosed_surjective_inf_flat_inf_quasicompact",
    "MorphismProperty.of_pullback_snd_of_descendsAlong"
   ],
-  "note": "Isomorphisms, open immersions, universally closed and locally of finite type morphisms descend along fpqc morphisms. Immersions (EGA IV 2.7.1) and separatedness (hence properness) are not descended in mathlib."
+  "note": "Isomorphisms and proper morphisms as stated; for immersions the hypothesis that the morphism is quasi-compact is added."
  },
  {
   "key": "3ULFIl_2Wis-21668",
@@ -470,15 +493,17 @@
   "key": "3ULFIl_2Wis-21857",
   "line": 1241,
   "kind": "cex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.cex_21857_flat",
+   "Buffalo.AG.Part09.cex_21857_relation",
    "Buffalo.AG.Part09.cex_21857"
   ],
   "mathlib": [
    "RatFunc.intDegree_mul",
    "RatFunc.intDegree_X"
   ],
-  "note": "Proved over a field: no rational function f with f^n = X for n ≥ 2 (degree), so λ ↦ λ^n has no section over any non-empty open of G_m. Faithful flatness and the μ_n-relation are not restated."
+  "note": "Finite, free and faithfully flat over any ring; the relation is the action of the n-th roots of unity on the points with values in every ring; no local section over a field (cex_21857, already proved)."
  },
  {
   "key": "3ULFIl_2Wis-22049",
@@ -564,25 +589,27 @@
   "key": "3ULFIl_2Wis-22691",
   "line": 1248,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_22691_universal",
    "Buffalo.AG.Part09.prop_22691"
   ],
   "mathlib": [
    "CategoryTheory.isRegularEpiCategory_sheaf"
   ],
-  "note": "Effectivity proved (every epimorphism of sheaves of sets is regular, for a site with sheafification). Stability under base change, distributivity of sums and universality of colimits are not restated."
+  "note": "Sheaves of sets on a site with sheafification in the given universe."
  },
  {
   "key": "3ULFIl_2Wis-22719",
   "line": 1251,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_22719",
    "Buffalo.AG.Part09.prop_24410"
   ],
   "mathlib": [],
-  "note": "Existence of quotient sheaves (coequalizers in sheaves). The group structure on G/H and the action of G are not formalised."
+  "note": "On any site on which the presheaves of sets of the given universe have associated sheaves."
  },
  {
   "key": "3ULFIl_2Wis-22847",
@@ -689,13 +716,14 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.AG.Part09.prop_23692_scheme",
    "Buffalo.AG.Part09.prop_22847",
    "Buffalo.AG.Part09.prop_23692"
   ],
   "mathlib": [
    "IsHausdorff"
   ],
-  "note": "Proved: representable functors are fpqc sheaves, and for affine target a morphism Spec A → Spec B is determined by its reductions mod I^n when A is I-adically Hausdorff (injectivity of F(A) → lim F(A/I^n)); surjectivity and non-affine targets not formalised; the non-sufficiency is not formalised."
+  "note": "The necessary condition for schemes; the counterexample to its sufficiency is not constructed."
  },
  {
   "key": "3ULFIl_2Wis-23822",
@@ -710,12 +738,14 @@
   "key": "3ULFIl_2Wis-24213",
   "line": 1263,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part09.prop_24213_sheaf",
+   "Buffalo.AG.Part09.isLocallySurjective_iff_bijective",
    "Buffalo.AG.Part09.prop_22976"
   ],
   "mathlib": [],
-  "note": "The 'if' half in schemes: a faithfully flat quasi-compact X → Y is an effective epimorphism (Y is the coequalizer of X ×_Y X ⇉ X). The sheaf-quotient formulation and the converse are not formalised."
+  "note": "Both directions, for the fpqc topology; the universal property for fpqc sheaves is proved as well."
  },
  {
   "key": "3ULFIl_2Wis-24410",

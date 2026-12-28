@@ -3,126 +3,156 @@
   "key": "PqCQM3Pcl6Q-12232",
   "line": 539,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Monodromy.fibreFunctor_isEquivalence",
+   "Buffalo.Topos.Monodromy.coveringEquiv_inverse"
+  ],
   "mathlib": [],
-  "note": "Mathlib has IsCoveringMap and FundamentalGroup but not the monodromy equivalence between coverings and π₁-sets."
+  "note": "For a path-connected, locally path-connected and semilocally simply connected space `X`, taking the fibre at `x₀` with its monodromy action is an equivalence from the coverings of `X` to the `π₁(X, x₀)`-sets. The inverse of the equivalence sends a `G`-set `A` to `P ×^G A`, `P` the universal covering based at `x₀`. Path-connected, locally path-connected and semilocally simply connected spaces."
  },
  {
   "key": "PqCQM3Pcl6Q-12552",
   "line": 540,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Monodromy.coveringEquivBG"
+  ],
   "mathlib": [],
-  "note": "Mathlib has IsCoveringMap and FundamentalGroup but not the monodromy equivalence between coverings and π₁-sets. Grothendieck topoi as such are not in Mathlib either."
+  "note": "The classifying topos `B_G` of a discrete group is the category of coverings of a space `X` with `π₁(X, x₀) = G`. Same hypotheses on the space as for the covering theorem."
  },
  {
   "key": "PqCQM3Pcl6Q-12618",
   "line": 541,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.subgroup_pointed_transitive"
+   "Buffalo.Topos.Part04.subgroup_pointed_transitive",
+   "Buffalo.Topos.Monodromy.pointedCovering_iff",
+   "Buffalo.Topos.Monodromy.subgroup_covering",
+   "Buffalo.Topos.Monodromy.coveringsOfCovering"
   ],
   "mathlib": [
    "MulAction.stabilizer_quotient",
    "MulAction.orbitEquivQuotientStabilizer"
   ],
-  "note": "Proved: H = Stab(base point of G/H), and a pointed transitive G-set is G/Stab. The BG/(G/H) ≃ BH part is fibre_over_quotient (13017, Z a point); the covering side is not formalised."
+  "note": "Two connected coverings with a point over `x₀` are isomorphic as pointed coverings if and only if they define the same subgroup of `π₁(X, x₀)`. Same hypotheses on the space as for the covering theorem."
  },
  {
   "key": "PqCQM3Pcl6Q-12815",
   "line": 544,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Monodromy.subgroup_covering"
+  ],
   "mathlib": [],
-  "note": "Mathlib has IsCoveringMap and FundamentalGroup but not the monodromy equivalence between coverings and π₁-sets."
+  "note": "For a subgroup `H` of `G = π₁(X, x₀)`, let `P` be the universal covering. Then `P/H → X` is a connected covering `X'` with a point `x'` over `x₀`; the map `π₁(X', x') → π₁(X, x₀)` is injective with image `H`; the fibre at `x₀` is `G/H`; and `P → P/H` is a principal covering with group `H`. So when `P` is contractible, that is when `X` is a classifying space of `G`, the covering `X'` is a classifying space of `H`. The homotopy statement is read as: a covering with fibre G/H and fundamental group H."
  },
  {
   "key": "PqCQM3Pcl6Q-13017",
   "line": 545,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.fibre_over_quotient"
+   "Buffalo.Topos.Part04.fibre_over_quotient",
+   "Buffalo.Topos.Equivariant.localizationEquiv",
+   "Buffalo.Topos.Equivariant.starIsoRes"
   ],
   "mathlib": [],
-  "note": "Case Z a point (Top(pt,H) = H-sets): the fibre over eH of a G-set over G/H is an H-set F, and E = G ×^H F (surjectivity and the exact identification). General Z (G-equivariant étale spaces) not formalised."
+  "note": "The localization: for `R = Sh(C, J)` a topos and `Σ` a set of arrows of `R`, the subtopos `R[Σ⁻¹]` of `R` represents the inverse images out of `R` which invert the arrows of `Σ`. The localization morphism: the inverse image `B ↦ B × (Z × G/H)` of the localization of `Top(Z, G)` at `Z × G/H` is, through `localizationEquiv`, the restriction of the action from `G` to `H`."
  },
  {
   "key": "PqCQM3Pcl6Q-13743",
   "line": 552,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.pushforward_preservesLimits"
+   "Buffalo.Topos.Part04.pushforward_preservesLimits",
+   "Buffalo.Topos.AbSheaf.pushforwardClosedFullyFaithful",
+   "Buffalo.Topos.AbSheaf.pushforward_closed_essImage",
+   "Buffalo.Topos.AbSheaf.pushforward_closed_preservesColimits"
   ],
   "mathlib": [
    "TopCat.Sheaf.pullbackPushforwardAdjunction"
   ],
-  "note": "Proved for sheaves of sets: i_* is a right adjoint, so commutes with limits. Full faithfulness and commuting with colimits for a closed embedding (abelian sheaves) are not in Mathlib."
+  "note": "For a closed embedding `i : Y → X`, the functor `i_*` is fully faithful on the abelian sheaves. For a closed embedding `i : Y → X`, the essential image of `i_*` on the abelian sheaves consists of the sheaves whose stalks vanish off `Y`."
  },
  {
   "key": "PqCQM3Pcl6Q-13806",
   "line": 553,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.AbSheaf.upperShriekIso",
+   "Buffalo.Topos.AbSheaf.upperShriekAdj"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks sections with support in a closed subset and the right adjoint i^! of i_* on abelian sheaves."
+  "note": "The isomorphism `Γ_Y F ≃ i_* i^! F`: the sections of `i^! F` over `U ∩ Y` are the sections of `F` over `U` with support in `Y` (`mem_supp_iff`). For a closed embedding `i`, the functor `i_*` on the abelian sheaves has a right adjoint `i^!`."
  },
  {
   "key": "PqCQM3Pcl6Q-13938",
   "line": 554,
   "kind": "rem",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.AbSheaf.localCohomologyIso"
+  ],
   "mathlib": [],
-  "note": "Precise claim, but Mathlib has no local cohomology sheaves nor i^!."
+  "note": "The right derived functors of `i^!` are the sheaves of local cohomology: `i_* (R^n i^! F) ≃ 𝓗^n_Y(F)`. Local cohomology is taken as the right derived functors of the sections with support; the isomorphism is objectwise."
  },
  {
   "key": "PqCQM3Pcl6Q-14059",
   "line": 555,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.openEmbedding_restrict_isRightAdjoint"
+   "Buffalo.Topos.Part04.openEmbedding_restrict_isRightAdjoint",
+   "Buffalo.Topos.Etale.jShriekAdj",
+   "Buffalo.Topos.Etale.pullback_open_preservesLimits",
+   "Buffalo.Topos.Etale.jShriekIso",
+   "Buffalo.Topos.Etale.jShriek_stalk_isEmpty"
   ],
   "mathlib": [
    "CategoryTheory.Functor.lanAdjunction"
   ],
-  "note": "Presheaf level: restriction along an open embedding commutes with limits and has the left Kan extension as left adjoint j_!. Sheaf level and the étale-space description not formalised."
+  "note": "For the inclusion `j` of an open subset `U` of `X`, the functor `j_!` on the sheaves of sets is left adjoint to `j^*`. The inverse image `j^*` by the inclusion of an open subset commutes with products, and with all limits."
  },
  {
   "key": "PqCQM3Pcl6Q-14187",
   "line": 556,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.AbSheaf.toPushforward_mono",
+   "Buffalo.Topos.AbSheaf.mem_range_toPushforward_iff"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks extension by zero j_! for abelian sheaves and supports of sections."
+  "note": "The canonical arrow `j_! F → j_* F` is a monomorphism, hence `(j_! F)(U)` is a subgroup of `F(U ∩ V)`. For a sheaf `F` of abelian groups on an open subset `V` of `X`, the sheaf `j_! F` is the extension by zero: `(j_! F)(U) ⊆ F(U ∩ V)` consists of the sections whose support, closed in `U ∩ V`, is closed in `U`."
  },
  {
   "key": "PqCQM3Pcl6Q-14438",
   "line": 557,
   "kind": "cex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.AbSheaf.not_iso_jShriek"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks extension by zero j_! for abelian sheaves (and stalk computations of j_!)."
+  "note": "For `U` an open subset of `X`, `U ≠ X`, the functor `j_!` of the abelian sheaves is not the functor `j_!` of the sheaves of sets: the underlying sheaf of sets of the extension by zero of an abelian sheaf `F` has non-empty stalks off `U` (they have one element), whereas the stalks off `U` of a sheaf of sets `j_! G` are empty."
  },
  {
   "key": "PqCQM3Pcl6Q-14625",
   "line": 558,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.pushforward_empty_iff_denseRange"
+   "Buffalo.Topos.Part04.pushforward_empty_iff_denseRange",
+   "Buffalo.Topos.Exactness.dominating_tfae"
   ],
   "mathlib": [],
-  "note": "Space case proved, in the form f_*∅(V) = ∅(f⁻¹V) is nonempty iff f⁻¹V = ∅: f_*∅ = ∅ iff f has dense image. Dominating morphisms of topoi (closed subtopoi) not in Mathlib."
+  "note": "For topoi: let `f : E → R` be a morphism of topoi, with inverse image `F` and direct image `G`. The following are equivalent: `G` preserves the initial objects; a subobject `V` of the final object of `R` whose inverse image is initial is initial; `f` is dominating, that is, factors through no proper closed subtopos of `R`."
  },
  {
   "key": "PqCQM3Pcl6Q-14750",
@@ -204,15 +234,18 @@
   "key": "PqCQM3Pcl6Q-15774",
   "line": 569,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.fpqc_pretopology_axioms"
+   "Buffalo.Topos.Part04.fpqc_pretopology_axioms",
+   "Buffalo.Topos.Fpqc.IsFpqcCover.of_bijective",
+   "Buffalo.Topos.Fpqc.IsFpqcCover.baseChange",
+   "Buffalo.Topos.Fpqc.IsFpqcCover.trans"
   ],
   "mathlib": [
    "AlgebraicGeometry.Scheme.fpqcPrecoverage",
    "Module.FaithfullyFlat.trans"
   ],
-  "note": "Mathlib's fpqc precoverage on schemes (geometric form) has isomorphisms, base change and composition; faithful flatness is stable under base change. The affine phrasing with a finite subfamily and A → ∏B_i is not stated as such."
+  "note": "First axiom: an isomorphism is a covering family. The base change `X_K → Spec K` of a `k`-scheme `X` along a field extension `K/k`."
  },
  {
   "key": "PqCQM3Pcl6Q-15905",
@@ -312,14 +345,15 @@
   "key": "PqCQM3Pcl6Q-16924",
   "line": 579,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.sheaf_topos_axioms"
+   "Buffalo.Topos.Part04.sheaf_topos_axioms",
+   "Buffalo.Topos.Exactness.sheaf_isGiraudTopos"
   ],
   "mathlib": [
    "CategoryTheory.Sheaf.classifier"
   ],
-  "note": "Mathlib has no notion of Grothendieck topos; proved: Sh(C) has small limits, small colimits and a subobject classifier."
+  "note": "For a small site `C`, the category of sheaves of sets on `C` is a topos, in the sense of Giraud's axioms (`Part02.IsGiraudTopos`): finite limits, small coproducts, disjoint and universal, equivalence relations effective and universal, and a small generating family."
  },
  {
   "key": "PqCQM3Pcl6Q-16924",
@@ -334,14 +368,15 @@
   "key": "PqCQM3Pcl6Q-17114",
   "line": 581,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.coveringSieve_inverted"
+   "Buffalo.Topos.Part04.coveringSieve_inverted",
+   "Buffalo.Topos.Classify.sheafUniversal"
   ],
   "mathlib": [
    "CategoryTheory.Sieve.W_shrinkFunctor_ι_of_mem"
   ],
-  "note": "Proved: a covering sieve R ↪ X becomes an isomorphism (in particular epimorphic) in Sh(C). The universal property among topoi is not formalised (no topoi)."
+  "note": "`Sh(C, J)` is the topos universal for the functors out of `Ĉ` commuting with colimits and finite limits and sending the covering families to epimorphic families: for every topos `E`, the inverse images `Sh(C, J) ⥤ E` are, by composition with the associated sheaf functor, the inverse images `Ĉ ⥤ E` with this property. (That the covering families are not epimorphic in `Ĉ` in general is not repeated here.)"
  },
  {
   "key": "PqCQM3Pcl6Q-17743",
@@ -572,12 +607,14 @@
   "key": "PqCQM3Pcl6Q-21085",
   "line": 607,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.twoFibre_iso_strict"
+   "Buffalo.Topos.Part04.twoFibre_iso_strict",
+   "Buffalo.Topos.Theories.naiveToTwo_isEquivalence",
+   "Buffalo.Topos.Theories.naiveToTwo_isEquivalence_of_isFibered"
   ],
   "mathlib": [],
-  "note": "Essential surjectivity proved for an f that lifts isomorphisms (true of a fibred category via Cartesian lifts): every (x,y,α) is isomorphic to a strict one. Full faithfulness of the naive inclusion not written out."
+  "note": "The naive fibre product `X ×_S Y` is equivalent to the 2-fibre product if `f : X → S` lifts the isomorphisms, in particular if `f` is fibred (`naiveToTwo_isEquivalence_of_isFibered`). If `X → S` is fibred, the naive fibre product is equivalent to the 2-fibre product."
  },
  {
   "key": "PqCQM3Pcl6Q-21261",
@@ -594,10 +631,14 @@
   "key": "PqCQM3Pcl6Q-21430",
   "line": 609,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.TwoSquare.IsTwoPullback",
+   "Buffalo.Topos.Theories.TwoSquare.exists_equivalence",
+   "Buffalo.Topos.Theories.TwoSquare.existsUnique_iso"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks 2-fibre products (pseudo-pullbacks) in an arbitrary 2-category or bicategory."
+  "note": "In a bicategory, the 2-fibre product of `X` and `Y` over `S`: an object `P` with morphisms to `X` and `Y` and an isomorphism of the composites to `S`, such that the functor `Hom(Z, P) → Hom(Z, X) ×²_{Hom(Z, S)} Hom(Z, Y)` is an equivalence for every `Z`. For the topology on `C` induced by the epimorphic families of `R`, the sheaves on `C` form a category equivalent to `R`, by an equivalence which extends `u`."
  },
  {
   "key": "PqCQM3Pcl6Q-21549",
@@ -683,10 +724,13 @@
   "key": "PqCQM3Pcl6Q-23134",
   "line": 620,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Exactness.ElementaryExactness",
+   "Buffalo.Topos.Exactness.ElementaryExactness.Holds"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks sketches (diagrams with designated cones and cocones) and their realisations."
+  "note": "An elementary exactness property: a diagram type `Δ`, families of diagrams `Δ'_i` and `Δ''_j` in `Δ` with cones to vertices `x'_i` and `x''_j` (hypotheses), and families of diagrams `Λ'_α` and `Λ''_β` with vertices `y'_α` and `y''_β` (conclusions). Definition, with its invariance under equivalence."
  },
  {
   "key": "PqCQM3Pcl6Q-23481",
@@ -722,10 +766,12 @@
   "key": "PqCQM3Pcl6Q-24284",
   "line": 624,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.Theory"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The underlying category. -/ carrier : Cat.{v, v + 1} /-- Giraud's axioms. -/ isTopos : IsGiraudTopos carrier lemma isInverseImage_id (A : Type*) [Category* A] : IsInverseImage A A (𝟭 A) := ⟨inferInstance, inferInstance⟩ lemma IsInverseImage.comp {A B C : Type*} [Category* A] [Category* B] [Category* C] {F : A ⥤ B} {G : B ⥤ C} (hF : IsInverseImage A B F) (hG : IsInverseImage B C G) : IsInverseImage A C (F ⋙ G) := have := hF.1 have := hF.2 have := hG.1 have := hG.2 ⟨comp_preservesFiniteLimits F G, inferInstance⟩ namespace ToposCat /-- PqCQM3Pcl6Q-26963 (7:29:23) [ex] The 2-category of topoi, with the inverse images as arrows and the natural transformations as 2-arrows. -/ @[buffalo \"PqCQM3Pcl6Q-26963\"] instance : Bicategory ToposCat.{v} where Hom A B := InvIm A.carrier B.carrier id A := ⟨𝟭 _, isInverseImage_id _⟩ comp F G := ⟨F.obj ⋙ G.obj, F.property.comp G.property⟩ homCategory A B := inferInstanceAs (Category (InvIm A.carrier B.carrier)) whiskerLeft F _ _ α := ObjectProperty.homMk (Functor.whiskerLeft F.obj α.hom) whiskerRight α G := ObjectProperty.homMk (Functor.whiskerRight α.hom G.obj) associator F G H := ObjectProperty.isoMk _ (Functor.associator F.obj G.obj H.obj) leftUnitor F := ObjectProperty.isoMk _ F.obj.leftUnitor rightUnitor F := ObjectProperty.isoMk _ F.obj.rightUnitor /-- A theory on the 2-category of topoi: a pseudofunctor `E ↦ T(E)`, where `T(E)` is the category of the realisations of `T` in the topos `E`."
  },
  {
   "key": "PqCQM3Pcl6Q-24399",
@@ -779,23 +825,28 @@
   "key": "PqCQM3Pcl6Q-25333",
   "line": 635,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part04.pi_hasLimitsOfShape"
+   "Buffalo.Topos.Part04.pi_hasLimitsOfShape",
+   "Buffalo.Topos.Theories.twoLimit_inCatDEta",
+   "Buffalo.Topos.Theories.isDFunctor_twoLimit_iff"
   ],
   "mathlib": [
    "CategoryTheory.Limits.pi.hasLimit_of_hasLimit_comp_eval"
   ],
-  "note": "Products only: limits in a product of categories exist and are componentwise. General 2-limits not formalised."
+  "note": "If the categories `F(i)` are in `Cat_{D,η}` and the functors `F(f)` are `D`-functors, the 2-limit of `F` in `Cat` is in `Cat_{D,η}`: its limits of type `D'`, its colimits of type `D''` and its exactness properties are checked componentwise. And it is the 2-limit in `Cat_{D,η}`: a functor to the 2-limit is a `D`-functor if and only if its components are."
  },
  {
   "key": "PqCQM3Pcl6Q-25570",
   "line": 636,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.TwoLimit",
+   "Buffalo.Topos.Theories.twoLimitEquiv"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks 2-limits of pseudo-functors into Cat (categories of Cartesian sections)."
+  "note": "The 2-inverse limit of a pseudofunctor `F : I → Cat`: the category of the cartesian sections of `F`, that is of the families of objects `x_i` of `F(i)` with isomorphisms `x_j ≅ F(f)(x_i)` for `f : i → j`, compatible with the composition: these are the strong transformations from the constant pseudofunctor with value the final category to `F`."
  },
  {
   "key": "PqCQM3Pcl6Q-25915",
@@ -868,32 +919,42 @@
   "key": "PqCQM3Pcl6Q-26843",
   "line": 643,
   "kind": "ex",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.PresheafCohomology.ind_ab5"
+  ],
   "mathlib": [
    "CategoryTheory.AB5"
   ],
-  "note": "AB5 is Mathlib's; Ind-categories being AB5 is not stated."
+  "note": "For a small abelian category `A`, the category `Ind A` is an abelian category whose filtering direct limits are exact. For a small abelian category."
  },
  {
   "key": "PqCQM3Pcl6Q-26908",
   "line": 644,
   "kind": "ex",
   "status": "partial",
-  "lean": [],
+  "lean": [
+   "Buffalo.Topos.Exactness.IsPretopos",
+   "Buffalo.Topos.Part02.IsGiraudTopos.isPretopos"
+  ],
   "mathlib": [
    "CategoryTheory.ExactFunctor"
   ],
-  "note": "Finite limits and colimits with exact functors are Mathlib's; pretopoi and coherent topoi are not."
+  "note": "A pretopos: a category with finite inverse and direct limits, with the exactness properties of topoi: the finite sums are disjoint and universal, the equivalence relations are effective and have universal quotients. Finite limits and colimits, and the exactness properties of a pretopos, are proved for topoi; the correspondence with coherent topoi is not."
  },
  {
   "key": "PqCQM3Pcl6Q-26963",
   "line": 645,
   "kind": "ex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Classify.isInverseImage_iff",
+   "Buffalo.Topos.Classify.not_small_diagrams",
+   "Buffalo.Topos.Classify.ToposCat",
+   "Buffalo.Topos.Classify.ToposCat.Theory"
+  ],
   "mathlib": [],
-  "note": "Grothendieck topoi as such are not in Mathlib."
+  "note": "Between topoi (of sheaves on small sites), the functors commuting with small colimits and finite limits are the inverse images `f^*` of the morphisms of topoi in the opposite direction. The types of the small diagrams (`D''`) do not form a small set, even up to equivalence of categories. The arrows go in the direction of the inverse images."
  },
  {
   "key": "PqCQM3Pcl6Q-27083",
@@ -923,93 +984,126 @@
   "key": "PqCQM3Pcl6Q-27374",
   "line": 648,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.Theory",
+   "Buffalo.Topos.Theories.Theory"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The underlying category. -/ carrier : Cat.{v, v + 1} /-- Giraud's axioms. -/ isTopos : IsGiraudTopos carrier lemma isInverseImage_id (A : Type*) [Category* A] : IsInverseImage A A (𝟭 A) := ⟨inferInstance, inferInstance⟩ lemma IsInverseImage.comp {A B C : Type*} [Category* A] [Category* B] [Category* C] {F : A ⥤ B} {G : B ⥤ C} (hF : IsInverseImage A B F) (hG : IsInverseImage B C G) : IsInverseImage A C (F ⋙ G) := have := hF.1 have := hF.2 have := hG.1 have := hG.2 ⟨comp_preservesFiniteLimits F G, inferInstance⟩ namespace ToposCat /-- PqCQM3Pcl6Q-26963 (7:29:23) [ex] The 2-category of topoi, with the inverse images as arrows and the natural transformations as 2-arrows. -/ @[buffalo \"PqCQM3Pcl6Q-26963\"] instance : Bicategory ToposCat.{v} where Hom A B := InvIm A.carrier B.carrier id A := ⟨𝟭 _, isInverseImage_id _⟩ comp F G := ⟨F.obj ⋙ G.obj, F.property.comp G.property⟩ homCategory A B := inferInstanceAs (Category (InvIm A.carrier B.carrier)) whiskerLeft F _ _ α := ObjectProperty.homMk (Functor.whiskerLeft F.obj α.hom) whiskerRight α G := ObjectProperty.homMk (Functor.whiskerRight α.hom G.obj) associator F G H := ObjectProperty.isoMk _ (Functor.associator F.obj G.obj H.obj) leftUnitor F := ObjectProperty.isoMk _ F.obj.leftUnitor rightUnitor F := ObjectProperty.isoMk _ F.obj.rightUnitor /-- A theory on the 2-category of topoi: a pseudofunctor `E ↦ T(E)`, where `T(E)` is the category of the realisations of `T` in the topos `E`."
  },
  {
   "key": "PqCQM3Pcl6Q-27523",
   "line": 651,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.Representation",
+   "Buffalo.Topos.Theories.universal",
+   "Buffalo.Topos.Theories.universal_isEquivalence",
+   "Buffalo.Topos.Theories.exists_realise"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "`R` represents the theory `T`: an equivalence, in the 2-category of theories, between `C ↦ Hom_D(R, C)` and `T`. The universal realisation of `T`, in `R`."
  },
  {
   "key": "PqCQM3Pcl6Q-27699",
   "line": 652,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.theoryBicategory"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The theories, the morphisms of theories (families of functors `T(C) → T'(C)` compatible, up to coherent isomorphism, with the transition functors) and the transformations between these (the modifications) form a 2-category."
  },
  {
   "key": "PqCQM3Pcl6Q-27813",
   "line": 653,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.yoneda_theory"
+  ],
   "mathlib": [
    "CategoryTheory.coyonedaEquiv"
   ],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "(Yoneda) If `T` is represented by `R`, then `Hom(T, T') ≌ T'(R)` for every theory `T'`."
  },
  {
   "key": "PqCQM3Pcl6Q-27874",
   "line": 654,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.tau",
+   "Buffalo.Topos.Theories.Construction",
+   "Buffalo.Topos.Theories.constructionsEquiv"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The theory `E ↦ E`: a realisation is an object of the topos. (The sets of arrows of `E` are regarded as sets of the next universe.) The constructions on the theory `T`: the morphisms of theories `T → τ`."
  },
  {
   "key": "PqCQM3Pcl6Q-27874",
   "line": 655,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.tau",
+   "Buffalo.Topos.Theories.Construction",
+   "Buffalo.Topos.Theories.constructionsEquiv"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The theory `E ↦ E`: a realisation is an object of the topos. (The sets of arrows of `E` are regarded as sets of the next universe.) The constructions on the theory `T`: the morphisms of theories `T → τ`."
  },
  {
   "key": "PqCQM3Pcl6Q-28164",
   "line": 656,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.construction_inCatDEta",
+   "Buffalo.Topos.Theories.isDFunctor_evalConstruction"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The category of the constructions on any theory `T` has the limits of type `D'` and the colimits of type `D''` and satisfies the exactness properties of `η`. (It is in `Cat_{D,η}` up to the size of the set of its objects.) These limits and colimits are computed objectwise: for `x` a realisation of `T` in `C`, the functor `c ↦ c(x)` commutes with them. The categories with D-limits are small in a fixed universe."
  },
  {
   "key": "PqCQM3Pcl6Q-28467",
   "line": 657,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.realisationFunctor",
+   "Buffalo.Topos.Theories.realisationNat"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The canonical functor `T(C) → Hom_D(R_T, C)`, for `R_T` the category of the constructions on `T`: a realisation `x` is sent to `c ↦ c(x)`. The functor `T(C) → Hom_D(R_T, C)` is natural in `C`. Only the natural functor is constructed."
  },
  {
   "key": "PqCQM3Pcl6Q-28756",
   "line": 659,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.tauPow",
+   "Buffalo.Topos.Theories.HasBaseObjects"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The theory `τ^I`, `τ^I(C) = C^I`. `T` has base objects indexed by `I` if there is a faithful morphism of theories `T → τ^I`."
  },
  {
   "key": "PqCQM3Pcl6Q-29002",
   "line": 660,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.Generates",
+   "Buffalo.Topos.Theories.powEquiv",
+   "Buffalo.Topos.Theories.faithful_iff_generates"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "The image of `i` is a generating family. If `T` is represented by `R`, the morphisms `T → τ^I` correspond to the families `(R_i)` of objects of `R`."
  },
  {
   "key": "PqCQM3Pcl6Q-29294",
@@ -1024,10 +1118,12 @@
   "key": "PqCQM3Pcl6Q-29464",
   "line": 662,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.powRepresentation"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "Rule 1 (empty structure): the theory `C ↦ C^I` is represented by a `D`-envelope `E` of the discrete category `I`, that is an object `E` of `Cat_D` with a family `(j_i)` of objects such that, for all `C`, every functor `I → C` extends to a `D`-functor `E → C`, with bijectivity on the natural transformations. (The existence of the envelope is an hypothesis.) The existence of the envelope is a hypothesis."
  },
  {
   "key": "PqCQM3Pcl6Q-29637",
@@ -1089,10 +1185,13 @@
   "key": "PqCQM3Pcl6Q-30037",
   "line": 668,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Theories.AddArrows",
+   "Buffalo.Topos.Theories.addArrows"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks Cat_D as a 2-category and theories as pseudo-functors Cat_D → Cat (only the 1-categorical shadow, Yoneda, exists)."
+  "note": "Rule 3 (adding arrows): the objects of `T'(C)`, for `R` representing `T` and `H` a set with two maps `s, t : H → Ob R`: the `D`-functors `ψ : R → C` (the realisations of `T`) with, for each `h ∈ H`, an arrow `β(h) : ψ(s(h)) → ψ(t(h))`. Rule 3 (adding arrows): the theory `T'`. For a theory represented by a category R."
  },
  {
   "key": "PqCQM3Pcl6Q-30897",

@@ -19,6 +19,7 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.Groupes.Part01.mapModel",
    "Buffalo.Groupes.Part01.mapMonOfPreservesFiniteProducts",
    "Buffalo.Groupes.Part01.mapCommGrpOfPreservesFiniteProducts"
   ],
@@ -26,7 +27,7 @@
    "CategoryTheory.Functor.mapMon",
    "CategoryTheory.Functor.mapCommGrp"
   ],
-  "note": "Monoids and commutative groups only; arbitrary finite-limit theories (rings, modules, actions) are not given as such in Mathlib."
+  "note": "For every theory given by a small category with finite limits: a functor preserving finite limits carries models to models, functorially. That rings, modules and group actions are such theories is not proved."
  },
  {
   "key": "_lTf_L0yvrU-267",
@@ -143,14 +144,16 @@
   "key": "_lTf_L0yvrU-1061",
   "line": 107,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.orthogonal_corep",
+   "Buffalo.Groupes.Part01.polyStab",
    "Buffalo.Groupes.Part01.orthogonalGroup"
   ],
   "mathlib": [
    "QuadraticMap.comp"
   ],
-  "note": "The stabilizer of Q is a subgroup of GL_n(A) for each A; its representability (closed subgroup scheme of GL_n) is not formalised."
+  "note": "The stabilizer of a polynomial Q in GL_n is represented by a quotient of finite type of the ring of GL_n; the quadratic form is a special case."
  },
  {
   "key": "_lTf_L0yvrU-1262",
@@ -325,8 +328,9 @@
   "key": "_lTf_L0yvrU-2966",
   "line": 123,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.W_eq_ker",
    "Buffalo.Groupes.Part01.W_corep",
    "Buffalo.Groupes.Part01.W_repr"
   ],
@@ -334,14 +338,15 @@
    "dualTensorHomEquiv",
    "SymmetricAlgebra.lift"
   ],
-  "note": "Representability of W(M) for M f.g. projective is proved (by S(M^vee), naturally); the description as ker(1-p) on W(L) is not formalised."
+  "note": "W(M) is the kernel of 1-p on W(L), for every algebra; representability was already proved."
  },
  {
   "key": "_lTf_L0yvrU-3227",
   "line": 124,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.W_corep_iff",
    "Buffalo.Groupes.Part01.flat_of_W_corep",
    "Buffalo.Groupes.Part01.finite_of_tensor_pi_surjective",
    "Buffalo.Groupes.Part01.projective_of_flat_fp"
@@ -349,7 +354,7 @@
   "mathlib": [
    "Module.Flat.projective_of_finitePresentation"
   ],
-  "note": "Proved: W(M) representable => M flat; M finite from the product property; flat + f.p. => projective. Missing: finite presentation from representability (entry 3925)."
+  "note": "W(M) is representable iff M is finitely generated projective."
  },
  {
   "key": "_lTf_L0yvrU-3290",
@@ -394,8 +399,10 @@
   "key": "_lTf_L0yvrU-3734",
   "line": 129,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.prodCmp_bijective_of_corep",
+   "Buffalo.Groupes.Part01.finite_of_corep",
    "Buffalo.Groupes.Part01.finite_of_tensor_pi_surjective",
    "Buffalo.Groupes.Part01.flat_iff_projective_of_noetherian"
   ],
@@ -403,18 +410,20 @@
    "Module.finitePresentation_of_finite",
    "Module.Flat.projective_of_finitePresentation"
   ],
-  "note": "Proved: surjectivity of M (x) k^M -> M^M forces M finite; noetherian case. The step from representability of W(M) to this surjectivity (W(M) commutes with products) is not written out."
+  "note": "A representable W(M) commutes with products, hence M is finitely generated."
  },
  {
   "key": "_lTf_L0yvrU-3925",
   "line": 130,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.prodCmp_surjective_of_exact",
+   "Buffalo.Groupes.Part01.finitePresentation_of_corep",
    "Buffalo.Groupes.Part01.projective_of_flat_fp"
   ],
   "mathlib": [],
-  "note": "Finite presentation via the five lemma is not formalised; only its use (flat + f.p. => projective) is."
+  "note": "The five lemma step and the finite presentation of M."
  },
  {
   "key": "_lTf_L0yvrU-4053",
@@ -473,15 +482,17 @@
   "key": "_lTf_L0yvrU-4515",
   "line": 135,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.V_full",
+   "Buffalo.Groupes.Part01.V_equiv",
    "Buffalo.Groupes.Part01.WHom",
    "Buffalo.Groupes.Part01.W_map",
    "Buffalo.Groupes.Part01.W_faithful",
    "Buffalo.Groupes.Part01.W_full"
   ],
   "mathlib": [],
-  "note": "W fully faithful is proved (WHom = O-linear natural maps). Full faithfulness of V is not formalised."
+  "note": "V is fully faithful; the case of W was already proved."
  },
  {
   "key": "_lTf_L0yvrU-4641",
@@ -501,14 +512,15 @@
   "key": "_lTf_L0yvrU-4831",
   "line": 137,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.bidual_equiv",
    "Buffalo.Groupes.Part01.V_eq_dual_W"
   ],
   "mathlib": [
    "LinearMap.liftBaseChangeEquiv"
   ],
-  "note": "Proved at each A: V(M)(A) = Hom_A(W(M)(A), A). The internal-Hom statements as functors, and W(M) = dual of V(M), are not formalised."
+  "note": "Hom_O(V(A), W(N)) = N (x) A over every base, hence W(M) is the dual of V(M); the other half was already proved."
  },
  {
   "key": "_lTf_L0yvrU-4960",
@@ -530,15 +542,16 @@
   "key": "_lTf_L0yvrU-5101",
   "line": 144,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.homW_internal",
    "Buffalo.Groupes.Part01.homW_eq",
    "Buffalo.Groupes.Part01.W_full"
   ],
   "mathlib": [
    "LinearMap.liftBaseChangeEquiv"
   ],
-  "note": "Identified at each A with Hom_k(M, A (x) N); the identification with the internal Hom of O-modules is W_full over the base A, not restated over A."
+  "note": "Identification with the internal Hom of O-modules."
  },
  {
   "key": "_lTf_L0yvrU-5166",
@@ -585,25 +598,28 @@
   "key": "_lTf_L0yvrU-5749",
   "line": 148,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.unitsObj_equiv",
+   "Buffalo.Groupes.Part01.unitsObj_representable",
    "Buffalo.Groupes.Part01.unitsEquivPairs"
   ],
   "mathlib": [],
-  "note": "Pointwise description of R^* as {(x,y): xy=1, yx=1}; the equalizer construction for ring objects in a category with finite limits is not formalised."
+  "note": "In any category with finite limits, the equalizer of pairs (x,y) with xy=yx=1 represents the units of a monoid object, in particular of a ring object."
  },
  {
   "key": "_lTf_L0yvrU-5940",
   "line": 149,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.aut_corep",
    "Buffalo.Groupes.Part01.aut_eq_units"
   ],
   "mathlib": [
    "LinearMap.GeneralLinearGroup.generalLinearEquiv"
   ],
-  "note": "Aut(N)(A) = End(N_A)^* proved; representability follows from 5749 (pointwise only) and 5556."
+  "note": "Representability of Aut(N) for N finitely generated projective."
  },
  {
   "key": "_lTf_L0yvrU-6070",
@@ -932,15 +948,21 @@
   "key": "_lTf_L0yvrU-8234",
   "line": 182,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.D_zmod",
+   "Buffalo.Groupes.Part01.D_directSum",
+   "Buffalo.Groupes.Part01.D_free",
+   "Buffalo.Groupes.Part01.D_prodMul",
+   "Buffalo.Groupes.Part01.D_congr",
+   "Buffalo.Groupes.Part01.D_fg",
    "Buffalo.Groupes.Part01.D_int",
    "Buffalo.Groupes.Part01.D_prod"
   ],
   "mathlib": [
    "zpowersHom"
   ],
-  "note": "D(Z) = G_m and D(M+N) = D(M) x D(N) proved; D(Z/n) = mu_n and the f.g. decomposition are not written out."
+  "note": "D(Z/n) = mu_n and, for M finitely generated, D(M) is a finite product of copies of G_m and of mu_n, on points and naturally in the ring."
  },
  {
   "key": "_lTf_L0yvrU-8368",
@@ -1151,25 +1173,27 @@
   "key": "_lTf_L0yvrU-11141",
   "line": 202,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.leftAct_assoc_iff",
    "Buffalo.Groupes.Part01.tensorPoints",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "The point formula <-> coaction identity correspondence is Yoneda plus tensorPoints; the identity is not rewritten individually."
+  "note": "The associativity of the law on all points is the coaction identity."
  },
  {
   "key": "_lTf_L0yvrU-11270",
   "line": 203,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.leftAct_unit_iff",
    "Buffalo.Groupes.Part01.tensorPoints",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "The point formula <-> coaction identity correspondence is Yoneda plus tensorPoints; the identity is not rewritten individually."
+  "note": "The unit axiom on all points is the coaction identity."
  },
  {
   "key": "_lTf_L0yvrU-11466",
@@ -1186,10 +1210,12 @@
   "key": "_lTf_L0yvrU-11541",
   "line": 205,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part01.actionEquivHom"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks automorphism functors Aut(X) of affine schemes over k as group functors."
+  "note": "In a category with finite products, actions of a group object G on X are the homomorphisms of group functors G -> Aut(X)."
  },
  {
   "key": "_lTf_L0yvrU-11735",
@@ -1231,59 +1257,66 @@
   "key": "_lTf_L0yvrU-12640",
   "line": 209,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.pointActEquiv",
    "Buffalo.Groupes.Part01.homW_eq"
   ],
   "mathlib": [
    "LinearMap.liftBaseChangeEquiv"
   ],
-  "note": "Hom_A(A (x) M, A (x) M) = Hom_k(M, A (x) M): the map u_0 is the universal point; the full correspondence for the functor is not restated."
+  "note": "Natural families of linear maps indexed by the points of G are the maps u_0, through the universal point (convention M (x) A)."
  },
  {
   "key": "_lTf_L0yvrU-12770",
   "line": 210,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.unit_iff_points",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "Comodule axioms defined (IsComodule); their derivation from the action axioms via the universal point is not formalised."
+  "note": "Unit axiom on points iff counit identity."
  },
  {
   "key": "_lTf_L0yvrU-12836",
   "line": 211,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.assoc_iff_points",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "Comodule axioms defined (IsComodule); their derivation from the action axioms via the universal point is not formalised."
+  "note": "Associativity on points iff coassociativity identity, with M (x) A (the corrected convention of the later session)."
  },
  {
   "key": "_lTf_L0yvrU-13155",
   "line": 212,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.isComodule_iff_points",
+   "Buffalo.Groupes.Part02.comodule_hom_iff_points",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "Comodules defined; the equivalence of categories with linear representations is not formalised."
+  "note": "Linear actions are comodule structures, and equivariant linear maps are the comodule morphisms; not packaged as an equivalence of Lean categories."
  },
  {
   "key": "_lTf_L0yvrU-13362",
   "line": 213,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.leftActEquiv",
+   "Buffalo.Groupes.Part01.rightAct_iff_isComodule",
    "Buffalo.Groupes.Part01.tensorPoints",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "Not formalised as an equivalence; ingredients only."
+  "note": "Actions of Spec A on Spec B are the comodule structures on B that are algebra homomorphisms (left and right versions)."
  },
  {
   "key": "_lTf_L0yvrU-15641",
@@ -1298,23 +1331,25 @@
   "key": "_lTf_L0yvrU-18372",
   "line": 219,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part01.rightAct_iff_isComodule",
    "Buffalo.Groupes.Part01.tensorPoints"
   ],
   "mathlib": [],
-  "note": "As 10943, with the right-hand convention B -> B (x) A; axioms not restated."
+  "note": "Right-hand convention B -> B (x) A, with the unit and associativity axioms."
  },
  {
   "key": "_lTf_L0yvrU-18563",
   "line": 220,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.pact",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "The formula for the action of a point is a definition; not restated."
+  "note": "The formula for the action of a point, defined for all A-valued data and used by the equivalence pointActEquiv."
  },
  {
   "key": "_lTf_L0yvrU-18689",
@@ -1331,12 +1366,13 @@
   "key": "_lTf_L0yvrU-18879",
   "line": 222,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.Groupes.Part02.isComodule_iff_points",
    "Buffalo.Groupes.Part01.IsComodule"
   ],
   "mathlib": [],
-  "note": "IsComodule uses only the coalgebra structure, which is the content; the link with monoid actions is not formalised."
+  "note": "The actions of the monoid are the comodule structures, a condition which involves only the coalgebra."
  },
  {
   "key": "_lTf_L0yvrU-18942",
@@ -1355,50 +1391,62 @@
   "key": "_lTf_L0yvrU-19072",
   "line": 225,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part01.VAlg.ofCoalgebra_bijective"
+  ],
   "mathlib": [
    "LinearMap.convAlgebra"
   ],
-  "note": "One direction (coalgebra => convolution algebra structure on Hom_k(A, k)) is Mathlib; the converse is not formalised."
+  "note": "Coalgebra structures on A correspond bijectively to algebra structures on the functor V(A)."
  },
  {
   "key": "_lTf_L0yvrU-19134",
   "line": 226,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part01.isComodule_iff_V"
+  ],
   "mathlib": [],
-  "note": "Comodules and module functors over V(A) as algebra functors are not in Mathlib; not attempted."
+  "note": "Comodule structures are the right module structures of V(M) over the algebra functor V(A)."
  },
  {
   "key": "_lTf_L0yvrU-19270",
   "line": 227,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part01.VBil_equiv"
+  ],
   "mathlib": [],
-  "note": "Bilinear morphisms of O-module functors V(P) x V(Q) -> V(R) are not set up; the faithful special case would need the bidegree argument on S(P) (x) S(Q)."
+  "note": "Linear maps R -> P (x) Q are the O-bilinear morphisms V(P) x V(Q) -> V(R)."
  },
  {
   "key": "_lTf_L0yvrU-19532",
   "line": 228,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part01.exists_counit",
+   "Buffalo.Groupes.Part01.product_iff"
+  ],
   "mathlib": [
    "LinearMap.convSemiring"
   ],
-  "note": "\"If\" direction: Mathlib's convolution product on Hom(A, k') is associative and unital for a coalgebra; the converse is not formalised."
+  "note": "Coassociative iff the product is associative, counital iff it has a two-sided unit."
  },
  {
   "key": "_lTf_L0yvrU-19661",
   "line": 229,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part01.coassoc_iff",
+   "Buffalo.Groupes.Part01.counit_iff"
+  ],
   "mathlib": [],
-  "note": "As 19134."
+  "note": "The two comodule axioms are the two axioms of a right module over V(A)."
  },
  {
   "key": "_lTf_L0yvrU-19801",
@@ -1416,63 +1464,78 @@
   "key": "_lTf_L0yvrU-19931",
   "line": 231,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.dualModule"
+  ],
   "mathlib": [],
-  "note": "The H-module structure of a comodule is not formalised (IsComodule is defined)."
+  "note": "The H-module structure of a comodule."
  },
  {
   "key": "_lTf_L0yvrU-20270",
   "line": 232,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.dualHom_bijective"
+  ],
   "mathlib": [],
-  "note": "As 19931, for A f.g. projective."
+  "note": "For A finitely generated projective, comodule structures are H-module structures."
  },
  {
   "key": "_lTf_L0yvrU-20536",
   "line": 233,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.dual_directSum"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the linearly topologised (pseudo-compact) dual H = lim A_alpha^vee of a coalgebra and continuous H-modules."
+  "note": "H is the limit of the duals of the finite partial sums, with surjective transition maps and the limit topology."
  },
  {
   "key": "_lTf_L0yvrU-20601",
   "line": 234,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.linearEquivContAct",
+   "Buffalo.Groupes.Part02.continuous_iff_fg"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the linearly topologised (pseudo-compact) dual H = lim A_alpha^vee of a coalgebra and continuous H-modules."
+  "note": "For A projective: maps N -> M (x) A are the continuous bilinear actions."
  },
  {
   "key": "_lTf_L0yvrU-20793",
   "line": 235,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.comoduleEquivContModule"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the linearly topologised (pseudo-compact) dual H = lim A_alpha^vee of a coalgebra and continuous H-modules."
+  "note": "For A projective: comodules are the continuous H-modules."
  },
  {
   "key": "_lTf_L0yvrU-20924",
   "line": 236,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.coalgebra_iff_contAlg"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the linearly topologised (pseudo-compact) dual H = lim A_alpha^vee of a coalgebra and continuous H-modules."
+  "note": "For A projective: coalgebra structures are the continuous algebra structures on H."
  },
  {
   "key": "_lTf_L0yvrU-21055",
   "line": 237,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Groupes.Part02.linearEquivContBil"
+  ],
   "mathlib": [],
-  "note": "Mathlib lacks the linearly topologised (pseudo-compact) dual H = lim A_alpha^vee of a coalgebra and continuous H-modules."
+  "note": "For P, Q projective and any R."
  }
 ]

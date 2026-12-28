@@ -735,25 +735,28 @@
   "key": "51wmmpHand0-10867",
   "line": 154,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_10867_family",
    "Buffalo.AG.Part01.prop_10867"
   ],
   "mathlib": [
    "Algebra.TensorProduct.productMap"
   ],
-  "note": "Binary case proved (universal property of A ⊗_k B); the finite-family statement is not stated separately."
+  "note": "The finite tensor product is the sum of a finite family of k-algebras (universal property in the family)."
  },
  {
   "key": "51wmmpHand0-11119",
   "line": 155,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part01.prop_11119"
+  ],
   "mathlib": [
    "CategoryTheory.Limits.HasCoproducts"
   ],
-  "note": "Arbitrary sums of k-algebras exist (mathlib); their description as the filtered colimit of finite tensor products is not formalised (no PiTensorProduct colimit API)."
+  "note": "The sum of an arbitrary family of k-algebras is the filtered colimit of the tensor products over the finite subsets of the index set."
  },
  {
   "key": "51wmmpHand0-11182",
@@ -790,13 +793,15 @@
   "key": "51wmmpHand0-11506",
   "line": 162,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_11506_isLimit",
+   "Buffalo.AG.Part01.prop_11506",
    "Buffalo.AG.Part01.prop_11436",
    "Buffalo.AG.Part01.prop_11633"
   ],
   "mathlib": [],
-  "note": "Representability of products follows from prop_11436, the binary tensor product from prop_11633; the infinite tensor product description is not formalised."
+  "note": "The pointwise product of the functors is the product, and is represented by the sum of the algebras (the possibly infinite tensor product of 11119)."
  },
  {
   "key": "51wmmpHand0-11633",
@@ -840,28 +845,30 @@
   "key": "51wmmpHand0-12039",
   "line": 166,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_12039_algebra",
    "Buffalo.AG.Part01.prop_12039"
   ],
   "mathlib": [
    "CategoryTheory.Over.opEquivOpUnder",
    "commAlgCatEquivUnder"
   ],
-  "note": "Proved for k = ℤ (rings): Over (op A) ≌ (A-algebras)ᵒᵖ. The general k needs Under A in CommAlgCat k ≌ CommAlgCat A, not in mathlib."
+  "note": "Equivalence over an arbitrary base ring k, with the opposite of the category of A-algebras."
  },
  {
   "key": "51wmmpHand0-12165",
   "line": 167,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_12165_algebra",
    "Buffalo.AG.Part01.prop_12165"
   ],
   "mathlib": [
    "CommRingCat.pushoutCoconeIsColimit"
   ],
-  "note": "B ⊗_A C is the pushout in rings (k = ℤ); the k-algebra version is not stated."
+  "note": "Over an arbitrary base ring k, the fibre product is represented by the tensor product over A."
  },
  {
   "key": "51wmmpHand0-12293",
@@ -1120,13 +1127,14 @@
   "key": "51wmmpHand0-15347",
   "line": 192,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_15347",
    "Buffalo.AG.Part01.prop_15479",
    "Buffalo.AG.Part01.kills_iff"
   ],
   "mathlib": [],
-  "note": "Representability of the fibre of V_A → V_B over the unit section proved (prop_15479); group objects (Hopf algebra structure on Hom(A,-)) not set up, so \"is an affine group\" is not stated."
+  "note": "The kernel is a representable group functor, and the fibre product of G and the final object along the unit section."
  },
  {
   "key": "51wmmpHand0-15479",
@@ -1157,23 +1165,25 @@
   "key": "51wmmpHand0-15814",
   "line": 195,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_15814",
    "Buffalo.AG.Part01.prop_15479"
   ],
   "mathlib": [],
-  "note": "The fibre of a morphism V_A → V_B over a k-point x : B → k is represented by A/φ(ker x)A (prop_15479 with ε = x); the action and the stabilizer as a group are not modelled."
+  "note": "The stabilizer, defined as a group functor, is representable; it is the inverse image of x under the orbit map."
  },
  {
   "key": "51wmmpHand0-15944",
   "line": 196,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_15944_group",
    "Buffalo.AG.Part01.prop_15944"
   ],
   "mathlib": [],
-  "note": "Intersections of closed subspaces are closed (⋂ V_{S_i} = V_{⋃ S_i}); the subgroup structure is not modelled."
+  "note": "Stabilizers and arbitrary intersections of stabilizers of rational points are closed affine subgroups."
  },
  {
   "key": "51wmmpHand0-16010",
@@ -1192,14 +1202,15 @@
   "key": "51wmmpHand0-16207",
   "line": 198,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_16207",
    "Buffalo.AG.Part01.prop_15944"
   ],
   "mathlib": [
    "CategoryTheory.Limits.HasWidePullbacks"
   ],
-  "note": "Closed subfunctors: proved; general monomorphisms: wide pullbacks exist in the opposite of k-algebras (example), the identification with the intersection subfunctor is not stated."
+  "note": "For arbitrary monomorphisms of affine spaces the intersection of the images is the subfunctor represented by the wide fibre product, for any index set."
  },
  {
   "key": "51wmmpHand0-16465",
@@ -1318,10 +1329,13 @@
   "key": "51wmmpHand0-17536",
   "line": 210,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.AG.Part01.prop_17536_functions",
+   "Buffalo.AG.Part01.prop_17536"
+  ],
   "mathlib": [],
-  "note": "Needs k[GL_n]^B = k (invariants of the Borel subgroup, i.e. Γ(GL_n/B, O) = k); neither flag varieties nor this invariant-theoretic computation are in mathlib."
+  "note": "The B-invariant functions on GL_m are constant and the cokernel in affine spaces is the final object (first statement under this key, complete). The second statement, GL_n/B as a complete variety, is not formalised: there is no flag variety as a quotient scheme."
  },
  {
   "key": "51wmmpHand0-17536",
@@ -1345,9 +1359,11 @@
   "key": "51wmmpHand0-17599",
   "line": 213,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part01.prop_17599"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: quotients of affine group schemes as fppf sheaves (GL_n/G_m = PGL_n representable by an affine scheme)."
+  "note": "The quotient of GL_m by the scalars is the affine space of an explicit algebra of finite type: same image iff proportional by a unit, and every point lifts locally for the Zariski topology."
  }
 ]

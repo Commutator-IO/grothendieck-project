@@ -17,15 +17,16 @@
   "key": "thSz9ZHDK9o-25594",
   "line": 634,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part04.prop_25594_iff",
    "Buffalo.AG.Part05.prop_25594"
   ],
   "mathlib": [
    "MorphismProperty.isContinuous_comap_forget",
    "Functor.op_comp_isSheaf_of_types"
   ],
-  "note": "Direct half proved: the restriction of a Zariski sheaf on Sch/S to the small Zariski site of S (open immersions U -> S) is a sheaf. The converse (all F_{S'} sheaves => F sheaf) is not formalised (a TODO of mathlib's BigZariski)."
+  "note": "Both directions of the equivalence."
  },
  {
   "key": "thSz9ZHDK9o-25794",
@@ -45,14 +46,15 @@
   "key": "thSz9ZHDK9o-26123",
   "line": 636,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_26123_equivalence",
    "Buffalo.AG.Part05.prop_26123"
   ],
   "mathlib": [
    "Scheme.topIso"
   ],
-  "note": "Only F(S') = F_{S'}(S') is stated; the equivalence of categories with compatible families of presheaves is not formalised."
+  "note": "The equivalence of categories."
  },
  {
   "key": "thSz9ZHDK9o-26334",
@@ -72,17 +74,20 @@
   "key": "thSz9ZHDK9o-26397",
   "line": 643,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.prop_26397"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: the restriction functor from sheaves on the big Zariski site Sch/S to sheaves on the space S' and its commutation with colimits (sheafification) — not in mathlib."
+  "note": "Restriction to the space of a scheme over S commutes with colimits of sheaves."
  },
  {
   "key": "thSz9ZHDK9o-26529",
   "line": 644,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part04.prop_26529_iff",
    "Buffalo.AG.Part05.prop_26529",
    "Buffalo.AG.Part05.prop_26529_small"
   ],
@@ -90,7 +95,7 @@
    "Sheaf.epi_of_isLocallySurjective'",
    "Sheaf.isLocallySurjective_iff_epi"
   ],
-  "note": "Locally surjective => epi proved on the big Zariski site; the equivalence is proved on small sites (mathlib needs HasSheafify, not available for the large category of schemes)."
+  "note": "Equivalence on the big Zariski site."
  },
  {
   "key": "thSz9ZHDK9o-26850",
@@ -110,10 +115,12 @@
   "key": "thSz9ZHDK9o-26981",
   "line": 646,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part04.prop_26981_iff"
+  ],
   "mathlib": [],
-  "note": "Follows from 26850 applied to the sum of the X_i (a section V -> sum X_i lands, near the point, in one X_i); the family version is not restated in Lean. See Buffalo.AG.Part05.prop_26850."
+  "note": "The statement for families of morphisms."
  },
  {
   "key": "thSz9ZHDK9o-27459",
@@ -132,27 +139,29 @@
   "key": "thSz9ZHDK9o-27788",
   "line": 649,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_27788_base",
    "Buffalo.AG.Part05.prop_27917"
   ],
   "mathlib": [
    "Scheme.LocalRepresentability.isRepresentable"
   ],
-  "note": "Absolute form (S = Spec Z) of local representability; the relative version over an open covering of S is not restated."
+  "note": "Relative version over an open covering of the base."
  },
  {
   "key": "thSz9ZHDK9o-27917",
   "line": 650,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_27917_iff",
    "Buffalo.AG.Part05.prop_27917"
   ],
   "mathlib": [
    "Scheme.LocalRepresentability.isRepresentable"
   ],
-  "note": "The direction \"each F_i representable => F representable\" (mathlib, Stacks 01JJ); the converse (an open subfunctor of a representable is representable) is not restated."
+  "note": "The converse is added, with the statement that the inverse image of an open set of the base is an open subfunctor."
  },
  {
   "key": "thSz9ZHDK9o-27980",
@@ -169,43 +178,53 @@
   "key": "thSz9ZHDK9o-28043",
   "line": 652,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.prop_28043_affine",
+   "Buffalo.AG.Part05.prop_28043_scheme"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: the projective bundle P(M) as a functor of invertible quotients on Sch/S (mathlib has Module.Invertible and Proj, not this functor or its sheaf property)."
+  "note": "Over an arbitrary base scheme. Quasi-coherent modules and their quotients are given by compatible families on the affine schemes; this definition is not compared with the sheaves of modules of mathlib."
  },
  {
   "key": "thSz9ZHDK9o-28112",
   "line": 653,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.thm_28112_affine",
+   "Buffalo.AG.Part05.thm_28112_scheme"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: representability of the functor P(M) (mathlib has Proj of a graded algebra but not its functor of points). Its properness for M of finite type: prop_32636_proper."
+  "note": "Representable over an arbitrary base scheme. Quasi-coherent modules are given as in 28043."
  },
  {
   "key": "thSz9ZHDK9o-28307",
   "line": 654,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_28503_affine",
+   "Buffalo.AG.Part05.prop_28503_scheme",
    "Buffalo.AG.Part05.prop_29157",
    "Buffalo.AG.Part05.prop_32079",
    "Buffalo.AG.Part05.prop_30775"
   ],
   "mathlib": [],
-  "note": "Pointwise: quotients are determined by kernels (32079), and a quotient where e_i is a basis corresponds to the unique map u with u(e_i) = 1 (29157, 30775). P_i as a subfunctor of P(M) is not formalised (no P(M))."
+  "note": "The subfunctors are defined and represented by open subschemes, over an arbitrary base (quasi-coherent modules as in 28043)."
  },
  {
   "key": "thSz9ZHDK9o-28503",
   "line": 655,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_28503_affine",
+   "Buffalo.AG.Part05.prop_28503_scheme",
    "Buffalo.AG.Part05.prop_28630"
   ],
   "mathlib": [],
-  "note": "The openness of the locus where a section of an invertible (finite) module is a basis is proved (28630); the open immersion of functors P_i -> P(M) is not formalised (no P(M))."
+  "note": "Open immersions, which cover the projective bundle when the sections generate, over an arbitrary base."
  },
  {
   "key": "thSz9ZHDK9o-28630",
@@ -263,10 +282,13 @@
   "key": "thSz9ZHDK9o-29283",
   "line": 662,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.universalQuotient",
+   "Buffalo.AG.Part05.univ"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: P(M) as a scheme with its universal invertible quotient O(1)."
+  "note": "The universal quotient on the bundle, over an arbitrary base."
  },
  {
   "key": "thSz9ZHDK9o-29348",
@@ -287,10 +309,13 @@
   "key": "thSz9ZHDK9o-29412",
   "line": 664,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.prop_29412_affine",
+   "Buffalo.AG.Part05.prop_29412_scheme"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: the universal property of P(M) (no functor of points of P(M) in mathlib)."
+  "note": "The universal property, over an arbitrary base."
  },
  {
   "key": "thSz9ZHDK9o-29606",
@@ -430,23 +455,25 @@
   "key": "thSz9ZHDK9o-31032",
   "line": 677,
   "kind": "def",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.def_31032_locallyTrivial",
    "Buffalo.AG.Part05.def_31032"
   ],
   "mathlib": [],
-  "note": "Pointwise: a free transitive action is a torsor (g -> g x bijective). Torsors under a sheaf of groups are not in mathlib."
+  "note": "Torsors under a sheaf of groups on a site are locally isomorphic to the group."
  },
  {
   "key": "thSz9ZHDK9o-31099",
   "line": 678,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_31099_sheaf",
    "Buffalo.AG.Part05.prop_31099"
   ],
   "mathlib": [],
-  "note": "Pointwise: a free action is simply transitive on each orbit (each fibre of F -> F/G). The sheaf quotient F/G is not formalised."
+  "note": "The sheaf quotient by a free action is constructed and the action makes F a torsor over it."
  },
  {
   "key": "thSz9ZHDK9o-31232",
@@ -474,12 +501,14 @@
   "key": "thSz9ZHDK9o-31747",
   "line": 681,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_31747_homEquiv",
+   "Buffalo.AG.Part05.prop_31747_sections",
    "Buffalo.AG.Part05.prop_31747"
   ],
   "mathlib": [],
-  "note": "Affine pointwise form: u : R^(n+1) -> R is an epimorphism iff the n+1 sections u(e_i) generate. Morphisms X -> P^n for a general scheme are not formalised (no functor of points of P^n)."
+  "note": "Morphisms from an arbitrary scheme to projective space are the invertible quotients of the free module; on affine schemes, the invertible modules with n + 1 generating sections."
  },
  {
   "key": "thSz9ZHDK9o-31942",
@@ -505,14 +534,16 @@
   "key": "thSz9ZHDK9o-32186",
   "line": 689,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_32186_affine",
+   "Buffalo.AG.Part05.prop_32186_scheme",
    "Buffalo.AG.Part05.prop_32186"
   ],
   "mathlib": [
    "TensorProduct.AlgebraTensorModule.cancelBaseChange"
   ],
-  "note": "The module identity (M_{k'})_{k''} = M_{k''} behind the base change; P(M) itself is not formalised."
+  "note": "For every morphism of base schemes."
  },
  {
   "key": "thSz9ZHDK9o-32313",
@@ -545,15 +576,17 @@
   "key": "thSz9ZHDK9o-32506",
   "line": 692,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_32506_affine",
+   "Buffalo.AG.Part05.prop_32506_scheme",
    "Buffalo.AG.Part05.prop_32506"
   ],
   "mathlib": [
    "TensorProduct.quotTensorEquivQuotSMul",
    "IsLocalizedModule.isBaseChange"
   ],
-  "note": "Proved: M (x) kappa(p) = M_p/m M_p. The identification of the fibre of P(M) with P(M(s)) is not formalised (no P(M))."
+  "note": "The fibre at a point is the projective space of the fibre of the module."
  },
  {
   "key": "thSz9ZHDK9o-32571",
@@ -568,8 +601,10 @@
   "key": "thSz9ZHDK9o-32636",
   "line": 694,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_32636_affine",
+   "Buffalo.AG.Part05.prop_32636_scheme",
    "Buffalo.AG.Part05.prop_32636",
    "Buffalo.AG.Part05.prop_32636_proper"
   ],
@@ -577,33 +612,37 @@
    "IsProper.of_comp",
    "Proj.toSpecZero"
   ],
-  "note": "Proved: an S-morphism from a proper S-scheme to a separated one has closed image; Proj of a graded algebra of finite type is proper (mathlib). The identification P(M) = Proj Sym M is not formalised."
+  "note": "The projective bundle of a module of finite type is proper, and its images in separated schemes are closed."
  },
  {
   "key": "thSz9ZHDK9o-32959",
   "line": 695,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_32959_affine",
+   "Buffalo.AG.Part05.prop_32959_scheme",
    "Buffalo.AG.Part05.prop_32959"
   ],
   "mathlib": [
    "IsClosedImmersion.spec_of_surjective"
   ],
-  "note": "Proved on the affine level: Sym M -> Sym N surjective, so Spec Sym N -> Spec Sym M is a closed immersion; the projective bundles are not formalised."
+  "note": "An epimorphism defines a closed immersion of projective bundles over an arbitrary base."
  },
  {
   "key": "thSz9ZHDK9o-33023",
   "line": 696,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_33023_affine",
+   "Buffalo.AG.Part05.prop_33023_scheme",
    "Buffalo.AG.Part05.prop_33023"
   ],
   "mathlib": [
    "Module.isClosed_support"
   ],
-  "note": "The openness of the locus where M -> L is surjective is proved; the morphism U -> P(M) is not formalised."
+  "note": "The open set where the composite is surjective and the morphism from it, over an arbitrary base."
  },
  {
   "key": "thSz9ZHDK9o-33086",
@@ -611,12 +650,14 @@
   "kind": "ex",
   "status": "partial",
   "lean": [
+   "Buffalo.AG.Part05.ex_33086_scheme",
+   "Buffalo.AG.Part05.ex_33086_bundle",
    "Buffalo.AG.Part05.ex_33086"
   ],
   "mathlib": [
    "OrzechProperty.injective_of_surjective_endomorphism"
   ],
-  "note": "P(0) = empty and P(O_S) = S pointwise (no quotient of 0 isomorphic to R; R -> R epi is an iso). The projective line is not restated."
+  "note": "The projective bundles of 0 and of the structure sheaf, over an arbitrary base. The identification of the bundle of the free module of rank 2 with the projective line obtained by gluing is not formalised."
  },
  {
   "key": "thSz9ZHDK9o-33086",
@@ -633,10 +674,14 @@
   "key": "thSz9ZHDK9o-33553",
   "line": 700,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.prop_33553",
+   "Buffalo.AG.Part05.prop_33553_sections",
+   "Buffalo.AG.Part05.prop_33553_tilde"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: quasi-coherent O_S-algebras (algebra objects in quasi-coherent modules) and the tilde functor on algebras."
+  "note": "The equivalence of quasi-coherent algebras over Spec K with K-algebras, with its description on affine schemes over Spec K."
  },
  {
   "key": "thSz9ZHDK9o-33684",
@@ -670,14 +715,15 @@
   "key": "thSz9ZHDK9o-34198",
   "line": 703,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_34198_relative",
    "Buffalo.AG.Part05.prop_34198"
   ],
   "mathlib": [
    "Spec.fullyFaithful"
   ],
-  "note": "Absolute case (S = Spec Z, rings); the relative statement over S is not formalised."
+  "note": "Over an arbitrary base scheme: fully faithful, with the affine morphisms as essential image."
  },
  {
   "key": "thSz9ZHDK9o-34263",
@@ -849,27 +895,30 @@
   "key": "thSz9ZHDK9o-36147",
   "line": 718,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_36147_colimit",
+   "Buffalo.AG.Part05.prop_36147_exists",
    "Buffalo.AG.Part05.prop_36147"
   ],
   "mathlib": [
    "ΓSpec.adjunction"
   ],
-  "note": "Spec preserves limits (right adjoint): a limit of Spec A_i is Spec(colim A_i) in schemes (absolute case S = Spec Z)."
+  "note": "Over an arbitrary base: the limit exists in all schemes over S, is affine over S, and its algebra is the colimit of the algebras."
  },
  {
   "key": "thSz9ZHDK9o-36210",
   "line": 719,
   "kind": "rem",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part01.prop_11119",
    "Buffalo.AG.Part05.rem_36210"
   ],
   "mathlib": [
    "CommRingCat.isPushout_tensorProduct"
   ],
-  "note": "Binary case (pushout); the infinite tensor product as a filtered colimit is not restated."
+  "note": "Same declaration as 11119."
  },
  {
   "key": "thSz9ZHDK9o-36274",
@@ -888,15 +937,17 @@
   "key": "thSz9ZHDK9o-36401",
   "line": 721,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_36401_relative",
+   "Buffalo.AG.Part05.prop_36401_natural",
    "Buffalo.AG.Part05.prop_36401",
    "Buffalo.AG.Part05.def_33684"
   ],
   "mathlib": [
    "ΓSpec.adjunction"
   ],
-  "note": "Affine base (S = Spec Z, A a ring): Hom(Z, Spec A) = Hom(A, Γ(Z))."
+  "note": "Over an arbitrary base scheme, naturally in Z."
  },
  {
   "key": "thSz9ZHDK9o-36923",
@@ -915,19 +966,24 @@
   "key": "thSz9ZHDK9o-37118",
   "line": 724,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.AG.Part05.prop_37118_affine",
+   "Buffalo.AG.Part05.thm_28112_scheme"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: Grassmannian bundles (functor of locally free quotients of given rank) and their representability."
+  "note": "The Grassmannian bundle over an arbitrary base scheme (quasi-coherent modules as in 28043)."
  },
  {
   "key": "thSz9ZHDK9o-37184",
   "line": 725,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.AG.Part05.prop_37184_affine"
+  ],
   "mathlib": [],
-  "note": "Missing carrier: flag bundles."
+  "note": "The flag functor is representable over an affine base; the case of an arbitrary base is not formalised."
  },
  {
   "key": "thSz9ZHDK9o-37247",
@@ -935,13 +991,15 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.AG.Part05.prop_37247_representable",
+   "Buffalo.AG.Part05.prop_37247_locally",
    "Buffalo.AG.Part05.prop_37247"
   ],
   "mathlib": [
    "Matrix.GeneralLinearGroup.toLin",
    "LinearMap.GeneralLinearGroup.generalLinearEquiv"
   ],
-  "note": "Free case, pointwise: Aut(k'^n) = GL_n(k'); GL_n as a group scheme (Hopf algebra) is in Part02; local triviality for locally free M is not formalised."
+  "note": "Over an affine base, the functor of automorphisms of a finitely generated projective module is representable by an algebra of finite type, and isomorphic to GL_n where the module is free. A non-affine base is not treated and the group scheme structure is only the one of the functor."
  },
  {
   "key": "thSz9ZHDK9o-37565",
@@ -1079,15 +1137,16 @@
   "key": "Oqhr-Gt66es-388",
   "line": 743,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_388_iff",
    "Buffalo.AG.Part05.prop_388",
    "Buffalo.AG.Part05.prop_388_reduction"
   ],
   "mathlib": [
    "IsLocalRing.of_unique_max_ideal"
   ],
-  "note": "Both halves of the argument proved: a quasi-compact scheme with a unique closed point x is contained in every open set containing x (hence equals an affine neighbourhood of x), and a ring is local iff its spectrum has a unique closed point. The final assembly (transport along X = U ≅ Spec Γ(U)) is not written."
+  "note": "The assembled statement: local iff quasi-compact with a unique closed point."
  },
  {
   "key": "Oqhr-Gt66es-784",
@@ -1252,15 +1311,16 @@
   "key": "Oqhr-Gt66es-2525",
   "line": 756,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part05.prop_2525_not_noetherian",
    "Buffalo.AG.Part05.prop_2525",
    "Buffalo.AG.Part05.prop_2525_completion"
   ],
   "mathlib": [
    "IsLocalization.isNoetherianRing"
   ],
-  "note": "Localization (mathlib) and completion halves proved: AdicCompletion I A is noetherian for A noetherian and any ideal I (AdicCompletion.isNoetherianRing, AxiomMath/Stacks 0316, vendored). The non-noetherian Â ⊗_A Â is not formalised."
+  "note": "The counterexample is proved, for the integers localized at p; the two positive statements were already there."
  },
  {
   "key": "Oqhr-Gt66es-2589",

@@ -226,8 +226,9 @@
   "key": "51wmmpHand0-33562",
   "line": 375,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.ex_33562_transcendental",
    "Buffalo.AG.Part03.ex_33562",
    "Buffalo.AG.Part03.curvePt_injective",
    "Buffalo.AG.Part03.curvePt_over_generic"
@@ -236,7 +237,7 @@
    "Algebra.TensorProduct.lid",
    "Polynomial.expand_injective"
   ],
-  "note": "First half proved (Spec(K ⊗_K L) is a point). Second half proved in the basic case: the fibre of Spec k[U,V] over the pair of generic points of Spec k[U] × Spec k[V] (κ = k(U), k(V)) is infinite, containing the curves V = U^n; the general transcendental case is not stated."
+  "note": "For two extensions containing transcendental elements the fibre is infinite; the case of a trivial extension was already there."
  },
  {
   "key": "51wmmpHand0-34080",
@@ -287,13 +288,14 @@
   "key": "51wmmpHand0-34542",
   "line": 379,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.ex_34542_points",
    "Buffalo.AG.Part03.ex_34542",
    "Buffalo.AG.Part03.ex_33562"
   ],
   "mathlib": [],
-  "note": "Proved: the fibre over (η, η) is infinite and contains the curves V = U^n (neither U = λ nor V = λ). Its identification with Spec(K(U) ⊗_K K(V)) and the full list of its points (irreducible curves) are not formalised."
+  "note": "The points of the spectrum of the tensor product are listed: the generic point and the irreducible curves other than the lines parallel to the axes, K algebraically closed."
  },
  {
   "key": "51wmmpHand0-34737",
@@ -410,66 +412,74 @@
   "key": "51wmmpHand0-36474",
   "line": 390,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_36474_all",
+   "Buffalo.AG.Part03.prop_36474_homology",
    "Buffalo.AG.Part03.prop_36474"
   ],
   "mathlib": [],
-  "note": "Degree 0 proved for every M: 0 → M → M ⊗ A′ → M ⊗ A′ ⊗ A′ is exact when A → A′ has a retraction (contracting homotopy). The higher H^i are not formalised (no Amitsur complex in mathlib)."
+  "note": "Exactness in all degrees, and the cohomology form, when the extension has a retraction (a linear one is enough)."
  },
  {
   "key": "51wmmpHand0-36607",
   "line": 391,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_36607_complex",
    "Buffalo.AG.Part03.prop_36607"
   ],
   "mathlib": [
    "TensorProduct.AlgebraTensorModule.distribBaseChange",
    "Algebra.TensorProduct.distribBaseChange_comp_includeLeftSubRight"
   ],
-  "note": "Termwise isomorphism B ⊗ (M ⊗ N) ≃ (B ⊗ M) ⊗_B (B ⊗ N) and compatibility with the first differential; the whole complex is not formalised."
+  "note": "The isomorphism of complexes in all degrees."
  },
  {
   "key": "51wmmpHand0-36737",
   "line": 392,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_36737_homology",
+   "Buffalo.AG.Part03.prop_36737_faithfullyFlat",
    "Buffalo.AG.Part03.prop_36737"
   ],
   "mathlib": [
    "Module.Flat.lTensor_exact",
    "Module.FaithfullyFlat.lTensor_exact_iff_exact"
   ],
-  "note": "Exactness form: flat base change preserves exact sequences, faithfully flat base change also reflects them; the cohomology form is not stated."
+  "note": "Flat base change of the cohomology in every degree; for faithfully flat base change, equivalence of the exactness of the two sequences."
  },
  {
   "key": "51wmmpHand0-36802",
   "line": 393,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.thm_36802_all",
+   "Buffalo.AG.Part03.thm_36802_homology",
    "Buffalo.AG.Part03.thm_36802",
    "Buffalo.AG.Part03.descent_exact"
   ],
   "mathlib": [],
-  "note": "Degrees 0 and 1 proved (M ≃ H⁰, via base change to A′ where the diagonal splits); H^i = 0 for i ≥ 2 not formalised."
+  "note": "Exactness in all degrees and vanishing of the higher cohomology for a faithfully flat extension."
  },
  {
   "key": "51wmmpHand0-36939",
   "line": 394,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_36939_all",
    "Buffalo.AG.Part03.prop_36939"
   ],
   "mathlib": [
    "Module.eq_of_isLocalized_span",
    "AlgebraicGeometry.tilde"
   ],
-  "note": "Degree 0: M → ∏ M_{f_i} is injective (proved); the gluing half is the sheaf property of tilde (mathlib). Higher degrees not formalised."
+  "note": "The Čech complex of a finite covering by basic open sets is exact in all positive degrees, with H^0 = M."
  },
  {
   "key": "51wmmpHand0-37068",
@@ -597,15 +607,16 @@
   "key": "_lTf_L0yvrU-13646",
   "line": 411,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_13646_equivalence",
    "Buffalo.AG.Part03.prop_13646"
   ],
   "mathlib": [
    "TopCat.Sheaf.restrictHomEquivHom",
    "PrimeSpectrum.isBasis_basic_opens"
   ],
-  "note": "Morphisms into a sheaf are the morphisms of the restrictions to the basic open sets; the equivalence of categories with sheaves on the basis is not stated."
+  "note": "Restriction to the basic open sets is an equivalence of categories."
  },
  {
   "key": "_lTf_L0yvrU-13976",
@@ -749,14 +760,15 @@
   "key": "_lTf_L0yvrU-15270",
   "line": 423,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_15270_equivalence",
    "Buffalo.AG.Part03.prop_15270"
   ],
   "mathlib": [
    "isLocalizedModule_id"
   ],
-  "note": "On an A_f-module f acts bijectively, and an A-module on which f acts bijectively is its own localization; the equivalence of categories is not stated."
+  "note": "Restriction of scalars is an equivalence with the modules on which f acts bijectively."
  },
  {
   "key": "_lTf_L0yvrU-15575",
@@ -775,8 +787,9 @@
   "key": "_lTf_L0yvrU-15707",
   "line": 425,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.thm_15707_all",
    "Buffalo.AG.Part03.thm_15707",
    "Buffalo.AG.Part03.prop_36939"
   ],
@@ -784,7 +797,7 @@
    "Module.eq_of_isLocalized_span",
    "AlgebraicGeometry.tilde"
   ],
-  "note": "Separation proved; gluing is the sheaf property of mathlib's tilde, not restated on the basis."
+  "note": "The gluing half on the basis, for arbitrary coverings of a basic open set by basic open sets."
  },
  {
   "key": "_lTf_L0yvrU-15842",
@@ -841,14 +854,16 @@
   "key": "_lTf_L0yvrU-17311",
   "line": 432,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_17311_sheaf",
+   "Buffalo.AG.Part03.prop_17311_algEquiv",
    "Buffalo.AG.Part03.prop_17311"
   ],
   "mathlib": [
    "IsLocalization.Away.tensorEquiv"
   ],
-  "note": "A_f ⊗_A A_g ≃ (A_f)_g proved for each pair; the product form and the equivalence of the sheaf condition with the descent sequence are not stated separately (descent_exact, prop_37263 give both halves)."
+  "note": "The product form of the isomorphism of algebras and the equivalence of the two exactness conditions."
  },
  {
   "key": "_lTf_L0yvrU-17443",
@@ -918,13 +933,14 @@
   "key": "_lTf_L0yvrU-17958",
   "line": 439,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_17958_all",
    "Buffalo.AG.Part03.prop_17958",
    "Buffalo.AG.Part03.thm_36802"
   ],
   "mathlib": [],
-  "note": "Degrees 0 and 1 proved; higher degrees not formalised."
+  "note": "Exactness in all degrees."
  },
  {
   "key": "thSz9ZHDK9o-66",
@@ -1004,15 +1020,16 @@
   "key": "thSz9ZHDK9o-593",
   "line": 451,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_593_extensive",
    "Buffalo.AG.Part03.prop_593",
    "Buffalo.AG.Part03.prop_658"
   ],
   "mathlib": [
    "CategoryTheory.FinitaryExtensive"
   ],
-  "note": "Disjointness A₁ ⊗_{A₁×A₂} A₂ = 0 proved (prop_658); mathlib: finite sums of all schemes are disjoint and universal (FinitaryExtensive Scheme). Universality for affine schemes over K is not restated."
+  "note": "The category of affine schemes over K is finitary extensive."
  },
  {
   "key": "thSz9ZHDK9o-658",
@@ -1073,12 +1090,13 @@
   "key": "thSz9ZHDK9o-1369",
   "line": 456,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_1369_preservesFiniteLimits",
    "Buffalo.AG.Part03.prop_1369"
   ],
   "mathlib": [],
-  "note": "Proved: the points of I_K with values in a field L are the elements of I (every K-algebra map K^I → L is an evaluation), so I_K is the constant group on field-valued points; the Hopf algebra K^I (comul, 1568) and the general “inherits any structure defined by finite limits” are not stated."
+  "note": "The functor from finite sets to affine schemes over K commutes with finite limits, so it carries every structure defined by finite limits."
  },
  {
   "key": "thSz9ZHDK9o-1437",
@@ -1181,15 +1199,16 @@
   "key": "thSz9ZHDK9o-2288",
   "line": 465,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_2288_ring",
    "Buffalo.AG.Part03.prop_2288"
   ],
   "mathlib": [
    "AlgebraicGeometry.Scheme.Hom.isEmbedding",
    "AlgebraicGeometry.Scheme.Pullback.range_fst"
   ],
-  "note": "For schemes and g an immersion: the base change is an embedding with image the preimage. The ring-level form (A → A/J → (A/J)_f) is not restated."
+  "note": "The ring-level form, for a localization of a quotient, with the identification with the fibre product of spaces."
  },
  {
   "key": "thSz9ZHDK9o-2416",
@@ -1339,14 +1358,15 @@
   "key": "thSz9ZHDK9o-4308",
   "line": 479,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_4308_inverseImage",
    "Buffalo.AG.Part03.prop_17115"
   ],
   "mathlib": [
    "IsLocalizedModule.isBaseChange"
   ],
-  "note": "On sections: M~(X_f) = M ⊗_A A_f. The inverse image along (X, 𝒪_X) → (pt, A) is not formalised (no pullback of modules along morphisms of ringed spaces to a point)."
+  "note": "The associated sheaf functor is left adjoint to global sections, i.e. it is the inverse image from the ringed space (point, A)."
  },
  {
   "key": "thSz9ZHDK9o-4703",
@@ -1404,15 +1424,16 @@
   "key": "thSz9ZHDK9o-5165",
   "line": 485,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_5165_tmul",
    "Buffalo.AG.Part03.prop_5165",
    "Buffalo.AG.Part03.prop_17311"
   ],
   "mathlib": [
    "IsLocalization.Away.tensorEquiv"
   ],
-  "note": "As 17311."
+  "note": "The isomorphism of algebras, with the images of the two canonical maps, which identifies gluing data with isomorphisms of the two inverse images."
  },
  {
   "key": "thSz9ZHDK9o-5297",
@@ -1443,15 +1464,16 @@
   "key": "thSz9ZHDK9o-5614",
   "line": 488,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
+   "Buffalo.AG.Part03.prop_5614_effective",
    "Buffalo.AG.Part03.prop_5614"
   ],
   "mathlib": [
    "CategoryTheory.Pseudofunctor.DescentData.exists_equivalence_of_sieve_eq",
    "CategoryTheory.Sieve.id_mem_iff_eq_top"
   ],
-  "note": "A family with a section generates the maximal sieve, so its descent data are equivalent to those for the identity; that the identity family is of effective descent is not in mathlib."
+  "note": "A morphism with a section is of effective descent for every pseudofunctor to categories."
  },
  {
   "key": "thSz9ZHDK9o-5680",

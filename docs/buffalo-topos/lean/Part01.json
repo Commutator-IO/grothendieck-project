@@ -133,12 +133,15 @@
   "key": "URU5jgTvjhU-1643",
   "line": 113,
   "kind": "ex",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Examples.contMDiffSheaf",
+   "Buffalo.Topos.Examples.contMDiffSheaf_sections"
+  ],
   "mathlib": [
    "smoothSheaf"
   ],
-  "note": "Smooth case is Mathlib smoothSheaf (manifolds with corners); analytic manifolds as sheaf not formalised."
+  "note": "The sheaf on the manifold `M` of the maps of class `C^n` to the manifold `N`; for `n = ω` it is the sheaf of analytic maps. The sections of `contMDiffSheaf` over `U` are the maps `U → N` of class `C^n`."
  },
  {
   "key": "URU5jgTvjhU-1769",
@@ -185,14 +188,15 @@
   "key": "URU5jgTvjhU-2164",
   "line": 116,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.subsets_isSheaf"
+   "Buffalo.Topos.Part01.subsets_isSheaf",
+   "Buffalo.Topos.Examples.closedSubsets"
   ],
   "mathlib": [
    "TopCat.Presheaf.toTypes_isSheaf"
   ],
-  "note": "Subsets as U → Prop form a sheaf (proved); the closed-subsets subsheaf (locality of closedness) not formalised."
+  "note": "The sheaf `U ↦ {closed subsets of U}`, with restriction by intersection; it is a subsheaf of the sheaf of all subsets."
  },
  {
   "key": "URU5jgTvjhU-2291",
@@ -391,12 +395,14 @@
   "key": "URU5jgTvjhU-6469",
   "line": 141,
   "kind": "cex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.sheaves_not_stable_colimits"
+   "Buffalo.Topos.Part01.sheaves_not_stable_colimits",
+   "Buffalo.Topos.Examples.coequalizer_not_sheaf",
+   "Buffalo.Topos.Examples.filteredColimit_not_sheaf"
   ],
   "mathlib": [],
-  "note": "Initial object and binary coproduct 1 ⊔ 1 fail on every space (because of ∅); coequalizers and filtered colimits not formalised."
+  "note": "The sheaves of sets are not stable under coequalizers in the category of presheaves. The sheaves of sets are not stable under filtered colimits in the category of presheaves: on the discrete space `ℕ`, the union of the sheaves of the functions `≤ n` to `ℕ` is the presheaf of bounded functions, which is not a sheaf. Coequalizers on the real line, filtered colimits on a discrete countable space."
  },
  {
   "key": "URU5jgTvjhU-6602",
@@ -511,24 +517,26 @@
   "key": "URU5jgTvjhU-7450",
   "line": 152,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part01.sigma_isLocalHomeomorph",
-   "Buffalo.Topos.Part01.isLocalHomeomorph_of_isOpenMap"
+   "Buffalo.Topos.Part01.isLocalHomeomorph_of_isOpenMap",
+   "Buffalo.Topos.Etale.sigmaIsColimit"
   ],
   "mathlib": [],
-  "note": "Disjoint sum of étalé spaces is étalé (proved); identification with the sheaf coproduct needs Sh(X) ≃ étalé spaces, not in Mathlib."
+  "note": "In terms of étale spaces, the coproduct of a family of sheaves is the disjoint topological sum: the sheaf of sections of `∐ E_i`, with the morphisms induced by the inclusions, is a coproduct of the sheaves of sections of the `E_i`."
  },
  {
   "key": "URU5jgTvjhU-7516",
   "line": 153,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.quot_isLocalHomeomorph"
+   "Buffalo.Topos.Part01.quot_isLocalHomeomorph",
+   "Buffalo.Topos.Etale.quotIsColimit"
   ],
   "mathlib": [],
-  "note": "G/R with quotient topology is étalé (proved, for a,b continuous open maps over X); identification with the sheaf coequalizer not formalised."
+  "note": "The coequalizer of `F ⇉ G`, two morphisms of étale spaces over `X`, is the quotient `G/R` by the generated relation, with the quotient topology: its sheaf of sections is a coequalizer of the sheaves of sections."
  },
  {
   "key": "URU5jgTvjhU-7642",
@@ -576,14 +584,16 @@
   "key": "URU5jgTvjhU-7960",
   "line": 159,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.presheaf_epi_iff"
+   "Buffalo.Topos.Part01.presheaf_epi_iff",
+   "Buffalo.Topos.Structure.isLimit_iff_evaluation",
+   "Buffalo.Topos.Structure.isColimit_iff_evaluation"
   ],
   "mathlib": [
    "CategoryTheory.NatTrans.epi_iff_epi_app"
   ],
-  "note": "Only epimorphisms argumentwise; \"all exactness properties\" is loose."
+  "note": "Limits of presheaves of sets are computed argumentwise. Colimits of presheaves of sets are computed argumentwise."
  },
  {
   "key": "URU5jgTvjhU-8025",
@@ -615,23 +625,26 @@
   "key": "URU5jgTvjhU-8288",
   "line": 162,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Exactness.coequalizer_baseChange"
+  ],
   "mathlib": [],
-  "note": "Universality of coequalizers in Sh(X) (Giraud) not in Mathlib (only finitary extensivity and adhesivity)."
+  "note": "In `Sh(X)`, coequalizers are stable under base change: if `Q` is the coequalizer of `F ⇉ G` over `H`, then `Q ×_H H'` is the coequalizer of the inverse images `F ×_H H' ⇉ G ×_H H'`."
  },
  {
   "key": "URU5jgTvjhU-8672",
   "line": 163,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.sheaf_finitaryExtensive"
+   "Buffalo.Topos.Part01.sheaf_finitaryExtensive",
+   "Buffalo.Topos.Exactness.coproduct_baseChange"
   ],
   "mathlib": [
    "CategoryTheory.SheafOfTypes.finitary_extensive"
   ],
-  "note": "Finite coproducts only (Sh(X) finitary extensive); arbitrary coproducts not formalised."
+  "note": "In `Sh(X)`, coproducts are stable under base change: if `P` is a coproduct of the `F i` over `F`, then `P ×_F F'` is a coproduct of the `F i ×_F F'`."
  },
  {
   "key": "URU5jgTvjhU-8863",
@@ -686,12 +699,13 @@
   "key": "URU5jgTvjhU-9117",
   "line": 170,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.sheaf_isRegularEpiCategory"
+   "Buffalo.Topos.Part01.sheaf_isRegularEpiCategory",
+   "Buffalo.Topos.Exactness.equivRel_quotient_sheaf"
   ],
   "mathlib": [],
-  "note": "Every epi of Sh(X) is regular; effectivity of equivalence relations not formalised."
+  "note": "In `Sh(X)`, as in `Set`, equivalence relations and quotients are effective and correspond to each other: an equivalence relation is the kernel pair of its quotient, the kernel pair of a morphism is an equivalence relation, and an epimorphism is the quotient of its kernel pair. Stated for the sheaves of sets on any small site."
  },
  {
   "key": "URU5jgTvjhU-9213",
@@ -724,33 +738,39 @@
   "key": "URU5jgTvjhU-9338",
   "line": 178,
   "kind": "def",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Torsor.IsSheafTorsor"
+  ],
   "mathlib": [],
-  "note": "Torsors under a sheaf (internal group object) of groups are not in Mathlib."
+  "note": "A torsor under a sheaf of groups `G` on a space is a `G`-sheaf `P` such that `G × P → P × P` is an isomorphism and `P → 1` an epimorphism of sheaves; the sets `P(U)` may be empty."
  },
  {
   "key": "URU5jgTvjhU-9402",
   "line": 179,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.sheaf_epi_iff_stalks"
+   "Buffalo.Topos.Part01.sheaf_epi_iff_stalks",
+   "Buffalo.Topos.Torsor.torsor_iff_stalks"
   ],
   "mathlib": [
    "TopCat.Sheaf.isLocallySurjective_iff_epi",
    "TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks"
   ],
-  "note": "First half proved; torsor half not formalised."
+  "note": "A sheaf of sets `P` with an action of a sheaf of groups `G` is a `G`-torsor if and only if each stalk `P_x` is a `G_x`-torsor. (That a morphism of sheaves is an epimorphism if and only if it is one on stalks is `Part01.sheaf_epi_iff_stalks`.)"
  },
  {
   "key": "URU5jgTvjhU-9530",
   "line": 180,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Torsor.circle_torsor_not_trivial",
+   "Buffalo.Topos.Torsor.trivial_iff_section"
+  ],
   "mathlib": [],
-  "note": "Torsors under sheaves of groups not in Mathlib."
+  "note": "There are nontrivial torsors: `ℝ → ℝ/ℤ`, under the constant sheaf of groups `ℤ` on the circle. A torsor is trivial, that is isomorphic to `G` acting on itself by translations, if and only if it has a global section. Counterexample: the line over the circle."
  },
  {
   "key": "URU5jgTvjhU-9658",
@@ -774,12 +794,14 @@
   "key": "URU5jgTvjhU-9900",
   "line": 183,
   "kind": "cex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.prod_not_isDomain"
+   "Buffalo.Topos.Part01.prod_not_isDomain",
+   "Buffalo.Topos.Structure.isField_not_finiteLimit",
+   "Buffalo.Topos.Structure.isDomain_not_finiteLimit"
   ],
   "mathlib": [],
-  "note": "ℚ × ℚ is not a domain; that finite-limit structures are closed under products not formalised."
+  "note": "The category of fields is not equivalent to a category of functors `J ⥤ Set` commuting with finite limits: the structure of field is not defined by finite limits. The category of integral domains is not equivalent to a category of functors `J ⥤ Set` commuting with finite limits: the structure of integral domain is not defined by finite limits. No equivalence with a category of finite-limit-preserving functors to Set."
  },
  {
   "key": "URU5jgTvjhU-10229",
@@ -917,14 +939,15 @@
   "key": "URU5jgTvjhU-11687",
   "line": 197,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.ab_grothendieck"
+   "Buffalo.Topos.Part01.ab_grothendieck",
+   "Buffalo.Topos.AbSheaf.forget_preservesFilteredColimits"
   ],
   "mathlib": [
    "TopCat.Sheaf.isGrothendieckAbelian"
   ],
-  "note": "Limits, colimits, exact filtered colimits (Grothendieck abelian); commutation with the forgetful functor to Sh(X) not formalised."
+  "note": "The filtered colimits of `Ab(X)` commute with the forgetful functor to the sheaves of sets."
  },
  {
   "key": "URU5jgTvjhU-11816",
@@ -967,10 +990,15 @@
   "key": "URU5jgTvjhU-12072",
   "line": 201,
   "kind": "cex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.AbSheaf.not_enoughProjectives",
+   "Buffalo.Topos.AbSheaf.not_ab4Star",
+   "Buffalo.Topos.AbSheaf.not_ab5Star",
+   "Buffalo.Topos.AbSheaf.real_not_enoughProjectives"
+  ],
   "mathlib": [],
-  "note": "Attempted: the standard argument needs extension by zero j_!ℤ_U of abelian sheaves from an open set and direct sums of them, which Mathlib lacks; the set-level failure of exactness of infinite products is Part02.product_of_epis_not_epi."
+  "note": "In general `Ab(X)` does not have enough projectives: this is the case when `X` is a locally connected `T₁` space with a point which is not isolated. In general the products are not exact in `Ab(X)`. For locally connected T1 spaces with a non-isolated point, among them the real line."
  },
  {
   "key": "URU5jgTvjhU-12248",
@@ -1070,12 +1098,13 @@
   "key": "URU5jgTvjhU-13162",
   "line": 212,
   "kind": "cex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.pushforward_not_initial"
+   "Buffalo.Topos.Part01.pushforward_not_initial",
+   "Buffalo.Topos.Examples.pushforward_not_epi"
   ],
   "mathlib": [],
-  "note": "Coproducts: f : ∅ → pt does not preserve the empty coproduct (proved); epimorphisms: see 17712 for Γ, not chained."
+  "note": "For `f : ℝ → pt`, the functor `f_*`, that is `Γ(ℝ, -)`, does not preserve epimorphisms."
  },
  {
   "key": "URU5jgTvjhU-13294",
@@ -1170,10 +1199,12 @@
   "key": "URU5jgTvjhU-14075",
   "line": 220,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Etale.isIso_pullbackHom"
+  ],
   "mathlib": [],
-  "note": "The equivalence of sheaves with étalé spaces is not in Mathlib."
+  "note": "For sheaves viewed as étale spaces, the inverse image of `G` by `f : X → Y` corresponds to the fibre product `X ×_Y G`: the canonical morphism `f^* Γ(G) → Γ(X ×_Y G)` is an isomorphism."
  },
  {
   "key": "URU5jgTvjhU-14268",
@@ -1225,12 +1256,13 @@
   "key": "URU5jgTvjhU-17440",
   "line": 229,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.stalk_colimits_conservative"
+   "Buffalo.Topos.Part01.stalk_colimits_conservative",
+   "Buffalo.Topos.Equivariant.stalk_preservesFiniteLimits"
   ],
   "mathlib": [],
-  "note": "Colimits and conservativity; finite limits not formalised."
+  "note": "The fibre functors `F ↦ F_x` on the sheaves of sets on `X` commute with finite limits. (With colimits, and jointly conservative: `Part01.stalk_colimits_conservative`.)"
  },
  {
   "key": "URU5jgTvjhU-17585",
@@ -1356,12 +1388,14 @@
   "key": "URU5jgTvjhU-18945",
   "line": 241,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.lawEquiv"
+   "Buffalo.Topos.Part01.lawEquiv",
+   "Buffalo.Topos.Structure.isLimit_iff_sections",
+   "Buffalo.Topos.Structure.sectionsModel_fullyFaithful"
   ],
   "mathlib": [],
-  "note": "General Yoneda form for laws; the sheaf-specific form (sections over opens) not formalised."
+  "note": "A functor `M : J ⥤ Sh(X)` sends a cone `c` to a limit cone if and only if, for each open set `U`, the functor `j ↦ M(j)(U)` does: a structure defined by limits on a sheaf amounts to the same structure on the sets of sections. The functors `J ⥤ Sh(X)` are the functors `U ↦ (N(U) : J ⥤ Set)` such that `U ↦ N(U)(j)` is a sheaf for each `j`. With `isLimit_iff_sections`, a structure defined by limits in `Sh(X)` is the same structure on the sets of sections, functorial in the open set. A structure is a functor from a small category sending distinguished cones to limit cones."
  },
  {
   "key": "URU5jgTvjhU-19073",
@@ -1380,12 +1414,13 @@
   "key": "URU5jgTvjhU-19341",
   "line": 243,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.sheaf_hom_ext_stalks"
+   "Buffalo.Topos.Part01.sheaf_hom_ext_stalks",
+   "Buffalo.Topos.Structure.isLimit_iff_stalks"
   ],
   "mathlib": [],
-  "note": "Equalities of morphisms (hence axioms) are checked stalkwise; general principle not formalised."
+  "note": "A functor `M : J ⥤ Sh(X)` sends a finite cone `c` to a limit cone if and only if the functors `j ↦ M(j)_x` do: a structure defined by finite limits is checked stalkwise. (For the equality of two arrows see `Part01`.) Same reading of the structures as limit sketches."
  },
  {
   "key": "URU5jgTvjhU-19406",
@@ -1405,12 +1440,14 @@
   "key": "URU5jgTvjhU-19532",
   "line": 245,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.ring_stalk"
+   "Buffalo.Topos.Part01.ring_stalk",
+   "Buffalo.Topos.Structure.stalk_model",
+   "Buffalo.Topos.Structure.stalkGrp"
   ],
   "mathlib": [],
-  "note": "Rings case; GrpCat has no colimits instance in Mathlib at this revision."
+  "note": "The stalks of a structure defined by finite limits in `Sh(X)` are structures of the same kind. The stalks of a sheaf of groups are groups. (For the sheaves of rings, see `Field.RingObj.map` and `Part01.ring_stalk`.) Same reading of the structures as limit sketches."
  },
  {
   "key": "URU5jgTvjhU-19665",

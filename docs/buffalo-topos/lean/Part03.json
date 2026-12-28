@@ -88,63 +88,68 @@
   "key": "URU5jgTvjhU-34728",
   "line": 400,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.forget_end"
+   "Buffalo.Topos.Part03.forget_end",
+   "Buffalo.Topos.Equivariant.classifying_unique_point"
   ],
   "mathlib": [],
-  "note": "Aut of the fibre functor of B_G is G (non-trivial for G ≠ 1), and B_G is not Sh(pt) (classifying_not_spatial); uniqueness of the point of B_G up to isomorphism not formalised."
+  "note": "The topos `B_G = Top(pt, G)` has a single point up to isomorphism, and the group of the automorphisms of this point is `G`; hence, if `G ≠ 1`, `B_G` is not the final topos, whose points have no non-trivial automorphism. X is the one-point space."
  },
  {
   "key": "URU5jgTvjhU-34858",
   "line": 401,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.forget_end"
+   "Buffalo.Topos.Part03.forget_end",
+   "Buffalo.Topos.Equivariant.autFibreEquiv"
   ],
   "mathlib": [],
-  "note": "Case X = pt (Sh(pt, G) = B_G, stabilizer = G); equivariant sheaves on a general X not formalised."
+  "note": "For `X` a T₀ space, the automorphism group of the point `F ↦ F_x` of `Sh(X, G)` is the stabilizer `G_x`."
  },
  {
   "key": "URU5jgTvjhU-35193",
   "line": 403,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.sheaf_reflective"
+   "Buffalo.Topos.Part03.sheaf_reflective",
+   "Buffalo.Topos.Exactness.isGiraudTopos_iff_exists_presheaf"
   ],
   "mathlib": [
    "CategoryTheory.fullyFaithfulSheafToPresheaf",
    "CategoryTheory.sheafificationAdjunction"
   ],
-  "note": "Direction sheaves ⇒ embedding: Sh(C,J) → Ĉ fully faithful with lex left adjoint. Mathlib has no Giraud axioms, so the converse is not formalised."
+  "note": "(Giraud) `E` is a topos if and only if there are a small category `C` and a fully faithful functor `E → Ĉ` with a left exact left adjoint."
  },
  {
   "key": "URU5jgTvjhU-35463",
   "line": 404,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.sheaf_reflective",
-   "Buffalo.Topos.Part03.sheafEquivPresheafOfMinimalBasis"
+   "Buffalo.Topos.Part03.sheafEquivPresheafOfMinimalBasis",
+   "Buffalo.Topos.Exactness.restrictedYoneda_reflective"
   ],
   "mathlib": [
    "CategoryTheory.Functor.IsDenseSubsite"
   ],
-  "note": "Proved for the generating subcategory given by a site C of Sh(C,J); the general generating subcategory of an abstract topos needs the notion of topos."
+  "note": "For every small generating full subcategory `C` of a topos `E` (in the sense of Giraud's axioms), the functor `E → Ĉ` is fully faithful and has a left exact left adjoint."
  },
  {
   "key": "URU5jgTvjhU-35591",
   "line": 405,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.sheaf_elementary",
-   "Buffalo.Topos.Part03.sheaf_reflective"
+   "Buffalo.Topos.Part03.sheaf_reflective",
+   "Buffalo.Topos.Exactness.isGiraudTopos_iff_exists_sheaf"
   ],
   "mathlib": [],
-  "note": "Sheaves on a small site have limits, are cartesian closed, have a subobject classifier and are reflective in Ĉ; Giraud axioms (abstract topos) absent from Mathlib."
+  "note": "The topoi in the sense of Giraud's axioms are exactly the categories equivalent to a category of sheaves of sets on a small site."
  },
  {
   "key": "URU5jgTvjhU-35724",
@@ -178,12 +183,13 @@
   "key": "URU5jgTvjhU-35860",
   "line": 408,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.representable_preservesLimits"
+   "Buffalo.Topos.Part03.representable_preservesLimits",
+   "Buffalo.Topos.Exactness.isRepresentable_iff"
   ],
   "mathlib": [],
-  "note": "Only the direction « representable ⇒ sends colimits to limits »; the converse (special adjoint functor theorem in a topos) not formalised."
+  "note": "On a cocomplete accessible category `E`, a functor `Eᵒᵖ ⥤ Set` is representable if and only if it sends colimits to limits."
  },
  {
   "key": "URU5jgTvjhU-35991",
@@ -222,12 +228,13 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
-   "Buffalo.Topos.Part03.forget_isFibreFunctor"
+   "Buffalo.Topos.Part03.forget_isFibreFunctor",
+   "Buffalo.Topos.Equivariant.preservesLimits_forgetAct"
   ],
   "mathlib": [
    "Action.forget"
   ],
-  "note": "Case X = pt: limits and colimits of G-sets are computed in Set (Action.forget preserves and reflects them). Equivariant sheaves not formalised."
+  "note": "In `Sh(X, G)`, limits are computed in `Sh(X)`: forgetting the action of `G` commutes with small limits. (With small colimits as well: `preservesColimits_forgetAct`. The internal `Hom` and the power object are not treated here.) Limits and colimits only; Hom and P are not treated."
  },
  {
   "key": "URU5jgTvjhU-36436",
@@ -279,15 +286,16 @@
   "key": "URU5jgTvjhU-36756",
   "line": 417,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.stalks_conservative",
-   "Buffalo.Topos.Part03.forget_end"
+   "Buffalo.Topos.Part03.forget_end",
+   "Buffalo.Topos.Equivariant.fibres_conservative"
   ],
   "mathlib": [
    "Opens.isConservativeFamilyOfPoints_pointsGrothendieckTopology"
   ],
-  "note": "Cases G = 1 (stalks conservative on Sh(X)) and X = pt (forget is conservative); the equivariant case not formalised."
+  "note": "`Sh(X, G)` has enough points: the fibre functors at the points of `X` form a conservative family."
  },
  {
   "key": "URU5jgTvjhU-36882",
@@ -319,36 +327,40 @@
   "key": "URU5jgTvjhU-37271",
   "line": 420,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Topos.Classify.torsorsClassified"
+  ],
   "mathlib": [],
-  "note": "Needs morphisms of topoi into B_G over a base topos and torsors in a topos (Diaconescu): absent from Mathlib."
+  "note": "The topos `B_G` classifies the torsors under the constant group `G`: for every topos `E`, the category of the inverse images `B_G ⥤ E` is equivalent, by the restriction to the regular representation, to that of the `G_E`-torsors of `E`, with the morphisms commuting with `G`. Proved for a constant group over Set; a group object of an arbitrary base topos is not treated."
  },
  {
   "key": "URU5jgTvjhU-37400",
   "line": 422,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.presheafOverEquiv"
+   "Buffalo.Topos.Part03.presheafOverEquiv",
+   "Buffalo.Topos.Etale.sheaf_over_etale"
   ],
   "mathlib": [
    "CategoryTheory.overEquivPresheafCostructuredArrow"
   ],
-  "note": "Presheaf case: Ĉ/A is the presheaf topos on the elements of A. Sh(Y)/X ≃ Sh(X) for étale X → Y not in Mathlib."
+  "note": "`Sh(Y)/X ≃ Sh(X)` for `X` étale over `Y`, stated for a local homeomorphism of topological spaces."
  },
  {
   "key": "URU5jgTvjhU-37930",
   "line": 424,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.presheaf_isLeftAdjoint"
+   "Buffalo.Topos.Part03.presheaf_isLeftAdjoint",
+   "Buffalo.Topos.Exactness.isLeftAdjoint_of_preservesColimits"
   ],
   "mathlib": [
    "CategoryTheory.Presheaf.isLeftAdjoint_of_preservesColimits"
   ],
-  "note": "Domain a presheaf topos; the representability lemma for a general topos not formalised."
+  "note": "A functor out of a topos commuting with small colimits has a right adjoint. In particular the functors `f^*` between topoi have right adjoints `f_*`."
  },
  {
   "key": "URU5jgTvjhU-38154",
@@ -433,14 +445,15 @@
   "key": "URU5jgTvjhU-39689",
   "line": 432,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.pushforward_hom_iff",
    "Buffalo.Topos.Part03.pushforward_hom_subsingleton",
-   "Buffalo.Topos.Part03.pushforwardTwoCell"
+   "Buffalo.Topos.Part03.pushforwardTwoCell",
+   "Buffalo.Topos.Sober.homtopEquiv"
   ],
   "mathlib": [],
-  "note": "2-cells f_* → g_* between direct images: at most one, exist iff g(x) ∈ closure {f(x)} for all x. That every morphism Sh(X) → Sh(Y) comes from a continuous map (Y sober) is not formalised."
+  "note": "For `Y` quasi-sober (for instance sober), the category `Homtop(Sh(X), Sh(Y))` is equivalent to the set of continuous maps `X → Y` ordered by `f ≤ g` iff `g(x)` belongs to the closure of `f(x)` for all `x`. The target is assumed quasi-sober."
  },
  {
   "key": "URU5jgTvjhU-39885",
@@ -469,12 +482,13 @@
   "key": "PqCQM3Pcl6Q-640",
   "line": 440,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.eq_of_pushforward_iso"
+   "Buffalo.Topos.Part03.eq_of_pushforward_iso",
+   "Buffalo.Topos.Sober.exists_mor_iso"
   ],
   "mathlib": [],
-  "note": "Uniqueness (Y T0); existence (every morphism of topoi comes from a map) not formalised."
+  "note": "Existence: for `Y` quasi-sober, every morphism of topoi `Sh(X) → Sh(Y)` comes from a continuous map `X → Y`. No hypothesis on `X` is used. (Uniqueness, for `Y` a T₀ space: `Part03.eq_of_pushforward_iso`.) The target is assumed quasi-sober."
  },
  {
   "key": "PqCQM3Pcl6Q-765",
@@ -492,13 +506,15 @@
   "key": "PqCQM3Pcl6Q-886",
   "line": 442,
   "kind": "prop",
-  "status": "partial",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Classify.stalkIsoHomPro"
+  ],
   "mathlib": [
    "TopCat.Presheaf.stalk",
    "TopCat.Presheaf.germ"
   ],
-  "note": "Mathlib defines F_y as the colimit over the open neighbourhoods; F(U) = Hom(h_U, F) is Yoneda. Pro-objects are not in Mathlib."
+  "note": "For a point `y` of a space `Y`, the fibre functor `F ↦ F_y` is represented by the pro-object of the open neighbourhoods of `y`: `F_y = colim F(U) = Hom(“lim” U, F)`."
  },
  {
   "key": "PqCQM3Pcl6Q-1011",
@@ -564,13 +580,14 @@
   "key": "PqCQM3Pcl6Q-2223",
   "line": 447,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.pushforward_hom_iff",
-   "Buffalo.Topos.Part03.pushforward_hom_subsingleton"
+   "Buffalo.Topos.Part03.pushforward_hom_subsingleton",
+   "Buffalo.Topos.Sober.morComp"
   ],
   "mathlib": [],
-  "note": "The hom-categories; 2-functoriality coherence and fullness not formalised."
+  "note": "Functoriality: the direct image of a composite is the composite of the direct images, and that of the identity is the identity. (The categories of morphisms: `homtopEquiv`; as they are ordered sets on the side of spaces, no coherence condition is left.)"
  },
  {
   "key": "PqCQM3Pcl6Q-2361",
@@ -587,30 +604,43 @@
   "key": "PqCQM3Pcl6Q-2425",
   "line": 450,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part01.isLocalHomeomorph_pullback"
+   "Buffalo.Topos.Part01.isLocalHomeomorph_pullback",
+   "Buffalo.Topos.Equivariant.invMor"
   ],
   "mathlib": [],
-  "note": "The fibre product of an étale space is étale (Part01); the induced G-action and the exactness of the functor not formalised."
+  "note": "An equivariant map `(X, G) → (X', G')` defines a morphism of topoi `Top(X, G) → Top(X', G')`, whose inverse image sends `Y' → X'` to `Y' ×_{X'} X` with its unique compatible action of `G` (`invTot_action_unique`), and commutes with colimits and finite limits."
  },
  {
   "key": "PqCQM3Pcl6Q-2615",
   "line": 451,
   "kind": "cex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Equivariant.freeQuotientEquiv",
+   "Buffalo.Topos.Equivariant.quotientEquivariant",
+   "Buffalo.Topos.Equivariant.selfEquiv",
+   "Buffalo.Topos.Equivariant.self_equiv_point",
+   "Buffalo.Topos.Equivariant.atPointIso"
+  ],
   "mathlib": [],
-  "note": "Needs the topos Top(X, G) of equivariant sheaves (e.g. Top(G, G) ≃ Set for G acting on itself) as a category, absent from Mathlib."
+  "note": "If `(X', G')` is the quotient of `(X, G)` by a normal subgroup `N` of `G` acting freely and properly discontinuously on `X`, the inverse image functor is an equivalence `Top(X', G') ≌ Top(X, G)`. If a normal subgroup `N` of `G` acts freely and properly discontinuously on `X`, then `Top(X/N, G/N) ≌ Top(X, G)`, by inverse image along `X → X/N`."
  },
  {
   "key": "PqCQM3Pcl6Q-2615",
   "line": 452,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Equivariant.freeQuotientEquiv",
+   "Buffalo.Topos.Equivariant.quotientEquivariant",
+   "Buffalo.Topos.Equivariant.selfEquiv",
+   "Buffalo.Topos.Equivariant.self_equiv_point",
+   "Buffalo.Topos.Equivariant.atPointIso"
+  ],
   "mathlib": [],
-  "note": "Equivariant sheaves and descent along the covering X → X/H absent from Mathlib."
+  "note": "If `(X', G')` is the quotient of `(X, G)` by a normal subgroup `N` of `G` acting freely and properly discontinuously on `X`, the inverse image functor is an equivalence `Top(X', G') ≌ Top(X, G)`. If a normal subgroup `N` of `G` acts freely and properly discontinuously on `X`, then `Top(X/N, G/N) ≌ Top(X, G)`, by inverse image along `X → X/N`."
  },
  {
   "key": "PqCQM3Pcl6Q-2741",
@@ -625,48 +655,58 @@
   "key": "PqCQM3Pcl6Q-2741",
   "line": 454,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.forget_isFibreFunctor"
+   "Buffalo.Topos.Part03.forget_isFibreFunctor",
+   "Buffalo.Topos.Equivariant.forgetMor",
+   "Buffalo.Topos.Equivariant.retraction_iff",
+   "Buffalo.Topos.Equivariant.trivialGroupEquiv"
   ],
   "mathlib": [],
-  "note": "For X = pt the forgetful functor B_G → Set is exact. Note: « none in the other direction » holds for morphisms induced by the identity of X (it is equivariant (X,G) → (X,1) only for the trivial action); arbitrary morphisms Top(X,G) → Top(X) may exist (X = G acting on itself: Top(G,G) ≃ Set has points to Sh(G)). Not corrected: the entry hedges « in general »."
+  "note": "The morphism of topoi `Top(X) → Top(X, G)` whose inverse image forgets the action of `G`. For `X` a T₀ space, there is a functor `Top(X) → Top(X, G)` which is a section of the functor forgetting the action (for instance the inverse image of a morphism of topoi `Top(X, G) → Top(X)` which is a retraction of `forgetMor`) if and only if `G` acts trivially on `X`. Version with a retraction of the group homomorphism."
  },
  {
   "key": "PqCQM3Pcl6Q-2947",
   "line": 457,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.stalks_conservative",
-   "Buffalo.Topos.Part03.forget_isFibreFunctor"
+   "Buffalo.Topos.Part03.forget_isFibreFunctor",
+   "Buffalo.Topos.Equivariant.fibre_exact_conservative"
   ],
   "mathlib": [],
-  "note": "Cases G = 1 and X = pt."
+  "note": "For `x ∈ X`, the functor sending an equivariant étale space to the fibre at `x` of the underlying étale space is a fibre functor on `Top(X, G)`: it commutes with colimits and with finite limits; and these functors are jointly conservative."
  },
  {
   "key": "PqCQM3Pcl6Q-3015",
   "line": 458,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.forget_end"
+   "Buffalo.Topos.Part03.forget_end",
+   "Buffalo.Topos.Equivariant.exists_iso_fibre",
+   "Buffalo.Topos.Equivariant.pointsEquiv",
+   "Buffalo.Topos.Equivariant.isoFibreEquiv",
+   "Buffalo.Topos.Equivariant.nonempty_iso_iff"
   ],
   "mathlib": [],
-  "note": "Case X = pt: Aut(ε) = G = {g : g·pt = pt}. General X not formalised."
+  "note": "All the points: for `X` quasi-sober (every irreducible closed set has a generic point), each fibre functor of `Top(X, G)`, that is each functor to the sets which commutes with colimits and finite limits, is isomorphic to the fibre functor at a point of `X`. The space represented by `A` has `X(k') = Hom_{k-alg}(A, k')`."
  },
  {
   "key": "PqCQM3Pcl6Q-3136",
   "line": 459,
   "kind": "rem",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.quotient_opens"
+   "Buffalo.Topos.Part03.quotient_opens",
+   "Buffalo.Topos.Equivariant.quotientEquiv",
+   "Buffalo.Topos.Equivariant.isOpen_iff_pointOpen"
   ],
   "mathlib": [
    "MulAction.isOpenQuotientMap_quotientMk"
   ],
-  "note": "The quotient X → X/G is an open quotient map (opens of X/G ↔ G-invariant opens). The topos statement not formalised."
+  "note": "If `G` acts freely and properly discontinuously on `X`, then `Top(X, G)` is the topos of sheaves on `X/G`. For `X` sober, the topology on the set of isomorphism classes of points of `Top(X, G)`, whose open sets are given by the subobjects of the final object, is the quotient topology of `X/G`. X is assumed sober for the statement on points."
  },
  {
   "key": "PqCQM3Pcl6Q-3200",
@@ -697,14 +737,16 @@
   "key": "PqCQM3Pcl6Q-3328",
   "line": 464,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.presheafGlobalSections"
+   "Buffalo.Topos.Part03.presheafGlobalSections",
+   "Buffalo.Topos.PresheafCohomology.gammaIsoLim",
+   "Buffalo.Topos.PresheafCohomology.presheafHIso"
   ],
   "mathlib": [
    "CategoryTheory.Functor.sectionsEquivHom"
   ],
-  "note": "Γ(F) = Hom(1, F) = sections = lim F; the identification of H^i with lim^i is definitional (derived functors of Γ = lim) and not formalised."
+  "note": "In `Ĉ`, for abelian presheaves, `Γ(F) = Hom(1, F) = lim F`. For an abelian presheaf `F`, the group `H^n(Ĉ, F)` is `lim^n F`, the value at `F` of the `n`-th derived functor of the inverse limit. Isomorphism objectwise."
  },
  {
   "key": "PqCQM3Pcl6Q-3520",
@@ -724,16 +766,17 @@
   "key": "PqCQM3Pcl6Q-3770",
   "line": 466,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.restr_adjoints",
-   "Buffalo.Topos.Part03.preservesLimits_of_leftAdjoint"
+   "Buffalo.Topos.Part03.preservesLimits_of_leftAdjoint",
+   "Buffalo.Topos.Exactness.inv_isRightAdjoint_iff"
   ],
   "mathlib": [
    "CategoryTheory.Functor.lanAdjunction",
    "CategoryTheory.Functor.ranAdjunction"
   ],
-  "note": "u_! ⊣ u^* ⊣ u_*; an inverse image with a left adjoint commutes with limits. The converse (adjoint functor theorem) not formalised."
+  "note": "The inverse image `f^*` of a morphism of topoi `E → F` has a left adjoint `f_!` exactly when it commutes with small limits. (The functors `u_!`, `u^*`, `u_*` between presheaves: `Part03.restr_adjoints`.)"
  },
  {
   "key": "PqCQM3Pcl6Q-3770",
@@ -790,37 +833,42 @@
   "key": "PqCQM3Pcl6Q-4342",
   "line": 471,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.presheafMor",
-   "Buffalo.Topos.Part03.restrMap"
+   "Buffalo.Topos.Part03.restrMap",
+   "Buffalo.Topos.Classify.presheaf_twoFunctor"
   ],
   "mathlib": [],
-  "note": "Morphism in the same direction and the map on 2-cells; the 2-functor coherence not formalised."
+  "note": "The functors `restrFunctor` make `C ↦ Ĉ` a 2-functor: `u ↦ u^*` is compatible with the identities and with the compositions, and the action on the natural transformations is compatible with the compositions on the left and on the right with a functor. All these compatibilities are equalities. The 2-functor axioms are given as equalities, not packaged in a bicategorical structure."
  },
  {
   "key": "PqCQM3Pcl6Q-4407",
   "line": 472,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.restrMapEquiv"
+   "Buffalo.Topos.Part03.restrMapEquiv",
+   "Buffalo.Topos.PresheafPoints.essentialMorphism_iff"
   ],
   "mathlib": [],
-  "note": "Full faithfulness proved (Nat(u, v) ≃ Nat(v^*, u^*) by Yoneda); the characterization of essential morphisms for idempotent complete categories not formalised."
+  "note": "The essential morphisms: for `C'` idempotent complete, a functor `Φ : Ĉ' → Ĉ` commutes with small limits and colimits (that is, it is the inverse image of a morphism of topoi `Ĉ → Ĉ'` which commutes with all small limits) if and only if it is isomorphic to the restriction along a functor `u : C → C'`. (The functor `u ↦ u^*` is fully faithful: `Part03.restrMapEquiv`.) Only the idempotent completeness of C' is used."
  },
  {
   "key": "PqCQM3Pcl6Q-4541",
   "line": 474,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.toFinal"
+   "Buffalo.Topos.Part03.toFinal",
+   "Buffalo.Topos.Sum.uniqueHomToSet",
+   "Buffalo.Topos.Sum.uniqueIsoToSet",
+   "Buffalo.Topos.Sum.toSet"
   ],
   "mathlib": [
    "CategoryTheory.constantSheafAdj"
   ],
-  "note": "For Sh(C,J) with C having a final object: the morphism exists with inverse image the constant sheaf; its uniqueness is not formalised."
+  "note": "Uniqueness: between two morphisms of topoi `f, g : E → Set` there is exactly one 2-cell. Uniqueness: two morphisms of topoi `E → Set` are isomorphic, by a unique isomorphism."
  },
  {
   "key": "PqCQM3Pcl6Q-4795",
@@ -840,12 +888,13 @@
   "key": "PqCQM3Pcl6Q-5053",
   "line": 476,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.const_preservesLimits"
+   "Buffalo.Topos.Part03.const_preservesLimits",
+   "Buffalo.Topos.Classify.products_iff_locallyConnected"
   ],
   "mathlib": [],
-  "note": "Presheaf topoi (locally connected): the inverse image preserves all limits. The converse and the general characterization not formalised."
+  "note": "The inverse image `Set ⥤ E` commutes with infinite products if and only if the topos `E` is locally connected: every object is a sum of connected objects."
  },
  {
   "key": "PqCQM3Pcl6Q-5182",
@@ -924,10 +973,14 @@
   "key": "PqCQM3Pcl6Q-6043",
   "line": 486,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Sum.inclusion",
+   "Buffalo.Topos.Sum.sumEquiv",
+   "Buffalo.Topos.Sum.pi_isGiraudTopos"
+  ],
   "mathlib": [],
-  "note": "Needs the 2-categorical universal property of a sum of topoi (Mathlib has neither topoi nor their 2-category)."
+  "note": "The inclusion `E_i → ∏ E_i`, a morphism of topoi whose inverse image is the projection. `∏ E_i` is the sum of the `E_i` in the 2-category of topoi: the composition with the inclusions `E_i → ∏ E_i` is an equivalence of categories `Homtop(∏ E_i, F) ≌ ∏ Homtop(E_i, F)`. (Only the initial and final objects of the `E_i` and the products of `F` are used.)"
  },
  {
   "key": "PqCQM3Pcl6Q-6043",
@@ -942,28 +995,30 @@
   "key": "PqCQM3Pcl6Q-6237",
   "line": 489,
   "kind": "def",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.presheafOverEquiv"
+   "Buffalo.Topos.Part03.presheafOverEquiv",
+   "Buffalo.Topos.Exactness.over_isGiraudTopos"
   ],
   "mathlib": [
    "CategoryTheory.Over"
   ],
-  "note": "E/X′ is Over X′; the presheaf case is a presheaf topos."
+  "note": "For an object `X'` of a topos `E`, the induced topos `E/X'`: the category of objects over `X'` satisfies Giraud's axioms if `E` does. (That `Top(S)/S'` is `Top(S')` for `S'` étale over `S` is `Etale.sheafOverEquiv`.)"
  },
  {
   "key": "PqCQM3Pcl6Q-6357",
   "line": 490,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.localization_preservesLimits",
-   "Buffalo.Topos.Part03.localization_adj"
+   "Buffalo.Topos.Part03.localization_adj",
+   "Buffalo.Topos.Exactness.star_exact"
   ],
   "mathlib": [
    "CategoryTheory.Over.star"
   ],
-  "note": "j^* = Over.star is a right adjoint, hence commutes with limits; commutation with colimits (needs a right adjoint, local cartesian closedness) not formalised."
+  "note": "The restriction `j^* : E → E/X'`, `Y ↦ (X' × Y → X')`, commutes with colimits and with finite limits, and has a right adjoint: it is the inverse image of a morphism of topoi `E/X' → E`, the localization morphism. Here `E` is the category of sheaves of sets on a small site."
  },
  {
   "key": "PqCQM3Pcl6Q-6421",
@@ -1011,27 +1066,30 @@
   "key": "PqCQM3Pcl6Q-7000",
   "line": 500,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.point_classification"
+   "Buffalo.Topos.Part03.point_classification",
+   "Buffalo.Topos.Sober.sheafEquivOfSob"
   ],
   "mathlib": [],
-  "note": "For X sober the isomorphism classes of points are the points of X; sobrification and its sheaf equivalence not in Mathlib."
+  "note": "Spaces with homeomorphic sobrifications have equivalent categories of sheaves."
  },
  {
   "key": "PqCQM3Pcl6Q-7063",
   "line": 501,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.maxSpec_irreducible",
    "Buffalo.Topos.Part03.maxSpec_no_genericPoint",
-   "Buffalo.Topos.Part03.maxSpec_not_quasiSober"
+   "Buffalo.Topos.Part03.maxSpec_not_quasiSober",
+   "Buffalo.Topos.Sober.maxSpec_no_genericPoint",
+   "Buffalo.Topos.Sober.maxSpec_not_quasiSober"
   ],
   "mathlib": [
    "MaximalSpectrum"
   ],
-  "note": "Proved for A = K[X], K infinite field: MaxSpec is irreducible, T1 and infinite, so has no generic point."
+  "note": "But has no generic point, so it is not sober. The space of maximal ideals of a finitely generated algebra over a field is not sober if some prime ideal is not maximal. Counterexample from a prime ideal which is not maximal."
  },
  {
   "key": "PqCQM3Pcl6Q-7188",
@@ -1052,15 +1110,17 @@
   "key": "PqCQM3Pcl6Q-7248",
   "line": 503,
   "kind": "ex",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.closure_singleton_eq",
-   "Buffalo.Topos.Part03.separationQuotient_sober"
+   "Buffalo.Topos.Part03.separationQuotient_sober",
+   "Buffalo.Topos.Sober.group_quasiSober",
+   "Buffalo.Topos.Sober.sobGroupEquiv"
   ],
   "mathlib": [
    "SeparationQuotient"
   ],
-  "note": "closure {g} = g·closure {1}; G/closure{1} = SeparationQuotient G is Hausdorff, hence sober. Sobrification not in Mathlib."
+  "note": "A topological group, separated or not, is quasi-sober: every irreducible closed subset is the closure of a point. The sober space attached to a topological group `G` is the separated quotient of `G`, the quotient by the closure of the unit: the passage to it identifies points but adds none."
  },
  {
   "key": "PqCQM3Pcl6Q-7368",
@@ -1103,14 +1163,19 @@
   "key": "PqCQM3Pcl6Q-7746",
   "line": 508,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.tensor_free"
+   "Buffalo.Topos.Part03.tensor_free",
+   "Buffalo.Topos.Tensor.tensorFreeIso",
+   "Buffalo.Topos.Tensor.isSheaf_tensor_free",
+   "Buffalo.Topos.Tensor.tensorRetract",
+   "Buffalo.Topos.Tensor.tensorRetract_projector",
+   "Buffalo.Topos.Tensor.isSheaf_tensor_of_retract"
   ],
   "mathlib": [
    "TensorProduct.piScalarRight"
   ],
-  "note": "Sectionwise M(U) ⊗ O(U)^n ≅ M(U)^n (natural); reading « constant free » as N ≅ O^n."
+  "note": "First part: the presheaf tensor product `M ⊗ Oⁿ` is `Mⁿ`. First part: if `M` is a sheaf of modules, the presheaf tensor product `M ⊗ Oⁿ` is already a sheaf. Modules over a presheaf of commutative rings."
  },
  {
   "key": "PqCQM3Pcl6Q-8242",
@@ -1129,15 +1194,16 @@
   "key": "PqCQM3Pcl6Q-8368",
   "line": 511,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.coefficients_fg"
+   "Buffalo.Topos.Part03.coefficients_fg",
+   "Buffalo.Topos.PresheafCohomology.exists_model"
   ],
   "mathlib": [
    "Algebra.adjoin",
    "Subalgebra.FG"
   ],
-  "note": "Only that the coefficients of a presentation lie in a subalgebra of finite type; the descent A ≅ A_i ⊗ K not formalised."
+  "note": "Let `K` be the colimit of a filtering system of rings `K_j` and let `A` be a `K`-algebra of finite presentation. Then there are an index `j` and a `K_j`-algebra `A'` of finite presentation such that `K ⊗ A' ≃ A`."
  },
  {
   "key": "PqCQM3Pcl6Q-8431",
@@ -1161,38 +1227,43 @@
   "key": "PqCQM3Pcl6Q-9000",
   "line": 515,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.pointBot_eval"
+   "Buffalo.Topos.Part03.pointBot_eval",
+   "Buffalo.Topos.PresheafPoints.evalHomEquiv"
   ],
   "mathlib": [
    "CategoryTheory.GrothendieckTopology.pointBotFunctor"
   ],
-  "note": "Evaluation at c is a point (pointBot); full faithfulness of C → points not proved."
+  "note": "The functor from `C` to the category of points of `Ĉ`, `c ↦ (F ↦ F(c))`, is fully faithful: the arrows `c → d` are the maps `F(d) → F(c)` natural in `F` (the morphisms of points `ε_c → ε_d` are the morphisms of fibre functors `ε_d^* → ε_c^*`)."
  },
  {
   "key": "PqCQM3Pcl6Q-9126",
   "line": 516,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.proPoint"
+   "Buffalo.Topos.Part03.proPoint",
+   "Buffalo.Topos.Classify.isFlatFunctor_iff_isIndObject",
+   "Buffalo.Topos.Classify.proEquivPoints"
   ],
   "mathlib": [
    "CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered"
   ],
-  "note": "Pro-objects (cofiltered diagrams in C) give points with fibre colim F(p n); Pro(C) and the equivalence not in Mathlib."
+  "note": "A functor `F : C ⥤ Set` is the restriction to `C` of a fibre functor of the topos `Ĉ` if and only if it is a filtered colimit of functors `Hom(c, -)`, that is an ind-object of `Cᵒᵖ`. For `C` a small category, the category of the points of the topos `Ĉ` (the morphisms of topoi from the point to `Ĉ`) is equivalent to the category `Pro(C)`."
  },
  {
   "key": "PqCQM3Pcl6Q-9189",
   "line": 517,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.eval_preservesLimits"
+   "Buffalo.Topos.Part03.eval_preservesLimits",
+   "Buffalo.Topos.PresheafPoints.essential_iff_retract",
+   "Buffalo.Topos.PresheafPoints.essential_iff_eval"
   ],
   "mathlib": [],
-  "note": "Points from C are essential; the converse (retracts of representables) not formalised."
+  "note": "A fibre functor `φ` on `Ĉ` commutes with small limits (the point is essential) if and only if it is a retract of the evaluation at an object `c` of `C`, that is of the functor represented by `h_c`. (Only the commutation of `φ` with small colimits is used.) Idempotent complete case: if the idempotents of `C` split, the essential points of `Ĉ` are the evaluations at the objects of `C`."
  },
  {
   "key": "PqCQM3Pcl6Q-9251",
@@ -1283,13 +1354,14 @@
   "key": "PqCQM3Pcl6Q-10135",
   "line": 527,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.stalk_preservesLimits",
-   "Buffalo.Topos.Part03.isIso_germ_of_smallest"
+   "Buffalo.Topos.Part03.isIso_germ_of_smallest",
+   "Buffalo.Topos.Sober.essential_iff"
   ],
   "mathlib": [],
-  "note": "⇐: a smallest neighbourhood makes the stalk functor evaluation, which preserves limits (sobriety not needed). ⇒ not formalised."
+  "note": "A point `x` of a space is essential (its fibre functor commutes with small limits) if and only if `x` has a smallest open neighbourhood."
  },
  {
   "key": "PqCQM3Pcl6Q-10259",
@@ -1308,13 +1380,15 @@
   "key": "PqCQM3Pcl6Q-10388",
   "line": 529,
   "kind": "thm",
-  "status": "partial",
+  "status": "proved",
   "lean": [
    "Buffalo.Topos.Part03.sheafEquivOfVeryDense",
-   "Buffalo.Topos.Part03.EssCat"
+   "Buffalo.Topos.Part03.EssCat",
+   "Buffalo.Topos.Sober.isVeryDense_of_presheaf",
+   "Buffalo.Topos.Sober.presheaf_iff_veryDense"
   ],
   "mathlib": [],
-  "note": "⇐ proved (without sobriety): if the essential points are very dense, Sh(X) ≃ presheaves on them ordered by specialization. ⇒ not formalised."
+  "note": "The converse direction: if `X` is quasi-sober and `Sh(X)` is equivalent to the category of presheaves of sets on a small category, the essential points of `X` are very dense. For `X` quasi-sober (for instance sober), `Sh(X)` is equivalent to the category of presheaves of sets on a small category if and only if the set of the essential points of `X` is very dense; the category can then be taken to be this set, ordered by specialization (`Part03.sheafEquivOfVeryDense`). Quasi-sober spaces."
  },
  {
   "key": "PqCQM3Pcl6Q-10637",
@@ -1333,41 +1407,48 @@
   "key": "PqCQM3Pcl6Q-10637",
   "line": 532,
   "kind": "ex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.Topos.Etale.localization_iso"
+  ],
   "mathlib": [],
-  "note": "Sh(S)/S′ ≃ Sh(S′) for an étale space S′ → S is not in Mathlib."
+  "note": "For `S'` étale over `S`, the localization morphism `Top(S)/S' → Top(S)`, whose inverse image is `F ↦ (S' × F → S')`, is the morphism induced by the map of spaces `S' → S`: through the equivalence of `Top(S')` with `Top(S)/S'`, the inverse images agree, and so do the direct images."
  },
  {
   "key": "PqCQM3Pcl6Q-10701",
   "line": 534,
   "kind": "prop",
-  "status": "partial",
+  "status": "proved",
   "lean": [
-   "Buffalo.Topos.Part03.res_preserves"
+   "Buffalo.Topos.Part03.res_preserves",
+   "Buffalo.Topos.Classify.actRestrict_preserves"
   ],
   "mathlib": [
    "Action.res"
   ],
-  "note": "Case E = Set."
+  "note": "For a morphism `f : G → G'` of group objects (or of monoid objects) of a topos `E`, the inverse image of `B_G → B_{G'}` is the restriction of the action along `f`; it commutes with all limits and colimits, which are computed in `E`. More generally for monoid objects of any topos."
  },
  {
   "key": "PqCQM3Pcl6Q-10889",
   "line": 535,
   "kind": "thm",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Topos.Equivariant.BG_over_quotient"
+  ],
   "mathlib": [],
-  "note": "Contracted products G ×^H F and the equivalence BG/(G/H) ≃ BH are not in Mathlib (even for E = Set); the non-mono G/H → 1 is quotient_not_mono."
+  "note": "The case of the topos of sets: for a subgroup `H` of a group `G`, `B_G/(G/H) ≌ B_H`, where `G` acts on `G/H` by left translations; the equivalence sends a `G`-set over `G/H` to its fibre over the class of the unit, with the induced action of `H`. Proved for E = Set only."
  },
  {
   "key": "PqCQM3Pcl6Q-11078",
   "line": 536,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "partial",
+  "lean": [
+   "Buffalo.Topos.Equivariant.BG_over_quotient_inverse"
+  ],
   "mathlib": [],
-  "note": "As PqCQM3Pcl6Q-10889."
+  "note": "The case of the topos of sets: the quasi-inverse of the equivalence `B_G/(G/H) ≌ B_H` sends an `H`-set `F` to the contracted product `G ×^H F` over `G/H`. Proved for E = Set only."
  },
  {
   "key": "PqCQM3Pcl6Q-12172",
