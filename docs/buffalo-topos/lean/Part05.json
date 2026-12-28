@@ -5,6 +5,8 @@
   "kind": "ex",
   "status": "proved",
   "lean": [
+   "Buffalo.RelativeLimits.exists_represents_groupWithArrow_of_isSmall",
+   "Buffalo.RelativeLimits.exists_represents_groupWithArrow'_of_isSmall",
    "Buffalo.RelativeLimits.exists_represents_groupWithArrow",
    "Buffalo.RelativeLimits.exists_represents_groupWithArrow'",
    "Buffalo.RelativeLimits.abelianization_iff",
@@ -15,7 +17,7 @@
    "Buffalo.Topos.Part05.GroupWithArrow.trivial"
   ],
   "mathlib": [],
-  "note": "Under hypothesis (H), for a class D which contains the finite products (and the coequalisers for G^ab), the groups with an additional arrow G^ab -> G x G, and those with an arrow G^3 -> G^4, are represented in Cat_D by the category obtained from the one representing the groups by adjunction of an arrow. (H) is a hypothesis; the categories have their arrows in Type and their objects in Type 1."
+  "note": "For a small class D which contains the finite products (and the coequalisers for G^ab), the groups with an additional arrow G^ab -> G x G, and those with an arrow G^3 -> G^4, are represented in Cat_D by the category obtained from the one representing the groups by adjunction of an arrow, without hypothesis (H). For D not small the same is proved under hypothesis (H). The categories have their arrows in Type and their objects in Type 1."
  },
  {
   "key": "PqCQM3Pcl6Q-32664",
@@ -37,6 +39,8 @@
   "kind": "def",
   "status": "proved",
   "lean": [
+   "Buffalo.RelativeLimits.exists_twoSum_isDBasic_of_isSmall",
+   "Buffalo.RelativeLimits.isDBasic_iff_conditionG_of_isSmall",
    "Buffalo.RelativeLimits.exists_twoSum_isDBasic",
    "Buffalo.RelativeLimits.isDBasic_iff_conditionG",
    "Buffalo.RelativeLimits.isTwoSum_isEquivalence",
@@ -46,7 +50,7 @@
   "mathlib": [
    "CategoryTheory.Sum.functorEquiv"
   ],
-  "note": "For a small class D and under hypothesis (H), the product of a small family of algebraic theories with bases I_a is represented by the 2-sum in Cat_D, and the disjoint union of the I_a is a base of it. (H) is a hypothesis and D is small; the case of topoi (relations = all small colimits) is not covered by this statement."
+  "note": "For a small class D, the product of a small family of algebraic theories with bases I_a is represented by the 2-sum in Cat_D, and the disjoint union of the I_a is a base of it. There is no hypothesis (H) (the version with (H) is kept). D is small; the case of topoi (relations = all small colimits) is not covered by this statement."
  },
  {
   "key": "PqCQM3Pcl6Q-33430",
@@ -55,11 +59,12 @@
   "status": "proved",
   "lean": [
    "Buffalo.RelativeLimits.IsBicolimitD.isTwoColimit",
-   "Buffalo.RelativeLimits.exists_isTwoColimit_of_small",
-   "Buffalo.RelativeLimits.exists_isTwoColimit_limits"
+   "Buffalo.RelativeLimits.exists_isTwoColimit_of_isSmall",
+   "Buffalo.RelativeLimits.exists_isTwoColimit_limits",
+   "Buffalo.RelativeLimits.exists_isTwoColimit_of_small"
   ],
   "mathlib": [],
-  "note": "Diagrams given by functors to Cat. The 2-colimit exists and is algebraic for small limits, and for a small class D under (H)."
+  "note": "Diagrams given by functors to Cat. The 2-colimit exists and is algebraic for small limits, and for a small class D, without hypothesis (H)."
  },
  {
   "key": "PqCQM3Pcl6Q-33551",
@@ -836,6 +841,8 @@
   "kind": "prop",
   "status": "proved",
   "lean": [
+   "Buffalo.RelativeLimits.exists_isTwoColimit_isDBasic_of_isSmall",
+   "Buffalo.RelativeLimits.isDBasic_iff_conditionG_of_isSmall",
    "Buffalo.RelativeLimits.exists_isTwoColimit_isDBasic",
    "Buffalo.RelativeLimits.isDBasic_iff_conditionG",
    "Buffalo.RelativeLimits.exists_constant",
@@ -844,7 +851,7 @@
    "Buffalo.RelativeLimits.conditionG_common_base"
   ],
   "mathlib": [],
-  "note": "For a small class D and under hypothesis (H), the 2-limit of a small connected (for instance filtered) diagram of algebraic theories with the same base I is represented by the 2-colimit, and I is a base of it. The comparison of the 2-limit with the 2-limit over T^I is not stated as an equivalence of theories: only the fact used, that a functor on a filtered category inverting all arrows is constant in a unique way, is proved."
+  "note": "For a small class D, the 2-limit of a small connected (for instance filtered) diagram of algebraic theories with the same base I is represented by the 2-colimit, and I is a base of it. There is no hypothesis (H) (the version with (H) is kept). The comparison of the 2-limit with the 2-limit over T^I is not stated as an equivalence of theories: only the fact used, that a functor on a filtered category inverting all arrows is constant in a unique way, is proved."
  },
  {
   "key": "4gynb9uTEE4-7114",
@@ -899,10 +906,12 @@
   "kind": "prop",
   "status": "proved",
   "lean": [
-   "Buffalo.RelativeLimits.conditionG_iff_satur"
+   "Buffalo.RelativeLimits.conditionG_iff_satur",
+   "Buffalo.RelativeLimits.IsDAlgebraic.exists_satur_add_one",
+   "Buffalo.RelativeLimits.IsDAlgebraic.exists_limitsOfShape_satur"
   ],
   "mathlib": [],
-  "note": "For every class D."
+  "note": "The equivalence is proved for every class D. In addition, for all small limits, if R is algebraic and (G) holds, there is a small ordinal alpha such that every object of R is the limit of one small diagram in the stage alpha; so the stage alpha + 1 is R."
  },
  {
   "key": "4gynb9uTEE4-7694",
@@ -910,10 +919,11 @@
   "kind": "prop",
   "status": "proved",
   "lean": [
+   "Buffalo.RelativeLimits.isDAlgebraic_iff_essentiallySmall_of_isSmall",
    "Buffalo.RelativeLimits.isDAlgebraic_iff_essentiallySmall"
   ],
   "mathlib": [],
-  "note": "Small is understood as essentially small. Hypothesis (H): the free constructions exist in Cat_D."
+  "note": "Small is understood as essentially small. For D' and D'' small the equivalence is proved without hypothesis (H): the free constructions exist for the essentially small categories of Cat_D (`hasRules_of_small`)."
  },
  {
   "key": "4gynb9uTEE4-7823",
@@ -1185,10 +1195,11 @@
   "kind": "prop",
   "status": "partial",
   "lean": [
+   "Buffalo.RelativeLimits.isDAlgebraic_restriction_of_small",
    "Buffalo.RelativeLimits.isDAlgebraic_restriction"
   ],
   "mathlib": [],
-  "note": "When the smaller class is small and the constructions exist."
+  "note": "If D' and D'' are small, the restriction to Cat_D of an algebraic theory on Cat_{D0}, D0 a small family of members of D, is algebraic, without hypothesis (H). For D not small, the same is proved for D0 small if the free constructions exist in Cat_D. The entry does not suppose D small."
  },
  {
   "key": "4gynb9uTEE4-10370",
