@@ -59,6 +59,13 @@
 \usepackage[english,main=french]{babel}
 \usepackage{microtype}
 \usepackage{booktabs,longtable,array}
+% longtable ferme chaque page d'un tableau par \vss, dont le rétrécissement infini
+% provoque une erreur (sans effet) avec le noyau LaTeX de 2025 : \vfil suffit.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\LT@output}{\vss}{\vfil}{}{}
+\patchcmd{\LT@output}{\vss}{\vfil}{}{}
+\makeatother
 \usepackage{amssymb}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{tikz}
