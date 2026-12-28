@@ -120,7 +120,7 @@
    "Buffalo.RelativeLimits.IsDBasic.conditionG"
   ],
   "mathlib": [],
-  "note": "The small generating family, in the sense of iterated limits and colimits of D. Representability is part of the definition used."
+  "note": "Proved: if R is algebraic over a small family, this family generates R under D-limits (condition (G)). Not proved: representability itself. Here a theory is given by its representing category; the statement would need an inductive definition of the theories as 2-functors on the categories with D-limits, and a proof that each construction is representable."
  },
  {
   "key": "PqCQM3Pcl6Q-34019",
@@ -326,12 +326,13 @@
   "key": "4gynb9uTEE4-451",
   "line": 769,
   "kind": "prop",
-  "status": "partial",
+  "status": "false",
   "lean": [
+   "Buffalo.RelativeLimits.exists_not_isStrictlyCogenerating_bicolimit",
    "Buffalo.RelativeLimits.conditionG_common_base"
   ],
   "mathlib": [],
-  "note": "For generation under iterated limits, not for strict cogeneration in the sense of a single limit."
+  "note": "Refuted when strictly cogenerating means that every object is one small limit of a diagram of objects of I: a sequence of categories with small limits and locally presentable opposites, with an object strictly cogenerating at each stage and not in the 2-colimit. For generation under iterated limits the statement is true (conditionG_common_base)."
  },
  {
   "key": "4gynb9uTEE4-648",
@@ -415,10 +416,14 @@
   "key": "4gynb9uTEE4-1357",
   "line": 775,
   "kind": "prop",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "false",
+  "lean": [
+   "Buffalo.RelativeLimits.not_isThreeStep_type",
+   "Buffalo.RelativeLimits.exists_isDBasic_not_isThreeStep",
+   "Buffalo.RelativeLimits.isDAlgebraic_limits_iff_isThreeStep"
+  ],
   "mathlib": [],
-  "note": "Retracted by the lecturer on 10 July (4gynb9uTEE4-13314): a transfinite (small) construction may be needed. The entry now records the retraction. Mathlib has no 2-category Cat_D/Δ of categories with limits of type D and D-continuous functors, nor D-envelopes, nor 2-representable theories T_R = Hom_D(R,-) or algebraic theories built by rules 1–4.",
+  "note": "The first statement is refuted for small limits in two ways: the category of sets has a small strictly cogenerating family but is not obtained in three steps from any small base; and a theory which is algebraic over a given base need not be obtained in three steps over that base. A corrected form is proved: R is algebraic for small limits if and only if it is obtained in three steps from some small base.",
   "correction": {
    "old": "Such a theory is obtained in three steps (empty structure on $I$, adjoining arrows, axioms), without transfinite construction.",
    "new": "Such a theory is obtained in three steps (empty structure on $I$, adjoining arrows, axioms), without transfinite construction (retracted on 10 July, 3:41:54: a transfinite construction may be needed)."
@@ -901,10 +906,17 @@
    "Buffalo.RelativeLimits.HypothesisH.isDBasic_iff",
    "Buffalo.RelativeLimits.GoodClass.isDBasic_iff",
    "Buffalo.RelativeLimits.isDBasic_limits_iff",
-   "OpenProblems.Buffalo.problemThreeUnconditional_false"
+   "OpenProblems.Buffalo.problemThreeUnconditional_false",
+   "Buffalo.RelativeLimits.isDBasic_colimits_iff",
+   "Literature.Alderliefste2612_04454.not_isDAlgebraic_type",
+   "Literature.Alderliefste2612_04454.not_isDAlgebraic_type_op",
+   "Literature.Alderliefste2612_04454.conditionG_and_not_isDBasic",
+   "Literature.Alderliefste2612_04454.conditionG_and_not_isDBasic_op",
+   "Literature.Alderliefste2612_04454.not_problemThreeUnconditionalFor_finiteLimitsColimits",
+   "Literature.Alderliefste2612_04454.problemThreeFiniteLimitsColimits_iff_not_hypothesisH"
   ],
   "mathlib": [],
-  "note": "This concerns the entry of kind q (line 721), not the entry of kind cex with the same key. If D' and D'' are small, a small family of objects is basic if and only if it satisfies condition (G), without hypothesis (H). For every D with hypothesis (H), it is basic if and only if it satisfies (G) and R is algebraic. For the class of all small limits, without (H), it is basic if and only if it satisfies (G) and the opposite of R is locally presentable, and (G) alone does not suffice ({2} -> Set). The arrows are in Type v and the objects in Type (v+1). Whether (G) alone suffices for the mixed large classes is not settled here."
+  "note": "This concerns the entry of kind q (line 721), not the entry of kind cex with the same key. If D' and D'' are small, a small family of objects is basic if and only if it satisfies condition (G), without hypothesis (H). For every D with hypothesis (H), it is basic if and only if it satisfies (G) and R is algebraic. For the class of all small limits, without (H), it is basic if and only if it satisfies (G) and the opposite of R is locally presentable, and (G) alone does not suffice ({2} -> Set). The arrows are in Type v and the objects in Type (v+1). For all small colimits, without (H), it is basic if and only if it satisfies (G) and R is locally presentable. For the mixed large classes (finite limits and all small colimits; all small limits and any class of small colimits), (G) alone does not suffice without (H): {2} satisfies (G) and is not basic, in the opposite of Set and in Set respectively. The statement comes from Alderliefste, hexagon:2612.04454, and the proof is changed. Under (H) nothing is decided for these classes: a positive answer for finite limits and all small colimits is equivalent to the failure of (H)."
  },
  {
   "key": "4gynb9uTEE4-7564",
@@ -1427,10 +1439,12 @@
   "key": "4gynb9uTEE4-13314",
   "line": 791,
   "kind": "cex",
-  "status": "not-formalised",
-  "lean": [],
+  "status": "proved",
+  "lean": [
+   "Buffalo.RelativeLimits.exists_isDBasic_not_isThreeStep"
+  ],
   "mathlib": [],
-  "note": "Mathlib has no 2-category Cat_D/Δ of categories with limits of type D and D-continuous functors, nor D-envelopes, nor 2-representable theories T_R = Hom_D(R,-) or algebraic theories built by rules 1–4."
+  "note": "For small limits there are a category R and an object U such that {U} is basic (R is algebraic over it) but R is not obtained from {U} in three steps: envelope, one free adjunction of arrows, one equalisation, one localisation. In the example a second round suffices. It is not proved that a transfinite number of rounds may be needed."
  },
  {
   "key": "4gynb9uTEE4-13314",
