@@ -168,11 +168,18 @@
   "kind": "thm",
   "status": "partial",
   "lean": [
+   "Buffalo.Topos.Step.isGiraudTopos_iff_exists_isBasic",
+   "Buffalo.Topos.Step.exists_isBasic",
+   "Buffalo.Topos.Step.isBasic_of_generates",
+   "Buffalo.Topos.Step.exists_adjoin_arrows",
+   "Buffalo.Topos.Step.exists_adjoin_axioms",
+   "Buffalo.Topos.TwoColim.exists_topos_twoColimit",
+   "Buffalo.Topos.Step.IsBasic.coveredBy_subProd",
    "Buffalo.Topos.Classify.Endo.not_generated_by_powers",
    "Buffalo.Topos.Classify.exists_axioms"
   ],
   "mathlib": [],
-  "note": "The implication « basic, hence the finite products of the B(i) generate R » is false (see entry 7147, the object with an endomorphism). The converse is proved in the form of entry 7213. The equivalence between algebraic theories and topoi is not formalised."
+  "note": "(a) is proved with steps taken among the topoi: the steps of the construction exist among the topoi, and every topos has a basic family. That the construction taken among the categories satisfying Giraud's axioms without generators gives the same topoi is not proved. (b) If the finite products of the B(i) generate R, then B is basic: proved. The converse is false (entry 7147); the subobjects of the finite products do generate."
  },
  {
   "key": "ORG14LNb5gE-4018",
@@ -327,10 +334,13 @@
   "status": "false",
   "lean": [
    "Buffalo.Topos.Classify.Endo.not_generated_by_images",
-   "Buffalo.Topos.Classify.Endo.exists_underlying"
+   "Buffalo.Topos.Classify.Endo.exists_underlying",
+   "Buffalo.Topos.Step.IsStep.coveredBy",
+   "Buffalo.Topos.Step.IsStep.coveredBy_subobjects",
+   "Buffalo.Topos.Step.coveredBy_finite_limits"
   ],
   "mathlib": [],
-  "note": "Counterexample: adding to the theory of one object the arrow u : X -> X gives the theory of an object with an endomorphism, classified by a topos R. The object of the fixed points of u receives no arrow from a finite power of X (at the point given by the natural numbers and the successor map, X is nonempty and has no fixed point), but it is not initial. So the images of the objects of the classifying topos of the objects do not generate R. The finite limits of diagrams made of these images and of the added arrows are needed."
+  "note": "Counterexample: the theory of an object with an endomorphism u (the object of the fixed points of u receives no arrow from a finite power of X and is not initial). Corrected statement, ours: when arrows and axioms are adjoined to a topos R, every class of objects of R' that contains the images of the objects of R and is stable under finite limits generates R', and so do the subobjects of these images."
  },
  {
   "key": "ORG14LNb5gE-7017",
@@ -354,10 +364,13 @@
    "Buffalo.Topos.Classify.Endo.not_generated_by_powers",
    "Buffalo.Topos.Classify.Endo.isEmpty_pow_hom_fix",
    "Buffalo.Topos.Classify.Endo.eq_of_app_univ",
-   "Buffalo.Topos.Classify.Endo.exists_underlying"
+   "Buffalo.Topos.Classify.Endo.exists_underlying",
+   "Buffalo.Topos.Step.IsBasic.coveredBy_subProd",
+   "Buffalo.Topos.Step.coveredBy_finite_limits",
+   "Buffalo.Topos.Step.exists_isBasic_not_coveredBy"
   ],
   "mathlib": [],
-  "note": "Counterexample: adding to the theory of one object the arrow u : X -> X gives the theory of an object with an endomorphism, classified by a topos R. The object of the fixed points of u receives no arrow from a finite power of X (at the point given by the natural numbers and the successor map, X is nonempty and has no fixed point), but it is not initial. So the base object is basic but its finite powers do not generate R. The finite limits of diagrams of base objects and added arrows are needed."
+  "note": "Same counterexample as 6683. Corrected statement, ours: for a basic family B obtained by the transfinite construction, the subobjects of the finite products of the B(i) generate R; when only arrows between finite products are added, then axioms, the finite limits formed with the base objects and the added arrows generate R. In the general construction the finite limits of the base objects alone are not enough (counterexample with I empty)."
  },
  {
   "key": "ORG14LNb5gE-7213",
