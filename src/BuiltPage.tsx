@@ -149,7 +149,7 @@ const PREPRINTS: ArticleItem[] = [
     what: 'What the notes show: how the fonds came to be dated, how he wrote, and what recurs and what stops across thirty years.',
     pdf: '/article/grothendieck-rhm.pdf',
     src: 'docs/rhm/article.tex',
-    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/2612.00859v1' }],
+    more: [{ label: 'Hexagon', href: 'https://hexagonmath.org/2612.00859v2' }],
   },
   {
     id: 'article-carbon',
