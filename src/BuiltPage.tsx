@@ -370,6 +370,7 @@ const LEAN_POOL: { what: string; folders: string[]; source?: 'buffalo'; pr: numb
   { what: 'UnipotentGroups: smooth connected unipotent groups over an algebraically closed field are successive extensions of the additive group', folders: [], source: 'buffalo', pr: 1723, state: 'merged' },
   { what: 'StacksDenseSubsite: the stacks over a site and over a dense subsite are the same', folders: [], source: 'buffalo', pr: 1724, state: 'merged' },
   { what: 'FreeLimitCompletions: the free completion of a small category under any class of limits and colimits', folders: [], source: 'buffalo', pr: 1729, state: 'merged' },
+  { what: 'FreeLimitCompletions: basic families of objects, and the categories given by a small sketch', folders: [], source: 'buffalo', pr: 1735, state: 'under review' },
   { what: 'RegularTilings: the tilings {p, q} of the sphere, the plane and the half-plane, and the three cases of their Coxeter groups', folders: ['88'], pr: 1730, state: 'merged' },
   { what: 'RegularTilings: the faces and edges of the tiling {p, q}, and its group of isometries', folders: ['88'], pr: 1734, state: 'under review' },
   { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folders: ['93'], pr: 1457, state: 'merged' },
