@@ -349,8 +349,8 @@ const DRAFTS: ArticleItem[] = [
   },
 ];
 
-/** Our pull requests to LeanPool/lean-pool whose results the proofs of a folder, or of Pursuing Stacks (no folder), rest on. */
-const LEAN_POOL: { what: string; folders: string[]; pr: number; state: 'merged' | 'under review' }[] = [
+/** Our pull requests to LeanPool/lean-pool whose results the proofs of a folder, of the Buffalo lectures (source), or of Pursuing Stacks (no folder), rest on. */
+const LEAN_POOL: { what: string; folders: string[]; source?: 'buffalo'; pr: number; state: 'merged' | 'under review' }[] = [
   { what: 'ToposTheoreticBridges: classifying topoi of geometric theories, Morita equivalence, and bridges between theories', folders: ['161-2'], pr: 923, state: 'merged' },
   { what: 'ToposTheoreticBridges: many-sorted geometric theories and their models in a category', folders: ['161-2'], pr: 1572, state: 'merged' },
   { what: 'HomotopyTheoryOfCategories: basic localizers and the homotopy theory of small categories', folders: [], pr: 947, state: 'merged' },
@@ -361,10 +361,11 @@ const LEAN_POOL: { what: string; folders: string[]; pr: number; state: 'merged' 
   { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folders: ['74'], pr: 1570, state: 'merged' },
   { what: 'TwentySevenLines: the relative positions of trihedral pairs, and the stabiliser of three of them with its orbits', folders: ['74'], pr: 1667, state: 'merged' },
   { what: 'LinearGroupsZModN: the orders of GL(n, ℤ/N) and SL(n, ℤ/N), and the surjectivity of SL(n, ℤ) → SL(n, ℤ/N)', folders: ['79'], pr: 1658, state: 'merged' },
-  { what: 'OutFreeGroupTwo: the outer automorphism group of the free group of rank two is GL(2, ℤ)', folders: ['140-4'], pr: 1709, state: 'under review' },
-  { what: 'UniversalCoverSL2R: the universal covering group of SL(2, ℝ) and its finite subgroups', folders: ['140-4'], pr: 1708, state: 'under review' },
-  { what: 'PeriodicPlaneHomeomorphisms: fixed points and finite groups of homeomorphisms of the plane', folders: ['140-2'], pr: 1712, state: 'under review' },
+  { what: 'OutFreeGroupTwo: the outer automorphism group of the free group of rank two is GL(2, ℤ)', folders: ['140-4'], pr: 1709, state: 'merged' },
+  { what: 'UniversalCoverSL2R: the universal covering group of SL(2, ℝ) and its finite subgroups', folders: ['140-4'], pr: 1708, state: 'merged' },
+  { what: 'PeriodicPlaneHomeomorphisms: fixed points and finite groups of homeomorphisms of the plane', folders: ['140-2'], pr: 1712, state: 'merged' },
   { what: 'GrothendieckTeichmullerGroup: the profinite Grothendieck–Teichmüller group and its pentagon relation', folders: ['140-3', '145'], pr: 1713, state: 'under review' },
+  { what: 'GiraudTheorem: a category satisfying Giraud’s axioms is the category of sheaves of sets on a small site', folders: [], source: 'buffalo', pr: 1720, state: 'under review' },
   { what: 'CommutativeAlgebraToolkit: Jacobson’s formula, p-curvature and Cartier’s spanning criterion', folders: ['93'], pr: 1457, state: 'merged' },
   { what: 'CommutativeAlgebraToolkit: Hasse derivatives, semilocal rings, Baer’s criterion for torsion modules and other lemmas', folders: ['2', '21', '42', '44', '79', '93'], pr: 832, state: 'merged' },
   { what: 'CategoryTheoryToolkit: a criterion for full faithfulness, from the maps on subobjects', folders: ['29'], pr: 1431, state: 'merged' },
@@ -431,7 +432,7 @@ export function BuiltPage() {
         <section className="mt-16">
           <H2 id="lean-pool">Given to Lean Pool</H2>
           <P id="lean-pool-why" className="mt-2 max-w-[48em] text-[15px] leading-relaxed text-ink-700">
-            General results behind the proofs of a folder of the archives or of <em>Pursuing Stacks</em>, contributed to{' '}
+            General results behind the proofs of a folder of the archives, of the Buffalo lectures or of <em>Pursuing Stacks</em>, contributed to{' '}
             <a href="https://github.com/LeanPool/lean-pool" className={link}>Lean Pool</a>, a shared library, where others can use them.
           </P>
           <ul className="mt-4 divide-y divide-ink-200 rounded-lg border border-ink-200 bg-white">
@@ -439,7 +440,9 @@ export function BuiltPage() {
               <li key={c.pr} className="flex flex-wrap items-baseline gap-x-5 gap-y-1 px-4 py-3 text-[14px]">
                 <span className="min-w-0 flex-1 basis-[18rem] break-words text-ink-900">{c.what}</span>
                 <span className="text-ink-500">
-                  {c.folders.length === 0 ? (
+                  {c.source === 'buffalo' ? (
+                    <>for the <a href="/buffalo/" className={link}>Buffalo lectures</a></>
+                  ) : c.folders.length === 0 ? (
                     <>for <a href="https://arxiv.org/abs/2111.01000" className={link}><em>Pursuing Stacks</em></a></>
                   ) : (
                     <>
