@@ -4,6 +4,8 @@
 |---|---|---|
 | cote78 | Montpellier facsimile | Pages re-read, see the review. |
 | emmrich | arXiv:2506.02947v2 (30 September 2025) | P(2) = p is Lemma 6 of v2. The first version said « lemme 13 »: corrected. |
+| euler | Scan of the original printing (archive.org, commentariiacade13impe) | § 42, p. 54 and § 44, p. 56 compared: both equations as quoted. |
+| kepler | English translation by Aiton, Duncan and Field, Book I, Prop. XLV, pp. 65–69; the Latin was not compared | Bürgi's equation « 7 - 14ij + 7iiij - lvj », p. 69, and its three values; checked numerically on the three chords. |
 | frei | Chapter read on the publisher's PDF, 2 January 2027; DOI 10.1007/978-3-540-34720-0_6, pp. 159–198 | Art. 367 is discussed on pp. 184–185, without the example or the prime 7. Equal roots and the diary entry of 21 July 1797: pp. 185–186, 190–193. Both are now cited. |
 | gauss | Two digitised copies of *Werke* II | Quotations collated. |
 | gupta | Math. Comp. 60 (1993), 385–398 | Pp. 385–386 read; cited only as searched. |

@@ -200,6 +200,24 @@ Les trois cas sont trois sortes de coniques. Si $n$ divise $p+1$ et si $p$ est i
 \label{fig:conics}
 \end{figure}
 
+\section{Avant Gauss : Bürgi, Kepler et Euler}
+
+L'équation du troisième degré est plus ancienne que le texte de Gauss. Dans les \emph{Harmonices mundi} de 1619 \cite[livre~I, prop.~XLV, p.~66--69 de la traduction]{kepler}, Kepler rapporte l'équation trouvée par Jost Bürgi pour le côté $s$ de l'heptagone de rayon~$1$ :
+\[
+7-14s^2+7s^4-s^6=0 .
+\]
+Il ajoute que Bürgi trouve trois valeurs, le côté et les deux diagonales, c'est-à-dire $d_1,d_2,d_3$ de la figure~\ref{fig:chords}. Kepler n'y voit pas une connaissance de l'heptagone, puisque l'équation ne donne aucune construction. Le $7$ est déjà là : c'est le produit des trois carrés.
+
+Dans un mémoire imprimé en 1751 \cite[\S\S~42--47, p.~54--59]{euler}, Euler résout $x^7=1$ par radicaux. Il décompose $x^6+\dots+x+1$ en trois facteurs $x^2+ux+1$, où $u$ est racine de
+\[
+u^3-u^2-2u+1=0 ,
+\]
+c'est-à-dire $\Psi_7(-u)=0$. Il pose ensuite $v^2=u^2-4$ et trouve
+\[
+v^6+7v^4+14v^2+7=0 .
+\]
+Dans ces pages, Euler ne parle ni de l'heptagone ni de congruences, mais avec $v^2=-s^2$ c'est l'équation de Bürgi. Pour $y=s^2$, elle s'écrit $y^3-7y^2+14y-7=0$. Comme $y^3-7y^2+14y-7=-\Psi_7(2-y)$, tous ses coefficients sauf le premier sont divisibles par~$7$, et le dernier ne l'est pas par~$49$ : c'est un polynôme d'Eisenstein en~$7$, et modulo~$7$ on y retrouve la racine triple $2$ de~$\Psi_7$. La section suivante étend cela à tous les nombres premiers.
+
 \section{Toutes les équations aux périodes}
 
 Il en va de même pour chacune des équations de Gauss. Soient $\nu$ un nombre premier impair, $\nu-1=ef$, et $Q$ le polynôme unitaire de degré~$e$ dont les racines sont les $e$ périodes de $f$ termes.
@@ -234,14 +252,16 @@ Le polynôme est le même, et la question de ses racines dans un corps fini auss
 Le rapprochement est de nous, ainsi que les propositions~\ref{prop:seven} et~\ref{prop:sl} et le théorème~\ref{thm:periods} sous la forme donnée ici ; nous ne revendiquons pour eux aucune priorité. Les congruences~\eqref{eq:123}, la norme de $\alpha-2$ et la parabole sont dans la cote~78.
 
 \subsection*{Sources et vérifications}
-Les passages de Gauss ont été comparés à deux exemplaires numérisés des \emph{Werke}, et les pages 95, 99, 100, 114, 122 à 125 et 127 de la cote~78 au fac-similé. La transcription de la cote a été faite par un modèle de langage et n'a pas été vérifiée par un spécialiste. La question, les démonstrations, les fichiers Lean et le texte ont été élaborés avec un modèle de langage (Claude, Anthropic), sous la direction de l'auteur. Aucun spécialiste n'a lu cette note ; les contrôles indépendants sont les démonstrations en Lean, liées à des versions fixes, et un calcul de $Q\bmod\nu$ et de $Q(f)$ pour les $59$ couples $(\nu,e)$ avec $\nu\le43$ et $e\le12$. L'auteur n'a reçu aucun financement pour ce travail.
+Les passages de Gauss ont été comparés à deux exemplaires numérisés des \emph{Werke}, les deux équations d'Euler à un scan de l'édition originale, Kepler a été lu en traduction, et les pages 95, 99, 100, 114, 122 à 125 et 127 de la cote~78 au fac-similé. La transcription de la cote a été faite par un modèle de langage et n'a pas été vérifiée par un spécialiste. La question, les démonstrations, les fichiers Lean et le texte ont été élaborés avec un modèle de langage (Claude, Anthropic), sous la direction de l'auteur. Aucun spécialiste n'a lu cette note ; les contrôles indépendants sont les démonstrations en Lean, liées à des versions fixes, et un calcul de $Q\bmod\nu$ et de $Q(f)$ pour les $59$ couples $(\nu,e)$ avec $\nu\le43$ et $e\le12$. L'auteur n'a reçu aucun financement pour ce travail.
 
 \begin{thebibliography}{9}
 \bibitem{cote78} A.~Grothendieck, \emph{[Polygones réguliers et polynômes cyclotomiques]: notes manuscrites}, fonds Grothendieck, université de Montpellier, cote 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Les pages sont celles du fonds ; le fichier a une page de garde en plus.
 \bibitem{emmrich} T.~Emmrich et S.~Kunis, \emph{Real and finite field versions of Chebotarëv's theorem}, prépublication, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
+\bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, p.~16--60 (E157).
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, dans C.~Goldstein, N.~Schappacher et J.~Schwermer (dir.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{doi:10.1007/978-3-540-34720-0\_6}.
 \bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, dans \emph{Werke}, t.~II, Göttingen, 1863, pp.~212--240.
 \bibitem{gupta} S.~Gupta et D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
+\bibitem{kepler} J.~Kepler, \emph{Harmonices mundi libri~V}, Linz, 1619; traduction anglaise par E.~J.~Aiton, A.~M.~Duncan and J.~V.~Field, \emph{The Harmony of the World}, American Philosophical Society, Philadelphia, 1997.
 \bibitem{korchmaros} G.~Korchmáros et T.~Szőnyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
 \bibitem{lehmer} D.~H.~Lehmer, \emph{A note on trigonometric algebraic numbers}, Amer. Math. Monthly \textbf{40} (1933), 165--166.
 \bibitem{watkins} W.~Watkins et J.~Zeitlin, \emph{The minimal polynomial of $\cos(2\pi/n)$}, Amer. Math. Monthly \textbf{100} (1993), 471--474.

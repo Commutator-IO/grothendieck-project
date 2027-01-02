@@ -199,6 +199,24 @@ The three cases are three kinds of conic. If $n$ divides $p+1$ and $p$ is odd, t
 \label{fig:conics}
 \end{figure}
 
+\section{Before Gauss: B\"urgi, Kepler and Euler}
+
+The cubic is older than Gauss's text. In the \emph{Harmonices mundi} of 1619 \cite[Book~I, Prop.~XLV, pp.~66--69 of the translation]{kepler}, Kepler reports the equation found by Jost B\"urgi for the side $s$ of the heptagon of radius~$1$:
+\[
+7-14s^2+7s^4-s^6=0 .
+\]
+He adds that B\"urgi finds three values, the side and the two diagonals, that is $d_1,d_2,d_3$ of Figure~\ref{fig:chords}. Kepler does not accept this as knowledge of the heptagon, since the equation gives no construction. The $7$ is already there, as the product of the three squares.
+
+In a paper printed in 1751 \cite[\S\S~42--47, pp.~54--59]{euler}, Euler solves $x^7=1$ by radicals. He splits $x^6+\dots+x+1$ into three factors $x^2+ux+1$, where $u$ is a root of
+\[
+u^3-u^2-2u+1=0 ,
+\]
+that is, $\Psi_7(-u)=0$. Then he puts $v^2=u^2-4$ and finds
+\[
+v^6+7v^4+14v^2+7=0 .
+\]
+In these pages Euler speaks neither of the heptagon nor of congruences, but with $v^2=-s^2$ this is B\"urgi's equation. For $y=s^2$ it reads $y^3-7y^2+14y-7=0$. Since $y^3-7y^2+14y-7=-\Psi_7(2-y)$, all its coefficients but the first are divisible by~$7$, and the last is not divisible by~$49$: it is an Eisenstein polynomial at~$7$, and modulo~$7$ it shows again the triple root $2$ of~$\Psi_7$. The next section extends this to all primes.
+
 \section{All the equations for the periods}
 
 The same thing happens for each of Gauss's equations. Let $\nu$ be an odd prime, $\nu-1=ef$, and let $Q$ be the monic polynomial of degree~$e$ whose roots are the $e$ periods of $f$ terms.
@@ -233,14 +251,16 @@ The polynomial is the same, and so is the question of its roots in a finite fiel
 The comparison is ours, and so are Propositions~\ref{prop:seven} and~\ref{prop:sl} and Theorem~\ref{thm:periods} as stated here; we claim no priority for them. The congruences~\eqref{eq:123}, the norm of $\alpha-2$ and the parabola are in folder~78.
 
 \subsection*{Sources and checks}
-The passages of Gauss were compared with two digitised copies of the \emph{Werke}, and pages 95, 99, 100, 114, 122--125 and 127 of folder~78 with the facsimile. The transcription of the folder was made by a language model and has not been checked by a specialist. The question, the proofs, the Lean files and the text were worked out with a language model (Claude, Anthropic) under the author's direction. No specialist has read this note; the independent checks are the Lean proofs, linked at fixed versions, and a computation of $Q\bmod\nu$ and $Q(f)$ for the $59$ pairs $(\nu,e)$ with $\nu\le43$ and $e\le12$. The author received no funding for this work.
+The passages of Gauss were compared with two digitised copies of the \emph{Werke}, the two equations of Euler with a scan of the original printing, Kepler was read in translation, and pages 95, 99, 100, 114, 122--125 and 127 of folder~78 with the facsimile. The transcription of the folder was made by a language model and has not been checked by a specialist. The question, the proofs, the Lean files and the text were worked out with a language model (Claude, Anthropic) under the author's direction. No specialist has read this note; the independent checks are the Lean proofs, linked at fixed versions, and a computation of $Q\bmod\nu$ and $Q(f)$ for the $59$ pairs $(\nu,e)$ with $\nu\le43$ and $e\le12$. The author received no funding for this work.
 
 \begin{thebibliography}{9}
 \bibitem{cote78} A.~Grothendieck, \emph{[Polygones r\'eguliers et polyn\^omes cyclotomiques]: notes manuscrites}, Grothendieck archive, University of Montpellier, folder (\emph{cote}) 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Page numbers are those of the archive; the file has one cover sheet more.
 \bibitem{emmrich} T.~Emmrich and S.~Kunis, \emph{Real and finite field versions of Chebotar\"ev's theorem}, preprint, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
+\bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, pp.~16--60 (E157).
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, in C.~Goldstein, N.~Schappacher and J.~Schwermer (eds.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{doi:10.1007/978-3-540-34720-0\_6}.
 \bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, in \emph{Werke}, vol.~II, G\"ottingen, 1863, pp.~212--240.
 \bibitem{gupta} S.~Gupta and D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
+\bibitem{kepler} J.~Kepler, \emph{Harmonices mundi libri~V}, Linz, 1619; English translation by E.~J.~Aiton, A.~M.~Duncan and J.~V.~Field, \emph{The Harmony of the World}, American Philosophical Society, Philadelphia, 1997.
 \bibitem{korchmaros} G.~Korchm\'aros and T.~Sz\H{o}nyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
 \bibitem{lehmer} D.~H.~Lehmer, \emph{A note on trigonometric algebraic numbers}, Amer. Math. Monthly \textbf{40} (1933), 165--166.
 \bibitem{watkins} W.~Watkins and J.~Zeitlin, \emph{The minimal polynomial of $\cos(2\pi/n)$}, Amer. Math. Monthly \textbf{100} (1993), 471--474.
