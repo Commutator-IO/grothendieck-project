@@ -5,7 +5,7 @@
 \usepackage[french]{babel}
 \usepackage{lmodern,microtype,amssymb,mathtools,tikz}
 \usetikzlibrary{calc}
-\usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
+\usepackage[hmargin=2.3cm,vmargin=1.9cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 
 \theoremstyle{plain}
@@ -256,19 +256,22 @@ Des racines égales peuvent aussi se présenter pour $p\ne\nu$. Pour $\nu=31$ et
 
 Le polynôme est le même, et la question de ses racines dans un corps fini aussi. Gauss suppose $p\ne\nu$ parce que dans l'autre cas $x^\nu-1$ devient $(x-1)^\nu$, et qu'il n'y a plus de périodes à distinguer. Pour Grothendieck, qui veut les polygones réguliers sur tout corps, ce cas a un contenu géométrique, le polygone inscrit dans une parabole. Gauss termine l'article~367 en disant qu'à ceux qui voudront aller plus loin ces principes \q{viam saltem addigitare poterunt}, pourront du moins montrer le chemin.
 
+Le rapprochement se lit aussi dans le code Lean. Les textes de Gauss, de Grothendieck et d'Euler ont été formalisés séparément, dans trois dépôts. L'exemple de Gauss, tel qu'il l'énonce, est faux en Lean : l'énoncé démontré doit ajouter le cas $p=7$ (\gau{711}{example_367}). La congruence de Grothendieck, page~124, prise en $p=7$, donne $(U-2)^3$ (\gap{Folder78Reductions.lean\#L269}{Psi_prime_pow_mod}), et c'est la factorisation démontrée du côté de Gauss (\gau{982}{example_367_seven}). Du côté d'Euler et de Bürgi, \eul{367}{eisenstein} donne la même divisibilité par~$7$. Nous avons fait cette comparaison en lisant les énoncés : aucun théorème en Lean ne relie les trois dépôts.
+
 Le rapprochement est de nous, ainsi que les propositions~\ref{prop:seven} et~\ref{prop:sl} et le théorème~\ref{thm:periods} sous la forme donnée ici ; nous ne revendiquons pour eux aucune priorité. Les congruences~\eqref{eq:123}, la norme de $\alpha-2$ et la parabole sont dans la cote~78.
 
 \subsection*{Sources et vérifications}
 Les passages de Gauss ont été comparés à deux exemplaires numérisés des \emph{Werke}, les deux équations d'Euler à un scan de l'édition originale, Kepler a été lu en traduction, et les pages 49, 95, 99, 100, 114, 122 à 125 et 127 de la cote~78 et 32 de la cote~75 au fac-similé. La transcription de la cote a été faite par un modèle de langage et n'a pas été vérifiée par un spécialiste. La question, les démonstrations, les fichiers Lean et le texte ont été élaborés avec un modèle de langage (Claude, Anthropic), sous la direction de l'auteur. Aucun spécialiste n'a lu cette note ; les contrôles indépendants sont les démonstrations en Lean, liées à des versions fixes, et un calcul de $Q\bmod\nu$ et de $Q(f)$ pour les $59$ couples $(\nu,e)$ avec $\nu\le43$ et $e\le12$. L'auteur n'a reçu aucun financement pour ce travail.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{cote78} A.~Grothendieck, \emph{[Polygones réguliers et polynômes cyclotomiques]: notes manuscrites}, fonds Grothendieck, université de Montpellier, cote 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Les pages sont celles du fonds ; le fichier a une page de garde en plus.
 \bibitem{cote75} A.~Grothendieck, \emph{Cours C4, DEA : notes manuscrites, lettre, tapuscrit}, 1977--1978, fonds Grothendieck, université de Montpellier, cote 75, \url{https://grothendieck.umontpellier.fr/75.pdf}.
-\bibitem{alderliefste11} F.~Alderliefste, \emph{Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3,N\}$ are recovered from their planes exactly for $N=3,5,7$}, prépublication Hexagon, \href{https://hexagonmath.org/2612.00011v3}{hexagon:2612.00011v3}, 2026.
-\bibitem{alderliefste03} F.~Alderliefste, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~IV: The Detour through Combinatorial Geometry}, prépublication Hexagon, \href{https://hexagonmath.org/2612.03003v3}{hexagon:2612.03003v3}, 2026.
-\bibitem{emmrich} T.~Emmrich et S.~Kunis, \emph{Real and finite field versions of Chebotarëv's theorem}, prépublication, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
+\bibitem{alderliefste11} F.~Alderliefste, \emph{Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3,N\}$ are recovered from their planes exactly for $N=3,5,7$}, prépublication Hexagon, \href{https://hexagonmath.org/2612.00011v3}{\NoAutoSpacing hexagon:2612.00011v3}, 2026.
+\bibitem{alderliefste03} F.~Alderliefste, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~IV: The Detour through Combinatorial Geometry}, prépublication Hexagon, \href{https://hexagonmath.org/2612.03003v3}{\NoAutoSpacing hexagon:2612.03003v3}, 2026.
+\bibitem{emmrich} T.~Emmrich et S.~Kunis, \emph{Real and finite field versions of Chebotarëv's theorem}, prépublication, \href{https://arxiv.org/abs/2506.02947v2}{\NoAutoSpacing arXiv:2506.02947v2}, 2025.
 \bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, p.~16--60 (E157).
-\bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, dans C.~Goldstein, N.~Schappacher et J.~Schwermer (dir.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{doi:10.1007/978-3-540-34720-0\_6}.
+\bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, dans C.~Goldstein, N.~Schappacher et J.~Schwermer (dir.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{\NoAutoSpacing doi:10.1007/978-3-540-34720-0\_6}.
 \bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, dans \emph{Werke}, t.~II, Göttingen, 1863, pp.~212--240.
 \bibitem{gupta} S.~Gupta et D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
 \bibitem{kepler} J.~Kepler, \emph{Harmonices mundi libri~V}, Linz, 1619; traduction anglaise par E.~J.~Aiton, A.~M.~Duncan and J.~V.~Field, \emph{The Harmony of the World}, American Philosophical Society, Philadelphia, 1997.
