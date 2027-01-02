@@ -1,0 +1,246 @@
+% Gauss, Werke II, art. 367, and folder 78 of the Grothendieck fonds: the same polynomial. Built with tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern,microtype,amssymb,mathtools,tikz}
+\usetikzlibrary{calc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\gap}[2]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5fdd016fea92a4dba596c67d67f629f338539b1c/Grothendieck/NumberTheory/#1}{\nolinkurl{#2}}}
+\newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/4ff19c24690570ca76259c2f9aa24bfe0db4b41e/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
+
+\title[Gauss, Grothendieck and the heptagon]{Gauss, Grothendieck and the heptagon:\\ one polynomial modulo $p$}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\email{michel@commutator.io}
+\thanks{ORCID 0009-0002-8304-0683.}
+\date{2 January 2027}
+\subjclass[2020]{Primary 11R18; Secondary 11A15, 11T22, 51E15, 01A55, 01A60}
+\keywords{Gaussian periods, cyclotomic polynomials, regular polygons, finite fields, Grothendieck archive}
+
+\begin{document}
+
+\begin{abstract}
+In the posthumous eighth section of the \emph{Disquisitiones Arithmeticae}, Gauss says that the congruence $x^3+x^2-2x-1\equiv0$ is solvable modulo the primes $7n\pm1$ and modulo no others. It is also solvable modulo~$7$, where $2$ is a root. In folder~78 of his Montpellier archive, Grothendieck reduces the same polynomial modulo~$p$, and his formulas give this root, its multiplicity and its geometric meaning: a regular heptagon inscribed in a parabola. We set the two texts side by side. We then show that the explanation holds for all of Gauss's equations for the periods: for a prime~$\nu$, the equation for the $e$ periods of $f$ terms has modulo~$\nu$ the single root~$f$, with multiplicity~$e$.
+\end{abstract}
+
+\maketitle
+
+\section{The heptagon}
+
+Let $\zeta=e^{2i\pi/7}$. The three numbers $\alpha_k=\zeta^k+\zeta^{-k}=2\cos(2k\pi/7)$, for $k=1,2,3$, are the roots of
+\[
+\Psi_7(x)=x^3+x^2-2x-1 .
+\]
+They can be read off the regular heptagon. If $s_0,s_1,\dots$ are its vertices, numbered in order, with the centre as origin, then
+\begin{equation}\label{eq:rec}
+s_{j+1}+s_{j-1}=\alpha_1\,s_j ,
+\end{equation}
+and the two star heptagons satisfy the same relation with $\alpha_2$ and $\alpha_3$ (Figure~\ref{fig:stars}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\foreach \k/\x/\v in {1/0/1.247,2/4.6/-0.445,3/9.2/-1.802} {
+\begin{scope}[shift={(\x,0)}]
+\draw[gray!60] (0,0) circle (1.5);
+\draw[thick] (90:1.5) \foreach \j in {1,...,6} { -- ({90+\j*\k*360/7}:1.5)} -- cycle;
+\foreach \j in {0,...,6} {\fill ({90+\j*\k*360/7}:1.5) circle (1.7pt); \node at ({90+\j*\k*360/7}:1.8) {\footnotesize$s_\j$};}
+\fill (0,0) circle (1pt);
+\node at (0,-2.3) {\small $\alpha_\k=2\cos(\ifnum\k=1 2\else\ifnum\k=2 4\else 6\fi\fi\pi/7)\approx\v$};
+\end{scope}}
+\end{tikzpicture}
+\caption{The three regular heptagons over $\mathbb R$ and the three roots of $x^3+x^2-2x-1$.}
+\label{fig:stars}
+\end{figure}
+
+More generally, for $n\ge3$ let $\Psi_n$ be the monic polynomial with integral coefficients whose roots are the $2\cos(2k\pi/n)$ with $k$ prime to~$n$. It is related to the cyclotomic polynomial $\Phi_n$ by
+\begin{equation}\label{eq:psi}
+\Psi_n(T+T^{-1})=T^{-\varphi(n)/2}\,\Phi_n(T).
+\end{equation}
+These polynomials are classical \cite{lehmer,watkins}. For which primes $p$ does $\Psi_7(x)\equiv0\pmod p$ have a solution? The first values are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l|cccccccccc}
+$p$ & 2 & 3 & 5 & \textbf{7} & 11 & 13 & 17 & 19 & 23 & 29\\\hline
+roots & -- & -- & -- & \textbf{2} & -- & 7, 8, 10 & -- & -- & -- & 3, 7, 18\\
+$p \bmod 7$ & 2 & 3 & 5 & \textbf{0} & 4 & 6 & 3 & 5 & 2 & 1
+\end{tabular}
+\end{center}
+
+\section{Gauss, article 367}
+
+Gauss treats the question in a text he did not publish, printed in 1863 in volume~II of the \emph{Werke} \cite{gauss} and studied by Frei \cite{frei}. He carries over to congruences the theory of periods of his seventh section. If $\nu$ is a prime and $\nu-1=ef$, the $\nu$-th roots of unity other than~$1$ fall into $e$ \emph{periods} of $f$ terms, which are the roots of an equation $Q=0$ of degree~$e$ with integral coefficients. His arguments give the following criterion, for a prime $p\ne\nu$: the congruence $Q\equiv0\pmod p$ has all its roots in $\F_p$ if and only if $p$ is an $e$-th power residue modulo~$\nu$\footnote{Lean: \gau{486}{splits_iff}. Gauss states the cases $e=2$ and $e=3$, and says that the others can be treated in the same way.}.
+
+For $e=2$ he draws from it a third and a fourth proof of quadratic reciprocity, and remarks that the third is \q{eo magis attentione digna}, all the more worthy of attention, because its principles are \q{prorsus sunt diversa}, entirely different, from those of the first two (art.~366, p.~234). For $e=3$, article~367 (p.~235) gives an example with $\nu=7$:
+\begin{quote}
+\emph{Ita ex.\ gr.\ congruentia $x^3+xx-2x-1\equiv0$ secundum modulum primum quemcunque, qui est formae $7n\pm1$, resolvi potest, si vero aliam formam habeat, non poterit.}
+
+\smallskip
+Thus for example the congruence $x^3+xx-2x-1\equiv0$ can be solved for any prime modulus of the form $7n\pm1$, but cannot if the modulus has another form.
+\end{quote}
+Now $7$ is not of the form $7n\pm1$, and $8+4-4-1=7$.
+
+The omission does not affect the theory. Article~360 (p.~229) opens the search for the divisors of $x^\nu-1$ with the remark that, if $\nu=p^k\lambda$, then
+\begin{equation}\label{eq:360}
+x^\nu-1\equiv(x^\lambda-1)^{p^k}\pmod p ,
+\end{equation}
+and concludes:
+\begin{quote}
+\emph{Unde manifestum est, eum tantummodo casum considerari oportere, ubi $\nu$ per $p$ non dividitur.}
+
+\smallskip
+Hence it is clear that only the case in which $\nu$ is not divisible by $p$ need be considered.
+\end{quote}
+The case $p=\nu$ is thus set aside from the start; it is the wording of the example, which speaks of any prime modulus, that is too wide. The exact statement is this\footnote{Lean: \gau{711}{example_367}, and \gau{982}{example_367_seven} for the triple root.}.
+
+\begin{proposition}\label{prop:seven}
+Let $p$ be a prime. The congruence $x^3+x^2-2x-1\equiv0\pmod p$ has three distinct roots if $p\equiv\pm1\pmod 7$, the single root $2$, a triple one, if $p=7$, and no root otherwise.
+\end{proposition}
+
+\begin{proof}
+Let $p\ne7$, and let $\zeta$ be a primitive seventh root of unity in an algebraic closure of~$\F_p$. There the roots of $\Psi_7$ are the $\zeta^k+\zeta^{-k}$ for $k=1,2,3$; they are distinct because the discriminant of $\Psi_7$ is $7^2$. Raising to the power~$p$ sends $\zeta^k+\zeta^{-k}$ to $\zeta^{pk}+\zeta^{-pk}$, which is the same element if and only if $p\equiv\pm1\pmod7$, whatever $k$ is. So the three roots are all in $\F_p$, or none is. For $p=7$, expand: $(x-2)^3=x^3-6x^2+12x-8\equiv x^3+x^2-2x-1$.
+\end{proof}
+
+\section{Grothendieck, folder 78}
+
+Folder~78 of the Montpellier archive, which the archivists call \emph{Poly\-gones réguliers et poly\-nômes cyclo\-tomiques} and date \q{à partir de 1977} \cite{cote78}, studies regular polygons over an arbitrary field. Such a polygon is described by the invariant $\alpha$ of the relation~\eqref{eq:rec}, and page~114 introduces the $\Psi_n$ by formula~\eqref{eq:psi}. The table of page~122 has $U^3+U^2-2U-1$ for $n=7$. Gauss is not named in our transcription of the folder, and nothing there suggests that Grothendieck had article~367 in mind. In all our transcriptions of the archive, his name hardly occurs outside the phrase \q{connexion de Gauss--Manin}.
+
+The case that Gauss sets aside is the one treated on pages 123 and~124. Grothendieck writes $n=p^rn'$ with $n'$ prime to~$p$, and obtains\footnote{Lean: \gap{Folder78Cyclotomic.lean\#L69}{Phi_mod_p}, \gap{Folder78Reductions.lean\#L230}{Psi_mod_prime_pow}, \gap{Folder78Reductions.lean\#L269}{Psi_prime_pow_mod}.}
+\begin{equation}\label{eq:123}
+\Phi_n\equiv\Phi_{n'}^{\varphi(p^r)},\qquad
+\Psi_{p^r}\equiv(U-2)^{\varphi(p^r)/2}\pmod p\quad(p^r\ne2).
+\end{equation}
+The first congruence (p.~123) is the analogue, for primitive roots, of Gauss's~\eqref{eq:360}. The second (p.~124), for $p^r=7$, gives $\Psi_7\equiv(U-2)^3$: this is the root missing from article~367, with its multiplicity. When he copies out the case $r=1$ at the foot of page~124, Grothendieck writes $T-1$ for $T-2$; the general formula, a few lines above, is right\footnote{Lean: \gap{Folder78Cyclotomic.lean\#L131}{page124_fails}.}. Page~125 draws the arithmetical consequence: the ring $\Z[U]/(\Psi_p)$ is étale over $\Z$ at the primes other than~$p$, and ramified at~$p$ (this needs $p\ge5$), where there is only \q{une seule racine}\footnote{Lean: \gap{Folder78Reductions.lean\#L355}{page125_etale}, for the first part.}.
+
+On page~127 he computes a norm,
+\[
+N(\alpha-2)=(-1)^{p'}\,\Psi_p(2)=(-1)^{p'}\,\Phi_p(1)=(-1)^{p'}p,\qquad p'=\tfrac{p-1}2,
+\]
+and below it he writes, in a box and with a question mark, \q{$F_p(2)=p$\,?}, where $F_p$ is our $\Psi_p$, beside the sum $8+4-4-1$. That sum is the value of $\Psi_7$ at~$2$, the one missing from Gauss's example. The equality holds, and the line above proves it\footnote{Lean: \gap{Folder78Cyclotomic.lean\#L150}{Psi_prime_eval_two}. The statement is also \cite[Lemma~6]{emmrich}.}: put $T=1$ in~\eqref{eq:psi},
+\begin{equation}\label{eq:two}
+\Psi_p(2)=\Phi_p(1)=1+1+\dots+1=p .
+\end{equation}
+So $2$ is a root of $\Psi_p$ modulo~$p$ for every odd prime~$p$, and it is the only one. Over $\mathbb R$ the equality can be seen on the polygon itself. Since $2-\alpha_k=|1-\zeta^k|^2$, it says that the squares of the $(p-1)/2$ lengths of the sides and diagonals of a regular $p$-gon of radius~$1$ have the product~$p$ (Figure~\ref{fig:chords}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[gray!60] (0,0) circle (1.9);
+\draw[gray!70] (90:1.9) \foreach \j in {1,...,6} { -- ({90+\j*360/7}:1.9)} -- cycle;
+\draw[very thick] (90:1.9) -- ({90+360/7}:1.9) node[midway,above left=-1pt] {\small$d_1$};
+\draw[very thick,dashed] (90:1.9) -- ({90+2*360/7}:1.9) node[pos=.62,right=1pt] {\small$d_2$};
+\draw[very thick,densely dotted] (90:1.9) -- ({90+3*360/7}:1.9) node[pos=.62,right=1pt] {\small$d_3$};
+\foreach \j in {0,...,6} \fill ({90+\j*360/7}:1.9) circle (1.9pt);
+\node[anchor=west,align=left] at (3.1,0.1) {$d_k^2=|1-\zeta^k|^2=2-\alpha_k$\\[6pt] $d_1^2\approx0.753,\quad d_2^2\approx2.445,\quad d_3^2\approx3.802$\\[6pt] $d_1^2\,d_2^2\,d_3^2=\Psi_7(2)=8+4-4-1=7$};
+\end{tikzpicture}
+\caption{The value $\Psi_7(2)=7$ on the heptagon of radius $1$.}
+\label{fig:chords}
+\end{figure}
+
+\section{The heptagon over a finite field}
+
+What becomes of the heptagon when $\alpha=2$? Relation~\eqref{eq:rec} would read $s_{j+1}+s_{j-1}=2s_j$, and the vertices would be equally spaced on a line. But it supposes an origin at the centre, and for $\alpha=2$ page~95 notes: \q{Pas de centre}. Without a centre, what remains is that the vector $s_{j+1}-2s_j+s_{j-1}$ is constant. The conic circumscribed to the polygon is then a parabola (page~99), and on page~100 Grothendieck finds that in suitable coordinates, in characteristic other than~$2$, the rotation acts on the parabola $w=v^2$ by
+\[
+(v,\,v^2)\longmapsto(v+1,\,(v+1)^2),
+\]
+that is, by the translation \q{$v\mapsto v+1$\,!}. In characteristic~$p$ this translation has order~$p$: starting from a point with coordinates in $\F_p$, it gives a regular polygon with $p$ vertices, the $p$ points $(m,m^2)$\footnote{Lean: \gap{Folder78Polygons.lean\#L546}{orderOf_u_two}. These polygons are known in finite geometry, see \cite[\S2]{korchmaros}.}. The linear part of the rotation has determinant~$1$ and trace $2=\alpha$.
+
+This gives Gauss's example a geometric form, in which $7$ takes its place between $7n-1$ and $7n+1$.
+
+\begin{proposition}\label{prop:sl}
+Let $n$ be an odd prime and $p$ a prime. Then $\Psi_n$ has a root in $\F_p$ if and only if $n$ divides one of the three numbers $p-1$, $p$, $p+1$.
+\end{proposition}
+
+\begin{proof}
+The product $(p-1)p(p+1)$ is the order of $\SL_2(\F_p)$. If $p=n$, then $2$ is a root by~\eqref{eq:two}. Let $p\ne n$. If $\alpha\in\F_p$ is a root, the matrix $\bigl(\begin{smallmatrix}0&-1\\1&\alpha\end{smallmatrix}\bigr)$ has determinant~$1$ and its eigenvalues are two distinct primitive $n$-th roots of unity $\xi$, $\xi^{-1}$ with $\xi+\xi^{-1}=\alpha$; it has order~$n$, which therefore divides the order of the group. Conversely, if $n$ divides this order, Cauchy's theorem gives an element of order~$n$. Its eigenvalues are $\xi$, $\xi^{-1}$ with $\xi^n=1$, and $\xi\ne1$, since otherwise its order would be $1$ or~$p$. So its trace $\xi+\xi^{-1}$ is a root of $\Psi_n$ in~$\F_p$.
+\end{proof}
+
+The three cases are three kinds of conic. If $n$ divides $p+1$ and $p$ is odd, the vertices lie on a conic $x^2-dy^2=1$ with $d$ not a square, which has $p+1$ points over~$\F_p$; if $n=p$, on a parabola, with $p$ points; if $n$ divides $p-1$, on the hyperbola $xy=1$, with $p-1$ points, where the rotation is $(x,y)\mapsto(\xi x,\xi^{-1}y)$. In Figure~\ref{fig:conics} the heptagon takes $7$ of the $14$ points modulo~$13$, all $7$ modulo~$7$, and $7$ of the $28$ modulo~$29$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{scope}[scale=0.31]
+\foreach \i in {-6,...,6} {\draw[gray!30] (\i,-6)--(\i,6); \draw[gray!30] (-6,\i)--(6,\i);}
+\draw[gray!70] (-6,0)--(6,0) (0,-6)--(0,6);
+\foreach \x/\y in {3/2,3/-2,-5/5,-5/-5,-4/1,-4/-1,-1/0} \draw[fill=white] (\x,\y) circle (6pt);
+\foreach \x/\y/\j in {1/0/0,-3/2/1,4/1/2,5/5/3,5/-5/4,4/-1/5,-3/-2/6} {\fill (\x,\y) circle (7pt); \node at ($(\x,\y)+(0.62,0.66)$) {\scriptsize$\j$};}
+\node at (0,-7.6) {\small $p=13$, $\alpha=7$};
+\node at (0,-9.6) {\small $x^2-2y^2=1$, $14$ points};
+\end{scope}
+\begin{scope}[shift={(3.95,-1.86)},scale=0.62]
+\foreach \i in {0,...,6} {\draw[gray!30] (\i,0)--(\i,6); \draw[gray!30] (0,\i)--(6,\i);}
+\draw[gray!70] (0,0)--(6,0) (0,0)--(0,6);
+\foreach \x/\y/\a in {0/0/45,1/1/45,2/4/45,3/2/135,4/2/45,5/4/45,6/1/45} {\fill (\x,\y) circle (3.5pt); \node at ($(\x,\y)+(\a:0.44)$) {\scriptsize$\x$};}
+\node at (3,-0.8) {\small $p=7$, $\alpha=2$};
+\node at (3,-1.78) {\small $y=x^2$, $7$ points};
+\end{scope}
+\begin{scope}[shift={(11.6,0)},scale=0.133]
+\foreach \i in {-14,...,14} {\draw[gray!22] (\i,-14)--(\i,14); \draw[gray!22] (-14,\i)--(14,\i);}
+\draw[gray!70] (-14,0)--(14,0) (0,-14)--(0,14);
+\foreach \x/\y in {2/-14,3/10,4/-7,5/6,6/5,8/11,9/13,10/3,11/8,12/-12,13/9,14/-2,-14/2,-12/12,-11/-8,-10/-3,-8/-11,-7/4,-3/-10,-2/14,-1/-1} \draw[fill=white] (\x,\y) circle (12pt);
+\foreach \x/\y/\j/\a in {1/1/0/45,7/-4/1/-45,-9/-13/2/135,-5/-6/3/-60,-6/-5/4/150,-13/-9/5/90,-4/7/6/45} {\fill (\x,\y) circle (14pt); \node at ($(\x,\y)+(\a:1.7)$) {\scriptsize$\j$};}
+\node at (0,-17.7) {\small $p=29$, $\alpha=3$};
+\node at (0,-22.3) {\small $xy=1$, $28$ points};
+\end{scope}
+\end{tikzpicture}
+\caption{A regular heptagon over $\F_{13}$, $\F_7$ and $\F_{29}$. Black points are the vertices, numbered in the order of the rotation; white points are the other points of the conic. Residues run from $0$ to $6$ modulo~$7$, and from $-\frac{p-1}2$ to $\frac{p-1}2$ on the left and on the right.}
+\label{fig:conics}
+\end{figure}
+
+\section{All the equations for the periods}
+
+The same thing happens for each of Gauss's equations. Let $\nu$ be an odd prime, $\nu-1=ef$, and let $Q$ be the monic polynomial of degree~$e$ whose roots are the $e$ periods of $f$ terms.
+
+\begin{theorem}\label{thm:periods}
+One has $Q\equiv(X-f)^e\pmod\nu$, and $\nu^2$ does not divide $Q(f)$. In particular $f$ is the only root of $Q$ modulo~$\nu$, and $Q(X+f)$ is an Eisenstein polynomial at~$\nu$.
+\end{theorem}
+
+\begin{proof}
+Let $\zeta$ be a primitive $\nu$-th root of unity, $\pi=\zeta-1$, and $v$ the $\pi$-adic valuation of $\Z[\zeta]$. Recall that $v(\nu)=\nu-1$ and $\Z[\zeta]/(\pi)=\F_\nu$. A period is a sum $\eta=\sum_{k\in aH}\zeta^k$, where $H$ is the subgroup of order~$f$ of $\F_\nu^\times$ and $k$ is represented by an integer in $[1,\nu-1]$. As $\zeta\equiv1$, we have $\eta\equiv f\pmod\pi$, so $Q\equiv(X-f)^e$ modulo~$\pi$; the coefficients being integers, the congruence holds modulo~$\nu$.
+
+For the second assertion, expand $\zeta^k=(1+\pi)^k$:
+\[
+\eta-f=\sum_{i\ge1}c_i\,\pi^i,\qquad c_i=\sum_{k\in aH}\binom ki .
+\]
+For $1\le i\le f$, the polynomial $i!\binom ki$ is monic of degree~$i$ in $k$, without constant term. Now $\sum_{k\in aH}k^j$ is zero modulo~$\nu$ if $1\le j<f$, and equals $f\,a^f$ if $j=f$. So $\nu$ divides $c_i$ for $i<f$, and $c_f\equiv f\,a^f/f!\not\equiv0$. The terms with $i<f$ have valuation at least $\nu-1+i>f$, hence $v(\eta-f)=f$. Taking the product over the $e$ periods, $v(Q(f))=ef=\nu-1=v(\nu)$: the integer $Q(f)$ is divisible by $\nu$ and not by~$\nu^2$.
+\end{proof}
+
+The theorem expresses the total ramification of $\nu$ in the field $\Q(\zeta)$ and its subfields, which is classical; we have not found it stated in this form, after a short search that included \cite{gupta}\footnote{Lean: \gau{753}{equation_self}, \gau{859}{eval_self}, \gau{934}{eisenstein_self}, and \gau{970}{root_iff_all} for the criterion that follows. The Lean proof avoids valuations: it compares, modulo~$\nu$ and at $x=1$, the product of the $f-\eta$ with a multiple of the cyclotomic polynomial. Proposition~\ref{prop:sl} is not formalised; it was checked by computer for $n\le13$ and $p<500$.}. It completes Gauss's criterion: \emph{if $e$ is a prime, the congruence $Q\equiv0\pmod p$ has a root if and only if $p=\nu$ or $p$ is an $e$-th power residue modulo~$\nu$.} Some cases:
+\begin{itemize}
+\item $e=2$, articles 365 and 366: for $\nu=4n\pm1$, the congruence $x^2+x\mp n\equiv0\pmod\nu$ has the double root $(\nu-1)/2$.
+\item $f=2$, regular polygons: $Q=\Psi_\nu$, and we recover $\Psi_\nu\equiv(U-2)^{(\nu-1)/2}$. Here $Q(2)$ is equal to~$\nu$, by~\eqref{eq:two}.
+\item $\nu=13$, $e=3$, $f=4$: $Q=x^3+x^2-4x+1$ and $Q(4)=65=5\cdot13$. So the equality $Q(f)=\nu$ is not general.
+\end{itemize}
+
+\section{Two readings of one reduction}
+
+The polynomial is the same, and so is the question of its roots in a finite field. Gauss supposes $p\ne\nu$ because in the other case $x^\nu-1$ becomes $(x-1)^\nu$, and there are no periods left to tell apart. For Grothendieck, who wants the regular polygons over every field, this case has a geometric content, the polygon inscribed in a parabola. Gauss ends article~367 by saying that for those who wish to go further these principles \q{viam saltem addigitare poterunt}, will at least be able to point out the way.
+
+The comparison is ours, and so are Propositions~\ref{prop:seven} and~\ref{prop:sl} and Theorem~\ref{thm:periods} as stated here; we claim no priority for them. The congruences~\eqref{eq:123}, the norm of $\alpha-2$ and the parabola are in folder~78.
+
+\subsection*{Sources and checks}
+The passages of Gauss were compared with two digitised copies of the \emph{Werke}, and pages 95, 99, 100, 114, 122--125 and 127 of folder~78 with the facsimile. The transcription of the folder was made by a language model and has not been checked by a specialist. The question, the proofs, the Lean files and the text were worked out with a language model (Claude, Anthropic) under the author's direction. No specialist has read this note; the independent checks are the Lean proofs, linked at fixed versions, and a computation of $Q\bmod\nu$ and $Q(f)$ for the $59$ pairs $(\nu,e)$ with $\nu\le43$ and $e\le12$. The author received no funding for this work.
+
+\begin{thebibliography}{9}
+\bibitem{cote78} A.~Grothendieck, \emph{[Polygones réguliers et polynômes cyclotomiques]: notes manuscrites}, Grothendieck archive, University of Montpellier, folder (\emph{cote}) 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Page numbers are those of the archive; the file has one cover sheet more.
+\bibitem{emmrich} T.~Emmrich and S.~Kunis, \emph{Real and finite field versions of Chebotarëv's theorem}, preprint, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
+\bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, in C.~Goldstein, N.~Schappacher and J.~Schwermer (eds.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198.
+\bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, in \emph{Werke}, vol.~II, Göttingen, 1863, pp.~212--240.
+\bibitem{gupta} S.~Gupta and D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
+\bibitem{korchmaros} G.~Korchmáros and T.~Szőnyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
+\bibitem{lehmer} D.~H.~Lehmer, \emph{A note on trigonometric algebraic numbers}, Amer. Math. Monthly \textbf{40} (1933), 165--166.
+\bibitem{watkins} W.~Watkins and J.~Zeitlin, \emph{The minimal polynomial of $\cos(2\pi/n)$}, Amer. Math. Monthly \textbf{100} (1993), 471--474.
+\end{thebibliography}
+\end{document}

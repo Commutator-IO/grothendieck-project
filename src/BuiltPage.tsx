@@ -347,6 +347,15 @@ const DRAFTS: ArticleItem[] = [
     pdf: '/article/grothendieck-dagger-automorphisms.pdf',
     src: 'docs/dagger-automorphisms/article.tex',
   },
+  {
+    id: 'article-gauss-heptagon',
+    title: 'Gauss, Grothendieck and the heptagon: one polynomial modulo p',
+    lang: 'English',
+    what: "Draft, unchecked by a specialist. Gauss says in an unpublished section of the Disquisitiones (Werke II, art. 367) that x³ + x² − 2x − 1 ≡ 0 is solvable modulo the primes 7n ± 1 and no others; it is also solvable modulo 7, where 2 is a triple root. Folder 78 reduces the same polynomial modulo p and gives this root a geometric meaning: a regular heptagon inscribed in a parabola. The note sets the two texts side by side, then shows that the same holds for all of Gauss's equations for the periods: modulo ν, the equation for the e periods of f terms is (X − f)^e. This theorem is proved in Lean; it is a form of a classical fact, and no priority is claimed. Produced with AI assistance.",
+    pdf: '/article/grothendieck-gauss-heptagon.pdf',
+    src: 'docs/gauss-polygones/article.tex',
+    more: [{ label: 'Version française', href: '/article/grothendieck-gauss-heptagon-fr.pdf' }],
+  },
 ];
 
 /** Our pull requests to LeanPool/lean-pool whose results the proofs of a folder, of the Buffalo lectures (source), or of Pursuing Stacks (no folder), rest on. */

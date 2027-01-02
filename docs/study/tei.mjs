@@ -888,6 +888,9 @@ copyFileSync(resolve(root, 'docs/surf/article.pdf'), resolve(served, 'grothendie
 copyFileSync(resolve(root, 'docs/surf/note-fr.pdf'), resolve(served, 'grothendieck-surf-note-fr.pdf'));
 // The abelianisation of the group of overconvergent automorphisms of a punctured line (docs/dagger-automorphisms/), a draft.
 copyFileSync(resolve(root, 'docs/dagger-automorphisms/article.pdf'), resolve(served, 'grothendieck-dagger-automorphisms.pdf'));
+// Gauss, Werke II, art. 367, and folder 78: the same polynomial (docs/gauss-polygones/), a draft, with its French version.
+copyFileSync(resolve(root, 'docs/gauss-polygones/article.pdf'), resolve(served, 'grothendieck-gauss-heptagon.pdf'));
+copyFileSync(resolve(root, 'docs/gauss-polygones/note-fr.pdf'), resolve(served, 'grothendieck-gauss-heptagon-fr.pdf'));
 // The carbon article (docs/carbon/), a draft: what the project cost in energy and CO2e.
 copyFileSync(resolve(root, 'docs/carbon/article.pdf'), resolve(served, 'grothendieck-carbon.pdf'));
 // The sixth, the statements read in Bourbaki rédactions and proved in Lean (docs/bourbaki-lean/).
