@@ -53,7 +53,7 @@ def toRange (e : Function.End α) (x : α) : Set.range e :=
   ⟨e x, x, rfl⟩
 
 theorem toRange_coe (he : IsIdempotentElem e) (z : Set.range e) : toRange e z = z :=
-  Subtype.ext (apply_of_mem_range he z.2)
+  Subtype.ext (apply_of_mem_range he z.property)
 
 theorem toRange_apply (he : IsIdempotentElem e) (x : α) : toRange e (e x) = toRange e x :=
   Subtype.ext (congrFun he.eq x)
@@ -69,7 +69,7 @@ theorem rangeMap_spec (he : IsIdempotentElem e) (hf : IsIdempotentElem f)
   · funext x
     change f (φ (toRange e (e x))) = φ (toRange e x)
     rw [toRange_apply he]
-    exact apply_of_mem_range hf (φ _).2
+    exact apply_of_mem_range hf (φ _).property
   · funext x
     change (φ.symm (toRange f (φ (toRange e x))) : α) = e x
     rw [toRange_coe hf, Equiv.symm_apply_apply]
@@ -85,8 +85,8 @@ theorem karoubiRel_iff_nonempty_equiv_range (he : IsIdempotentElem e)
               invFun := fun y => ⟨b y, b (f y), congrFun hb y⟩
               left_inv := fun x => Subtype.ext ?_
               right_inv := fun y => Subtype.ext ?_ }⟩
-    · exact (congrFun hba x.1).trans (apply_of_mem_range he x.2)
-    · exact (congrFun hab y.1).trans (apply_of_mem_range hf y.2)
+    · exact (congrFun hba x.val).trans (apply_of_mem_range he x.property)
+    · exact (congrFun hab y.val).trans (apply_of_mem_range hf y.property)
   · rintro ⟨φ⟩
     obtain ⟨ha, hba⟩ := rangeMap_spec he hf φ
     obtain ⟨hb, hab⟩ := rangeMap_spec hf he φ.symm
@@ -138,9 +138,9 @@ theorem isIdempotentElem_truncation (k : Fin (n + 1)) : IsIdempotentElem (trunca
 
 /-- The image of `x ↦ min x k` is in bijection with `Fin (k + 1)`. -/
 def rangeTruncationEquiv (k : Fin (n + 1)) : Set.range (truncation k) ≃ Fin (k + 1) where
-  toFun y := ⟨y.1, by
-    obtain ⟨x, hx⟩ := y.2
-    have : y.1 ≤ k := hx ▸ min_le_right x k
+  toFun y := ⟨y.val, by
+    obtain ⟨x, hx⟩ := y.property
+    have : y.val ≤ k := hx ▸ min_le_right x k
     exact Nat.lt_succ_of_le this⟩
   invFun i := ⟨⟨i, by omega⟩, ⟨i, by omega⟩, min_eq_left (by
     change (i : ℕ) ≤ k
