@@ -34,8 +34,8 @@ formalised misreading.
 cd lean && lake exe cache get && lake build Bourbaki   # fails on any warning, so on any sorry
 ```
 
-Mathlib is pinned to its release tag `v4.36.0` (`rev` in `lakefile.toml`, with the toolchain in
-`lean-toolchain`), the tag lean-pool and matheconlib also pin, so that Lake resolves a single
+Mathlib is pinned to its release tag `v4.37.0` (`rev` in `lakefile.toml`, with the toolchain in
+`lean-toolchain`), the tag lean-pool also pins, so that Lake resolves a single
 Mathlib. To move the pin: set `rev` to the new tag or SHA (it must match what lean-pool and
 matheconlib accept), copy `lean-toolchain` from that Mathlib revision, run `lake update mathlib` (it fetches the cache), then build the libraries one
 at a time, since a process that imports Mathlib takes about 2 GB. A deprecation in Mathlib fails
