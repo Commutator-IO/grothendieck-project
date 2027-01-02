@@ -19,7 +19,7 @@
 \newcommand{\q}[1]{\og#1\fg{}}
 \newcommand{\gap}[2]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5fdd016fea92a4dba596c67d67f629f338539b1c/Grothendieck/NumberTheory/#1}{\nolinkurl{#2}}}
 \newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/5ee9dcd1dde66c9135b4fafc04e330760f5605eb/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
-\newcommand{\gaunew}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/3f2c7a681f7b71358296dc85887138747e1dd112/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
+\newcommand{\gaunew}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/1c6b13f405d5627a7a739ea8414fe6bc2030fe81/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
 \newcommand{\eul}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/98a7ff343be49587c43058dce7e637e98c50a978/Euler/Analysis/E157.lean\#L#1}{\nolinkurl{#2}}}
 
 \title[Gauss, Grothendieck et l'heptagone]{Gauss, Grothendieck et l'heptagone :\\ le même polynôme modulo $p$}
@@ -35,7 +35,7 @@
 \begin{document}
 
 \begin{abstract}
-Dans la huitième section, posthume, des \emph{Disquisitiones Arithmeticae}, Gauss affirme que la congruence $x^3+x^2-2x-1\equiv0$ est résoluble modulo les nombres premiers $7n\pm1$, et modulo ceux-là seulement. Elle l'est aussi modulo~$7$, où $2$ est racine. Dans la cote~78 du fonds de Montpellier, Grothendieck réduit le même polynôme modulo~$p$, et ses formules donnent cette racine, sa multiplicité et son sens géométrique : un heptagone régulier inscrit dans une parabole. On met les deux textes côte à côte, puis on montre que l'explication vaut pour toutes les équations aux périodes de Gauss : pour $\nu$ premier, l'équation des $e$ périodes de $f$ termes a modulo~$\nu$ la seule racine~$f$, avec la multiplicité~$e$.
+Dans la huitième section, posthume, des \emph{Disquisitiones Arithmeticae}, Gauss affirme que la congruence $x^3+x^2-2x-1\equiv0$ est résoluble modulo les nombres premiers $7n\pm1$, et modulo ceux-là seulement. Elle l'est aussi modulo~$7$, où $2$ est racine. Dans la cote~78 du fonds de Montpellier, Grothendieck réduit le même polynôme modulo~$p$, et ses formules donnent cette racine, sa multiplicité et son sens géométrique : un heptagone régulier inscrit dans une parabole. On met les deux textes côte à côte, puis on montre que l'explication vaut pour toutes les équations aux périodes de Gauss : pour $\nu$ premier, l'équation des $e$ périodes de $f$ termes a modulo~$\nu$ la seule racine~$f$, avec la multiplicité~$e$. Plus généralement, modulo un nombre premier $p$ qui divise~$n$, l'équation des périodes de toute espèce des racines $n$-ièmes de l'unité est une puissance de celle de la partie de $n$ première à~$p$, dont les racines sont multipliées par un entier ; le cas de Gauss et les formules de Grothendieck en sont des cas particuliers.
 \end{abstract}
 
 \maketitle
@@ -108,7 +108,7 @@ et il conclut :
 \smallskip
 D'où il est clair qu'il ne faut considérer que le cas où $\nu$ n'est pas divisible par $p$.
 \end{quote}
-Le cas $p=\nu$ est donc écarté dès le début ; c'est la rédaction de l'exemple, qui parle de tout module premier, qui est trop large. Frei commente l'article, mais pas cet exemple \cite[p.~184--185]{frei}. L'énoncé exact est connu. Drake et Keating démontrent la condition sur~$p$, avec $p=7$, dans une étude d'arcs des plans finis \cite[lemme~3.13]{drake}, et Vandervelde trouve les trois mêmes cas, avec une racine triple pour $p=7$, pour le polynôme $t^3-7t-7$ \cite[cor.~10]{vandervelde}. Aucun des deux ne mentionne l'exemple de Gauss\footnote{Lean : \gau{711}{example_367}, et \gau{982}{example_367_seven} pour la racine triple.}.
+Le cas $p=\nu$ est donc écarté dès le début ; c'est la rédaction de l'exemple, qui parle de tout module premier, qui est trop large. L'omission est passée dans les éditions. Dedekind, qui a édité le texte, a une remarque sur cet exemple même : il explique que les racines sont les périodes de deux termes, et ajoute que l'exemple se trouve aussi sur une feuille isolée, où Gauss appelle le résultat principal des articles 362 et~363 le théorème d'or, \q{der goldene Lehrsatz} \cite[p.~242]{gauss}. Il ne dit rien de~$7$, alors qu'il signale avoir corrigé une inexactitude à l'article~360. La traduction allemande de Maser, en 1889, donne la phrase sans changement, et de la remarque de Dedekind la première partie seulement \cite[p.~624 et 684]{maser}. Frei commente l'article, mais pas cet exemple \cite[p.~184--185]{frei}. L'énoncé exact est connu. Drake et Keating démontrent la condition sur~$p$, avec $p=7$, dans une étude d'arcs des plans finis \cite[lemme~3.13]{drake}, et Vandervelde trouve les trois mêmes cas, avec une racine triple pour $p=7$, pour le polynôme $t^3-7t-7$ \cite[cor.~10]{vandervelde}. Aucun des deux ne mentionne l'exemple de Gauss\footnote{Lean : \gau{711}{example_367}, et \gau{982}{example_367_seven} pour la racine triple.}.
 
 \begin{proposition}\label{prop:seven}
 Soit $p$ un nombre premier. La congruence $x^3+x^2-2x-1\equiv0\pmod p$ a trois racines distinctes si $p\equiv\pm1\pmod 7$, la seule racine $2$, triple, si $p=7$, et aucune racine sinon.
@@ -176,7 +176,7 @@ Soient $n$ un nombre premier impair et $p$ un nombre premier. Alors $\Psi_n$ a u
 Le produit $(p-1)p(p+1)$ est l'ordre de $\SL_2(\F_p)$. Si $p=n$, alors $2$ est racine par~\eqref{eq:two}. Soit $p\ne n$. Si $\alpha\in\F_p$ est racine, la matrice $\bigl(\begin{smallmatrix}0&-1\\1&\alpha\end{smallmatrix}\bigr)$ est de déterminant~$1$ et ses valeurs propres sont deux racines primitives $n$-ièmes de l'unité distinctes $\xi$, $\xi^{-1}$, avec $\xi+\xi^{-1}=\alpha$ ; elle est d'ordre~$n$, qui divise donc l'ordre du groupe. Réciproquement, si $n$ divise cet ordre, le théorème de Cauchy donne un élément d'ordre~$n$. Ses valeurs propres sont $\xi$, $\xi^{-1}$ avec $\xi^n=1$, et $\xi\ne1$, sans quoi son ordre serait $1$ ou~$p$. Sa trace $\xi+\xi^{-1}$ est donc une racine de $\Psi_n$ dans~$\F_p$.
 \end{proof}
 
-Les trois cas sont trois sortes de coniques.\footnote{Lean : pour la proposition~\ref{prop:sl}, \gaunew{987}{root_iff_two}, par un autre chemin : si $\xi+\xi^{-1}$ est dans $\F_p$, alors $\xi^p=\xi$ ou $\xi^p=\xi^{-1}$.} Si $n$ divise $p+1$ et si $p$ est impair, les sommets sont sur une conique $x^2-dy^2=1$ où $d$ n'est pas un carré, qui a $p+1$ points sur~$\F_p$ ; si $n=p$, sur une parabole, qui en a~$p$ ; si $n$ divise $p-1$, sur l'hyperbole $xy=1$, qui en a $p-1$, et où la rotation est $(x,y)\mapsto(\xi x,\xi^{-1}y)$. Sur la figure~\ref{fig:conics}, l'heptagone prend $7$ des $14$ points modulo~$13$, les $7$ points modulo~$7$, et $7$ des $28$ modulo~$29$.
+Les trois cas sont trois sortes de coniques.\footnote{Lean : pour la proposition~\ref{prop:sl}, \gaunew{990}{root_iff_two}, par un autre chemin : si $\xi+\xi^{-1}$ est dans $\F_p$, alors $\xi^p=\xi$ ou $\xi^p=\xi^{-1}$.} Si $n$ divise $p+1$ et si $p$ est impair, les sommets sont sur une conique $x^2-dy^2=1$ où $d$ n'est pas un carré, qui a $p+1$ points sur~$\F_p$ ; si $n=p$, sur une parabole, qui en a~$p$ ; si $n$ divise $p-1$, sur l'hyperbole $xy=1$, qui en a $p-1$, et où la rotation est $(x,y)\mapsto(\xi x,\xi^{-1}y)$. Sur la figure~\ref{fig:conics}, l'heptagone prend $7$ des $14$ points modulo~$13$, les $7$ points modulo~$7$, et $7$ des $28$ modulo~$29$.
 
 \begin{figure}[ht]
 \centering
@@ -252,6 +252,25 @@ Le théorème exprime la ramification totale de $\nu$ dans le corps $\Q(\zeta)$ 
 \item $\nu=13$, $e=3$, $f=4$ : $Q=x^3+x^2-4x+1$ et $Q(4)=65=5\cdot13$. L'égalité $Q(f)=\nu$ n'est donc pas générale.
 \end{itemize}
 
+\begin{theorem}\label{thm:common}
+Soient $n=p^rn'$, où $p$ est un nombre premier qui ne divise pas~$n'$, $H$ un sous-groupe de $(\Z/n)^\times$ et $H'$ son image dans $(\Z/n')^\times$. Soient $Q_H$ le polynôme unitaire dont les racines sont les périodes $\sum_{j\in c}\zeta_n^j$ des classes $c$ modulo~$H$, et $Q_{H'}$ le polynôme analogue pour $\zeta_{n'}$ et~$H'$, de degré~$d$. Posons $k=|H|/|H'|$. Alors $e=\varphi(p^r)/k$ est entier et
+\[
+Q_H(X)\equiv\bigl(k^d\,Q_{H'}(X/k)\bigr)^{e}\pmod p .
+\]
+\end{theorem}
+
+\begin{proof}
+Soit $s$ une racine primitive $n'$-ième de l'unité dans une clôture algébrique de~$\F_p$ ; par~\eqref{eq:123}, c'est une racine de $\Phi_n$ modulo~$p$. Un coefficient de $Q_H$ est un entier~$N$, et un polynôme à coefficients entiers en~$\zeta_n$ ; ce polynôme est congru à $N$ modulo~$\Phi_n$, donc sa valeur en $s$ est $N$ modulo~$p$. Ainsi $Q_H\equiv\prod_c\bigl(X-\sum_{j\in c}s^j\bigr)$. Comme $s^{n'}=1$, la puissance $s^j$ ne dépend que de $j$ modulo~$n'$, et chaque élément de l'image $c'$ de $c$ provient d'exactement $k$ éléments de~$c$ : la somme sur $c$ vaut $k$ fois la période de~$c'$ en~$s$. Chaque classe modulo~$H'$ est l'image du même nombre de classes modulo~$H$ ; en comptant les $\varphi(p^r)\varphi(n')$ éléments de $(\Z/n)^\times$, ce nombre est $\varphi(p^r)/k$.
+\end{proof}
+
+Le polynôme $k^dQ_{H'}(X/k)$ est celui dont les racines sont $k$ fois celles de~$Q_{H'}$. Les cas particuliers sont les formules rencontrées plus haut :
+\begin{itemize}
+\item $n'=1$ : le groupe $H'$ est trivial, $Q_{H'}=X-1$ et $k=|H|$. Pour $n=\nu$ et $|H|=f$, c'est la congruence $Q\equiv(X-f)^e$ du théorème~\ref{thm:periods}.
+\item $H=\{1\}$ : $k=1$ et $\Phi_n\equiv\Phi_{n'}^{\varphi(p^r)}$, la première congruence~\eqref{eq:123} de Grothendieck.
+\item $H=\{\pm1\}$ et $n\ge3$ : les périodes sont les $2\cos(2\pi j/n)$ et $Q_H=\Psi_n$. Si $n'\ge3$, alors $k=1$ et $\Psi_n\equiv\Psi_{n'}^{\varphi(p^r)}$. Si $n'=1$, alors $k=2$ et $\Psi_{p^r}\equiv(U-2)^{\varphi(p^r)/2}$, sa seconde congruence.
+\end{itemize}
+La congruence du cas que Gauss écarte et les formules de la cote~78 sont donc un seul énoncé, pour les périodes de toute espèce. Nous ne l'avons pas trouvé énoncé sous cette forme, après une recherche dans TheoremSearch ; il n'utilise que la réduction de $x^n-1$ modulo~$p$\footnote{Lean : \gaunew{1424}{equation_mod_prime}, pour tout groupe~$H$, avec \gaunew{1380}{classPer_reduce} pour les périodes. L'énoncé en Lean est fait pour tout polynôme $Q_H$ dont les racines sont les périodes dans tout corps.}.
+
 Des racines égales peuvent aussi se présenter pour $p\ne\nu$. Pour $\nu=31$ et $e=3$, on a $Q=x^3+x^2-10x-8\equiv x^2(x+1)\pmod2$. Frei montre combien cette difficulté a occupé Gauss \cite[p.~185--186 et 190--193]{frei}. Dans son journal, le 21~juillet 1797, Gauss écrit qu'il a surmonté le cas où l'équation aux périodes a des racines égales, \q{qui tam diu nos vexavit}, qui nous a si longtemps tourmenté, en prenant pour modules des puissances d'un nombre premier ; le manuscrit s'interrompt à l'article~375, au milieu de cette étude. Le théorème~\ref{thm:periods} concerne le cas laissé de côté à l'article~360, $p=\nu$, où toutes les racines sont égales.
 
 \section{Deux lectures d'une même réduction}
@@ -260,7 +279,7 @@ Le polynôme est le même, et la question de ses racines dans un corps fini auss
 
 Le rapprochement se lit aussi dans le code Lean. Les textes de Gauss, de Grothendieck et d'Euler ont été formalisés séparément, dans trois dépôts. L'exemple de Gauss, tel qu'il l'énonce, est faux en Lean : l'énoncé démontré doit ajouter le cas $p=7$ (\gau{711}{example_367}). La congruence de Grothendieck, page~124, prise en $p=7$, donne $(U-2)^3$ (\gap{Folder78Reductions.lean\#L269}{Psi_prime_pow_mod}), et c'est la factorisation démontrée du côté de Gauss (\gau{982}{example_367_seven}). Du côté d'Euler et de Bürgi, \eul{367}{eisenstein} donne la même divisibilité par~$7$. Nous avons fait cette comparaison en lisant les énoncés : aucun théorème en Lean ne relie les trois dépôts.
 
-Le rapprochement est de nous. Les propositions~\ref{prop:seven} et~\ref{prop:sl} et le théorème~\ref{thm:periods} sont connus ou suivent facilement de faits connus, et nous ne revendiquons pour eux aucune priorité. Les congruences~\eqref{eq:123}, la norme de $\alpha-2$ et la parabole sont dans la cote~78.
+Le rapprochement est de nous. Les propositions~\ref{prop:seven} et~\ref{prop:sl} et les théorèmes~\ref{thm:periods} et~\ref{thm:common} sont connus ou suivent facilement de faits connus, et nous ne revendiquons pour eux aucune priorité. Les congruences~\eqref{eq:123}, la norme de $\alpha-2$ et la parabole sont dans la cote~78.
 
 \subsection*{Sources et vérifications}
 Les passages de Gauss ont été comparés à deux exemplaires numérisés des \emph{Werke}, les deux équations d'Euler à un scan de l'édition originale, Kepler a été lu en traduction, et les pages 49, 95, 99, 100, 114, 122 à 125 et 127 de la cote~78 et 32 de la cote~75 au fac-similé. La transcription de la cote a été faite par un modèle de langage et n'a pas été vérifiée par un spécialiste. La question, les démonstrations, les fichiers Lean et le texte ont été élaborés avec un modèle de langage (Claude, Anthropic), sous la direction de l'auteur. Aucun spécialiste n'a lu cette note ; les contrôles indépendants sont les démonstrations en Lean, liées à des versions fixes, et un calcul de $Q\bmod\nu$ et de $Q(f)$ pour les $59$ couples $(\nu,e)$ avec $\nu\le43$ et $e\le12$. L'auteur n'a reçu aucun financement pour ce travail.
@@ -276,11 +295,12 @@ Les passages de Gauss ont été comparés à deux exemplaires numérisés des \e
 \bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, p.~16--60 (E157).
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, dans C.~Goldstein, N.~Schappacher et J.~Schwermer (dir.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{\NoAutoSpacing doi:10.1007/978-3-540-34720-0\_6}.
 \bibitem{freitas} N.~Freitas, A.~Kraus et S.~Siksek, \emph{Local criteria for the unit equation and the asymptotic Fermat's Last Theorem}, Proc. Natl. Acad. Sci. USA \textbf{118} (2021), no.~12, e2026449118, \href{https://arxiv.org/abs/2012.12666v2}{\NoAutoSpacing arXiv:2012.12666v2}.
-\bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, dans \emph{Werke}, t.~II, Göttingen, 1863, pp.~212--240.
+\bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, dans \emph{Werke}, t.~II, Göttingen, 1863, pp.~212--242.
 \bibitem{gupta} S.~Gupta et D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
 \bibitem{kepler} J.~Kepler, \emph{Harmonices mundi libri~V}, Linz, 1619; traduction anglaise par E.~J.~Aiton, A.~M.~Duncan and J.~V.~Field, \emph{The Harmony of the World}, American Philosophical Society, Philadelphia, 1997.
 \bibitem{korchmaros} G.~Korchmáros et T.~Szőnyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
 \bibitem{lehmer} D.~H.~Lehmer, \emph{A note on trigonometric algebraic numbers}, Amer. Math. Monthly \textbf{40} (1933), 165--166.
+\bibitem{maser} C.~F.~Gauss, \emph{Untersuchungen \"uber h\"ohere Arithmetik}, traduction allemande de H.~Maser, Springer, Berlin, 1889.
 \bibitem{vandervelde} S.~Vandervelde, \emph{A clean approach to rational cubic residues}, prépublication, \href{https://arxiv.org/abs/math/0611151}{\NoAutoSpacing arXiv:math/0611151}, 2006.
 \bibitem{watkins} W.~Watkins et J.~Zeitlin, \emph{The minimal polynomial of $\cos(2\pi/n)$}, Amer. Math. Monthly \textbf{100} (1993), 471--474.
 \end{thebibliography}

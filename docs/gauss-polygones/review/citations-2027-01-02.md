@@ -8,6 +8,8 @@
 | drake | arXiv:math/0202115v2, PDF read; Crossref for the journal | Lemma 3.13: x³−x²−2x+1 has a root in GF(p) iff p = 7 or p ≡ ±1 mod 7. |
 | vandervelde | arXiv:math/0611151, PDF read | Corollary 10: t³−7t−7, triple root for q = 7. |
 | freitas | arXiv:2012.12666v2, PDF read; Crossref for the journal | Lemma 2.1: characteristic polynomial ≡ (X−b)^n when p is totally ramified. |
+| maser | Scan of the 1889 printing, pp. 624 and 684 read on the page | Art. 367 unchanged, no note; Dedekind's remark on it without the sentence on the separate leaf. |
+| gauss, p. 242 | Scan of *Werke* II (archive.org, werkecarlf02gausrich), read on the page | Dedekind's remarks on §§ 360 and 367. |
 | cote75 | Facsimile of folder 75, p. 32 (typed announcement of the 1977–78 DEA course); folder 78, p. 49 (cover) | Title, subject and the remark on the centre of a polygon as stated. |
 | emmrich | arXiv:2506.02947v2 (30 September 2025) | P(2) = p is Lemma 6 of v2. The first version said « lemme 13 »: corrected. |
 | euler | Scan of the original printing (archive.org, commentariiacade13impe) | § 42, p. 54 and § 44, p. 56 compared: both equations as quoted. |
