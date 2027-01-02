@@ -40,17 +40,17 @@ variable {α : Type*} [Preorder α] (J : PreorderCoverage α)
 /-- The points of the bridge separate the ideals: every element outside an ideal lies in a
 `J`-prime filter disjoint from it. -/
 def Separates : Prop :=
-  ∀ (I : J.Ideal) (a : α), a ∉ I.1 → ∃ F, IsPrimeFilter J F ∧ a ∈ F ∧ Disjoint I.1 F
+  ∀ (I : J.Ideal) (a : α), a ∉ I.val → ∃ F, IsPrimeFilter J F ∧ a ∈ F ∧ Disjoint I.val F
 
 /-- The points of the bridge that an ideal meets: its open set in the space of points. -/
-def points (I : J.Ideal) : Set {F : Set α // IsPrimeFilter J F} := {F | (I.1 ∩ F.1).Nonempty}
+def points (I : J.Ideal) : Set {F : Set α // IsPrimeFilter J F} := {F | (I.val ∩ F.val).Nonempty}
 
 variable {J}
 
 theorem points_subset_points_iff (hJ : J.Separates) {I I' : J.Ideal} :
     J.points I ⊆ J.points I' ↔ I ≤ I' := by
   refine ⟨fun h => ?_, fun h F ⟨b, hb, hbF⟩ => ⟨b, h hb, hbF⟩⟩
-  change I.1 ⊆ I'.1
+  change I.val ⊆ I'.val
   intro a haI
   by_contra ha
   obtain ⟨F, hF, haF, hdisj⟩ := hJ I' a ha
@@ -73,13 +73,13 @@ section Stone
 
 variable {D : Type*} [DistribLattice D] [OrderBot D]
 
-theorem bot_mem_coherent (I : (coherentCoverage D).Ideal) : ⊥ ∈ I.1 :=
-  I.2.2 ⊥ ∅ ⟨isLowerSet_empty, fun _ h => h.elim, ∅, by simp, by simp⟩ (empty_subset _)
+theorem bot_mem_coherent (I : (coherentCoverage D).Ideal) : ⊥ ∈ I.val :=
+  I.property.2 ⊥ ∅ ⟨isLowerSet_empty, fun _ h => h.elim, ∅, by simp, by simp⟩ (empty_subset _)
 
-theorem sup_mem_coherent (I : (coherentCoverage D).Ideal) {x y : D} (hx : x ∈ I.1)
-    (hy : y ∈ I.1) : x ⊔ y ∈ I.1 := by
+theorem sup_mem_coherent (I : (coherentCoverage D).Ideal) {x y : D} (hx : x ∈ I.val)
+    (hy : y ∈ I.val) : x ⊔ y ∈ I.val := by
   classical
-  refine I.2.2 _ {z | z ≤ x ∨ z ≤ y} ⟨fun z z' hzz' hz => hz.imp hzz'.trans hzz'.trans,
+  refine I.property.2 _ {z | z ≤ x ∨ z ≤ y} ⟨fun z z' hzz' hz => hz.imp hzz'.trans hzz'.trans,
     fun z hz => hz.elim (le_sup_of_le_left ·) (le_sup_of_le_right ·), {x, y}, ?_, ?_⟩ ?_
   · intro z hz
     rcases Finset.mem_insert.1 hz with rfl | hz
@@ -87,12 +87,12 @@ theorem sup_mem_coherent (I : (coherentCoverage D).Ideal) {x y : D} (hx : x ∈ 
     · exact Or.inr (Finset.mem_singleton.1 hz ▸ le_rfl)
   · simp
   · rintro z (hz | hz)
-    · exact I.2.1 hz hx
-    · exact I.2.1 hz hy
+    · exact I.property.1 hz hx
+    · exact I.property.1 hz hy
 
 /-- A coherent ideal is an order ideal. -/
 def toOrderIdeal (I : (coherentCoverage D).Ideal) : Order.Ideal D :=
-  Order.IsIdeal.toIdeal ⟨I.2.1, ⟨⊥, bot_mem_coherent I⟩, fun x hx y hy =>
+  Order.IsIdeal.toIdeal ⟨I.property.1, ⟨⊥, bot_mem_coherent I⟩, fun x hx y hy =>
     ⟨x ⊔ y, sup_mem_coherent I hx hy, le_sup_left, le_sup_right⟩⟩
 
 /-- The complement of a prime ideal is a point of the coherent bridge. -/
@@ -115,7 +115,7 @@ theorem separates_coherentCoverage : (coherentCoverage D).Separates := by
   intro I a ha
   obtain ⟨P, hP, hIP, hdisj⟩ := DistribLattice.prime_ideal_of_disjoint_filter_ideal
     (F := Order.PFilter.principal a) (I := toOrderIdeal I)
-    (Set.disjoint_left.2 fun x hx hxI => ha (I.2.1 (show a ≤ x from hx) hxI))
+    (Set.disjoint_left.2 fun x hx hxI => ha (I.property.1 (show a ≤ x from hx) hxI))
   have haP : a ∉ P := Set.disjoint_left.1 hdisj (show a ≤ a from le_rfl)
   exact ⟨_, isPrimeFilter_compl hP haP, haP,
     Set.disjoint_left.2 fun x hx hxP => hxP (hIP (show x ∈ toOrderIdeal I from hx))⟩
@@ -145,7 +145,7 @@ theorem isPrimeFilter_Ici (a : P) : IsPrimeFilter (trivialCoverage P) (Ici a) wh
 
 /-- For the trivial coverage the principal filters separate the lower sets. -/
 theorem separates_trivialCoverage : (trivialCoverage P).Separates := fun I a ha =>
-  ⟨Ici a, isPrimeFilter_Ici a, le_rfl, Set.disjoint_left.2 fun _ hx hax => ha (I.2.1 hax hx)⟩
+  ⟨Ici a, isPrimeFilter_Ici a, le_rfl, Set.disjoint_left.2 fun _ hx hax => ha (I.property.1 hax hx)⟩
 
 /-- **Alexandrov duality, spatial half**: the lower sets of a partial order are the opens of its
 space of points. -/

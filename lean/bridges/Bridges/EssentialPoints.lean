@@ -203,6 +203,8 @@ theorem karoubiRel_iff_rank_eq {e f : Matrix (Fin n) (Fin n) K} (he : IsIdempote
     let F := Matrix.toLin' f
     have toLin'_mul (A B : Matrix (Fin n) (Fin n) K) :
         Matrix.toLin' (A * B) = Matrix.toLin' A ∘ₗ Matrix.toLin' B := Matrix.mulVecLin_mul A B
+    have toLin'_toMatrix' (g : (Fin n → K) →ₗ[K] Fin n → K) :
+        Matrix.toLin' (LinearMap.toMatrix' g) = g := LinearMap.mulVecLin_toMatrix' g
     have hE : E ∘ₗ E = E := by rw [← toLin'_mul, he.eq]
     have hF : F ∘ₗ F = F := by rw [← toLin'_mul, hf.eq]
     have hr : Module.finrank K (LinearMap.range E) = Module.finrank K (LinearMap.range F) :=
@@ -215,7 +217,7 @@ theorem karoubiRel_iff_rank_eq {e f : Matrix (Fin n) (Fin n) K} (he : IsIdempote
       E.rangeRestrict), LinearMap.toMatrix' ((LinearMap.range E).subtype ∘ₗ
       φ.symm.toLinearMap ∘ₗ F.rangeRestrict), ?_, ?_, ?_, ?_⟩ <;>
     apply Matrix.toLin'.injective <;>
-    simp only [toLin'_mul, Matrix.toLin'_toMatrix'] <;>
+    simp only [toLin'_mul, toLin'_toMatrix'] <;>
     assumption
 
 /-- The diagonal idempotent matrix of rank `r`, with `r` ones on the diagonal. -/
