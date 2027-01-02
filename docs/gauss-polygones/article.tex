@@ -1,7 +1,7 @@
 % Gauss, Werke II, art. 367, and folder 78 of the Grothendieck fonds: the same polynomial. Built with tectonic.
 \documentclass[11pt,a4paper]{amsart}
-\usepackage{iftex}
-\ifXeTeX\usepackage{fontspec}\else\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amssymb,mathtools,tikz}
 \usetikzlibrary{calc}
 \usepackage[margin=2.5cm]{geometry}
@@ -17,7 +17,7 @@
 \newcommand{\SL}{\mathrm{SL}}
 \newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
 \newcommand{\gap}[2]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5fdd016fea92a4dba596c67d67f629f338539b1c/Grothendieck/NumberTheory/#1}{\nolinkurl{#2}}}
-\newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/4ff19c24690570ca76259c2f9aa24bfe0db4b41e/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
+\newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/5ee9dcd1dde66c9135b4fafc04e330760f5605eb/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
 
 \title[Gauss, Grothendieck and the heptagon]{Gauss, Grothendieck and the heptagon:\\ one polynomial modulo $p$}
 \author{Michel Hua}
@@ -114,14 +114,14 @@ Let $p\ne7$, and let $\zeta$ be a primitive seventh root of unity in an algebrai
 
 \section{Grothendieck, folder 78}
 
-Folder~78 of the Montpellier archive, which the archivists call \emph{Poly\-gones réguliers et poly\-nômes cyclo\-tomiques} and date \q{à partir de 1977} \cite{cote78}, studies regular polygons over an arbitrary field. Such a polygon is described by the invariant $\alpha$ of the relation~\eqref{eq:rec}, and page~114 introduces the $\Psi_n$ by formula~\eqref{eq:psi}. The table of page~122 has $U^3+U^2-2U-1$ for $n=7$. Gauss is not named in our transcription of the folder, and nothing there suggests that Grothendieck had article~367 in mind. In all our transcriptions of the archive, his name hardly occurs outside the phrase \q{connexion de Gauss--Manin}.
+Folder~78 of the Montpellier archive, which the archivists call \emph{Poly\-gones r\'eguliers et poly\-n\^omes cyclo\-tomiques} and date \q{à partir de 1977} \cite{cote78}, studies regular polygons over an arbitrary field. Such a polygon is described by the invariant $\alpha$ of the relation~\eqref{eq:rec}, and page~114 introduces the $\Psi_n$ by formula~\eqref{eq:psi}. The table of page~122 has $U^3+U^2-2U-1$ for $n=7$. Gauss is not named in our transcription of the folder, and nothing there suggests that Grothendieck had article~367 in mind. In all our transcriptions of the archive, his name hardly occurs outside the phrase \q{connexion de Gauss--Manin}.
 
 The case that Gauss sets aside is the one treated on pages 123 and~124. Grothendieck writes $n=p^rn'$ with $n'$ prime to~$p$, and obtains\footnote{Lean: \gap{Folder78Cyclotomic.lean\#L69}{Phi_mod_p}, \gap{Folder78Reductions.lean\#L230}{Psi_mod_prime_pow}, \gap{Folder78Reductions.lean\#L269}{Psi_prime_pow_mod}.}
 \begin{equation}\label{eq:123}
 \Phi_n\equiv\Phi_{n'}^{\varphi(p^r)},\qquad
 \Psi_{p^r}\equiv(U-2)^{\varphi(p^r)/2}\pmod p\quad(p^r\ne2).
 \end{equation}
-The first congruence (p.~123) is the analogue, for primitive roots, of Gauss's~\eqref{eq:360}. The second (p.~124), for $p^r=7$, gives $\Psi_7\equiv(U-2)^3$: this is the root missing from article~367, with its multiplicity. When he copies out the case $r=1$ at the foot of page~124, Grothendieck writes $T-1$ for $T-2$; the general formula, a few lines above, is right\footnote{Lean: \gap{Folder78Cyclotomic.lean\#L131}{page124_fails}.}. Page~125 draws the arithmetical consequence: the ring $\Z[U]/(\Psi_p)$ is étale over $\Z$ at the primes other than~$p$, and ramified at~$p$ (this needs $p\ge5$), where there is only \q{une seule racine}\footnote{Lean: \gap{Folder78Reductions.lean\#L355}{page125_etale}, for the first part.}.
+The first congruence (p.~123) is the analogue, for primitive roots, of Gauss's~\eqref{eq:360}. The second (p.~124), for $p^r=7$, gives $\Psi_7\equiv(U-2)^3$: this is the root missing from article~367, with its multiplicity. When he copies out the case $r=1$ at the foot of page~124, Grothendieck writes $T-1$ for $T-2$; the general formula, a few lines above, is right\footnote{Lean: \gap{Folder78Cyclotomic.lean\#L131}{page124_fails}.}. Page~125 draws the arithmetical consequence: the ring $\Z[U]/(\Psi_p)$ is \'etale over $\Z$ at the primes other than~$p$, and ramified at~$p$ (this needs $p\ge5$), where there is only \q{une seule racine}\footnote{Lean: \gap{Folder78Reductions.lean\#L355}{page125_etale}, for the first part.}.
 
 On page~127 he computes a norm,
 \[
@@ -234,12 +234,12 @@ The comparison is ours, and so are Propositions~\ref{prop:seven} and~\ref{prop:s
 The passages of Gauss were compared with two digitised copies of the \emph{Werke}, and pages 95, 99, 100, 114, 122--125 and 127 of folder~78 with the facsimile. The transcription of the folder was made by a language model and has not been checked by a specialist. The question, the proofs, the Lean files and the text were worked out with a language model (Claude, Anthropic) under the author's direction. No specialist has read this note; the independent checks are the Lean proofs, linked at fixed versions, and a computation of $Q\bmod\nu$ and $Q(f)$ for the $59$ pairs $(\nu,e)$ with $\nu\le43$ and $e\le12$. The author received no funding for this work.
 
 \begin{thebibliography}{9}
-\bibitem{cote78} A.~Grothendieck, \emph{[Polygones réguliers et polynômes cyclotomiques]: notes manuscrites}, Grothendieck archive, University of Montpellier, folder (\emph{cote}) 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Page numbers are those of the archive; the file has one cover sheet more.
-\bibitem{emmrich} T.~Emmrich and S.~Kunis, \emph{Real and finite field versions of Chebotarëv's theorem}, preprint, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
+\bibitem{cote78} A.~Grothendieck, \emph{[Polygones r\'eguliers et polyn\^omes cyclotomiques]: notes manuscrites}, Grothendieck archive, University of Montpellier, folder (\emph{cote}) 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Page numbers are those of the archive; the file has one cover sheet more.
+\bibitem{emmrich} T.~Emmrich and S.~Kunis, \emph{Real and finite field versions of Chebotar\"ev's theorem}, preprint, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, in C.~Goldstein, N.~Schappacher and J.~Schwermer (eds.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198.
-\bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, in \emph{Werke}, vol.~II, Göttingen, 1863, pp.~212--240.
+\bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, in \emph{Werke}, vol.~II, G\"ottingen, 1863, pp.~212--240.
 \bibitem{gupta} S.~Gupta and D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
-\bibitem{korchmaros} G.~Korchmáros and T.~Szőnyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
+\bibitem{korchmaros} G.~Korchm\'aros and T.~Sz\H{o}nyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
 \bibitem{lehmer} D.~H.~Lehmer, \emph{A note on trigonometric algebraic numbers}, Amer. Math. Monthly \textbf{40} (1933), 165--166.
 \bibitem{watkins} W.~Watkins and J.~Zeitlin, \emph{The minimal polynomial of $\cos(2\pi/n)$}, Amer. Math. Monthly \textbf{100} (1993), 471--474.
 \end{thebibliography}

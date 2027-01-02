@@ -30,5 +30,5 @@ Working draft by a language model (Claude Opus 5.6), at the author's request. It
 ## Open
 
 - No specialist has read the note.
-- The Lean proofs of Theorem 3 are in a pull request not yet merged; its links are pinned to the commit.
+- Done since: the Lean proofs of Theorem 3 are merged (GaussArchivesProofs, 5ee9dcd), and the links point there.
 - The literature search for Theorem 3 was short.
