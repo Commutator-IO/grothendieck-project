@@ -891,6 +891,8 @@ copyFileSync(resolve(root, 'docs/dagger-automorphisms/article.pdf'), resolve(ser
 // Gauss, Werke II, art. 367, and folder 78: the same polynomial (docs/gauss-polygones/), a draft, with its French version.
 copyFileSync(resolve(root, 'docs/gauss-polygones/article.pdf'), resolve(served, 'grothendieck-gauss-heptagon.pdf'));
 copyFileSync(resolve(root, 'docs/gauss-polygones/note-fr.pdf'), resolve(served, 'grothendieck-gauss-heptagon-fr.pdf'));
+// The context of Vers une géométrie des formes, 1986 (docs/geometrie-formes-context/), a draft.
+copyFileSync(resolve(root, 'docs/geometrie-formes-context/article.pdf'), resolve(served, 'grothendieck-geometrie-formes-context.pdf'));
 // The carbon article (docs/carbon/), a draft: what the project cost in energy and CO2e.
 copyFileSync(resolve(root, 'docs/carbon/article.pdf'), resolve(served, 'grothendieck-carbon.pdf'));
 // The sixth, the statements read in Bourbaki rédactions and proved in Lean (docs/bourbaki-lean/).

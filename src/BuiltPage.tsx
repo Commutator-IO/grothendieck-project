@@ -359,6 +359,14 @@ const DRAFTS: ArticleItem[] = [
       { label: 'Version française', href: '/article/grothendieck-gauss-heptagon-fr.pdf' },
     ],
   },
+  {
+    id: 'article-geometrie-formes-context',
+    title: "Grothendieck's Vers une géométrie des formes (1986): the context of an unfinished manuscript",
+    lang: 'English',
+    what: "Draft, unchecked by a specialist. Between 5 June and 15 July 1986 Grothendieck wrote nearly seven hundred pages trying to found topology on figures instead of points (folders 156-1 to 156-9). The article places them in his work: the tame topology of folders 120 and 121, the stratified spaces of the early 1980s, the Esquisse, and the letters of the summer of 1986, in which he says he means to publish the text. It explains three results of the first chapter (a segment is a dense, locally directed partial order; linear forms once a sixth axiom is added; graphs), the orientation theorem refuted in Lean by a Möbius band, and answers the questions readers ask. No priority is claimed. Produced with AI assistance.",
+    pdf: '/article/grothendieck-geometrie-formes-context.pdf',
+    src: 'docs/geometrie-formes-context/article.tex',
+  },
 ];
 
 /** Our pull requests to LeanPool/lean-pool whose results the proofs of a folder, of the Buffalo lectures (source), or of Pursuing Stacks (no folder), rest on. */

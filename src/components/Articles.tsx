@@ -38,6 +38,7 @@ export const STARS: Record<string, 1 | 2 | 3> = {
   'article-surf': 2,
   'article-dagger-automorphisms': 1,
   'article-gauss-heptagon': 1,
+  'article-geometrie-formes-context': 1,
   'article-bucur': 1,
   'article-motives-conjectures': 2,
   'article-homotopy-hypothesis': 2,

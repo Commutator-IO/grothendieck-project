@@ -1,0 +1,258 @@
+% The context of Grothendieck's unfinished manuscript "Vers une géométrie des formes" (1986). Built with tectonic.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tikz}
+\usepackage[hmargin=2.3cm,vmargin=1.9cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\fr}[1]{\textit{#1}}
+\newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
+\newcommand{\cote}[1]{folder~#1}
+\newcommand{\gap}[3]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/0a1384cf2d940db5f4f78782ef277e4a6a30aa8a/Grothendieck/Order/#1.lean\#L#2}{\nolinkurl{#3}}}
+
+\title[Context of \emph{Vers une géométrie des formes}]{Grothendieck's \emph{Vers une géométrie des formes} (1986):\\ the context of an unfinished manuscript}
+\author{Michel Hua}
+\address{Independent researcher, Paris, France}
+\email{michel@commutator.io}
+\thanks{ORCID 0009-0002-8304-0683.}
+\date{2 January 2027}
+\subjclass[2020]{Primary 01A60; Secondary 06A06, 54A05, 03C64}
+\keywords{Grothendieck archive, tame topology, pointless topology, partially ordered sets, o-minimal structures}
+
+\setlength{\emergencystretch}{1em}\raggedbottom\vfuzz=3pt
+\begin{document}
+
+\begin{abstract}
+Between 5 June and 15 July 1986 Grothendieck wrote nearly seven hundred pages of notes titled \emph{Vers une géométrie des formes (topologiques)}, now folders 156-1 to 156-9 of his fonds at the University of Montpellier. They try to found topology on figures and their incidences instead of points and open sets, and they break off at the start of a tenth chapter. This paper places them in his work: the axiomatics of a tame topology in folders 120 and 121 (from 1973--1974), the stratified spaces of the early 1980s, the \emph{Esquisse d'un programme} of 1984, and the letters of the summer of 1986, in which he says he means to publish the text. It then explains three results of the first chapter, written on 5--7 June: a segment is the same thing as a dense, locally directed partial order; the linear one-dimensional forms are certain partial orders, once a sixth axiom is added; and when no segment can be divided, a form is a graph. The statements and their status are those of the edition's register, where most are checked in Lean. We end with the questions readers ask most often about these notes, and what the sources allow us to answer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Grothendieck fonds of the University of Montpellier \cite{montpellier} keeps, under the shelfmarks 156-1 to 156-9, nine folders of handwritten notes dated by his own hand from 5 June to 15 July 1986. Their common title is \emph{Vers une géométrie des formes (topologiques)}. No part of them has been published. They are known mostly through three letters of the same summer, which Scharlau and Cruz Morales report \cite{scharlau,cruzmorales}, and through one page reproduced by Scharlau.
+
+The edition of the fonds in which this paper is written \cite{edition} has transcribed the nine folders, given them a modern reading, and kept a register of their 252 labelled statements. Of these, 182 are proved in Lean as the reading states them, 36 are proved after a correction, 10 are refuted by a counterexample in Lean, 3 are proved in part and 21 are left out with a reason \cite{register}. The Lean files are in a public repository \cite{gap}. The transcriptions are not reproduced here: the rights belong to the holder of the rights, and we quote only a few words at a time. What follows is in our words, with the folder and the page.
+
+The paper has two aims. The first is historical (\S\S\ref{s:weeks}--\ref{s:letters}): to say where these notes come from, how they were written, and what he meant to do with them. The second is mathematical (\S\ref{s:three}): to explain the ideas of three results of the first chapter, which are short, correct after small repairs, and give the flavour of the whole. Section~\ref{s:questions} answers, as far as the sources allow, the questions that readers of the edition have asked.
+
+\section{Six weeks of June and July 1986}\label{s:weeks}
+
+Table~\ref{tab:cal} gives the nine folders with the dates he wrote on the sheets and their length. The dating is his own, often to the day; the inventory's dates agree with it for the first five folders.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Folder & Chapter & Dates (1986) & Pages\\
+\midrule
+156-1 & I. Segments and \fr{lieux} & 5--7 June & 26\\
+156-2 & II. \fr{Failles}, \fr{lieux} and \fr{rives} & 6--7 June & 18\\
+156-3 & III. \fr{Tronçons} and cuts & 8--9 June & 40\\
+156-4 & IV. \emph{Analysis situs}, first version & 10--14 June & 88\\
+156-5 & V. \fr{Algèbre des figures} & 14--18 June & 48\\
+156-6 & VI. \emph{Analysis situs}, second version & 18--22 June & 93\\
+156-7 & VII. \emph{Analysis situs}, third version & 23--26 June & 113\\
+156-8 & VIII. \emph{Analysis situs}, fourth version & 26 June -- 4 July & 126\\
+156-9 & IX and IX bis. \fr{Ateliers}, \fr{spatios} & 5--15 July & 139\\
+\bottomrule
+\end{tabular}
+\caption{The nine folders of \emph{Vers une géométrie des formes}. Dates as written on the sheets.}\label{tab:cal}
+\end{table}
+
+That is 691 pages in forty-one days, about seventeen a day; on 8 June he wrote twenty. The rhythm is that of the long manuscripts of the same years, but the manner is not that of \emph{Récoltes et semailles}: these are working notes, with statements, proofs, counterexamples and crossings-out, and they address no reader.
+
+\subsection*{Restarts}
+He keeps what he abandons. On 5 June he begins the axioms of a one-dimensional form three times in five pages: pages~1--2 are struck through with one long stroke, pages 3--4 give a second attempt, and page~5 a \q{nouvelle mouture} that runs to the end of the folder (156-1, pp.~1--5). Chapters IV, VI, VII and VIII are four successive versions of the same \emph{Analysis situs}, 420 pages in twenty-five days. They do not replace one another: each receives a chapter number, and chapter V, on another subject, sits between the first two. Their axioms change meaning from one version to the next; the register compares them theorem by theorem \cite[versions.md]{register}. Judgements on his own work are short and frequent, such as \q{Faux\,! idiot\,!} on 6 June (156-2, p.~10).
+
+\subsection*{Cross-references}
+He reads back while he writes. In chapter V, dated 14 June, two margins send the reader to \q{GF VIII} pages 37 and 44--45 (156-5, pp.~1 and~3). Chapter VIII reached those pages at the end of June, two weeks later. One of the two margins is in another ink. These are notes of rereading, added to earlier chapters as the later ones were written.
+
+\subsection*{The end}
+The last folder, 156-9, ends on 15 July at the start of a further chapter, with no conclusion. Nothing in the nine folders says that the work is over.
+
+\section{Before 1986: folders 120 and 121, and the stratified spaces}\label{s:before}
+
+The problem of 1986 is older than 1986. The \emph{Esquisse d'un programme} of 1984 asks for a \q{topologie modérée}, a tame topology: general topology admits spaces no geometer draws, such as a curve filling a square or a dense set with dense complement, and one would rather have a theory in which such objects cannot occur and the finiteness theorems of geometry hold \cite{esquisse}. The fonds keeps several earlier attempts at this programme.
+
+\subsection*{Folder 120 (from 1973)}
+Folder 120, \q{Topologie modérée}, dated by the inventory from 1973 onward, has twenty-four pages, a single draft in six numbered sections \cite[120]{edition}. It starts from a set $R$, the line thought of abstractly, and for each $n$ a family of subsets of $R^n$ declared tame. The axioms say only what one may do with them: permute or repeat coordinates, project, cut by a condition, take products. From these rules he builds a category of tame spaces with products and finite limits, and spends most of the folder on gluing: when can two tame spaces be glued along a common part inside some $R^n$? He gives a criterion and two axioms that make it work: every tame subset is a level set of finitely many tame functions, and every tame function on a subset extends to the whole space. The last page, marked \q{À prouver}, is a programme: over a tame base, a tame map should be a product, piece by piece, outside a thin part. The flyleaf carries, in pencil, \q{Autour de l'Éloge}.
+
+Read today, these pages are close to what model theory named, a few years later, o-minimal structures: a structure on $R$ is o-minimal when the definable subsets of $R$ are finite unions of points and intervals, and the definable sets of all $R^n$ then have the finiteness properties he wanted \cite{pillaysteinhorn,vandendries}. The last page of folder 120 is, in that setting, Hardt's triviality theorem \cite{hardt}. Van den Dries's book of 1998 is titled \emph{Tame topology and o-minimal structures}, with the words of the \emph{Esquisse} \cite{vandendries}.
+
+\subsection*{Folder 121 (1974)}
+Folder 121, also titled \q{Topologie modérée}, is dated 1974 by the inventory, from a letter we did not find in it. Its seventy-two pages are drafts, not a text, and attack the question from three sides \cite[121]{edition}. Pages 3--23 are set-theoretic: a Boolean algebra of admissible subsets, stable under closure, in which the boundary of an admissible set is thin and boundaries of boundaries cannot be nested indefinitely; he proves that every such figure then has a decomposition into cells, with a coarsest one. Pages 25--51 are geometric: two points have the same singularity if the figure looks the same around both, and grouping points of the same kind should give a canonical decomposition; he conjectures it for a space and for a map. Pages 29--36 are working notes that refer twice to an earlier letter to A'Campo, which is not in the folder, and propose a conjectural construction of the canonical decomposition of a proper map. Pages 53--72 are categorical: instead of saying which subsets are admissible, one says which operations are (products, projections, images), and looks for a few axioms that rebuild everything from the interval $[0,1]$, its points, the mean $(x+y)/2$ and the product $xy$.
+
+These are the objects of stratification theory: decompositions satisfying the frontier condition, topological equisingularity, the canonical stratification of a map, which Thom and Mather had studied and which Hardt's theorem later settled in the semialgebraic case \cite{hardt}. The survey by A'Campo, Ji and Papadopoulos discusses the programme of tame topology as the \emph{Esquisse} states it \cite{acampo}.
+
+\subsection*{1981--1984}
+Between these folders and 1986 the fonds and his letters show the programme continuing in other forms \cite{edition}. Folder 150 (December 1981 -- January 1982) \q{unfolds} stratified spaces into tubes that are glued together; folder 151 states a gluing theorem for tubes without proof; folders 80 and 154 study systems of pseudo-lines and their unfolding surface. In letters to Illusie of April 1982 and January 1983 he counts the foundations of tame topology among the roads to motives, and calls the standard dévissage of stratified spaces a task for a tame topology \q{qui reste à développer} \cite{illusie}. On 13 April 1983, according to Scharlau, he suggested to Mebkhout that he work on a geometric topology of forms \cite[ch.~22--23]{scharlau}. The \emph{Esquisse} of January 1984 then gives the programme its public form \cite{esquisse}.
+
+\subsection*{What changes in 1986}
+Folders 120 and 121 restrict general topology: they keep the line $R$, the spaces $R^n$ and their points, and choose which subsets are admitted. The notes of 1986 take another road. They give up $R$, the spaces $R^n$, and even points as primitive data. The primitive objects are \emph{figures}, pieces of a shape, with two gestures: take a sub-figure, and cut a figure into finer pieces. Points come back at the end, as the \fr{lieux}, figures that no refinement makes finer. This is what the letters of the summer call a topology \q{without points}, and what he distinguishes from the tame spaces of the \emph{Esquisse}. The language stays that of algebraic geometry, which speaks of specialisation and of constructible parts (156-5, p.~5), and chapter VI compares the figures to a generating family of a topos (156-6, p.~1).
+
+\section{The letters of the summer of 1986}\label{s:letters}
+
+Four letters of the summer speak of the notes. We know them from Scharlau's biography and from Cruz Morales's study, which cite them \cite{scharlau,cruzmorales}; we have not seen them.
+
+\begin{itemize}
+\item On 17 June, to Ronald Brown, he speaks of another approach to topology and to shape, distinct from topological spaces, from topoi and from the tame spaces of the \emph{Esquisse} \cite{cruzmorales}.
+\item On 4 July, to Tsuji, he writes that for nearly a month he has been working on new foundations of topology, in a spirit very different from that of general topology, that he would like to call geometry of forms or \emph{analysis situs}, and that this may well be \q{le premier texte mathématique que je publierai} since he left in 1970 \cite{cruzmorales}. He meant these pages for publication.
+\item On 9 July, to Jun-ichi Yamashita, during chapter IX, he says that he has been writing for a month foundations of topology that start from figures rather than points, a topology without points distinct from the tame topology of the \emph{Esquisse}. The same letter says that space-time is probably finite, the mathematical continuum being only a \q{convenient fiction}, as Riemann would have said \cite[ch.~22--23]{scharlau}.
+\item On 16 September, again to Yamashita, the (mistaken) announcement of a proof of the Poincaré conjecture seemed to him timely: it would justify a definition of \q{regular figure}, a combinatorial substitute for the notion of manifold \cite{cruzmorales}.
+\end{itemize}
+
+Two things follow. He thought of the notes as a text to be published, the first since 1970. And in September, two months after the last page, he still thought of their central notion.
+
+\section{Three results of the first chapter}\label{s:three}
+
+The first chapter (156-1, 5--7 June) treats dimension one. The data are a set $\mathcal L$ of \fr{lieux} (places, or points) and a set $S$ of \fr{segments}; each segment $I$ has a set of lieux, written $I$ again, and a pair $\partial I\subset I$ of two distinct lieux, its extremities. The interior is $I^\circ=I\smallsetminus\partial I$. Nothing says that a segment is an interval of the rational or real line: that is what the chapter tries to prove.
+
+\subsection{The axioms}
+After two false starts he keeps five axioms (pp.~5--8) and a filtering condition written in the margin of page~6. In our words:
+\begin{itemize}
+\item[F1] (division) if $\partial I=\{x,y\}$ and $z\in I\smallsetminus\{x\}$, there is exactly one segment $I_{x,z}\subset I$ with extremities $x,z$;
+\item[F2] (decomposition) a segment inside a segment with interior lieux has interior lieux; and if $z\in I^\circ$, then $I_{x,z}\cap I_{y,z}=\{z\}$, and every segment inside $I$ with extremity $z$ lies in $I_{x,z}$ or in $I_{y,z}$;
+\item[F3] (branches) two segments with a common extremity $x$ either begin with a common piece $I_{x,u}=J_{x,u}$, or have initial pieces that meet only in $x$; and the initial pieces of one segment at $x$ form a decreasing directed family;
+\item[F4] (gluing) if $I'\cap I''=\{z\}$ with $z$ a common extremity that is interior to some segment, there is exactly one segment with the two other extremities that contains $I'\cup I''$;
+\item[F5] a lieu interior to some segment has exactly two branches.
+\end{itemize}
+Two segments from $x$ define the same \emph{branch} at $x$ if they begin with a common piece; F3 makes this an equivalence relation. The page asks in F2 that every segment have interior lieux; we follow the modern reading, which asks it only inside a segment that has them, so that graphs remain models (\S\ref{ss:graphs}). F4 does not say that $I=I'\cup I''$, and the page warns against believing it: this is the first sign that a segment need not be totally ordered.
+
+\subsection{A segment is a partial order}
+Fix a segment $I$ and one of its extremities $x_0$. For $a,b\in I$ put $a\preccurlyeq b$ if $a=b$, or $a=x_0$, or $a$ lies on the segment $I_{x_0,b}$. This is the order of page~11. To state the result we need two words.
+
+\begin{definition}
+A partial order $E$ is \emph{dense} if $a<b$ implies $a<c<b$ for some $c$. It is \emph{locally directed upward} if, whenever $a<b$ and $a<c$, there is $w$ with $a<w\le b$ and $w\le c$; \emph{locally directed downward} is the dual condition.
+\end{definition}
+
+\begin{theorem}[156-1, pp.~10--13 and~20]\label{th:segment}
+For the order $\preccurlyeq$ defined from $x_0$, the segment $I$ has least element $x_0$ and greatest element the other extremity; the order is dense and locally directed in both directions; and the segments contained in $I$ are exactly the intervals $[a,b]=\{c: a\preccurlyeq c\preccurlyeq b\}$ with $a\prec b$. Conversely, let $E$ be a dense partial order, locally directed in both directions. Take the elements of $E$ as lieux, the intervals $[a,b]$, $a<b$, as segments, with extremities $a$ and $b$. Then F1 to F5 hold, and the lieux interior to some segment are the elements that are neither maximal nor minimal.
+\end{theorem}
+
+\emph{The idea.} Everything rests on F1: the sub-segments from $x_0$ are indexed by their other extremity, and they are nested, $I_{x_0,a}\subset I_{x_0,b}$ when $a\in I_{x_0,b}$; this gives transitivity. Antisymmetry holds because a segment is determined by its set of lieux, a consequence of F1 and F2: if $a\in I_{x_0,b}$ and $b\in I_{x_0,a}$, the two sub-segments have the same lieux, hence the same extremities. Density comes from F2~a), which makes every sub-segment divisible again. Local directedness is exactly the filtering condition of F3: two segments leaving $a$ upward share an initial piece, whose far end is the $w$ of the definition. Finally F4 shows that every interval is a segment: glue $[x_0,a]$ and $[a,b]$ at $a$. For the converse, a segment is determined by its extremities, since the smaller one is the least element of the interval; each axiom then becomes a statement about intervals, and local directedness supplies F3 and F5.
+
+The forward direction uses F1, F2, F4 and the filtering condition only; F3 proper and F5 are not needed. Both directions are proved in Lean (\gap{Folder156_1}{474}{Data.SegModel.biorder}, \gap{Folder156_1}{587}{intervals_axioms}, \gap{Folder156_1}{698}{intervals_segModel}) \cite[1.5]{register}.
+
+\begin{example}[the modern reading]\label{ex:diamond}
+The order need not be total. On $\Q^2$ put $p<q$ when $|q_2-p_2|<q_1-p_1$, so that the points above $p$ fill an open right-angled quarter-plane opening to the right. The interval from $(0,0)$ to $(2,0)$ is a square standing on a vertex. It is dense and locally directed (if $p<q$ and $p<q'$, the point $p+(\varepsilon,0)$ works for small $\varepsilon>0$), so by Theorem~\ref{th:segment} it is a segment. The lieux $(1,\tfrac12)$ and $(1,-\tfrac12)$ are interior and not comparable: no segment has them as extremities. Here F4 is visible: if $x_0<z<x_1$, then $[x_0,z]\cup[z,x_1]$ is the set of lieux comparable to~$z$, a thin cross, not the whole square. Lean: \gap{Folder156_1}{850}{Diamond.example_segModel}.
+\end{example}
+
+So F1--F5 describe a one-dimensional shape only through its segments, and a segment may be \q{thick}. The axioms of betweenness of Pasch and Hilbert characterise intervals of a total order; a dense, locally directed order that is not total does not seem to have a name. The chapter does not assume the order total.
+
+\subsection{Orientation, and a counterexample}
+Call a model \emph{regular} if every lieu is interior to some segment, and \emph{connected} if any two lieux are joined by a chain of segments. On pages 15--17 he wants to orient a connected regular model: each segment has two extremities and each lieu two branches, and all these two-element sets should be identified with one two-element set of orientations, by the relation generated by \q{the least end of a segment corresponds to the least end of a smaller one} and \q{the origin of a segment corresponds to the branch it defines there}. He calls it immediate that the relation has at most two classes, does not check that it has two, and adds that otherwise \q{il faudrait le mettre en axiome}.
+
+The bound \q{at most two} is proved in Lean, with a proof of the edition, (\gap{Folder156_1Orientation}{449}{classes_le_two}), and the theorem holds for the models of Theorem~\ref{th:segment} coming from a connected order (\gap{Folder156_1Orientation}{585}{theorem16_intervals}). It fails in general. Take the strip $|t|<\tfrac14$ in $\Q^2$ with the order of Example~\ref{ex:diamond}, and identify $(t,y)$ with $(-t,y+1)$, a map that reverses the order. The quotient, a Möbius band with a Lorentzian order, satisfies F1--F5, is regular and connected, and the two extremities of one segment fall in the same class (\gap{Folder156_1Moebius}{824}{Moebius.not_theorem16}) \cite[1.6]{register}. He was right to be cautious: orientability is an axiom, not a theorem.
+
+\subsection{Linear forms}\label{ss:linear}
+Suppose the model oriented. Write $x\prec y$ if some segment goes from $x$ to $y$. On a circle this relation is not transitive; he calls the model \emph{linear} when it is. For a linear model he claims on pages 18--20 that the order is directed and that the segments are exactly the intervals, under F1--F5. His own example on page~21 shows that this cannot be proved from these axioms, which are local.
+
+\begin{example}[156-1, p.~21]\label{ex:fork}
+Take the negative rationals $E_0$ and two copies $E_1,E_2$ of the positive rationals; order each piece as usual and put every element of $E_0$ below every element of $E_1$ and of $E_2$. The resulting order is dense, locally directed, connected, without greatest or least element. By Theorem~\ref{th:segment} it is a regular, connected, oriented, linear model. But an element of $E_1$ and an element of $E_2$ have no common upper bound. The line forks, and no lieu marks the fork, since the fork happens \q{between} lieux.
+\end{example}
+
+On page~22 he adds an axiom that forbids this. In the form of the consequence he draws from it on the same page:
+\begin{itemize}
+\item[F6] if two segments $I,J$ with a common extremity $x$ define the same branch at $x$, some segment with extremity $x$ contains $I\cup J$.
+\end{itemize}
+F3 says that the germs of one segment at $x$ form a decreasing directed family; F6 says that the segments leaving $x$ in one branch form an increasing directed family. A model satisfying F1--F6 is a \fr{réseau} (p.~23). With F6, a dense locally directed order gives a réseau exactly when it also satisfies the relative condition: $u<v$ and $u<w$ imply $v,w\le k$ for some $k$, and dually. This completes a \q{V} into a diamond. Then:
+
+\begin{theorem}[156-1, pp.~17--22, with F6]\label{th:linear}
+In a regular, connected, oriented and linear réseau, the segments are exactly the intervals $[x,y]$, $x<y$, from $x$ to $y$; the order is dense, locally directed and relatively directed in both directions, and any two lieux have a common strict upper bound and a common strict lower bound. Conversely every nonempty connected order with these properties and without greatest or least element defines such a réseau, and every such réseau arises in this way from exactly one order.
+\end{theorem}
+
+\emph{The idea.} A lemma of page~25 does the work: in a réseau, two segments with the same extremities that define the same branch at one of them are equal, because F6 puts both inside one segment from $x$, and F1 allows only one sub-segment with given extremities. If $x<z<y$, glue a segment from $x$ to $z$ and one from $z$ to $y$ by F4; the result goes from $x$ to $y$ and leaves $x$ in the same branch as any segment $I$ from $x$ to $y$, so it equals $I$ and $z\in I$. Hence $I=[x,y]$, and the structure is read off the order. Global directedness then follows from the relative condition along a chain $x=x_0\ge y_0\le x_1\ge\cdots\le x_n=y$: the relation \q{having a common upper bound} is transitive. The converse orients each interval from its least element.
+
+This is the statement of pages 18 and 20 with F6 added; as the page states it, under F1--F5 alone, Example~\ref{ex:fork} refutes it. It is not in the Lean files; the register lists pages 18--22 among those not formalised \cite[\S3]{register}. What it says is simple: a one-dimensional, everywhere regular, oriented shape without loops is an order that looks like the rational line locally, is directed globally, and may still be thick.
+
+\subsection{Graphs}\label{ss:graphs}
+At the other extreme, suppose that no segment has interior lieux. Then F2, F4 and F5, which concern interior or regular lieux, say nothing, F1 says only $I_{x,y}=I$, and F3 and F6 hold because two distinct segments from $x$ meet only in $x$.
+
+\begin{proposition}[156-1, p.~24]\label{pr:graphs}
+To give a réseau in which no segment has interior lieux, on a set $\mathcal L$, is to give a set of two-element subsets of $\mathcal L$, that is, a simple graph with vertex set $\mathcal L$. The number of branches at a lieu is its number of edges.
+\end{proposition}
+
+With F2 as the page states it, every segment has interior lieux and this case is excluded; the proposition needs the weaker form of F2 used above. In the modern reading, a graph with loops or multiple edges also becomes a réseau by replacing each edge with a copy of the rational interval $[0,1]$; its vertices are then the singular lieux, and its regular lieux have two branches. So the réseaux contain both the rational line and the graphs, and the singular lieux of a réseau play the role of vertices. The chapter stops on page~26 in the middle of the case of two segments with the same extremities, a circle in two halves, which is as on a circle cut into two arcs.
+
+\subsection{After the first chapter}
+The later chapters raise the dimension. Chapter II cuts a band by curves; chapter III, where \q{modéré} becomes a technical term, describes a form by cuts. From chapter IV the primitive objects are figures, with a relation of sub-figure and a relation of refinement; chapter VIII calls the structure a \fr{magasin} and gives it four axioms (156-8, p.~7). Its Proposition~4 (p.~12) is a gluing statement of sheaf type: refinements of the pieces of a figure that agree on overlaps glue to a unique refinement of the whole. It is proved in Lean from the four axioms alone (\gap{Folder156_8Figures}{397}{raff_glue}). The last chapters define the support of a set of strata by double negation; the supports form a structure he calls a \fr{spatios}. A characterisation of a class of his \fr{ateliers} (chapter VI onward) has been announced by Alderliefste \cite{alderliefste}.
+
+\section{Questions readers ask}\label{s:questions}
+
+\subsection*{Did he mean to publish it?}
+Yes, at least on 4 July 1986, by his letter to Tsuji (\S\ref{s:letters}). The notes themselves are not a text ready for print: they restart, contradict themselves and stop.
+
+\subsection*{Why does it stop?}
+We do not know. The last folder ends on 15 July 1986 at the start of a new chapter. The letter of 16 September still speaks of regular figures. We have found no statement of his on why the notes stop, and we do not guess.
+
+\subsection*{Is this the tame topology of the \emph{Esquisse}?}
+He says not: the letters of 17 June and 9 July distinguish the new approach from the tame spaces of the \emph{Esquisse}. The problem is the same, a topology without monsters, but folders 120 and 121 and the \emph{Esquisse} restrict the subsets of $R^n$, while the notes of 1986 remove $R^n$ and points altogether. The later theory of o-minimal structures continues the first approach, not the second.
+
+\subsection*{Is it pointless topology in the sense of locales?}
+Not in the usual sense. Locales replace a space by its lattice of open sets \cite{johnstone}; here the primitive objects are pieces of a shape and the operations of taking a sub-piece and refining, and finiteness is part of the intent. What they share is the idea that points are derived, not given. The comparison of figures with a generating family of a topos (156-6, p.~1) shows that he had topoi in mind.
+
+\subsection*{Is the mathematics correct?}
+Mostly, after repairs. The first chapter illustrates the balance: Theorem~\ref{th:segment} is right as he states it; Theorem~\ref{th:linear} needs the axiom F6 that he added himself two pages later; the orientation theorem is false, as he half suspected. Over the nine folders, 10 of the 252 statements are refuted in Lean and 36 are proved after a correction \cite{register}. These are first drafts.
+
+\subsection*{Has anyone continued it?}
+Cruz Morales has studied the project from the letters, historically and philosophically, and regards it as open \cite{cruzmorales}. Several later theories meet its ideas without continuing it: finite and finitary models of space \cite{sorkin}, posets and regular CW complexes \cite{bjorner}, the o-minimal structures for the earlier programme.
+
+\subsection*{What about the finite space-time?}
+The letter of 9 July treats the continuum as a convenient fiction and space-time as probably finite \cite{scharlau}. The notes take no position on physics, but their structures do not need the real numbers, and finite models are allowed. This fits the letter; it does not prove a link.
+
+\subsection*{Where can one read it?}
+The facsimiles are on the site of the University of Montpellier \cite{montpellier}. The edition's register gives each labelled statement in English with its page and status \cite{register}, and the Lean files are public \cite{gap}. The transcriptions are not published, pending the agreement of the holder of the rights.
+
+\section{Limits}
+
+The letters are known at second hand, through \cite{scharlau} and \cite{cruzmorales}. The transcriptions of the notes are machine readings, not checked throughout by a person; the statements above were read against the pages only where the register says so. Theorem~\ref{th:linear} and Proposition~\ref{pr:graphs} are not formalised. The dates of folders 120 and 121 are those of the inventory, and the letter of 1974 attached to folder 121 was not found in it. We make no claim of priority: that a notion \q{does not seem to have a name} means only that we did not find one in the sources we searched.
+
+\subsection*{Use of AI}
+This paper was drafted with Claude (Anthropic), from the edition's transcriptions, modern readings and register, which were themselves produced with Claude and checked in Lean where stated. The author read and checked the text and is responsible for it.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{acampo} N.~A'Campo, L.~Ji, A.~Papadopoulos, On Grothendieck's tame topology, in \emph{Handbook of Teichmüller Theory}~VI, European Mathematical Society, 2016; \href{https://arxiv.org/abs/1603.03016}{arXiv:1603.03016}.
+
+\bibitem{alderliefste} Alderliefste, Grothendieck's prime carrier ateliers are exactly the atlases of admissible set figures that contain their principal subfigures, Hexagon preprint \href{https://hexagonmath.org/2612.02941v1}{2612.02941v1}, 2026.
+
+\bibitem{bjorner} A.~Björner, Posets, regular CW complexes and Bruhat order, \emph{European J. Combin.} 5 (1984), 7--16, \href{https://doi.org/10.1016/S0195-6698(84)80012-8}{doi:10.1016/S0195-6698(84)80012-8}.
+
+\bibitem{cruzmorales} J.~A.~Cruz Morales, The notion of space in Grothendieck: from schemes to a geometry of forms, in B.~Sriraman (ed.), \emph{Handbook of the History and Philosophy of Mathematical Practice}, Springer, 2024; \href{https://arxiv.org/abs/2105.08799}{arXiv:2105.08799}.
+
+\bibitem{edition} Grothendieck archives edition, transcriptions and modern readings of folders 120, 121, 150, 151, 154 and 156-1 to 156-9, \url{https://grothendieck.commutator.io}.
+
+\bibitem{esquisse} A.~Grothendieck, Esquisse d'un programme (1984), in L.~Schneps, P.~Lochak (eds.), \emph{Geometric Galois Actions}~1, London Math. Soc. Lecture Note Ser.~242, Cambridge University Press, 1997, 5--48.
+
+\bibitem{gap} GrothendieckArchivesProofs, Lean files of the edition, commit \texttt{0a1384cf}, \url{https://github.com/Commutator-IO/GrothendieckArchivesProofs}.
+
+\bibitem{hardt} R.~M.~Hardt, Semi-algebraic local-triviality in semi-algebraic mappings, \emph{Amer. J. Math.} 102 (1980), no.~2, 291ff., \href{https://doi.org/10.2307/2374240}{doi:10.2307/2374240}.
+
+\bibitem{illusie} Letters of A.~Grothendieck to L.~Illusie, 3 April 1982 and 8 and 25 January 1983, IHÉS, fonds Grothendieck--Illusie, 1ILL31, 1ILL34, 1ILL35.
+
+\bibitem{johnstone} P.~T.~Johnstone, The point of pointless topology, \emph{Bull. Amer. Math. Soc.} 8 (1983), 41--53, \href{https://doi.org/10.1090/S0273-0979-1983-15080-2}{doi:10.1090/S0273-0979-1983-15080-2}.
+
+\bibitem{montpellier} Université de Montpellier, Archives Grothendieck, \url{https://grothendieck.umontpellier.fr/}, folders 120, 121 and 156-1 to 156-9.
+
+\bibitem{pillaysteinhorn} A.~Pillay, C.~Steinhorn, Definable sets in ordered structures~I, \emph{Trans. Amer. Math. Soc.} 295 (1986), 565--592, \href{https://doi.org/10.1090/S0002-9947-1986-0833697-X}{doi:10.1090/S0002-9947-1986-0833697-X}.
+
+\bibitem{register} \emph{Vers une géométrie des formes}: register of the labelled statements, \url{https://github.com/Commutator-IO/grothendieck-project/tree/main/docs/registers/geometrie-des-formes}; chapter~I in \texttt{chapter-1-segments.md}.
+
+\bibitem{scharlau} W.~Scharlau, \emph{Who is Alexander Grothendieck? Anarchy, Mathematics, Spirituality, Solitude}, Part~3: \emph{Spirituality}, transl. M.~Schneps, Grothendieck Circle, online, chapters 22 and 23.
+
+\bibitem{sorkin} R.~D.~Sorkin, Finitary substitute for continuous topology, \emph{Internat. J. Theoret. Phys.} 30 (1991), 923--947, \href{https://doi.org/10.1007/BF00673986}{doi:10.1007/BF00673986}.
+
+\bibitem{vandendries} L.~van den Dries, \emph{Tame Topology and o-minimal Structures}, London Math. Soc. Lecture Note Ser.~248, Cambridge University Press, 1998.
+
+\end{thebibliography}
+\end{document}
