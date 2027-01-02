@@ -81,7 +81,7 @@ $p \bmod 7$ & 2 & 3 & 5 & \textbf{0} & 4 & 6 & 3 & 5 & 2 & 1
 
 \section{Gauss, article 367}
 
-Gauss traite la question dans un texte qu'il n'a pas publié, imprimé en 1863 au tome~II des \emph{Werke} \cite{gauss} et étudié par Frei \cite{frei}. Ses articles sont numérotés de 330 à 375 ; les numéros cités plus bas sont toujours ceux de ce texte, et non ceux des \emph{Disquisitiones} de 1801, qui les recoupent en partie. Il y transporte aux congruences la théorie des périodes de sa septième section. Si $\nu$ est premier et $\nu-1=ef$, les racines $\nu$-ièmes de l'unité autres que~$1$ se répartissent en $e$ \emph{périodes} de $f$ termes, qui sont les racines d'une équation $Q=0$ de degré~$e$ à coefficients entiers. Ses arguments donnent le critère suivant, pour $p$ premier, $p\ne\nu$ : la congruence $Q\equiv0\pmod p$ a toutes ses racines dans $\F_p$ si et seulement si $p$ est un résidu de puissance $e$-ième modulo~$\nu$\footnote{Lean : \gau{486}{splits_iff}. Gauss énonce les cas $e=2$ et $e=3$, et dit que les autres se traitent de même.}.
+Gauss traite la question dans un texte qu'il n'a pas publié, imprimé en 1863 au tome~II des \emph{Werke} \cite{gauss} et étudié par Frei \cite{frei}, qui y lit le début d'une théorie des corps de fonctions sur un corps fini. Ses articles sont numérotés de 330 à 375 ; les numéros cités plus bas sont toujours ceux de ce texte, et non ceux des \emph{Disquisitiones} de 1801, qui les recoupent en partie. Il y transporte aux congruences la théorie des périodes de sa septième section. Si $\nu$ est premier et $\nu-1=ef$, les racines $\nu$-ièmes de l'unité autres que~$1$ se répartissent en $e$ \emph{périodes} de $f$ termes, qui sont les racines d'une équation $Q=0$ de degré~$e$ à coefficients entiers. Ses arguments donnent le critère suivant, pour $p$ premier, $p\ne\nu$ : la congruence $Q\equiv0\pmod p$ a toutes ses racines dans $\F_p$ si et seulement si $p$ est un résidu de puissance $e$-ième modulo~$\nu$\footnote{Lean : \gau{486}{splits_iff}. Gauss énonce les cas $e=2$ et $e=3$, et dit que les autres se traitent de même.}.
 
 Pour $e=2$, il en tire une troisième et une quatrième démonstration de la réciprocité quadratique, et remarque que la troisième est \q{eo magis attentione digna}, d'autant plus digne d'attention, que ses principes \q{prorsus sunt diversa}, sont tout à fait différents de ceux des deux premières (art.~366, p.~234). Pour $e=3$, l'article~367 (p.~235) donne un exemple avec $\nu=7$ :
 \begin{quote}
@@ -103,7 +103,7 @@ et il conclut :
 \smallskip
 D'où il est clair qu'il ne faut considérer que le cas où $\nu$ n'est pas divisible par $p$.
 \end{quote}
-Le cas $p=\nu$ est donc écarté dès le début ; c'est la rédaction de l'exemple, qui parle de tout module premier, qui est trop large. Voici l'énoncé exact\footnote{Lean : \gau{711}{example_367}, et \gau{982}{example_367_seven} pour la racine triple.}.
+Le cas $p=\nu$ est donc écarté dès le début ; c'est la rédaction de l'exemple, qui parle de tout module premier, qui est trop large. Frei commente l'article, mais pas cet exemple \cite[p.~184--185]{frei}. Voici l'énoncé exact\footnote{Lean : \gau{711}{example_367}, et \gau{982}{example_367_seven} pour la racine triple.}.
 
 \begin{proposition}\label{prop:seven}
 Soit $p$ un nombre premier. La congruence $x^3+x^2-2x-1\equiv0\pmod p$ a trois racines distinctes si $p\equiv\pm1\pmod 7$, la seule racine $2$, triple, si $p=7$, et aucune racine sinon.
@@ -224,6 +224,8 @@ Le théorème exprime la ramification totale de $\nu$ dans le corps $\Q(\zeta)$ 
 \item $f=2$, polygones réguliers : $Q=\Psi_\nu$, et on retrouve $\Psi_\nu\equiv(U-2)^{(\nu-1)/2}$. Ici $Q(2)$ est égal à~$\nu$, par~\eqref{eq:two}.
 \item $\nu=13$, $e=3$, $f=4$ : $Q=x^3+x^2-4x+1$ et $Q(4)=65=5\cdot13$. L'égalité $Q(f)=\nu$ n'est donc pas générale.
 \end{itemize}
+
+Des racines égales peuvent aussi se présenter pour $p\ne\nu$. Pour $\nu=31$ et $e=3$, on a $Q=x^3+x^2-10x-8\equiv x^2(x+1)\pmod2$. Frei montre combien cette difficulté a occupé Gauss \cite[p.~185--186 et 190--193]{frei}. Dans son journal, le 21~juillet 1797, Gauss écrit qu'il a surmonté le cas où l'équation aux périodes a des racines égales, \q{qui tam diu nos vexavit}, qui nous a si longtemps tourmenté, en prenant pour modules des puissances d'un nombre premier ; le manuscrit s'interrompt à l'article~375, au milieu de cette étude. Le théorème~\ref{thm:periods} concerne le cas laissé de côté à l'article~360, $p=\nu$, où toutes les racines sont égales.
 
 \section{Deux lectures d'une même réduction}
 

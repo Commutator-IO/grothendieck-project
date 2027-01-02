@@ -4,7 +4,7 @@
 |---|---|---|
 | cote78 | Montpellier facsimile | Pages re-read, see the review. |
 | emmrich | arXiv:2506.02947v2 (30 September 2025) | P(2) = p is Lemma 6 of v2. The first version said « lemme 13 »: corrected. |
-| frei | Crossref, EconPapers: pp. 159–198, editors confirmed | Cited as a study of the section; the chapter itself (closed access) was not read. What was read: Goldstein and Schappacher's opening chapter of the same volume, which summarises it and does not mention art. 367 or the prime 7. |
+| frei | Chapter read on the publisher's PDF, 2 January 2027; DOI 10.1007/978-3-540-34720-0_6, pp. 159–198 | Art. 367 is discussed on pp. 184–185, without the example or the prime 7. Equal roots and the diary entry of 21 July 1797: pp. 185–186, 190–193. Both are now cited. |
 | gauss | Two digitised copies of *Werke* II | Quotations collated. |
 | gupta | Math. Comp. 60 (1993), 385–398 | Pp. 385–386 read; cited only as searched. |
 | korchmaros | Crossref, DOI 10.55016/ojs/cdm.v3i1.62767 | § 2 read: affinely regular polygons, parabola case. |
