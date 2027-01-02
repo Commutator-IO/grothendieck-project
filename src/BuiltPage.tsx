@@ -361,6 +361,7 @@ const LEAN_POOL: { what: string; folders: string[]; source?: 'buffalo'; pr: numb
   { what: 'TwentySevenLines: combinatorics of the 27 lines on a smooth cubic surface', folders: ['74'], pr: 1570, state: 'merged' },
   { what: 'TwentySevenLines: the relative positions of trihedral pairs, and the stabiliser of three of them with its orbits', folders: ['74'], pr: 1667, state: 'merged' },
   { what: 'LinearGroupsZModN: the orders of GL(n, ℤ/N) and SL(n, ℤ/N), and the surjectivity of SL(n, ℤ) → SL(n, ℤ/N)', folders: ['79'], pr: 1658, state: 'merged' },
+  { what: 'LinearGroupsZModN: the orders of GL(n, R) and SL(n, R) for every finite commutative ring R', folders: ['79'], pr: 1753, state: 'merged' },
   { what: 'OutFreeGroupTwo: the outer automorphism group of the free group of rank two is GL(2, ℤ)', folders: ['140-4'], pr: 1709, state: 'merged' },
   { what: 'UniversalCoverSL2R: the universal covering group of SL(2, ℝ) and its finite subgroups', folders: ['140-4'], pr: 1708, state: 'merged' },
   { what: 'PeriodicPlaneHomeomorphisms: fixed points and finite groups of homeomorphisms of the plane', folders: ['140-2'], pr: 1712, state: 'merged' },
