@@ -64,10 +64,10 @@ noncomputable def closedsDualIso (c : ClosureOperator α) :
   RelIso.ofSurjective
     (OrderEmbedding.ofMapLEIff
       (fun x : (c.Closeds)ᵒᵈ =>
-        toAntisymmetrization (α := ColSets c) (· ≤ ·) (ColSets.mk c (OrderDual.ofDual x).1))
+        toAntisymmetrization (α := ColSets c) (· ≤ ·) (ColSets.mk c (OrderDual.ofDual x).val))
       fun x y => by
         rw [toAntisymmetrization_le_toAntisymmetrization_iff, colSets_le_iff,
-          (OrderDual.ofDual x).2.closure_eq]
+          (OrderDual.ofDual x).property.closure_eq]
         exact Iff.rfl)
     fun q => by
       induction q using Quotient.inductionOn with
@@ -212,21 +212,21 @@ theorem isDepClosed_addSynonym_iff {F : Set (Set U × Set U)} {k : U} {D : Set (
 /-- The closed sets of the two schemas correspond by forgetting the new column. -/
 def addSynonymIso (F : Set (Set U × Set U)) (k : U) :
     {D // IsDepClosed (addSynonym F k) D} ≃o {C // IsDepClosed F C} where
-  toFun D := ⟨some ⁻¹' D.1, (isDepClosed_addSynonym_iff.1 D.2).1⟩
-  invFun C := ⟨{o | o.getD k ∈ C.1}, isDepClosed_addSynonym_iff.2 ⟨C.2, Iff.rfl⟩⟩
+  toFun D := ⟨some ⁻¹' D.val, (isDepClosed_addSynonym_iff.1 D.property).1⟩
+  invFun C := ⟨{o | o.getD k ∈ C.val}, isDepClosed_addSynonym_iff.2 ⟨C.property, Iff.rfl⟩⟩
   left_inv D := by
     ext o
     cases o with
-    | none => exact (isDepClosed_addSynonym_iff.1 D.2).2.symm
+    | none => exact (isDepClosed_addSynonym_iff.1 D.property).2.symm
     | some a => exact Iff.rfl
   right_inv C := rfl
   map_rel_iff' {D E} := by
     refine ⟨fun h o ho => ?_, fun h a ha => h ha⟩
     cases o with
     | none =>
-      exact (isDepClosed_addSynonym_iff.1 E.2).2.2
-        (h (show k ∈ some ⁻¹' D.1 from (isDepClosed_addSynonym_iff.1 D.2).2.1 ho))
-    | some a => exact h (show a ∈ some ⁻¹' D.1 from ho)
+      exact (isDepClosed_addSynonym_iff.1 E.property).2.2
+        (h (show k ∈ some ⁻¹' D.val from (isDepClosed_addSynonym_iff.1 D.property).2.1 ho))
+    | some a => exact h (show a ∈ some ⁻¹' D.val from ho)
 
 /-- **A second key changes nothing.** Adding a column equivalent to an existing column `k` gives
 an equivalent topos, although the two schemas do not have the same columns. -/
@@ -255,17 +255,17 @@ theorem not_moritaEquivalentCat_oneWay_bothWays :
   have hyz : y < z := by
     refine Subtype.mk_lt_mk.2 (Set.ssubset_univ_iff.2 fun h => ?_)
     simpa using h.ge (Set.mem_univ true)
-  have hfull (D : {D // IsDepClosed bothWays D}) (hD : D.1.Nonempty) : D.1 = Set.univ := by
+  have hfull (D : {D // IsDepClosed bothWays D}) (hD : D.val.Nonempty) : D.val = Set.univ := by
     obtain ⟨b, hb⟩ := hD
-    have h₁ := D.2 _ (Or.inl rfl)
-    have h₂ := D.2 _ (Or.inr rfl)
+    have h₁ := D.property _ (Or.inl rfl)
+    have h₂ := D.property _ (Or.inr rfl)
     simp only [Set.singleton_subset_iff] at h₁ h₂
     refine Set.eq_univ_of_forall fun a => ?_
     cases a <;> cases b <;> first | exact hb | exact h₁ hb | exact h₂ hb
-  have hy : (φ y).1.Nonempty := by
+  have hy : (φ y).val.Nonempty := by
     obtain ⟨b, hb, -⟩ := Set.exists_of_ssubset (Subtype.coe_lt_coe.2 (φ.strictMono hxy))
     exact ⟨b, hb⟩
-  have hlt : (φ y).1 ⊂ (φ z).1 := Subtype.coe_lt_coe.2 (φ.strictMono hyz)
+  have hlt : (φ y).val ⊂ (φ z).val := Subtype.coe_lt_coe.2 (φ.strictMono hyz)
   rw [hfull _ hy] at hlt
   exact hlt.2 (Set.subset_univ _)
 

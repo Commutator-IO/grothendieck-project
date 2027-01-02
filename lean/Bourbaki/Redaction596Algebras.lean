@@ -220,8 +220,8 @@ theorem character_values :
     rhoPerm.character s = 0 ∧ rhoZero.character s = 0 ∧
       rhoPerm.character (s * s) = 2 ∧ rhoZero.character (s * s) = 0 := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · change LinearMap.trace ℚ _ (Matrix.toLin' (if s = 1 then 1 else swapMat)) = 0
-    simp only [s_ne_one, ↓reduceIte, Matrix.trace_toLin'_eq]
+  · change LinearMap.trace ℚ _ (Matrix.mulVecLin (if s = 1 then 1 else swapMat)) = 0
+    simp only [s_ne_one, ↓reduceIte, Matrix.trace_mulVecLin_eq]
     simp [swapMat, Matrix.trace]
   · rw [Representation.character, Subsingleton.elim (rhoZero s) 0, map_zero]
   · rw [s_mul_s, Representation.char_one]; simp

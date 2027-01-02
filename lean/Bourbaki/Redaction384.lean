@@ -34,13 +34,13 @@ namespace Bourbaki.Redaction384
 abbrev G := ℕ →₀ ZMod 2
 
 /-- The subgroup `H_n`, kernel of the `n`-th coordinate projection. -/
-noncomputable def H (n : ℕ) : AddSubgroup G := (Finsupp.applyAddHom n : G →+ ZMod 2).ker
+noncomputable def H (n : ℕ) : AddSubgroup G := (FunLike.evalAddMonoidHom G n : G →+ ZMod 2).ker
 
 theorem mem_H {n : ℕ} {x : G} : x ∈ H n ↔ x n = 0 := Iff.rfl
 
 /-- Each `H_n` has index `2` in `G`. -/
 theorem index_ker (n : ℕ) : (H n).index = 2 := by
-  have hs : Function.Surjective (Finsupp.applyAddHom n : G →+ ZMod 2) :=
+  have hs : Function.Surjective (FunLike.evalAddMonoidHom G n : G →+ ZMod 2) :=
     fun c => ⟨Finsupp.single n c, by simp⟩
   rw [H, AddSubgroup.index_ker, AddMonoidHom.range_eq_top.mpr hs, AddSubgroup.card_top,
     Nat.card_eq_fintype_card, ZMod.card]

@@ -119,12 +119,12 @@ theorem isConnected_iff_forall_isCompl :
       · intro h₁
         by_contra h₂
         have hT : PUnit.unit ∈ T.obj (op j₂) := by
-          have := (hcompl (op j₂)).2
+          have := (hcompl (op j₂)).codisjoint
           rw [codisjoint_iff] at this
           have hu : PUnit.unit ∈ (S.obj (op j₂) ⊔ T.obj (op j₂)) := by rw [this]; trivial
           exact hu.resolve_left h₂
         have hT₁ : PUnit.unit ∈ T.obj (op j₁) := mem_of_mem_obj f hT
-        exact Set.disjoint_left.1 (hcompl (op j₁)).1 h₁ hT₁
+        exact Set.disjoint_left.1 (hcompl (op j₁)).disjoint h₁ hT₁
       · exact fun h₂ => mem_of_mem_obj f h₂
     · exact Or.inl (eq_bot_of_not_mem fun a ha => hS ⟨a, ha⟩)
 

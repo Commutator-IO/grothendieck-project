@@ -149,16 +149,16 @@ theorem closure_image_preimage (hD : J.Dense D) {I : Set α} (hI : J.IsIdeal I) 
 dense part `D`, intersecting with `D` is an order isomorphism from the `J`-ideals to the ideals of
 the induced coverage, with inverse the `J`-closure. -/
 def densityOrderIso (hD : J.Dense D) : J.Ideal ≃o (J.restrict D).Ideal where
-  toFun I := ⟨Subtype.val ⁻¹' I.1, isIdeal_preimage hD I.2⟩
-  invFun I' := ⟨closure (Subtype.val '' I'.1), isIdeal_closure _⟩
-  left_inv I := Subtype.ext (closure_image_preimage hD I.2)
-  right_inv I' := Subtype.ext (preimage_closure_image I'.2)
+  toFun I := ⟨Subtype.val ⁻¹' I.val, isIdeal_preimage hD I.property⟩
+  invFun I' := ⟨closure (Subtype.val '' I'.val), isIdeal_closure _⟩
+  left_inv I := Subtype.ext (closure_image_preimage hD I.property)
+  right_inv I' := Subtype.ext (preimage_closure_image I'.property)
   map_rel_iff' {I₁ I₂} := by
     constructor
     · intro h c hc
-      have h' : (Subtype.val ⁻¹' I₁.1 : Set D) ⊆ Subtype.val ⁻¹' I₂.1 := h
-      rw [← closure_image_preimage hD I₂.2]
-      rw [← closure_image_preimage hD I₁.2] at hc
+      have h' : (Subtype.val ⁻¹' I₁.val : Set D) ⊆ Subtype.val ⁻¹' I₂.val := h
+      rw [← closure_image_preimage hD I₂.property]
+      rw [← closure_image_preimage hD I₁.property] at hc
       exact closure_subset (isIdeal_closure _)
         (by rintro _ ⟨x, hx, rfl⟩; exact subset_closure _ ⟨x, h' hx, rfl⟩) hc
     · intro h x hx
@@ -194,13 +194,13 @@ def canonicalCoverage : PreorderCoverage B where
 def canonicalIdealOrderIso : B ≃o (canonicalCoverage B).Ideal where
   toFun a := ⟨Iic a, fun x y hxy hy => hxy.trans hy, fun b S hS hSa =>
     hS.2.2 ▸ sSup_le fun s hs => hSa hs⟩
-  invFun I := sSup I.1
+  invFun I := sSup I.val
   left_inv a := csSup_Iic
   right_inv I := by
     refine Subtype.ext (Subset.antisymm (fun x hx => ?_) fun x hx => le_sSup hx)
-    have : sSup I.1 ∈ I.1 :=
-      I.2.2 _ I.1 ⟨I.2.1, fun b hb => le_sSup hb, rfl⟩ le_rfl
-    exact I.2.1 hx this
+    have : sSup I.val ∈ I.val :=
+      I.property.2 _ I.val ⟨I.property.1, fun b hb => le_sSup hb, rfl⟩ le_rfl
+    exact I.property.1 hx this
   map_rel_iff' {a b} := ⟨fun h => h (le_refl a), fun h x hx => le_trans hx h⟩
 
 /-- The atoms are dense for the canonical coverage (`B` is atomistic). -/
@@ -220,18 +220,18 @@ theorem dense_atoms : (canonicalCoverage B).Dense {a : B | IsAtom a} := by
 ideal. -/
 def atomIdealOrderIso :
     ((canonicalCoverage B).restrict {a : B | IsAtom a}).Ideal ≃o Set {a : B // IsAtom a} where
-  toFun I := I.1
+  toFun I := I.val
   invFun I := ⟨I, fun x y hxy hy => by
-      have : (y : B) = x := (x.2.le_iff.1 hxy).resolve_left y.2.1
+      have : (y : B) = x := (x.property.le_iff.1 hxy).resolve_left y.property.1
       exact Subtype.ext this ▸ hy,
     fun d R ⟨T, ⟨hT, hTd, hsup⟩, hR⟩ hRI => by
       subst hR
       by_contra hd
       have hsub : T ⊆ {⊥} := fun t ht => by
-        rcases d.2.le_iff.1 (hTd t ht) with h | h
+        rcases d.property.le_iff.1 (hTd t ht) with h | h
         · exact h
         · exact absurd (hRI (show (d : B) ∈ T by rw [← h]; exact ht)) hd
-      exact d.2.1 (le_bot_iff.1 (hsup ▸ sSup_le fun t ht => (hsub ht).le))⟩
+      exact d.property.1 (le_bot_iff.1 (hsup ▸ sSup_le fun t ht => (hsub ht).le))⟩
   left_inv I := rfl
   right_inv I := rfl
   map_rel_iff' := Iff.rfl
@@ -283,14 +283,15 @@ variable [Finite L]
 noncomputable def coherentIdealOrderIso : L ≃o (coherentCoverage L).Ideal where
   toFun a := ⟨Iic a, fun x y hxy hy => hxy.trans hy, fun b S ⟨_, _, F, hFS, hF⟩ hSa =>
     hF ▸ Finset.sup_le fun f hf => hSa (hFS hf)⟩
-  invFun I := (Set.toFinite I.1).toFinset.sup id
+  invFun I := (Set.toFinite I.val).toFinset.sup id
   left_inv a := le_antisymm (Finset.sup_le fun b hb => by simpa using hb)
     (Finset.le_sup (f := id) ((Set.Finite.mem_toFinset _).2 (le_refl a)))
   right_inv I := by
-    have hmem : (Set.toFinite I.1).toFinset.sup id ∈ I.1 :=
-      I.2.2 _ I.1 ⟨I.2.1, fun b hb => Finset.le_sup (f := id) ((Set.Finite.mem_toFinset _).2 hb),
-        (Set.toFinite I.1).toFinset, by simp, rfl⟩ le_rfl
-    exact Subtype.ext (Subset.antisymm (fun x hx => I.2.1 hx hmem)
+    have hmem : (Set.toFinite I.val).toFinset.sup id ∈ I.val :=
+      I.property.2 _ I.val ⟨I.property.1,
+        fun b hb => Finset.le_sup (f := id) ((Set.Finite.mem_toFinset _).2 hb),
+        (Set.toFinite I.val).toFinset, by simp, rfl⟩ le_rfl
+    exact Subtype.ext (Subset.antisymm (fun x hx => I.property.1 hx hmem)
       fun x hx => Finset.le_sup (f := id) ((Set.Finite.mem_toFinset _).2 hx))
   map_rel_iff' {a b} := ⟨fun h => h (le_refl a), fun h x hx => le_trans hx h⟩
 
@@ -308,11 +309,11 @@ ideals are the lower sets. -/
 def supIrredIdealOrderIso :
     ((coherentCoverage L).restrict {a : L | SupIrred a}).Ideal ≃o LowerSet {a : L // SupIrred a}
     where
-  toFun I := ⟨I.1, I.2.1⟩
+  toFun I := ⟨I.val, I.property.1⟩
   invFun I := ⟨(I : Set {a : L // SupIrred a}), I.lower,
     fun d R ⟨T, ⟨_, _, F, hFT, hF⟩, hR⟩ hRI => by
       subst hR
-      obtain ⟨i, hi, hid⟩ := d.2.finset_sup_eq hF
+      obtain ⟨i, hi, hid⟩ := d.property.finset_sup_eq hF
       exact hRI (show (d : L) ∈ T from hid ▸ hFT hi)⟩
   left_inv I := rfl
   right_inv I := rfl
@@ -368,9 +369,9 @@ theorem closure_coherent_eq (A : Set D) :
 ideals, it lies in the ideal generated by finitely many of them. -/
 def IsCompactIdeal (I : (coherentCoverage D).Ideal) : Prop :=
   ∀ 𝒮 : Set (coherentCoverage D).Ideal,
-    I.1 ⊆ closure (J := coherentCoverage D) (⋃ S ∈ 𝒮, S.1) →
+    I.val ⊆ closure (J := coherentCoverage D) (⋃ S ∈ 𝒮, S.val) →
       ∃ 𝒯 : Finset (coherentCoverage D).Ideal, ↑𝒯 ⊆ 𝒮 ∧
-        I.1 ⊆ closure (J := coherentCoverage D) (⋃ S ∈ 𝒯, S.1)
+        I.val ⊆ closure (J := coherentCoverage D) (⋃ S ∈ 𝒯, S.val)
 
 /-- The principal coherent ideal of an element. -/
 def principalIdeal (a : D) : (coherentCoverage D).Ideal :=
@@ -386,7 +387,7 @@ theorem isCompactIdeal_iff (I : (coherentCoverage D).Ideal) :
   have : Nonempty (coherentCoverage D).Ideal := ⟨principalIdeal D ⊥⟩
   constructor
   · intro hI
-    obtain ⟨𝒯, h𝒯, hsub⟩ := hI (principalIdeal D '' I.1) fun x hx =>
+    obtain ⟨𝒯, h𝒯, hsub⟩ := hI (principalIdeal D '' I.val) fun x hx =>
       subset_closure _ (mem_biUnion (mem_image_of_mem _ hx) (show x ∈ Iic x from le_rfl))
     -- each member of 𝒯 is the principal ideal of an element of I
     choose! c hcI hc using fun S (hS : S ∈ 𝒯) => h𝒯 hS
@@ -397,7 +398,7 @@ theorem isCompactIdeal_iff (I : (coherentCoverage D).Ideal) :
       obtain ⟨S, hS, hfS⟩ := mem_iUnion₂.1 (hF hf)
       rw [← hc S hS] at hfS
       exact (show f ≤ c S from hfS).trans (Finset.le_sup (f := c) hS)
-    · refine I.2.1 hx (I.2.2 _ {y | y ≤ 𝒯.sup c ∧ ∃ S ∈ 𝒯, y ≤ c S}
+    · refine I.property.1 hx (I.property.2 _ {y | y ≤ 𝒯.sup c ∧ ∃ S ∈ 𝒯, y ≤ c S}
         ⟨fun y z hzy hy => ⟨hzy.trans hy.1, ?_⟩, fun y hy => hy.1, 𝒯.image c, ?_, ?_⟩ ?_)
       · obtain ⟨S, hS, hyS⟩ := hy.2
         exact ⟨S, hS, hzy.trans hyS⟩
@@ -407,7 +408,7 @@ theorem isCompactIdeal_iff (I : (coherentCoverage D).Ideal) :
       · rw [Finset.sup_image]
         rfl
       · rintro y ⟨_, S, hS, hyS⟩
-        exact I.2.1 hyS (hcI S hS)
+        exact I.property.1 hyS (hcI S hS)
   · rintro ⟨a, rfl⟩ 𝒮 h𝒮
     have ha := h𝒮 (show a ∈ Iic a from le_rfl)
     rw [closure_coherent_eq] at ha
@@ -425,10 +426,10 @@ least element is the poset of compact elements of its frame of coherent ideals. 
 noncomputable def orderIsoCompactIdeal : D ≃o {I : (coherentCoverage D).Ideal // IsCompactIdeal D I}
     where
   toFun a := ⟨principalIdeal D a, (isCompactIdeal_iff _).2 ⟨a, rfl⟩⟩
-  invFun I := ((isCompactIdeal_iff I.1).1 I.2).choose
+  invFun I := ((isCompactIdeal_iff I.val).1 I.property).choose
   left_inv a := Set.Iic_inj.1 (congrArg Subtype.val ((isCompactIdeal_iff (principalIdeal D a)).1
     ((isCompactIdeal_iff _).2 ⟨a, rfl⟩)).choose_spec).symm
-  right_inv I := Subtype.ext ((isCompactIdeal_iff I.1).1 I.2).choose_spec.symm
+  right_inv I := Subtype.ext ((isCompactIdeal_iff I.val).1 I.property).choose_spec.symm
   map_rel_iff' {a b} := by
     change Iic a ⊆ Iic b ↔ a ≤ b
     exact ⟨fun h => h le_rfl, fun h x hx => le_trans hx h⟩
@@ -459,7 +460,7 @@ def trivialCoverage : PreorderCoverage P where
 /-- First reading: the ideals of the trivial coverage are the lower sets, the opens of the
 Alexandrov topology. -/
 def trivialIdealOrderIso : (trivialCoverage P).Ideal ≃o LowerSet P where
-  toFun I := ⟨I.1, I.2.1⟩
+  toFun I := ⟨I.val, I.property.1⟩
   invFun I := ⟨I, I.lower, by
     rintro a S rfl hS
     exact hS le_rfl⟩
@@ -491,10 +492,10 @@ frame of its lower sets, which `trivialIdealOrderIso` identifies with the ideals
 coverage. -/
 noncomputable def orderIsoSupercompact : P ≃o {x : LowerSet P // IsSupercompact x} where
   toFun p := ⟨LowerSet.Iic p, isSupercompact_Iic P p⟩
-  invFun x := ((isSupercompact_iff P _).1 x.2).choose
+  invFun x := ((isSupercompact_iff P _).1 x.property).choose
   left_inv p :=
     (LowerSet.Iic_inj.1 ((isSupercompact_iff P _).1 (isSupercompact_Iic P p)).choose_spec).symm
-  right_inv x := Subtype.ext ((isSupercompact_iff P _).1 x.2).choose_spec.symm
+  right_inv x := Subtype.ext ((isSupercompact_iff P _).1 x.property).choose_spec.symm
   map_rel_iff' {p q} := by
     change LowerSet.Iic p ≤ LowerSet.Iic q ↔ p ≤ q
     simp

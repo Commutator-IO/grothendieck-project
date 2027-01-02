@@ -424,7 +424,7 @@ noncomputable def isoOfRetractYoneda {P : (Paths R)ᵒᵖ ⥤ Type u} {X : Paths
 to the evaluation at a vertex. -/
 theorem exists_iso_evaluationPoint (p : EssentialPoint.{u} ((Paths R)ᵒᵖ ⥤ Type u)) :
     ∃ a : R, Nonempty (p ≅ evaluationPoint a) := by
-  obtain ⟨P, ⟨X, ⟨r⟩⟩, ⟨i⟩⟩ := (isEssentialPoint_iff p.obj).1 p.2
+  obtain ⟨P, ⟨X, ⟨r⟩⟩, ⟨i⟩⟩ := (isEssentialPoint_iff p.obj).1 p.property
   exact ⟨X, ⟨(isEssentialPoint.{u} _).fullyFaithfulι.preimageIso
     (i ≪≫ coyoneda.mapIso (isoOfRetractYoneda r).symm.op ≪≫
       coyonedaYonedaIsoEvaluation X)⟩⟩

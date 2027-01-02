@@ -175,7 +175,7 @@ theorem tmul_one_ne_one_tmul {x : L} (hx : x ∉ Set.range (algebraMap K L)) :
   intro h
   have := congrArg ((TensorProduct.rid K L).toLinearMap ∘ₗ LinearMap.lTensor L f) h
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul, hfx',
-    LinearEquiv.coe_coe, TensorProduct.rid_tmul, zero_smul] at this
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul, zero_smul] at this
   have hx0 : x ≠ 0 := by rintro rfl; exact hx ⟨0, map_zero _⟩
   exact hx0 ((smul_eq_zero.mp this).resolve_left hf1)
 

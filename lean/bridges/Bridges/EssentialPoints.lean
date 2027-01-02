@@ -169,15 +169,15 @@ theorem exists_karoubiRel_linearMap {V : Type} [AddCommGroup V] [Module K V]
   constructor
   · ext v
     simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype,
-      LinearEquiv.coe_coe]
-    rw [LinearMap.apply_of_mem_range_of_comp_self hF (φ _).2]
+      LinearEquiv.coe_toLinearMap]
+    rw [LinearMap.apply_of_mem_range_of_comp_self hF (φ _).property]
     congr 2
     exact Subtype.ext (LinearMap.congr_fun hE v)
   · ext v
     simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     have : F.rangeRestrict ((φ (E.rangeRestrict v)) : V) = φ (E.rangeRestrict v) :=
-      Subtype.ext (LinearMap.apply_of_mem_range_of_comp_self hF (φ _).2)
+      Subtype.ext (LinearMap.apply_of_mem_range_of_comp_self hF (φ _).property)
     rw [this, LinearEquiv.symm_apply_apply]
     rfl
 
@@ -201,10 +201,13 @@ theorem karoubiRel_iff_rank_eq {e f : Matrix (Fin n) (Fin n) K} (he : IsIdempote
   · intro h
     let E := Matrix.toLin' e
     let F := Matrix.toLin' f
-    have hE : E ∘ₗ E = E := by rw [← Matrix.toLin'_mul, he.eq]
-    have hF : F ∘ₗ F = F := by rw [← Matrix.toLin'_mul, hf.eq]
-    rw [Matrix.rank, Matrix.rank, ← Matrix.toLin'_apply', ← Matrix.toLin'_apply'] at h
-    let φ : LinearMap.range E ≃ₗ[K] LinearMap.range F := LinearEquiv.ofFinrankEq _ _ h
+    have toLin'_mul (A B : Matrix (Fin n) (Fin n) K) :
+        Matrix.toLin' (A * B) = Matrix.toLin' A ∘ₗ Matrix.toLin' B := Matrix.mulVecLin_mul A B
+    have hE : E ∘ₗ E = E := by rw [← toLin'_mul, he.eq]
+    have hF : F ∘ₗ F = F := by rw [← toLin'_mul, hf.eq]
+    have hr : Module.finrank K (LinearMap.range E) = Module.finrank K (LinearMap.range F) :=
+      e.finrank_range_mulVecLin.trans (h.trans f.finrank_range_mulVecLin.symm)
+    let φ : LinearMap.range E ≃ₗ[K] LinearMap.range F := LinearEquiv.ofFinrankEq _ _ hr
     obtain ⟨ha, hba⟩ := exists_karoubiRel_linearMap hE hF φ
     obtain ⟨hb, hab⟩ := exists_karoubiRel_linearMap hF hE φ.symm
     rw [LinearEquiv.symm_symm] at hab
@@ -212,7 +215,7 @@ theorem karoubiRel_iff_rank_eq {e f : Matrix (Fin n) (Fin n) K} (he : IsIdempote
       E.rangeRestrict), LinearMap.toMatrix' ((LinearMap.range E).subtype ∘ₗ
       φ.symm.toLinearMap ∘ₗ F.rangeRestrict), ?_, ?_, ?_, ?_⟩ <;>
     apply Matrix.toLin'.injective <;>
-    simp only [Matrix.toLin'_mul, Matrix.toLin'_toMatrix'] <;>
+    simp only [toLin'_mul, Matrix.toLin'_toMatrix'] <;>
     assumption
 
 /-- The diagonal idempotent matrix of rank `r`, with `r` ones on the diagonal. -/
@@ -280,7 +283,7 @@ noncomputable def essentialPointClassesEquivFin (K : Type) [Field K] (n : ℕ) :
         refine ⟨⟦essentialPoint _ (isIdempotentElem_diagonalIdempotent (K := K) (n := n) r)⟧,
           Fin.ext ?_⟩
         change essentialPointRank _ = _
-        rw [essentialPointRank_essentialPoint, rank_diagonalIdempotent (Nat.lt_succ_iff.1 r.2)]⟩
+        rw [essentialPointRank_essentialPoint, rank_diagonalIdempotent (Nat.lt_succ_iff.1 r.isLt)]⟩
 
 end Matrix
 

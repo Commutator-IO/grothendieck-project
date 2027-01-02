@@ -331,7 +331,7 @@ theorem evalDual_injective {E : Type*} [AddCommGroup E] [Module A E]
     have : (Ideal.quotTorsionOfEquivSpanSingleton A E x).symm
         ⟨x, Submodule.mem_span_singleton_self x⟩ = Submodule.Quotient.mk 1 := by
       rw [LinearEquiv.symm_apply_eq, Ideal.quotTorsionOfEquivSpanSingleton_apply_mk, one_smul]
-    simp only [φ₀, LinearMap.comp_apply, LinearEquiv.coe_coe, this, Submodule.liftQ_apply,
+    simp only [φ₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this, Submodule.liftQ_apply,
       LinearMap.toSpanSingleton_apply, one_smul]
   obtain ⟨φ, hφ⟩ := (baer (A := A) (K := K)).extension_property (A ∙ x).subtype
     (Submodule.injective_subtype _) φ₀

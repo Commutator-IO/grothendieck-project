@@ -86,7 +86,7 @@ theorem coeff_mon (f g : Exp) : (mon R f).coeff (mono g) = if f = g then 1 else 
   rw [mon_eq_monomial, coeff_monomial]
   by_cases h : f = g
   · simp [h]
-  · rw [ite_eq_right (fun h' => h (mono_injective h')), ite_eq_right h]
+  · rw [ite_eq_right (fun h' => h (mono_injective h'.symm)), ite_eq_right h]
 
 /-- Monomials multiply by adding exponents. -/
 theorem mon_add (f g : Exp) : mon R (f + g) = mon R f * mon R g := by
