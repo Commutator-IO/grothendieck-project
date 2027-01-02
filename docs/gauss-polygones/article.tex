@@ -4,7 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amssymb,mathtools,tikz}
 \usetikzlibrary{calc}
-\usepackage[hmargin=2.5cm,vmargin=2.2cm]{geometry}
+\usepackage[hmargin=2.3cm,vmargin=1.9cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 
 \theoremstyle{plain}
@@ -18,6 +18,7 @@
 \newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
 \newcommand{\gap}[2]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5fdd016fea92a4dba596c67d67f629f338539b1c/Grothendieck/NumberTheory/#1}{\nolinkurl{#2}}}
 \newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/5ee9dcd1dde66c9135b4fafc04e330760f5605eb/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
+\newcommand{\gaunew}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/e00aa63c76dc063193602d21539fb8adae90b8a9/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
 \newcommand{\eul}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/98a7ff343be49587c43058dce7e637e98c50a978/Euler/Analysis/E157.lean\#L#1}{\nolinkurl{#2}}}
 
 \title[Gauss, Grothendieck and the heptagon]{Gauss, Grothendieck and the heptagon:\\ one polynomial modulo $p$}
@@ -29,6 +30,7 @@
 \subjclass[2020]{Primary 11R18; Secondary 11A15, 11T22, 51E15, 01A55, 01A60}
 \keywords{Gaussian periods, cyclotomic polynomials, regular polygons, finite fields, Grothendieck archive}
 
+\setlength{\emergencystretch}{1em}
 \begin{document}
 
 \begin{abstract}
@@ -105,7 +107,7 @@ and concludes:
 \smallskip
 Hence it is clear that only the case in which $\nu$ is not divisible by $p$ need be considered.
 \end{quote}
-The case $p=\nu$ is thus set aside from the start; it is the wording of the example, which speaks of any prime modulus, that is too wide. Frei comments on the article but not on this example \cite[pp.~184--185]{frei}. The exact statement is this\footnote{Lean: \gau{711}{example_367}, and \gau{982}{example_367_seven} for the triple root.}.
+The case $p=\nu$ is thus set aside from the start; it is the wording of the example, which speaks of any prime modulus, that is too wide. Frei comments on the article but not on this example \cite[pp.~184--185]{frei}. The exact statement is known. Drake and Keating prove the condition on~$p$, with $p=7$ included, in a study of arcs in finite planes \cite[Lemma~3.13]{drake}, and Vandervelde finds the same three cases, with a triple root for $p=7$, for the polynomial $t^3-7t-7$ \cite[Cor.~10]{vandervelde}. Neither mentions Gauss's example\footnote{Lean: \gau{711}{example_367}, and \gau{982}{example_367_seven} for the triple root.}.
 
 \begin{proposition}\label{prop:seven}
 Let $p$ be a prime. The congruence $x^3+x^2-2x-1\equiv0\pmod p$ has three distinct roots if $p\equiv\pm1\pmod 7$, the single root $2$, a triple one, if $p=7$, and no root otherwise.
@@ -173,7 +175,7 @@ Let $n$ be an odd prime and $p$ a prime. Then $\Psi_n$ has a root in $\F_p$ if a
 The product $(p-1)p(p+1)$ is the order of $\SL_2(\F_p)$. If $p=n$, then $2$ is a root by~\eqref{eq:two}. Let $p\ne n$. If $\alpha\in\F_p$ is a root, the matrix $\bigl(\begin{smallmatrix}0&-1\\1&\alpha\end{smallmatrix}\bigr)$ has determinant~$1$ and its eigenvalues are two distinct primitive $n$-th roots of unity $\xi$, $\xi^{-1}$ with $\xi+\xi^{-1}=\alpha$; it has order~$n$, which therefore divides the order of the group. Conversely, if $n$ divides this order, Cauchy's theorem gives an element of order~$n$. Its eigenvalues are $\xi$, $\xi^{-1}$ with $\xi^n=1$, and $\xi\ne1$, since otherwise its order would be $1$ or~$p$. So its trace $\xi+\xi^{-1}$ is a root of $\Psi_n$ in~$\F_p$.
 \end{proof}
 
-The three cases are three kinds of conic. If $n$ divides $p+1$ and $p$ is odd, the vertices lie on a conic $x^2-dy^2=1$ with $d$ not a square, which has $p+1$ points over~$\F_p$; if $n=p$, on a parabola, with $p$ points; if $n$ divides $p-1$, on the hyperbola $xy=1$, with $p-1$ points, where the rotation is $(x,y)\mapsto(\xi x,\xi^{-1}y)$. In Figure~\ref{fig:conics} the heptagon takes $7$ of the $14$ points modulo~$13$, all $7$ modulo~$7$, and $7$ of the $28$ modulo~$29$.
+The three cases are three kinds of conic.\footnote{Lean: for Proposition~\ref{prop:sl}, \gaunew{987}{root_iff_two}, by another route: if $\xi+\xi^{-1}$ is in $\F_p$, then $\xi^p=\xi$ or $\xi^p=\xi^{-1}$.} If $n$ divides $p+1$ and $p$ is odd, the vertices lie on a conic $x^2-dy^2=1$ with $d$ not a square, which has $p+1$ points over~$\F_p$; if $n=p$, on a parabola, with $p$ points; if $n$ divides $p-1$, on the hyperbola $xy=1$, with $p-1$ points, where the rotation is $(x,y)\mapsto(\xi x,\xi^{-1}y)$. In Figure~\ref{fig:conics} the heptagon takes $7$ of the $14$ points modulo~$13$, all $7$ modulo~$7$, and $7$ of the $28$ modulo~$29$.
 
 \begin{figure}[ht]
 \centering
@@ -242,7 +244,7 @@ For the second assertion, expand $\zeta^k=(1+\pi)^k$:
 For $1\le i\le f$, the polynomial $i!\binom ki$ is monic of degree~$i$ in $k$, without constant term. Now $\sum_{k\in aH}k^j$ is zero modulo~$\nu$ if $1\le j<f$, and equals $f\,a^f$ if $j=f$. So $\nu$ divides $c_i$ for $i<f$, and $c_f\equiv f\,a^f/f!\not\equiv0$. The terms with $i<f$ have valuation at least $\nu-1+i>f$, hence $v(\eta-f)=f$. Taking the product over the $e$ periods, $v(Q(f))=ef=\nu-1=v(\nu)$: the integer $Q(f)$ is divisible by $\nu$ and not by~$\nu^2$.
 \end{proof}
 
-The theorem expresses the total ramification of $\nu$ in the field $\Q(\zeta)$ and its subfields, which is classical; we have not found it stated in this form, after a short search that included \cite{gupta}\footnote{Lean: \gau{753}{equation_self}, \gau{859}{eval_self}, \gau{934}{eisenstein_self}, and \gau{970}{root_iff_all} for the criterion that follows. The Lean proof avoids valuations: it compares, modulo~$\nu$ and at $x=1$, the product of the $f-\eta$ with a multiple of the cyclotomic polynomial. Proposition~\ref{prop:sl} is not formalised; it was checked by computer for $n\le13$ and $p<500$.}. It completes Gauss's criterion: \emph{if $e$ is a prime, the congruence $Q\equiv0\pmod p$ has a root if and only if $p=\nu$ or $p$ is an $e$-th power residue modulo~$\nu$.} Some cases:
+The theorem expresses the total ramification of $\nu$ in the field $\Q(\zeta)$ and its subfields, which is classical. Its first assertion is a special case of a known lemma: if $p$ is totally ramified in a number field of degree~$n$, the characteristic polynomial of any integer of the field is congruent to some $(X-b)^n$ modulo~$p$ \cite[Lemma~2.1]{freitas}. We have not found the second stated for the periods, after a short search that included \cite{gupta}\footnote{Lean: \gau{753}{equation_self}, \gau{859}{eval_self}, \gau{934}{eisenstein_self}, and \gau{970}{root_iff_all} for the criterion that follows. The Lean proof avoids valuations: it compares, modulo~$\nu$ and at $x=1$, the product of the $f-\eta$ with a multiple of the cyclotomic polynomial.}. The two extreme cases are in folder~78: $f=1$, the polynomial $\Phi_\nu$ itself, on page~125, and $f=2$ on pages 124 and~127. The theorem completes Gauss's criterion: \emph{if $e$ is a prime, the congruence $Q\equiv0\pmod p$ has a root if and only if $p=\nu$ or $p$ is an $e$-th power residue modulo~$\nu$.} Some cases:
 \begin{itemize}
 \item $e=2$, articles 365 and 366: for $\nu=4n\pm1$, the congruence $x^2+x\mp n\equiv0\pmod\nu$ has the double root $(\nu-1)/2$.
 \item $f=2$, regular polygons: $Q=\Psi_\nu$, and we recover $\Psi_\nu\equiv(U-2)^{(\nu-1)/2}$. Here $Q(2)$ is equal to~$\nu$, by~\eqref{eq:two}.
@@ -257,24 +259,28 @@ The polynomial is the same, and so is the question of its roots in a finite fiel
 
 The comparison can also be read in the Lean code. The texts of Gauss, Grothendieck and Euler were formalised separately, in three repositories. Gauss's example, as he states it, is false in Lean: the proved statement has to add the case $p=7$ (\gau{711}{example_367}). Grothendieck's congruence of page~124, taken at $p=7$, gives $(U-2)^3$ (\gap{Folder78Reductions.lean\#L269}{Psi_prime_pow_mod}), and this is the factorisation proved on Gauss's side (\gau{982}{example_367_seven}). On the side of Euler and B\"urgi, \eul{367}{eisenstein} gives the same divisibility by~$7$. We made this comparison by reading the statements: no Lean theorem links the three repositories.
 
-The comparison is ours, and so are Propositions~\ref{prop:seven} and~\ref{prop:sl} and Theorem~\ref{thm:periods} as stated here; we claim no priority for them. The congruences~\eqref{eq:123}, the norm of $\alpha-2$ and the parabola are in folder~78.
+The comparison is ours. Propositions~\ref{prop:seven} and~\ref{prop:sl} and Theorem~\ref{thm:periods} are known or follow easily from known facts, and we claim no priority for them. The congruences~\eqref{eq:123}, the norm of $\alpha-2$ and the parabola are in folder~78.
 
 \subsection*{Sources and checks}
 The passages of Gauss were compared with two digitised copies of the \emph{Werke}, the two equations of Euler with a scan of the original printing, Kepler was read in translation, and pages 49, 95, 99, 100, 114, 122--125 and 127 of folder~78 and page~32 of folder~75 with the facsimile. The transcription of the folder was made by a language model and has not been checked by a specialist. The question, the proofs, the Lean files and the text were worked out with a language model (Claude, Anthropic) under the author's direction. No specialist has read this note; the independent checks are the Lean proofs, linked at fixed versions, and a computation of $Q\bmod\nu$ and $Q(f)$ for the $59$ pairs $(\nu,e)$ with $\nu\le43$ and $e\le12$. The author received no funding for this work.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{cote78} A.~Grothendieck, \emph{[Polygones r\'eguliers et polyn\^omes cyclotomiques]: notes manuscrites}, Grothendieck archive, University of Montpellier, folder (\emph{cote}) 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Page numbers are those of the archive; the file has one cover sheet more.
 \bibitem{cote75} A.~Grothendieck, \emph{Cours C4, DEA: notes manuscrites, lettre, tapuscrit}, 1977--1978, Grothendieck archive, University of Montpellier, folder 75, \url{https://grothendieck.umontpellier.fr/75.pdf}.
 \bibitem{alderliefste11} F.~Alderliefste, \emph{Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3,N\}$ are recovered from their planes exactly for $N=3,5,7$}, Hexagon preprint, \href{https://hexagonmath.org/2612.00011v3}{hexagon:2612.00011v3}, 2026.
 \bibitem{alderliefste03} F.~Alderliefste, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~IV: The Detour through Combinatorial Geometry}, Hexagon preprint, \href{https://hexagonmath.org/2612.03003v3}{hexagon:2612.03003v3}, 2026.
+\bibitem{drake} D.~A.~Drake and K.~Keating, \emph{Ovals and hyperovals in Desarguesian nets}, Des. Codes Cryptogr. \textbf{31} (2004), 195--212, \href{https://arxiv.org/abs/math/0202115v2}{arXiv:math/0202115v2}.
 \bibitem{emmrich} T.~Emmrich and S.~Kunis, \emph{Real and finite field versions of Chebotar\"ev's theorem}, preprint, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
 \bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, pp.~16--60 (E157).
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, in C.~Goldstein, N.~Schappacher and J.~Schwermer (eds.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{doi:10.1007/978-3-540-34720-0\_6}.
+\bibitem{freitas} N.~Freitas, A.~Kraus and S.~Siksek, \emph{Local criteria for the unit equation and the asymptotic Fermat's Last Theorem}, Proc. Natl. Acad. Sci. USA \textbf{118} (2021), no.~12, e2026449118, \href{https://arxiv.org/abs/2012.12666v2}{arXiv:2012.12666v2}.
 \bibitem{gauss} C.~F.~Gauss, \emph{Disquisitiones generales de congruentiis. Analysis residuorum, caput octavum}, in \emph{Werke}, vol.~II, G\"ottingen, 1863, pp.~212--240.
 \bibitem{gupta} S.~Gupta and D.~Zagier, \emph{On the coefficients of the minimal polynomials of Gaussian periods}, Math. Comp. \textbf{60} (1993), 385--398.
 \bibitem{kepler} J.~Kepler, \emph{Harmonices mundi libri~V}, Linz, 1619; English translation by E.~J.~Aiton, A.~M.~Duncan and J.~V.~Field, \emph{The Harmony of the World}, American Philosophical Society, Philadelphia, 1997.
 \bibitem{korchmaros} G.~Korchm\'aros and T.~Sz\H{o}nyi, \emph{Affinely regular polygons in an affine plane}, Contrib. Discrete Math. \textbf{3} (2008), no.~1.
 \bibitem{lehmer} D.~H.~Lehmer, \emph{A note on trigonometric algebraic numbers}, Amer. Math. Monthly \textbf{40} (1933), 165--166.
+\bibitem{vandervelde} S.~Vandervelde, \emph{A clean approach to rational cubic residues}, preprint, \href{https://arxiv.org/abs/math/0611151}{arXiv:math/0611151}, 2006.
 \bibitem{watkins} W.~Watkins and J.~Zeitlin, \emph{The minimal polynomial of $\cos(2\pi/n)$}, Amer. Math. Monthly \textbf{100} (1993), 471--474.
 \end{thebibliography}
 \end{document}

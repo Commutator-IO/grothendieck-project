@@ -5,6 +5,9 @@
 | cote78 | Montpellier facsimile | Pages re-read, see the review. |
 | alderliefste11 | hexagon:2612.00011v3, PDF read | Theorem A and (1.6): the ring and the reduction of Ψ_p modulo p. Version 4 no longer contains them, so version 3 is cited. |
 | alderliefste03 | hexagon:2612.03003v3, PDF searched by keyword, not read whole | Prop. 4.35: the orbit for α = 2 on the parabola. No mention found of the heptagon or of art. 367. |
+| drake | arXiv:math/0202115v2, PDF read; Crossref for the journal | Lemma 3.13: x³−x²−2x+1 has a root in GF(p) iff p = 7 or p ≡ ±1 mod 7. |
+| vandervelde | arXiv:math/0611151, PDF read | Corollary 10: t³−7t−7, triple root for q = 7. |
+| freitas | arXiv:2012.12666v2, PDF read; Crossref for the journal | Lemma 2.1: characteristic polynomial ≡ (X−b)^n when p is totally ramified. |
 | cote75 | Facsimile of folder 75, p. 32 (typed announcement of the 1977–78 DEA course); folder 78, p. 49 (cover) | Title, subject and the remark on the centre of a polygon as stated. |
 | emmrich | arXiv:2506.02947v2 (30 September 2025) | P(2) = p is Lemma 6 of v2. The first version said « lemme 13 »: corrected. |
 | euler | Scan of the original printing (archive.org, commentariiacade13impe) | § 42, p. 54 and § 44, p. 56 compared: both equations as quoted. |
