@@ -5,7 +5,7 @@
 \usepackage[french]{babel}
 \usepackage{lmodern,microtype,amssymb,mathtools,tikz}
 \usetikzlibrary{calc}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 
 \theoremstyle{plain}
@@ -161,7 +161,9 @@ Que devient l'heptagone quand $\alpha=2$ ? La relation~\eqref{eq:rec} s'écrirai
 \]
 c'est-à-dire par la translation \q{$v\mapsto v+1$\,!}. En caractéristique~$p$, cette translation est d'ordre~$p$ : partant d'un point à coordonnées dans $\F_p$, elle donne un polygone régulier à $p$ sommets, les $p$ points $(m,m^2)$\footnote{Lean : \gap{Folder78Polygons.lean\#L546}{orderOf_u_two}. Ces polygones sont connus en géométrie finie, voir \cite[\S2]{korchmaros}.}. La partie linéaire de la rotation a pour déterminant~$1$ et pour trace $2=\alpha$.
 
-On en tire une forme géométrique de l'exemple de Gauss, où $7$ prend sa place entre $7n-1$ et $7n+1$.
+Deux textes récents d'Alderliefste partent aussi de la cote~78 : l'un contient la seconde congruence de~\eqref{eq:123} pour $p^r=p$ \cite[théorème~A]{alderliefste11}, l'autre ce polygone à $p$ sommets \cite[prop.~4.35]{alderliefste03}.
+
+La parabole donne une forme géométrique à l'exemple de Gauss, où $7$ prend sa place entre $7n-1$ et $7n+1$.
 
 \begin{proposition}\label{prop:sl}
 Soient $n$ un nombre premier impair et $p$ un nombre premier. Alors $\Psi_n$ a une racine dans $\F_p$ si et seulement si $n$ divise l'un des trois nombres $p-1$, $p$, $p+1$.
@@ -258,9 +260,11 @@ Le rapprochement est de nous, ainsi que les propositions~\ref{prop:seven} et~\re
 \subsection*{Sources et vérifications}
 Les passages de Gauss ont été comparés à deux exemplaires numérisés des \emph{Werke}, les deux équations d'Euler à un scan de l'édition originale, Kepler a été lu en traduction, et les pages 49, 95, 99, 100, 114, 122 à 125 et 127 de la cote~78 et 32 de la cote~75 au fac-similé. La transcription de la cote a été faite par un modèle de langage et n'a pas été vérifiée par un spécialiste. La question, les démonstrations, les fichiers Lean et le texte ont été élaborés avec un modèle de langage (Claude, Anthropic), sous la direction de l'auteur. Aucun spécialiste n'a lu cette note ; les contrôles indépendants sont les démonstrations en Lean, liées à des versions fixes, et un calcul de $Q\bmod\nu$ et de $Q(f)$ pour les $59$ couples $(\nu,e)$ avec $\nu\le43$ et $e\le12$. L'auteur n'a reçu aucun financement pour ce travail.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{cote78} A.~Grothendieck, \emph{[Polygones réguliers et polynômes cyclotomiques]: notes manuscrites}, fonds Grothendieck, université de Montpellier, cote 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Les pages sont celles du fonds ; le fichier a une page de garde en plus.
 \bibitem{cote75} A.~Grothendieck, \emph{Cours C4, DEA : notes manuscrites, lettre, tapuscrit}, 1977--1978, fonds Grothendieck, université de Montpellier, cote 75, \url{https://grothendieck.umontpellier.fr/75.pdf}.
+\bibitem{alderliefste11} F.~Alderliefste, \emph{Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3,N\}$ are recovered from their planes exactly for $N=3,5,7$}, prépublication Hexagon, \href{https://hexagonmath.org/2612.00011v3}{hexagon:2612.00011v3}, 2026.
+\bibitem{alderliefste03} F.~Alderliefste, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~IV: The Detour through Combinatorial Geometry}, prépublication Hexagon, \href{https://hexagonmath.org/2612.03003v3}{hexagon:2612.03003v3}, 2026.
 \bibitem{emmrich} T.~Emmrich et S.~Kunis, \emph{Real and finite field versions of Chebotarëv's theorem}, prépublication, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
 \bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, p.~16--60 (E157).
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, dans C.~Goldstein, N.~Schappacher et J.~Schwermer (dir.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{doi:10.1007/978-3-540-34720-0\_6}.
