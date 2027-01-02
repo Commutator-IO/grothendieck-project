@@ -19,6 +19,7 @@
 \newcommand{\q}[1]{\og#1\fg{}}
 \newcommand{\gap}[2]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5fdd016fea92a4dba596c67d67f629f338539b1c/Grothendieck/NumberTheory/#1}{\nolinkurl{#2}}}
 \newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/5ee9dcd1dde66c9135b4fafc04e330760f5605eb/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
+\newcommand{\eul}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/98a7ff343be49587c43058dce7e637e98c50a978/Euler/Analysis/E157.lean\#L#1}{\nolinkurl{#2}}}
 
 \title[Gauss, Grothendieck et l'heptagone]{Gauss, Grothendieck et l'heptagone :\\ le même polynôme modulo $p$}
 \author{Michel Hua}
@@ -159,7 +160,7 @@ Que devient l'heptagone quand $\alpha=2$ ? La relation~\eqref{eq:rec} s'écrirai
 \[
 (v,\,v^2)\longmapsto(v+1,\,(v+1)^2),
 \]
-c'est-à-dire par la translation \q{$v\mapsto v+1$\,!}. En caractéristique~$p$, cette translation est d'ordre~$p$ : partant d'un point à coordonnées dans $\F_p$, elle donne un polygone régulier à $p$ sommets, les $p$ points $(m,m^2)$\footnote{Lean : \gap{Folder78Polygons.lean\#L546}{orderOf_u_two}. Ces polygones sont connus en géométrie finie, voir \cite[\S2]{korchmaros}.}. La partie linéaire de la rotation a pour déterminant~$1$ et pour trace $2=\alpha$.
+c'est-à-dire par la translation \q{$v\mapsto v+1$\,!}. En caractéristique~$p$, cette translation est d'ordre~$p$ : partant d'un point à coordonnées dans $\F_p$, elle donne un polygone régulier\footnote{Lean : \gap{Folder78Polygons.lean\#L546}{orderOf_u_two}. Ces polygones sont connus en géométrie finie, voir \cite[\S2]{korchmaros}.} à $p$ sommets, les $p$ points $(m,m^2)$. La partie linéaire de la rotation a pour déterminant~$1$ et pour trace $2=\alpha$.
 
 Deux textes récents d'Alderliefste partent aussi de la cote~78 : l'un contient la seconde congruence de~\eqref{eq:123} pour $p^r=p$ \cite[théorème~A]{alderliefste11}, l'autre ce polygone à $p$ sommets \cite[prop.~4.35]{alderliefste03}.
 
@@ -212,7 +213,7 @@ L'équation du troisième degré est plus ancienne que le texte de Gauss. Dans l
 \[
 7-14s^2+7s^4-s^6=0 .
 \]
-Il ajoute que Bürgi trouve trois valeurs, le côté et les deux diagonales, c'est-à-dire $d_1,d_2,d_3$ de la figure~\ref{fig:chords}. Kepler n'y voit pas une connaissance de l'heptagone, puisque l'équation ne donne aucune construction. Le $7$ est déjà là : c'est le produit des trois carrés.
+Il ajoute que Bürgi trouve trois valeurs, le côté et les deux diagonales, c'est-à-dire $d_1,d_2,d_3$ de la figure~\ref{fig:chords}. Kepler n'y voit pas une connaissance de l'heptagone, puisque l'équation ne donne aucune construction. Le $7$ est déjà là : c'est le produit des trois carrés\footnote{Lean : \eul{294}{chord_equation}, \eul{334}{chord_roots}, \eul{362}{chord_prod}.}.
 
 Dans un mémoire imprimé en 1751 \cite[\S\S~42--47, p.~54--59]{euler}, Euler résout $x^7=1$ par radicaux. Il décompose $x^6+\dots+x+1$ en trois facteurs $x^2+ux+1$, où $u$ est racine de
 \[
@@ -222,7 +223,7 @@ c'est-à-dire $\Psi_7(-u)=0$. Il pose ensuite $v^2=u^2-4$ et trouve
 \[
 v^6+7v^4+14v^2+7=0 .
 \]
-Dans ces pages, Euler ne parle ni de l'heptagone ni de congruences, mais avec $v^2=-s^2$ c'est l'équation de Bürgi. Pour $y=s^2$, elle s'écrit $y^3-7y^2+14y-7=0$. Comme $y^3-7y^2+14y-7=-\Psi_7(2-y)$, tous ses coefficients sauf le premier sont divisibles par~$7$, et le dernier ne l'est pas par~$49$ : c'est un polynôme d'Eisenstein en~$7$, et modulo~$7$ on y retrouve la racine triple $2$ de~$\Psi_7$. La section suivante étend cela à tous les nombres premiers.
+Dans ces pages, Euler ne parle ni de l'heptagone ni de congruences, mais avec $v^2=-s^2$ c'est l'équation de Bürgi. Pour $y=s^2$, elle s'écrit $y^3-7y^2+14y-7=0$. Comme $y^3-7y^2+14y-7=-\Psi_7(2-y)$, tous ses coefficients sauf le premier sont divisibles par~$7$, et le dernier ne l'est pas par~$49$ : c'est un polynôme d'Eisenstein\footnote{Lean : \eul{245}{factors}, \eul{253}{root_of_factor}, \eul{266}{equation_v} pour les équations d'Euler, et \eul{367}{eisenstein}.} en~$7$, et modulo~$7$ on y retrouve la racine triple $2$ de~$\Psi_7$. La section suivante étend cela à tous les nombres premiers.
 
 \section{Toutes les équations aux périodes}
 

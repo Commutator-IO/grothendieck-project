@@ -18,6 +18,7 @@
 \newcommand{\q}[1]{\guillemotleft\,#1\,\guillemotright}
 \newcommand{\gap}[2]{\href{https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/5fdd016fea92a4dba596c67d67f629f338539b1c/Grothendieck/NumberTheory/#1}{\nolinkurl{#2}}}
 \newcommand{\gau}[2]{\href{https://github.com/Commutator-IO/GaussArchivesProofs/blob/5ee9dcd1dde66c9135b4fafc04e330760f5605eb/Gauss/NumberTheory/WerkeII_230.lean\#L#1}{\nolinkurl{#2}}}
+\newcommand{\eul}[2]{\href{https://github.com/Commutator-IO/EulerArchivesProofs/blob/98a7ff343be49587c43058dce7e637e98c50a978/Euler/Analysis/E157.lean\#L#1}{\nolinkurl{#2}}}
 
 \title[Gauss, Grothendieck and the heptagon]{Gauss, Grothendieck and the heptagon:\\ one polynomial modulo $p$}
 \author{Michel Hua}
@@ -158,7 +159,7 @@ What becomes of the heptagon when $\alpha=2$? Relation~\eqref{eq:rec} would read
 \[
 (v,\,v^2)\longmapsto(v+1,\,(v+1)^2),
 \]
-that is, by the translation \q{$v\mapsto v+1$\,!}. In characteristic~$p$ this translation has order~$p$: starting from a point with coordinates in $\F_p$, it gives a regular polygon with $p$ vertices, the $p$ points $(m,m^2)$\footnote{Lean: \gap{Folder78Polygons.lean\#L546}{orderOf_u_two}. These polygons are known in finite geometry, see \cite[\S2]{korchmaros}.}. The linear part of the rotation has determinant~$1$ and trace $2=\alpha$.
+that is, by the translation \q{$v\mapsto v+1$\,!}. In characteristic~$p$ this translation has order~$p$: starting from a point with coordinates in $\F_p$, it gives a regular polygon\footnote{Lean: \gap{Folder78Polygons.lean\#L546}{orderOf_u_two}. These polygons are known in finite geometry, see \cite[\S2]{korchmaros}.} with $p$ vertices, the $p$ points $(m,m^2)$. The linear part of the rotation has determinant~$1$ and trace $2=\alpha$.
 
 Two recent texts by Alderliefste also start from folder~78: one contains the second congruence of~\eqref{eq:123} for $p^r=p$ \cite[Theorem~A]{alderliefste11}, the other this polygon with $p$ vertices \cite[Prop.~4.35]{alderliefste03}.
 
@@ -211,7 +212,7 @@ The cubic is older than Gauss's text. In the \emph{Harmonices mundi} of 1619 \ci
 \[
 7-14s^2+7s^4-s^6=0 .
 \]
-He adds that B\"urgi finds three values, the side and the two diagonals, that is $d_1,d_2,d_3$ of Figure~\ref{fig:chords}. Kepler does not accept this as knowledge of the heptagon, since the equation gives no construction. The $7$ is already there, as the product of the three squares.
+He adds that B\"urgi finds three values, the side and the two diagonals, that is $d_1,d_2,d_3$ of Figure~\ref{fig:chords}. Kepler does not accept this as knowledge of the heptagon, since the equation gives no construction. The $7$ is already there, as the product of the three squares\footnote{Lean: \eul{294}{chord_equation}, \eul{334}{chord_roots}, \eul{362}{chord_prod}.}.
 
 In a paper printed in 1751 \cite[\S\S~42--47, pp.~54--59]{euler}, Euler solves $x^7=1$ by radicals. He splits $x^6+\dots+x+1$ into three factors $x^2+ux+1$, where $u$ is a root of
 \[
@@ -221,7 +222,7 @@ that is, $\Psi_7(-u)=0$. Then he puts $v^2=u^2-4$ and finds
 \[
 v^6+7v^4+14v^2+7=0 .
 \]
-In these pages Euler speaks neither of the heptagon nor of congruences, but with $v^2=-s^2$ this is B\"urgi's equation. For $y=s^2$ it reads $y^3-7y^2+14y-7=0$. Since $y^3-7y^2+14y-7=-\Psi_7(2-y)$, all its coefficients but the first are divisible by~$7$, and the last is not divisible by~$49$: it is an Eisenstein polynomial at~$7$, and modulo~$7$ it shows again the triple root $2$ of~$\Psi_7$. The next section extends this to all primes.
+In these pages Euler speaks neither of the heptagon nor of congruences, but with $v^2=-s^2$ this is B\"urgi's equation. For $y=s^2$ it reads $y^3-7y^2+14y-7=0$. Since $y^3-7y^2+14y-7=-\Psi_7(2-y)$, all its coefficients but the first are divisible by~$7$, and the last is not divisible by~$49$: it is an Eisenstein polynomial\footnote{Lean: \eul{245}{factors}, \eul{253}{root_of_factor}, \eul{266}{equation_v} for Euler's equations, and \eul{367}{eisenstein}.} at~$7$, and modulo~$7$ it shows again the triple root $2$ of~$\Psi_7$. The next section extends this to all primes.
 
 \section{All the equations for the periods}
 
@@ -262,8 +263,8 @@ The passages of Gauss were compared with two digitised copies of the \emph{Werke
 \begin{thebibliography}{99}
 \bibitem{cote78} A.~Grothendieck, \emph{[Polygones r\'eguliers et polyn\^omes cyclotomiques]: notes manuscrites}, Grothendieck archive, University of Montpellier, folder (\emph{cote}) 78, \url{https://grothendieck.umontpellier.fr/78.pdf}. Page numbers are those of the archive; the file has one cover sheet more.
 \bibitem{cote75} A.~Grothendieck, \emph{Cours C4, DEA: notes manuscrites, lettre, tapuscrit}, 1977--1978, Grothendieck archive, University of Montpellier, folder 75, \url{https://grothendieck.umontpellier.fr/75.pdf}.
-\bibitem{alderliefste11} F.~Alderliefste, \emph{Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3,N\}$ are recovered from their planes exactly for $N=3,5,7$}, preprint Hexagon, \href{https://hexagonmath.org/2612.00011v3}{hexagon:2612.00011v3}, 2026.
-\bibitem{alderliefste03} F.~Alderliefste, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~IV: The Detour through Combinatorial Geometry}, preprint Hexagon, \href{https://hexagonmath.org/2612.03003v3}{hexagon:2612.03003v3}, 2026.
+\bibitem{alderliefste11} F.~Alderliefste, \emph{Grothendieck's regular affine figures over rings: faces of the Farey polyhedra $\{3,N\}$ are recovered from their planes exactly for $N=3,5,7$}, Hexagon preprint, \href{https://hexagonmath.org/2612.00011v3}{hexagon:2612.00011v3}, 2026.
+\bibitem{alderliefste03} F.~Alderliefste, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~IV: The Detour through Combinatorial Geometry}, Hexagon preprint, \href{https://hexagonmath.org/2612.03003v3}{hexagon:2612.03003v3}, 2026.
 \bibitem{emmrich} T.~Emmrich and S.~Kunis, \emph{Real and finite field versions of Chebotar\"ev's theorem}, preprint, \href{https://arxiv.org/abs/2506.02947v2}{arXiv:2506.02947v2}, 2025.
 \bibitem{euler} L.~Euler, \emph{De extractione radicum ex quantitatibus irrationalibus}, Commentarii academiae scientiarum Petropolitanae \textbf{13} (1741--43), 1751, pp.~16--60 (E157).
 \bibitem{frei} G.~Frei, \emph{The unpublished section eight: on the way to function fields over a finite field}, in C.~Goldstein, N.~Schappacher and J.~Schwermer (eds.), \emph{The Shaping of Arithmetic after C.~F.~Gauss's Disquisitiones Arithmeticae}, Springer, 2007, pp.~159--198, \href{https://doi.org/10.1007/978-3-540-34720-0_6}{doi:10.1007/978-3-540-34720-0\_6}.
